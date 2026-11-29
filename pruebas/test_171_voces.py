@@ -3,7 +3,7 @@ hacen falta para los cuatro personajes y los dos géneros; no hay grabaciones su
 todas tienen el mismo formato; y quien nombra al protagonista tiene voz en el generador, para el personaje propio.
 
 El criterio: llevan voz grabada las frases de los pasos de diálogo de las misiones (historia, tutoriales, encargos y
-las historias añadidas que trae el juego). Todo lo demás lo dice el lector de pantalla.
+las historias añadidas que trae el juego) y las de los recuerdos del padre que dicen su voz. Todo lo demás lo dice el lector de pantalla.
 """
 import os
 
@@ -25,6 +25,10 @@ def _frases():
                 quien, texto = (linea.get("quien"), linea.get("texto")) if isinstance(linea, dict) else (linea[0], linea[1])
                 for forma, pj, g in voces.formas(quien, texto):
                     yield voces.nombre(m["id"], k, n) + forma, quien, texto
+    for r in mundo.cargar_datos().get("recuerdos_padre") or []:         # los recuerdos del padre del cementerio (1.8.1): su voz y el número de frase
+        if r.get("voz"):
+            for n, (quien, texto) in enumerate(r["lineas"]):
+                yield f"{r['voz']}_{n + 1}", quien, texto
 
 
 def _de_serie():

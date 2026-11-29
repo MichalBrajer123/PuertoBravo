@@ -714,7 +714,7 @@
       "id": "cem_taxi",
       "titulo": "El taxi de tu padre",
       "requiere": [],
-      "voz": "",
+      "voz": "cem_taxi",
       "lineas": [
         [
           "Narrador",
@@ -736,7 +736,7 @@
       "requiere": [
         "m03"
       ],
-      "voz": "",
+      "voz": "cem_calles",
       "lineas": [
         [
           "Tu padre",
@@ -758,7 +758,7 @@
       "requiere": [
         "m07"
       ],
-      "voz": "",
+      "voz": "cem_cartera",
       "lineas": [
         [
           "Narrador",
@@ -780,7 +780,7 @@
       "requiere": [
         "m11"
       ],
-      "voz": "",
+      "voz": "cem_pasajero",
       "lineas": [
         [
           "Narrador",
@@ -802,7 +802,7 @@
       "requiere": [
         "x02"
       ],
-      "voz": "",
+      "voz": "cem_tuerto",
       "lineas": [
         [
           "Narrador",
@@ -824,7 +824,7 @@
       "requiere": [
         "m16"
       ],
-      "voz": "",
+      "voz": "cem_gaviota",
       "lineas": [
         [
           "Narrador",
@@ -846,7 +846,7 @@
       "requiere": [
         "m20"
       ],
-      "voz": "",
+      "voz": "cem_casa",
       "lineas": [
         [
           "Narrador",

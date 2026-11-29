@@ -390,7 +390,7 @@ def test_la_tumba_del_padre_las_flores_y_los_recuerdos(robot):
     _elegir(robot, "Recordarle")
     _elegir(robot, "El taxi de tu padre")
     d = robot.app.pila[-1]
-    assert isinstance(d, Dialogo) and d.voces is None
+    assert isinstance(d, Dialogo) and (d.voces is None or d.voces[0] is None)      # con voz grabada si la copia trae las voces
     while isinstance(robot.app.pila[-1], Dialogo):
         robot.tecla(pygame.K_RETURN)
     assert "taxímetro" in robot.dicho() and p.cem()["oidos"] == ["cem_taxi"]
