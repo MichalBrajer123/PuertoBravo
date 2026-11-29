@@ -810,6 +810,10 @@ def en_persona(p, l):
     c = clase_de(p, l) or {}
     if c.get("concesionario"):
         return jornada_concesionario(p, l, e)
+    from . import talleres
+    if c.get("id") == "taller" and talleres.activo(p):          # tu taller se lleva reparando en persona (issue 72, menus_taller.py)
+        from . import menus_taller
+        return menus_taller.turno_propio(p, l, e)
     mo = mostrador_local(p, l)
     if not mo:
         p.app.son("error")
@@ -1157,6 +1161,12 @@ def menu_local(p, l):
             if c.get("concesionario"):
                 lista.append(Opcion(tr("La exposición: comprar coches, traer robados, el margen y atender"), lambda: menu_concesionario(p, l),
                                     ayuda=tr("Todo lo del concesionario, y atenderlo en persona.")))
+            elif c.get("id") == "taller" and __import__("juego.talleres", fromlist=["x"]).activo(p):
+                from . import menus_taller                       # el oficio de mecánico y tu taller (issue 72)
+                lista += [Opcion(tr("Abrir hoy tu taller y reparar en persona"), h(en_persona), callado=True,
+                                 ayuda=tr("El turno de mecánico, con el dinero para ti. En persona se gana más que con encargado. Una vez al día.")),
+                          Opcion(tr("Llevar el taller: mecánicos, máquinas, piezas, precios y restauraciones"), lambda: menus_taller.menu_negocio(p, l),
+                                 ayuda=tr("Todo lo de tu taller: contratar mecánicos, comprar máquinas que abren trabajos, pedir piezas, poner precios y restaurar coches del desguace."))]
             elif mostrador_local(p, l):
                 lista += [Opcion(tr("Trabajar hoy detrás del mostrador"), h(en_persona), callado=True,
                                  ayuda=tr("Atiendes tú, como un dependiente, pero el dinero es tuyo. Lo que se vende sale de tu género. En persona se gana más que con encargado. Una vez al día.")),
@@ -1268,6 +1278,10 @@ def opciones_negocio(p, l, refrescar):
     """En un negocio comprado que se puede llevar en persona: llevarlo tú hoy, el género y qué vendes."""
     if p.en_servidor or clase_de(p, l) is None or mostrador_local(p, l) is None:
         return []
+    from . import talleres
+    if (clase_de(p, l) or {}).get("id") == "taller" and talleres.activo(p):     # un taller comprado (issue 72, menus_taller.py)
+        from . import menus_taller
+        return menus_taller.opciones_pie(p, l, con_vehiculo=True)
     return [Opcion(tr("Llevarlo hoy en persona, detrás del mostrador"), lambda: en_persona(p, l), callado=True,
                    ayuda=tr("Atiendes tú, como un dependiente, y el dinero es tuyo: lo vendido menos el género, y un extra sobre lo que da. Sube su nombre. Una vez al día.")),
             Opcion(lambda: tr("Encargar género: {euros} euros").format(euros=coste_genero(p, l, estado_comprado(p, l))), lambda: (encargar_genero(p, l), refrescar()), callado=True,

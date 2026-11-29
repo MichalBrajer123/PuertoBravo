@@ -258,6 +258,10 @@ def html_teclas(nivel=3):
         partes.append(_lista(faena))
         partes.append(f"<{h}>" + tr("En un museo: la visita con la audioguía, el planetario, una visita guiada, un turno de conservación, la guardia de noche y el golpe. Las mismas teclas") + f"</{h}>")
         partes.append(_lista(ceremonia))
+    taller = getattr(ayuda, "TECLAS_TALLER", None)
+    if taller:
+        partes.append(f"<{h}>" + tr("En un turno en el taller: el oficio de mecánico, tu propio taller, tus mejoras y las restauraciones") + f"</{h}>")
+        partes.append(_lista(taller))
     justicia = getattr(ayuda, "TECLAS_JUSTICIA", None)
     if justicia:
         partes.append(f"<{h}>" + tr("En el juicio y en las escenas de la cárcel: el juez de guardia, el juicio, el ingreso, una pelea, las visitas y la fuga") + f"</{h}>")

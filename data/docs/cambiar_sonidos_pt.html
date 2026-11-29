@@ -19,7 +19,7 @@ li { margin-bottom: .3em; }
 <h2>1. Onde está tudo</h2>
 <ul>
 <li><code>data\sonidos</code>: todos os efeitos sonoros, espalhados em subpastas.</li>
-<li><code>data\sonidos\por_defecto</code>: os sons padrão, um arquivo por som. Existem arquivos 460. Se algum estiver faltando ou você o excluir, o jogo o criará novamente.</li>
+<li><code>data\sonidos\por_defecto</code>: os sons padrão, um arquivo por som. Existem arquivos 482. Se algum estiver faltando ou você o excluir, o jogo o criará novamente.</li>
 <li><code>data\radio</code>: a música das estações de rádio, um arquivo por estação.</li>
 <li><code>data\radio\mi_musica</code>: sua própria estação. Copie aqui as músicas que você deseja.</li>
 <li><code>data\musica</code>: a música ambiente, com uma pasta por situação e diversas peças em cada.</li>
@@ -55,7 +55,7 @@ li { margin-bottom: .3em; }
 <p>Cada gravação tem um volume diferente. Para que isso não prejudique o equilíbrio do jogo, ao carregar um som que você alterou o jogo o coloca no mesmo nível que o original tinha: mede o trecho mais alto do seu arquivo, compara-o com o som original e aumenta ou diminui conforme necessário, sem deixá-lo cortar. Dessa forma, alguns passos não podem ser mais altos que um tiro ou um sinal sonoro inaudível. Você pode desligar isso em Opções, Som e música, equilibrando o volume dos sons alterados.</p>
 <p>Se um som específico ainda parecer alto ou baixo para você, vá para Opções, Som e música, Ajuste o volume de cada som. Eles estão todos lá, nos mesmos grupos da lista no final deste documento: Enter reproduz e as setas esquerda e direita diminuem ou aumentam, de 30 a 200 por cento. A busca por um som o encontra por uma palavra de seu nome, sem precisar saber em qual grupo ele está. O menu diz quantos sons você alterou, no total e em cada grupo, e permite retornar um único, um grupo inteiro ou todos eles ao volume padrão. A configuração é salva com suas opções e atende pelo nome do arquivo, para que não seja perdida quando você atualizar o jogo.</p>
 <h3>Ouvir qualquer som dentro do jogo</h3>
-<p>No menu principal e no menu de pausa, Aprender os sons tem os sons 460 do jogo: primeiro o grupo O mais importante, depois Procurar um som e depois todos eles, nos mesmos grupos da lista no final deste documento e na mesma ordem. Entre em um grupo e pressione Enter em um som: o jogo diz como se chama e o que significa, e joga sozinho, com o pack que você escolheu. Com Procurar um som você digita uma palavra, por exemplo sirene, e obtém todas as que a possuem no nome ou na explicação. É útil verificar como ficou uma de suas gravações sem precisar acionar o som durante a reprodução.</p>
+<p>No menu principal e no menu de pausa, Aprender os sons tem os sons 482 do jogo: primeiro o grupo O mais importante, depois Procurar um som e depois todos eles, nos mesmos grupos da lista no final deste documento e na mesma ordem. Entre em um grupo e pressione Enter em um som: o jogo diz como se chama e o que significa, e joga sozinho, com o pack que você escolheu. Com Procurar um som você digita uma palavra, por exemplo sirene, e obtém todas as que a possuem no nome ou na explicação. É útil verificar como ficou uma de suas gravações sem precisar acionar o som durante a reprodução.</p>
 
 <h2>3. Pacotes de som</h2>
 <p>Um pacote é uma pasta com arquivos com o mesmo nome dos sons do jogo. Os pacotes vão dentro de <code>data\sonidos</code>, cada um em sua subpasta, ao lado de <code>por_defecto</code>, e você os escolhe dentro do jogo em Opções, Som e música, Pacote de sons, com as setas esquerda e direita. A mudança é ouvida imediatamente e não afeta seus arquivos em <code>data\sonidos\por_defecto</code>: para voltar, escolha «default».</p>
@@ -64,7 +64,7 @@ li { margin-bottom: .3em; }
 <li>O volume de cada som do pacote é igual ao original, conforme explicado acima.</li>
 <li>Os pacotes que acompanham o jogo trazem exatamente os mesmos arquivos do <code>por_defecto</code>, com os mesmos nomes: nem um a mais e nem um a menos. Suas gravações são de domínio público (licença CC0) e vêm de kenney.nl, opengameart.org, freesound.org e bigsoundbank.com.</li>
 <li>Os tons dos canais interpretação de personagem (<code>chat_personaje</code>, <code>chat_fuera</code> e <code>chat_accion</code>) e o de espera pelo servidor (<code>espera_servidor</code>) são os padrões em cada pack, propositalmente: são um código de tons e isso ajuda se eles soarem sempre iguais.</li>
-<li>Os pacotes instalados como padrão são «Alternativo», com sons 460, «Envolvente», com sons 460, «Realista», com sons 460, «Retrô», com sons 460. Cada um traz todos os sons do jogo: substituem por gravações de domínio público tudo o que não é orientação, e mantêm o original para os sons de orientação: balizas, tons, semáforos, radar, localizadores e sons de lugares. O arquivo <code>CREDITOS.txt</code> de cada pacote diz de onde vem cada som e quais são originais.</li>
+<li>Os pacotes instalados como padrão são «Alternativo», com sons 482, «Envolvente», com sons 482, «Realista», com sons 482, «Retrô», com sons 482. Cada um traz todos os sons do jogo: substituem por gravações de domínio público tudo o que não é orientação, e mantêm o original para os sons de orientação: balizas, tons, semáforos, radar, localizadores e sons de lugares. O arquivo <code>CREDITOS.txt</code> de cada pacote diz de onde vem cada som e quais são originais.</li>
 </ul>
 <h3>Fazendo seu próprio pacote</h3>
 <ol>
@@ -128,7 +128,7 @@ li { margin-bottom: .3em; }
 <p>O nome do arquivo é aquele que está no início de cada linha, com a extensão <code>.flac</code> para aqueles que o jogo traz. O seu pode ter qualquer um dos suportados. Depois vem o nome que o jogo diz em voz alta e o que significa ouvi-lo.</p>
 <p>Os grupos são iguais, com os mesmos nomes e na mesma ordem, como em Aprenda os sons e em Opções, Som e música, ajuste o volume de cada som. Eles seguem o que você faz no jogo. Dentro de cada grupo, os sons estão em ordem alfabética do nome falado. Cada grupo é um título: pule de um para o outro com a tecla H ou pesquise uma palavra com a pesquisa do seu navegador.</p>
 
-<p>Existem 26 grupos:</p>
+<p>Existem 27 grupos:</p>
 <ol>
 <li>Orientação e GPS: 19 sons.</li>
 <li>Sons de lugares: 37 sons.</li>
@@ -153,6 +153,7 @@ li { margin-bottom: .3em; }
 <li>A mina, o campo e a balsa: 23 sons.</li>
 <li>Museus e cemitério: 13 sons.</li>
 <li>O julgamento e a prisão: 11 sons.</li>
+<li>A oficina do mecânico: 22 sons.</li>
 <li>Ambiente e clima: 26 sons.</li>
 <li>Relacionamentos, apenas com conteúdo adulto: 9 sons.</li>
 <li>Substâncias e tráfico, apenas com conteúdo adulto: 17 sons.</li>
@@ -656,6 +657,32 @@ li { margin-bottom: .3em; }
 <li><code>patio_carcel</code>: O pátio da prisão. Uma bola quicando contra o muro, uns pesos caindo no cimento e vozes ao ar livre: você sai para o pátio. Dura 4.40 segundos.</li>
 <li><code>cancela_prision</code>: O portão da prisão. Uma grade pesada que corre sobre os trilhos, a pancada do ferro e o ferrolho: você entra na prisão, sai ou é mudado de lugar. Dura 3.20 segundos.</li>
 <li><code>comedor_carcel</code>: O refeitório da prisão. Bandejas de metal, colheres tilintando e muita gente falando ao mesmo tempo: a hora de comer. Dura 3.80 segundos.</li>
+</ul>
+<h3>A oficina do mecânico</h3>
+<p>22 sons. O que soa num turno de mecânico e na sua oficina: cada avaria que se encontra de ouvido, as ferramentas, o elevador, a máquina de diagnóstico, a pintura e o guincho. O rádio e o ambiente da oficina se repetem sem corte: o final deve emendar com o início.</p>
+<ul>
+<li><code>carraca</code>: A catraca. A catraca que estala rápido, ida e volta: um parafuso do motor. Dura 1.30 segundos.</li>
+<li><code>llave_impacto</code>: A chave de impacto. Duas rajadas de martelete pneumático com seu assobio de ar: afrouxam-se ou apertam-se as porcas de uma roda. Dura 1.80 segundos.</li>
+<li><code>diagnosis_pitido</code>: A máquina de diagnóstico. Três bipes eletrônicos, o último longo: a máquina leu o carro e dá seu código. Dura 1.30 segundos.</li>
+<li><code>pistola_pintura</code>: A pistola de pintura. O chiado fino do spray, com os pulsos do gatilho: pinta-se na cabine, ou repinta-se à noite. Dura 2.60 segundos.</li>
+<li><code>averia_bielas</code>: Bielas batendo. O motor sobe de giro e soa uma batida metálica seca a cada volta, toc, toc, toc: as bielas, é preciso abrir o motor. Dura 3.20 segundos.</li>
+<li><code>averia_correa</code>: Correia chiando. Ao dar a partida, um chiado agudo que vibra e vai sumindo: uma correia frouxa ou gasta. Dura 3.00 segundos.</li>
+<li><code>averia_caja</code>: Embreagem arranhando. O motor sobe, a marcha entra e arranha com um ranger de dentes: a embreagem está gasta. Dura 3.00 segundos.</li>
+<li><code>averia_encendido</code>: Falha de ignição. A marcha lenta tosse, treme e pula explosões: as velas, ou os injetores num trator. Dura 3.00 segundos.</li>
+<li><code>taller_ambiente</code>: O ambiente da oficina. Ferramentas ao longe, uma chave que cai, o compressor e vozes: você está dentro de uma oficina. Ele toca em loop. Dura 8.75 segundos.</li>
+<li><code>compresor</code>: O compressor. O motor dele liga, o ar entra com força e sopra ao cortar: enche-se um pneu ou carrega-se a pistola. Dura 3.00 segundos.</li>
+<li><code>elevador_taller</code>: O elevador da oficina. O motor hidráulico que zumbe e sobe de tom, e para com um clac: o carro sobe ou desce no elevador. Dura 3.00 segundos.</li>
+<li><code>grua_cabrestante</code>: O guincho e seu cabrestante. O motor do guincho que puxa, e o cabo e a corrente que batem: engata-se um carro no guincho. Dura 3.20 segundos.</li>
+<li><code>gato_hidraulico</code>: O macaco hidráulico. Quatro bombeadas com seu estalo e o chiado do óleo: sobe-se algo pesado, um câmbio ou uma mola. Dura 2.60 segundos.</li>
+<li><code>chapa_martillo</code>: O martelo de funileiro. Golpes contra a chapa, que ressoa: tira-se um amassado ou solda-se um fundo falso. Dura 2.40 segundos.</li>
+<li><code>aceite_cae</code>: O óleo que cai. Um jato espesso cai na bandeja, borbulhando: esvazia-se o óleo velho do motor. Dura 3.00 segundos.</li>
+<li><code>radio_taller</code>: O rádio da oficina. Uma música alegre num alto-falante pequeno e velho: você está trabalhando numa oficina. Ele toca em loop. Dura 8.45 segundos.</li>
+<li><code>telefono_taller</code>: O telefone da oficina. Uma campainha antiga, duas vezes: alguém liga para marcar um horário. Dura 2.40 segundos.</li>
+<li><code>averia_pastillas</code>: Pastilhas de freio gastas. O carro roda e, ao frear, range metal contra metal: as pastilhas de freio estão gastas. Dura 3.60 segundos.</li>
+<li><code>averia_rodamiento</code>: Rolamento de roda quebrado. Em movimento, um zumbido que sobe com a velocidade, como um avião: o rolamento de uma roda. Dura 3.60 segundos.</li>
+<li><code>averia_suspension</code>: Suspensão batendo. Em cada buraco, uma batida seca e grave e algo solto que tilinta: um amortecedor estourado. Dura 3.40 segundos.</li>
+<li><code>averia_turbo</code>: Turbo quebrado. Ao acelerar, um assobio agudo que sobe como uma chaleira, e um sopro ao soltar: o turbo está quebrado. Dura 3.40 segundos.</li>
+<li><code>ralenti_sano</code>: Um motor saudável. Uma marcha lenta redonda e regular, com o capô aberto: não é o motor. Dura 2.60 segundos.</li>
 </ul>
 <h3>Ambiente e clima</h3>
 <p>26 sons. Longos loops que tocam ao fundo em cada bairro, com chuva e à noite, e sons únicos que aparecem de vez em quando ao seu redor.</p>

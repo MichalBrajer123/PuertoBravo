@@ -537,6 +537,9 @@ def ayuda_teclas(app, contexto):
         ops += [Opcion(tr("En la mina, el campo y el ferry. {tecla}: {que}.").format(tecla=tecla, que=que),
                        ayuda=tr("Los turnos de la mina, las faenas del campo y los trabajos del ferry. Dentro, F1 dice las teclas de cada uno."))
                 for tecla, que in ayuda.TECLAS_FAENA]
+        ops += [Opcion(tr("En un turno en el taller. {tecla}: {que}.").format(tecla=tecla, que=que),
+                       ayuda=tr("El oficio de mecánico, tu propio taller, las mejoras que montas tú y las restauraciones. Dentro, F1 dice estas teclas."))
+                for tecla, que in ayuda.TECLAS_TALLER]
     md = app.mando
     if md.conectado or contexto == "todo":
         lineas = [Opcion(t, ayuda=tr("Lo que hace este botón del mando. Los botones se reasignan en Opciones, Mando.")) for t in md.lineas_ayuda({"pie": ("pie", "menu"), "coche": ("coche", "menu"), "todo": ("pie", "coche", "menu")}[contexto])]
@@ -1107,6 +1110,14 @@ def opciones(app):
                   "está la tumba de tu padre, con sus flores y sus recuerdos, que llegan según avanza la historia. Para quien va por el lado oscuro, un golpe al museo "
                   "con ayuda desde dentro. Con no, son monumentos, como antes. En un servidor en línea se visitan sin pagar; en uno de la versión 1.8.1 o posterior "
                   "se trabaja de conservador y se vende al museo, pero el golpe es solo sin conexión.")),
+            si_no("vida_talleres", tr("El oficio de mecánico y tu taller"),
+                  tr("Con sí, que es lo de serie, en los talleres se trabaja de mecánico jugando el turno: los coches llegan de uno en uno, el cliente cuenta la avería con sus palabras "
+                  "y la encuentras tú, de oído (arrancando, en una prueba por la calle), con la máquina de diagnosis o mirando; la reparación se hace paso a paso, con el elevador "
+                  "y la herramienta y la pieza buenas, elegidas de oído; entre coches hay teléfono, pedidos y compañeros; y clientes con prisa, tacaños, desconfiados, mayores o "
+                  "pandilleros. Paga base y prima, un contrato fijo de los talleres, y tu mano con la mecánica sube y abarata tus reparaciones. La grúa trae coches averiados "
+                  "de la carretera. En tu propio taller, el dinero es tuyo: mecánicos, máquinas, piezas, precios y fama, tus mejoras de tuneo montadas por ti, coches restaurados "
+                  "y, de noche, el desguace clandestino con su riesgo de redada. El turno rápido de ayudante sigue estando. Con no, los talleres son lo que eran. En un servidor "
+                  "en línea se trabaja de mecánico con su nómina, pero tu propio taller es solo sin conexión.")),
             si_no("justicia_carcel", tr("El juicio y la cárcel"),
                   tr("Con sí, una detención grave, con nivel de búsqueda tres o más, no acaba en una noche de calabozo: el juez de guardia, un abogado que eliges (y el que ya tengas contratado), "
                   "la fianza para esperar fuera o la prisión provisional, y un juicio que se vive por partes, con la acusación, las pruebas de lo que de verdad hiciste, los testigos "
@@ -2542,6 +2553,11 @@ def _taller(p, l):
         cerca = [u for u in (p.tu_vehiculo(30), c.get("veh") if c else None)
                  if u is not None and not u.muerto and u.ardiendo < 0 and u.dist(l.x, l.y) < 30 and not u.modelo.get("vuela")]
         aparcado = cerca[0] if cerca else None
+    from . import talleres
+    if not j.veh and aparcado is None and talleres.es_taller(p, l):          # el oficio de mecánico y tu taller (issue 72, menus_taller.py)
+        from . import menus_taller
+        menus_taller.menu_pie(p, l)
+        return
     if not j.veh and aparcado is None:
         if p.local_atracable(l):                                 # a pie no hay nada que reparar, pero la caja está ahí
             _menu_lugar(p, l, [Opcion(tr("Ven con un vehículo para repararlo, pintarlo o mejorarlo"),
@@ -2623,7 +2639,18 @@ def _taller(p, l):
                 [Opcion(lambda: tr('Ponerle nombre: se llama {nombre}').format(nombre=(v.nombre)), nombre,
                         ayuda=tr("Bautiza este vehículo, gratis. El juego dirá ese nombre al subir, al localizarlo y en las listas, y el vehículo queda a tu nombre: ya no se pierde en la calle.")),
                  Opcion(lambda: sistemas.resumen(v) + p.averias_txt(v) + ("" if p.puede_ser_mio(v) or p.en_servidor else ". " + p.motivo_ajeno(v) if v.tag else ""),
-                        ayuda=tr("Las mejoras que lleva este vehículo y sus averías, si tiene. Intro lo vuelve a leer."))])
+                        ayuda=tr("Las mejoras que lleva este vehículo y sus averías, si tiene. Intro lo vuelve a leer."))]
+                + _taller_oficio(p, l, v, aparcado is not None))
+
+
+def _taller_oficio(p, l, v, a_pie):
+    """Lo del oficio de mecánico en el menú de reparar (issue 72): en tu taller, repararlo o mejorarlo tú y, de noche, el
+    desguace clandestino; y a pie, con tu vehículo en la puerta, también trabajar aquí."""
+    from . import talleres
+    if not talleres.es_taller(p, l):
+        return []
+    from . import menus_taller
+    return menus_taller.opciones_vehiculo(p, l, v) + (menus_taller.opciones_pie(p, l, con_vehiculo=True) if a_pie else [])
 
 
 def _desguace(p, l):

@@ -152,7 +152,15 @@ class Trabajos:
             mo = random.choice(["utilitario", "sedan", "furgoneta", "deportivo"])
             o = self.crear_vehiculo(mo, x, y, d, "aparcado", None, "grua")
             o.cerrado = True
-            t.update(fase="recoger", lugar=l, objetivo=o, limite=None, texto=tr('Grúa: retira el {nombre} mal aparcado junto a {nombre2}.').format(nombre=(o.nombre), nombre2=(l.nombre)))
+            from . import menus_taller, talleres
+            averias = [a for a in talleres.AVERIAS if a["clase"] in ("pequena", "grande")]
+            if menus_taller.grua_averias(self) and averias and random.random() * 100 < talleres.AJ("grua_averia_pct"):
+                a = random.choice(averias)                       # un coche averiado en la carretera (issue 72): arreglarlo allí o remolcarlo
+                t.update(fase="averia", lugar=l, objetivo=o, limite=None, averia=a["id"], modelo=o.nombre.lower(), abierto=False,
+                         conductor=random.choice(talleres.AJ.lista("conductores") or [tr("El conductor")]),
+                         texto=tr('Grúa: hay un {nombre} averiado junto a {nombre2}. Ve, párate a su lado y mira qué tiene.').format(nombre=(o.nombre), nombre2=(l.nombre)))
+            else:
+                t.update(fase="recoger", lugar=l, objetivo=o, limite=None, texto=tr('Grúa: retira el {nombre} mal aparcado junto a {nombre2}.').format(nombre=(o.nombre), nombre2=(l.nombre)))
             self.gps_a_lugar(l, auto=True, callar=True)
         elif tipo == "paqueteria":
             l = self._destino_azar(120, 500)
@@ -355,7 +363,19 @@ class Trabajos:
                 self._servicio_nuevo()
         elif tipo == "grua":
             l = t["lugar"]
-            if t["fase"] == "recoger" and self._parado_en(l, 16):
+            if t["fase"] == "averia":                            # el coche averiado de la carretera (menus_taller.py, issue 72)
+                if self._parado_en(l, 16):
+                    if not t.get("abierto") and self.app.pila and self.app.pila[-1] is self:
+                        t["abierto"] = True
+                        from . import menus_taller
+                        menus_taller.menu_auxilio(self, t)
+                else:
+                    t["abierto"] = False
+            elif t["fase"] == "remolcar":
+                if self._parado_en(l):
+                    from . import menus_taller
+                    menus_taller.remolque_entregado(self, t)
+            elif t["fase"] == "recoger" and self._parado_en(l, 16):
                 o = t.get("objetivo")
                 if o is not None and not o.muerto:
                     self.quitar_vehiculo(o)

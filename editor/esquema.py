@@ -1601,6 +1601,8 @@ from . import esquema_museos       # noqa: E402  (los museos y el cementerio, 1.
 esquema_museos.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_justicia     # noqa: E402  (el juicio y la cárcel, 1.8.1: números y frases, cargos, abogados, jueces, juzgados, presos, bandas, fugas y familias)
 esquema_justicia.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_talleres     # noqa: E402  (el oficio de mecánico y tu taller, issue 72: números y frases, talleres, averías, herramientas, piezas, clientes, máquinas y tareas)
+esquema_talleres.aplicar(ESQUEMAS, SECCIONES)
 
 # Pestañas del formulario de lugar: así cada página tiene pocas letras de acceso y ninguna se repite.
 for _cp in ESQUEMAS["lugar"]["campos"]:

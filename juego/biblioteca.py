@@ -105,8 +105,16 @@ def saber(p, que):
 
 
 def factor_taller(p):
-    """Lo que te cobran en el taller: con saber de mecánica, menos."""
-    return 1.0 - saber(p, "mecanica") / 100.0 * AJ("mecanica_descuento") / 100.0
+    """Lo que te cobran en el taller: con saber de mecánica, menos. Desde la issue 72 también cuenta la mano que da trabajar
+    de mecánico (talleres.py), aunque la biblioteca esté apagada."""
+    mecanica = saber(p, "mecanica")
+    try:
+        from . import talleres
+        if talleres.activo(p):
+            mecanica = p.tal_mecanica()
+    except (AttributeError, KeyError):
+        pass
+    return 1.0 - min(100.0, mecanica) / 100.0 * AJ("mecanica_descuento") / 100.0
 
 
 def extra_botiquin(p):

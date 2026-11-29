@@ -80,6 +80,8 @@ LOGROS = [
      and {x["id"] for x in __import__("juego.museos", fromlist=["x"]).PIEZAS if not x["decision"]} <= set((p.j.museo or {}).get("oidas", []))),
     ("reinsercion", tr("Segunda oportunidad"), tr("Cumple una condena en Monteferro y sal con el certificado del taller."),
      lambda p: bool((p.j.justicia or {}).get("certificado")) and int((p.j.justicia or {}).get("salida", -999)) > 0),
+    ("mecanico", tr("Manos de mecánic[o|a]"), tr("Arregla veinte coches bien arreglados en un taller y restaura un coche del desguace."),
+     lambda p: p.j.stats.get("coches_reparados", 0) >= 20 and p.j.stats.get("coches_restaurados", 0) >= 1),
     ("parroquia", tr("Parroquian[o|a]"), tr("Oye diez misas enteras y acompaña una procesión."), lambda p: p.j.stats.get("misas", 0) >= 10 and p.j.stats.get("procesiones", 0) >= 1),
     ("de_sol_a_sol", tr("De sol a sol"), tr("Cumple un turno entero en la mina, un jornal en el campo, vende una cosecha de tu parcela y haz una travesía de marinero o de patrón."),
      lambda p: p.j.stats.get("mina_turnos", 0) >= 1 and p.j.stats.get("jornales_campo", 0) >= 1 and p.j.stats.get("cosecha_vendida", 0) > 0
