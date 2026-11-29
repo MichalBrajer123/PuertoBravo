@@ -581,6 +581,8 @@ class Honrado:
 
     def hon_firma_motivo(self, c):
         j, h = self.j, self.hon()
+        if c.get("sin_servidor") and self.en_servidor:          # los museos (museos.py): solo sin conexión
+            return tr("En un servidor en línea no hay este empleo: es para jugar sin conexión.")
         if self.hon_bloqueo("contrato"):
             return self.hon_bloqueo("contrato")
         if j.contrato:

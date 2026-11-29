@@ -71,6 +71,9 @@ LOGROS = [
     ("pecios", tr("Buzo de los pecios"), tr("Saca todo lo que guardan los pecios del fondo del mar."),
      lambda p: bool(__import__("juego.pecios", fromlist=["x"]).PECIOS) and all(pe["id"] + ":" + c["id"] in p.j.pecios for pe in __import__("juego.pecios", fromlist=["x"]).PECIOS for c in pe["cosas"])),
     ("agua_limpia", tr("[Guardián|Guardiana] del agua"), tr("Saca cien kilos de basura del mar, de los ríos y de los lagos."), lambda p: p.j.stats.get("basura_kilos", 0) >= 100),
+    ("museos", tr("Amig[o|a] de los museos"), tr("Escucha todas las piezas de los dos museos y lleva flores a la tumba de tu padre."),
+     lambda p: bool(__import__("juego.museos", fromlist=["x"]).PIEZAS) and p.j.stats.get("flores_tumba", 0) >= 1
+     and {x["id"] for x in __import__("juego.museos", fromlist=["x"]).PIEZAS if not x["decision"]} <= set((p.j.museo or {}).get("oidas", []))),
     ("parroquia", tr("Parroquian[o|a]"), tr("Oye diez misas enteras y acompaña una procesión."), lambda p: p.j.stats.get("misas", 0) >= 10 and p.j.stats.get("procesiones", 0) >= 1),
 ]
 

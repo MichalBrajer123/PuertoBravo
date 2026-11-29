@@ -1590,6 +1590,8 @@ from . import esquema_defensa      # noqa: E402  (el gas pimienta: números y fr
 esquema_defensa.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_iglesias     # noqa: E402  (la vida en las iglesias, 1.8.1: números y frases, iglesias, sermones, pecados, penitencias y la congregación)
 esquema_iglesias.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_museos       # noqa: E402  (los museos y el cementerio, 1.8.1: números y frases, museos, salas, piezas, grupos, exposiciones, compras y recuerdos del padre)
+esquema_museos.aplicar(ESQUEMAS, SECCIONES)
 
 # Pestañas del formulario de lugar: así cada página tiene pocas letras de acceso y ninguna se repite.
 for _cp in ESQUEMAS["lugar"]["campos"]:

@@ -255,7 +255,8 @@ class Catalogo:
                  "fantasia": ("fantasias", b.get("fantasias", [])),
                  "arquetipo_sustancia": ("arquetipos_sustancias", b.get("arquetipos_sustancias", [])),
                  "juego_ocio": ("juegos_ocio", b.get("juegos_ocio", [])), "presa_caza": ("presas_caza", b.get("presas_caza", [])),
-                 "licencia_ocio": ("licencias_ocio", b.get("licencias_ocio", [])), "iglesia": ("iglesias", b.get("iglesias", []))}
+                 "licencia_ocio": ("licencias_ocio", b.get("licencias_ocio", [])), "iglesia": ("iglesias", b.get("iglesias", [])),
+                 "museo": ("museos", b.get("museos", [])), "sala_museo": ("salas_museo", b.get("salas_museo", [])), "pieza_museo": ("piezas_museo", b.get("piezas_museo", []))}
         if ref in tabla:
             clave, lista = tabla[ref]
             campo = "titulo" if ref == "mision" else "cura" if ref == "iglesia" else "nombre"

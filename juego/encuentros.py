@@ -298,12 +298,18 @@ def sitios_de(act):
     return list(act.get("lugares") or _SITIOS.get(act["id"], []))
 
 
+def sirve(lugar, act):
+    """¿Se hace este plan en este lugar? Por su tipo (cine, bar...) o porque el plan nombra ese lugar concreto (un museo)."""
+    tipos = sitios_de(act)
+    return lugar is not None and (lugar.tipo in tipos or lugar.id in tipos)
+
+
 def sitio_para(p, act, cerca_de):
     """El sitio más cercano a `cerca_de` (un lugar) que sirve para el plan, en su misma localidad; para un paseo, el propio lugar."""
     tipos = sitios_de(act)
     if not tipos or cerca_de is None:
         return cerca_de
-    cand = [l for l in p.lugares.values() if l.tipo in tipos and l.mapa == cerca_de.mapa and l.id != cerca_de.id] or         [l for l in p.lugares.values() if l.tipo in tipos and l.mapa == cerca_de.mapa]      # mejor otro sitio que donde trabaja
+    cand = [l for l in p.lugares.values() if sirve(l, act) and l.mapa == cerca_de.mapa and l.id != cerca_de.id] or         [l for l in p.lugares.values() if sirve(l, act) and l.mapa == cerca_de.mapa] or         [l for l in p.lugares.values() if l.id in tipos]          # un sitio concreto (un museo) que en esa localidad no hay: el de otra
     if not cand:
         return cerca_de
     return min(cand, key=lambda l: math.hypot(l.x - cerca_de.x, l.y - cerca_de.y))
@@ -345,6 +351,12 @@ def iniciar_cita(p, pers, act, lugar=None, al_confirmar=None):
     vivir_cita. Con ella, primero eliges qué hacer y luego cómo pagáis; lo que pasa se aplica al pagar.
     Un plan que es un juego del tiempo libre (su campo «ocio», como los bolos, 1.8.0) se juega primero, contra quien
     tienes la cita, y después la cita sigue como siempre."""
+    if lugar is not None:                                        # en un museo, la cita es la visita juntos (museos.py)
+        from . import museos
+        if museos.es_museo(p, lugar):
+            from . import menus_museo
+            if menus_museo.cita(p, pers, act, lugar, al_confirmar):
+                return True
     if act.get("ocio"):
         from . import ocio
         extra = {"al_confirmar": al_confirmar} if al_confirmar else {}

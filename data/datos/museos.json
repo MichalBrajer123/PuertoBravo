@@ -1,0 +1,872 @@
+{
+  "nota": "Los museos y el cementerio (1.8.1): el Museo del Mar y el Museo de la Ciencia, con sus salas, sus piezas y su audioguía, el planetario, el oficio de conservador (grupos, exposiciones, lo que compra el museo) y la tumba del padre de Dani con sus recuerdos. Cada museo y el cementerio son lugares que ya están en un mapa. Los mods suman o sustituyen por id. Cada recuerdo puede llevar en «voz» el nombre base de sus grabaciones: voz_1, voz_2... en data/voces.",
+  "vida_museos": [
+    {
+      "id": "general",
+      "entrada": 6,
+      "abre": 10,
+      "cierra": 20,
+      "seg_corto": 3,
+      "seg_medio": 6,
+      "seg_largo": 9,
+      "visita_horas": 1.5,
+      "visita_animo": 5,
+      "planetario_precio": 4,
+      "planetario_horas": 0.75,
+      "planetario_animo": 6,
+      "cita_afinidad": 4,
+      "turno_horas": 3,
+      "propina_max": 4,
+      "fama_inicial": 50,
+      "fama_visita": 1,
+      "fama_expo": 6,
+      "humedad_min": 45,
+      "humedad_max": 60,
+      "temp_min": 18,
+      "temp_max": 22,
+      "expo_dias_min": 2,
+      "expo_dias_max": 7,
+      "expo_publico": 60,
+      "expo_prima": 150,
+      "tasar_falso_pct": 40,
+      "tasar_engano_pct": 20,
+      "donar_prestigio": 3,
+      "ladron_pct": 40,
+      "guardia_dano": 20,
+      "guardia_desde": 22,
+      "guardia_hasta": 6,
+      "golpe_fama": 25,
+      "golpe_parte": 40,
+      "golpe_pillado_pct": 35,
+      "golpe_puntos": 4,
+      "frases_entrar": [
+        "Cruzas la puerta de {museo}. Dentro, el aire fresco de las salas, pasos que suenan lejos y alguien que habla bajito."
+      ],
+      "frases_cerrado": [
+        "{museo} está cerrado a estas horas. Abre a las {abre}."
+      ],
+      "frases_descanso": [
+        "Hoy, {dia}, {museo} cierra por descanso."
+      ],
+      "frases_audioguia": [
+        "Te dan una audioguía y unos auriculares. Una voz amable te da la bienvenida a {museo}."
+      ],
+      "frases_fin_visita": [
+        "Devuelves la audioguía en la entrada. Sales con la cabeza llena de historias."
+      ],
+      "frases_pista": [
+        "Apuntas en el móvil lo que acabas de oír: puede ser una pista del tesoro del Tuerto."
+      ],
+      "frases_pistas_todas": [
+        "Con las pistas del Tuerto juntas, todo apunta a la Cala del Tuerto, en Isla Tortuga. Allí, con el detector de metales."
+      ],
+      "frases_tesoro": [
+        "Dos palmos bajo la arena, junto a un pozo seco, el detector se vuelve loco: ¡el sextante del pirata Tuerto! Al museo le encantaría tenerlo."
+      ],
+      "frases_planetario": [
+        "Se apagan las luces de la cúpula. Te recuestas en la butaca y la voz del planetario empieza a hablar."
+      ],
+      "frases_planetario_fin": [
+        "Se encienden las luces poco a poco. La gente aplaude sin saber muy bien a quién."
+      ],
+      "frases_cita": [
+        "{n} se para delante de {pieza} y te dice al oído: «Esto me lo imaginaba más grande».",
+        "{n} se ríe bajito y te coge la mano en la sala más oscura.",
+        "{n} lee la cartela de {pieza} en voz alta, con voz de locutor, y os entra la risa."
+      ],
+      "frases_grupo_fin": [
+        "El grupo se despide en la puerta. Nota de la visita: {nota} de cien."
+      ],
+      "frases_propinas": [
+        "Algunos te dejan propina al salir: {euros} euros."
+      ],
+      "frases_respuesta_bien": [
+        "Respondes con seguridad y el grupo asiente."
+      ],
+      "frases_respuesta_mal": [
+        "Alguien del grupo frunce el ceño: eso no era así."
+      ],
+      "frases_respuesta_consulta": [
+        "«Buena pregunta: lo consulto y os lo digo a la salida». Queda bien, aunque no tanto como saberlo."
+      ],
+      "frases_pieza_llega": [
+        "Llega una caja del almacén con {pieza}. Hay que ver cómo viene y darle su sitio."
+      ],
+      "frases_clima": [
+        "El higrómetro de {sala} marca {humedad} por ciento de humedad y {temp} grados."
+      ],
+      "frases_dano": [
+        "La vitrina de {sala} tiene una grieta en una esquina.",
+        "Una pieza de {sala} tiene una mancha de óxido que ayer no estaba.",
+        "Hay una gotera encima de una vitrina de {sala}."
+      ],
+      "frases_turno_fin": [
+        "Terminas el turno. Tu jefe lo revisará: {nota} de cien."
+      ],
+      "frases_guardia": [
+        "Cierras la puerta por dentro. El museo a oscuras es otro: cada crujido parece un paso."
+      ],
+      "frases_ruido": [
+        "Un ruido en {sala}: algo de metal, y un cristal que vibra."
+      ],
+      "frases_guardia_tranquila": [
+        "La noche pasa sin más ruido que el de tus pasos y el zumbido de las vitrinas."
+      ],
+      "frases_policia": [
+        "Llegan dos patrullas en tres minutos. Sacan a un hombre de {sala} con las manos a la espalda."
+      ],
+      "frases_ladron_huye": [
+        "Enciendes la linterna y gritas. Una sombra sale corriendo por la ventana del patio y se deja la bolsa."
+      ],
+      "frases_ladron_golpea": [
+        "La sombra se te echa encima, te empuja contra una vitrina y huye con {pieza}."
+      ],
+      "frases_ladron_roba": [
+        "Por la mañana falta {pieza}. La ventana del patio está forzada."
+      ],
+      "frases_expo_fijada": [
+        "La exposición «{titulo}» se inaugura el {dia}. Las piezas ya van camino de sus vitrinas."
+      ],
+      "frases_expo_inaugura": [
+        "{director} corta la cinta. Han venido {gente} personas a la inauguración de «{titulo}»."
+      ],
+      "frases_expo_buena": [
+        "«{titulo}» es un éxito: sale en el periódico y el museo gana fama. Tu prima: {euros} euros."
+      ],
+      "frases_expo_mala": [
+        "«{titulo}» pasa sin pena ni gloria: pocas visitas y alguna crítica."
+      ],
+      "vendedores": [
+        "Un pescador jubilado",
+        "Una chica con una mochila de buceo",
+        "Un anticuario de San Lucero",
+        "Un señor de gafas oscuras que no dice su nombre"
+      ],
+      "frases_vendedor": [
+        "{vendedor} deja sobre la mesa {objeto} y pide {euros} euros por él."
+      ],
+      "pistas_autentico": [
+        "Pesa lo que tiene que pesar: el metal es macizo.",
+        "La pátina es irregular, de muchos años de mar.",
+        "Las marcas del taller son de la época, gastadas por el uso."
+      ],
+      "pistas_falso": [
+        "Pesa poco para lo que dice ser: por dentro está hueco.",
+        "La pátina es igual por todas partes, como si la hubieran pintado.",
+        "Las marcas están demasiado nítidas, sin ningún desgaste."
+      ],
+      "frases_tasar_bien": [
+        "El laboratorio te da la razón. Tu jefe toma nota."
+      ],
+      "frases_tasar_mal": [
+        "El laboratorio dice lo contrario. Tu jefe no está nada contento."
+      ],
+      "frases_donas": [
+        "Entregas {objeto} al museo. Irá a {sala}, con una cartela que lleva tu nombre."
+      ],
+      "frases_vendes": [
+        "El museo te compra {objeto} por {euros} euros. Irá a {sala}."
+      ],
+      "frases_tasador": [
+        "En el patio te espera el Tasador, un hombre de voz suave que compra lo que no se puede vender: «Usted conoce las alarmas. Yo conozco a los compradores»."
+      ],
+      "frases_golpe_noche": [
+        "Las tres de la madrugada. El museo está a oscuras y el coche del Tasador espera con el motor apagado."
+      ],
+      "frases_golpe_bien": [
+        "{pieza} sale por la puerta del patio envuelta en una manta. Tu parte: {euros} euros, en billetes que no puedes justificar."
+      ],
+      "frases_golpe_alarma": [
+        "¡Salta la alarma! Alguien no ha hecho bien su parte. El Tasador arranca sin esperar a nadie."
+      ],
+      "frases_golpe_pillado": [
+        "La policía repasa quién tenía las llaves y los códigos. Las preguntas acaban en ti."
+      ],
+      "frases_golpe_limpio": [
+        "La policía habla de profesionales. Nadie mira hacia ti, de momento."
+      ]
+    }
+  ],
+  "cementerio": [
+    {
+      "id": "general",
+      "abre": 8,
+      "cierra": 20,
+      "flores_precio": 8,
+      "flores_animo": 6,
+      "tumba_animo": 4,
+      "tumba_horas": 0.5,
+      "banco_animo": 3,
+      "padre": [
+        "Ramón {apellido}"
+      ],
+      "frases_entrar": [
+        "Cruzas la verja del Cementerio de la Alameda. Cipreses, grava bajo los pies y un silencio que se oye."
+      ],
+      "frases_cerrado": [
+        "El Cementerio de la Alameda está cerrado. Abre a las {abre}."
+      ],
+      "frases_tumba": [
+        "Llegas a la tumba de tu padre. En la lápida: {padre}, taxista. «Treinta años llevando a esta ciudad a casa»."
+      ],
+      "frases_flores": [
+        "Compras unas flores en el puesto de la puerta y se las dejas en el jarrón de la lápida."
+      ],
+      "frases_limpiar": [
+        "Quitas las hojas secas y pasas un trapo por la lápida hasta que se lee bien su nombre."
+      ],
+      "frases_hablar": [
+        "Le cuentas cómo te va. El viento mueve los cipreses, y es casi una respuesta.",
+        "Le hablas bajito, como cuando ibas delante en el taxi. Nadie te mete prisa."
+      ],
+      "frases_hablar_final": [
+        "Le cuentas que Belmonte ya no manda en Puerto Bravo y que la ciudad vuelve a ser de su gente. Te parece oírle reír."
+      ],
+      "frases_recuerdo_nuevo": [
+        "Hoy, delante de su tumba, te viene a la cabeza algo de tu padre que tenías olvidado."
+      ],
+      "frases_sin_recuerdo": [
+        "Hoy no te viene ningún recuerdo nuevo. Ya vendrán, cuando la vida te los traiga."
+      ],
+      "frases_banco": [
+        "Te sientas en el banco de piedra junto a los cipreses. Pasa un rato y te sientes más tranquil[o|a]."
+      ]
+    }
+  ],
+  "museos": [
+    {
+      "id": "mar",
+      "lugar": "museo",
+      "nombre": "el Museo del Mar",
+      "director": "doña Pilar Arriaga",
+      "abre": 10,
+      "cierra": 20,
+      "descanso": "lunes",
+      "entrada": 6,
+      "bienvenida": "Pulsa Intro para pasar de sala. En cada una, elige qué pieza quieres escuchar.",
+      "golpe_pieza": "astrolabio",
+      "golpe_valor": 30000
+    },
+    {
+      "id": "ciencia",
+      "lugar": "sl_museo",
+      "nombre": "el Museo de la Ciencia",
+      "director": "don Ernesto Valcárcel",
+      "abre": 10,
+      "cierra": 20,
+      "descanso": "lunes",
+      "entrada": 8,
+      "bienvenida": "Aquí casi todo se puede tocar y escuchar. Pulsa Intro para pasar de sala.",
+      "golpe_pieza": "meteorito",
+      "golpe_valor": 18000,
+      "planetario": [
+        "12:00",
+        "17:00",
+        "19:00"
+      ],
+      "planetario_partes": [
+        "Sobre la cúpula aparece el cielo de esta noche sin farolas: miles de estrellas que nunca se ven desde la ciudad, y una música grave que lo llena todo.",
+        "La voz busca la Osa Mayor y, siguiendo sus dos últimas estrellas, la Polar: la que usaban los marineros, y el Tuerto, para volver a casa.",
+        "El cielo gira deprisa y pasan las estaciones en un minuto. Orión sale por el este con su cinturón de tres estrellas.",
+        "Al final, la Vía Láctea cruza la cúpula de lado a lado, con un murmullo grave que alguien de la fila de atrás confunde con su estómago."
+      ]
+    }
+  ],
+  "salas_museo": [
+    {
+      "id": "mar_ballena",
+      "museo": "mar",
+      "nombre": "la sala de la ballena",
+      "sonido": "ballena_canto",
+      "intro": "Una sala alta como una iglesia. Del techo cuelga el esqueleto de una ballena de diecinueve metros."
+    },
+    {
+      "id": "mar_barcos",
+      "museo": "mar",
+      "nombre": "la sala de las maquetas",
+      "sonido": "",
+      "intro": "Vitrinas con barcos en miniatura, de la barca de remos al trasatlántico, y el crujido de la tarima."
+    },
+    {
+      "id": "mar_tuerto",
+      "museo": "mar",
+      "nombre": "la sala del pirata Tuerto",
+      "sonido": "",
+      "intro": "Una sala en penumbra, con olor a madera vieja: la historia del pirata más famoso del Mar de Poniente."
+    },
+    {
+      "id": "mar_fondo",
+      "museo": "mar",
+      "nombre": "la sala de los pecios",
+      "sonido": "bajo_agua",
+      "intro": "Lo que el mar devuelve: piezas sacadas de los barcos hundidos de la costa. Aquí van también las que donan los buceadores."
+    },
+    {
+      "id": "cie_pendulo",
+      "museo": "ciencia",
+      "nombre": "el vestíbulo del péndulo",
+      "sonido": "pendulo",
+      "intro": "Un péndulo de treinta metros cuelga de la cúpula y va tirando, uno a uno, los bolos de un círculo."
+    },
+    {
+      "id": "cie_sonido",
+      "museo": "ciencia",
+      "nombre": "la sala del sonido",
+      "sonido": "",
+      "intro": "Una sala para escuchar: tubos que cantan, un plato que repite tu voz y una cámara sin eco."
+    },
+    {
+      "id": "cie_bahia",
+      "museo": "ciencia",
+      "nombre": "la sala de la vida en la bahía",
+      "sonido": "ballena_canto",
+      "intro": "Peces, aves y ballenas del Mar de Poniente, con lo que se oye bajo el agua."
+    }
+  ],
+  "piezas_museo": [
+    {
+      "id": "esqueleto_ballena",
+      "sala": "mar_ballena",
+      "nombre": "El esqueleto de la ballena",
+      "texto": "Es una ballena de aleta que varó en la Playa Dorada en 1931. Los pescadores tardaron una semana en sacarla del agua, y los huesos, diez años en llegar aquí.",
+      "pregunta": "¿De dónde salió la ballena?",
+      "respuesta": "Varó en la Playa Dorada en 1931."
+    },
+    {
+      "id": "canto_ballena",
+      "sala": "mar_ballena",
+      "nombre": "El canto grabado",
+      "texto": "Suena el canto de una ballena grabado frente a Isla Tortuga. Bajo el agua viaja cientos de kilómetros.",
+      "pregunta": "¿Dónde se grabó el canto?",
+      "respuesta": "Frente a Isla Tortuga.",
+      "sonido": "ballena_canto"
+    },
+    {
+      "id": "arpon",
+      "sala": "mar_ballena",
+      "nombre": "El arpón de los balleneros",
+      "texto": "Un arpón de hierro de cuando en esta costa se cazaban ballenas. Se dejó de hacer en los años sesenta, y nadie lo echa de menos.",
+      "pregunta": "¿Todavía se cazan ballenas aquí?",
+      "respuesta": "No: se dejó en los años sesenta."
+    },
+    {
+      "id": "maqueta_santa_clara",
+      "sala": "mar_barcos",
+      "nombre": "La maqueta del Santa Clara",
+      "texto": "El mercante que se hundió hace cien años al sur del puerto. Sus restos siguen ahí abajo, y los buceadores aún sacan cosas.",
+      "pregunta": "¿El Santa Clara existe de verdad?",
+      "respuesta": "Sí: está hundido al sur del puerto."
+    },
+    {
+      "id": "falucho",
+      "sala": "mar_barcos",
+      "nombre": "El falucho de la cofradía",
+      "texto": "La barca de vela latina con la que pescaban los abuelos de Cala Brava, hecha a mano por un carpintero de ribera.",
+      "pregunta": "¿Quién hizo la barca?",
+      "respuesta": "Un carpintero de ribera, a mano."
+    },
+    {
+      "id": "lente_faro",
+      "sala": "mar_barcos",
+      "nombre": "La lente del faro viejo",
+      "texto": "Una lente de cristal tallado, más alta que una persona. Su luz se veía a cuarenta kilómetros.",
+      "pregunta": "¿Hasta dónde se veía su luz?",
+      "respuesta": "A unos cuarenta kilómetros.",
+      "delicada": true
+    },
+    {
+      "id": "bitacora_tuerto",
+      "sala": "mar_tuerto",
+      "nombre": "El cuaderno de bitácora del Tuerto",
+      "texto": "Las páginas que se salvaron del diario del pirata. En la última escribió: «Lo que no cupo en la cueva lo dejé en la cala, a la sombra de las tres palmas».",
+      "pregunta": "¿Qué escribió en la última página?",
+      "respuesta": "Que lo que no cupo en la cueva lo dejó en la cala.",
+      "pista": "Lo que no cupo en la cueva, en la cala, a la sombra de las tres palmas.",
+      "delicada": true
+    },
+    {
+      "id": "carta_tuerto",
+      "sala": "mar_tuerto",
+      "nombre": "La carta náutica del Tuerto",
+      "texto": "Una carta de la costa dibujada por el propio pirata. Isla Tortuga tiene una cruz en la cala del sur, junto al muelle, y no en la cueva.",
+      "pregunta": "¿Dónde está la cruz de la carta?",
+      "respuesta": "En la cala del sur de Isla Tortuga, junto al muelle.",
+      "pista": "La cruz está en la cala del sur de Isla Tortuga, junto al muelle.",
+      "delicada": true
+    },
+    {
+      "id": "copla_tuerto",
+      "sala": "mar_tuerto",
+      "nombre": "La copla del Tuerto",
+      "texto": "Una copla que cantaban los marineros, grabada a un viejo de Cala Brava: «Tres palmas, un pozo seco, y el oro, dos palmos bajo la arena».",
+      "pregunta": "¿Qué dice la copla?",
+      "respuesta": "Tres palmas, un pozo seco y el oro bajo la arena.",
+      "pista": "Dos palmos bajo la arena, junto a un pozo seco: hace falta un detector de metales."
+    },
+    {
+      "id": "grabado_tuerto",
+      "sala": "mar_tuerto",
+      "nombre": "El grabado del pirata",
+      "texto": "Un grabado de la época: el Tuerto, con su parche en el ojo derecho y un loro que, dicen, le sobrevivió veinte años.",
+      "pregunta": "¿Qué ojo le faltaba al Tuerto?",
+      "respuesta": "El derecho: llevaba el parche en el ojo derecho."
+    },
+    {
+      "id": "cofre_tuerto",
+      "sala": "mar_tuerto",
+      "nombre": "El cofre del Tuerto",
+      "texto": "El cofre que se sacó de la Cueva del Tuerto, con sus doblones. Lo donó al museo Dani Roca, y su nombre está en esta placa.",
+      "pregunta": "¿Quién donó el cofre?",
+      "respuesta": "Dani Roca, que lo sacó de la cueva.",
+      "decision": "tesoro=2"
+    },
+    {
+      "id": "anforas",
+      "sala": "mar_fondo",
+      "nombre": "Las ánforas romanas",
+      "texto": "Tres ánforas que un pescador sacó en sus redes en 1978. Llevaban aceite hace dos mil años.",
+      "pregunta": "¿Qué llevaban las ánforas?",
+      "respuesta": "Aceite, hace dos mil años."
+    },
+    {
+      "id": "casco_buzo",
+      "sala": "mar_fondo",
+      "nombre": "El casco de buzo",
+      "texto": "Un casco de cobre con tres ventanillas, de cuando se bajaba al fondo con una manguera de aire desde la barca.",
+      "pregunta": "¿Cómo respiraba el buzo?",
+      "respuesta": "Con una manguera de aire desde la barca."
+    },
+    {
+      "id": "astrolabio",
+      "sala": "mar_fondo",
+      "nombre": "El astrolabio de oro",
+      "texto": "La joya del museo: un astrolabio de oro y bronce sacado del galeón del arrecife. Vale más que todo el edificio.",
+      "pregunta": "¿De dónde salió el astrolabio?",
+      "respuesta": "Del galeón hundido en el Arrecife de las Sirenas.",
+      "delicada": true
+    },
+    {
+      "id": "pendulo",
+      "sala": "cie_pendulo",
+      "nombre": "El péndulo de Foucault",
+      "texto": "La Tierra gira debajo del péndulo, y el péndulo no: por eso va tirando los bolos, uno a uno, a lo largo del día.",
+      "pregunta": "¿Por qué caen los bolos?",
+      "respuesta": "Porque la Tierra gira debajo del péndulo.",
+      "sonido": "pendulo"
+    },
+    {
+      "id": "meteorito",
+      "sala": "cie_pendulo",
+      "nombre": "El meteorito de Villaseca",
+      "texto": "Una piedra negra de hierro que cayó en un olivar de Villaseca en 1952. Se puede tocar: siempre está fría.",
+      "pregunta": "¿Dónde cayó el meteorito?",
+      "respuesta": "En un olivar de Villaseca, en 1952."
+    },
+    {
+      "id": "reloj_atomico",
+      "sala": "cie_pendulo",
+      "nombre": "El reloj del museo",
+      "texto": "Un reloj que no se atrasa ni un segundo en cien mil años. Lo pone en hora una señal de radio.",
+      "pregunta": "¿Cuánto se atrasa el reloj?",
+      "respuesta": "Ni un segundo en cien mil años."
+    },
+    {
+      "id": "tubos",
+      "sala": "cie_sonido",
+      "nombre": "Los tubos que cantan",
+      "texto": "Tubos de distinto largo: cuanto más largo, más grave. Al soplar, suenan como el órgano de una iglesia.",
+      "pregunta": "¿Qué tubo suena más grave?",
+      "respuesta": "El más largo.",
+      "sonido": "organo"
+    },
+    {
+      "id": "camara_sin_eco",
+      "sala": "cie_sonido",
+      "nombre": "La cámara sin eco",
+      "texto": "Una habitación forrada de cuñas de espuma donde no rebota nada. Dentro solo oyes tu corazón.",
+      "pregunta": "¿Qué se oye en la cámara sin eco?",
+      "respuesta": "Casi nada: solo tu propio cuerpo."
+    },
+    {
+      "id": "murcielago",
+      "sala": "cie_sonido",
+      "nombre": "El murciélago y su eco",
+      "texto": "Los murciélagos ven con el oído: gritan y escuchan el eco. Como tú, cuando oyes la pared antes de tocarla.",
+      "pregunta": "¿Cómo se orientan los murciélagos?",
+      "respuesta": "Por el eco de sus propios gritos."
+    },
+    {
+      "id": "delfines",
+      "sala": "cie_bahia",
+      "nombre": "Los delfines de la bahía",
+      "texto": "En la bahía vive una familia de delfines mulares. Se llaman entre ellos con silbidos, cada uno con el suyo.",
+      "pregunta": "¿Cómo se llaman los delfines entre ellos?",
+      "respuesta": "Con un silbido propio, como un nombre."
+    },
+    {
+      "id": "ruta_ballenas",
+      "sala": "cie_bahia",
+      "nombre": "La ruta de las ballenas",
+      "texto": "Cada primavera pasan frente a Puerto Bravo las ballenas de aleta, camino del norte. Desde el faro se oyen los soplidos.",
+      "pregunta": "¿Cuándo pasan las ballenas?",
+      "respuesta": "Cada primavera, camino del norte.",
+      "sonido": "ballena_canto"
+    },
+    {
+      "id": "gaviota",
+      "sala": "cie_bahia",
+      "nombre": "La gaviota de Audouin",
+      "texto": "Una gaviota que solo cría en unas pocas islas del mundo, y una de ellas es Isla Tortuga.",
+      "pregunta": "¿Dónde cría esta gaviota?",
+      "respuesta": "En pocas islas, y una es Isla Tortuga."
+    }
+  ],
+  "grupos_museo": [
+    {
+      "id": "escolares",
+      "nombre": "una clase de quinto de primaria",
+      "publico": "escolares",
+      "n_min": 18,
+      "n_max": 26,
+      "propina": 0,
+      "exigencia": 40,
+      "llega": "Llega una clase de quinto con su maestra. Veinticinco niños y un silencio que dura diez segundos.",
+      "corrige": "La maestra lo corrige con una sonrisa: «{respuesta}»."
+    },
+    {
+      "id": "turistas",
+      "nombre": "un grupo de turistas",
+      "publico": "turistas",
+      "n_min": 10,
+      "n_max": 20,
+      "propina": 4,
+      "exigencia": 50,
+      "llega": "Llega un grupo de turistas con sombreros iguales. El guía del autobús te pasa el testigo y se va a por un café.",
+      "corrige": ""
+    },
+    {
+      "id": "jubilados",
+      "nombre": "los jubilados del hogar de la Alameda",
+      "publico": "vecinos",
+      "n_min": 8,
+      "n_max": 14,
+      "propina": 2,
+      "exigencia": 80,
+      "llega": "Llegan los jubilados del hogar de la Alameda. Uno de ellos, don Fermín, fue farero cuarenta años, y se nota que sabe más que tú.",
+      "corrige": "Don Fermín carraspea: «Eso no es así. {respuesta}»."
+    }
+  ],
+  "exposiciones_museo": [
+    {
+      "id": "expo_tuerto",
+      "museo": "mar",
+      "titulo": "El Tuerto: leyenda y verdad",
+      "publico": "turistas",
+      "piezas": [
+        "bitacora_tuerto",
+        "carta_tuerto",
+        "copla_tuerto",
+        "grabado_tuerto",
+        "cofre_tuerto"
+      ],
+      "desc": "El pirata del Mar de Poniente, entre lo que se cuenta y lo que se sabe. Gusta a los turistas."
+    },
+    {
+      "id": "expo_ballenas",
+      "museo": "mar",
+      "titulo": "Las ballenas de la bahía",
+      "publico": "escolares",
+      "piezas": [
+        "esqueleto_ballena",
+        "canto_ballena",
+        "arpon",
+        "ruta_ballenas",
+        "delfines"
+      ],
+      "desc": "De la caza de ballenas a su canto, con piezas prestadas del Museo de la Ciencia. Ideal para los colegios."
+    },
+    {
+      "id": "expo_fondo",
+      "museo": "mar",
+      "titulo": "Lo que guarda el fondo",
+      "publico": "vecinos",
+      "fondo": true,
+      "piezas": [
+        "anforas",
+        "casco_buzo",
+        "astrolabio",
+        "maqueta_santa_clara"
+      ],
+      "desc": "Los pecios de la costa y lo que han donado los buceadores. A los vecinos les gusta ver su mar."
+    },
+    {
+      "id": "expo_cielo",
+      "museo": "ciencia",
+      "titulo": "Mirar el cielo",
+      "publico": "escolares",
+      "piezas": [
+        "meteorito",
+        "reloj_atomico",
+        "pendulo",
+        "lente_faro"
+      ],
+      "desc": "Estrellas, meteoritos, relojes y faros: cómo nos orientamos. Para los colegios."
+    },
+    {
+      "id": "expo_sonido",
+      "museo": "ciencia",
+      "titulo": "Ver con el oído",
+      "publico": "vecinos",
+      "piezas": [
+        "murcielago",
+        "camara_sin_eco",
+        "tubos",
+        "delfines",
+        "canto_ballena"
+      ],
+      "desc": "Murciélagos, delfines y ballenas: los que se orientan con el sonido. Para todo el barrio."
+    }
+  ],
+  "hallazgos_museo": [
+    {
+      "id": "campana",
+      "objeto": "campana_bronce",
+      "sala": "mar_fondo",
+      "compra": 700,
+      "prestigio": 3,
+      "cartela": "La campana del Santa Clara, que tocó a rebato la noche del naufragio."
+    },
+    {
+      "id": "caliz",
+      "objeto": "caliz_plata",
+      "sala": "mar_fondo",
+      "compra": 550,
+      "prestigio": 3,
+      "cartela": "Un cáliz de plata del galeón del arrecife, con un escudo que nadie ha sabido leer."
+    },
+    {
+      "id": "ancla",
+      "objeto": "ancla_bronce",
+      "sala": "mar_fondo",
+      "compra": 260,
+      "prestigio": 2,
+      "cartela": "Un ancla pequeña de bronce, de una chalupa del galeón."
+    },
+    {
+      "id": "doblon",
+      "objeto": "doblon",
+      "sala": "mar_tuerto",
+      "compra": 320,
+      "prestigio": 2,
+      "cartela": "Un doblón de oro de hace tres siglos, de los que pagaban a la tripulación."
+    },
+    {
+      "id": "monedas",
+      "objeto": "monedas",
+      "sala": "mar_fondo",
+      "compra": 90,
+      "prestigio": 1,
+      "cartela": "Unas monedas de plata ennegrecidas por el mar, del tiempo de los piratas."
+    },
+    {
+      "id": "brujula",
+      "objeto": "brujula",
+      "sala": "mar_barcos",
+      "compra": 180,
+      "prestigio": 2,
+      "cartela": "La brújula de latón de un pesquero hundido, que todavía señala el norte."
+    },
+    {
+      "id": "catalejo",
+      "objeto": "catalejo",
+      "sala": "mar_barcos",
+      "compra": 260,
+      "prestigio": 2,
+      "cartela": "Unos prismáticos de navegación sacados de la avioneta hundida."
+    },
+    {
+      "id": "placa",
+      "objeto": "placa_submarino",
+      "sala": "mar_fondo",
+      "compra": 450,
+      "prestigio": 3,
+      "cartela": "La placa del submarino olvidado: por fin se sabe cuál era."
+    },
+    {
+      "id": "botella",
+      "objeto": "botella_antigua",
+      "sala": "cie_bahia",
+      "compra": 90,
+      "prestigio": 1,
+      "cartela": "Una botella antigua que el mar trajo a la bahía, con un mensaje que ya no se puede leer."
+    },
+    {
+      "id": "sextante",
+      "objeto": "sextante_tuerto",
+      "sala": "mar_tuerto",
+      "compra": 2500,
+      "prestigio": 8,
+      "cartela": "El sextante del pirata Tuerto, desenterrado en la Cala del Tuerto siguiendo las pistas de este museo."
+    }
+  ],
+  "recuerdos_padre": [
+    {
+      "id": "cem_taxi",
+      "titulo": "El taxi de tu padre",
+      "requiere": [],
+      "voz": "",
+      "lineas": [
+        [
+          "Narrador",
+          "Hueles otra vez el taxi de tu padre: el ambientador de pino, el cuero de los asientos y la radio siempre puesta, bajita, con las noticias."
+        ],
+        [
+          "Tu padre",
+          "¿Sabes por qué no pongo el taxímetro hasta que el cliente se sienta? Porque el primer minuto es para saludar. Eso no se cobra."
+        ],
+        [
+          "Narrador",
+          "Tenías seis años y te dejaba ir delante en las carreras cortas, con el cinturón puesto y prohibido tocar la radio."
+        ]
+      ]
+    },
+    {
+      "id": "cem_calles",
+      "titulo": "Las calles de memoria",
+      "requiere": [
+        "m03"
+      ],
+      "voz": "",
+      "lineas": [
+        [
+          "Tu padre",
+          "Cierra los ojos. ¿Dónde estamos?"
+        ],
+        [
+          "Narrador",
+          "Jugabais a eso en los atascos. Él decía que cada calle suena distinta: la de la Sal, a cuchillos de pescadero; la Mayor, a campanas; el Paseo Marítimo, a gaviotas y a frenos."
+        ],
+        [
+          "Tu padre",
+          "Un buen taxista no necesita mirar. La ciudad te va diciendo dónde estás, si la escuchas."
+        ]
+      ]
+    },
+    {
+      "id": "cem_cartera",
+      "titulo": "La cartera olvidada",
+      "requiere": [
+        "m07"
+      ],
+      "voz": "",
+      "lineas": [
+        [
+          "Narrador",
+          "Una noche alguien se dejó una cartera en el asiento de atrás, con más dinero del que tu padre ganaba en un mes."
+        ],
+        [
+          "Tu padre",
+          "Lo que no es tuyo se devuelve, aunque nadie te vea. Sobre todo si nadie te ve."
+        ],
+        [
+          "Narrador",
+          "Cruzó la ciudad entera para devolverla y no aceptó ni las gracias. Ahora que sabes quién firmó lo de tu condena, piensas en él más que nunca."
+        ]
+      ]
+    },
+    {
+      "id": "cem_pasajero",
+      "titulo": "El pasajero del casino",
+      "requiere": [
+        "m11"
+      ],
+      "voz": "",
+      "lineas": [
+        [
+          "Narrador",
+          "Te acuerdas de una noche en la parada del casino. Dos hombres trajeados quisieron subir con un paquete y mucha prisa."
+        ],
+        [
+          "Tu padre",
+          "Lo siento, señores. Estoy fuera de servicio."
+        ],
+        [
+          "Narrador",
+          "Apagó la luz verde y se quedó allí sentado hasta que se fueron. Luego te dijo: «Hay viajes que no se cobran porque no se hacen». Entonces no sabías para quién trabajaban esos hombres. Ahora te lo imaginas."
+        ]
+      ]
+    },
+    {
+      "id": "cem_tuerto",
+      "titulo": "La leyenda del Tuerto",
+      "requiere": [
+        "x02"
+      ],
+      "voz": "",
+      "lineas": [
+        [
+          "Narrador",
+          "Los domingos de verano tu padre te llevaba al Museo del Mar, y luego a comer sardinas al puerto."
+        ],
+        [
+          "Tu padre",
+          "Dicen que el Tuerto escondió su oro en Isla Tortuga. Yo creo que lo escondió para que fuéramos a buscarlo: un tesoro es una excusa para salir de casa."
+        ],
+        [
+          "Narrador",
+          "Delante de la ballena siempre te decía lo mismo: que era el único pasajero que no le había cabido en el taxi."
+        ]
+      ]
+    },
+    {
+      "id": "cem_gaviota",
+      "titulo": "La Gaviota",
+      "requiere": [
+        "m16"
+      ],
+      "voz": "",
+      "lineas": [
+        [
+          "Narrador",
+          "Te viene a la cabeza La Gaviota, hace muchos años: tu padre en la barra, con el café de siempre, y Encarna riéndose de algo que él había dicho."
+        ],
+        [
+          "Tu padre",
+          "Si algún día me pasa algo, tú cuida de tu tía, que ella hace como que no lo necesita."
+        ],
+        [
+          "Narrador",
+          "Lo dijo de broma, entre dos sorbos. Hoy no te parece tanta broma."
+        ]
+      ]
+    },
+    {
+      "id": "cem_casa",
+      "titulo": "Todos los viajes acaban en casa",
+      "requiere": [
+        "m20"
+      ],
+      "voz": "",
+      "lineas": [
+        [
+          "Narrador",
+          "La última vez que lo recuerdas al volante, volvíais de noche por la Carretera del Norte, con las luces de Puerto Bravo delante."
+        ],
+        [
+          "Tu padre",
+          "Treinta años dando vueltas, y ¿sabes qué es lo mejor del oficio? Que todos los viajes acaban en casa."
+        ],
+        [
+          "Narrador",
+          "Belmonte ya no manda en la ciudad. Le cuentas a la lápida que por fin has vuelto a casa, y por primera vez en mucho tiempo, te lo crees."
+        ]
+      ]
+    }
+  ],
+  "cementerios": [
+    {
+      "id": "alameda",
+      "lugar": "cementerio"
+    }
+  ]
+}

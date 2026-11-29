@@ -19,7 +19,7 @@ li { margin-bottom: .3em; }
 <h2>1. Where everything is</h2>
 <ul>
 <li><code>data\sonidos</code>: all the sound effects, spread over subfolders.</li>
-<li><code>data\sonidos\por_defecto</code>: the standard sounds, one file per sound. There are 395 files. If one is missing or you delete it, the game creates it again.</li>
+<li><code>data\sonidos\por_defecto</code>: the standard sounds, one file per sound. There are 408 files. If one is missing or you delete it, the game creates it again.</li>
 <li><code>data\radio</code>: the music of the radio stations, one file per station.</li>
 <li><code>data\radio\mi_musica</code>: your own station. Copy here the songs you want.</li>
 <li><code>data\musica</code>: the ambient music, with one folder per situation and several pieces in each.</li>
@@ -55,7 +55,7 @@ li { margin-bottom: .3em; }
 <p>Every recording comes at a different volume. So that this doesn't spoil the game's balance, when it loads a sound you have changed the game brings it to the same level the original had: it measures the loudest stretch of your file, compares it with the original sound's and raises or lowers it as needed, without letting it clip. That way some footsteps can't end up louder than a gunshot, or a beacon inaudible. You can turn this off in Options, Sound and music, Even out the volume of the changed sounds.</p>
 <p>If a particular sound still seems loud or soft to you, go to Options, Sound and music, Adjust the volume of each sound. They are all there, in the same groups as the list at the end of this document: Enter plays it and the left and right arrows lower or raise it, from 30 to 200 percent. Search for a sound finds it by a word of its name, without having to know which group it is in. The menu says how many sounds you have changed, in total and in each group, and lets you return a single one, a whole group or all of them to their standard volume. The setting is saved with your options and goes by the file name, so it isn't lost when you update the game.</p>
 <h3>Listening to any sound inside the game</h3>
-<p>In the main menu and the pause menu, Learn the sounds has the game's 395 sounds: first the group The most important, then Search for a sound and then all of them, in the same groups as the list at the end of this document and in the same order. Go into a group and press Enter on a sound: the game says what it is called and what it means, and plays it on its own, with the pack you have chosen. With Search for a sound you type a word, for example siren, and you get all the ones that have it in their name or in their explanation. It is useful to check how one of your recordings turned out without having to trigger the sound while playing.</p>
+<p>In the main menu and the pause menu, Learn the sounds has the game's 408 sounds: first the group The most important, then Search for a sound and then all of them, in the same groups as the list at the end of this document and in the same order. Go into a group and press Enter on a sound: the game says what it is called and what it means, and plays it on its own, with the pack you have chosen. With Search for a sound you type a word, for example siren, and you get all the ones that have it in their name or in their explanation. It is useful to check how one of your recordings turned out without having to trigger the sound while playing.</p>
 
 <h2>3. Sound packs</h2>
 <p>A pack is a folder with files named the same as the game's sounds. Packs go inside <code>data\sonidos</code>, each in its own subfolder, next to <code>por_defecto</code>, and you choose them inside the game in Options, Sound and music, Sound pack, with the left and right arrows. The change is heard at once and doesn't touch your files in <code>data\sonidos\por_defecto</code>: to go back, choose «default».</p>
@@ -64,7 +64,7 @@ li { margin-bottom: .3em; }
 <li>The volume of each sound in the pack is evened out to the original's, as explained above.</li>
 <li>The packs that come with the game bring exactly the same files as <code>por_defecto</code>, with the same names: not one more and not one less. Their recordings are public domain (CC0 licence) and come from kenney.nl, opengameart.org, freesound.org and bigsoundbank.com.</li>
 <li>The tones of the role-play channels (<code>chat_personaje</code>, <code>chat_fuera</code> and <code>chat_accion</code>) and the one for waiting for the server (<code>espera_servidor</code>) are the standard ones in every pack, on purpose: they are a code of tones and it helps if they always sound the same.</li>
-<li>The packs installed as standard are «Alternative», with 395 sounds, «Surround», with 395 sounds, «Realistic», with 395 sounds, «Retro», with 395 sounds. Each one brings all the game's sounds: they replace with public domain recordings everything that is not orientation, and keep the original for the orientation sounds: beacons, tones, traffic lights, radar, locators and the sounds of places. Each pack's <code>CREDITOS.txt</code> file says where each sound comes from and which ones are original.</li>
+<li>The packs installed as standard are «Alternative», with 408 sounds, «Surround», with 408 sounds, «Realistic», with 408 sounds, «Retro», with 408 sounds. Each one brings all the game's sounds: they replace with public domain recordings everything that is not orientation, and keep the original for the orientation sounds: beacons, tones, traffic lights, radar, locators and the sounds of places. Each pack's <code>CREDITOS.txt</code> file says where each sound comes from and which ones are original.</li>
 </ul>
 <h3>Making your own pack</h3>
 <ol>
@@ -128,7 +128,7 @@ li { margin-bottom: .3em; }
 <p>The file name is the one at the start of each line, with the <code>.flac</code> extension for the ones the game brings. Yours can have any of the supported ones. After it comes the name the game says out loud and what hearing it means.</p>
 <p>The groups are the same, with the same names and in the same order, as in Learn the sounds and in Options, Sound and music, Adjust the volume of each sound. They follow what you do in the game. Inside each group, sounds are in alphabetical order of the name that is spoken. Each group is a heading: jump from one to the next with the H key, or search for a word with your browser's search.</p>
 
-<p>There are 22 groups:</p>
+<p>There are 23 groups:</p>
 <ol>
 <li>Orientation and GPS: 19 sounds.</li>
 <li>Sounds of places: 37 sounds.</li>
@@ -149,6 +149,7 @@ li { margin-bottom: .3em; }
 <li>Online play and roleplay: 7 sounds.</li>
 <li>Fishing, casino and games: 39 sounds.</li>
 <li>Churches, mass, feast days and weddings: 15 sounds.</li>
+<li>Museums and cemetery: 13 sounds.</li>
 <li>Ambience and weather: 26 sounds.</li>
 <li>Relationships, only with adult content: 9 sounds.</li>
 <li>Substances and dealing, only with adult content: 17 sounds.</li>
@@ -571,6 +572,23 @@ li { margin-bottom: .3em; }
 <li><code>procesion_banda</code>: Procession band. A slow march of trumpets and tuba, with bass drum and snare: the feast day procession. In the street it sounds from wherever it is, and it moves. It plays in a loop. It lasts 7.88 seconds.</li>
 <li><code>boda_arroz</code>: Rice and applause. Rice falling like fine rain, applause and a &quot;Hooray!&quot;: leaving a wedding, or a baptism. It lasts 3.00 seconds.</li>
 <li><code>anillos</code>: The rings. Two gold rings that chime as they touch and three rising notes: you put on the rings at the wedding. It lasts 2.60 seconds.</li>
+</ul>
+<h3>Museums and cemetery</h3>
+<p>13 sounds. What you hear in the museums, in the planetarium, in the conservator&#x27;s work and in Alameda Cemetery. The museum room, the planetarium, the visiting group and the cemetery loop without a cut: the end must join up with the beginning.</p>
+<ul>
+<li><code>audioguia</code>: Audio guide. A click and two soft rising tones: the audio guide begins to explain a piece. It lasts 0.60 seconds.</li>
+<li><code>cementerio</code>: Cemetery. Wind among the cypresses and a distant bird: you are in Alameda Cemetery. It plays in a loop. It lasts 9.70 seconds.</li>
+<li><code>vitrina</code>: Display case. The click of a lock and a vibrating glass: a display case opens or a piece arrives. It lasts 1.60 seconds.</li>
+<li><code>flores_tumba</code>: Flowers on the grave. Wrapping paper crackling and a bouquet being left in the vase. It lasts 1.60 seconds.</li>
+<li><code>grava_pasos</code>: Footsteps on gravel. The little pebbles crunching under each step: you walk along the cemetery paths. It lasts 2.40 seconds.</li>
+<li><code>higrometro</code>: Hygrometer. Two short electronic beeps and a tick: you measure the humidity and temperature of a room. It lasts 0.70 seconds.</li>
+<li><code>museo_sala</code>: Inside a museum. You are inside a museum: the air conditioning, distant footsteps with an echo and someone talking softly. It plays in a loop. It lasts 7.80 seconds.</li>
+<li><code>alarma_museo</code>: Museum alarm. A metallic bell that rings, stops and returns: the museum alarm has gone off. It lasts 3.00 seconds.</li>
+<li><code>inauguracion</code>: Opening. Scissors cutting the ribbon and applause: an exhibition opens. It lasts 3.00 seconds.</li>
+<li><code>planetario</code>: Planetarium. A deep chord breathing slowly, with high glints like stars: you are under the planetarium dome. It plays in a loop. It lasts 9.70 seconds.</li>
+<li><code>pendulo</code>: The pendulum. The long whistle of the pendulum bob passing and a wooden pin falling. It lasts 3.80 seconds.</li>
+<li><code>grupo_visita</code>: Visiting group. Many voices talking softly at once and shuffling feet: a group follows you through the museum. It plays in a loop. It lasts 5.80 seconds.</li>
+<li><code>ballena_canto</code>: Whale song. Deep moans that rise and fall underwater: the song of a whale. It lasts 6.00 seconds.</li>
 </ul>
 <h3>Ambience and weather</h3>
 <p>26 sounds. Long loops that play in the background in each neighborhood, with rain and at night, and single sounds that appear now and then around you.</p>

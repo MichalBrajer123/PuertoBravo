@@ -153,7 +153,7 @@ def test_los_datos_traen_todo_y_las_opciones_vienen_como_se_pidio():
     oficios = {"oficio:" + t for t in NOMBRE_TRABAJO}
     titulos = {t["id"] for t in d["titulos"]}
     for c in d["empleos_fijos"]:
-        assert set(c["cuenta"]) <= jornadas | oficios, c["id"]                # cada turno es un trabajo que existe
+        assert set(c["cuenta"]) <= jornadas | oficios | {"museo:" + x for x in ("visita", "conservacion", "guardia", "tasacion")}, c["id"]                # cada turno es un trabajo que existe
         assert len(c["puestos"]) == 4 and [p["sueldo"] for p in c["puestos"]] == sorted(p["sueldo"] for p in c["puestos"])
         assert all(not p.get("titulo") or p["titulo"] in titulos for p in c["puestos"])
         assert any(p.get("mando") for p in c["puestos"])                      # arriba hay responsabilidad, no solo más paga
@@ -1938,10 +1938,10 @@ def test_los_sonidos_nuevos_estan_en_las_cinco_carpetas_con_su_grupo_y_su_descri
     nuevos = ("despido", "inspeccion", "factura", "titulo")
     assert sintesis.VERSION_CACHE >= 24
     S = sintesis.generar()
-    assert len(S) == 395                                         # 279 hasta la 1.7.2; la 1.7.3 trae tres más; la 1.7.7, dos; la 1.8.0, 66; doce capas del sonido del mundo y el cinturón del acompañante, dos; y las sustancias de los arquetipos, cuatro; el agua limpia, siete; y las iglesias, quince
+    assert len(S) == 408                                         # 279 hasta la 1.7.2; la 1.7.3 trae tres más; la 1.7.7, dos; la 1.8.0, 66; doce capas del sonido del mundo y el cinturón del acompañante, dos; y las sustancias de los arquetipos, cuatro; el agua limpia, siete; las iglesias, quince; y los museos y el cementerio, trece
     for carpeta in ("por_defecto", "realista", "alternativo", "retro", "envolvente"):
         archivos = {os.path.splitext(f)[0] for f in os.listdir(os.path.join(rutas.PACKS, carpeta)) if f.lower().endswith(rutas.EXT_AUDIO)}
-        assert set(nuevos) <= archivos and len(archivos) == 395, carpeta
+        assert set(nuevos) <= archivos and len(archivos) == 408, carpeta
     grupo = {s: t for t, lista in menus_juego.grupos_de_sonidos(sorted(S)) for s in lista}
     aprender = {x[0] for x in ayuda.SONIDOS}
     guia = open(rutas.data("docs", "cambiar_sonidos_es.html"), encoding="utf-8").read()

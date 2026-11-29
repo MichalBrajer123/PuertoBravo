@@ -362,6 +362,9 @@ class BuscaTesoro:
             p.app.vibrar(0.6, 1.0, 400)
             cosa = random.choice([tr("un cofre pequeño"), tr("un collar de perlas"), tr("unas monedas antiguas"), tr("un reloj de oro"), tr("una figura de plata")])
             p.decir(tr('¡Encuentras {cosa}! Vale {premio} euros.').format(cosa=(cosa), premio=(premio)), True)
+            extra = p.mus_tesoro_tuerto(getattr(self, "lugar", None)) if hasattr(p, "mus_tesoro_tuerto") else ""
+            if extra:                                            # las pistas del Museo del Mar llevan al sextante del Tuerto (museos.py)
+                p.decir(extra)
         else:
             p.decir(texto, True)
 

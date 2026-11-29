@@ -34,6 +34,8 @@ GRUPOS = [
     (tr("Pesca, casino y juegos"), tr("La pesca y los juegos del casino, de la feria y del gimnasio."), "juegos"),
     (tr("Iglesias, misa, fiestas y bodas"), tr("Lo que suena dentro de una iglesia y en sus ceremonias: la nave de piedra, las campanas, el órgano, el canto, la procesión por las calles y la boda. "
      "La nave y la banda de la procesión se repiten sin corte: el final debe empalmar con el principio."), "iglesia"),
+    (tr("Museos y cementerio"), tr("Lo que suena en los museos, en el planetario, en el trabajo de conservador y en el Cementerio de la Alameda. "
+     "La sala del museo, el planetario, el grupo de visita y el cementerio se repiten sin corte: el final debe empalmar con el principio."), "museo"),
     (tr("Ambientes y clima"), tr("Bucles largos que suenan de fondo en cada barrio, con la lluvia y de noche, y sonidos sueltos que aparecen de vez en cuando alrededor."), "ambientes"),
     (tr("Relaciones, solo con el contenido para adultos"), tr("Relaciones sentimentales."), "relaciones"),
     (tr("Sustancias y trapicheo, solo con el contenido para adultos"), tr("Cada sustancia tiene su sonido al tomarla, para reconocerla sin mirar."), "sustancias"),
@@ -427,6 +429,21 @@ SONIDOS = {
         ("procesion_banda", tr("Banda de la procesión"), tr("Una marcha lenta de trompetas y tuba, con el bombo y la caja: la procesión de las fiestas. Por la calle suena desde donde va, y se mueve.")),
         ("anillos", tr("Los anillos"), tr("Dos aros de oro que tintinean al tocarse y tres notas que suben: os ponéis los anillos en la boda.")),
         ("boda_arroz", tr("Arroz y aplausos"), tr("El arroz que cae como lluvia fina, los aplausos y un «¡vivan!»: la salida de una boda, o un bautizo.")),
+    ],
+    "museo": [
+        ("museo_sala", tr("Dentro de un museo"), tr("Estás dentro de un museo: el aire acondicionado, pasos lejanos con eco y alguien que habla bajito.")),
+        ("audioguia", tr("Audioguía"), tr("Un clic y dos tonos suaves que suben: la audioguía empieza a explicar una pieza.")),
+        ("planetario", tr("Planetario"), tr("Un acorde grave que respira despacio, con destellos agudos como estrellas: estás bajo la cúpula del planetario.")),
+        ("pendulo", tr("El péndulo"), tr("El silbido largo de la bola del péndulo al pasar y un bolo de madera que cae.")),
+        ("ballena_canto", tr("Canto de ballena"), tr("Gemidos graves que suben y bajan bajo el agua: el canto de una ballena.")),
+        ("grupo_visita", tr("Grupo de visita"), tr("Muchas voces que hablan bajito a la vez y pies que se arrastran: un grupo te sigue por el museo.")),
+        ("alarma_museo", tr("Alarma del museo"), tr("Un timbre metálico que suena, se corta y vuelve: ha saltado la alarma del museo.")),
+        ("vitrina", tr("Vitrina"), tr("El clic de una cerradura y un cristal que vibra: se abre una vitrina o llega una pieza.")),
+        ("higrometro", tr("Higrómetro"), tr("Dos pitidos electrónicos cortos y un tic: mides la humedad y la temperatura de una sala.")),
+        ("inauguracion", tr("Inauguración"), tr("Unas tijeras que cortan la cinta y un aplauso: se inaugura una exposición.")),
+        ("cementerio", tr("Cementerio"), tr("El viento entre los cipreses y un pájaro lejano: estás en el Cementerio de la Alameda.")),
+        ("flores_tumba", tr("Flores en la tumba"), tr("El papel de envolver que cruje y un ramo que se deja en el jarrón.")),
+        ("grava_pasos", tr("Pasos en la grava"), tr("Las piedrecitas que crujen bajo cada pisada: caminas por los paseos del cementerio.")),
     ],
     "ambientes": [
         ("amb_ciudad", tr("Ambiente de ciudad"), tr("Estás en el centro de la ciudad: tráfico lejano.")),

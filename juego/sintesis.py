@@ -10,7 +10,7 @@ import os
 import numpy as np
 
 SR = 44100
-VERSION_CACHE = 34
+VERSION_CACHE = 35
 PI2 = 2 * np.pi
 
 
@@ -1453,6 +1453,7 @@ def _ocio():
     _sonidos_limpieza(S)
     _sonidos_defensa(S)
     _sonidos_iglesia(S)
+    _sonidos_museo(S)
     return S
 
 
@@ -1741,6 +1742,116 @@ def _sonidos_iglesia(S):
     S["anillos"] = _norm(_eco_nave(an, r, 1.4, 0.35)[: int(SR * 2.6)], 0.45)
 
 
+def _sonidos_museo(S):
+    """Los museos y el cementerio (1.8.1): la sala del museo, la audioguía, el planetario, el péndulo, el canto de la ballena,
+    un grupo de visita, la alarma del museo, una vitrina, el higrómetro, la inauguración, el cementerio, las flores y la
+    grava. Cada uno con su propia semilla (8401 a 8413), para no cambiar ningún otro."""
+    r = np.random.default_rng(8401)                              # la sala del museo: el aire acondicionado, pasos lejanos con eco y un murmullo bajito
+    d = 8.0
+    aire = _filtro(r.standard_normal(int(SR * d)), 60, 500) * 0.35 + 0.05 * _filtro(r.standard_normal(int(SR * d)), 1500, 5000)
+    lejos = np.zeros(int(SR * d))
+    for k, t0 in enumerate((0.8, 1.4, 2.0, 2.6, 5.1, 5.7, 6.3)):
+        _poner(lejos, _filtro(r.standard_normal(int(SR * 0.05)), 300, 3500) * _decae(0.05, 0.012), t0, 0.5 if k % 2 else 0.4)
+    for _ in range(6):
+        f0 = r.uniform(110, 220)
+        dd = r.uniform(0.8, 1.6)
+        tt = _t(dd)
+        _poner(lejos, _filtro(_sierra(f0, dd), 300, 1300) * (0.5 + 0.5 * np.sin(PI2 * r.uniform(3, 5) * tt)) ** 2 * np.sin(np.pi * tt / dd), r.uniform(0.2, 6.5), 0.05)
+    eco = _eco_nave(lejos, r, 1.4, 0.7)[: int(SR * d)]
+    S["museo_sala"] = _norm(_bucle(aire / (np.max(np.abs(aire)) or 1) * 0.4 + eco * 0.5, 200), 0.35)
+    r = np.random.default_rng(8402)                              # la audioguía: el clic de la tecla y dos tonos suaves que suben
+    au = np.zeros(int(SR * 0.6))
+    _poner(au, _filtro(r.standard_normal(int(SR * 0.015)), 1500, 8000) * _decae(0.015, 0.003, 0.0005), 0.0, 0.6)
+    _poner(au, _nota(880.0, 0.18, 0.08, (1, 0.2)), 0.08, 0.5)
+    _poner(au, _nota(1318.5, 0.25, 0.1, (1, 0.2)), 0.22, 0.5)
+    S["audioguia"] = _norm(au, 0.45)
+    r = np.random.default_rng(8403)                              # el planetario: un acorde grave que respira despacio y destellos agudos, como estrellas
+    d = 10.0
+    tt = _t(d)
+    pl = np.zeros(len(tt))
+    for f, fase in ((65.4, 0.0), (98.0, 1.3), (130.8, 2.1), (196.0, 0.7), (261.6, 2.9)):
+        pl += (0.6 + 0.4 * np.sin(PI2 * tt / d + fase)) * np.sin(PI2 * f * tt + 0.3 * np.sin(PI2 * 0.2 * tt + fase)) * (1.0 if f < 150 else 0.5)
+    for _ in range(26):
+        f = r.uniform(1800, 4200)
+        _poner(pl, _seno(f, 0.9) * _decae(0.9, 0.3, 0.05), r.uniform(0.0, d - 1.0), r.uniform(0.04, 0.12))
+    S["planetario"] = _norm(_bucle(_filtro(pl, hi=6000), 300), 0.4)
+    r = np.random.default_rng(8404)                              # el péndulo: el silbido largo de la bola al pasar y un bolo de madera que cae
+    pe = np.zeros(int(SR * 3.2))
+    tv = _t(2.4)
+    paso = _filtro(r.standard_normal(len(tv)), 200, 1200) * np.sin(np.pi * tv / 2.4) ** 4
+    _poner(pe, paso, 0.0, 0.6)
+    _poner(pe, _filtro(r.standard_normal(int(SR * 0.04)), 600, 4000) * _decae(0.04, 0.01) + 0.6 * _seno(420, 0.04) * _decae(0.04, 0.015), 2.2, 0.8)
+    _poner(pe, _filtro(r.standard_normal(int(SR * 0.06)), 300, 2500) * _decae(0.06, 0.015) + 0.5 * _seno(300, 0.06) * _decae(0.06, 0.02), 2.45, 0.5)
+    S["pendulo"] = _norm(_eco_nave(pe, r, 1.5, 0.35)[: int(SR * 3.8)], 0.5)
+    r = np.random.default_rng(8405)                              # el canto de la ballena: gemidos graves que suben y bajan, con agua alrededor
+    d = 5.0
+    ba = np.zeros(int(SR * d))
+    for t0, f0, f1, dd in ((0.2, 180, 320, 1.6), (2.0, 300, 140, 1.4), (3.6, 160, 240, 1.2)):
+        tt = _t(dd)
+        x = _barrido(f0, f1, dd) + 0.4 * _barrido(f0 * 2, f1 * 2, dd)
+        _poner(ba, x * np.sin(np.pi * tt / dd) ** 2 * (0.8 + 0.2 * np.sin(PI2 * 7 * tt)), t0, 0.7)
+    ba += 0.08 * _filtro(r.standard_normal(len(ba)), 80, 600)
+    S["ballena_canto"] = _norm(_eco_nave(_filtro(ba, hi=2500), r, 2.0, 0.6)[: int(SR * 6.0)], 0.5)
+    r = np.random.default_rng(8406)                              # un grupo de visita: muchas voces hablando a la vez, bajito, y pies que se arrastran
+    d = 6.0
+    tt = _t(d)
+    gr = np.zeros(len(tt))
+    for _ in range(12):
+        f0 = r.uniform(120, 280)
+        gr += _filtro(_sierra(f0, d) + 0.4 * r.standard_normal(len(tt)), 300, 2200) * (0.5 + 0.5 * np.sin(PI2 * r.uniform(2.5, 5.0) * tt + r.uniform(0, 6))) ** 2 * r.uniform(0.3, 1.0)
+    for _ in range(10):
+        _poner(gr, _filtro(r.standard_normal(int(SR * 0.12)), 300, 3000) * _decae(0.12, 0.04), r.uniform(0, d - 0.2), 2.0)
+    S["grupo_visita"] = _norm(_bucle(_eco_nave(gr, r, 1.0, 0.3)[: int(SR * d)], 200), 0.35)
+    r = np.random.default_rng(8407)                              # la alarma del museo: un timbre metálico continuo que se corta y vuelve
+    al = np.zeros(int(SR * 3.0))
+    for k in range(3):
+        tv = _t(0.8)
+        timbre = (_cuadrada(1250.0, 0.8) * 0.4 + _seno(2500.0, 0.8) * 0.3) * (0.6 + 0.4 * np.sign(np.sin(PI2 * 28 * tv)))
+        _poner(al, _filtro(timbre, 400, 6000) * np.minimum(1.0, tv / 0.01), k * 1.0, 0.8)
+    S["alarma_museo"] = _norm(al, 0.6)
+    r = np.random.default_rng(8408)                              # una vitrina: el clic de la cerradura y el cristal que vibra al abrirse
+    vi = np.zeros(int(SR * 1.6))
+    _poner(vi, _filtro(r.standard_normal(int(SR * 0.02)), 1500, 9000) * _decae(0.02, 0.004, 0.0005) + 0.5 * _seno(3100, 0.02) * _decae(0.02, 0.006), 0.0, 0.7)
+    for f, g in ((2210.0, 0.4), (3470.0, 0.3), (5120.0, 0.2)):
+        _poner(vi, _seno(f, 1.2) * _decae(1.2, 0.35, 0.002), 0.18, g)
+    _poner(vi, _filtro(r.standard_normal(int(SR * 0.25)), 200, 2000) * _decae(0.25, 0.08), 0.2, 0.25)
+    S["vitrina"] = _norm(vi, 0.45)
+    r = np.random.default_rng(8409)                              # el higrómetro: dos pitidos electrónicos cortos y un tic
+    hi_ = np.zeros(int(SR * 0.7))
+    _poner(hi_, _seno(2700.0, 0.07) * _decae(0.07, 0.05, 0.002), 0.0, 0.5)
+    _poner(hi_, _seno(2700.0, 0.07) * _decae(0.07, 0.05, 0.002), 0.14, 0.5)
+    _poner(hi_, _filtro(r.standard_normal(int(SR * 0.01)), 2000, 9000) * _decae(0.01, 0.002, 0.0003), 0.45, 0.4)
+    S["higrometro"] = _norm(hi_, 0.4)
+    r = np.random.default_rng(8410)                              # la inauguración: el chasquido de unas tijeras que cortan la cinta y un aplauso
+    ina = np.zeros(int(SR * 3.0))
+    for t0 in (0.0, 0.12):
+        _poner(ina, _filtro(r.standard_normal(int(SR * 0.03)), 2500, 10000) * _decae(0.03, 0.006, 0.0005), t0, 0.8)
+    for _ in range(160):
+        _poner(ina, _filtro(r.standard_normal(int(SR * 0.025)), 600, 5000) * _decae(0.025, 0.006), r.uniform(0.4, 2.8), r.uniform(0.2, 0.5))
+    S["inauguracion"] = _norm(ina, 0.5)
+    r = np.random.default_rng(8411)                              # el cementerio: el viento entre los cipreses, un pájaro lejano y una campana muy lejos
+    d = 10.0
+    tt = _t(d)
+    vi_ = _filtro(r.standard_normal(len(tt)), 200, 1600) * (0.5 + 0.5 * np.sin(PI2 * tt / d * 2 + 0.5)) ** 2
+    pj = np.zeros(len(tt))
+    for t0 in (1.5, 1.8, 6.2, 6.45):
+        dd = 0.18
+        _poner(pj, _barrido(3200, 2600, dd) * np.sin(np.pi * _t(dd) / dd), t0, 0.08)
+    S["cementerio"] = _norm(_bucle(vi_ * 0.6 + pj, 300), 0.3)
+    r = np.random.default_rng(8412)                              # las flores: el papel de envolver que cruje y el ramo que se deja en el jarrón
+    fl = np.zeros(int(SR * 1.6))
+    for _ in range(40):
+        _poner(fl, _filtro(r.standard_normal(int(SR * 0.02)), 2000, 9000) * _decae(0.02, 0.005), r.uniform(0.0, 0.9), r.uniform(0.2, 0.6))
+    _poner(fl, _filtro(r.standard_normal(int(SR * 0.08)), 300, 2500) * _decae(0.08, 0.02) + 0.4 * _seno(520, 0.08) * _decae(0.08, 0.03), 1.1, 0.6)
+    S["flores_tumba"] = _norm(fl, 0.4)
+    r = np.random.default_rng(8413)                              # pasos en la grava: el crujido de las piedrecitas bajo cada pisada
+    gv = np.zeros(int(SR * 2.4))
+    for k in range(4):
+        tv = _t(0.22)
+        _poner(gv, _filtro(r.standard_normal(len(tv)), 700, 6000) * np.exp(-tv / 0.07) * (0.6 + 0.4 * np.abs(_filtro(r.standard_normal(len(tv)), hi=60) * 4)), 0.1 + k * 0.55, 0.8 if k % 2 else 1.0)
+    S["grava_pasos"] = _norm(gv, 0.45)
+
+
 def _sonidos_acustica(S):
     """Las capas del sonido del mundo (1.7.8): cambio de marcha, suspensión, suelas, lluvia según dónde caiga,
     la música y la charla que salen por la puerta de un local y una risa. Con su propia semilla, para no cambiar
@@ -1830,7 +1941,7 @@ def _sonidos_acustica(S):
 
 # Sonidos que el juego reproduce en bucle: si los sustituyes, el final debe empalmar con el principio.
 PREFIJOS_BUCLE = ("amb_", "motor_", "lugar_", "loc_")
-BUCLES = {"amb_pabellon", "control_policia", "avion", "tren", "tranvia", "bajo_agua", "rodadura", "alarma", "sirena", "sirena_ambulancia", "fuego", "ganzua", "intermitente", "lluvia", "latido", "multitud", "helicoptero_policia", "guardacostas", "freno_tren", "paso_nivel", "caballos_galope", "viento_caida", "paracaidas_planeo", "propulsor", "lluvia_suelo", "lluvia_charco", "lluvia_cabina", "lluvia_chapa", "musica_local", "charla", "nave_iglesia", "procesion_banda"}
+BUCLES = {"amb_pabellon", "control_policia", "avion", "tren", "tranvia", "bajo_agua", "rodadura", "alarma", "sirena", "sirena_ambulancia", "fuego", "ganzua", "intermitente", "lluvia", "latido", "multitud", "helicoptero_policia", "guardacostas", "freno_tren", "paso_nivel", "caballos_galope", "viento_caida", "paracaidas_planeo", "propulsor", "lluvia_suelo", "lluvia_charco", "lluvia_cabina", "lluvia_chapa", "musica_local", "charla", "nave_iglesia", "procesion_banda", "museo_sala", "planetario", "grupo_visita", "cementerio"}
 
 
 def es_bucle(nombre):

@@ -1114,6 +1114,9 @@
 " Ya está: no le toques más.": [
 "juego/agente.py"
 ],
+" Ya la has oído en otra visita.": [
+"juego/menus_museo.py"
+],
 " Ya se lo puedes proponer una noche: {f}.": [
 "juego/noches.py"
 ],
@@ -2102,6 +2105,9 @@
 ", nota {n}": [
 "juego/escuelas.py"
 ],
+", nuevo": [
+"juego/menus_museo.py"
+],
 ", para trabajar de empleado": [
 "editor/esquema_locales.py"
 ],
@@ -2257,6 +2263,9 @@
 ", {int} segundos": [
 "juego/menus_adultos.py"
 ],
+", {n} nuevos": [
+"juego/menus_museo.py"
+],
 ", {v} disparos": [
 "juego/menus_juego.py"
 ],
@@ -2276,7 +2285,8 @@
 "juego/menus_honrado.py"
 ],
 ". Ahora no puedes: {motivo}": [
-"juego/menus_honrado.py"
+"juego/menus_honrado.py",
+"juego/menus_museo.py"
 ],
 ". Ahora no te la dan": [
 "juego/menus_honrado.py"
@@ -3112,6 +3122,9 @@
 "A tus negocios les han robado {total} euros de la caja. Se te descuentan {v}.": [
 "juego/enlinea.py"
 ],
+"A unos cuarenta kilómetros.": [
+"data/datos/museos.json"
+],
 "A ver si arreglan de una vez el reloj de la plaza.": [
 "data/datos/gente.json"
 ],
@@ -3205,6 +3218,9 @@
 ],
 "Abierta": [
 "editor/esquema_golpes.py"
+],
+"Abierto hasta las {hora}": [
+"juego/menus_museo.py"
 ],
 "Abrazarle fuerte y dejar que hablen las manos": [
 "juego/laboratorio.py"
@@ -3443,8 +3459,20 @@
 "Ac&tualizar las listas\tF6": [
 "panel_servidor/ventana.py"
 ],
+"Acaba el planetario": [
+"editor/esquema_museos.py"
+],
+"Acaba el turno": [
+"editor/esquema_museos.py"
+],
 "Acaba la procesión": [
 "editor/esquema_iglesias.py"
+],
+"Acaba la visita": [
+"editor/esquema_museos.py"
+],
+"Acaba una visita guiada": [
+"editor/esquema_museos.py"
 ],
 "Acaban": [
 "editor/esquema_vuelo.py"
@@ -3518,6 +3546,9 @@
 ],
 "Aceite, frenos y ruedas. Si le toca y no la pasas, los frenos van perdiendo. Arregla también un pinchazo.": [
 "juego/menus_juego.py"
+],
+"Aceite, hace dos mil años.": [
+"data/datos/museos.json"
 ],
 "Acelera bastante más y corre algo más. Se oye: al soltar el acelerador después de ir a fondo, sopla la válvula del turbo.": [
 "data/datos/vida.json"
@@ -3741,6 +3772,9 @@
 "Además deja un antecedente, si los antecedentes están activados.": [
 "editor/esquema_golpes.py"
 ],
+"Además hay que ser conservador o más.": [
+"editor/esquema_museos.py"
+],
 "Además, a pie junto al vehículo parado de otro jugador, Intro te sube de pasajero.": [
 "juego/menus_enlinea.py"
 ],
@@ -3892,6 +3926,9 @@
 ],
 "Afinidad que se recupera si al parar le preguntas cómo está": [
 "editor/esquema_noches.py"
+],
+"Afinidad que suma cada gesto con tu pareja en la visita": [
+"editor/esquema_museos.py"
 ],
 "Afinidad si es su tipo de noche preferido": [
 "editor/esquema_noches.py"
@@ -4174,6 +4211,9 @@
 "juego/menus_juego.py",
 "juego/menus_juego.py"
 ],
+"Ajustar la temperatura": [
+"juego/menus_museo.py"
+],
 "Ajuste de cuentas": [
 "data/datos/misiones_extra2.json"
 ],
@@ -4297,8 +4337,14 @@
 "Al entrar bajo techo, el helicóptero te pierde de vista.": [
 "juego/calle.py"
 ],
+"Al entrar en el cementerio": [
+"editor/esquema_museos.py"
+],
 "Al entrar en la iglesia": [
 "editor/esquema_iglesias.py"
+],
+"Al entrar en un museo": [
+"editor/esquema_museos.py"
 ],
 "Al entrar os interrumpe el despertador de {n}. Sigue puesto a la hora del turno de ayer.": [
 "data/datos/escenas_privadas.json"
@@ -4313,8 +4359,14 @@
 "Al final te enseña el discurso en una servilleta llena de tachones.": [
 "data/datos/escenas_privadas.json"
 ],
+"Al final, la Vía Láctea cruza la cúpula de lado a lado, con un murmullo grave que alguien de la fila de atrás confunde con su estómago.": [
+"data/datos/museos.json"
+],
 "Al forzar un coche, de cada cien, cuántos tienen algo en la guantera": [
 "editor/esquema.py"
+],
+"Al girarla notas una grieta fina en la base.": [
+"juego/menus_museo.py"
 ],
 "Al hacer un donativo": [
 "editor/esquema_iglesias.py"
@@ -4330,6 +4382,9 @@
 ],
 "Al llegar a la altitud de crucero": [
 "editor/esquema_vuelo.py"
+],
+"Al llegar a la tumba": [
+"editor/esquema_museos.py"
 ],
 "Al llegar a su lado": [
 "juego/partida.py"
@@ -4492,6 +4547,9 @@
 "Alarma de coche": [
 "juego/catalogo_sonidos.py"
 ],
+"Alarma del museo": [
+"juego/catalogo_sonidos.py"
+],
 "Alcance en metros": [
 "editor/esquema.py"
 ],
@@ -4561,6 +4619,9 @@
 ],
 "Algo he oído. Aquí se sabe todo.": [
 "juego/respuestas_datos2.py"
+],
+"Algo más arriesgado, y menos rastro.": [
+"juego/menus_museo.py"
 ],
 "Algo nuevo, a propuesta de uno de los dos": [
 "data/datos/noches.json"
@@ -4635,6 +4696,13 @@
 ],
 "Alguien deja la banda tras un fracaso": [
 "editor/esquema_golpes.py"
+],
+"Alguien del grupo frunce el ceño: eso no era así.": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
+"Alguien del grupo pregunta: «{pregunta}»": [
+"juego/menus_museo.py"
 ],
 "Alguien del local. Su carácter dice cómo juega: los expertos fallan poco y los novatos mucho.": [
 "juego/ocio.py"
@@ -4752,11 +4820,18 @@
 "Alguien tose: quien ha recibido el gas pimienta, desde donde está, o tú, si te ha llegado a ti.": [
 "juego/catalogo_sonidos.py"
 ],
+"Alguien trae una pieza: la examinas y decides si es auténtica o falsa. Cuenta como turno.": [
+"juego/menus_museo.py"
+],
 "Alguien usa el faro de almacén. Vuelves a contárselo a Amparo.": [
 "data/mods/costa_dorada.json"
 ],
 "Alguno habrá que lo haga bien, digo yo.": [
 "juego/respuestas_datos1.py"
+],
+"Algunos te dejan propina al salir: {euros} euros.": [
+"juego/museos.py",
+"data/datos/museos.json"
 ],
 "Algún día seré yo el de arriba.": [
 "juego/respuestas_datos2.py"
@@ -5031,6 +5106,9 @@
 ],
 "Ametralladora rotativa": [
 "data/datos/armas.json"
+],
+"Amig[o|a] de los museos": [
+"juego/extras2.py"
 ],
 "Amigo de ": [
 "juego/contratos.py"
@@ -5351,6 +5429,9 @@
 "Apagáis el móvil, cerráis la persiana y el mundo se queda al otro lado de la puerta.": [
 "data/datos/noches.json"
 ],
+"Apagó la luz verde y se quedó allí sentado hasta que se fueron. Luego te dijo: «Hay viajes que no se cobran porque no se hacen». Entonces no sabías para quién trabajaban esos hombres. Ahora te lo imaginas.": [
+"data/datos/museos.json"
+],
 "Aparato de la escuela": [
 "juego/escuelas.py"
 ],
@@ -5562,6 +5643,13 @@
 "Apuntas al centro de los bolos.": [
 "juego/ocio_juegos.py"
 ],
+"Apuntas en el móvil lo que acabas de oír: puede ser una pista del tesoro del Tuerto.": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
+"Apuntas la hora a la que desconectarás la sala.": [
+"juego/menus_museo.py"
+],
 "Aquí aparecen las decisiones que te esperan, como una inspección con problemas, un periodista o una banda que pide dinero.": [
 "juego/menus_honrado.py"
 ],
@@ -5570,6 +5658,9 @@
 ],
 "Aquí atiendes a los clientes y está la caja.": [
 "juego/dependiente.py"
+],
+"Aquí casi todo se puede tocar y escuchar. Pulsa Intro para pasar de sala.": [
+"data/datos/museos.json"
 ],
 "Aquí compran vehículos para despiece. Vuelve montado en el que quieras vender y te dicen cuánto dan.": [
 "juego/menus_juego.py"
@@ -6008,6 +6099,9 @@
 "Arreglar lo de la policía: {precio} euros": [
 "juego/sistemas.py"
 ],
+"Arreglarlo tú con lo que tengas a mano": [
+"juego/menus_museo.py"
+],
 "Arreglaron la plaza justo antes de las elecciones. Qué casualidad.": [
 "juego/respuestas_datos1.py"
 ],
@@ -6027,6 +6121,9 @@
 ],
 "Arriba, por dónde vas. Debajo, lo que has hecho, de lo último a lo primero. Intro repite una misión": [
 "juego/menus_juego.py"
+],
+"Arriesgado: puede salir bien o hacerte daño.": [
+"juego/menus_museo.py"
 ],
 "Arrocería La Barraca": [
 "data/mods/costa_dorada.json"
@@ -6426,6 +6523,9 @@
 "Atún, tres latas": [
 "juego/compra.py",
 "data/datos/vida.json"
+],
+"Audioguía": [
+"juego/catalogo_sonidos.py"
 ],
 "Aulario de la Universidad": [
 "data/datos/mapas/san_lucero.json"
@@ -7520,6 +7620,9 @@
 "Belmonte y yo nos tratamos de tú.": [
 "juego/respuestas_datos1.py"
 ],
+"Belmonte ya no manda en la ciudad. Le cuentas a la lápida que por fin has vuelto a casa, y por primera vez en mucho tiempo, te lo crees.": [
+"data/datos/museos.json"
+],
 "Belmonte ya sabe que le has traicionado. Va a venir a por nosotros, así que vamos a ir nosotros primero.": [
 "data/datos/misiones.json"
 ],
@@ -7615,6 +7718,9 @@
 ],
 "Bien: el barco gira como tú quieres. Sigue navegando, te faltan unos {int} metros.": [
 "juego/misiones.py"
+],
+"Bien: puede ir a su sala": [
+"juego/menus_museo.py"
 ],
 "Bienvenid[o|a] a la asociación. Las reuniones son los jueves. Y si alguien viene a pedirte dinero que no sea Hacienda, me lo cuentas.": [
 "data/datos/misiones_honrada.json"
@@ -8138,6 +8244,9 @@
 "Brazada": [
 "juego/catalogo_sonidos.py"
 ],
+"Breve y exacta: qué es, de dónde viene y por qué importa": [
+"juego/menus_museo.py"
+],
 "Brilla con las luces de la pista.": [
 "data/datos/vida.json"
 ],
@@ -8281,6 +8390,9 @@
 ],
 "Buscar componentes nuevos al arrancar: {v}": [
 "juego/menus_actualizar.py"
+],
+"Buscar las marcas del taller": [
+"juego/menus_museo.py"
 ],
 "Buscar pelea": [
 "editor/esquema.py",
@@ -8620,6 +8732,12 @@
 ],
 "Cada plan se cuenta de una manera, y no siempre igual": [
 "juego/convivencia.py"
+],
+"Cada primavera pasan frente a Puerto Bravo las ballenas de aleta, camino del norte. Desde el faro se oyen los soplidos.": [
+"data/datos/museos.json"
+],
+"Cada primavera, camino del norte.": [
+"data/datos/museos.json"
 ],
 "Cada pulsación la baja un poco. El menú no se cierra.": [
 "juego/mando.py"
@@ -9578,6 +9696,9 @@
 "Cantina del Salinero": [
 "data/mods/isla_de_los_vientos.json"
 ],
+"Canto de ballena": [
+"juego/catalogo_sonidos.py"
+],
 "Canto de la asamblea": [
 "juego/catalogo_sonidos.py"
 ],
@@ -10040,6 +10161,9 @@
 "Caseta de tiro: {precio} euros": [
 "juego/menus_extra.py"
 ],
+"Casi nada: solo tu propio cuerpo.": [
+"data/datos/museos.json"
+],
 "Casi no hay viento.": [
 "juego/ocio_juegos.py"
 ],
@@ -10250,6 +10374,9 @@
 "Ceder el control con unas esposas forradas, que se abren con un tirón. Hace falta comprarlas en la tienda discreta.": [
 "data/datos/noches.json"
 ],
+"Ceder la palabra al director": [
+"juego/menus_museo.py"
+],
 "Cederle el mando de la banda": [
 "juego/menus_enlinea.py"
 ],
@@ -10260,8 +10387,18 @@
 "juego/recompensas.py",
 "data/datos/vida.json"
 ],
+"Cementerio": [
+"juego/catalogo_sonidos.py",
+"editor/esquema_museos.py"
+],
 "Cementerio de la Alameda": [
 "data/datos/ciudad.json"
+],
+"Cementerios": [
+"editor/esquema_museos.py"
+],
+"Cenando en La Gaviota, donde te ve todo el mundo": [
+"juego/menus_museo.py"
 ],
 "Cenar arroz en La Barraca": [
 "data/mods/costa_dorada.json"
@@ -10272,6 +10409,9 @@
 "Cenar fuera": [
 "juego/convivencia.py",
 "data/datos/vida.json"
+],
+"Cenas en La Gaviota y te aseguras de que te vean.": [
+"juego/menus_museo.py"
 ],
 "Cenas en el sofá, con la tele puesta.": [
 "juego/domicilio.py",
@@ -10455,6 +10595,9 @@
 "Cero: nunca.": [
 "editor/esquema_honrado.py"
 ],
+"Cerrado al público: es de noche": [
+"juego/menus_museo.py"
+],
 "Cerrajería Hermanos Olmo": [
 "data/datos/ciudad.json"
 ],
@@ -10467,6 +10610,9 @@
 ],
 "Cerrar la caja y terminar la jornada": [
 "juego/dependiente.py"
+],
+"Cerrar los ojos y dejarte llevar por la voz": [
+"juego/menus_museo.py"
 ],
 "Cerrar mi partida a los amigos": [
 "juego/menus_online.py"
@@ -10785,6 +10931,9 @@
 "Cierra los ojos bajo tu mano. Afuera alguien llama dos veces a un perro y la segunda vez se oye el cascabel del collar acercarse. Cuando vuelves a mirarle, Ibai sonríe todavía con los ojos cerrados.": [
 "data/datos/relatos_privados.json"
 ],
+"Cierra los ojos. ¿Dónde estamos?": [
+"data/datos/museos.json"
+],
 "Cierra {lugar} a las seis: {gente}. {euros} euros de caja.": [
 "data/datos/vida.json"
 ],
@@ -10800,6 +10949,10 @@
 "Cierras la exposición": [
 "editor/esquema_locales.py"
 ],
+"Cierras la puerta por dentro. El museo a oscuras es otro: cada crujido parece un paso.": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
 "Cierras la venta en corto de {empresa}: {balance}. Te devuelven {vuelve} euros.": [
 "juego/bolsa.py"
 ],
@@ -10812,6 +10965,9 @@
 ],
 "Cierras las puertas.": [
 "juego/ferrocarril.py"
+],
+"Cierras los ojos. La voz y la música te llevan lejos.": [
+"juego/menus_museo.py"
 ],
 "Cierras tu local. Hoy has atendido a {clientes}, {contentos} contentos. Te quedan {euros} euros limpios. Son las {hora}.": [
 "data/datos/vida.json"
@@ -11410,6 +11566,9 @@
 "Coger lo robado y marcharte": [
 "data/datos/misiones.json"
 ],
+"Cogerle de la mano": [
+"juego/menus_museo.py"
+],
 "Coges carrera: mantén flecha arriba hasta que se levante.": [
 "juego/vuelo.py"
 ],
@@ -11660,6 +11819,9 @@
 "Como 6:00.": [
 "editor/esquema_tren.py"
 ],
+"Como el Museo del Mar.": [
+"editor/esquema_museos.py"
+],
 "Como en la misión: varias decisiones a la vez, cada una como nombre, dos puntos y número de opción, separadas por comas. Por ejemplo: concejal:2, cooperativa:2. Sirve para que una rama de la historia recuerde lo que decidiste en otra.": [
 "editor/esquema.py"
 ],
@@ -11737,6 +11899,9 @@
 ],
 "Como se dice: «Tiras a el triple veinte».": [
 "editor/esquema_ocio.py"
+],
+"Como se hace.": [
+"juego/menus_museo.py"
 ],
 "Como se le llama: don Anselmo.": [
 "editor/esquema_iglesias.py"
@@ -11846,6 +12011,9 @@
 ],
 "Compra un décimo. Por soñar no cobran.": [
 "juego/respuestas_datos2.py"
+],
+"Comprado a {quien}.": [
+"juego/museos.py"
 ],
 "Comprador de coches": [
 "editor/esquema_locales.py"
@@ -11967,6 +12135,9 @@
 "Comprar, cobrar y recoger cosas.": [
 "juego/catalogo_sonidos.py"
 ],
+"Comprarlo para el museo: es auténtico": [
+"juego/menus_museo.py"
+],
 "Compras de hierro": [
 "data/datos/misiones.json"
 ],
@@ -11987,6 +12158,10 @@
 ],
 "Compras un {coche} para la exposición por {euros} euros.": [
 "juego/locales.py"
+],
+"Compras unas flores en el puesto de la puerta y se las dejas en el jarrón de la lápida.": [
+"juego/museos.py",
+"data/datos/museos.json"
 ],
 "Compras {cant} euros en fichas, juegas un poco para que se vea y cobras el resto como premio, con su papel. Has perdido {perdida} por el camino, pero {v} euros ya tienen explicación.": [
 "juego/capo.py"
@@ -12173,7 +12348,9 @@
 "editor/esquema.py"
 ],
 "Con cero, gratis.": [
-"editor/esquema_iglesias.py"
+"editor/esquema_iglesias.py",
+"editor/esquema_museos.py",
+"editor/esquema_museos.py"
 ],
 "Con cero, la denuncia se dice pero no cuenta.": [
 "editor/esquema.py"
@@ -12415,6 +12592,9 @@
 "Con golpes": [
 "juego/imperio.py"
 ],
+"Con guantes de algodón, despacio": [
+"juego/menus_museo.py"
+],
 "Con hambre avisa gimiendo, y sin fuerzas no busca. Si te tiene miedo, te sigue de lejos y no avisa de los enemigos ni busca.": [
 "juego/menus_extra.py"
 ],
@@ -12478,6 +12658,9 @@
 ],
 "Con la conexión cifrada, nadie que esté entre tú y el servidor puede leer lo que os enviáis.": [
 "juego/menus_enlinea.py"
+],
+"Con la fecha que te parece, sin comprobarla": [
+"juego/menus_museo.py"
 ],
 "Con la gente que sois no podéis sostener más barrios. Hace falta más banda.": [
 "servidor/nucleo.py"
@@ -12609,6 +12792,9 @@
 "Con las armas de fuego no hace falta acercarse tanto, pero cuanto más cerca, más aciertas. La coma cambia al arma siguiente, y la tecla I abre la lista de tus armas.": [
 "data/datos/misiones.json"
 ],
+"Con las de todas las piezas que la tienen, en la Cala del Tuerto sale el sextante.": [
+"editor/esquema_museos.py"
+],
 "Con las flechas izquierda y derecha eliges de dónde se buscan y se descargan las versiones: el servidor del juego, GitHub, las dos o una dirección que escribas tú. Con las dos, se usa la versión más nueva y, si una falla, la otra. Venga de donde venga, solo se instala una versión firmada por quien publica el juego.": [
 "juego/menus_actualizar.py"
 ],
@@ -12622,8 +12808,15 @@
 "servidor/nucleo.py",
 "servidor/nucleo.py"
 ],
+"Con las manos, que es un momento": [
+"juego/menus_museo.py"
+],
 "Con las mejoras del taller que lleva.": [
 "juego/ficha_vehiculo.py"
+],
+"Con las pistas del Tuerto juntas, todo apunta a la Cala del Tuerto, en Isla Tortuga. Allí, con el detector de metales.": [
+"juego/museos.py",
+"data/datos/museos.json"
 ],
 "Con las puertas abiertas no hay tracción.": [
 "juego/ferrocarril.py"
@@ -12970,6 +13163,9 @@
 "Con sí, en persona se venden coches de la exposición.": [
 "editor/esquema_locales.py"
 ],
+"Con sí, en un servidor en línea no se puede firmar, como el de los museos.": [
+"editor/esquema_museos.py"
+],
 "Con sí, es la pista pequeña de un pueblo: llegan y salen avionetas de línea, no aviones grandes, y solo se alquilan avionetas. Con no, es un aeropuerto de ciudad.": [
 "editor/esquema.py"
 ],
@@ -13019,6 +13215,9 @@
 "juego/menus_juego.py"
 ],
 "Con sí, que es lo de serie, cuando te buscan mucho y vas en un vehículo la policía se adelanta mirando hacia dónde vas: corta la calle por delante con patrullas cruzadas, y lo avisa el juego con los metros y el nombre de la calle; el control suena desde donde está. Puedes desviarte antes de llegar o romperlo a toda velocidad, pero te hace daño y sube la búsqueda. Otras veces una patrulla tira una banda de pinchos en tu carril: cámbiate de carril o gira; si la pisas, revienta una rueda, el coche frena peor y no pasa de media velocidad. Los neumáticos reforzados del taller aguantan mejor. Con no, nada de esto. En un servidor con policía común no sale.": [
+"juego/menus_juego.py"
+],
+"Con sí, que es lo de serie, el Museo del Mar y el Museo de la Ciencia se visitan sala por sala con su audioguía, con el planetario y con quien vaya contigo, como una cita; en la sala del pirata Tuerto hay pistas de su tesoro; se puede trabajar de conservador, con visitas guiadas, conservación, guardias de noche, exposiciones, tasaciones y ascensos; lo que encuentras buceando se dona o se vende al museo; y en el Cementerio de la Alameda está la tumba de tu padre, con sus flores y sus recuerdos, que llegan según avanza la historia. Para quien va por el lado oscuro, un golpe al museo con ayuda desde dentro. Con no, son monumentos, como antes. En un servidor en línea se visitan sin pagar, pero no hay trabajo ni compras.": [
 "juego/menus_juego.py"
 ],
 "Con sí, que es lo de serie, en las iglesias se entra: la misa a sus horas, más los domingos, vivida por partes y con su sonido (las campanas, el órgano, las lecturas, la homilía, la colecta, la paz, la comunión y la bendición); la confesión, que cuenta lo que de verdad has hecho y nunca te denuncia; velas, rezos y donativos; las fiestas del patrón con su procesión por las calles; el coro; los bautizos y funerales de los vecinos; y la boda por la iglesia si estáis prometidos. Para quien va por el lado oscuro, forzar el cepillo y una congregación de puerta abierta que blanquea donativos. Con no, las iglesias son monumentos con su campana, como antes. En un servidor en línea no hay colecta, donativos, boda, cepillo ni congregación.": [
@@ -13133,6 +13332,9 @@
 "Con un punto ya sale la primera estrella, si alguien lo ve.": [
 "editor/esquema_defensa.py"
 ],
+"Con un silbido propio, como un nombre.": [
+"data/datos/museos.json"
+],
 "Con un taxi o una furgoneta te sacas un jornal. Súbete y a trabajar.": [
 "juego/respuestas_datos2.py"
 ],
@@ -13150,6 +13352,9 @@
 ],
 "Con una caña y paciencia, cenas gratis.": [
 "juego/respuestas_datos1.py"
+],
+"Con una manguera de aire desde la barca.": [
+"data/datos/museos.json"
 ],
 "Con uno o dos niveles de búsqueda y dinero suficiente, cuando un agente te coge puedes pagar la multa en el acto, intentar sobornarle o dejarte detener. Con no, te detienen siempre, como antes.": [
 "juego/menus_juego.py"
@@ -13521,6 +13726,15 @@
 "Consejos vendo, que para mí no tengo.": [
 "juego/respuestas_datos2.py"
 ],
+"Conservación: el higrómetro": [
+"editor/esquema_museos.py"
+],
+"Conservación: llega una pieza": [
+"editor/esquema_museos.py"
+],
+"Conservación: un daño": [
+"editor/esquema_museos.py"
+],
 "Conservas Cala Brava": [
 "juego/bolsa.py",
 "data/datos/vida.json"
@@ -13550,11 +13764,20 @@
 "Contados desde el día en que se compra. Vacío o cero, no caduca. Lo caducado se tira solo al abrir la nevera o la despensa, avisando.": [
 "editor/esquema.py"
 ],
+"Contar por qué elegiste cada pieza": [
+"juego/menus_museo.py"
+],
 "Contar un chiste": [
 "juego/menus_charla.py"
 ],
+"Contarle cómo te va. Nadie te mete prisa.": [
+"juego/menus_museo.py"
+],
 "Contarle las pequeñas cosas de cada día": [
 "juego/menus_iglesia.py"
+],
+"Contarle lo que sabes de esta sala": [
+"juego/menus_museo.py"
 ],
 "Contarle que os queréis casar": [
 "juego/menus_iglesia.py"
@@ -13610,6 +13833,12 @@
 ],
 "Contestarle igual de mal": [
 "juego/dependiente.py"
+],
+"Contestas bien al grupo": [
+"editor/esquema_museos.py"
+],
+"Contestas mal al grupo": [
+"editor/esquema_museos.py"
 ],
 "Contiene la versión del juego y de Windows, el lector de pantalla, el sonido, los mods, tus opciones de juego, las pantallas que abres, las teclas que pulsas jugando, lo que el juego dice, el estado de la partida cada pocos segundos, y los errores. No contiene nada de lo que escribes en los cuadros de texto, ni mensajes del chat, ni contraseñas o claves, ni tu nombre o el de tus amigos, ni direcciones de internet, ni tu usuario de Windows, ni las rutas de tus carpetas, ni los nombres de tu música, ni tus partidas. Son archivos de texto: puedes leerlos antes de enviarlos.": [
 "juego/menus_registro.py"
@@ -13928,6 +14157,9 @@
 "Corriendo, tú vas a seis.": [
 "editor/esquema_policia.py"
 ],
+"Corta la cinta en las inauguraciones.": [
+"editor/esquema_museos.py"
+],
 "Corta racimos y lo que haga falta.": [
 "data/mods/valdeolmos.json"
 ],
@@ -14099,6 +14331,17 @@
 ],
 "Cruzas el paso a nivel de {nombre} sin tocar la bocina. El puesto de mando lo anota.": [
 "data/datos/ferrocarril.json"
+],
+"Cruzas la puerta de {museo}. Dentro, el aire fresco de las salas, pasos que suenan lejos y alguien que habla bajito.": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
+"Cruzas la verja del Cementerio de la Alameda. Cipreses, grava bajo los pies y un silencio que se oye.": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
+"Cruzó la ciudad entera para devolverla y no aceptó ni las gracias. Ahora que sabes quién firmó lo de tu condena, piensas en él más que nunca.": [
+"data/datos/museos.json"
 ],
 "Crédito concedido: {importe} euros, ingresados en tu cuenta. Lo devuelves en {n} cuotas de {cuota} euros, una cada {entero} días. Se cobran solas, con aviso dos días antes.": [
 "juego/honrado.py"
@@ -14704,6 +14947,9 @@
 "Cuánto pesan las turbulencias": [
 "editor/esquema_vuelo.py"
 ],
+"Cuánto preguntan, de 0 a 100": [
+"editor/esquema_museos.py"
+],
 "Cuánto protege, de 0 a 100": [
 "editor/esquema_imperio.py"
 ],
@@ -14794,7 +15040,8 @@
 "servidor/opciones.py"
 ],
 "Cuántos vienen, como poco": [
-"editor/esquema.py"
+"editor/esquema.py",
+"editor/esquema_museos.py"
 ],
 "Cuántos vigilantes": [
 "editor/esquema.py"
@@ -14906,6 +15153,9 @@
 "Cómo es la casa.": [
 "juego/alquiler.py"
 ],
+"Cómo es, al entrar": [
+"editor/esquema_museos.py"
+],
 "Cómo es, al llegar": [
 "editor/esquema_vehiculos.py"
 ],
@@ -14972,6 +15222,9 @@
 ],
 "Cómo llama el juego a la persona: el contable, tu prima Lola.": [
 "editor/esquema.py"
+],
+"Cómo llegan": [
+"editor/esquema_museos.py"
 ],
 "Cómo llegas: ": [
 "juego/vuelo_pantalla.py"
@@ -15273,6 +15526,9 @@
 "Dani Roca tiene un negocio con las cuentas en regla, un sitio en la asociación de comerciantes y el saludo de los vecinos. También tiene una libreta que no enseña a nadie y un socio con una calavera en el cuello. En Puerto Bravo se puede vivir de dos maneras. Dani ha decidido vivir de las dos, y cada mañana, antes de abrir, mira primero quién espera en la acera.": [
 "data/datos/misiones_honrada.json"
 ],
+"Dani Roca, que lo sacó de la cueva.": [
+"data/datos/museos.json"
+],
 "Dani Roca. Te cayeron tres años por un robo que no cometiste, y el atestado lo firmó el comisario Varela. Me llamo Marta Salgado y quiero saber por qué.": [
 "data/datos/misiones.json"
 ],
@@ -15305,6 +15561,9 @@
 ],
 "Dar la paz a quien tienes al lado": [
 "juego/menus_iglesia.py"
+],
+"Dar las gracias a todo el equipo": [
+"juego/menus_museo.py"
 ],
 "Dar otra cantidad": [
 "juego/menus_iglesia.py"
@@ -15394,6 +15653,9 @@
 "Darle {precio} euros": [
 "juego/menus_charla.py"
 ],
+"Darles una copia de las llaves y que se apañen": [
+"juego/menus_museo.py"
+],
 "Darío": [
 "data/mods/noches_de_neon.json",
 "data/mods/noches_de_neon.json",
@@ -15412,6 +15674,9 @@
 "Das la cara y lo arreglas. El cliente se va más tranquilo de lo que vino.": [
 "data/datos/vida.json"
 ],
+"Das las gracias a todos, uno por uno. Al equipo le brillan los ojos.": [
+"juego/menus_museo.py"
+],
 "Das un rodeo por fuera. Gastas algo más de combustible y de tiempo, y no pasa nada.": [
 "juego/vuelo_pantalla.py"
 ],
@@ -15420,6 +15685,9 @@
 ],
 "Das vueltas a la línea, sin paradas obligatorias. Para bajarte, para y pulsa {esc}. ": [
 "juego/ferrocarril.py"
+],
+"Datos": [
+"editor/esquema_museos.py"
 ],
 "Datos del mod": [
 "editor/esquema.py"
@@ -15433,6 +15701,9 @@
 ],
 "Datos y reglas de este servidor": [
 "juego/menus_enlinea.py"
+],
+"Dañada: al taller de restauración": [
+"juego/menus_museo.py"
 ],
 "Daño": [
 "editor/esquema.py"
@@ -15733,8 +16004,14 @@
 "De goma. Los charcos ya no son problema.": [
 "data/datos/vida.json"
 ],
+"De guardia, para abrirles tú": [
+"juego/menus_museo.py"
+],
 "De la caja solo sacan el jefe y su mano derecha.": [
 "servidor/nucleo.py"
+],
+"De la caza de ballenas a su canto, con piezas prestadas del Museo de la Ciencia. Ideal para los colegios.": [
+"data/datos/museos.json"
 ],
 "De la mercancía guardada, cuánto se llevan, por ciento": [
 "editor/esquema.py"
@@ -15869,6 +16146,9 @@
 ],
 "De qué trata": [
 "editor/esquema_iglesias.py"
+],
+"De qué va": [
+"editor/esquema_museos.py"
 ],
 "De serie, el 5, el más alto.": [
 "editor/esquema_policia.py"
@@ -16019,6 +16299,9 @@
 ],
 "Decir los botones del mando en lugar de las teclas: {v}": [
 "juego/menus_extra.py"
+],
+"Decir que lo consultas y se lo dices luego": [
+"juego/menus_museo.py"
 ],
 "Decir que no has hecho nada malo": [
 "juego/menus_iglesia.py"
@@ -16179,6 +16462,9 @@
 "Dejar a {perro} en la protectora": [
 "juego/menus_extra.py"
 ],
+"Dejar abierta la ventana del patio": [
+"juego/menus_museo.py"
+],
 "Dejar de alquilar la plaza": [
 "juego/vuelo_pantalla.py"
 ],
@@ -16248,11 +16534,17 @@
 "Dejar {euros}": [
 "juego/menus_iglesia.py"
 ],
+"Dejarla en el almacén": [
+"juego/menus_museo.py"
+],
 "Dejarla en la comisaría": [
 "data/datos/vida.json"
 ],
 "Dejarle de miembro": [
 "juego/menus_enlinea.py"
+],
+"Dejarle flores": [
+"juego/menus_museo.py"
 ],
 "Dejarle ir": [
 "juego/dependiente.py"
@@ -16274,6 +16566,9 @@
 "juego/pactos.py",
 "juego/reconquista.py"
 ],
+"Dejarlo como está": [
+"juego/menus_museo.py"
+],
 "Dejarlo en un aviso": [
 "juego/agente.py"
 ],
@@ -16288,6 +16583,9 @@
 ],
 "Dejas a {nombre} en la protectora. Aquí lo cuidarán bien.": [
 "juego/menus_extra.py"
+],
+"Dejas al grupo a medias. Tu jefe se enterará.": [
+"juego/menus_museo.py"
 ],
 "Dejas de caminar solo.": [
 "juego/partida.py",
@@ -16327,6 +16625,9 @@
 ],
 "Dejas el trabajo para empezar la misión.": [
 "juego/misiones.py"
+],
+"Dejas el turno a medias. Tu jefe se enterará.": [
+"juego/menus_museo.py"
 ],
 "Dejas el vehículo de trabajo: se acaba el servicio.": [
 "juego/conduccion.py"
@@ -16408,11 +16709,20 @@
 "Del estado del aparato.": [
 "editor/esquema_vuelo.py"
 ],
+"Del galeón hundido en el Arrecife de las Sirenas.": [
+"data/datos/museos.json"
+],
 "Del mirador al mar": [
 "data/mods/bahia_del_ocaso.json"
 ],
 "Del museo ha desaparecido un cuadro pequeño. El conservador sabe dónde está y no quiere denuncia.": [
 "data/datos/misiones_extra3.json"
+],
+"Del puesto de la puerta. Sube el ánimo, una vez al día.": [
+"juego/menus_museo.py"
+],
+"Delante de la ballena siempre te decía lo mismo: que era el único pasajero que no le había cabido en el taxi.": [
+"data/datos/museos.json"
 ],
 "Demasiado bajo": [
 "editor/esquema_vehiculos.py"
@@ -16441,6 +16751,9 @@
 ],
 "Dentro de un local": [
 "editor/esquema_acustica.py"
+],
+"Dentro de un museo": [
+"juego/catalogo_sonidos.py"
 ],
 "Dentro de un rato, a las {_hora}": [
 "juego/encuentros.py"
@@ -16629,6 +16942,9 @@
 ],
 "Desciendes desde {int} metros.": [
 "juego/vuelo.py"
+],
+"Desconectar la alarma de la sala con tu código": [
+"juego/menus_museo.py"
 ],
 "Desconectarme": [
 "juego/menus_online.py"
@@ -16902,7 +17218,8 @@
 "Despedirte": [
 "juego/menus.py",
 "juego/menus_charla.py",
-"juego/menus_iglesia.py"
+"juego/menus_iglesia.py",
+"juego/menus_museo.py"
 ],
 "Despedirte: el paseo termina aquí": [
 "juego/menus_adultos.py"
@@ -17065,6 +17382,9 @@
 "juego/partida.py"
 ],
 "Destino: {nombre}. Allí, en el menú de la oficina, eliges la jornada y cuenta como turno.": [
+"juego/menus_honrado.py"
+],
+"Destino: {nombre}. Allí, en el menú del museo, eliges el turno: una visita guiada, la conservación o, de noche, la guardia.": [
 "juego/menus_honrado.py"
 ],
 "Destrozar el local, que es de {empresa}": [
@@ -17237,6 +17557,10 @@
 "Devuelves el coche patrulla y dejas el aviso que tuvieras a medias. Sigues siendo agente: el próximo turno lo empiezas en cualquier comisaría.": [
 "juego/agente.py"
 ],
+"Devuelves la audioguía en la entrada. Sales con la cabeza llena de historias.": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
 "Devuelves la cesta a su montón sin comprar nada.": [
 "juego/compra.py",
 "data/datos/vida.json"
@@ -17347,6 +17671,9 @@
 "Dicen que detrás hay gente con corbata.": [
 "juego/respuestas_datos1.py"
 ],
+"Dicen que el Tuerto escondió su oro en Isla Tortuga. Yo creo que lo escondió para que fuéramos a buscarlo: un tesoro es una excusa para salir de casa.": [
+"data/datos/museos.json"
+],
 "Dicen que empezó con un bar y ahora no hay negocio que no pase por él.": [
 "juego/respuestas_datos1.py"
 ],
@@ -17391,6 +17718,9 @@
 ],
 "Dicen, y yo no he dicho nada, que el del almacén del muelle tiene más visitas de noche que de día. Y no van a comprar pescado.": [
 "juego/respuestas_datos1.py"
+],
+"Dices que lo consultas": [
+"editor/esquema_museos.py"
 ],
 "Dices que no con la cabeza. Las sillas se mueven todas a la vez.": [
 "data/datos/misiones_extra2.json"
@@ -17755,6 +18085,9 @@
 "Don Anselmo tiene cita en el hospital y le han dicho que no vaya solo, que el barrio está revuelto.": [
 "data/datos/misiones_extra2.json"
 ],
+"Don Fermín carraspea: «Eso no es así. {respuesta}».": [
+"data/datos/museos.json"
+],
 "Don Fermín, el cura que lleva la ermita de San Roque. Mayor, tranquilo, con un perro que le sigue a todas partes, como al santo.": [
 "data/datos/iglesias.json"
 ],
@@ -17770,14 +18103,29 @@
 "Don de gentes": [
 "juego/vida.py"
 ],
+"Donación de {quien}.": [
+"juego/museos.py"
+],
 "Donar 50 euros": [
 "juego/menus_vida.py"
 ],
 "Donar 500 euros": [
 "juego/menus_vida.py"
 ],
+"Donar o vender lo que has encontrado": [
+"juego/menus_museo.py"
+],
+"Donar o vender lo que has encontrado: ": [
+"juego/menus_museo.py"
+],
+"Donar {objeto}": [
+"juego/menus_museo.py"
+],
 "Donarla al Museo del Mar": [
 "data/datos/misiones_extra.json"
+],
+"Donas algo al museo": [
+"editor/esquema_museos.py"
 ],
 "Donas {cantidad} euros. Te dan las gracias de corazón.": [
 "juego/vida.py"
@@ -17882,6 +18230,16 @@
 ],
 "Dos notas a la vez, como los coches europeos de antes.": [
 "data/datos/vida.json"
+],
+"Dos palmos bajo la arena, junto a un pozo seco, el detector se vuelve loco: ¡el sextante del pirata Tuerto! Al museo le encantaría tenerlo.": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
+"Dos palmos bajo la arena, junto a un pozo seco: hace falta un detector de metales.": [
+"data/datos/museos.json"
+],
+"Dos pitidos electrónicos cortos y un tic: mides la humedad y la temperatura de una sala.": [
+"juego/catalogo_sonidos.py"
 ],
 "Dos plantas, espectáculo a medianoche y la cola más larga de la ciudad.": [
 "data/mods/noches_de_neon.json"
@@ -18076,6 +18434,7 @@
 "editor/esquema_iglesias.py",
 "editor/esquema_limpieza.py",
 "editor/esquema_locales.py",
+"editor/esquema_museos.py",
 "editor/esquema_noches.py",
 "editor/esquema_ocio.py",
 "editor/esquema_policia.py",
@@ -18111,11 +18470,17 @@
 "juego/golpes.py",
 "data/datos/vida.json"
 ],
+"Día de descanso del museo": [
+"editor/esquema_museos.py"
+],
 "Día de ensayo del coro": [
 "editor/esquema_iglesias.py"
 ],
 "Día de las fiestas dentro de ese ciclo": [
 "editor/esquema_iglesias.py"
+],
+"Día que cierra por descanso": [
+"editor/esquema_museos.py"
 ],
 "Día que libra": [
 "editor/esquema.py"
@@ -18174,6 +18539,12 @@
 ],
 "Días entre los que se puede elegir la fecha": [
 "editor/esquema_iglesias.py"
+],
+"Días hasta la inauguración, como mucho": [
+"editor/esquema_museos.py"
+],
+"Días hasta la inauguración, como poco": [
+"editor/esquema_museos.py"
 ],
 "Días hasta poder repetirlo contra la misma banda": [
 "editor/esquema.py"
@@ -18641,6 +19012,10 @@
 "El Cauce Seco: casas bajas a los dos lados de un río que lleva tres años sin agua. Dos horas de grifo al día y colas con garrafas. Fue el barrio de Los Aljibes.": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"El Cementerio de la Alameda está cerrado. Abre a las {abre}.": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
 "El Centro": [
 "data/datos/ciudad.json",
 "data/mods/bahia_del_ocaso.json"
@@ -18827,6 +19202,9 @@
 "El Mellao te alarga un bolígrafo. ¿Qué haces?": [
 "data/datos/misiones_honrada.json"
 ],
+"El Museo del Mar y el Museo de la Ciencia: visitas guiadas, conservación y guardias de noche. Empleo de confianza: piden la ficha limpia.": [
+"data/datos/vida.json"
+],
 "El Noray": [
 "data/datos/vida.json"
 ],
@@ -18897,6 +19275,9 @@
 ],
 "El Trueno": [
 "data/datos/vida.json"
+],
+"El Tuerto: leyenda y verdad": [
+"data/datos/museos.json"
 ],
 "El Vendaval": [
 "data/datos/vida.json"
@@ -19121,8 +19502,14 @@
 "El arma: {nombre}": [
 "juego/menus_enlinea.py"
 ],
+"El arpón de los balleneros": [
+"data/datos/museos.json"
+],
 "El arroz que cae como lluvia fina, los aplausos y un «¡vivan!»: la salida de una boda, o un bautizo.": [
 "juego/catalogo_sonidos.py"
+],
+"El astrolabio de oro": [
+"data/datos/museos.json"
 ],
 "El atracador ha huido con el botín.": [
 "data/datos/vida.json"
@@ -19361,6 +19748,9 @@
 "data/mods/penas_altas.json",
 "data/mods/penas_altas.json"
 ],
+"El canto grabado": [
+"data/datos/museos.json"
+],
 "El capataz": [
 "data/datos/misiones_extra.json"
 ],
@@ -19385,6 +19775,9 @@
 "El carguero de la Roca del Diablo": [
 "data/datos/vida.json"
 ],
+"El casco de buzo": [
+"data/datos/museos.json"
+],
 "El casco del viejo mercante, partido en dos y cubierto de algas.": [
 "data/datos/vida.json"
 ],
@@ -19396,6 +19789,16 @@
 ],
 "El cauce pone las cisternas y los muelles ponemos el hierro. Y [el chico|la chica], que ya ha demostrado para qué sirve, hace de puente.": [
 "data/mods/bahia_del_ocaso.json"
+],
+"El cementerio": [
+"editor/esquema_museos.py"
+],
+"El cementerio está cerrado": [
+"editor/esquema_museos.py"
+],
+"El cementerio: números y frases": [
+"editor/esquema_museos.py",
+"editor/esquema_museos.py"
 ],
 "El centro de Monteferro: el banco, el hospital y las oficinas de la compañía minera.": [
 "data/datos/mapas/monteferro.json"
@@ -19471,6 +19874,9 @@
 "El ciclomotor de los repartidores.": [
 "data/datos/vehiculos.json"
 ],
+"El cielo gira deprisa y pasan las estaciones en un minuto. Orión sale por el este con su cinturón de tres estrellas.": [
+"data/datos/museos.json"
+],
 "El cifrado es obligatorio pero no hay certificado y no se ha podido crear: hace falta el programa openssl.": [
 "servidor/nucleo.py"
 ],
@@ -19478,6 +19884,9 @@
 "juego/catalogo_sonidos.py"
 ],
 "El claxon musical del taller de tuneo: una melodía alegre de trompeta.": [
+"juego/catalogo_sonidos.py"
+],
+"El clic de una cerradura y un cristal que vibra: se abre una vitrina o llega una pieza.": [
 "juego/catalogo_sonidos.py"
 ],
 "El cliente": [
@@ -19543,6 +19952,12 @@
 "data/mods/isla_de_los_vientos.json",
 "data/mods/isla_de_los_vientos.json",
 "data/mods/isla_de_los_vientos.json"
+],
+"El cofre del Tuerto": [
+"data/datos/museos.json"
+],
+"El cofre que se sacó de la Cueva del Tuerto, con sus doblones. Lo donó al museo Dani Roca, y su nombre está en esta placa.": [
+"data/datos/museos.json"
 ],
 "El comedor del barrio, que da de comer cada día a quien lo necesita. Aceptan donativos y manos.": [
 "data/datos/ciudad.json"
@@ -19722,6 +20137,9 @@
 "El coto te compra la carne y las pieles.": [
 "juego/ocio.py"
 ],
+"El cuaderno de bitácora del Tuerto": [
+"data/datos/museos.json"
+],
 "El cuaderno tiene fechas, matrículas y un nombre que se repite: el Bodeguero.": [
 "data/mods/costa_dorada.json"
 ],
@@ -19824,6 +20242,9 @@
 ],
 "El depósito ya está lleno.": [
 "juego/menus_juego.py"
+],
+"El derecho: llevaba el parche en el ojo derecho.": [
+"data/datos/museos.json"
 ],
 "El desguace de la Peña del Cobre. Pagan por cualquier vehículo y no miran la matrícula.": [
 "data/mods/bahia_del_ocaso.json"
@@ -19996,11 +20417,17 @@
 "juego/defensa.py",
 "data/datos/vida.json"
 ],
+"El esqueleto de la ballena": [
+"data/datos/museos.json"
+],
 "El estanque de los patos, en mitad del Parque de la Alameda. Bancos de madera y sombra de álamos.": [
 "data/datos/ciudad.json"
 ],
 "El expediente": [
 "data/datos/misiones_extra2.json"
+],
+"El falucho de la cofradía": [
+"data/datos/museos.json"
 ],
 "El farero está con fiebre y hoy sube la marea fuerte. Hay que encender las cuatro luces de la isla antes de que oscurezca.": [
 "data/mods/isla_de_los_vientos.json"
@@ -20107,17 +20534,26 @@
 "El gestor. Dinero sin justificar: {int} euros. Llevas {dinero}": [
 "juego/menus_capo.py"
 ],
+"El golpe a {museo}": [
+"juego/menus_museo.py"
+],
 "El golpe del bingo": [
 "data/datos/misiones_extra.json"
 ],
 "El golpe del ritmo en la mesa: empuja a la vez. Más agudo cuanto más vas ganando.": [
 "juego/catalogo_sonidos.py"
 ],
+"El golpe desde dentro": [
+"editor/esquema_museos.py"
+],
 "El golpe ha salido bien y te ha tocado más de lo que esperabas. ¿Qué haces con el sobrante?": [
 "data/datos/misiones_extra.json"
 ],
 "El golpe suspende un asalto": [
 "editor/esquema.py"
+],
+"El grabado del pirata": [
+"data/datos/museos.json"
 ],
 "El gran premio": [
 "data/datos/misiones_extra2.json"
@@ -20131,8 +20567,15 @@
 "El grupo de misión está otra vez completo.": [
 "juego/enlinea.py"
 ],
+"El grupo se aburre.": [
+"juego/menus_museo.py"
+],
 "El grupo se deshace para todos y se avisa a los demás.": [
 "juego/menus_enlinea.py"
+],
+"El grupo se despide en la puerta. Nota de la visita: {nota} de cien.": [
+"juego/museos.py",
+"data/datos/museos.json"
 ],
 "El grupo se ha deshecho.": [
 "juego/enlinea.py"
@@ -20211,6 +20654,10 @@
 ],
 "El hermano de Carmela sabe dónde está la prueba de que eres inocente.": [
 "data/datos/misiones_extra2.json"
+],
+"El higrómetro de {sala} marca {humedad} por ciento de humedad y {temp} grados.": [
+"juego/museos.py",
+"data/datos/museos.json"
 ],
 "El hilo donde el autor anuncia cada versión y donde los jugadores cuentan lo que encuentran. El foro es de la Sala de Juegos, no del proyecto.": [
 "data/datos/comunidad.json"
@@ -20449,8 +20896,16 @@
 "juego/capo.py",
 "data/datos/vida.json"
 ],
+"El laboratorio dice lo contrario. Tu jefe no está nada contento.": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
 "El laboratorio ha contestado, y Nerea necesita ojos en Los Miradores.": [
 "data/mods/bahia_del_ocaso.json"
+],
+"El laboratorio te da la razón. Tu jefe toma nota.": [
+"juego/museos.py",
+"data/datos/museos.json"
 ],
 "El laboratorio, con su minijuego": [
 "juego/menus_juego.py"
@@ -20475,6 +20930,12 @@
 ],
 "El lugar del otro mapa en el que apareces.": [
 "editor/esquema.py"
+],
+"El lugar que ya está en el mapa. Al entrar, abre el cementerio con la tumba del padre.": [
+"editor/esquema_museos.py"
+],
+"El lugar que ya está en el mapa. Al entrar, abre el museo.": [
+"editor/esquema_museos.py"
 ],
 "El lugar que ya está en el mapa: un monumento con campana. Al entrar, abre la iglesia.": [
 "editor/esquema_iglesias.py"
@@ -20539,6 +21000,9 @@
 "El mercado de San Lucero. Doña Remedios, la del puesto de especias, manda aquí más que el alcalde.": [
 "data/datos/mapas/san_lucero.json"
 ],
+"El mercante que se hundió hace cien años al sur del puerto. Sus restos siguen ahí abajo, y los buceadores aún sacan cosas.": [
+"data/datos/museos.json"
+],
 "El mesonero": [
 "data/mods/valdeolmos.json",
 "data/mods/valdeolmos.json",
@@ -20546,6 +21010,9 @@
 ],
 "El mesonero te paga sin dejar de remover la olla.": [
 "data/mods/valdeolmos.json"
+],
+"El meteorito de Villaseca": [
+"data/datos/museos.json"
 ],
 "El miedo no lo conozco.": [
 "juego/respuestas_datos2.py"
@@ -20663,12 +21130,34 @@
 "El mundo suena distinto: los ruidos tienen color y las voces llegan de lejos. Cuesta saber cuánto rato ha pasado.": [
 "data/datos/sustancias.json"
 ],
+"El murciélago y su eco": [
+"data/datos/museos.json"
+],
+"El museo a oscuras, de ronda en ronda. Si alguien entra a robar, tú decides: la policía, la linterna o ir a por él. Cuenta como turno.": [
+"juego/menus_museo.py"
+],
+"El museo está cerrado": [
+"editor/esquema_museos.py"
+],
+"El museo no acepta {objeto}: es robado y lo sabe.": [
+"juego/menus_museo.py"
+],
+"El museo paga más que una casa de empeños por lo que es de verdad historia.": [
+"juego/menus_museo.py"
+],
+"El museo te compra {objeto} por {euros} euros. Irá a {sala}.": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
 "El más cercano: ": [
 "juego/destinos.py"
 ],
 "El más grande decide que ahora la pelea es contigo.": [
 "juego/agente.py",
 "data/datos/vida.json"
+],
+"El más largo.": [
+"data/datos/museos.json"
 ],
 "El más largo: una calle entre pinos que dobla hacia la derecha.": [
 "data/datos/ocio.json"
@@ -20788,6 +21277,9 @@
 "El pantalán de Isla Tortuga, al norte de la isla.": [
 "data/datos/mapas/mar.json"
 ],
+"El papel de envolver que cruje y un ramo que se deja en el jarrón.": [
+"juego/catalogo_sonidos.py"
+],
 "El paquete de la versión contiene rutas no permitidas. No se instala.": [
 "juego/actualizador.py",
 "juego/actualizador.py"
@@ -20806,6 +21298,9 @@
 ],
 "El parque de bomberos del polígono. Siempre hay un camión listo en la puerta.": [
 "data/datos/ciudad.json"
+],
+"El pasajero del casino": [
+"data/datos/museos.json"
 ],
 "El paso se cumple cuando el jugador hace eso de verdad, no al llegar a un sitio. Sirve para los tutoriales.": [
 "editor/esquema.py"
@@ -20896,6 +21391,9 @@
 ],
 "El piloto sigue hacia {nombre}.": [
 "juego/conduccion.py"
+],
+"El pirata del Mar de Poniente, entre lo que se cuenta y lo que se sabe. Gusta a los turistas.": [
+"data/datos/museos.json"
 ],
 "El piso sigue igual: el hule de la mesa, el reloj de cuco, la foto de tu padre junto a su taxi. Dejas el petate en el suelo. Estás en casa.": [
 "data/datos/misiones.json"
@@ -21058,6 +21556,12 @@
 "El punto más alto de la ciudad. Desde aquí se ve dónde hay verde y dónde no.": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"El péndulo": [
+"juego/catalogo_sonidos.py"
+],
+"El péndulo de Foucault": [
+"data/datos/museos.json"
+],
 "El que conducía ese coche se llama Rubio, y se juega el sueldo corriendo en la Recta del Polígono. Dice que solo habla con quien le gane.": [
 "data/datos/misiones_extra2.json"
 ],
@@ -21131,6 +21635,9 @@
 ],
 "El registro de esta sesión está en la carpeta data, logs, {basename}. Se guardan las cinco últimas sesiones, cada una en su carpeta con la fecha y la hora; las más antiguas se borran solas.": [
 "juego/menus_registro.py"
+],
+"El reloj del museo": [
+"data/datos/museos.json"
 ],
 "El remolque de los Naranjos": [
 "data/datos/vida.json"
@@ -21368,8 +21875,14 @@
 "servidor/nucleo.py",
 "servidor/nucleo.py"
 ],
+"El sextante del pirata Tuerto, desenterrado en la Cala del Tuerto siguiendo las pistas de este museo.": [
+"data/datos/museos.json"
+],
 "El silbato del jefe de estación": [
 "editor/esquema_tren.py"
+],
+"El silbido largo de la bola del péndulo al pasar y un bolo de madera que cae.": [
+"juego/catalogo_sonidos.py"
 ],
 "El sindicato necesita llevar algo urgente a Puerto Bravo, y solo hay una manera rápida.": [
 "data/datos/misiones_extra2.json"
@@ -21416,6 +21929,9 @@
 ],
 "El sospechoso se ha escapado.": [
 "juego/trabajos.py"
+],
+"El sudor de las manos estropea las piezas.": [
+"juego/menus_museo.py"
 ],
 "El sueldo llega justo a fin de mes, y a veces ni eso.": [
 "juego/respuestas_datos1.py"
@@ -21465,6 +21981,9 @@
 ],
 "El tanto por ciento del precio que recupera quien vende su casa o su negocio al mercado.": [
 "servidor/opciones.py"
+],
+"El taxi de tu padre": [
+"data/datos/museos.json"
 ],
 "El taxi te deja en {nombre} por {coste} euros. Son las {hora_txt}.": [
 "juego/menus_juego.py"
@@ -21550,6 +22069,9 @@
 ],
 "El tornero te avisa: sin acero no hay armas.": [
 "data/datos/vida.json"
+],
+"El trabajo de conservador": [
+"editor/esquema_museos.py"
 ],
 "El trabajo y el mar": [
 "data/datos/iglesias.json"
@@ -21686,6 +22208,9 @@
 "El viento en la cara, cuando vas en helicóptero.": [
 "juego/catalogo_sonidos.py"
 ],
+"El viento entre los cipreses y un pájaro lejano: estás en el Cementerio de la Alameda.": [
+"juego/catalogo_sonidos.py"
+],
 "El volquete de noche": [
 "data/mods/penas_altas.json"
 ],
@@ -21706,6 +22231,9 @@
 ],
 "El {cifras}, del día {sorteo}: salió el {cifras2}. Sin premio": [
 "juego/loteria.py"
+],
+"El {dia}": [
+"juego/menus_museo.py"
 ],
 "El {dia}, a las {hora}": [
 "juego/menus_iglesia.py"
@@ -21854,6 +22382,9 @@
 "Elige una función y pulsa Intro. No se pueden cambiar Escape, Intro, F1, F12, la Mayúsculas derecha ni las teclas de control y alt": [
 "juego/menus_juego.py"
 ],
+"Elige una pieza para «{titulo}»: quedan {n}": [
+"juego/menus_museo.py"
+],
 "Elige una receta. Gasta sus ingredientes, de lo guardado aquí o de lo que traes, y tarda su tiempo del juego. Salen varias raciones: te comes una y las demás van a la nevera. Lo cocinado alimenta mucho más que lo envasado, y con la práctica sale mejor.": [
 "juego/menus_cocina.py"
 ],
@@ -21880,6 +22411,9 @@
 ],
 "Eliges el destino. Quien llega primero se lleva las apuestas.": [
 "juego/menus_enlinea.py"
+],
+"Eliges el tema, tres piezas, el público y el día. Si las piezas encajan con el tema y aciertas con el público, el museo gana fama y tú, una prima y un mérito.": [
+"juego/menus_museo.py"
 ],
 "Eliges la hora y quedáis en un bar de su localidad. Si vas, invitas tú, os hacéis más amigos, se te sube el ánimo y te cuenta lo que se dice por ahí.": [
 "juego/menus_charla.py"
@@ -22068,6 +22602,9 @@
 ],
 "Empieza el asalto": [
 "editor/esquema.py"
+],
+"Empieza el planetario": [
+"editor/esquema_museos.py"
 ],
 "Empieza esta misión del buen camino. Es una historia aparte, que se hace sin cometer delitos: nadie te obliga a seguirla, y seguirá esperándote aquí.": [
 "juego/honrado.py"
@@ -22357,6 +22894,9 @@
 "En casa va a la {donde_va}.": [
 "juego/compra.py"
 ],
+"En casa, con la luz encendida": [
+"juego/menus_museo.py"
+],
 "En casa, el agua no falta: quita toda la sed.": [
 "juego/menus_cocina.py"
 ],
@@ -22562,6 +23102,10 @@
 ],
 "En el nivel normal.": [
 "editor/esquema_honrado.py"
+],
+"En el patio te espera el Tasador, un hombre de voz suave que compra lo que no se puede vender: «Usted conoce las alarmas. Yo conozco a los compradores».": [
+"juego/museos.py",
+"data/datos/museos.json"
 ],
 "En el periódico quieren saber adónde va cada tarde el prestamista del Barrio Viejo.": [
 "data/datos/misiones_extra2.json"
@@ -22802,6 +23346,9 @@
 "En la armería venden de todo, con papeles o sin ellos, según a quién preguntes.": [
 "juego/respuestas_datos2.py"
 ],
+"En la bahía vive una familia de delfines mulares. Se llaman entre ellos con silbidos, cada uno con el suyo.": [
+"data/datos/museos.json"
+],
 "En la bolsa compras acciones de las empresas de la comarca. Ganas si las vendes más caras de lo que te costaron, y pierdes si las vendes más baratas. Los precios se mueven cada medianoche: unas empresas poco, otras mucho, y de vez en cuando una noticia las hace dar un salto. Algunas reparten dividendos cada {entero} días: un tanto por ciento de lo que vale cada acción, que te llega al banco sin vender nada. Lo que pasa en la historia también las mueve. Mientras tengas acciones, cada medianoche el juego te dice cuánto valen y cuánto ganas o pierdes.": [
 "juego/bolsa.py"
 ],
@@ -22825,6 +23372,9 @@
 ],
 "En la caja sobran {euros}: has cobrado de más a alguien.": [
 "data/datos/vida.json"
+],
+"En la cala del sur de Isla Tortuga, junto al muelle.": [
+"data/datos/museos.json"
 ],
 "En la calle": [
 "editor/esquema_policia.py",
@@ -23032,6 +23582,9 @@
 "En las travesías entre localidades.": [
 "editor/esquema_vuelo.py"
 ],
+"En las visitas guiadas. Sin valor, nadie pregunta por ella.": [
+"editor/esquema_museos.py"
+],
 "En los cruces suena el semáforo: un tictac rápido significa que puedes cruzar la calle andando hacia el norte o el sur. Un pío lento, que puedes cruzar la avenida hacia el este o el oeste.": [
 "juego/ayuda.py"
 ],
@@ -23100,6 +23653,9 @@
 ],
 "En minúscula: dependiente de supermercado.": [
 "editor/esquema_locales.py"
+],
+"En minúscula: la sala de la ballena.": [
+"editor/esquema_museos.py"
 ],
 "En minúscula: tienda de ropa.": [
 "editor/esquema_locales.py"
@@ -23187,6 +23743,9 @@
 ],
 "En plena vendimia nadie baja al pueblo a por el pan. La panadera necesita a alguien con ruedas.": [
 "data/datos/misiones_extra3.json"
+],
+"En pocas islas, y una es Isla Tortuga.": [
+"data/datos/museos.json"
 ],
 "En proporción a los demás: con 10 sale cinco veces más que con 2. Con cero, nunca.": [
 "editor/esquema_imperio.py"
@@ -23293,6 +23852,12 @@
 "En un mostrador de averías: «le chirría al frenar».": [
 "editor/esquema_locales.py"
 ],
+"En un museo: la visita con la audioguía, el planetario, una visita guiada, un turno de conservación, la guardia de noche y el golpe. Las mismas teclas": [
+"herramientas/generar_datos.py"
+],
+"En un olivar de Villaseca, en 1952.": [
+"data/datos/museos.json"
+],
 "En un pedido caben {tope} cosas como mucho.": [
 "juego/domicilio.py"
 ],
@@ -23313,6 +23878,9 @@
 ],
 "En un servidor en línea el dinero del fondo no cuenta: el dinero lo lleva el servidor.": [
 "juego/pecios.py"
+],
+"En un servidor en línea el museo no compra.": [
+"juego/menus_museo.py"
 ],
 "En un servidor en línea el salto cuenta, pero sin premio: el dinero lo lleva el servidor.": [
 "juego/acrobacias.py"
@@ -23369,6 +23937,9 @@
 "En un servidor en línea no hay créditos, impuestos ni dirección de negocios: el dinero lo arbitra el servidor. Sí hay contratos fijos, con la nómina que paga el servidor.": [
 "juego/honrado.py"
 ],
+"En un servidor en línea no hay este empleo: es para jugar sin conexión.": [
+"juego/honrado.py"
+],
 "En un servidor en línea no hay impuestos ni facturas.": [
 "juego/honrado.py"
 ],
@@ -23377,6 +23948,9 @@
 ],
 "En un servidor en línea no hay negocios del crimen: el dinero lo arbitra el servidor.": [
 "juego/imperio.py"
+],
+"En un servidor en línea no hay trabajo en el museo.": [
+"juego/menus_museo.py"
 ],
 "En un servidor en línea no puedes quedarte con locales sin comprarlos: los negocios son de los jugadores y los barrios, de sus bandas. Juega sin conexión para tomarlos.": [
 "juego/locales.py"
@@ -23734,6 +24308,15 @@
 "juego/vuelo.py",
 "data/datos/vida.json"
 ],
+"Encender el deshumidificador": [
+"juego/menus_museo.py"
+],
+"Encender el humidificador": [
+"juego/menus_museo.py"
+],
+"Encender la linterna y gritar": [
+"juego/menus_museo.py"
+],
 "Encender una vela": [
 "juego/catalogo_sonidos.py",
 "juego/menus_iglesia.py"
@@ -23750,6 +24333,10 @@
 ],
 "Enciendes el detector de metales": [
 "juego/pantallas.py"
+],
+"Enciendes la linterna y gritas. Una sombra sale corriendo por la ventana del patio y se deja la bolsa.": [
+"juego/museos.py",
+"data/datos/museos.json"
 ],
 "Enciendes las luces de la exposición de {lugar}. A esperar clientes.": [
 "data/datos/vida.json"
@@ -23788,6 +24375,9 @@
 ],
 "Encuentras algo del dueño": [
 "editor/esquema_locales.py"
+],
+"Encuentras el sextante del Tuerto": [
+"editor/esquema_museos.py"
 ],
 "Enderezar el vehículo hacia el punto cardinal más cercano": [
 "juego/mando.py"
@@ -23977,6 +24567,9 @@
 "Entrar en el laboratorio": [
 "juego/laboratorio.py"
 ],
+"Entrar en el planetario": [
+"juego/menus_museo.py"
+],
 "Entrar en un local": [
 "juego/catalogo_sonidos.py"
 ],
@@ -24047,12 +24640,18 @@
 "Entre cuatro subís al tejado. A media tarde ya no gotea, y huele a potaje.": [
 "data/mods/penas_altas.json"
 ],
+"Entre dos, sin prisas.": [
+"juego/menus_museo.py"
+],
 "Entre la chatarra aparece {cosa}. A la mochila: en una casa de empeños te la compran.": [
 "juego/limpieza.py",
 "data/datos/limpieza.json"
 ],
 "Entre la escoria aún aparecen herramientas, monedas y alguna pepita.": [
 "data/mods/penas_altas.json"
+],
+"Entre los dos la sacáis sin un rasguño.": [
+"juego/menus_museo.py"
 ],
 "Entre los pilotes pican la corvina y, con suerte, el pez limón.": [
 "data/mods/bahia_del_ocaso.json"
@@ -24140,6 +24739,10 @@
 ],
 "Entregas un regalo: papel de envolver.": [
 "juego/catalogo_sonidos.py"
+],
+"Entregas {objeto} al museo. Irá a {sala}, con una cartela que lleva tu nombre.": [
+"juego/museos.py",
+"data/datos/museos.json"
 ],
 "Entrelazar los dedos": [
 "data/datos/escenas_privadas.json"
@@ -24485,6 +25088,9 @@
 "juego/reconquista.py",
 "data/datos/vida.json"
 ],
+"Es una ballena de aleta que varó en la Playa Dorada en 1931. Los pescadores tardaron una semana en sacarla del agua, y los huesos, diez años en llegar aquí.": [
+"data/datos/museos.json"
+],
 "Es una bebida": [
 "editor/esquema.py"
 ],
@@ -24582,6 +25188,9 @@
 "Esa noche pasa un chaval a recoger el sobre. Ni te mira. Tu persiana amanece intacta, y tú, un poco más pequeñ[o|a].": [
 "data/datos/misiones_honrada.json"
 ],
+"Esa noche te quedas en casa.": [
+"juego/menus_museo.py"
+],
 "Esa noche, en La Gaviota, Encarna invita a todo el barrio. El Chispas canta, La Rusa casi sonríe y tú miras por la ventana tu ciudad. Puerto Bravo vuelve a ser de su gente.": [
 "data/datos/misiones.json"
 ],
@@ -24605,6 +25214,9 @@
 ],
 "Esa sale dentro de mucho: a las {hora}. Elige una más cercana.": [
 "juego/ferrocarril.py"
+],
+"Esa tarde dejas la ventana del patio sin el pestillo.": [
+"juego/menus_museo.py"
 ],
 "Escape": [
 "juego/ayuda.py",
@@ -24811,6 +25423,12 @@
 "Escribes el nombre que quieras y así la reconoces en tus listas. Si lo dejas en blanco, recupera el del modelo.": [
 "juego/vuelo_pantalla.py"
 ],
+"Escribes el parte con la hora y una foto.": [
+"juego/menus_museo.py"
+],
+"Escribes la cartela. ¿Cómo la haces?": [
+"juego/menus_museo.py"
+],
 "Escribes, por ejemplo, abre la puerta, y los que están a menos de {metros} metros oyen tu nombre y abre la puerta. También con Control F10 y, con mando, en el menú de acciones. Hay acciones ya escritas: Tabulador, o el botón X o Cuadrado, pasa por ellas.": [
 "juego/menus_enlinea.py"
 ],
@@ -24848,8 +25466,14 @@
 "Escucha esto y no te desmayes. Han traído un Fórmula Centella para una exhibición en el Estadio Municipal. Uno de verdad. Cincuenta y cuatro metros por segundo.": [
 "data/datos/misiones_extra2.json"
 ],
+"Escucha todas las piezas de los dos museos y lleva flores a la tumba de tu padre.": [
+"juego/extras2.py"
+],
 "Escucha, ": [
 "juego/respuestas.py"
+],
+"Escuchar al Tasador": [
+"juego/menus_museo.py"
 ],
 "Escuchar cómo te llamarán": [
 "juego/menus_vida.py"
@@ -24959,6 +25583,12 @@
 ],
 "Ese día, aquí, en {iglesia}.": [
 "juego/menus_iglesia.py"
+],
+"Ese día, ven al museo donde se hace.": [
+"juego/menus_museo.py"
+],
+"Ese día, ven al museo para la inauguración. Si no vienes, se inaugura igual.": [
+"juego/menus_museo.py"
 ],
 "Ese empleo no existe en la versión del juego con la que va este servidor.": [
 "servidor/nucleo.py"
@@ -25690,6 +26320,9 @@
 "Estrellas de búsqueda con las que todavía viene": [
 "editor/esquema.py"
 ],
+"Estrellas, meteoritos, relojes y faros: cómo nos orientamos. Para los colegios.": [
+"data/datos/museos.json"
+],
 "Estrenar el juguete": [
 "data/datos/noches.json"
 ],
@@ -25930,6 +26563,9 @@
 "juego/sistemas.py"
 ],
 "Estás dentro de un local y fuera llueve: las gotas golpean el tejado.": [
+"juego/catalogo_sonidos.py"
+],
+"Estás dentro de un museo: el aire acondicionado, pasos lejanos con eco y alguien que habla bajito.": [
 "juego/catalogo_sonidos.py"
 ],
 "Estás dentro de una iglesia: la nave de piedra, quieta y fresca, con una tos lejana, un banco que cruje y pasos al fondo, todo con su eco largo.": [
@@ -26329,8 +26965,26 @@
 "Exportar coches: la nave del puerto": [
 "editor/esquema_imperio.py"
 ],
+"Exposiciones temporales": [
+"editor/esquema_museos.py"
+],
 "Exposición de {a} coches; margen normal del {b} por ciento": [
 "editor/esquema_locales.py"
+],
+"Exposición temporal": [
+"editor/esquema_museos.py"
+],
+"Exposición: la inauguración": [
+"editor/esquema_museos.py"
+],
+"Exposición: pasa sin pena ni gloria": [
+"editor/esquema_museos.py"
+],
+"Exposición: se fija la fecha": [
+"editor/esquema_museos.py"
+],
+"Exposición: un éxito": [
+"editor/esquema_museos.py"
 ],
 "Expulsar a ": [
 "panel_servidor/ventana.py"
@@ -26552,11 +27206,17 @@
 "juego/iglesias.py",
 "data/datos/iglesias.json"
 ],
+"Fama con la que empieza cada museo, de 0 a 100": [
+"editor/esquema_museos.py"
+],
 "Fama con la que empieza, de 0 a 100": [
 "editor/esquema_imperio.py"
 ],
 "Fama en la calle con la que las bandas respetan tus negocios": [
 "editor/esquema_honrado.py"
+],
+"Fama en la calle desde la que aparece el Tasador": [
+"editor/esquema_museos.py"
 ],
 "Fama en la calle desde la que aparece la opción de forzarlo": [
 "editor/esquema_iglesias.py"
@@ -26590,6 +27250,12 @@
 ],
 "Fama que da o quita": [
 "editor/esquema.py"
+],
+"Fama que gana el museo con una buena exposición": [
+"editor/esquema_museos.py"
+],
+"Fama que gana o pierde el museo con una visita guiada": [
+"editor/esquema_museos.py"
 ],
 "Fama que pierde cada noche": [
 "editor/esquema_imperio.py"
@@ -27172,6 +27838,9 @@
 "Flechas: mover el cursor. Tabulador: lugares cercanos al cursor. N: descripción. D: distancia desde tu posición. Inicio: volver a donde estás. Intro: marcar en el GPS. Escape: salir.": [
 "juego/pantallas.py"
 ],
+"Flores en la tumba": [
+"juego/catalogo_sonidos.py"
+],
 "Flota en el agua": [
 "editor/esquema_limpieza.py"
 ],
@@ -27332,6 +28001,8 @@
 "editor/esquema_locales.py",
 "editor/esquema_locales.py",
 "editor/esquema_locales.py",
+"editor/esquema_museos.py",
+"editor/esquema_museos.py",
 "editor/esquema_noches.py",
 "editor/esquema_ocio.py",
 "editor/esquema_ocio.py",
@@ -27736,6 +28407,9 @@
 "Frenos: frena en menos metros": [
 "editor/esquema.py"
 ],
+"Frente a Isla Tortuga.": [
+"data/datos/museos.json"
+],
 "Frente a la Punta Negra": [
 "data/datos/mapas/mar.json"
 ],
@@ -27918,6 +28592,9 @@
 ],
 "Funciona. Ha contestado {v}, con el modelo {mod}, en {v2:.1f} segundos. Ha dicho: {respuesta}": [
 "juego/ia.py"
+],
+"Fundación de los Museos de la Costa": [
+"data/datos/vida.json"
 ],
 "Fundar la banda lo pagas de tu bolsillo; los barrios y las guerras se pagan con la caja de la banda.": [
 "juego/menus_enlinea.py"
@@ -28146,6 +28823,9 @@
 "juego/catalogo_sonidos.py"
 ],
 "Gaviotas, en la playa y en el puerto.": [
+"juego/catalogo_sonidos.py"
+],
+"Gemidos graves que suben y bajan bajo el agua: el canto de una ballena.": [
 "juego/catalogo_sonidos.py"
 ],
 "Gemma 3 de Google, 770 megas. Es el que contesta con más sentido, con frases cortas. Usa 1 giga de memoria. En un ordenador actual contesta en 1 segundo; en uno de cuatro núcleos antiguos, en unos 6; en uno de dos núcleos, en unos 10. Su uso está sujeto a las condiciones de Gemma, en ai.google.dev/gemma/terms.": [
@@ -28464,6 +29144,24 @@
 "Golpe {g}. Llevas {p}.": [
 "juego/ocio_juegos.py"
 ],
+"Golpe: el Tasador": [
+"editor/esquema_museos.py"
+],
+"Golpe: la noche": [
+"editor/esquema_museos.py"
+],
+"Golpe: la policía llega a ti": [
+"editor/esquema_museos.py"
+],
+"Golpe: nadie sospecha": [
+"editor/esquema_museos.py"
+],
+"Golpe: sale bien": [
+"editor/esquema_museos.py"
+],
+"Golpe: salta la alarma": [
+"editor/esquema_museos.py"
+],
 "Golpes preparados: cómo funciona. Recorre la explicación con las flechas": [
 "juego/golpes.py"
 ],
@@ -28695,6 +29393,12 @@
 "Grupo de misión: vas con {nombres}.": [
 "juego/enlinea.py"
 ],
+"Grupo de visita": [
+"juego/catalogo_sonidos.py"
+],
+"Grupo de visitantes": [
+"editor/esquema_museos.py"
+],
 "Grupos de Telegram y de otras aplicaciones de mensajería para hablar con otros jugadores. Cada uno dice en qué idioma se habla.": [
 "data/datos/comunidad.json"
 ],
@@ -28709,6 +29413,9 @@
 ],
 "Grupos de opciones": [
 "panel_servidor/configuracion.py"
+],
+"Grupos de visitantes": [
+"editor/esquema_museos.py"
 ],
 "Gruñe algo que podría ser un gracias.": [
 "data/datos/vida.json"
@@ -28915,6 +29622,9 @@
 "data/datos/misiones.json",
 "data/datos/misiones.json"
 ],
+"Guardia de noche en {museo}": [
+"juego/menus_museo.py"
+],
 "Guardia del casino": [
 "data/datos/misiones.json",
 "data/datos/misiones.json"
@@ -28924,6 +29634,27 @@
 ],
 "Guardia fija: {guardia} de {entero}. Contratar a uno más, {entero2} euros al día": [
 "juego/reconquista.py"
+],
+"Guardia: el ladrón huye": [
+"editor/esquema_museos.py"
+],
+"Guardia: el ladrón se lleva algo": [
+"editor/esquema_museos.py"
+],
+"Guardia: el ladrón te golpea": [
+"editor/esquema_museos.py"
+],
+"Guardia: empieza": [
+"editor/esquema_museos.py"
+],
+"Guardia: llega la policía": [
+"editor/esquema_museos.py"
+],
+"Guardia: noche tranquila": [
+"editor/esquema_museos.py"
+],
+"Guardia: un ruido": [
+"editor/esquema_museos.py"
 ],
 "Guardias fijos que admite un barrio": [
 "editor/esquema.py"
@@ -29168,6 +29899,9 @@
 "Hablar un rato con {n}": [
 "juego/golpes.py"
 ],
+"Hablarle": [
+"juego/menus_museo.py"
+],
 "Hablarle con tus palabras": [
 "juego/menus_adultos.py"
 ],
@@ -29282,6 +30016,12 @@
 "Hacer administrador a ": [
 "panel_servidor/ventana.py"
 ],
+"Hacer como que no has oído nada": [
+"juego/menus_museo.py"
+],
+"Hacer como que no lo has visto": [
+"juego/menus_museo.py"
+],
 "Hacer deporte sienta muy bien. Yo salgo a andar.": [
 "juego/respuestas_datos1.py"
 ],
@@ -29294,6 +30034,12 @@
 "Hacer la compra es mi deporte. Cargo como una mula.": [
 "juego/respuestas_datos2.py"
 ],
+"Hacer la guardia de noche": [
+"juego/menus_museo.py"
+],
+"Hacer la visita con {nombre}": [
+"juego/menus_museo.py"
+],
 "Hacer servicios a la comunidad: {entero} horas": [
 "juego/menus_honrado.py",
 "juego/menus_vida.py"
@@ -29304,15 +30050,24 @@
 "Hacer un cumplido": [
 "juego/menus_charla.py"
 ],
+"Hacer un parte de daños para tu jefe": [
+"juego/menus_museo.py"
+],
 "Hacer un plan juntos": [
 "juego/convivencia.py",
 "juego/menus_adultos.py"
+],
+"Hacer un turno de conservación": [
+"juego/menus_museo.py"
 ],
 "Hacer un «donativo» de {n} euros sin justificar": [
 "juego/menus_iglesia.py"
 ],
 "Hacer una reverencia y ofrecerle la mano": [
 "data/datos/escenas_privadas.json"
+],
+"Hacer una visita guiada": [
+"juego/menus_museo.py"
 ],
 "Hacer voluntariado cuatro horas": [
 "juego/menus_vida.py"
@@ -29346,6 +30101,9 @@
 "Haces la misión con {nombre}: lo que hay que llevar va contigo.": [
 "juego/misiones.py"
 ],
+"Haces la ronda por {sala}, con la linterna.": [
+"juego/menus_museo.py"
+],
 "Haces pasar por la caja de la noche": [
 "juego/menus_imperio.py"
 ],
@@ -29354,6 +30112,9 @@
 ],
 "Haces un donativo: monedas que caen.": [
 "juego/catalogo_sonidos.py"
+],
+"Haces un gesto y habla el director.": [
+"juego/menus_museo.py"
 ],
 "Haces una jornada de trabajo: la sirena de la fábrica y pasan las horas.": [
 "juego/catalogo_sonidos.py"
@@ -29983,6 +30744,9 @@
 "Hay un prestamista que sale del banco cada tarde y nadie sabe adónde va. Síguele a pie, de lejos. Escucha sus pasos: si te pegas a él, te ve; si te quedas atrás, lo pierdes.": [
 "data/datos/misiones_extra2.json"
 ],
+"Hay un recuerdo nuevo": [
+"editor/esquema_museos.py"
+],
 "Hay un valor que no vale": [
 "panel_servidor/configuracion.py"
 ],
@@ -30003,6 +30767,10 @@
 ],
 "Hay una fiesta en un yate fondeado junto al Arrecife de las Sirenas. Gente de Las Torres, con más dinero que sentido. Quieren pastillas, y las mejores las hace La Química, en San Lucero.": [
 "data/datos/misiones_adultos.json"
+],
+"Hay una gotera encima de una vitrina de {sala}.": [
+"juego/museos.py",
+"data/datos/museos.json"
 ],
 "Hay una nota en la nevera: «Estoy en {lugar}. Luego nos vemos».": [
 "juego/convivencia.py",
@@ -30313,6 +31081,9 @@
 "editor/esquema.py",
 "editor/esquema.py"
 ],
+"Higrómetro": [
+"juego/catalogo_sonidos.py"
+],
 "Hij[o|a], ¿tú con qué te crees que se pagó este bar?": [
 "data/datos/misiones.json"
 ],
@@ -30407,7 +31178,12 @@
 ],
 "Hora a la que abre": [
 "editor/esquema.py",
-"editor/esquema_iglesias.py"
+"editor/esquema_iglesias.py",
+"editor/esquema_museos.py",
+"editor/esquema_museos.py"
+],
+"Hora a la que abre un museo que no dice la suya": [
+"editor/esquema_museos.py"
 ],
 "Hora a la que abre una iglesia que no dice la suya": [
 "editor/esquema_iglesias.py"
@@ -30415,7 +31191,10 @@
 "Hora a la que cierra": [
 "editor/esquema.py",
 "editor/esquema_iglesias.py",
-"editor/esquema_iglesias.py"
+"editor/esquema_iglesias.py",
+"editor/esquema_museos.py",
+"editor/esquema_museos.py",
+"editor/esquema_museos.py"
 ],
 "Hora cambiada.": [
 "servidor/nucleo.py"
@@ -30444,8 +31223,14 @@
 "Hora desde la que puede sonar el móvil": [
 "editor/esquema.py"
 ],
+"Hora desde la que se hace la guardia de noche": [
+"editor/esquema_museos.py"
+],
 "Hora hasta la que puede sonar": [
 "editor/esquema.py"
+],
+"Hora hasta la que se hace": [
+"editor/esquema_museos.py"
 ],
 "Hora más tardía": [
 "editor/esquema.py"
@@ -30523,6 +31308,9 @@
 "Horas de juego hasta necesitar una ducha de verdad": [
 "editor/esquema.py"
 ],
+"Horas de la visita a la tumba": [
+"editor/esquema_museos.py"
+],
 "Horas de margen para llegar a tu boda": [
 "editor/esquema_iglesias.py"
 ],
@@ -30566,14 +31354,23 @@
 "Horas que dura la misa": [
 "editor/esquema_iglesias.py"
 ],
+"Horas que dura la visita": [
+"editor/esquema_museos.py"
+],
 "Horas que dura un bautizo o un funeral": [
 "editor/esquema_iglesias.py"
 ],
 "Horas que dura un ensayo del coro": [
 "editor/esquema_iglesias.py"
 ],
+"Horas que dura un turno en el museo": [
+"editor/esquema_museos.py"
+],
 "Horas que dura un vehículo en la calle": [
 "servidor/opciones.py"
+],
+"Horas que dura una sesión del planetario": [
+"editor/esquema_museos.py"
 ],
 "Horas que echas al atender el negocio": [
 "editor/esquema_honrado.py"
@@ -30817,6 +31614,10 @@
 "Hoy no te apetece": [
 "juego/noches.py"
 ],
+"Hoy no te viene ningún recuerdo nuevo. Ya vendrán, cuando la vida te los traiga.": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
 "Hoy no ves a {n} por {lugar}. {cuando}": [
 "juego/encuentros.py",
 "data/datos/vida.json"
@@ -30957,6 +31758,14 @@
 "Hoy, de oferta: {lower}. ": [
 "juego/compra.py"
 ],
+"Hoy, delante de su tumba, te viene a la cabeza algo de tu padre que tenías olvidado.": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
+"Hoy, {dia}, {museo} cierra por descanso.": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
 "Hoyo 1": [
 "juego/ocio_juegos.py"
 ],
@@ -31010,6 +31819,7 @@
 "editor/esquema_imperio.py",
 "editor/esquema_limpieza.py",
 "editor/esquema_locales.py",
+"editor/esquema_museos.py",
 "editor/esquema_ocio.py",
 "editor/esquema_tren.py",
 "editor/esquema_vehiculos.py",
@@ -31030,6 +31840,9 @@
 ],
 "Huecos: {n}, cuánto.": [
 "editor/esquema_iglesias.py"
+],
+"Huecos: {respuesta}, la buena.": [
+"editor/esquema_museos.py"
 ],
 "Huele a aceite. Herramientas colgadas por tamaños.": [
 "data/datos/vida.json"
@@ -31059,6 +31872,9 @@
 "Hueles mal. La gente se aparta, y a ti tampoco te hace gracia.": [
 "juego/necesidades.py"
 ],
+"Hueles otra vez el taxi de tu padre: el ambientador de pino, el cuero de los asientos y la radio siempre puesta, bajita, con las noticias.": [
+"data/datos/museos.json"
+],
 "Huelga en las Minas de Monteferro.": [
 "juego/bolsa.py",
 "data/datos/vida.json"
@@ -31077,6 +31893,12 @@
 "Huevos, media docena": [
 "juego/compra.py",
 "data/datos/vida.json"
+],
+"Humedad buena de una sala: desde": [
+"editor/esquema_museos.py"
+],
+"Humedad buena: hasta": [
+"editor/esquema_museos.py"
 ],
 "Humo sin fuego": [
 "data/datos/misiones_extra3.json"
@@ -31235,6 +32057,15 @@
 "editor/esquema_locales.py",
 "editor/esquema_locales.py",
 "editor/esquema_locales.py",
+"editor/esquema_museos.py",
+"editor/esquema_museos.py",
+"editor/esquema_museos.py",
+"editor/esquema_museos.py",
+"editor/esquema_museos.py",
+"editor/esquema_museos.py",
+"editor/esquema_museos.py",
+"editor/esquema_museos.py",
+"editor/esquema_museos.py",
 "editor/esquema_noches.py",
 "editor/esquema_noches.py",
 "editor/esquema_noches.py",
@@ -31347,6 +32178,15 @@
 ],
 "Impuestos, todos. Servicios, ninguno.": [
 "juego/respuestas_datos1.py"
+],
+"Inauguración": [
+"juego/catalogo_sonidos.py"
+],
+"Inauguración de «{titulo}»": [
+"juego/menus_museo.py"
+],
+"Inaugurar «{titulo}»": [
+"juego/menus_museo.py"
 ],
 "Incendiario": [
 "data/mods/bahia_del_ocaso.json"
@@ -31794,6 +32634,9 @@
 "Intro para volver a jugar esta misión. Repetirla no da recompensa ni cambia la historia.": [
 "juego/menus_juego.py"
 ],
+"Intro pasa a la frase siguiente; Escape lo termina.": [
+"juego/menus_museo.py"
+],
 "Intro pasa al siguiente campo de esa localidad.": [
 "juego/vuelo_pantalla.py"
 ],
@@ -31939,11 +32782,20 @@
 "Ir a hacer un turno de {nombre}": [
 "juego/menus_honrado.py"
 ],
+"Ir a hacer un turno en el museo": [
+"juego/menus_honrado.py"
+],
 "Ir a hacer un turno: {nombres}, en la oficina de empleo": [
 "juego/menus_honrado.py"
 ],
 "Ir a la caja a pagar": [
 "juego/compra.py"
+],
+"Ir a la tumba de tu padre": [
+"juego/menus_museo.py"
+],
+"Ir a por él a oscuras": [
+"juego/menus_museo.py"
 ],
 "Ir a un concierto en El Sótano": [
 "data/mods/noches_de_neon.json"
@@ -32184,6 +33036,9 @@
 ],
 "Jueves": [
 "editor/esquema.py"
+],
+"Jugabais a eso en los atascos. Él decía que cada calle suena distinta: la de la Sal, a cuchillos de pescadero; la Mayor, a campanas; el Paseo Marítimo, a gaviotas y a frenos.": [
+"data/datos/museos.json"
 ],
 "Jugador ": [
 "juego/menus_enlinea.py"
@@ -32456,6 +33311,7 @@
 ],
 "La Gaviota": [
 "juego/misvehiculos.py",
+"data/datos/museos.json",
 "data/datos/vida.json"
 ],
 "La H": [
@@ -32563,6 +33419,9 @@
 ],
 "La Sirena": [
 "data/datos/vida.json"
+],
+"La Tierra gira debajo del péndulo, y el péndulo no: por eso va tirando los bolos, uno a uno, a lo largo del día.": [
+"data/datos/museos.json"
 ],
 "La Tormenta": [
 "juego/misvehiculos.py",
@@ -32684,6 +33543,9 @@
 "juego/iglesias.py",
 "data/datos/iglesias.json"
 ],
+"La barca de vela latina con la que pescaban los abuelos de Cala Brava, hecha a mano por un carpintero de ribera.": [
+"data/datos/museos.json"
+],
 "La barca del martes": [
 "data/mods/isla_de_los_vientos.json"
 ],
@@ -32761,6 +33623,9 @@
 ],
 "La boya donde empiezan las regatas de lanchas.": [
 "data/datos/mapas/mar.json"
+],
+"La brújula de latón de un pesquero hundido, que todavía señala el norte.": [
+"data/datos/museos.json"
 ],
 "La cafetera silba. Al lado, la nevera de los refrescos.": [
 "data/datos/vida.json"
@@ -32878,6 +33743,9 @@
 "La camiseta del equipo del puerto, con un número a la espalda.": [
 "data/datos/vida.json"
 ],
+"La campana del Santa Clara, que tocó a rebato la noche del naufragio.": [
+"data/datos/museos.json"
+],
 "La cantera de La Colina": [
 "data/datos/vida.json"
 ],
@@ -32965,11 +33833,17 @@
 "La carta de {nombre}. Tienes {dinero} euros": [
 "juego/menus_juego.py"
 ],
+"La carta náutica del Tuerto": [
+"data/datos/museos.json"
+],
 "La cartelera y las entradas. Aquí se compra.": [
 "juego/sistemas.py"
 ],
 "La cartera de Casilda": [
 "data/datos/misiones_honrada.json"
+],
+"La cartera olvidada": [
+"data/datos/museos.json"
 ],
 "La cartera tiene que estar por aquí. Sigue su sonido y pulsa Intro cuando estés encima.": [
 "data/datos/misiones_honrada.json"
@@ -33034,6 +33908,9 @@
 ],
 "La ciudad es una cuadrícula: las calles van de oeste a este y las avenidas de sur a norte. Hay un cruce cada 90 metros. Tus pasos suenan distinto en la acera, en el asfalto, en el césped y en la arena.": [
 "juego/ayuda.py"
+],
+"La clave de la decisión, un igual y el número de la opción: tesoro=2.": [
+"editor/esquema_museos.py"
 ],
 "La cocina": [
 "editor/esquema.py"
@@ -33125,11 +34002,17 @@
 "La copia al portapapeles. Es como una contraseña larga: no se la des a nadie.": [
 "juego/menus_enlinea.py"
 ],
+"La copla del Tuerto": [
+"data/datos/museos.json"
+],
 "La crupier": [
 "data/mods/bahia_del_ocaso.json"
 ],
 "La crupier dice que el libro de caja de verdad no está en el casino. Lo guardan en un cobertizo junto a la lonja, con tres vigilantes.": [
 "data/mods/bahia_del_ocaso.json"
+],
+"La cruz está en la cala del sur de Isla Tortuga, junto al muelle.": [
+"data/datos/museos.json"
 ],
 "La cuenta elegida deja de administrar el servidor.": [
 "panel_servidor/ventana.py"
@@ -33157,6 +34040,9 @@
 ],
 "La cámara acorazada está vacía y llena de policías: ya lo atracaste hoy.": [
 "juego/menus_lugares.py"
+],
+"La cámara sin eco": [
+"data/datos/museos.json"
 ],
 "La cáscara sigue de una pieza. Reconoces que has perdido la apuesta.": [
 "data/datos/escenas_privadas.json"
@@ -33239,6 +34125,9 @@
 "La dice F1 en la tienda.": [
 "editor/esquema.py",
 "editor/esquema.py"
+],
+"La difusión y los horarios se piensan para ese público.": [
+"juego/menus_museo.py"
 ],
 "La dirección completa, que empiece por https, del archivo version.json. Puedes pegarla con Control V. Sirva de donde sirva, la versión tiene que ir firmada por quien publica el juego.": [
 "juego/menus_actualizar.py"
@@ -33358,6 +34247,9 @@
 "La explosión alcanza {_num} metros alrededor": [
 "juego/combate.py"
 ],
+"La exposición abre hoy: la cinta, unas palabras y cuánta gente viene.": [
+"juego/menus_museo.py"
+],
 "La exposición está llena.": [
 "juego/locales.py",
 "juego/locales.py"
@@ -33368,8 +34260,15 @@
 "La exposición está vacía: sin coches no hay nada que vender. Compra alguno o trae uno.": [
 "data/datos/vida.json"
 ],
+"La exposición «{titulo}» se inaugura el {dia}. Las piezas ya van camino de sus vitrinas.": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
 "La exposición: comprar coches, traer robados, el margen y atender": [
 "juego/locales.py"
+],
+"La fama del museo sube con las buenas visitas, las exposiciones y las donaciones, y baja con los robos.": [
+"juego/menus_museo.py"
 ],
 "La fama en la calle sube con las misiones, los contratos y los barrios que conquistas. Es independiente del prestigio: puedes tener las dos cosas, una o ninguna.": [
 "juego/menus_honrado.py"
@@ -33463,6 +34362,9 @@
 ],
 "La gasolina está por las nubes.": [
 "juego/respuestas_datos1.py"
+],
+"La gaviota de Audouin": [
+"data/datos/museos.json"
 ],
 "La gente actúa y se une a tu banda": [
 "editor/esquema.py"
@@ -33612,6 +34514,12 @@
 "La jornada de siempre, sin jugarla: pasan las horas y cobras.": [
 "juego/locales.py"
 ],
+"La joya del museo, para el golpe desde dentro. Sin valor, no hay golpe.": [
+"editor/esquema_museos.py"
+],
+"La joya del museo: un astrolabio de oro y bronce sacado del galeón del arrecife. Vale más que todo el edificio.": [
+"data/datos/museos.json"
+],
 "La lancha de alquiler se devuelve sola al atracar en cualquier muelle.": [
 "juego/menus_lugares.py"
 ],
@@ -33624,11 +34532,17 @@
 "La lencería dura puesta muy poco.": [
 "data/datos/noches.json"
 ],
+"La lente del faro viejo": [
+"data/datos/museos.json"
+],
 "La letra «{upper}» se repite en el menú «{ruta}»: «{v}» y «{texto}».": [
 "editor/accesibilidad/revision_teclado.py"
 ],
 "La ley": [
 "editor/esquema_defensa.py"
+],
+"La leyenda del Tuerto": [
+"data/datos/museos.json"
 ],
 "La libreta tiene tres años de pagos: concejales, inspectores y un director de periódico.": [
 "data/mods/bahia_del_ocaso.json"
@@ -33703,12 +34617,18 @@
 "La madrina te invita al convite. El mesonero, por su parte, te debe el porte. ¿Qué haces?": [
 "data/mods/valdeolmos.json"
 ],
+"La maestra lo corrige con una sonrisa: «{respuesta}».": [
+"data/datos/museos.json"
+],
 "La mano en la cocina va de 0 a 100, y se dice en niveles de 0 a 10. Se guarda con la partida.": [
 "editor/esquema.py"
 ],
 "La manta es pequeña para dos. Mejor.": [
 "juego/convivencia.py",
 "data/datos/vida.json"
+],
+"La maqueta del Santa Clara": [
+"data/datos/museos.json"
 ],
 "La marca del final": [
 "editor/esquema_vehiculos.py"
@@ -33718,6 +34638,9 @@
 ],
 "La mejor arma cuerpo a cuerpo: rápida y muy dañina.": [
 "data/datos/armas.json"
+],
+"La mejor coartada, y sin control de nada.": [
+"juego/menus_museo.py"
 ],
 "La mejor comida es la que te hacen en casa.": [
 "juego/respuestas_datos1.py"
@@ -33857,6 +34780,10 @@
 "La noche es mía.": [
 "juego/respuestas_datos2.py"
 ],
+"La noche pasa sin más ruido que el de tus pasos y el zumbido de las vitrinas.": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
 "La noche tiene su gente. No es la misma que de día.": [
 "juego/respuestas_datos2.py"
 ],
@@ -33955,6 +34882,9 @@
 "La pesca y los juegos del casino, de la feria y del gimnasio.": [
 "juego/catalogo_sonidos.py"
 ],
+"La pieza que quiere el Tasador": [
+"editor/esquema_museos.py"
+],
 "La pista de los ejecutivos, en la azotea más baja de Las Torres. Aquí puedes coger un helicóptero o pagar un vuelo.": [
 "data/datos/ciudad.json"
 ],
@@ -33967,6 +34897,9 @@
 ],
 "La pizza se ha enfriado. Te quedas sin trabajo por hoy.": [
 "juego/trabajos.py"
+],
+"La placa del submarino olvidado: por fin se sabe cuál era.": [
+"data/datos/museos.json"
 ],
 "La playa por la tarde es una maravilla. Te la recomiendo.": [
 "juego/respuestas_datos1.py"
@@ -34006,6 +34939,10 @@
 "juego/capo.py",
 "data/datos/vida.json"
 ],
+"La policía habla de profesionales. Nadie mira hacia ti, de momento.": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
 "La policía llega por la vía: tienes que saltar y correr.": [
 "juego/ferrocarril.py",
 "data/datos/ferrocarril.json"
@@ -34025,6 +34962,10 @@
 ],
 "La policía registra {local} y se lleva lo que guardabas.": [
 "juego/locales.py"
+],
+"La policía repasa quién tenía las llaves y los códigos. Las preguntas acaban en ti.": [
+"juego/museos.py",
+"data/datos/museos.json"
 ],
 "La policía tardará unos {int} segundos en llegar.": [
 "juego/misiones.py"
@@ -34132,8 +35073,19 @@
 "editor/esquema.py",
 "editor/esquema.py"
 ],
+"La próxima, a las {hora}": [
+"juego/menus_museo.py"
+],
 "La puerta se cierra de un golpe y ya no hay nada más en el mundo que vosotros dos.": [
 "data/datos/noches.json"
+],
+"La pátina es igual por todas partes, como si la hubieran pintado.": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
+"La pátina es irregular, de muchos años de mar.": [
+"juego/museos.py",
+"data/datos/museos.json"
 ],
 "La que dice cada calzado en su campo Suela.": [
 "editor/esquema_acustica.py"
@@ -34161,6 +35113,9 @@
 ],
 "La rampa de la Fundición": [
 "data/datos/vida.json"
+],
+"La recorres con los dedos enguantados: ni una grieta, ni una mancha.": [
+"juego/menus_museo.py"
 ],
 "La recta final": [
 "editor/esquema_ocio.py"
@@ -34214,6 +35169,9 @@
 "La renta llega sola cada medianoche. Mientras esté alquilada no puedes dormir, guardar la partida ni usar el garaje aquí.": [
 "juego/alquiler.py"
 ],
+"La respuesta buena": [
+"editor/esquema_museos.py"
+],
 "La respuesta de la IA no se pudo leer.": [
 "juego/ia.py"
 ],
@@ -34232,8 +35190,20 @@
 "La ropa, en rebajas o nada.": [
 "juego/respuestas_datos2.py"
 ],
+"La ruta de las ballenas": [
+"data/datos/museos.json"
+],
 "La ruta del archivo PEM con la llave privada de tu certificado. Vacío si la llave va dentro del propio certificado o si usas el que crea el servidor.": [
 "servidor/opciones.py"
+],
+"La sacas a mano. Quedan tus huellas en el metal.": [
+"juego/menus_museo.py"
+],
+"La sacas con guantes, despacio, sujetándola por la base.": [
+"juego/menus_museo.py"
+],
+"La sala está llena de invitados, copas y periodistas.": [
+"juego/menus_museo.py"
 ],
 "La sardina escasea y Conservas Cala Brava para la fábrica.": [
 "juego/bolsa.py",
@@ -34294,6 +35264,10 @@
 ],
 "La sombra del prestamista": [
 "data/datos/misiones_extra2.json"
+],
+"La sombra se te echa encima, te empuja contra una vitrina y huye con {pieza}.": [
+"juego/museos.py",
+"data/datos/museos.json"
 ],
 "La subida más pequeña. Los demás tendrán que igualarla.": [
 "juego/ocio_poquer.py"
@@ -34403,6 +35377,9 @@
 "La tubería lleva una etiqueta de encargo. Quien paga el cobre no es la Peña: es una empresa llamada Aguas del Ocaso.": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"La tumba de {padre}": [
+"juego/menus_museo.py"
+],
 "La velocidad punta de más la da cada nivel de la mejora (cuánto da cada nivel).": [
 "editor/esquema_vehiculos.py"
 ],
@@ -34458,12 +35435,20 @@
 "juego/menus_juego.py"
 ],
 "La visita": [
+"editor/esquema_museos.py",
 "data/datos/misiones_honrada.json"
+],
+"La vitrina de {sala} tiene una grieta en una esquina.": [
+"juego/museos.py",
+"data/datos/museos.json"
 ],
 "La voluntaria": [
 "data/mods/bahia_del_ocaso.json",
 "data/mods/bahia_del_ocaso.json",
 "data/mods/bahia_del_ocaso.json"
+],
+"La voz busca la Osa Mayor y, siguiendo sus dos últimas estrellas, la Polar: la que usaban los marineros, y el Tuerto, para volver a casa.": [
+"data/datos/museos.json"
 ],
 "La voz con la que hablas tú en las escenas de la historia. Hay cuatro de hombre y cuatro de mujer; suena la que corresponde a cómo te hablan. Izquierda y derecha para cambiar.": [
 "juego/menus_vida.py"
@@ -34513,6 +35498,9 @@
 ],
 "La última vez no arrancó: ": [
 "panel_servidor/ventana.py"
+],
+"La última vez que lo recuerdas al volante, volvíais de noche por la Carretera del Norte, con las luces de Puerto Bravo delante.": [
+"data/datos/museos.json"
 ],
 "La única agua dulce de la isla.": [
 "data/mods/isla_de_los_vientos.json"
@@ -34608,6 +35596,9 @@
 "Largo.": [
 "juego/respuestas_datos1.py"
 ],
+"Larguísima, con todo lo que sabes": [
+"juego/menus_museo.py"
+],
 "Larguísima, pesada y con minibar.": [
 "data/datos/vehiculos.json"
 ],
@@ -34658,6 +35649,9 @@
 "Las balas rebotan en el helicóptero: hace falta un arma pesada, un rifle o un explosivo.": [
 "juego/calle.py"
 ],
+"Las ballenas de la bahía": [
+"data/datos/museos.json"
+],
 "Las bandas están en las ciudades: Puerto Bravo, San Lucero y Monteferro.": [
 "juego/pactos.py"
 ],
@@ -34685,6 +35679,9 @@
 ],
 "Las cajas se venden desde el almacén.": [
 "juego/menus_imperio.py"
+],
+"Las calles de memoria": [
+"data/datos/museos.json"
 ],
 "Las calles se cuentan desde el sur y las avenidas desde el oeste.": [
 "editor/esquema.py"
@@ -34840,6 +35837,14 @@
 "Las manos van más rápido que las palabras, y las palabras se quedan en susurros a medias.": [
 "data/datos/noches.json"
 ],
+"Las marcas del taller son de la época, gastadas por el uso.": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
+"Las marcas están demasiado nítidas, sin ningún desgaste.": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
 "Las mejoras que lleva este vehículo y sus averías, si tiene. Intro lo vuelve a leer.": [
 "juego/menus_juego.py"
 ],
@@ -34905,6 +35910,9 @@
 "Las personas con las que tienes relación y cómo os va: llamar, escribir, quedar, regalar y lo demás que se hace con cada una.": [
 "juego/menus_juego.py"
 ],
+"Las piedrecitas que crujen bajo cada pisada: caminas por los paseos del cementerio.": [
+"juego/catalogo_sonidos.py"
+],
 "Las prendas de este estilo, con su precio. Lo que ya es tuyo te lo pones gratis. A cada persona de tu vida social le gusta un estilo.": [
 "juego/vestuario.py"
 ],
@@ -34916,6 +35924,9 @@
 ],
 "Las puertas se cierran en las narices de una señora con bolsas. No le ha gustado.": [
 "data/datos/ferrocarril.json"
+],
+"Las páginas que se salvaron del diario del pirata. En la última escribió: «Lo que no cupo en la cueva lo dejé en la cala, a la sombra de las tres palmas».": [
+"data/datos/museos.json"
 ],
 "Las que guardas en el puño. Tu rival no las ve. Después dices cuántas hay entre los dos.": [
 "juego/mesa.py"
@@ -34975,6 +35986,10 @@
 "Las tres consecuencias se sortean con estos pesos. Con cero, esa no sale.": [
 "editor/esquema.py"
 ],
+"Las tres de la madrugada. El museo está a oscuras y el coche del Tasador espera con el motor apagado.": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
 "Las velas en una romántica, el aceite en una tranquila...": [
 "editor/esquema_noches.py"
 ],
@@ -34992,6 +36007,9 @@
 ],
 "Las {n} cajas, al almacén, detrás de las redes viejas. En total, {total}.": [
 "data/datos/vida.json"
+],
+"Las ánforas romanas": [
+"data/datos/museos.json"
 ],
 "Lata de refresco": [
 "data/datos/vida.json"
@@ -35027,6 +36045,9 @@
 "Le cobras de más y no lo nota": [
 "editor/esquema_locales.py"
 ],
+"Le coges la mano. {n} te la aprieta sin mirarte.": [
+"juego/menus_museo.py"
+],
 "Le contestas igual de mal. Se arma una buena en el mostrador.": [
 "juego/dependiente.py"
 ],
@@ -35042,12 +36063,20 @@
 "Le cortas en seco. Se calla, ofendido.": [
 "juego/dependiente.py"
 ],
+"Le cuentas cómo te va. El viento mueve los cipreses, y es casi una respuesta.": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
 "Le cuentas las monedas en voz alta, una a una, para que no se lie.": [
 "data/datos/vida.json"
 ],
 "Le cuentas las pequeñas cosas de cada día: una mala contestación, una mentira piadosa, la paciencia que se acaba. «Eso nos pasa a todos. Lo importante es darse cuenta».": [
 "juego/iglesias.py",
 "data/datos/iglesias.json"
+],
+"Le cuentas que Belmonte ya no manda en Puerto Bravo y que la ciudad vuelve a ser de su gente. Te parece oírle reír.": [
+"juego/museos.py",
+"data/datos/museos.json"
 ],
 "Le das a {get}.": [
 "juego/enlinea.py"
@@ -35123,6 +36152,12 @@
 ],
 "Le das {quita} euros y se va corriendo. Lo del banco y lo de casa sigue a salvo; lo que pierdes es lo que llevabas encima.": [
 "juego/capo.py"
+],
+"Le dejas flores": [
+"editor/esquema_museos.py"
+],
+"Le dejas flores, limpias la lápida, le hablas y escuchas sus recuerdos. Los recuerdos nuevos llegan según avanza la historia.": [
+"juego/menus_museo.py"
 ],
 "Le dejas ir con un aviso. Te da las gracias tres veces.": [
 "juego/agente.py",
@@ -35269,6 +36304,16 @@
 "Le hablan": [
 "editor/esquema.py"
 ],
+"Le hablas": [
+"editor/esquema_museos.py"
+],
+"Le hablas bajito, como cuando ibas delante en el taxi. Nadie te mete prisa.": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
+"Le hablas con la historia acabada": [
+"editor/esquema_museos.py"
+],
 "Le haces un {n} por ciento de descuento. Ahora, el precio: ¿cuánto es, con el descuento?": [
 "juego/dependiente.py"
 ],
@@ -35377,6 +36422,9 @@
 ],
 "Le sonríes y le dices que hoy vas con prisa. Lo entiende.": [
 "juego/dependiente.py"
+],
+"Le sorprendes por la espalda y le reduces hasta que llega la policía. Mañana se hablará de ti en el museo.": [
+"juego/menus_museo.py"
 ],
 "Le sube la confianza poco a poco. Si le has hecho daño, así hacéis las paces.": [
 "juego/menus_extra.py"
@@ -35530,6 +36578,12 @@
 "Leocadia Arizmendi baja de la colina por última vez.": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"Les cuentas lo que sabes de ella.": [
+"juego/menus_museo.py"
+],
+"Les das la copia en un sobre, sin más.": [
+"juego/menus_museo.py"
+],
 "Les dices que no, mirándoles a los ojos. Saben quién eres en la calle y no insisten.": [
 "juego/honrado.py",
 "data/datos/vida.json"
@@ -35547,6 +36601,9 @@
 ],
 "Les exiges que te paguen cada día por dejarles estar. Hace falta tener algún barrio. Si te temen, pagan unos días; si no, se niegan, y si pesas poco pueden mandar a alguien a por ti. Mientras pagan, esa banda no ataca tus barrios.": [
 "juego/pactos.py"
+],
+"Les explicas {pieza}: {texto}": [
+"juego/menus_museo.py"
 ],
 "Les hablas de números. El de la corbata asiente desde el fondo del bar.": [
 "data/datos/misiones_extra2.json"
@@ -35656,6 +36713,12 @@
 "Limpiar el agua, pagado: {e} euros el kilo y {prima} por la ronda completa": [
 "juego/limpieza.py"
 ],
+"Limpiar la lápida": [
+"juego/menus_museo.py"
+],
+"Limpias la lápida": [
+"editor/esquema_museos.py"
+],
 "Limpieza de {zona}: hay {n} piezas de basura. Cada una suena desde donde está, más a menudo cuanto más cerca, y el GPS te lleva a la más cercana. La tecla O te dice cuántas quedan.": [
 "juego/limpieza.py",
 "data/datos/limpieza.json"
@@ -35759,6 +36822,10 @@
 ],
 "Llamar a la policía": [
 "juego/dependiente.py"
+],
+"Llamar a la policía sin hacer ruido": [
+"juego/menus_museo.py",
+"juego/menus_museo.py"
 ],
 "Llamar a la policía y dar la descripción": [
 "data/datos/vida.json"
@@ -35910,11 +36977,21 @@
 "Llega un furgón blindado": [
 "editor/esquema_policia.py"
 ],
+"Llega un grupo de turistas con sombreros iguales. El guía del autobús te pasa el testigo y se va a por un café.": [
+"data/datos/museos.json"
+],
 "Llega un recado de {dueno}: te compra {local} por {euros} euros. Tienes {dias} días para pensarlo.": [
 "data/datos/vida.json"
 ],
 "Llega una banda forastera": [
 "editor/esquema.py"
+],
+"Llega una caja del almacén con {pieza}. Hay que ver cómo viene y darle su sitio.": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
+"Llega una clase de quinto con su maestra. Veinticinco niños y un silencio que dura diez segundos.": [
+"data/datos/museos.json"
 ],
 "Llega una inspección de Hacienda: revisan las cuentas de la comunidad y tiran del hilo hasta tu recibo. Multa de {multa} euros, antecedentes, y la nave precintada {dias} días.": [
 "data/datos/iglesias.json"
@@ -35955,8 +37032,15 @@
 "Llegan clientes de uno en uno con su presupuesto: les enseñas coches, les dejas probarlos, regateáis y cierras ventas. Una vez al día.": [
 "juego/locales.py"
 ],
+"Llegan dos patrullas en tres minutos. Sacan a un hombre de {sala} con las manos a la espalda.": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
 "Llegan en este vehículo": [
 "editor/esquema.py"
+],
+"Llegan los jubilados del hogar de la Alameda. Uno de ellos, don Fermín, fue farero cuarenta años, y se nota que sabe más que tú.": [
+"data/datos/museos.json"
 ],
 "Llegar": [
 "editor/esquema_vuelo.py",
@@ -35979,6 +37063,10 @@
 ],
 "Llegas a la quedada": [
 "editor/esquema.py"
+],
+"Llegas a la tumba de tu padre. En la lápida: {padre}, taxista. «Treinta años llevando a esta ciudad a casa».": [
+"juego/museos.py",
+"data/datos/museos.json"
 ],
 "Llegas a su barrio": [
 "editor/esquema_policia.py"
@@ -36362,6 +37450,9 @@
 "Llevas 1 misión de la historia. La última fue {titulo}: {resumen}": [
 "juego/partida.py"
 ],
+"Llevas al grupo a {sala}.": [
+"juego/menus_museo.py"
+],
 "Llevas contrabando por mar y te han visto: el motor de la patrullera y su sirena, en el sitio por donde viene. Aléjate hasta dejar de oírla.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -36529,6 +37620,9 @@
 "Lo apagas y te lo guardas. Setenta euros en la casa de empeños.": [
 "data/datos/vida.json"
 ],
+"Lo apañas con cinta. Aguantará, o no.": [
+"juego/menus_museo.py"
+],
 "Lo apuntas todo en un papel, con la hora. Mañana estará en la mesa de la inspectora Olalla.": [
 "data/datos/misiones_honrada.json"
 ],
@@ -36543,6 +37637,9 @@
 ],
 "Lo bien que juega a todo.": [
 "editor/esquema_ocio.py"
+],
+"Lo bueno es entre {a} y {b} por ciento de humedad y entre {c} y {d} grados. ¿Qué haces?": [
+"juego/menus_museo.py"
 ],
 "Lo cerraste aceptando el dinero de una banda. Cuando pase ese día, pueden volver los ataques.": [
 "juego/sistemas.py"
@@ -36562,6 +37659,9 @@
 ],
 "Lo correcto, y rápido.": [
 "data/datos/vida.json"
+],
+"Lo cuentas con cariño y sin papeles. Aplauden.": [
+"juego/menus_museo.py"
 ],
 "Lo cuentas tal cual. Sale de lo que has hecho en la partida.": [
 "juego/menus_iglesia.py"
@@ -36680,6 +37780,9 @@
 "Lo dicho.": [
 "juego/respuestas_datos2.py"
 ],
+"Lo dijo de broma, entre dos sorbos. Hoy no te parece tanta broma.": [
+"data/datos/museos.json"
+],
 "Lo empiezas a notar: estás un poco tocad[o|a].": [
 "juego/adultos.py",
 "data/datos/sustancias.json"
@@ -36795,6 +37898,9 @@
 "Lo limpio. Pagas, el negocio deja de ser tapadera y lo que no podías justificar queda regularizado.": [
 "juego/honrado.py"
 ],
+"Lo mandas al laboratorio. Cuando llega el informe, el vendedor ya se ha ido a otro museo.": [
+"juego/menus_museo.py"
+],
 "Lo menos que cuenta si te pidió dinero, en euros": [
 "editor/esquema.py"
 ],
@@ -36898,6 +38004,9 @@
 ],
 "Lo que abunda": [
 "editor/esquema_ocio.py"
+],
+"Lo que acabas de oír, contado a tu manera.": [
+"juego/menus_museo.py"
 ],
 "Lo que acierta a quemarropa. Un enemigo corriente tiene 0,42. Vacío, la de su tipo.": [
 "editor/esquema.py"
@@ -37017,6 +38126,9 @@
 ],
 "Lo que cuenta el charlatán, los insultos del maleducado, cómo pide descuento, cómo se oye al ladrón (hueco {seccion}) o cómo le ayudas a la persona mayor.": [
 "editor/esquema_locales.py"
+],
+"Lo que cuenta la audioguía": [
+"editor/esquema_museos.py"
 ],
 "Lo que cuesta averiguar algo del dueño, en euros": [
 "editor/esquema_locales.py"
@@ -37159,6 +38271,10 @@
 "Lo que dice el juego con la tecla N y en las listas.": [
 "editor/esquema.py"
 ],
+"Lo que dice el protocolo.": [
+"juego/menus_museo.py",
+"juego/menus_museo.py"
+],
 "Lo que dice el radar.": [
 "editor/esquema.py"
 ],
@@ -37167,6 +38283,9 @@
 ],
 "Lo que dice el tendero al cobrar": [
 "editor/esquema.py"
+],
+"Lo que dice la audioguía al empezar": [
+"editor/esquema_museos.py"
 ],
 "Lo que dice la emisora": [
 "editor/esquema.py"
@@ -37192,8 +38311,21 @@
 "Lo que dice, por partes": [
 "editor/esquema_iglesias.py"
 ],
+"Lo que dicen si contestas mal": [
+"editor/esquema_museos.py"
+],
 "Lo que dices al confesarlo": [
 "editor/esquema_iglesias.py"
+],
+"Lo que el mar devuelve: piezas sacadas de los barcos hundidos de la costa. Aquí van también las que donan los buceadores.": [
+"data/datos/museos.json"
+],
+"Lo que el museo compra": [
+"editor/esquema_museos.py",
+"editor/esquema_museos.py"
+],
+"Lo que el museo quiere de tu mochila": [
+"juego/menus_museo.py"
 ],
 "Lo que elige el jugador": [
 "editor/esquema.py",
@@ -37230,6 +38362,9 @@
 "Lo que guarda": [
 "editor/esquema_vehiculos.py"
 ],
+"Lo que guarda el fondo": [
+"data/datos/museos.json"
+],
 "Lo que guarda la fábrica": [
 "data/datos/misiones_extra2.json"
 ],
@@ -37265,6 +38400,9 @@
 ],
 "Lo que hace falta de la tienda íntima": [
 "editor/esquema_noches.py"
+],
+"Lo que hace tu pareja en la visita": [
+"editor/esquema_museos.py"
 ],
 "Lo que haces": [
 "editor/esquema_imperio.py"
@@ -37387,6 +38525,12 @@
 "Lo que no cuentes sigue ahí; puedes volver otro día.": [
 "juego/menus_iglesia.py"
 ],
+"Lo que no cupo en la cueva, en la cala, a la sombra de las tres palmas.": [
+"data/datos/museos.json"
+],
+"Lo que no es tuyo se devuelve, aunque nadie te vea. Sobre todo si nadie te ve.": [
+"data/datos/museos.json"
+],
 "Lo que no es un pez y sacas con la caña, como una bota vieja o un neumático, va a tu bolsa de basura. Aquí se deja: la cooperativa paga un poco por kilo o, si no cobras, sube tu prestigio.": [
 "juego/limpieza.py"
 ],
@@ -37413,6 +38557,9 @@
 ],
 "Lo que paga el encargo, como poco": [
 "editor/esquema_vuelo.py"
+],
+"Lo que paga el museo": [
+"editor/esquema_museos.py"
 ],
 "Lo que pagan por cada una, en euros": [
 "editor/esquema_imperio.py"
@@ -37507,6 +38654,9 @@
 "Lo que pierdes de lo que llevas si le das la cartera, por ciento": [
 "editor/esquema.py"
 ],
+"Lo que pregunta un visitante": [
+"editor/esquema_museos.py"
+],
 "Lo que propone la otra persona": [
 "editor/esquema.py"
 ],
@@ -37551,6 +38701,9 @@
 "Lo que sabes: {nombre}, {rec_amenaza_txt}": [
 "juego/reconquista.py"
 ],
+"Lo que sacas buceando o con el detector: el museo lo compra o lo recibe como donación, con tu nombre en la cartela.": [
+"juego/menus_museo.py"
+],
 "Lo que sale mal": [
 "editor/esquema_golpes.py",
 "editor/esquema_golpes.py",
@@ -37581,6 +38734,9 @@
 ],
 "Lo que se cuenta cuando mejora una noche": [
 "editor/esquema_noches.py"
+],
+"Lo que se cuenta en el planetario, por partes": [
+"editor/esquema_museos.py"
 ],
 "Lo que se cuenta esa noche": [
 "editor/esquema_noches.py"
@@ -37664,7 +38820,8 @@
 "editor/esquema_limpieza.py"
 ],
 "Lo que se espera antes de pasar al siguiente. Con Intro se pasa antes.": [
-"editor/esquema_iglesias.py"
+"editor/esquema_iglesias.py",
+"editor/esquema_museos.py"
 ],
 "Lo que se explica al empezar una persecución en vehículo": [
 "editor/esquema.py"
@@ -37806,6 +38963,9 @@
 "juego/catalogo_sonidos.py"
 ],
 "Lo que suena dentro de una iglesia y en sus ceremonias: la nave de piedra, las campanas, el órgano, el canto, la procesión por las calles y la boda. La nave y la banda de la procesión se repiten sin corte: el final debe empalmar con el principio.": [
+"juego/catalogo_sonidos.py"
+],
+"Lo que suena en los museos, en el planetario, en el trabajo de conservador y en el Cementerio de la Alameda. La sala del museo, el planetario, el grupo de visita y el cementerio se repiten sin corte: el final debe empalmar con el principio.": [
 "juego/catalogo_sonidos.py"
 ],
 "Lo que suena es la radio del vehículo de {nombre}. Si no quieres oír las radios de los demás, se quita en Opciones, Sonido y música.": [
@@ -37950,6 +39110,9 @@
 "Lo que vale cada uno. Cada persona de tu banda tiene puntería, conducción, nervios y lealtad, de 0 a 100, distintas en cada partida. Las ves en el móvil, en Territorios, Tu banda, Tu gente. Con cada golpe que sale bien aprenden y te son más leales.": [
 "juego/golpes.py"
 ],
+"Lo que vale esa pieza en el mercado negro": [
+"editor/esquema_museos.py"
+],
 "Lo que viene por delante, de lo más cercano a lo más lejano.": [
 "juego/ferrocarril.py"
 ],
@@ -37976,6 +39139,9 @@
 ],
 "Lo siento, de eso no sé nada. Pregunta a ver si alguien te dice.": [
 "juego/respuestas.py"
+],
+"Lo siento, señores. Estoy fuera de servicio.": [
+"data/datos/museos.json"
 ],
 "Lo siento, voy just{o}.": [
 "juego/respuestas_datos1.py"
@@ -38347,6 +39513,9 @@
 "Los coches que quieren los clientes de fuera, lo que pagan y cuándo caduca cada pedido. Los raros pagan más.": [
 "juego/menus_imperio.py"
 ],
+"Los colegios": [
+"editor/esquema_museos.py"
+],
 "Los comerciantes tenemos un turno de palabra, y hemos votado quién habla. Has salido tú. No pongas esa cara: eres [el único|la única] a quien escuchan igual en la lonja que en La Colina.": [
 "data/datos/misiones_honrada.json"
 ],
@@ -38493,6 +39662,9 @@
 "Los del último vagón no llegan al andén: protestan a voces.": [
 "data/datos/ferrocarril.json"
 ],
+"Los delfines de la bahía": [
+"data/datos/museos.json"
+],
 "Los delitos no cuentan y nadie te persigue.": [
 "juego/menus_juego.py"
 ],
@@ -38504,6 +39676,9 @@
 ],
 "Los domingos comemos todos juntos. Es sagrado.": [
 "juego/respuestas_datos1.py"
+],
+"Los domingos de verano tu padre te llevaba al Museo del Mar, y luego a comer sardinas al puerto.": [
+"data/datos/museos.json"
 ],
 "Los domingos se corre con buggies.": [
 "data/mods/costa_dorada.json"
@@ -38626,6 +39801,19 @@
 "Los motores se reproducen en bucle y el juego les sube el tono con la velocidad. Graba el motor al ralentí, a régimen constante.": [
 "juego/catalogo_sonidos.py"
 ],
+"Los murciélagos ven con el oído: gritan y escuchan el eco. Como tú, cuando oyes la pared antes de tocarla.": [
+"data/datos/museos.json"
+],
+"Los museos y el cementerio": [
+"juego/menus_juego.py"
+],
+"Los museos y el cementerio (1.8.1): el Museo del Mar y el Museo de la Ciencia, con sus salas, sus piezas y su audioguía, el planetario, el oficio de conservador (grupos, exposiciones, lo que compra el museo) y la tumba del padre de Dani con sus recuerdos. Cada museo y el cementerio son lugares que ya están en un mapa. Los mods suman o sustituyen por id. Cada recuerdo puede llevar en «voz» el nombre base de sus grabaciones: voz_1, voz_2... en data/voces.": [
+"data/datos/museos.json"
+],
+"Los museos: números y frases": [
+"editor/esquema_museos.py",
+"editor/esquema_museos.py"
+],
 "Los más importantes": [
 "juego/menus_juego.py"
 ],
@@ -38652,6 +39840,9 @@
 ],
 "Los pasos para poner la versión nueva tú mismo, descargándola con el navegador y descomprimiéndola encima de la carpeta del juego. Tus partidas y tus opciones se conservan.": [
 "juego/menus_actualizar.py"
+],
+"Los pecios de la costa y lo que han donado los buceadores. A los vecinos les gusta ver su mar.": [
+"data/datos/museos.json"
 ],
 "Los peligrosos se defienden siempre.": [
 "editor/esquema_policia.py"
@@ -38725,6 +39916,15 @@
 ],
 "Los recados de Paco": [
 "data/datos/misiones_extra.json"
+],
+"Los recuerdos de tu padre": [
+"juego/menus_museo.py"
+],
+"Los recuerdos de tu padre que tienes. Llegan más según avanza tu historia.": [
+"juego/menus_museo.py"
+],
+"Los recuerdos llegan según avanza tu historia.": [
+"juego/menus_museo.py"
 ],
 "Los retos de vuelo necesitan el vuelo real, que tienes apagado en Opciones, Movimiento y conducción.": [
 "juego/escuelas.py"
@@ -38802,6 +40002,12 @@
 "Los tres negocios en los que te metiste quieren sentarse a una mesa. Y solo hay una silla en la cabecera.": [
 "data/datos/misiones_extra2.json"
 ],
+"Los tubos que cantan": [
+"data/datos/museos.json"
+],
+"Los turistas": [
+"editor/esquema_museos.py"
+],
 "Los turistas dejan dinero y basura, a partes iguales.": [
 "juego/respuestas_datos1.py"
 ],
@@ -38819,6 +40025,9 @@
 ],
 "Los títulos que ya tienes son tuyos para siempre. Los que estás sacando se terminan sesión a sesión, una al día.": [
 "juego/menus_honrado.py"
+],
+"Los vecinos": [
+"editor/esquema_museos.py"
 ],
 "Los vecinos cocinan para los vecinos. Siempre hace falta agua y manos.": [
 "data/mods/bahia_del_ocaso.json"
@@ -39024,7 +40233,9 @@
 ],
 "Lugar del mapa": [
 "editor/esquema_iglesias.py",
-"editor/esquema_iglesias.py"
+"editor/esquema_iglesias.py",
+"editor/esquema_museos.py",
+"editor/esquema_museos.py"
 ],
 "Lugar donde acaba, en vez de la estación": [
 "editor/esquema_tren.py"
@@ -39274,6 +40485,9 @@
 "juego/misvehiculos.py",
 "juego/misvehiculos.py"
 ],
+"Mandarlo al laboratorio antes de decidir": [
+"juego/menus_museo.py"
+],
 "Mandarlos a casa": [
 "juego/sistemas.py"
 ],
@@ -39418,6 +40632,9 @@
 "juego/reconquista.py"
 ],
 "Marca en el GPS dónde hay aparcado un vehículo de ese oficio. Tres servicios hacen un turno.": [
+"juego/menus_honrado.py"
+],
+"Marca en el GPS el museo más cercano. Cada visita guiada, turno de conservación, guardia o tasación cuenta como turno.": [
 "juego/menus_honrado.py"
 ],
 "Marca en el GPS la oficina de empleo más cercana. Allí eliges la jornada, y cuenta como turno de tu contrato.": [
@@ -41106,6 +42323,12 @@
 "Mirador del Águila": [
 "data/datos/mapas/fuentefria.json"
 ],
+"Mirar el cielo": [
+"data/datos/museos.json"
+],
+"Mirar la pátina con la lupa": [
+"juego/menus_museo.py"
+],
 "Mirar lo que caduca": [
 "juego/dependiente.py"
 ],
@@ -41273,6 +42496,9 @@
 ],
 "Misiones que hay que completar antes": [
 "editor/esquema.py"
+],
+"Misiones que hay que haber completado": [
+"editor/esquema_museos.py"
 ],
 "Misiones, trabajo, reputación y ánimo": [
 "juego/catalogo_sonidos.py"
@@ -41707,6 +42933,9 @@
 "Mucha suerte si juegas. Pero con cabeza, ¿eh?": [
 "juego/respuestas_datos2.py"
 ],
+"Muchas voces que hablan bajito a la vez y pies que se arrastran: un grupo te sigue por el museo.": [
+"juego/catalogo_sonidos.py"
+],
 "Muchas voces rezan bajito a la vez, sin que se entiendan las palabras: la asamblea responde o alguien reza en silencio.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -41869,6 +43098,9 @@
 "Munición recogida": [
 "juego/catalogo_sonidos.py"
 ],
+"Murciélagos, delfines y ballenas: los que se orientan con el sonido. Para todo el barrio.": [
+"data/datos/museos.json"
+],
 "Murmullo": [
 "juego/catalogo_sonidos.py"
 ],
@@ -41884,11 +43116,23 @@
 "Muros de hormigón, alambre de espino y torres de vigilancia. Pasaste tres años aquí dentro.": [
 "data/datos/mapas/monteferro.json"
 ],
+"Museo": [
+"editor/esquema_museos.py",
+"editor/esquema_museos.py",
+"editor/esquema_museos.py"
+],
 "Museo de la Ciencia": [
 "data/datos/mapas/san_lucero.json"
 ],
 "Museo del Mar": [
 "data/datos/ciudad.json"
+],
+"Museos": [
+"editor/esquema_museos.py",
+"data/datos/vida.json"
+],
+"Museos y cementerio": [
+"juego/catalogo_sonidos.py"
 ],
 "Musiquilla de la furgoneta de helados": [
 "juego/catalogo_sonidos.py"
@@ -42159,6 +43403,9 @@
 "Nadie ha recogido la orden: no parece que haya un servidor en marcha con esa carpeta de datos.": [
 "servidor/__main__.py"
 ],
+"Nadie lee tanto de pie.": [
+"juego/menus_museo.py"
+],
 "Nadie lo reclama: es tuyo sin rencores ni represalias.": [
 "juego/locales.py"
 ],
@@ -42254,6 +43501,8 @@
 "juego/laboratorio.py",
 "juego/menus.py",
 "juego/menus_adultos.py",
+"juego/menus_museo.py",
+"juego/museos.py",
 "juego/noches.py",
 "editor/esquema.py",
 "data/datos/misiones.json",
@@ -42382,6 +43631,19 @@
 "data/datos/misiones_honrada.json",
 "data/datos/misiones_honrada.json",
 "data/datos/misiones_honrada.json",
+"data/datos/museos.json",
+"data/datos/museos.json",
+"data/datos/museos.json",
+"data/datos/museos.json",
+"data/datos/museos.json",
+"data/datos/museos.json",
+"data/datos/museos.json",
+"data/datos/museos.json",
+"data/datos/museos.json",
+"data/datos/museos.json",
+"data/datos/museos.json",
+"data/datos/museos.json",
+"data/datos/museos.json",
 "data/mods/bahia_del_ocaso.json",
 "data/mods/bahia_del_ocaso.json",
 "data/mods/bahia_del_ocaso.json",
@@ -42657,6 +43919,9 @@
 "Neón 84, sintetizadores": [
 "juego/musica.py"
 ],
+"Ni bien ni mal: queda honrado.": [
+"juego/menus_museo.py"
+],
 "Ni idea, la verdad.": [
 "juego/respuestas.py"
 ],
@@ -42691,6 +43956,9 @@
 "Ni un bache: {extra} euros de gratificación.": [
 "juego/vuelo.py",
 "data/datos/vida.json"
+],
+"Ni un segundo en cien mil años.": [
+"data/datos/museos.json"
 ],
 "Ni una cepa quemada. Este año el vino lleva tu nombre en la etiqueta, aunque sea en pequeño.": [
 "data/datos/misiones_extra2.json"
@@ -42955,6 +44223,9 @@
 "No cobras nada, pero tu nombre sale en una placa. Ganas mucha fama.": [
 "data/datos/misiones_extra.json"
 ],
+"No cobras nada, pero tu nombre va en la cartela: más prestigio entre los vecinos y más fama para el museo.": [
+"juego/menus_museo.py"
+],
 "No cobras, y el aparato de la compañía se queda aquí.": [
 "juego/vuelo_pantalla.py"
 ],
@@ -42981,6 +44252,9 @@
 ],
 "No debes nada de fiado.": [
 "juego/honrado.py"
+],
+"No decidir nada": [
+"juego/menus_museo.py"
 ],
 "No defendiste {v} y {banda} se lo ha quedado. Ya no te paga.": [
 "juego/sistemas.py"
@@ -43377,6 +44651,9 @@
 "No hay ningún modelo local en marcha. Mira en esta misma sección cómo instalar uno, o abre Ollama o LM Studio.": [
 "juego/ia.py"
 ],
+"No hay ningún museo en el mapa.": [
+"juego/menus_honrado.py"
+],
 "No hay ningún pack instalado. Copia la carpeta de un pack dentro de data, sonidos.": [
 "juego/menus_juego.py"
 ],
@@ -43397,6 +44674,9 @@
 ],
 "No hay que matarle: se rinde cuando ha recibido bastante": [
 "editor/esquema.py"
+],
+"No hay recuerdos nuevos": [
+"editor/esquema_museos.py"
 ],
 "No hay retos": [
 "juego/menus_juego.py"
@@ -43580,6 +44860,9 @@
 "No lo sé, pero si me entero te lo digo.": [
 "juego/respuestas.py"
 ],
+"No lo sé.": [
+"juego/menus_museo.py"
+],
 "No lo sé. De eso no entiendo.": [
 "juego/respuestas.py"
 ],
@@ -43639,6 +44922,9 @@
 ],
 "No me tires de la lengua. ": [
 "juego/respuestas.py"
+],
+"No mirar más": [
+"juego/menus_museo.py"
 ],
 "No mucho.": [
 "juego/respuestas_datos1.py"
@@ -44567,6 +45853,9 @@
 "No: no vale para eso": [
 "editor/esquema.py"
 ],
+"No: se dejó en los años sesenta.": [
+"data/datos/museos.json"
+],
 "Noa": [
 "data/datos/adultos.json",
 "data/mods/oficios_y_recados.json"
@@ -44670,6 +45959,7 @@
 "editor/esquema_locales.py",
 "editor/esquema_locales.py",
 "editor/esquema_locales.py",
+"editor/esquema_museos.py",
 "editor/esquema_noches.py",
 "editor/esquema_noches.py",
 "editor/esquema_noches.py",
@@ -44750,6 +46040,9 @@
 "Nombre del oficio": [
 "editor/esquema_honrado.py"
 ],
+"Nombre del padre": [
+"editor/esquema_museos.py"
+],
 "Nombre del puesto": [
 "editor/esquema_honrado.py",
 "editor/esquema_locales.py"
@@ -44785,6 +46078,8 @@
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema_limpieza.py",
+"editor/esquema_museos.py",
+"editor/esquema_museos.py",
 "editor/esquema_vehiculos.py",
 "editor/esquema_vehiculos.py"
 ],
@@ -45076,6 +46371,9 @@
 "editor/esquema.py",
 "editor/esquema_honrado.py"
 ],
+"Números": [
+"editor/esquema_museos.py"
+],
 "Números del 1 al 9": [
 "juego/ayuda.py"
 ],
@@ -45137,7 +46435,8 @@
 "editor/esquema.py"
 ],
 "Objeto de valor": [
-"editor/esquema.py"
+"editor/esquema.py",
+"editor/esquema_museos.py"
 ],
 "Objeto de valor que va a la mochila": [
 "editor/esquema_vehiculos.py"
@@ -45301,6 +46600,9 @@
 "Onda Caribe, ritmos latinos": [
 "juego/musica.py"
 ],
+"Opcional. Con cem_taxi, la primera frase suena con cem_taxi_1.ogg, la segunda con cem_taxi_2.ogg..., en cualquier carpeta de data/voces del idioma del juego. Sin archivos, la lee el lector.": [
+"editor/esquema_museos.py"
+],
 "Opcional. Firmas con una empresa: te pide unos turnos cada periodo, te evalúa, te paga una nómina además de cada turno y te asciende si cumples. Si faltas o lo haces mal, avisos y despido. Sin contrato, todo sigue como siempre.": [
 "juego/menus_vida.py"
 ],
@@ -45346,6 +46648,9 @@
 ],
 "Orden en la línea de tranvía": [
 "editor/esquema.py"
+],
+"Organizar una exposición temporal": [
+"juego/menus_museo.py"
 ],
 "Orientación y GPS": [
 "juego/catalogo_sonidos.py"
@@ -45445,6 +46750,9 @@
 ],
 "Os mudáis a otra casa tuya": [
 "editor/esquema.py"
+],
+"Os paráis delante de la ballena del Museo del Mar y os quedáis un rato callados, mirando hacia arriba.": [
+"data/datos/adultos.json"
 ],
 "Os paráis un momento a escuchar el barrio.": [
 "juego/encuentros.py",
@@ -45589,6 +46897,9 @@
 "Oyes a {quien_min}, que pasa hablando:": [
 "juego/calle.py",
 "data/datos/vida.json"
+],
+"Oyes una pista del Tuerto": [
+"editor/esquema_museos.py"
 ],
 "Oído amortiguado tras disparos y explosiones": [
 "juego/menus_juego.py"
@@ -46993,6 +48304,9 @@
 "Pasar": [
 "juego/ocio_poquer.py"
 ],
+"Pasar a la sala siguiente": [
+"juego/menus_museo.py"
+],
 "Pasar a llevarlo tú": [
 "juego/locales.py"
 ],
@@ -47207,6 +48521,9 @@
 "Pasos en la calzada, pie izquierdo": [
 "juego/catalogo_sonidos.py"
 ],
+"Pasos en la grava": [
+"juego/catalogo_sonidos.py"
+],
 "Pasos en la nave": [
 "juego/catalogo_sonidos.py"
 ],
@@ -47349,6 +48666,9 @@
 "Peces pescados: {get}. Servicios de trabajo: {get2}": [
 "juego/menus_juego.py"
 ],
+"Peces, aves y ballenas del Mar de Poniente, con lo que se oye bajo el agua.": [
+"data/datos/museos.json"
+],
 "Pechera táctica": [
 "data/datos/vida.json"
 ],
@@ -47424,6 +48744,9 @@
 "Pedidos de los clientes de fuera": [
 "juego/menus_imperio.py"
 ],
+"Pedir a un compañero que te ayude": [
+"juego/menus_museo.py"
+],
 "Pedir carta": [
 "juego/menus_juego.py"
 ],
@@ -47452,6 +48775,9 @@
 "Pedir que te lo traigan: {precio} euros": [
 "juego/misvehiculos.py",
 "juego/misvehiculos.py"
+],
+"Pedir trabajo en el museo: {puesto}, {euros} euros de nómina": [
+"juego/menus_museo.py"
 ],
 "Pedir un crédito de {importe} euros: {n} cuotas de {cuota}": [
 "juego/menus_honrado.py"
@@ -47774,11 +49100,22 @@
 "Pesa como un muerto y huele a siglos. Es perfecta.": [
 "data/datos/misiones_extra3.json"
 ],
+"Pesa lo que tiene que pesar: el metal es macizo.": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
 "Pesa lo suyo y tarda en volver, pero donde cae, cae.": [
 "data/mods/penas_altas.json"
 ],
+"Pesa poco para lo que dice ser: por dentro está hueco.": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
 "Pesada y lenta, pero cada golpe cuenta. No se vende en las armerías: la tienen en las tiendas, con la ferretería.": [
 "data/datos/armas.json"
+],
+"Pesarlo": [
+"juego/menus_museo.py"
 ],
 "Pesas de hierro fundido y un cuadrilátero con historia.": [
 "data/datos/mapas/monteferro.json"
@@ -47936,6 +49273,15 @@
 "Pieza de la sala de máquinas": [
 "data/datos/mapas/plataforma.json"
 ],
+"Pieza de un museo": [
+"editor/esquema_museos.py"
+],
+"Pieza delicada": [
+"editor/esquema_museos.py"
+],
+"Piezas de los museos": [
+"editor/esquema_museos.py"
+],
 "Piezas de serie creadas. Si borras este archivo, se vuelven a crear las que falten.": [
 "juego/musica.py"
 ],
@@ -47953,6 +49299,9 @@
 ],
 "Piezas que deja lo tirado, para recoger": [
 "editor/esquema_limpieza.py"
+],
+"Piezas que encajan": [
+"editor/esquema_museos.py"
 ],
 "Piezas que flotan en una ronda en el mar": [
 "editor/esquema_limpieza.py"
@@ -48086,6 +49435,9 @@
 "Pista de fumigar del Cortijo Quemado": [
 "data/datos/mapas/villaseca.json"
 ],
+"Pista del tesoro del Tuerto": [
+"editor/esquema_museos.py"
+],
 "Pistas de la Playa Dorada": [
 "data/datos/ciudad.json"
 ],
@@ -48187,6 +49539,12 @@
 ],
 "Planes para parejas: un paseo sin rumbo, el cine, una cena, una travesía en barco, una tarde de playa... Cada uno se cuenta con una escena distinta cada vez. Uno al día.": [
 "juego/menus_adultos.py"
+],
+"Planetario": [
+"juego/catalogo_sonidos.py"
+],
+"Planetario: sesiones a las {horas}": [
+"juego/menus_museo.py"
 ],
 "Plantan cara": [
 "editor/esquema_limpieza.py"
@@ -48612,6 +49970,9 @@
 "Por el circuito": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"Por el eco de sus propios gritos.": [
+"data/datos/museos.json"
+],
 "Por encima del puente": [
 "editor/esquema_vehiculos.py"
 ],
@@ -48659,6 +50020,10 @@
 "Por hoy ya no compramos más. Vuelve mañana, o prueba en otro desguace.": [
 "juego/desguace.py",
 "data/datos/vida.json"
+],
+"Por la mañana falta {pieza}. La ventana del patio está forzada.": [
+"juego/museos.py",
+"data/datos/museos.json"
 ],
 "Por la mañana levantas la persiana y saludas a Casilda, que pasa con el carro de la compra. Por la noche cuentas billetes que no han entrado por la puerta.": [
 "data/datos/misiones_honrada.json"
@@ -48711,6 +50076,9 @@
 ],
 "Porción de pizza": [
 "data/datos/vida.json"
+],
+"Porque la Tierra gira debajo del péndulo.": [
+"data/datos/museos.json"
 ],
 "Porra extensible": [
 "data/mods/noches_de_neon.json"
@@ -48831,6 +50199,12 @@
 "Precio de la boda en una iglesia que no dice el suyo": [
 "editor/esquema_iglesias.py"
 ],
+"Precio de la entrada": [
+"editor/esquema_museos.py"
+],
+"Precio de la entrada de un museo que no dice el suyo": [
+"editor/esquema_museos.py"
+],
 "Precio de la mochila grande, en euros": [
 "editor/esquema.py"
 ],
@@ -48845,6 +50219,9 @@
 ],
 "Precio de las armas sueltas, por ciento del de los pedidos": [
 "editor/esquema_imperio.py"
+],
+"Precio de las flores": [
+"editor/esquema_museos.py"
 ],
 "Precio de partida de la acción, en euros": [
 "editor/esquema.py"
@@ -48882,6 +50259,9 @@
 ],
 "Precio del litro en esta gasolinera": [
 "editor/esquema.py"
+],
+"Precio del planetario": [
+"editor/esquema_museos.py"
 ],
 "Precio del primer nivel": [
 "editor/esquema.py"
@@ -49135,6 +50515,9 @@
 "Prestigio de cada paso": [
 "editor/esquema_iglesias.py"
 ],
+"Prestigio de una donación que no dice el suyo": [
+"editor/esquema_museos.py"
+],
 "Prestigio desde el que las bandas te tratan como buena gente": [
 "editor/esquema_honrado.py"
 ],
@@ -49261,6 +50644,9 @@
 "Prestigio si acaba sin poder hacerte nada": [
 "editor/esquema_defensa.py"
 ],
+"Prestigio si lo donas": [
+"editor/esquema_museos.py"
+],
 "Presupuesto, como poco": [
 "editor/esquema_locales.py"
 ],
@@ -49279,6 +50665,9 @@
 "Prima por la ronda completa": [
 "juego/limpieza.py",
 "editor/esquema_limpieza.py"
+],
+"Prima por una buena exposición, en euros": [
+"editor/esquema_museos.py"
 ],
 "Prima por una evaluación buena, por ciento de la nómina": [
 "editor/esquema_honrado.py"
@@ -49411,6 +50800,9 @@
 "Probabilidad de que acepte lo que le pides, por ciento": [
 "editor/esquema_locales.py"
 ],
+"Probabilidad de que alguien entre a robar en una guardia, por ciento": [
+"editor/esquema_museos.py"
+],
 "Probabilidad de que alguien se haga el héroe, por ciento": [
 "editor/esquema_golpes.py"
 ],
@@ -49462,6 +50854,12 @@
 "Probabilidad de que la policía le alcance, por ciento": [
 "editor/esquema_locales.py"
 ],
+"Probabilidad de que la policía llegue a ti, por ciento": [
+"editor/esquema_museos.py"
+],
+"Probabilidad de que lo que traen a vender sea falso, por ciento": [
+"editor/esquema_museos.py"
+],
 "Probabilidad de que los del camión planten cara, por ciento": [
 "editor/esquema_limpieza.py"
 ],
@@ -49506,6 +50904,9 @@
 ],
 "Probabilidad de que una bala que te da en el vehículo te reviente una rueda, por ciento": [
 "editor/esquema_vehiculos.py"
+],
+"Probabilidad de que una comprobación engañe, por ciento": [
+"editor/esquema_museos.py"
 ],
 "Probabilidad de que uno de una banda deje pasar a la buena gente, por ciento": [
 "editor/esquema_honrado.py"
@@ -49609,8 +51010,17 @@
 "Propina más alta de un cliente contento, en euros": [
 "editor/esquema_locales.py"
 ],
+"Propina máxima de cada visitante, en euros": [
+"editor/esquema_museos.py"
+],
+"Propina máxima por persona, en euros": [
+"editor/esquema_museos.py"
+],
 "Propina por completar el reparto": [
 "juego/trabajos.py"
+],
+"Propinas del grupo": [
+"editor/esquema_museos.py"
 ],
 "Proponer a los demás jugadores una carrera con apuesta o un reparto en equipo, o apuntarte a la que hayan propuesto.": [
 "juego/menus_enlinea.py"
@@ -50103,6 +51513,9 @@
 "juego/menus_juego.py",
 "juego/menus_juego.py"
 ],
+"Pulsa Intro para pasar de sala. En cada una, elige qué pieza quieres escuchar.": [
+"data/datos/museos.json"
+],
 "Pulsa Intro para sacar el billete.": [
 "juego/partida.py"
 ],
@@ -50237,6 +51650,9 @@
 ],
 "Puntos de búsqueda si lo descubren": [
 "editor/esquema_locales.py"
+],
+"Puntos de búsqueda si te pillan": [
+"editor/esquema_museos.py"
 ],
 "Puntos de búsqueda si te ven forzarlo": [
 "editor/esquema_iglesias.py"
@@ -50389,6 +51805,9 @@
 "Póquer: rivales en una mesa que no lo diga": [
 "editor/esquema_ocio.py"
 ],
+"Público al que más gusta": [
+"editor/esquema_museos.py"
+],
 "Quad Cangrejo": [
 "data/datos/vehiculos.json"
 ],
@@ -50412,6 +51831,9 @@
 ],
 "Que lo frene tu abogado": [
 "juego/honrado.py"
+],
+"Que lo que no cupo en la cueva lo dejó en la cala.": [
+"data/datos/museos.json"
 ],
 "Que me dejen tranquil{o}.": [
 "juego/respuestas_datos2.py"
@@ -50682,6 +52104,9 @@
 "Quien vive contigo come de lo que cocinas": [
 "editor/esquema.py"
 ],
+"Quiere {pieza}.": [
+"juego/menus_museo.py"
+],
 "Quieren algo que dispare deprisa.": [
 "data/datos/vida.json"
 ],
@@ -50741,6 +52166,9 @@
 "Quitar el modelo local": [
 "juego/menus_charla.py"
 ],
+"Quitar las hojas y pasar un trapo.": [
+"juego/menus_museo.py"
+],
 "Quitar un servidor de la lista": [
 "juego/menus_enlinea.py"
 ],
@@ -50758,6 +52186,10 @@
 ],
 "Quitas el freno de emergencia. Manipulador en neutro.": [
 "juego/ferrocarril.py"
+],
+"Quitas las hojas secas y pasas un trapo por la lápida hasta que se lee bien su nombre.": [
+"juego/museos.py",
+"data/datos/museos.json"
 ],
 "Quitas {lower} del pedido. Llevas {len}.": [
 "juego/domicilio.py"
@@ -50808,6 +52240,9 @@
 "Quién lleva esto y cómo funcionan los «donativos».": [
 "juego/menus_iglesia.py"
 ],
+"Quién lo dirige, con su artículo": [
+"editor/esquema_museos.py"
+],
 "Quién lo pide y para qué": [
 "editor/esquema_imperio.py"
 ],
@@ -50828,6 +52263,12 @@
 ],
 "Quién sabe.": [
 "juego/respuestas.py"
+],
+"Quién trae algo a vender": [
+"editor/esquema_museos.py"
+],
+"Quiénes son, con su artículo": [
+"editor/esquema_museos.py"
 ],
 "Qué abre": [
 "editor/esquema_honrado.py"
@@ -50997,6 +52438,9 @@
 ],
 "Qué pasa": [
 "editor/esquema_tren.py"
+],
+"Qué público es": [
+"editor/esquema_museos.py"
 ],
 "Qué quieres que te diga, ": [
 "juego/respuestas.py"
@@ -51228,6 +52672,10 @@
 "Ramón": [
 "data/datos/gente.json"
 ],
+"Ramón {apellido}": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
 "Ranchera del Cobre": [
 "data/mods/bahia_del_ocaso.json"
 ],
@@ -51356,6 +52804,9 @@
 "Rechazarlo": [
 "juego/sistemas.py"
 ],
+"Rechazarlo: es falso": [
+"juego/menus_museo.py"
+],
 "Rechazo": [
 "juego/catalogo_sonidos.py"
 ],
@@ -51374,6 +52825,9 @@
 ],
 "Recibido: nuevo destino, {nombre}. {km_txt} kilómetros, rumbo {rumbo_txt}.": [
 "juego/vuelo_pantalla.py"
+],
+"Recibir una pieza, ver su estado, darle sala, escribir la cartela, vigilar la humedad y la temperatura e informar de los daños. Cuenta como turno.": [
+"juego/menus_museo.py"
 ],
 "Recibo las tres señales. Matrícula de honor. Si quieres aprenderte una ciudad, pulsa F9: el explorador de mapa te deja recorrerla con un cursor sin moverte del sitio.": [
 "data/datos/misiones_extra2.json"
@@ -51677,6 +53131,9 @@
 "Reconquista: apagada o no disponible aquí": [
 "juego/reconquista.py"
 ],
+"Recordarle: {n} recuerdos": [
+"juego/menus_museo.py"
+],
 "Recorre a todos los que hay cerca, también a quien no te ha atacado.": [
 "juego/mando.py"
 ],
@@ -51707,6 +53164,9 @@
 "Recorrer la casa por dentro": [
 "juego/menus_juego.py"
 ],
+"Recorrer las salas juntos": [
+"data/datos/adultos.json"
+],
 "Recorrido de las vías del tranvía": [
 "editor/esquema.py"
 ],
@@ -51724,6 +53184,9 @@
 ],
 "Recostaros juntos un rato": [
 "data/datos/escenas_privadas.json"
+],
+"Recostarte del todo y mirar arriba": [
+"juego/menus_museo.py"
 ],
 "Recreativos Campus": [
 "data/datos/mapas/san_lucero.json"
@@ -51752,6 +53215,12 @@
 ],
 "Recuerda: si disparas en la calle y alguien lo ve, la policía te buscará. Y si caes, despiertas en el hospital y pagas la cuenta.": [
 "data/datos/misiones.json"
+],
+"Recuerdo del padre": [
+"editor/esquema_museos.py"
+],
+"Recuerdos del padre": [
+"editor/esquema_museos.py"
 ],
 "Recupera cincuenta puntos de salud. Se usa con la tecla Z.": [
 "data/datos/armas.json"
@@ -52289,6 +53758,10 @@
 ],
 "Respondes con la asamblea.": [
 "juego/menus_iglesia.py"
+],
+"Respondes con seguridad y el grupo asiente.": [
+"juego/museos.py",
+"data/datos/museos.json"
 ],
 "Restablecer las teclas originales": [
 "juego/menus_juego.py"
@@ -53138,6 +54611,9 @@
 "Sal por la carretera del este. Y que no se me machaque la fruta, ¿eh?": [
 "data/datos/misiones_extra.json"
 ],
+"Sala": [
+"editor/esquema_museos.py"
+],
 "Sala Crepúsculo": [
 "data/mods/bahia_del_ocaso.json"
 ],
@@ -53153,12 +54629,24 @@
 "Sala de fiestas Luna Llena": [
 "data/mods/noches_de_neon.json"
 ],
+"Sala de un museo": [
+"editor/esquema_museos.py"
+],
+"Sala donde se expone": [
+"editor/esquema_museos.py"
+],
+"Sala por sala, con su sonido: en cada una eliges qué pieza escuchar. Escape para salir antes. Sube el ánimo, una vez al día.": [
+"juego/menus_museo.py"
+],
 "Sala, barra, cocina y trato con la clientela.": [
 "data/datos/vida.json"
 ],
 "Salas": [
 "juego/gente.py",
 "data/datos/gente.json"
+],
+"Salas de los museos": [
+"editor/esquema_museos.py"
 ],
 "Saldaña no vendía mis nombres por gusto. Se los compraban Los Arcángeles.": [
 "data/mods/el_diablo.json"
@@ -53325,6 +54813,9 @@
 ],
 "Sales del grupo y los demás siguen juntos.": [
 "juego/menus_enlinea.py"
+],
+"Sales del museo antes de acabar la visita.": [
+"juego/menus_museo.py"
 ],
 "Sales del pabellón a la puerta del gimnasio.": [
 "juego/extras2.py"
@@ -53593,6 +55084,9 @@
 ],
 "Salud que pierdes tú, como poco": [
 "editor/esquema_vuelo.py"
+],
+"Salud que quita el ladrón si te alcanza": [
+"editor/esquema_museos.py"
 ],
 "Salud que recupera": [
 "editor/esquema.py"
@@ -53877,6 +55371,10 @@
 "Se apaga la luz. Lo que pasa después es solo vuestro.": [
 "juego/laboratorio.py"
 ],
+"Se apagan las luces de la cúpula. Te recuestas en la butaca y la voz del planetario empieza a hablar.": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
 "Se aplica sin reiniciar el servidor.": [
 "panel_servidor/configuracion.py",
 "servidor/opciones.py"
@@ -54030,6 +55528,10 @@
 "Se enciende un foco a lo lejos: la patrullera de los guardacostas te ha visto. ¡Huye!": [
 "data/datos/vida.json"
 ],
+"Se encienden las luces poco a poco. La gente aplaude sin saber muy bien a quién.": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
 "Se encuentran de una en una, en cualquier orden, y no vuelven a salir.": [
 "editor/esquema_vehiculos.py"
 ],
@@ -54178,6 +55680,9 @@
 "Se lee tras «buscado por», en minúscula: atracos a gasolineras...": [
 "editor/esquema_policia.py"
 ],
+"Se leen por el lector, una a una, como una escena de la historia.": [
+"editor/esquema_museos.py"
+],
 "Se lleva además de la ropa: uno de cada clase. Estrenarlo sube el ánimo.": [
 "juego/vestuario.py"
 ],
@@ -54186,6 +55691,12 @@
 ],
 "Se lleva el vehículo.": [
 "juego/misvehiculos.py"
+],
+"Se llevará algo.": [
+"juego/menus_museo.py"
+],
+"Se lo cuentas a tu manera, con más gracia que la audioguía. {n} se ríe.": [
+"juego/menus_museo.py"
 ],
 "Se lo das ahora, si te llega. Cuanto más, más os acerca. Una vez al día.": [
 "juego/convivencia.py"
@@ -54317,6 +55828,9 @@
 ],
 "Se premia por las últimas cifras que coinciden con el número que sale: la última, el reintegro, {v} euros; las dos últimas, {v2}; las tres, {v3}; las cuatro, {v4}; y las cinco, el bote, que crece cada día que nadie lo acierta.": [
 "juego/loteria.py"
+],
+"Se puede entrar un rato antes de cada sesión.": [
+"juego/menus_museo.py"
 ],
 "Se puede hacer con el vehículo del jugador": [
 "editor/esquema.py"
@@ -54636,10 +56150,17 @@
 "juego/menus_iglesia.py"
 ],
 "Seguir escuchando": [
-"juego/menus_iglesia.py"
+"juego/menus_iglesia.py",
+"juego/menus_museo.py"
+],
+"Seguir mirando en silencio": [
+"juego/menus_museo.py"
 ],
 "Seguir sentad[o|a] en el banco": [
 "juego/menus_iglesia.py"
+],
+"Seguir sin explicar nada": [
+"juego/menus_museo.py"
 ],
 "Seguir tu camino": [
 "juego/honrado.py",
@@ -54748,10 +56269,12 @@
 "editor/esquema_vuelo.py"
 ],
 "Segundos de un momento largo": [
-"editor/esquema_iglesias.py"
+"editor/esquema_iglesias.py",
+"editor/esquema_museos.py"
 ],
 "Segundos de un momento normal": [
-"editor/esquema_iglesias.py"
+"editor/esquema_iglesias.py",
+"editor/esquema_museos.py"
 ],
 "Segundos de vuelo que pasan en cada segundo de travesía": [
 "editor/esquema_vuelo.py"
@@ -55006,6 +56529,9 @@
 "Segundos reales de un momento corto de la ceremonia": [
 "editor/esquema_iglesias.py"
 ],
+"Segundos reales de un momento corto de una escena": [
+"editor/esquema_museos.py"
+],
 "Segundos sin poder herir ni ser herido al entrar y al reaparecer.": [
 "servidor/opciones.py"
 ],
@@ -55041,9 +56567,18 @@
 "Seguro de tus vehículos: {cubre}. Pagas {seguro_cuota} euros al día por cada uno en la calle; ahora, {v}. Llevas pagados {int} euros, franquicias incluidas.{espera}": [
 "juego/misvehiculos.py"
 ],
+"Seguro para ellos; tu código queda registrado.": [
+"juego/menus_museo.py"
+],
+"Seguro, pero lento: el vendedor no espera.": [
+"juego/menus_museo.py"
+],
 "Seguís justo donde lo habíais dejado.": [
 "juego/escenas_privadas.py",
 "juego/laboratorio.py"
+],
+"Seguís mirando, cada uno a lo suyo y juntos.": [
+"juego/menus_museo.py"
 ],
 "Según los planos, hay una sala de válvulas en la desaladora. Con la llave maestra se abre el ramal del Cauce entero, sin contador.": [
 "data/mods/bahia_del_ocaso.json"
@@ -55187,6 +56722,9 @@
 "Sentarlos y repartir los turnos entre los dos": [
 "data/datos/vida.json"
 ],
+"Sentarte en un banco": [
+"juego/menus_museo.py"
+],
 "Sento": [
 "data/mods/costa_dorada.json"
 ],
@@ -55297,6 +56835,9 @@
 "Sesenta euros cada noche, para siempre, y nadie toca tu negocio. Tampoco nadie te mira igual.": [
 "data/datos/misiones_honrada.json"
 ],
+"Sesiones del planetario": [
+"editor/esquema_museos.py"
+],
 "Sesiones que lleva": [
 "editor/esquema_honrado.py"
 ],
@@ -55306,6 +56847,9 @@
 "Sesión de {nombre}: llevas {hechas} de {total}. Son las {hora}.": [
 "juego/honrado.py",
 "data/datos/vida.json"
+],
+"Sesión del planetario": [
+"juego/menus_museo.py"
 ],
 "Setas": [
 "data/datos/adultos.json"
@@ -55348,6 +56892,9 @@
 ],
 "Si alguien te sigue o te está atacando, viene una patrulla o avisan a la más cercana. Si ya ha pasado, lo cuentas y toman nota. Para que te curen, la ambulancia está en Servicios.": [
 "juego/menus_juego.py"
+],
+"Si algún día me pasa algo, tú cuida de tu tía, que ella hace como que no lo necesita.": [
+"data/datos/museos.json"
 ],
 "Si atacan al jugador y no hay patrulla cerca, de cada cien veces, cuántas sale una": [
 "editor/esquema.py"
@@ -55997,6 +57544,9 @@
 "editor/esquema_iglesias.py",
 "editor/esquema_limpieza.py"
 ],
+"Sin marcar ninguna, lo tienes desde el principio.": [
+"editor/esquema_museos.py"
+],
 "Sin marcar ninguna, sale en el de todas.": [
 "editor/esquema_policia.py"
 ],
@@ -56091,6 +57641,9 @@
 "Sin un solo barrio tuyo no eres nadie para cobrar a una banda. Conquista uno primero.": [
 "juego/pactos.py"
 ],
+"Sin valor, abre todos los días.": [
+"editor/esquema_museos.py"
+],
 "Sin valor, con cualquiera.": [
 "editor/esquema_noches.py"
 ],
@@ -56132,6 +57685,9 @@
 ],
 "Sin valor, un crujido entre los matorrales.": [
 "editor/esquema_ocio.py"
+],
+"Sin valor, unos pasos.": [
+"editor/esquema_museos.py"
 ],
 "Sin valor, va a pie. Con valor, llega en él: viene por la calle hacia el jugador, para cerca y se bajan. En la policía es el vehículo de la patrulla.": [
 "editor/esquema.py"
@@ -56249,6 +57805,9 @@
 ],
 "Sobre del chiringuito": [
 "data/datos/misiones.json"
+],
+"Sobre la cúpula aparece el cielo de esta noche sin farolas: miles de estrellas que nunca se ven desde la ciudad, y una música grave que lo llena todo.": [
+"data/datos/museos.json"
 ],
 "Sobre la mesa hay tres cosas: las llaves del despacho del Caimán, sus libros de cuentas y una tarjeta de la comisaría.": [
 "data/datos/misiones_extra2.json"
@@ -56487,6 +58046,9 @@
 "Solo los contratos del tablón de este sitio": [
 "editor/esquema_honrado.py"
 ],
+"Solo los grupos que dejan propina.": [
+"editor/esquema_museos.py"
+],
 "Solo munición para el arma": [
 "editor/esquema.py"
 ],
@@ -56529,6 +58091,9 @@
 "Solo si el nombre menciona a la banda que manda en el barrio, como una guarida. Se usa cuando el barrio pasa a ser del jugador o de otra banda. Vacío: el nombre no cambia.": [
 "editor/esquema.py"
 ],
+"Solo si en la historia se decidió": [
+"editor/esquema_museos.py"
+],
 "Solo si está vacía.": [
 "juego/vuelo_pantalla.py"
 ],
@@ -56556,6 +58121,9 @@
 ],
 "Solo si tienes un contrato fijo": [
 "editor/esquema_noches.py"
+],
+"Solo sin conexión": [
+"editor/esquema_museos.py"
 ],
 "Solomillo con su guarnición": [
 "data/datos/vida.json"
@@ -56631,6 +58199,9 @@
 "Son {len} puntos. El primero: {nombre_lugar}.": [
 "juego/misiones.py"
 ],
+"Son {n}.": [
+"juego/menus_museo.py"
+],
 "Son {total}. Aquí tiene su compra. Hasta otra.": [
 "juego/compra.py",
 "data/datos/vida.json"
@@ -56647,6 +58218,12 @@
 "Sonido al empezar": [
 "editor/esquema.py",
 "editor/esquema_noches.py"
+],
+"Sonido al entrar": [
+"editor/esquema_museos.py"
+],
+"Sonido al escucharla": [
+"editor/esquema_museos.py"
 ],
 "Sonido al verlo": [
 "editor/esquema_tren.py"
@@ -56784,11 +58361,17 @@
 "Stack ": [
 "juego/registro.py"
 ],
+"Su cartela en la audioguía": [
+"editor/esquema_museos.py"
+],
 "Su dueño": [
 "servidor/nucleo.py"
 ],
 "Su dueño no puede negarse. Baja tu prestigio y sube el interés de la policía, te guardará rencor, y si pierdes el barrio, pierdes el local.": [
 "juego/locales.py"
+],
+"Su explicación en la audioguía.": [
+"juego/menus_museo.py"
 ],
 "Su jefe, Gabriel, se escapa en el sedán blanco. Ese es el último nombre de la lista.": [
 "data/mods/el_diablo.json"
@@ -56876,6 +58459,9 @@
 ],
 "Sube con la fama en la calle y baja en el nivel exigente.": [
 "editor/esquema_honrado.py"
+],
+"Sube con lo que se arriesgue en el plan.": [
+"editor/esquema_museos.py"
 ],
 "Sube con los barrios que tenga esa banda.": [
 "editor/esquema.py"
@@ -57133,6 +58719,9 @@
 "Sueldo {sueldo}, extra {extra}, propinas {propinas}{descuento}.": [
 "juego/dependiente.py"
 ],
+"Suele bastar para que huya.": [
+"juego/menus_museo.py"
+],
 "Suele estar en {nom} de {_hora} a {_hora2}, y libra los {v}.": [
 "juego/encuentros.py"
 ],
@@ -57185,6 +58774,9 @@
 "Suena desde una de las cintas de casete escondidas por la ciudad, o desde otro objeto de colección.": [
 "juego/catalogo_sonidos.py"
 ],
+"Suena el canto de una ballena grabado frente a Isla Tortuga. Bajo el agua viaja cientos de kilómetros.": [
+"data/datos/museos.json"
+],
 "Suena el despertador y ninguno de los dos se levanta. Llegarás al trabajo con el pelo mojado y una sonrisa que no se explica.": [
 "data/datos/noches.json"
 ],
@@ -57235,6 +58827,9 @@
 ],
 "Suenan diez dianas a la izquierda, al centro o a la derecha, y pulsas enseguida la flecha de ese lado. Con siete aciertos ganas {p7} euros; con nueve, {p9}.": [
 "juego/menus_extra.py"
+],
+"Suenan las tijeras y los aplausos.": [
+"juego/menus_museo.py"
 ],
 "Suerte de cada bando, hasta": [
 "editor/esquema.py"
@@ -57443,6 +59038,9 @@
 "Sí... hace un poco de fresco.": [
 "juego/respuestas_datos1.py"
 ],
+"Sí: está hundido al sur del puerto.": [
+"data/datos/museos.json"
+],
 "Síguele a pie, de lejos. No hace falta verle: escucha sus pasos. Si te acercas demasiado, se da cuenta. Si te quedas atrás, lo pierdes.": [
 "data/mods/bahia_del_ocaso.json"
 ],
@@ -57599,6 +59197,9 @@
 ],
 "También decide cuántas veces le hace gracia.": [
 "editor/esquema.py"
+],
+"También encaja lo donado por los buceadores": [
+"editor/esquema_museos.py"
 ],
 "También la colecta de los vecinos si echas a los del camión.": [
 "editor/esquema_limpieza.py"
@@ -57781,6 +59382,27 @@
 "Tarifas y precios": [
 "editor/esquema.py"
 ],
+"Tasación en {museo}": [
+"juego/menus_museo.py"
+],
+"Tasación: aciertas": [
+"editor/esquema_museos.py"
+],
+"Tasación: el vendedor": [
+"editor/esquema_museos.py"
+],
+"Tasación: las tres comprobaciones de algo auténtico, en orden: el peso, la pátina y las marcas": [
+"editor/esquema_museos.py"
+],
+"Tasación: las tres comprobaciones de algo falso, en el mismo orden": [
+"editor/esquema_museos.py"
+],
+"Tasación: te equivocas": [
+"editor/esquema_museos.py"
+],
+"Tasar lo que traen a vender": [
+"juego/menus_museo.py"
+],
 "Taxi": [
 "editor/esquema.py",
 "data/datos/vehiculos.json"
@@ -57830,6 +59452,9 @@
 "Te acercas sin hacer ruido. Está a unos {m} metros.": [
 "juego/ocio_juegos.py"
 ],
+"Te acuerdas de una noche en la parada del casino. Dos hombres trajeados quisieron subir con un paquete y mucha prisa.": [
+"data/datos/museos.json"
+],
 "Te adelantas: golpeas antes del bote y la mandas fuera.": [
 "juego/ocio_juegos.py"
 ],
@@ -57872,6 +59497,9 @@
 ],
 "Te apoyas en él para inventarle otro final. Le notas la risa en el hombro antes de oírla. A medio cuento te pregunta bajito si puede besarte y esta vez espera tu respuesta sin adelantarse.": [
 "data/datos/relatos_privados.json"
+],
+"Te apuntas a la guardia de esa noche.": [
+"juego/menus_museo.py"
 ],
 "Te apuntas al coro": [
 "editor/esquema_iglesias.py"
@@ -58007,6 +59635,9 @@
 "Te da {billete}. ¿Cuánto le devuelves?": [
 "juego/dependiente.py"
 ],
+"Te dan la audioguía": [
+"editor/esquema_museos.py"
+],
 "Te dan otra carta y se suma a lo que llevas. Las figuras valen medio punto. Si pasas de siete y media, pierdes la apuesta.": [
 "juego/sistemas.py"
 ],
@@ -58025,6 +59656,10 @@
 "Te dan un {modelo} vacío, sin viajeros: solo para conducir.": [
 "juego/ferrocarril.py",
 "data/datos/ferrocarril.json"
+],
+"Te dan una audioguía y unos auriculares. Una voz amable te da la bienvenida a {museo}.": [
+"juego/museos.py",
+"data/datos/museos.json"
 ],
 "Te dan una carta. Pide más o plántate. Las figuras valen medio punto y las demás, su número. Si pasas de siete y media, pierdes. Cuando te plantas, la banca saca cartas hasta igualarte o pasarse: si te iguala, gana ella. Ganar paga el doble de lo apostado; ganar con siete y media justas, el triple.": [
 "juego/sistemas.py"
@@ -58128,6 +59763,9 @@
 ],
 "Te duchas en los vestuarios": [
 "juego/menus_lugares.py"
+],
+"Te echas atrás. El Tasador se encoge de hombros: «Otra vez será».": [
+"juego/menus_museo.py"
 ],
 "Te elijo a ti, hoy y cada mañana. Prometo cuidarte, escucharte y no soltarte la mano ni cuando venga mala mar.": [
 "juego/iglesias.py",
@@ -58859,6 +60497,9 @@
 "Te recibe al llegar": [
 "editor/esquema.py"
 ],
+"Te recuestas del todo. La cúpula parece no tener techo.": [
+"juego/menus_museo.py"
+],
 "Te registran los bolsillos y la mochila: {que}. Esto ya no se arregla con una multa.": [
 "juego/mochila.py",
 "data/datos/vida.json"
@@ -58895,8 +60536,15 @@
 "Te sientas con {f} fichas. {j}": [
 "juego/ocio_poquer.py"
 ],
+"Te sientas en el banco de piedra junto a los cipreses. Pasa un rato y te sientes más tranquil[o|a].": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
 "Te sientas en la mesa y cada apuesta te cuesta {a} euros. Lo que ganas depende de a qué apuestes.": [
 "juego/menus_extra.py"
+],
+"Te sientas en un banco": [
+"editor/esquema_museos.py"
 ],
 "Te sientas en un banco del fondo y rezas en silencio. Se oye un murmullo de rezos, los pasos de alguien y nada más. Al rato, sales más tranquil[o|a].": [
 "juego/iglesias.py",
@@ -58970,6 +60618,9 @@
 "Te van a ver, eso seguro. Piérdelos antes de entregar.": [
 "data/mods/costa_dorada.json"
 ],
+"Te vas antes de que acabe la guardia. Tu jefe se enterará.": [
+"juego/menus_museo.py"
+],
 "Te ve el radar": [
 "editor/esquema_imperio.py"
 ],
@@ -59000,6 +60651,9 @@
 ],
 "Te vibra el bolsillo: {n} te está llamando. Abre el móvil para contestar.": [
 "data/datos/vida.json"
+],
+"Te viene a la cabeza La Gaviota, hace muchos años: tu padre en la barra, con el café de siempre, y Encarna riéndose de algo que él había dicho.": [
+"data/datos/museos.json"
 ],
 "Te vistes con lo que ya tienes, sin pagar. Lo que compras en las tiendas de ropa queda aquí": [
 "juego/vestuario.py"
@@ -59071,6 +60725,12 @@
 ],
 "Temas de los que habla la gente entre sí": [
 "editor/esquema.py"
+],
+"Temperatura buena: desde": [
+"editor/esquema_museos.py"
+],
+"Temperatura buena: hasta": [
+"editor/esquema_museos.py"
 ],
 "Ten a la vez 60 de prestigio y 50 de fama en la calle, sin antecedentes en vigor y sin que te hayan descubierto nunca.": [
 "juego/extras2.py"
@@ -59210,6 +60870,9 @@
 "Tenis: segundos que tienes para golpear tras el bote": [
 "editor/esquema_ocio.py"
 ],
+"Tenías seis años y te dejaba ir delante en las carreras cortas, con el cinturón puesto y prohibido tocar la radio.": [
+"data/datos/museos.json"
+],
 "Teo": [
 "data/datos/gente.json"
 ],
@@ -59291,8 +60954,15 @@
 "Terminar la cita": [
 "juego/encuentros.py"
 ],
+"Terminar la visita": [
+"juego/menus_museo.py"
+],
 "Terminar: no contar nada más": [
 "juego/menus_iglesia.py"
+],
+"Terminas el turno. Tu jefe lo revisará: {nota} de cien.": [
+"juego/museos.py",
+"data/datos/museos.json"
 ],
 "Territorio conquistado": [
 "juego/catalogo_sonidos.py"
@@ -59562,6 +61232,12 @@
 "Tienes sed.": [
 "juego/necesidades.py"
 ],
+"Tienes tiempo para dos comprobaciones. ¿Qué miras?": [
+"juego/menus_museo.py"
+],
+"Tienes todas las pistas": [
+"editor/esquema_museos.py"
+],
 "Tienes todo": [
 "juego/menus_cocina.py"
 ],
@@ -59596,7 +61272,8 @@
 "data/datos/vida.json"
 ],
 "Tienes {dinero} euros": [
-"juego/menus_iglesia.py"
+"juego/menus_iglesia.py",
+"juego/menus_museo.py"
 ],
 "Tienes {f} fichas.": [
 "juego/ocio_poquer.py"
@@ -60042,6 +61719,9 @@
 "Todo lo que sube por un pedregal.": [
 "data/mods/penas_altas.json"
 ],
+"Todo más fácil, y todos los ojos en ti.": [
+"juego/menus_museo.py"
+],
 "Todo sale de la despensa: nada de esto caduca pronto.": [
 "juego/compra.py",
 "data/datos/vida.json"
@@ -60100,6 +61780,9 @@
 ],
 "Todos los sonidos vuelven a su volumen normal.": [
 "juego/menus_juego.py"
+],
+"Todos los viajes acaban en casa": [
+"data/datos/museos.json"
 ],
 "Todos metemos la pata.": [
 "juego/respuestas_datos2.py"
@@ -60433,6 +62116,9 @@
 "editor/esquema_locales.py",
 "editor/esquema_locales.py"
 ],
+"Trabajar en el museo: ": [
+"juego/menus_museo.py"
+],
 "Trabajar hoy detrás del mostrador": [
 "juego/locales.py"
 ],
@@ -60745,6 +62431,9 @@
 "Tregua: trato cerrado": [
 "editor/esquema.py"
 ],
+"Treinta años dando vueltas, y ¿sabes qué es lo mejor del oficio? Que todos los viajes acaban en casa.": [
+"data/datos/museos.json"
+],
 "Treinta años de barra": [
 "data/datos/misiones_honrada.json"
 ],
@@ -60845,6 +62534,9 @@
 "Tres oleadas de pandilleros, cada una más dura. Si ganas, el barrio te paga {precio} euros cada medianoche.": [
 "juego/menus_extra.py"
 ],
+"Tres palmas, un pozo seco y el oro bajo la arena.": [
+"data/datos/museos.json"
+],
 "Tres plantas de aparcamiento siempre llenas.": [
 "data/datos/ciudad.json"
 ],
@@ -60871,6 +62563,9 @@
 ],
 "Tres válvulas, una noche y toda la ciudad mirando.": [
 "data/mods/bahia_del_ocaso.json"
+],
+"Tres ánforas que un pescador sacó en sus redes en 1978. Llevaban aceite hace dos mil años.": [
+"data/datos/museos.json"
 ],
 "Tres, y los tres distintos como la noche y el día.": [
 "juego/respuestas_datos1.py"
@@ -61093,6 +62788,9 @@
 "Tu contacto vuelve con algo jugoso de {dueno}: fotos, papeles, lo justo para apretarle.": [
 "data/datos/vida.json"
 ],
+"Tu contrato en los museos: ayudante, conservador, conservador jefe y director.": [
+"juego/menus_museo.py"
+],
 "Tu contrato es de una empresa que ya no existe en estos datos.": [
 "juego/honrado.py"
 ],
@@ -61122,6 +62820,9 @@
 ],
 "Tu expediente": [
 "data/datos/misiones_extra2.json"
+],
+"Tu exposición «{titulo}»: se inaugura el {dia}": [
+"juego/menus_museo.py"
 ],
 "Tu exposición: {n} de {tope} coches": [
 "juego/locales.py"
@@ -61322,6 +63023,16 @@
 "Tu ordenador hace de servidor y tú sigues jugando con normalidad. Después te digo la dirección que tienes que darles.": [
 "juego/menus_online.py"
 ],
+"Tu padre": [
+"data/datos/museos.json",
+"data/datos/museos.json",
+"data/datos/museos.json",
+"data/datos/museos.json",
+"data/datos/museos.json",
+"data/datos/museos.json",
+"data/datos/museos.json",
+"data/datos/museos.json"
+],
 "Tu papel. Dentro, o abres tú la caja, o cubres a quien la abre y te ocupas de lo que venga. En la huida, o conduces tú, o vas de pasajero y disparas con la Q y Control.": [
 "juego/golpes.py"
 ],
@@ -61334,6 +63045,9 @@
 ],
 "Tu pareja te cuenta al oído lo que le gustaría probar, o te propone algo para esta noche.": [
 "juego/catalogo_sonidos.py"
+],
+"Tu parte del valor de la pieza, por ciento": [
+"editor/esquema_museos.py"
 ],
 "Tu partida está abierta": [
 "juego/menus_online.py"
@@ -61464,6 +63178,9 @@
 "Tuberías que desaparecen": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"Tubos de distinto largo: cuanto más largo, más grave. Al soplar, suenan como el órgano de una iglesia.": [
+"data/datos/museos.json"
+],
 "Tumbas en defensa propia siendo buena gente": [
 "editor/esquema_honrado.py"
 ],
@@ -61493,6 +63210,9 @@
 "Turno apuntado en tu contrato: llevas {hechos} de {cupo} este periodo.": [
 "juego/honrado.py",
 "data/datos/vida.json"
+],
+"Turno de conservación en {museo}": [
+"juego/menus_museo.py"
 ],
 "Turno de noche": [
 "data/mods/noches_de_neon.json"
@@ -61639,7 +63359,9 @@
 ],
 "Título": [
 "editor/esquema.py",
-"editor/esquema.py"
+"editor/esquema.py",
+"editor/esquema_museos.py",
+"editor/esquema_museos.py"
 ],
 "Título conseguido": [
 "juego/catalogo_sonidos.py",
@@ -61806,6 +63528,9 @@
 "Un abrazo largo, delante de todos.": [
 "juego/menus_iglesia.py"
 ],
+"Un acorde grave que respira despacio, con destellos agudos como estrellas: estás bajo la cúpula del planetario.": [
+"juego/catalogo_sonidos.py"
+],
 "Un administrador ha apagado el servidor.": [
 "servidor/nucleo.py"
 ],
@@ -61872,6 +63597,9 @@
 "Un amigo que te dio su número. Si puede, viene en un rato; jugar juntos os hace más amigos.": [
 "juego/ocio.py"
 ],
+"Un ancla pequeña de bronce, de una chalupa del galeón.": [
+"data/datos/museos.json"
+],
 "Un andén, una taquilla y el panel de salidas. De aquí salen los trenes a las demás localidades a las que se llega por tierra.": [
 "juego/mundo.py",
 "data/datos/ciudad.json",
@@ -61900,6 +63628,10 @@
 "Un antecedente leve pesa uno; uno medio, dos; uno grave, cuatro.": [
 "editor/esquema_honrado.py"
 ],
+"Un anticuario de San Lucero": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
 "Un antiguo almacén convertido en vivienda, con sitio para dos vehículos.": [
 "data/datos/ciudad.json"
 ],
@@ -61926,6 +63658,9 @@
 ],
 "Un arma: %s": [
 "servidor/compat.py"
+],
+"Un arpón de hierro de cuando en esta costa se cazaban ballenas. Se dejó de hacer en los años sesenta, y nadie lo echa de menos.": [
+"data/datos/museos.json"
 ],
 "Un arrecife poco profundo donde han encallado barcos durante siglos. Buen sitio para bucear.": [
 "data/datos/mapas/mar.json"
@@ -62051,6 +63786,9 @@
 "Un buen maestro vale más que cien libros.": [
 "juego/respuestas_datos1.py"
 ],
+"Un buen taxista no necesita mirar. La ciudad te va diciendo dónde estás, si la escuchas.": [
+"data/datos/museos.json"
+],
 "Un café siempre apetece. Y con compañía, más.": [
 "juego/respuestas_datos1.py"
 ],
@@ -62086,8 +63824,14 @@
 "juego/compra.py",
 "data/datos/vida.json"
 ],
+"Un carpintero de ribera, a mano.": [
+"data/datos/museos.json"
+],
 "Un cartel descolorido ofrece recompensa por un loro que sabe decir palabrotas.": [
 "juego/sistemas.py"
+],
+"Un casco de cobre con tres ventanillas, de cuando se bajaba al fondo con una manguera de aire desde la barca.": [
+"data/datos/museos.json"
 ],
 "Un cazador furtivo anda matando los ciervos del valle de Fuentefría.": [
 "data/datos/misiones_extra2.json"
@@ -62121,6 +63865,9 @@
 ],
 "Un claxon distinto, elegido de oído entre varios: cada uno tiene su precio.": [
 "data/datos/vida.json"
+],
+"Un clic y dos tonos suaves que suben: la audioguía empieza a explicar una pieza.": [
+"juego/catalogo_sonidos.py"
 ],
 "Un cliente": [
 "juego/locales.py"
@@ -62208,6 +63955,9 @@
 "Un contable de la fundición anda sacando dinero que no es suyo. Pásate por las oficinas: allí te lo cuentan.": [
 "data/datos/misiones_extra3.json"
 ],
+"Un contrato fijo de los museos: visitas guiadas, conservación y guardias de noche. Se asciende a conservador, conservador jefe y director, con buenas evaluaciones y prestigio.": [
+"juego/menus_museo.py"
+],
 "Un control a la salida del pueblo: te dan el alto y no paras. Ya te persiguen.": [
 "data/datos/vida.json"
 ],
@@ -62237,6 +63987,9 @@
 ],
 "Un cupé largo, bajo y pintado a mano. No corre mucho, pero aguanta y suena grave.": [
 "data/mods/bahia_del_ocaso.json"
+],
+"Un cáliz de plata del galeón del arrecife, con un escudo que nadie ha sabido leer.": [
+"data/datos/museos.json"
 ],
 "Un dado, unas reglas inventadas sobre la marcha y muchas ganas de hacer trampa.": [
 "data/datos/noches.json"
@@ -62268,6 +64021,9 @@
 ],
 "Un disparo, un problema menos. Alcanza casi cien metros.": [
 "data/datos/armas.json"
+],
+"Un doblón de oro de hace tres siglos, de los que pagaban a la tripulación.": [
+"data/datos/museos.json"
 ],
 "Un décimo para tu acompañante, como regalo: si toca, es suyo. Le hace ilusión y suma al paseo. Una vez por paseo.": [
 "juego/sistemas.py"
@@ -62337,6 +64093,9 @@
 "Un gesto de cariño, cara a cara. Hace falta cierta confianza, y cada uno se puede repetir una vez al día.": [
 "juego/menus_adultos.py"
 ],
+"Un gesto pequeño, en voz baja, como se está en un museo.": [
+"juego/menus_museo.py"
+],
 "Un gesto, sin tocar a nadie.": [
 "juego/menus_iglesia.py"
 ],
@@ -62375,6 +64134,9 @@
 "Un golpe seco: te has comido la topera del final de la vía.": [
 "data/datos/ferrocarril.json"
 ],
+"Un grabado de la época: el Tuerto, con su parche en el ojo derecho y un loro que, dicen, le sobrevivió veinte años.": [
+"data/datos/museos.json"
+],
 "Un grito: el tuyo para espantar a la gente, o el de un enemigo que te ha visto y avisa a los suyos.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -62383,6 +64145,9 @@
 ],
 "Un grupo que amenaza la calle": [
 "editor/esquema.py"
+],
+"Un grupo te sigue de sala en sala: eliges qué les explicas y contestas a sus preguntas. Cuenta como turno, y su nota, en tu evaluación.": [
+"juego/menus_museo.py"
 ],
 "Un guarda del coto te para: no tienes la licencia en regla.": [
 "juego/ocio.py"
@@ -62709,6 +64474,9 @@
 "Un periodista prepara un reportaje sobre tu otra vida. {plazo}": [
 "juego/honrado.py"
 ],
+"Un perista quiere la joya del museo, y tú sabes las alarmas. Es un delito grave: dinero que no puedes justificar, y si la policía tira del hilo, despido y antecedentes.": [
+"juego/menus_museo.py"
+],
 "Un perro de aduanas, una linterna y un precinto roto: la carga está perdida y te buscan.": [
 "data/datos/vida.json"
 ],
@@ -62726,6 +64494,10 @@
 ],
 "Un perro.": [
 "juego/respuestas_datos1.py"
+],
+"Un pescador jubilado": [
+"juego/museos.py",
+"data/datos/museos.json"
 ],
 "Un pesquero hundido en una tormenta, con las redes todavía enganchadas.": [
 "data/datos/vida.json"
@@ -62788,6 +64560,9 @@
 "Un pájaro, en los parques y en los barrios tranquilos.": [
 "juego/catalogo_sonidos.py"
 ],
+"Un péndulo de treinta metros cuelga de la cúpula y va tirando, uno a uno, los bolos de un círculo.": [
+"data/datos/museos.json"
+],
 "Un quiosco de helados y bocadillos dentro del parque.": [
 "data/datos/ciudad.json"
 ],
@@ -62796,6 +64571,9 @@
 ],
 "Un rato cantando con los demás. Sube el ánimo.": [
 "juego/menus_iglesia.py"
+],
+"Un rato en silencio. Te tranquiliza.": [
+"juego/menus_museo.py"
 ],
 "Un rato sentad[o|a] en un banco del fondo, en silencio. Pasa un cuarto de hora y te tranquiliza. Si tu penitencia es rezar, la cumples.": [
 "juego/menus_iglesia.py"
@@ -62811,6 +64589,9 @@
 ],
 "Un reloj": [
 "data/datos/adultos.json"
+],
+"Un reloj que no se atrasa ni un segundo en cien mil años. Lo pone en hora una señal de radio.": [
+"data/datos/museos.json"
 ],
 "Un resfriado me tuvo en cama la semana pasada.": [
 "juego/respuestas_datos1.py"
@@ -62832,6 +64613,10 @@
 ],
 "Un roce o un golpe flojo con el vehículo.": [
 "juego/catalogo_sonidos.py"
+],
+"Un ruido en {sala}: algo de metal, y un cristal que vibra.": [
+"juego/museos.py",
+"data/datos/museos.json"
 ],
 "Un safari del sur paga bien por todoterrenos en buen estado.": [
 "data/datos/vida.json"
@@ -62860,6 +64645,10 @@
 ],
 "Un señor con una bicicleta no cabe por la puerta en {estacion}: pierdes {segundos} segundos.": [
 "data/datos/ferrocarril.json"
+],
+"Un señor de gafas oscuras que no dice su nombre": [
+"juego/museos.py",
+"data/datos/museos.json"
 ],
 "Un señor mayor, bajito y con gafas de pasta, traje gris y un maletín que no suelta nunca. Habla muy educado.": [
 "data/datos/vida.json"
@@ -62939,6 +64728,9 @@
 ],
 "Un texto de hasta %d letras. Se guarda tal cual en el archivo: no lo enseñes.": [
 "servidor/opciones.py"
+],
+"Un timbre metálico que suena, se corta y vuelve: ha saltado la alarma del museo.": [
+"juego/catalogo_sonidos.py"
 ],
 "Un tipo de lugar por línea, por ejemplo cine, o bar, taberna y club. Una cita en persona se viene contigo y el plan pasa al llegar a un sitio de esos; al quedar, el juego elige uno cerca de donde suele estar esa persona. Vacío, un paseo: se hace caminando, sin sitio fijo.": [
 "editor/esquema.py"
@@ -63171,6 +64963,9 @@
 "Una bodega familiar con buen vino. Los hombres de Belmonte quieren comprarla por las malas.": [
 "data/datos/mapas/villaseca.json"
 ],
+"Una botella antigua que el mar trajo a la bahía, con un mensaje que ya no se puede leer.": [
+"data/datos/museos.json"
+],
 "Una botella de agua fresca.": [
 "juego/menus_juego.py"
 ],
@@ -63258,6 +65053,9 @@
 "Una carrera de montaña entre pinos.": [
 "data/mods/penas_altas.json"
 ],
+"Una carta de la costa dibujada por el propio pirata. Isla Tortuga tiene una cruz en la cala del sur, junto al muelle, y no en la cueva.": [
+"data/datos/museos.json"
+],
 "Una casa baja de piedra, encalada, con un aljibe y vistas a todo el mar.": [
 "data/mods/isla_de_los_vientos.json"
 ],
@@ -63310,9 +65108,16 @@
 "Una cerveza, un café, un bocadillo. Gana más lealtad que hablando. Una vez al día.": [
 "juego/golpes.py"
 ],
+"Una chica con una mochila de buceo": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
 "Una chica joven lee la carta del apóstol: el amor es paciente, es amable, no lleva cuentas del mal.": [
 "juego/iglesias.py",
 "data/datos/iglesias.json"
+],
+"Una cita en el museo: pagas las dos entradas, comentáis las piezas y hay momentos para los dos. Cuenta como una cita.": [
+"juego/menus_museo.py"
 ],
 "Una ciudad grande y nueva en la costa oeste: seis barrios, tres bandas, más de cincuenta lugares y una historia propia en veintiuna misiones, en una ciudad en sequía donde el agua es el contrabando. Con vida honrada, cinco vehículos, tres armas, tres carreras y dos personajes.": [
 "data/mods/bahia_del_ocaso.json"
@@ -63331,6 +65136,9 @@
 ],
 "Una copa en un bar o una taberna": [
 "data/datos/vida.json"
+],
+"Una copla que cantaban los marineros, grabada a un viejo de Cala Brava: «Tres palmas, un pozo seco, y el oro, dos palmos bajo la arena».": [
+"data/datos/museos.json"
 ],
 "Una cortina y cajas apiladas. No te dejan pasar.": [
 "juego/sistemas.py"
@@ -63401,6 +65209,9 @@
 "Una explicación corta, con las cifras de tu partida: lo que paga cada barrio, la banda, cómo se conquista, cómo se defiende y qué pasa si lo pierdes.": [
 "juego/menus_extra.py"
 ],
+"Una exposición temporal: ¿de qué?": [
+"juego/menus_museo.py"
+],
 "Una familia": [
 "data/datos/vida.json"
 ],
@@ -63457,6 +65268,9 @@
 "Una garrafa con mecha. Se lanza como una granada y deja el suelo ardiendo.": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"Una gaviota que solo cría en unas pocas islas del mundo, y una de ellas es Isla Tortuga.": [
+"data/datos/museos.json"
+],
 "Una gotera en {casa}: {euros} euros de fontanero que pagas tú.": [
 "juego/alquiler.py",
 "data/datos/vida.json"
@@ -63474,6 +65288,9 @@
 "Una guitarra y una noche de verano. No hace falta más.": [
 "juego/respuestas_datos1.py"
 ],
+"Una habitación forrada de cuñas de espuma donde no rebota nada. Dentro solo oyes tu corazón.": [
+"data/datos/museos.json"
+],
 "Una herramienta de astillero arreglada por la Peña del Cobre. Corta de alcance y lenta, pero pega fuerte y casi no se oye.": [
 "data/mods/bahia_del_ocaso.json"
 ],
@@ -63484,6 +65301,9 @@
 "Una hora en las aguas termales. Sales como nuev[o|a] y de buen humor. Son las {hora}.": [
 "juego/limpieza.py",
 "data/datos/limpieza.json"
+],
+"Una hora por línea, como 17:00. Sin ninguna, no tiene planetario.": [
+"editor/esquema_museos.py"
 ],
 "Una hora por línea, como 19:00 o 9:30.": [
 "editor/esquema_iglesias.py"
@@ -63530,6 +65350,9 @@
 ],
 "Una lectora de toda la vida se va a vivir con su hija y no se atreve a cruzar sola media ciudad.": [
 "data/datos/misiones_extra3.json"
+],
+"Una lente de cristal tallado, más alta que una persona. Su luz se veía a cuarenta kilómetros.": [
+"data/datos/museos.json"
 ],
 "Una letra": [
 "herramientas/generar_datos.py"
@@ -63722,6 +65545,9 @@
 "Una niña. Es lo mejor que he hecho.": [
 "juego/respuestas_datos1.py"
 ],
+"Una noche alguien se dejó una cartera en el asiento de atrás, con más dinero del que tu padre ganaba en un mes.": [
+"data/datos/museos.json"
+],
 "Una noche apasionada": [
 "juego/intimidad.py",
 "editor/esquema.py",
@@ -63833,6 +65659,9 @@
 "Una parte de la explicación. Las demás, con las flechas arriba y abajo.": [
 "juego/golpes.py"
 ],
+"Una parte por línea, en orden.": [
+"editor/esquema_museos.py"
+],
 "Una parte por línea: se dicen en orden, con un rato entre una y otra. Huecos: {cura}, {iglesia} y {patron}.": [
 "editor/esquema_iglesias.py"
 ],
@@ -63870,9 +65699,16 @@
 "Una persona mayor que necesita ayuda": [
 "data/datos/vida.json"
 ],
+"Una piedra negra de hierro que cayó en un olivar de Villaseca en 1952. Se puede tocar: siempre está fría.": [
+"data/datos/museos.json"
+],
 "Una pieza de turbina": [
 "juego/vuelo.py",
 "data/datos/vida.json"
+],
+"Una pieza de {sala} tiene una mancha de óxido que ayer no estaba.": [
+"juego/museos.py",
+"data/datos/museos.json"
 ],
 "Una pieza recogida": [
 "editor/esquema_limpieza.py"
@@ -64412,6 +66248,7 @@
 "editor/esquema_iglesias.py",
 "editor/esquema_limpieza.py",
 "editor/esquema_locales.py",
+"editor/esquema_museos.py",
 "editor/esquema_ocio.py",
 "editor/esquema_tren.py",
 "editor/esquema_vehiculos.py",
@@ -64463,6 +66300,15 @@
 "Una ráfaga de aire frío te levanta el vello del brazo. {n} extiende la chaqueta sobre los dos y te cuenta que en su casa se discutía siempre por la manta delante del televisor. Había una solución familiar. Quien quisiera más manta tenía que arrimarse a la otra persona. Debajo de la chaqueta queda sitio de sobra para probar la teoría.": [
 "data/datos/relatos_privados.json"
 ],
+"Una sala alta como una iglesia. Del techo cuelga el esqueleto de una ballena de diecinueve metros.": [
+"data/datos/museos.json"
+],
+"Una sala en penumbra, con olor a madera vieja: la historia del pirata más famoso del Mar de Poniente.": [
+"data/datos/museos.json"
+],
+"Una sala para escuchar: tubos que cantan, un plato que repite tu voz y una cámara sin eco.": [
+"data/datos/museos.json"
+],
 "Una salida cada tantos minutos": [
 "editor/esquema_tren.py"
 ],
@@ -64474,6 +66320,9 @@
 ],
 "Una sesión al día; se puede estudiar y trabajar el mismo día.": [
 "juego/menus_honrado.py"
+],
+"Una sesión bajo la cúpula, por partes, con su música.": [
+"juego/menus_museo.py"
 ],
 "Una señal averiada": [
 "data/datos/ferrocarril.json"
@@ -64619,8 +66468,14 @@
 "Unas monedas caen en una caja de madera y tintinean entre ellas: das en la colecta o en el cepillo, o alguien lo vacía.": [
 "juego/catalogo_sonidos.py"
 ],
+"Unas monedas de plata ennegrecidas por el mar, del tiempo de los piratas.": [
+"data/datos/museos.json"
+],
 "Unas palabras para los padres.": [
 "juego/menus_iglesia.py"
+],
+"Unas tijeras que cortan la cinta y un aplauso: se inaugura una exposición.": [
+"juego/catalogo_sonidos.py"
 ],
 "Unidad": [
 "editor/esquema.py"
@@ -64948,6 +66803,9 @@
 "Unos novios y su fotógrafo": [
 "juego/vuelo.py",
 "data/datos/vida.json"
+],
+"Unos prismáticos de navegación sacados de la avioneta hundida.": [
+"data/datos/museos.json"
 ],
 "Unos raqueros asaltan las barcas pequeñas y esconden el botín en la isla.": [
 "data/mods/isla_de_los_vientos.json"
@@ -65331,6 +67189,9 @@
 "Varios vecinos te señalan a gritos. Lo cuentan todo, y con ganas.": [
 "juego/honrado.py",
 "data/datos/vida.json"
+],
+"Varó en la Playa Dorada en 1931.": [
+"data/datos/museos.json"
 ],
 "Vas a borrar el programa y el modelo local de tu disco. Podrás volver a descargarlos cuando quieras": [
 "juego/menus_charla.py"
@@ -65944,11 +67805,17 @@
 "Vender {n} sueltas a {precio} euros cada una": [
 "juego/menus_imperio.py"
 ],
+"Vender {objeto} al museo por {euros} euros": [
+"juego/menus_museo.py"
+],
 "Venderle el local a {dueno} por {euros} euros": [
 "juego/locales.py"
 ],
 "Venderlos, perderlos por no entrar y que nadie se quede con todos los negocios.": [
 "servidor/opciones.py"
+],
+"Vendes algo al museo": [
+"editor/esquema_museos.py"
 ],
 "Vendes armas sueltas": [
 "editor/esquema_imperio.py"
@@ -66048,6 +67915,9 @@
 ],
 "Veo que has estudiado. Saca esa caja de ahí antes de que anochezca.": [
 "data/datos/misiones_extra2.json"
+],
+"Ver con el oído": [
+"data/datos/museos.json"
 ],
 "Ver el espectáculo: {precio} euros": [
 "juego/menus_adultos.py"
@@ -66373,14 +68243,45 @@
 "Vino tinto": [
 "data/datos/vida.json"
 ],
+"Visita a {museo}": [
+"juego/menus_museo.py"
+],
+"Visita a {museo} con {nombre}": [
+"juego/menus_museo.py"
+],
 "Visita cien lugares.": [
 "juego/extras2.py"
+],
+"Visita guiada": [
+"editor/esquema_museos.py"
+],
+"Visita guiada: {grupo}": [
+"juego/menus_museo.py"
 ],
 "Visita todas las localidades.": [
 "juego/extras2.py"
 ],
 "Visita todos los lugares del juego.": [
 "juego/extras2.py"
+],
+"Visitantes de una inauguración normal": [
+"editor/esquema_museos.py"
+],
+"Visitar con la audioguía": [
+"juego/menus_museo.py"
+],
+"Visitar con la audioguía: {euros}": [
+"juego/menus_museo.py"
+],
+"Visitar un museo": [
+"juego/menus_museo.py",
+"data/datos/adultos.json"
+],
+"Vitrina": [
+"juego/catalogo_sonidos.py"
+],
+"Vitrinas con barcos en miniatura, de la barca de remos al trasatlántico, y el crujido de la tarima.": [
+"data/datos/museos.json"
 ],
 "Viud{o}. Hace ya unos años.": [
 "juego/respuestas_datos1.py"
@@ -66703,6 +68604,9 @@
 "juego/registro.py",
 "editor/esquema.py"
 ],
+"Voz grabada: nombre base de los archivos": [
+"editor/esquema_museos.py"
+],
 "Vuela": [
 "juego/partida.py",
 "editor/esquema.py"
@@ -66950,6 +68854,9 @@
 "Vuelves a la caseta del coto.": [
 "juego/ocio_juegos.py"
 ],
+"Vuelves a la entrada del cementerio.": [
+"juego/menus_museo.py"
+],
 "Vuelves a la iglesia.": [
 "juego/menus_iglesia.py"
 ],
@@ -67138,6 +69045,7 @@
 "editor/esquema_locales.py",
 "editor/esquema_locales.py",
 "editor/esquema_locales.py",
+"editor/esquema_museos.py",
 "editor/esquema_policia.py",
 "editor/esquema_policia.py",
 "editor/esquema_policia.py",
@@ -67533,6 +69441,9 @@
 ],
 "Ya hay una guerra declarada por este barrio.": [
 "servidor/nucleo.py"
+],
+"Ya le has dejado flores hoy. Siguen frescas en el jarrón.": [
+"juego/menus_museo.py"
 ],
 "Ya le has hecho un regalo hoy. No hay que agobiar.": [
 "juego/menus_adultos.py"
@@ -68712,6 +70623,10 @@
 "ayuda de teclas y botones": [
 "juego/mando.py"
 ],
+"ayudante de museo": [
+"data/datos/vida.json",
+"data/datos/vida.json"
+],
 "azul": [
 "juego/persecucion.py"
 ],
@@ -69027,6 +70942,9 @@
 "juego/atracos.py",
 "data/datos/vida.json"
 ],
+"clasificar": [
+"juego/menus_museo.py"
+],
 "claxon": [
 "juego/ayuda.py"
 ],
@@ -69131,6 +71049,9 @@
 ],
 "con algo de sed": [
 "juego/necesidades.py"
+],
+"con buena fama": [
+"juego/museos.py"
 ],
 "con calor": [
 "juego/ia.py"
@@ -69280,6 +71201,13 @@
 ],
 "confía en ti del todo": [
 "juego/extras3.py"
+],
+"conservador[|a]": [
+"data/datos/vida.json"
+],
+"conservador[|a] jef[e|a]": [
+"data/datos/vida.json",
+"data/datos/vida.json"
 ],
 "constante": [
 "juego/ocio.py"
@@ -69448,6 +71376,9 @@
 "de buen humor": [
 "juego/ia.py"
 ],
+"de capa caída": [
+"juego/museos.py"
+],
 "de cara": [
 "juego/ocio_juegos.py"
 ],
@@ -69495,6 +71426,9 @@
 ],
 "de vez en cuando": [
 "juego/menus_juego.py"
+],
+"decidir": [
+"juego/menus_museo.py"
 ],
 "decir %s: %s": [
 "panel_servidor/ventana.py"
@@ -69660,6 +71594,10 @@
 "data/datos/vida.json",
 "data/datos/vida.json"
 ],
+"director[|a] del museo": [
+"data/datos/vida.json",
+"data/datos/vida.json"
+],
 "disparar desde el vehículo": [
 "juego/mando.py"
 ],
@@ -69692,6 +71630,9 @@
 "data/datos/misiones_extra2.json",
 "data/datos/vida.json"
 ],
+"don Ernesto Valcárcel": [
+"data/datos/museos.json"
+],
 "don Fermín": [
 "data/datos/iglesias.json"
 ],
@@ -69719,6 +71660,9 @@
 ],
 "doña Pilar": [
 "data/datos/vida.json"
+],
+"doña Pilar Arriaga": [
+"data/datos/museos.json"
 ],
 "doña Remedios": [
 "data/datos/misiones_extra3.json"
@@ -69836,6 +71780,12 @@
 ],
 "el Muro": [
 "data/datos/vida.json"
+],
+"el Museo de la Ciencia": [
+"data/datos/museos.json"
+],
+"el Museo del Mar": [
+"data/datos/museos.json"
 ],
 "el Niño": [
 "servidor/bots.py",
@@ -70024,8 +71974,16 @@
 "juego/contratos.py",
 "data/datos/vida.json"
 ],
+"el cielo": [
+"juego/menus_museo.py",
+"juego/menus_museo.py"
+],
 "el cine|una pelicula|las peliculas|la tele|la television|una serie|las series|que ves|has visto|un libro|los libros|leer|lees": [
 "juego/respuestas_datos2.py"
+],
+"el clima": [
+"juego/menus_museo.py",
+"juego/menus_museo.py"
 ],
 "el cobrador": [
 "data/mods/noches_de_neon.json"
@@ -70109,6 +72067,10 @@
 "el dinero|estas forrado|eres rico|eres rica|no tengo dinero|estoy sin blanca|la pasta|los precios|todo esta caro|que caro|sube todo|la inflacion|cuesta mucho|llegar a fin de mes": [
 "juego/respuestas_datos1.py"
 ],
+"el director": [
+"juego/menus_museo.py",
+"juego/museos.py"
+],
 "el dormitorio": [
 "juego/sistemas.py"
 ],
@@ -70132,6 +72094,10 @@
 "el ensayo": [
 "juego/menus_iglesia.py",
 "juego/menus_iglesia.py"
+],
+"el estado": [
+"juego/menus_museo.py",
+"juego/menus_museo.py"
 ],
 "el este del islote": [
 "data/datos/vida.json"
@@ -70301,6 +72267,9 @@
 "el piloto": [
 "juego/conduccion.py"
 ],
+"el planetario": [
+"juego/menus_museo.py"
+],
 "el plano de las galerías": [
 "data/mods/penas_altas.json"
 ],
@@ -70348,6 +72317,9 @@
 ],
 "el ring": [
 "juego/sistemas.py"
+],
+"el robo del museo": [
+"juego/menus_museo.py"
 ],
 "el rollo de etiquetas falsas": [
 "data/mods/valdeolmos.json"
@@ -70413,6 +72385,9 @@
 "juego/actualizador.py",
 "juego/actualizador.py"
 ],
+"el sextante del pirata Tuerto": [
+"data/datos/vida.json"
+],
 "el señor Ortega": [
 "data/datos/vida.json"
 ],
@@ -70455,6 +72430,9 @@
 "el tranvía": [
 "juego/ferrocarril.py"
 ],
+"el trato": [
+"juego/menus_museo.py"
+],
 "el trato de las tiendas según tu prestigio": [
 "juego/menus_honrado.py"
 ],
@@ -70475,11 +72453,17 @@
 "el veinte": [
 "data/datos/ocio.json"
 ],
+"el vendedor": [
+"juego/menus_museo.py"
+],
 "el vertido": [
 "juego/limpieza.py"
 ],
 "el vestíbulo": [
 "juego/sistemas.py"
+],
+"el vestíbulo del péndulo": [
+"data/datos/museos.json"
 ],
 "el viejo Matías": [
 "data/datos/vida.json"
@@ -70689,6 +72673,9 @@
 "entra y juega en lo que tiene en común con el servidor; se le dice qué no coincide, y lo que afecta a los demás lo decide el servidor con su mundo": [
 "servidor/opciones.py"
 ],
+"entrada de {get} euros": [
+"editor/esquema_museos.py"
+],
 "entradas para un concierto": [
 "juego/convivencia.py",
 "data/datos/vida.json"
@@ -70871,6 +72858,10 @@
 "euskera": [
 "juego/i18n.py"
 ],
+"examinar": [
+"juego/menus_museo.py",
+"juego/menus_museo.py"
+],
 "exceso de velocidad": [
 "juego/ferrocarril.py"
 ],
@@ -70955,6 +72946,9 @@
 ],
 "flojo": [
 "juego/acrobacias.py"
+],
+"flores de {get} euros": [
+"editor/esquema_museos.py"
 ],
 "fontanera": [
 "data/datos/gente.json"
@@ -71100,6 +73094,9 @@
 ],
 "guardas {n} unidades de mercancía": [
 "juego/locales.py"
+],
+"guardias de noche": [
+"juego/menus_honrado.py"
 ],
 "guion bajo": [
 "juego/menus.py"
@@ -71512,6 +73509,9 @@
 "la absolución": [
 "juego/menus_iglesia.py"
 ],
+"la alarma": [
+"juego/menus_museo.py"
+],
 "la avioneta hundida": [
 "data/datos/vida.json"
 ],
@@ -71575,6 +73575,9 @@
 "la carretera vieja": [
 "data/datos/ferrocarril.json"
 ],
+"la cartela": [
+"juego/menus_museo.py"
+],
 "la cartera": [
 "juego/charla.py"
 ],
@@ -71592,6 +73595,9 @@
 ],
 "la cañada real": [
 "data/datos/ferrocarril.json"
+],
+"la cinta": [
+"juego/menus_museo.py"
 ],
 "la cisterna de Aguas del Ocaso": [
 "data/mods/bahia_del_ocaso.json"
@@ -71697,6 +73703,7 @@
 "la entrada": [
 "juego/menus_iglesia.py",
 "juego/menus_iglesia.py",
+"juego/menus_museo.py",
 "juego/sistemas.py"
 ],
 "la ermita": [
@@ -71758,6 +73765,10 @@
 "la iglesia|vas a misa|crees en dios|dios|rezar|rezas|el cura|los santos|ir al cielo|la virgen": [
 "juego/respuestas_datos2.py"
 ],
+"la inauguración": [
+"juego/menus_museo.py",
+"juego/menus_museo.py"
+],
 "la issue de la comunidad": [
 "juego/comunidad.py"
 ],
@@ -71791,6 +73802,9 @@
 ],
 "la llave maestra de las válvulas": [
 "data/mods/bahia_del_ocaso.json"
+],
+"la llegada": [
+"juego/menus_museo.py"
 ],
 "la madrina": [
 "data/mods/valdeolmos.json"
@@ -71840,6 +73854,11 @@
 "la niña del globo": [
 "data/datos/misiones_extra3.json"
 ],
+"la noche": [
+"juego/menus_museo.py",
+"juego/menus_museo.py",
+"juego/menus_museo.py"
+],
 "la oficina": [
 "juego/sistemas.py",
 "juego/sistemas.py"
@@ -71879,6 +73898,10 @@
 "juego/compra.py",
 "data/datos/vida.json"
 ],
+"la pieza nueva": [
+"juego/menus_museo.py",
+"juego/menus_museo.py"
+],
 "la pista": [
 "juego/sistemas.py"
 ],
@@ -71898,6 +73921,7 @@
 "data/datos/vida.json"
 ],
 "la puerta": [
+"juego/menus_museo.py",
 "juego/sistemas.py"
 ],
 "la puerta de la cámara": [
@@ -71927,9 +73951,24 @@
 "la redactora": [
 "data/datos/misiones_extra2.json"
 ],
+"la ronda": [
+"juego/menus_museo.py"
+],
 "la sala de espera": [
 "juego/sistemas.py",
 "juego/sistemas.py"
+],
+"la sala de la ballena": [
+"data/datos/museos.json"
+],
+"la sala de la vida en la bahía": [
+"data/datos/museos.json"
+],
+"la sala de las maquetas": [
+"data/datos/museos.json"
+],
+"la sala de los pecios": [
+"data/datos/museos.json"
 ],
 "la sala de máquinas": [
 "juego/sistemas.py"
@@ -71939,6 +73978,12 @@
 ],
 "la sala de rotativas": [
 "juego/sistemas.py"
+],
+"la sala del pirata Tuerto": [
+"data/datos/museos.json"
+],
+"la sala del sonido": [
+"data/datos/museos.json"
 ],
 "la salida": [
 "juego/menus_iglesia.py",
@@ -72291,11 +74336,18 @@
 "los cables del Ayuntamiento": [
 "data/datos/vida.json"
 ],
+"los colegios": [
+"juego/menus_museo.py"
+],
 "los contratos fijos, con la nómina que paga el servidor, y los antecedentes": [
 "juego/menus_honrado.py"
 ],
 "los créditos y las hipotecas": [
 "juego/menus_honrado.py"
+],
+"los daños": [
+"juego/menus_museo.py",
+"juego/menus_museo.py"
 ],
 "los de serie": [
 "editor/esquema_tren.py"
@@ -72308,6 +74360,9 @@
 ],
 "los hombres": [
 "juego/menus_juego.py"
+],
+"los jubilados del hogar de la Alameda": [
+"data/datos/museos.json"
 ],
 "los libros de cuentas": [
 "data/datos/misiones_extra2.json"
@@ -72336,6 +74391,12 @@
 ],
 "los robos|han robado|un robo|los ladrones|los atracos|un atraco|la delincuencia|hay peligro|las drogas|los camellos|trapicheo|el contrabando|la mafia|los matones": [
 "juego/respuestas_datos1.py"
+],
+"los turistas": [
+"juego/menus_museo.py"
+],
+"los vecinos": [
+"juego/menus_museo.py"
 ],
 "los vecinos te aprecian": [
 "juego/vida.py"
@@ -72572,6 +74633,9 @@
 ],
 "muy buena": [
 "juego/combate.py"
+],
+"muy conocido": [
+"juego/museos.py"
 ],
 "muy fuerte, lista para golpear": [
 "juego/reconquista.py"
@@ -72811,7 +74875,8 @@
 "juego/registro.py"
 ],
 "no se puede en un servidor, donde el dinero lo arbitra él": [
-"juego/iglesias.py"
+"juego/iglesias.py",
+"juego/museos.py"
 ],
 "no tener antecedentes penales en vigor": [
 "juego/honrado.py"
@@ -72847,7 +74912,8 @@
 ],
 "normal": [
 "juego/menus_juego.py",
-"juego/menus_juego.py"
+"juego/menus_juego.py",
+"juego/museos.py"
 ],
 "normal, a velocidad de ciudad": [
 "juego/menus_juego.py"
@@ -73598,6 +75664,12 @@
 "juego/enlinea.py",
 "juego/enlinea.py"
 ],
+"robo en un museo": [
+"juego/menus_museo.py"
+],
+"robo en un museo con ayuda desde dentro": [
+"juego/menus_museo.py"
+],
 "robo en una iglesia": [
 "juego/menus_iglesia.py"
 ],
@@ -73682,6 +75754,9 @@
 "saluda con la mano": [
 "juego/gente.py",
 "data/datos/gente.json"
+],
+"se apagan las luces": [
+"juego/menus_museo.py"
 ],
 "se apoya en la pared": [
 "data/datos/gente.json"
@@ -74024,6 +76099,9 @@
 "tandas": [
 "juego/laboratorio.py"
 ],
+"tasaciones": [
+"juego/menus_honrado.py"
+],
 "taxista": [
 "juego/trabajos.py",
 "data/datos/gente.json"
@@ -74303,6 +76381,9 @@
 "tu casa|donde vives|el alquiler|los pisos|comprar una casa|la hipoteca|un piso|vivienda|los alquileres|el casero": [
 "juego/respuestas_datos2.py"
 ],
+"tu coartada": [
+"juego/menus_museo.py"
+],
 "tu coche|los coches|el trafico|los atascos|conduces|sabes conducir|una moto|las motos|aparcar|el aparcamiento|la gasolina|el carne|correr con el coche|las carreras": [
 "juego/respuestas_datos1.py"
 ],
@@ -74357,6 +76438,9 @@
 ],
 "turco": [
 "juego/i18n.py"
+],
+"turnos de conservación": [
+"juego/menus_honrado.py"
 ],
 "turquesa": [
 "juego/persecucion.py"
@@ -74558,6 +76642,12 @@
 "un golpe preparado pide toda tu atención.": [
 "juego/atracos.py"
 ],
+"un grupo de turistas": [
+"data/datos/museos.json"
+],
+"un grupo de visitantes": [
+"juego/menus_museo.py"
+],
 "un hombre": [
 "juego/ia.py"
 ],
@@ -74702,6 +76792,9 @@
 "un reloj de pulsera": [
 "juego/mochila.py",
 "data/datos/vida.json"
+],
+"un ruido": [
+"juego/menus_museo.py"
 ],
 "un saco de escombros": [
 "data/datos/limpieza.json"
@@ -74858,6 +76951,9 @@
 "una caña": [
 "juego/charla.py"
 ],
+"una clase de quinto de primaria": [
+"data/datos/museos.json"
+],
 "una consola portátil": [
 "juego/mochila.py",
 "data/datos/vida.json"
@@ -74941,6 +77037,9 @@
 "una pescadora del puerto": [
 "juego/alquiler.py",
 "data/datos/vida.json"
+],
+"una pieza": [
+"juego/menus_museo.py"
 ],
 "una placa de submarino": [
 "data/datos/vida.json"
@@ -75176,6 +77275,9 @@
 "vigilante": [
 "juego/trabajos.py",
 "data/datos/gente.json"
+],
+"visitas guiadas": [
+"juego/menus_honrado.py"
 ],
 "vista ": [
 "panel_servidor/ventana.py"
@@ -75948,6 +78050,13 @@
 "{dias} son los días de gracia.": [
 "editor/esquema_honrado.py"
 ],
+"{director} corta la cinta. Han venido {gente} personas a la inauguración de «{titulo}».": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
+"{director} te pide unas palabras. ¿Qué dices?": [
+"juego/menus_museo.py"
+],
 "{donde}, paso {n}, grupo de enemigos {k}: elige un tipo de enemigo, o escribe su nombre y su arma.": [
 "editor/modelo.py"
 ],
@@ -76325,7 +78434,10 @@
 "editor/esquema_iglesias.py",
 "editor/esquema_iglesias.py",
 "editor/esquema_imperio.py",
-"editor/esquema_imperio.py"
+"editor/esquema_imperio.py",
+"editor/esquema_museos.py",
+"editor/esquema_museos.py",
+"editor/esquema_museos.py"
 ],
 "{get}: {get2} al este, {get3} al norte": [
 "editor/esquema_vuelo.py"
@@ -76344,6 +78456,7 @@
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema.py",
+"editor/esquema_museos.py",
 "editor/esquema_noches.py",
 "editor/esquema_vehiculos.py"
 ],
@@ -76704,6 +78817,13 @@
 ],
 "{motivo}: {v} {abs} euros.": [
 "juego/partida.py"
+],
+"{museo} está cerrado a estas horas. Abre a las {abre}.": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
+"{museo}: {fama}": [
+"juego/menus_museo.py"
 ],
 "{m} metros de {modo}": [
 "juego/ocio.py",
@@ -77468,7 +79588,8 @@
 "{nombre}. Bájate del vehículo con F para entrar.": [
 "juego/menus_iglesia.py",
 "juego/menus_iglesia.py",
-"juego/menus_juego.py"
+"juego/menus_juego.py",
+"juego/menus_museo.py"
 ],
 "{nombre}. Bájate del vehículo para coger el autobús.": [
 "juego/menus_lugares.py"
@@ -78279,6 +80400,10 @@
 "{n} le encuentra un uso que no venía en el folleto. Os reís tanto que hay que empezar de nuevo dos veces.": [
 "data/datos/noches.json"
 ],
+"{n} lee la cartela de {pieza} en voz alta, con voz de locutor, y os entra la risa.": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
 "{n} lee lo escrito. {n2} acepta y {n3} cancela.": [
 "juego/menus.py"
 ],
@@ -78572,6 +80697,10 @@
 "juego/noches.py",
 "data/datos/noches.json"
 ],
+"{n} se para delante de {pieza} y te dice al oído: «Esto me lo imaginaba más grande».": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
 "{n} se pone la bata blanca y te pide que te sientes en la camilla, que hoy es el borde de la cama. La revisión es muy minuciosa.": [
 "data/datos/noches.json"
 ],
@@ -78592,6 +80721,10 @@
 ],
 "{n} se quita los zapatos y se sienta muy cerca de ti.": [
 "juego/laboratorio.py"
+],
+"{n} se ríe bajito y te coge la mano en la sala más oscura.": [
+"juego/museos.py",
+"data/datos/museos.json"
 ],
 "{n} se ríe contra tu cuello.": [
 "juego/laboratorio.py"
@@ -78783,6 +80916,9 @@
 "{n} te ha llamado y no lo has cogido. Desde el móvil puedes devolverle la llamada.": [
 "juego/encuentros.py",
 "data/datos/vida.json"
+],
+"{n} te lee una cartela en voz baja y te pregunta qué opinas.": [
+"data/datos/adultos.json"
 ],
 "{n} te lo cuenta en voz baja: {c}": [
 "juego/noches.py"
@@ -79203,6 +81339,10 @@
 "{perro}: {donde}, {h}, y {c}.": [
 "juego/extras3.py"
 ],
+"{pieza} sale por la puerta del patio envuelta en una manta. Tu parte: {euros} euros, en billetes que no puedes justificar.": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
 "{plan}, en {sitio}. {cuando} a las {hora}.": [
 "juego/encuentros.py"
 ],
@@ -79449,6 +81589,12 @@
 "{r}, {g}.": [
 "juego/ocio_juegos.py"
 ],
+"{sala}: ¿qué escuchas?": [
+"juego/menus_museo.py"
+],
+"{sala}: ¿qué pieza les explicas?": [
+"juego/menus_museo.py"
+],
 "{salida}: hay patrullas cruzadas en la carretera. Así no sales: rompe el control o despista a la policía.": [
 "juego/persecucion.py",
 "data/datos/vida.json"
@@ -79583,6 +81729,10 @@
 ],
 "{velocidad} y {limite}": [
 "editor/esquema_tren.py"
+],
+"{vendedor} deja sobre la mesa {objeto} y pide {euros} euros por él.": [
+"juego/museos.py",
+"data/datos/museos.json"
 ],
 "{via}, hacia el {v}.": [
 "juego/conduccion.py"
@@ -80444,6 +82594,10 @@
 "¡Salta la alarma!": [
 "juego/conduccion.py"
 ],
+"¡Salta la alarma! Alguien no ha hecho bien su parte. El Tasador arranca sin esperar a nadie.": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
 "¡Salto limpio! {metros} por el aire.": [
 "juego/acrobacias.py",
 "data/datos/vida.json"
@@ -80711,6 +82865,10 @@
 ],
 "«Buena jornada», te dicen.": [
 "juego/dependiente.py"
+],
+"«Buena pregunta: lo consulto y os lo digo a la salida». Queda bien, aunque no tanto como saberlo.": [
+"juego/museos.py",
+"data/datos/museos.json"
 ],
 "«Buenas. Quería {cosas}».": [
 "juego/dependiente.py",
@@ -81260,6 +83418,14 @@
 "«{texto}» usa la letra «{letra}», difícil de pulsar con Alt.": [
 "editor/accesibilidad/revision_teclado.py"
 ],
+"«{titulo}» es un éxito: sale en el periódico y el museo gana fama. Tu prima: {euros} euros.": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
+"«{titulo}» pasa sin pena ni gloria: pocas visitas y alguna crítica.": [
+"juego/museos.py",
+"data/datos/museos.json"
+],
 "«¡Eh! ¡Que os estoy viendo!». Salen corriendo sin mirar atrás.": [
 "data/datos/vida.json"
 ],
@@ -81357,11 +83523,17 @@
 "¿Cualquiera con nombre y apellidos?": [
 "data/datos/misiones_extra.json"
 ],
+"¿Cuándo pasan las ballenas?": [
+"data/datos/museos.json"
+],
 "¿Cuánto das?": [
 "juego/menus_iglesia.py"
 ],
 "¿Cuánto le das a {nombre}? Tienes {dinero} euros": [
 "juego/convivencia.py"
+],
+"¿Cuánto se atrasa el reloj?": [
+"data/datos/museos.json"
 ],
 "¿Cuántos euros das en la colecta? Llevas {dinero}.": [
 "juego/menus_iglesia.py"
@@ -81372,8 +83544,17 @@
 "¿Cuántos son?": [
 "data/datos/misiones_extra2.json"
 ],
+"¿Cómo está?": [
+"juego/menus_museo.py"
+],
 "¿Cómo la acompañas?": [
 "juego/menus_iglesia.py"
+],
+"¿Cómo la sacas de la caja?": [
+"juego/menus_museo.py"
+],
+"¿Cómo lo escuchas?": [
+"juego/menus_museo.py"
 ],
 "¿Cómo pasáis el rato?": [
 "juego/encuentros.py"
@@ -81381,8 +83562,23 @@
 "¿Cómo quieres que te hablen{v}?": [
 "juego/menus_vida.py"
 ],
+"¿Cómo respiraba el buzo?": [
+"data/datos/museos.json"
+],
+"¿Cómo se llaman los delfines entre ellos?": [
+"data/datos/museos.json"
+],
+"¿Cómo se orientan los murciélagos?": [
+"data/datos/museos.json"
+],
 "¿De cuál pides las llaves? Cuanto más caro, con más ganas te busca la policía": [
 "juego/menus_lugares.py"
+],
+"¿De dónde salió el astrolabio?": [
+"data/datos/museos.json"
+],
+"¿De dónde salió la ballena?": [
+"data/datos/museos.json"
 ],
 "¿De parte de Aurora? Pasa, pasa. Aquí damos cursos sueltos y títulos. Los títulos llevan varias tardes, una al día, y cuestan lo suyo.": [
 "data/datos/misiones_honrada.json"
@@ -81396,12 +83592,27 @@
 "¿Dinero? Si te cuento cómo está mi cuenta nos echamos a llorar los dos. Entre la hipoteca y el coche, que se me rompió el martes...": [
 "juego/respuestas_datos1.py"
 ],
+"¿Dónde cayó el meteorito?": [
+"data/datos/museos.json"
+],
+"¿Dónde cría esta gaviota?": [
+"data/datos/museos.json"
+],
 "¿Dónde está ahora?": [
 "data/datos/misiones_adultos.json"
+],
+"¿Dónde está la cruz de la carta?": [
+"data/datos/museos.json"
 ],
 "¿Dónde estáis?": [
 "juego/gente.py",
 "data/datos/gente.json"
+],
+"¿Dónde estás esa noche?": [
+"juego/menus_museo.py"
+],
+"¿Dónde se grabó el canto?": [
+"data/datos/museos.json"
 ],
 "¿Dónde va {cosa}?": [
 "juego/dependiente.py"
@@ -81409,8 +83620,14 @@
 "¿Echas a {n} de la banda? No vuelve": [
 "juego/golpes.py"
 ],
+"¿El Santa Clara existe de verdad?": [
+"data/datos/museos.json"
+],
 "¿El abuelo jugaba al béisbol?": [
 "data/datos/misiones.json"
+],
+"¿En qué sala va {pieza}?": [
+"juego/menus_museo.py"
 ],
 "¿Entregas la placa? Podrás volver a ingresar pagando el curso": [
 "juego/agente.py"
@@ -81427,6 +83644,9 @@
 ],
 "¿Has venido en helicóptero? Madre mía, Dani. Dame eso. Mañana está en portada.": [
 "data/datos/misiones_extra2.json"
+],
+"¿Hasta dónde se veía su luz?": [
+"data/datos/museos.json"
 ],
 "¿Le pides a {n} que se vaya de casa? Le va a doler, y tardará en querer volver": [
 "juego/convivencia.py"
@@ -81459,11 +83679,17 @@
 "juego/desguace.py",
 "data/datos/vida.json"
 ],
+"¿Para quién la pensáis?": [
+"juego/menus_museo.py"
+],
 "¿Para qué quieres saber dónde vivo?": [
 "juego/respuestas_datos2.py"
 ],
 "¿Pelear? Cuando quieras y donde quieras.": [
 "juego/respuestas_datos2.py"
+],
+"¿Por qué caen los bolos?": [
+"data/datos/museos.json"
 ],
 "¿Por qué lo preguntas? ¿Has hecho algo?": [
 "juego/respuestas_datos1.py"
@@ -81477,14 +83703,40 @@
 "¿Quieres que robe la furgoneta de los helados?": [
 "data/datos/misiones_extra2.json"
 ],
+"¿Quién donó el cofre?": [
+"data/datos/museos.json"
+],
+"¿Quién hizo la barca?": [
+"data/datos/museos.json"
+],
 "¿Quién te manda? ¡Te pago el doble!": [
 "data/datos/gente.json"
+],
+"¿Qué decides?": [
+"juego/menus_museo.py"
+],
+"¿Qué dice la copla?": [
+"data/datos/museos.json"
 ],
 "¿Qué día os casáis?": [
 "juego/menus_iglesia.py"
 ],
+"¿Qué día se inaugura?": [
+"juego/menus_museo.py"
+],
+"¿Qué escribió en la última página?": [
+"data/datos/museos.json"
+],
+"¿Qué haces con la alarma?": [
+"juego/menus_museo.py"
+],
+"¿Qué haces con {n}?": [
+"juego/menus_museo.py"
+],
 "¿Qué haces?": [
 "juego/menus_iglesia.py",
+"juego/menus_museo.py",
+"juego/menus_museo.py",
 "juego/misiones.py"
 ],
 "¿Qué hay en el paquete?": [
@@ -81493,11 +83745,20 @@
 "¿Qué le dices?": [
 "juego/menus_iglesia.py"
 ],
+"¿Qué llevaban las ánforas?": [
+"data/datos/museos.json"
+],
+"¿Qué ojo le faltaba al Tuerto?": [
+"data/datos/museos.json"
+],
 "¿Qué opciones quieres dejar como vienen de serie? No se guarda nada hasta que pulses Aceptar o Aplicar.": [
 "panel_servidor/configuracion.py"
 ],
 "¿Qué quieres?": [
 "juego/respuestas_datos2.py"
+],
+"¿Qué se oye en la cámara sin eco?": [
+"data/datos/museos.json"
 ],
 "¿Qué secreto?": [
 "data/datos/misiones_extra.json"
@@ -81505,6 +83766,9 @@
 "¿Qué tal todo?": [
 "juego/gente.py",
 "data/datos/gente.json"
+],
+"¿Qué tubo suena más grave?": [
+"data/datos/museos.json"
 ],
 "¿Recambios para un hotel?": [
 "data/datos/misiones.json"
@@ -81535,6 +83799,9 @@
 ],
 "¿Sabes lo que veo yo? Que lo de aquí y lo de allí ya se conocen. La redactora y la inspectora se llaman cada semana, y dicen que con los papeles de una y de otra va a caer más gente.": [
 "data/datos/misiones_extra2.json"
+],
+"¿Sabes por qué no pongo el taxímetro hasta que el cliente se sienta? Porque el primer minuto es para saludar. Eso no se cobra.": [
+"data/datos/museos.json"
 ],
 "¿Sales del servidor? Tu personaje queda guardado": [
 "juego/menus_enlinea.py"
@@ -81573,6 +83840,9 @@
 ],
 "¿Tienes un minuto? Hay un negocio.": [
 "data/datos/gente.json"
+],
+"¿Todavía se cazan ballenas aquí?": [
+"data/datos/museos.json"
 ],
 "¿Todo repartido? Pues ya eres del pueblo, aunque no quieras. Aquí se entra por el pan.": [
 "data/datos/misiones_extra3.json"
@@ -81625,6 +83895,9 @@
 ],
 "¿Y a ti qué te importa?": [
 "juego/respuestas_datos1.py"
+],
+"¿Y ahora?": [
+"juego/menus_museo.py"
 ],
 "¿Y la Guardia?": [
 "data/datos/misiones_extra2.json"
@@ -81700,6 +83973,9 @@
 "Ánimo que da el baño": [
 "editor/esquema_limpieza.py"
 ],
+"Ánimo que da el planetario, una vez al día": [
+"editor/esquema_museos.py"
+],
 "Ánimo que da encender una vela, una vez al día": [
 "editor/esquema_iglesias.py"
 ],
@@ -81709,6 +83985,9 @@
 ],
 "Ánimo que da felicitar a la familia de un bautizo": [
 "editor/esquema_iglesias.py"
+],
+"Ánimo que da limpiar la lápida, hablarle o un recuerdo nuevo, una vez al día cada cosa": [
+"editor/esquema_museos.py"
 ],
 "Ánimo que da o quita": [
 "editor/esquema.py",
@@ -81723,8 +84002,17 @@
 "Ánimo que da rezar, una vez al día": [
 "editor/esquema_iglesias.py"
 ],
+"Ánimo que da sentarse en un banco, una vez al día": [
+"editor/esquema_museos.py"
+],
 "Ánimo que da un ensayo del coro": [
 "editor/esquema_iglesias.py"
+],
+"Ánimo que da una visita, una vez al día": [
+"editor/esquema_museos.py"
+],
+"Ánimo que dan las flores, una vez al día": [
+"editor/esquema_museos.py"
 ],
 "Ánimo que quita un plato quemado": [
 "editor/esquema.py"
