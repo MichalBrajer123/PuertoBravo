@@ -218,6 +218,11 @@ def encargos_para_servidor(datos):
             out["encargo_coche"] = int(max(valores) * 1.5) + 350
     except (KeyError, TypeError, ValueError, AttributeError):
         pass
+    try:                                                         # el oficio de mecánico (issue 72): la prima de un turno bien hecho
+        from . import talleres
+        out["taller_prima"] = int((talleres.AJ("prima_bien") + talleres.AJ("prima_contento")) * (talleres.AJ("coches_max") + 4))
+    except (KeyError, TypeError, ValueError, AttributeError):
+        pass
     return {k: int(v) for k, v in out.items() if isinstance(v, (int, float)) and v > 0}
 
 

@@ -225,6 +225,18 @@ def opciones_ir_a_trabajar(p, c):
             l = min(aqui, key=lambda l: (l.x - x) ** 2 + (l.y - y) ** 2)
             ir(l, tr('Destino: {nombre}. Allí, en el menú del museo, eliges el turno: una visita guiada, la conservación o, de noche, la guardia.').format(nombre=l.nombre))
         ops.append(Opcion(tr("Ir a hacer un turno en el museo"), museo, ayuda=tr("Marca en el GPS el museo más cercano. Cada visita guiada, turno de conservación, guardia o tasación cuenta como turno.")))
+    if any(cl.startswith("taller:") for cl in c.get("cuenta") or []):      # los talleres (issue 72): el turno de mecánico se hace en un taller
+        def taller():
+            from . import talleres
+            x, y = p.pos()
+            ls = [l for l in p.mundo.lugares.values() if l.tipo == "taller"]
+            if not ls or not talleres.activo(p):
+                p.app.son("error")
+                return p.app.decir(tr("En esta localidad no hay ningún taller donde trabajar de mecánico.") if talleres.activo(p) else
+                                   tr("Con la opción El oficio de mecánico y tu taller apagada, el turno es la jornada de ayudante de mecánico, en la oficina de empleo."), True)
+            l = min(ls, key=lambda l: (l.x - x) ** 2 + (l.y - y) ** 2)
+            ir(l, tr('Destino: {nombre}. Allí, a pie, eliges trabajar de mecánico jugando el turno, o el turno rápido.').format(nombre=l.nombre))
+        ops.append(Opcion(tr("Ir a hacer un turno en un taller"), taller, ayuda=tr("Marca en el GPS el taller más cercano. Cada turno de mecánico cuenta para tu contrato.")))
     for cl in c.get("cuenta") or []:
         tipo, _, ident = cl.partition(":")
         if tipo == "oficio":
@@ -244,6 +256,9 @@ def cuenta_txt(p, c):
         if tipo == "museo":
             partes.append({"visita": tr("visitas guiadas"), "conservacion": tr("turnos de conservación"), "guardia": tr("guardias de noche"),
                            "tasacion": tr("tasaciones")}.get(ident, ident))
+            continue
+        if tipo == "taller":
+            partes.append(tr("turnos de mecánico en un taller"))
             continue
         partes.append(jornadas.get(ident, ident) if tipo == "jornada" else tr('servicios de {get}').format(get=(NOMBRE_TRABAJO.get(ident, ident))))
     return ", ".join(partes) or "nada"

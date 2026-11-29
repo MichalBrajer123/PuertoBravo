@@ -10,7 +10,7 @@ import os
 import numpy as np
 
 SR = 44100
-VERSION_CACHE = 38
+VERSION_CACHE = 39
 PI2 = 2 * np.pi
 
 
@@ -1457,6 +1457,7 @@ def _ocio():
     _sonidos_trabajos_mundo(S)
     _sonidos_museo(S)
     _sonidos_justicia(S)
+    _sonidos_taller(S)
     return S
 
 
@@ -2307,6 +2308,206 @@ def _sonidos_justicia(S):
     S["tunel_fuga"] = _norm(_filtro(tu, hi=5000), 0.45)
 
 
+
+def _motor_taller(d, r, rpm=850.0, rpm_fin=None, fallos=0.0, irregular=0.0):
+    """Un motor de cuatro cilindros oído de cerca, con el capó abierto: las explosiones una a una (dos por vuelta), el
+    zumbido grave del cigüeñal y el siseo de la admisión. Con `fallos`, la parte de explosiones que no llegan."""
+    n = int(SR * d)
+    rpm_fin = rpm if rpm_fin is None else rpm_fin
+    tt = _t(d)
+    f = (rpm + (rpm_fin - rpm) * tt / d) / 60.0 * 2.0
+    fase = np.cumsum(f) / SR
+    out = np.zeros(n)
+    golpe = _filtro(r.standard_normal(int(SR * 0.03)), 60, 900) * _decae(0.03, 0.008, 0.0005)
+    for i in np.nonzero(np.diff(np.floor(fase)) > 0)[0]:
+        if r.random() >= fallos:
+            _poner(out, golpe * (1.0 + irregular * r.uniform(-1, 1)), i / SR, 1.0)
+    cuerpo = _filtro(2 * (fase % 1.0) - 1, 30, 260) * 0.5
+    siseo = _filtro(r.standard_normal(n), 600, 3000) * 0.05
+    return _filtro(out, hi=2500) + cuerpo + siseo
+
+
+def _sonidos_taller(S):
+    """El oficio de mecánico y tu taller (issue 72, 1.8.1): el motor sano y cada avería que se encuentra de oído (bielas,
+    turbo, encendido, correa, pastillas, rodamiento, caja de cambios y suspensión), el elevador, la llave de impacto, la
+    carraca, el gato, el compresor, el aceite que cae, la máquina de diagnosis, la pistola de pintura, la grúa con su
+    cabrestante, la radio y el ambiente del taller, el martillo de chapista y el teléfono del taller. Cada uno con su
+    semilla (8601 a 8622), para no cambiar ningún otro; la radio y el ambiente se repiten sin corte."""
+    r = np.random.default_rng(8601)                              # bielas: el motor que sube de vueltas y un golpe metálico seco a cada vuelta
+    d = 3.2
+    mo = _motor_taller(d, r, 900, 2200)
+    tt = _t(d)
+    fv = (900 + 1300 * tt / d) / 60.0
+    fase = np.cumsum(fv) / SR
+    toc = np.zeros(int(SR * d))
+    clac = _filtro(r.standard_normal(int(SR * 0.025)), 900, 4000) * _decae(0.025, 0.005, 0.0003) + 0.6 * _seno(1400, 0.025) * _decae(0.025, 0.006, 0.0003)
+    for i in np.nonzero(np.diff(np.floor(fase)) > 0)[0]:
+        _poner(toc, clac, i / SR, 0.5 + 0.5 * i / len(toc))
+    S["averia_bielas"] = _norm(mo / (np.max(np.abs(mo)) or 1) * 0.6 + toc * 0.9, 0.7)
+    r = np.random.default_rng(8602)                              # turbo: aceleras y un silbido agudo que sube como una tetera, y un soplido al soltar
+    d = 3.4
+    mo = _motor_taller(d, r, 1000, 3200)
+    tv = _t(d)
+    fs = 2600 + 3200 * np.clip(tv / 2.6, 0, 1) ** 1.5
+    silbido = np.sin(PI2 * np.cumsum(fs) / SR) * np.clip(tv / 2.6, 0, 1) * np.minimum(1.0, (d - tv) / 0.5)
+    soplido = np.zeros(len(tv))
+    _poner(soplido, _filtro(r.standard_normal(int(SR * 0.4)), 1500, 7000) * _decae(0.4, 0.12), 2.9, 0.6)
+    S["averia_turbo"] = _norm(mo / (np.max(np.abs(mo)) or 1) * 0.5 + silbido * 0.35 + soplido, 0.65)
+    r = np.random.default_rng(8603)                              # fallo de encendido: el ralentí que tose y se salta explosiones, temblando
+    mo = _motor_taller(3.0, r, 780, 760, fallos=0.28, irregular=0.6)
+    S["averia_encendido"] = _norm(mo * (0.85 + 0.15 * _seno(2.3, 3.0)), 0.65)
+    r = np.random.default_rng(8604)                              # correa: al arrancar, un chirrido agudo que vibra y se va apagando con el ralentí
+    d = 3.0
+    mo = _motor_taller(d, r, 1100, 850)
+    tv = _t(d)
+    fch = 2300 + 120 * np.sin(PI2 * 7 * tv)
+    fase_ch = PI2 * np.cumsum(fch) / SR
+    chirrido = (np.sin(fase_ch) + 0.4 * np.sin(2 * fase_ch)) * np.exp(-tv / 1.4) * np.minimum(1.0, tv / 0.05)
+    S["averia_correa"] = _norm(mo / (np.max(np.abs(mo)) or 1) * 0.5 + chirrido * 0.45, 0.65)
+    r = np.random.default_rng(8605)                              # pastillas: el coche rodando y, al frenar, un chirrido de metal contra metal
+    d = 3.6
+    ro = _filtro(r.standard_normal(int(SR * d)), 80, 700) * 0.25
+    for t0 in (0.5, 2.0):
+        tv = _t(1.1)
+        fr = 3900 + 300 * np.sin(PI2 * 11 * tv)
+        ch = (np.sin(PI2 * np.cumsum(fr) / SR) * 0.6 + _filtro(r.standard_normal(len(tv)), 2500, 7000) * 0.5) * np.sin(np.pi * tv / 1.1)
+        _poner(ro, ch, t0, 0.5)
+    S["averia_pastillas"] = _norm(ro, 0.6)
+    r = np.random.default_rng(8606)                              # rodamiento: el ruido de la rueda y un zumbido que sube con la velocidad, como un avión
+    d = 3.6
+    tv = _t(d)
+    fz = 110 + 170 * tv / d
+    fase_z = PI2 * np.cumsum(fz) / SR
+    zum = (np.sin(fase_z) + 0.5 * np.sin(2 * fase_z)) * (0.7 + 0.3 * np.sin(PI2 * (2 + 3 * tv / d) * tv)) * (0.3 + 0.7 * tv / d)
+    ro = _filtro(r.standard_normal(len(tv)), 100, 900) * 0.3
+    S["averia_rodamiento"] = _norm(ro + _filtro(zum, 60, 900) * 0.6, 0.6)
+    r = np.random.default_rng(8607)                              # caja de cambios: el motor sube, se mete la marcha y rasca con un crujido de dientes
+    d = 3.0
+    mo = _motor_taller(d, r, 1500, 2600)
+    ra = np.zeros(int(SR * d))
+    for t0 in (0.9, 2.0):
+        tv = _t(0.45)
+        _poner(ra, _filtro(r.standard_normal(len(tv)), 800, 4000) * (0.5 + 0.5 * np.sign(np.sin(PI2 * 55 * tv))) * np.sin(np.pi * tv / 0.45), t0, 0.8)
+    S["averia_caja"] = _norm(mo / (np.max(np.abs(mo)) or 1) * 0.5 + ra * 0.7, 0.65)
+    r = np.random.default_rng(8608)                              # suspensión: en cada bache, un golpe seco y grave y algo suelto que tintinea
+    d = 3.4
+    su = _filtro(r.standard_normal(int(SR * d)), 80, 600) * 0.2
+    for t0 in (0.4, 1.3, 2.2, 2.9):
+        _poner(su, _filtro(r.standard_normal(int(SR * 0.25)), 30, 200) * _decae(0.25, 0.06) + 0.7 * _seno(70, 0.25) * _decae(0.25, 0.08), t0, 1.0)
+        _poner(su, _metal(620.0, 0.3, 0.08, r) * 0.25, t0 + 0.03, 0.6)
+    S["averia_suspension"] = _norm(su, 0.6)
+    r = np.random.default_rng(8609)                              # el motor sano: un ralentí redondo y regular, con el capó abierto
+    S["ralenti_sano"] = _norm(_motor_taller(2.6, r, 820, 820), 0.55)
+    r = np.random.default_rng(8610)                              # el elevador: el motor hidráulico que zumba, sube de tono y para con un clac
+    d = 3.0
+    tv = _t(d)
+    fe = 95 + 25 * tv / d
+    fase_e = PI2 * np.cumsum(fe) / SR
+    el = (np.sin(fase_e) + 0.6 * np.sin(3 * fase_e)) * np.minimum(1.0, tv / 0.2) * np.minimum(1.0, (2.6 - tv).clip(0) / 0.1)
+    el = _filtro(el + 0.3 * _filtro(r.standard_normal(len(tv)), 400, 2000), 60, 3000)
+    _poner(el, _metal(300.0, 0.4, 0.1, r) * 0.6, 2.62, 1.0)
+    S["elevador_taller"] = _norm(el, 0.6)
+    r = np.random.default_rng(8611)                              # la llave de impacto: dos ráfagas de martilleo neumático con su silbido de aire
+    li = np.zeros(int(SR * 1.8))
+    for t0, dur in ((0.0, 0.6), (0.9, 0.7)):
+        tv = _t(dur)
+        golpes = (0.5 + 0.5 * np.sign(np.sin(PI2 * 28 * tv))) * _filtro(r.standard_normal(len(tv)), 700, 6000)
+        _poner(li, golpes * 0.8 + _filtro(r.standard_normal(len(tv)), 3000, 9000) * 0.3, t0, 1.0)
+        _poner(li, _metal(900.0, 0.2, 0.05, r) * 0.4, t0 + dur - 0.05, 0.5)
+    S["llave_impacto"] = _norm(li, 0.65)
+    r = np.random.default_rng(8612)                              # la carraca: el trinquete que clica rápido, ida y vuelta
+    ca = np.zeros(int(SR * 1.3))
+    for k in range(16):
+        t0 = 0.03 + k * 0.075 + (0.12 if k >= 8 else 0.0)
+        _poner(ca, _filtro(r.standard_normal(int(SR * 0.012)), 2500, 9000) * _decae(0.012, 0.002, 0.0002) + 0.4 * _seno(3300, 0.012) * _decae(0.012, 0.003, 0.0002), t0, 0.8)
+    S["carraca"] = _norm(ca, 0.5)
+    r = np.random.default_rng(8613)                              # el gato hidráulico: cuatro bombeos con su crujido y el siseo del aceite
+    ga = np.zeros(int(SR * 2.6))
+    for k in range(4):
+        tv = _t(0.45)
+        _poner(ga, _filtro(r.standard_normal(len(tv)), 300, 1500) * np.sin(np.pi * tv / 0.45) * 0.6 + _filtro(_barrido(180, 260, 0.45, "sierra"), 150, 900) * np.sin(np.pi * tv / 0.45) * 0.3, k * 0.6, 0.9)
+        _poner(ga, _metal(420.0, 0.15, 0.04, r) * 0.3, k * 0.6 + 0.42, 0.6)
+    S["gato_hidraulico"] = _norm(ga, 0.55)
+    r = np.random.default_rng(8614)                              # el compresor: arranca su motor, el aire que entra con fuerza y un soplido al cortar
+    d = 3.0
+    tv = _t(d)
+    co = _filtro(_sierra(48, d) + 0.5 * _sierra(96, d), 40, 400) * 0.5 * np.minimum(1.0, tv / 0.15) * np.minimum(1.0, (2.5 - tv).clip(0) / 0.1)
+    co += _filtro(r.standard_normal(len(tv)), 1500, 6000) * 0.25 * np.minimum(1.0, tv / 0.3) * np.minimum(1.0, (2.5 - tv).clip(0) / 0.1)
+    _poner(co, _filtro(r.standard_normal(int(SR * 0.45)), 2000, 8000) * _decae(0.45, 0.12), 2.5, 0.7)
+    S["compresor"] = _norm(co, 0.55)
+    r = np.random.default_rng(8615)                              # el aceite que cae: un chorro espeso a la bandeja, con borboteos
+    d = 3.0
+    tv = _t(d)
+    ac = _filtro(r.standard_normal(len(tv)), 200, 1400) * 0.4 * np.minimum(1.0, tv / 0.2) * np.minimum(1.0, (d - tv) / 0.6)
+    for t0 in r.uniform(0.2, 2.6, 18):
+        f0 = r.uniform(180, 420)
+        _poner(ac, _barrido(f0, f0 * 1.5, 0.06) * _decae(0.06, 0.02), t0, r.uniform(0.2, 0.45))
+    S["aceite_cae"] = _norm(ac, 0.5)
+    r = np.random.default_rng(8616)                              # la máquina de diagnosis: tres pitidos electrónicos, el último largo
+    di = np.zeros(int(SR * 1.3))
+    for t0, dur, f0 in ((0.0, 0.09, 2100), (0.18, 0.09, 2100), (0.36, 0.45, 2600)):
+        tv = _t(dur)
+        _poner(di, (_cuadrada(f0, dur) * 0.4 + _seno(f0, dur) * 0.6) * np.minimum(1.0, tv / 0.004) * np.minimum(1.0, (dur - tv) / 0.01), t0, 0.7)
+    S["diagnosis_pitido"] = _norm(_filtro(di, 300, 6000) + 0.002 * r.standard_normal(len(di)), 0.45)
+    r = np.random.default_rng(8617)                              # la pistola de pintura: el siseo fino del espray, con los pulsos del gatillo
+    d = 2.6
+    tv = _t(d)
+    pi = _filtro(r.standard_normal(len(tv)), 3000, 11000) * (0.6 + 0.4 * (np.sin(PI2 * 0.9 * tv) > -0.6)) * np.minimum(1.0, tv / 0.05) * np.minimum(1.0, (d - tv) / 0.2)
+    S["pistola_pintura"] = _norm(pi + 0.1 * _filtro(r.standard_normal(len(tv)), 400, 1500), 0.45)
+    r = np.random.default_rng(8618)                              # la grúa: el motor del cabrestante que tira y el cable y la cadena que golpean
+    d = 3.2
+    tv = _t(d)
+    fg = 150 + 40 * np.sin(PI2 * 0.4 * tv)
+    fase_g = PI2 * np.cumsum(fg) / SR
+    gr = (np.sin(fase_g) + 0.5 * np.sign(np.sin(2 * fase_g))) * 0.35 * np.minimum(1.0, tv / 0.2) * np.minimum(1.0, (d - tv) / 0.2)
+    gr = _filtro(gr, 80, 2000)
+    for t0 in (0.5, 1.1, 1.8, 2.5):
+        _poner(gr, _metal(r.uniform(500, 700), 0.35, 0.08, r) * 0.35, t0, 0.8)
+    S["grua_cabrestante"] = _norm(gr, 0.6)
+    r = np.random.default_rng(8619)                              # la radio del taller: una canción alegre por un altavoz pequeño y viejo, con su ruido
+    pulso = 60.0 / 112
+    ra = np.zeros(int(SR * pulso * 16))
+    acordes = ((196.0, 246.9, 293.7), (220.0, 261.6, 329.6), (174.6, 220.0, 261.6), (196.0, 246.9, 293.7))
+    melodia = (392.0, 440.0, 493.9, 440.0, 392.0, 329.6, 349.2, 392.0, 440.0, 392.0, 349.2, 329.6, 293.7, 329.6, 392.0, 392.0)
+    for k in range(16):
+        a = acordes[(k // 4) % 4]
+        _poner(ra, sum(_nota(f0, pulso * 0.8, 0.12, (1, 0.3)) for f0 in a) * 0.35, k * pulso, 0.8)
+        _poner(ra, _nota(melodia[k], pulso * 0.7, 0.2, (1, 0.5, 0.25)), k * pulso + pulso * 0.1, 0.7)
+        if k % 2 == 0:
+            _poner(ra, _filtro(r.standard_normal(int(SR * 0.05)), 3000, 8000) * _decae(0.05, 0.01), k * pulso, 0.3)
+    ra = _filtro(ra, 500, 2800, 6) + 0.04 * _filtro(r.standard_normal(len(ra)), 1000, 6000)
+    S["radio_taller"] = _norm(_bucle(ra, 120), 0.35)
+    r = np.random.default_rng(8620)                              # el ambiente del taller: herramientas a lo lejos, una llave que cae, el compresor y voces
+    d = 9.0
+    am = _filtro(r.standard_normal(int(SR * d)), 60, 500) * 0.15
+    for t0 in (0.8, 4.6, 7.4):
+        tv = _t(0.5)
+        _poner(am, (0.5 + 0.5 * np.sign(np.sin(PI2 * 28 * tv))) * _filtro(r.standard_normal(len(tv)), 700, 5000) * np.sin(np.pi * tv / 0.5), t0, 0.25)
+    for t0 in (2.1, 5.9):
+        _poner(am, _metal(r.uniform(700, 1100), 0.6, 0.12, r) * 0.25, t0, 0.5)
+    _poner(am, _murmullo(d, r, 3, 110, 220) * 0.12, 0.0)
+    tv = _t(2.0)
+    _poner(am, _filtro(_sierra(48, 2.0), 40, 300) * np.sin(np.pi * tv / 2.0) * 0.25, 3.0, 0.6)
+    S["taller_ambiente"] = _norm(_bucle(_filtro(am, hi=6000), 250), 0.35)
+    r = np.random.default_rng(8621)                              # el martillo de chapista: golpes contra la chapa, que resuena
+    ch = np.zeros(int(SR * 2.4))
+    for k in range(5):
+        golpe = _metal(r.uniform(560, 760), 0.4, 0.07, r) + 0.6 * _filtro(r.standard_normal(int(SR * 0.4)), 200, 1500) * _decae(0.4, 0.02)
+        _poner(ch, golpe, 0.05 + k * 0.42, 0.9 if k % 2 else 1.0)
+    S["chapa_martillo"] = _norm(ch, 0.6)
+    r = np.random.default_rng(8622)                              # el teléfono del taller: un timbre de campanilla antiguo, dos veces
+    te = np.zeros(int(SR * 2.4))
+    for t0 in (0.0, 1.2):
+        tv = _t(0.8)
+        timbre = (_seno(1050, 0.8) + 0.7 * _seno(1310, 0.8) + 0.3 * _seno(2650, 0.8)) * (0.5 + 0.5 * np.sign(np.sin(PI2 * 20 * tv))) * np.minimum(1.0, (0.8 - tv) / 0.05)
+        _poner(te, timbre + 0.001 * r.standard_normal(len(tv)), t0, 0.8)
+    S["telefono_taller"] = _norm(_filtro(te, 300, 6000), 0.5)
+    for n in ("averia_bielas", "averia_turbo", "averia_encendido", "averia_correa", "averia_pastillas", "averia_rodamiento", "averia_caja",
+              "averia_suspension", "ralenti_sano", "elevador_taller", "llave_impacto", "carraca", "gato_hidraulico", "compresor", "aceite_cae",
+              "diagnosis_pitido", "pistola_pintura", "grua_cabrestante", "chapa_martillo", "telefono_taller"):
+        S[n] = _bordes(S[n], 25)                     # sin chasquido al empezar ni al acabar
+
+
 def _sonidos_acustica(S):
     """Las capas del sonido del mundo (1.7.8): cambio de marcha, suspensión, suelas, lluvia según dónde caiga,
     la música y la charla que salen por la puerta de un local y una risa. Con su propia semilla, para no cambiar
@@ -2396,7 +2597,7 @@ def _sonidos_acustica(S):
 
 # Sonidos que el juego reproduce en bucle: si los sustituyes, el final debe empalmar con el principio.
 PREFIJOS_BUCLE = ("amb_", "motor_", "lugar_", "loc_")
-BUCLES = {"amb_pabellon", "control_policia", "avion", "tren", "tranvia", "bajo_agua", "rodadura", "alarma", "sirena", "sirena_ambulancia", "fuego", "ganzua", "intermitente", "lluvia", "latido", "multitud", "helicoptero_policia", "guardacostas", "freno_tren", "paso_nivel", "caballos_galope", "viento_caida", "paracaidas_planeo", "propulsor", "lluvia_suelo", "lluvia_charco", "lluvia_cabina", "lluvia_chapa", "musica_local", "charla", "nave_iglesia", "procesion_banda", "estadio_publico", "aula_clase", "biblioteca_sala", "galeria_mina", "perforadora", "alarma_grisu", "surco_tierra", "ferry_motor", "olas_casco", "museo_sala", "planetario", "grupo_visita", "cementerio", "carcel_ambiente", "sala_juicio"}
+BUCLES = {"amb_pabellon", "control_policia", "avion", "tren", "tranvia", "bajo_agua", "rodadura", "alarma", "sirena", "sirena_ambulancia", "fuego", "ganzua", "intermitente", "lluvia", "latido", "multitud", "helicoptero_policia", "guardacostas", "freno_tren", "paso_nivel", "caballos_galope", "viento_caida", "paracaidas_planeo", "propulsor", "lluvia_suelo", "lluvia_charco", "lluvia_cabina", "lluvia_chapa", "musica_local", "charla", "nave_iglesia", "procesion_banda", "estadio_publico", "aula_clase", "biblioteca_sala", "galeria_mina", "perforadora", "alarma_grisu", "surco_tierra", "ferry_motor", "olas_casco", "museo_sala", "planetario", "grupo_visita", "cementerio", "carcel_ambiente", "sala_juicio", "radio_taller", "taller_ambiente"}
 
 
 def es_bucle(nombre):

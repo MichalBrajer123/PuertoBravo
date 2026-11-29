@@ -249,6 +249,24 @@ TECLAS_JUSTICIA = [
     ("F1", tr("estas teclas")),
     (tr("Escape"), tr("salir de la escena. En el juicio, sigue sin ti y se dice la sentencia; en un momento de elegir, Escape es la última opción")),
 ]
+# Las teclas del turno en un taller (issue 72, menus_taller.py): el oficio de mecánico, tu propio taller, tus mejoras y las
+# restauraciones. Dentro, F1 las dice.
+TECLAS_TALLER = [
+    (tr("Intro"), tr("lo que toca: el coche siguiente, el presupuesto, el paso siguiente de desmontar o de montar, probarlo y entregarlo, o la tarea de entre coches")),
+    ("C", tr("lo que ha dicho el cliente y lo que toca ahora")),
+    ("1", tr("arrancar el motor y escuchar: el golpeteo, el silbido, el fallo de encendido o el chirrido")),
+    ("2", tr("una prueba corta por la calle: los frenos, el rodamiento, la caja de cambios y la suspensión")),
+    ("3", tr("la máquina de diagnosis, que pita un código de error, si el taller la tiene")),
+    ("4", tr("mirar y tocar: la carrocería, las ruedas, las luces y las fugas")),
+    ("D", tr("decir qué tiene: eliges la avería")),
+    ("E", tr("subir o bajar el coche en el elevador")),
+    ("H", tr("la estantería de las herramientas: al moverte suena cada una, e Intro la coge")),
+    ("P", tr("la estantería de las piezas")),
+    (tr("Tabulador"), tr("cómo vas: el coche, la fase y los coches que quedan")),
+    ("N", tr("repetir lo último que se ha dicho")),
+    ("F1", tr("estas teclas")),
+    (tr("Escape"), tr("el menú para seguir o dejar el turno")),
+]
 # Cómo se llama cada juego en la ayuda y en la lista de teclas.
 TITULOS_OCIO = {"comunes": tr("En todos los juegos del tiempo libre"), "billar": tr("Billar"), "dardos": tr("Dardos"), "bolos": tr("Bolos"), "golf": tr("Golf"),
                 "tenis": tr("Tenis"), "pulsos": tr("Pulsos"), "caballos": tr("Carreras de caballos"), "caza": tr("Caza"), "pruebas": tr("Carreras deportivas")}
