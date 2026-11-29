@@ -32,7 +32,8 @@
     {"id": "industrial", "demora": 0.105, "nivel": 0.22},
     {"id": "interior", "demora": 0.042, "nivel": 0.16},
     {"id": "calle", "demora": 0.075, "nivel": 0.11},
-    {"id": "montana", "demora": 0.24, "nivel": 0.15}
+    {"id": "montana", "demora": 0.24, "nivel": 0.15},
+    {"id": "iglesia", "demora": 0.19, "nivel": 0.36}
   ],
   "suelas_sonido": [
     {"id": "bota", "sonido": "suela_bota"},

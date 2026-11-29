@@ -206,6 +206,15 @@ TECLAS_OCIO = {
         (tr("Intro"), tr("en un triatlón, cambiar de tramo en la transición")),
     ],
 }
+# Las teclas de las ceremonias de la iglesia (1.8.1): la misa, la confesión, la boda, la procesión, el ensayo del coro, los
+# bautizos y los funerales (menus_iglesia.py). Los momentos en que se participa son un menú pequeño, con sus teclas de siempre.
+TECLAS_CEREMONIA = [
+    (tr("Intro"), tr("pasar al momento siguiente sin esperar")),
+    ("N", tr("repetir lo último que se ha dicho")),
+    (tr("Tabulador"), tr("en qué momento de la ceremonia estás y cuántos quedan")),
+    ("F1", tr("estas teclas")),
+    (tr("Escape"), tr("salir antes de que acabe. En un momento de elegir, Escape es no hacer nada y la ceremonia sigue")),
+]
 # Cómo se llama cada juego en la ayuda y en la lista de teclas.
 TITULOS_OCIO = {"comunes": tr("En todos los juegos del tiempo libre"), "billar": tr("Billar"), "dardos": tr("Dardos"), "bolos": tr("Bolos"), "golf": tr("Golf"),
                 "tenis": tr("Tenis"), "pulsos": tr("Pulsos"), "caballos": tr("Carreras de caballos"), "caza": tr("Caza"), "pruebas": tr("Carreras deportivas")}

@@ -19,7 +19,7 @@ li { margin-bottom: .3em; }
 <h2>1. Dónde está cada cosa</h2>
 <ul>
 <li><code>data\sonidos</code>: todos los efectos de sonido, repartidos en subcarpetas.</li>
-<li><code>data\sonidos\por_defecto</code>: los sonidos de serie, un archivo por sonido. Son 380 archivos. Si falta alguno o lo borras, el juego lo vuelve a crear.</li>
+<li><code>data\sonidos\por_defecto</code>: los sonidos de serie, un archivo por sonido. Son 395 archivos. Si falta alguno o lo borras, el juego lo vuelve a crear.</li>
 <li><code>data\radio</code>: la música de las emisoras, un archivo por emisora.</li>
 <li><code>data\radio\mi_musica</code>: tu propia emisora. Copia aquí las canciones que quieras.</li>
 <li><code>data\musica</code>: la música de ambiente, con una carpeta por situación y varias piezas en cada una.</li>
@@ -55,7 +55,7 @@ li { margin-bottom: .3em; }
 <p>Cada grabación viene a un volumen distinto. Para que eso no estropee el equilibrio del juego, al cargar un sonido que has cambiado el juego lo lleva al mismo nivel que tenía el original: mide el tramo más fuerte de tu archivo, lo compara con el del sonido original y lo sube o lo baja lo que haga falta, sin dejar que sature. Así unos pasos no pueden quedar más fuertes que un disparo, ni una baliza inaudible. Se puede desactivar en Opciones, Sonido y música, Igualar el volumen de los sonidos cambiados.</p>
 <p>Si aun así un sonido concreto te parece fuerte o flojo, ve a Opciones, Sonido y música, Ajustar el volumen de cada sonido. Están todos, por los mismos grupos que la lista del final de este documento: Intro lo hace sonar y las flechas izquierda y derecha lo bajan o lo suben, del 30 al 200 por ciento. Buscar un sonido lo encuentra por una palabra de su nombre, sin tener que saber en qué grupo está. El menú dice cuántos sonidos tienes cambiados, en total y en cada grupo, y deja devolver a su volumen de serie uno solo, un grupo entero o todos. El ajuste se guarda con tus opciones y va por el nombre del archivo, así que no se pierde al actualizar el juego.</p>
 <h3>Escuchar cualquier sonido dentro del juego</h3>
-<p>En el menú principal y en el de pausa, Aprender los sonidos tiene los 380 sonidos del juego: primero el grupo Los más importantes, después Buscar un sonido y después todos, por los mismos grupos que la lista del final de este documento y en el mismo orden. Entra en un grupo y pulsa Intro sobre un sonido: el juego dice cómo se llama y qué significa, y lo hace sonar a él solo, con el pack que tengas puesto. Con Buscar un sonido escribes una palabra, por ejemplo sirena, y salen todos los que la tienen en el nombre o en la explicación, con tildes o sin ellas. Sirve para comprobar cómo ha quedado una grabación tuya sin tener que provocar el sonido jugando.</p>
+<p>En el menú principal y en el de pausa, Aprender los sonidos tiene los 395 sonidos del juego: primero el grupo Los más importantes, después Buscar un sonido y después todos, por los mismos grupos que la lista del final de este documento y en el mismo orden. Entra en un grupo y pulsa Intro sobre un sonido: el juego dice cómo se llama y qué significa, y lo hace sonar a él solo, con el pack que tengas puesto. Con Buscar un sonido escribes una palabra, por ejemplo sirena, y salen todos los que la tienen en el nombre o en la explicación, con tildes o sin ellas. Sirve para comprobar cómo ha quedado una grabación tuya sin tener que provocar el sonido jugando.</p>
 
 <h2>3. Packs de sonidos</h2>
 <p>Un pack es una carpeta con archivos que se llaman igual que los sonidos del juego. Los packs van dentro de <code>data\sonidos</code>, cada uno en su subcarpeta, al lado de <code>por_defecto</code>, y se eligen dentro del juego en Opciones, Sonido y música, Pack de sonidos, con las flechas izquierda y derecha. El cambio se oye al momento y no toca tus archivos de <code>data\sonidos\por_defecto</code>: para volver atrás, elige «por defecto».</p>
@@ -64,7 +64,7 @@ li { margin-bottom: .3em; }
 <li>El volumen de cada sonido del pack se iguala al del original, como se explica arriba.</li>
 <li>Los packs que vienen con el juego traen exactamente los mismos archivos que <code>por_defecto</code>, con los mismos nombres: ni uno más ni uno menos. Sus grabaciones son de dominio público (licencia CC0) y salen de kenney.nl, opengameart.org, freesound.org y bigsoundbank.com.</li>
 <li>Los tonos de los canales de rol (<code>chat_personaje</code>, <code>chat_fuera</code> y <code>chat_accion</code>) y el de la espera al servidor (<code>espera_servidor</code>) son en todos los packs los de serie, a propósito: son un código de tonos y conviene que suenen siempre igual.</li>
-<li>De serie vienen instalados los packs «Alternativo», con 380 sonidos, «Envolvente», con 380 sonidos, «Realista», con 380 sonidos, «Retro», con 380 sonidos. Cada uno trae todos los sonidos del juego: sustituyen por grabaciones de dominio público todo lo que no es orientación, y conservan el original en los sonidos de orientación: balizas, tonos, semáforos, radar, localizadores y sonidos de los lugares. El archivo <code>CREDITOS.txt</code> de cada pack dice de dónde sale cada sonido y cuáles son originales.</li>
+<li>De serie vienen instalados los packs «Alternativo», con 395 sonidos, «Envolvente», con 395 sonidos, «Realista», con 395 sonidos, «Retro», con 395 sonidos. Cada uno trae todos los sonidos del juego: sustituyen por grabaciones de dominio público todo lo que no es orientación, y conservan el original en los sonidos de orientación: balizas, tonos, semáforos, radar, localizadores y sonidos de los lugares. El archivo <code>CREDITOS.txt</code> de cada pack dice de dónde sale cada sonido y cuáles son originales.</li>
 </ul>
 <h3>Hacer tu propio pack</h3>
 <ol>
@@ -128,7 +128,7 @@ li { margin-bottom: .3em; }
 <p>El nombre del archivo es el que aparece al principio de cada línea, con la extensión <code>.flac</code> en los que trae el juego. Los tuyos pueden llevar cualquiera de las admitidas. Detrás va el nombre con el que el juego lo dice en voz alta y lo que significa oírlo.</p>
 <p>Los grupos son los mismos, con los mismos nombres y en el mismo orden, que en Aprender los sonidos y en Opciones, Sonido y música, Ajustar el volumen de cada sonido. Van por lo que se hace en el juego. Dentro de cada grupo, los sonidos están por orden alfabético del nombre que se dice. Cada grupo es un encabezado: salta de uno a otro con la tecla H, o busca una palabra con la búsqueda de tu navegador.</p>
 
-<p>Son 21 grupos:</p>
+<p>Son 22 grupos:</p>
 <ol>
 <li>Orientación y GPS: 19 sonidos.</li>
 <li>Sonidos de los lugares: 37 sonidos.</li>
@@ -148,6 +148,7 @@ li { margin-bottom: .3em; }
 <li>Territorios y bandas: 5 sonidos.</li>
 <li>Jugar en línea y rol: 7 sonidos.</li>
 <li>Pesca, casino y juegos: 39 sonidos.</li>
+<li>Iglesias, misa, fiestas y bodas: 15 sonidos.</li>
 <li>Ambientes y clima: 26 sonidos.</li>
 <li>Relaciones, solo con el contenido para adultos: 9 sonidos.</li>
 <li>Sustancias y trapicheo, solo con el contenido para adultos: 17 sonidos.</li>
@@ -551,6 +552,25 @@ li { margin-bottom: .3em; }
 <li><code>silbato</code>: Silbato de salida. Empieza una carrera deportiva. Dura 0,60 segundos.</li>
 <li><code>tenis_bote</code>: Tenis, bote. La pelota bota en tu campo, por el lado por el que llega: golpea justo después. Dura 0,12 segundos.</li>
 <li><code>tenis_golpe</code>: Tenis, golpe de raqueta. Un golpe a la pelota: del rival, más flojo y de su lado; el tuyo, más fuerte. Dura 0,12 segundos.</li>
+</ul>
+<h3>Iglesias, misa, fiestas y bodas</h3>
+<p>15 sonidos. Lo que suena dentro de una iglesia y en sus ceremonias: la nave de piedra, las campanas, el órgano, el canto, la procesión por las calles y la boda. La nave y la banda de la procesión se repiten sin corte: el final debe empalmar con el principio.</p>
+<ul>
+<li><code>boda_arroz</code>: Arroz y aplausos. El arroz que cae como lluvia fina, los aplausos y un «¡vivan!»: la salida de una boda, o un bautizo. Dura 3,00 segundos.</li>
+<li><code>procesion_banda</code>: Banda de la procesión. Una marcha lenta de trompetas y tuba, con el bombo y la caja: la procesión de las fiestas. Por la calle suena desde donde va, y se mueve. Se reproduce en bucle. Dura 7,88 segundos.</li>
+<li><code>campanas_misa</code>: Campanas de misa. Dos campanas repican alternándose: llaman a misa. Cerca de una iglesia suenan un rato antes de que empiece; dentro, al empezar y al acabar. Dura 6,20 segundos.</li>
+<li><code>campanilla</code>: Campanilla del altar. Tres sacudidas de una campanilla de mano, aguda y limpia: el momento más solemne de la misa, en silencio. Dura 2,80 segundos.</li>
+<li><code>canto_asamblea</code>: Canto de la asamblea. Mucha gente canta a la vez una melodía sencilla, unas voces por delante y otras por detrás: el canto de la misa o el coro. Dura 6,00 segundos.</li>
+<li><code>confesionario</code>: Confesionario. La portezuela de madera del confesionario, la rejilla que se corre y alguien que se arrodilla. Dura 1,50 segundos.</li>
+<li><code>nave_iglesia</code>: Dentro de una iglesia. Estás dentro de una iglesia: la nave de piedra, quieta y fresca, con una tos lejana, un banco que cruje y pasos al fondo, todo con su eco largo. Se reproduce en bucle. Dura 7,80 segundos.</li>
+<li><code>vela_encender</code>: Encender una vela. Una cerilla que se rasca y prende, y la llama suave de una vela. Dura 1,60 segundos.</li>
+<li><code>anillos</code>: Los anillos. Dos aros de oro que tintinean al tocarse y tres notas que suben: os ponéis los anillos en la boda. Dura 2,60 segundos.</li>
+<li><code>cepillo_monedas</code>: Monedas en el cepillo. Unas monedas caen en una caja de madera y tintinean entre ellas: das en la colecta o en el cepillo, o alguien lo vacía. Dura 1,20 segundos.</li>
+<li><code>rezo_murmullo</code>: Murmullo de rezo. Muchas voces rezan bajito a la vez, sin que se entiendan las palabras: la asamblea responde o alguien reza en silencio. Dura 3,80 segundos.</li>
+<li><code>organo</code>: Órgano. Unos acordes de órgano que se pierden en la nave: la entrada del sacerdote, la bendición o la boda. Dura 7,50 segundos.</li>
+<li><code>pasos_nave</code>: Pasos en la nave. Zapatos sobre losas de piedra, con su eco: alguien se pone en pie o va hacia el altar. Dura 3,00 segundos.</li>
+<li><code>puerta_iglesia</code>: Puerta de la iglesia. Entras o sales de una iglesia: la puerta de madera gruesa cruje en los goznes y se cierra con un golpe hondo. Dura 2,60 segundos.</li>
+<li><code>toque_difuntos</code>: Toque de difuntos. Una campana grave, sola y muy despacio: un funeral. Dura 7,50 segundos.</li>
 </ul>
 <h3>Ambientes y clima</h3>
 <p>26 sonidos. Bucles largos que suenan de fondo en cada barrio, con la lluvia y de noche, y sonidos sueltos que aparecen de vez en cuando alrededor.</p>

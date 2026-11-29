@@ -96,6 +96,9 @@ SECCIONES_VIDA = ("recogida_pareja", "sucesos", "prendas", "complementos", "prot
 SECCIONES_ACUSTICA = ("ajustes_acustica", "grupos_sonido", "ecos_lugares", "suelas_sonido")
 # El agua limpia (limpieza.json, limpieza.py, issue 67): los números y las frases, las zonas de agua y la basura que se recoge
 SECCIONES_LIMPIEZA = ("limpieza", "aguas_limpieza", "basuras")
+# La vida en las iglesias (iglesias.json, iglesias.py, 1.8.1): los números y las frases, las iglesias con su sacerdote, los
+# sermones, lo que se puede confesar, las penitencias y la congregación que sirve de tapadera
+SECCIONES_IGLESIAS = ("vida_iglesia", "iglesias", "sermones", "pecados", "penitencias", "congregaciones")
 SECCIONES_OCIO = ("ocio", "juegos_ocio", "rivales_ocio", "zonas_dardos", "palos_golf", "hoyos_golf", "mesas_poquer", "caballos", "presas_caza",
                   "licencias_ocio", "pruebas_deportivas")
 # Contenido para adultos de la noche con alguien: cada archivo y sus secciones. Los mods las suman o las sustituyen por id.
@@ -179,6 +182,13 @@ def cargar_datos(con_mods=True, traducir=True):
     for clave in SECCIONES_LIMPIEZA:
         v = lim.get(clave, [])
         d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
+    try:
+        igl = _leer_json(os.path.join(rutas.DATOS, "iglesias.json"))
+    except (OSError, ValueError):
+        igl = {}                                               # unos datos antiguos, sin el archivo: las iglesias valen lo de serie
+    for clave in SECCIONES_IGLESIAS:
+        v = igl.get(clave, [])
+        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
     from . import gente
     try:
         gen = _leer_json(os.path.join(rutas.DATOS, "gente.json"))
@@ -218,7 +228,7 @@ def cargar_datos(con_mods=True, traducir=True):
                 continue
             for nuevo in mod.get("gente", []) if isinstance(mod.get("gente", []), list) else []:      # las listas de la gente se suman, o se sustituyen si el mod lo pide
                 d["gente"] = [gente.fusionar_gente(d["gente"][0] if d["gente"] else {}, nuevo)]
-            for clave in ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO + SECCIONES_ACUSTICA + SECCIONES_LIMPIEZA:
+            for clave in ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO + SECCIONES_ACUSTICA + SECCIONES_LIMPIEZA + SECCIONES_IGLESIAS:
                 for nuevo in mod.get(clave, []):
                     lista = d[clave]
                     ident = nuevo.get("id")
@@ -288,12 +298,14 @@ def cargar_datos(con_mods=True, traducir=True):
     escuelas.configurar(d)
     pecios.configurar(d)
     from . import limpieza                                     # noqa: F401  (apunta sus ajustes al cargarse)
+    from . import iglesias                                     # noqa: F401  (apunta sus ajustes al cargarse)
     from . import agente, ajustes, alquiler, atracos, bolsa, capo, compra, contratos, convivencia, dependiente, desguace, domicilio, encuentros, escolta, honrado, locales, mochila, necesidades, ocio, pactos, persecucion, reacciones, recompensas, reconquista, vestuario      # noqa: F401  (cada uno apunta sus ajustes al cargarse)
     from . import defensa                                      # noqa: F401  (el gas pimienta: apunta sus ajustes al cargarse)
     ajustes.configurar_todos(d)
     from . import acustica                                       # cómo suena el mundo: grupos, ecos, suelas, lluvia y locales
     acustica.configurar(d)
     limpieza.configurar(d)                                     # las zonas de agua y la basura que se recoge (issue 67)
+    iglesias.configurar(d)                                     # las iglesias, los sermones, los pecados, las penitencias y la congregación
     return d
 
 

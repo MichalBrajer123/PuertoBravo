@@ -41,6 +41,7 @@ ENTORNOS = {
     "montana": (0.28, 3.2, 0.45, 0.02, 1.3),      # el eco largo de un valle
     "interior": (0.40, 0.55, 0.6, 0.35, 0.9),     # una habitación o un local
     "nave": (0.50, 2.4, 0.7, 0.20, 1.3),          # garajes, fábricas, túneles
+    "iglesia": (0.62, 3.8, 0.5, 0.25, 1.5),       # la nave de piedra de una iglesia: la cola larga y oscura
 }
 DE_AMBIENTE = {"amb_ciudad": "calle", "amb_residencial": "calle", "amb_industrial": "industrial", "amb_puerto": "industrial", "amb_parque": "parque",
                "amb_campo": "abierto", "amb_playa": "abierto", "amb_mar": "abierto", "amb_montana": "montana"}

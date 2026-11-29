@@ -1588,6 +1588,8 @@ from . import esquema_limpieza     # noqa: E402  (el agua limpia, issue 67: núm
 esquema_limpieza.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_defensa      # noqa: E402  (el gas pimienta: números y frases, el tipo de arma «defensa» y el suceso «acoso»)
 esquema_defensa.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_iglesias     # noqa: E402  (la vida en las iglesias, 1.8.1: números y frases, iglesias, sermones, pecados, penitencias y la congregación)
+esquema_iglesias.aplicar(ESQUEMAS, SECCIONES)
 
 # Pestañas del formulario de lugar: así cada página tiene pocas letras de acceso y ninguna se repite.
 for _cp in ESQUEMAS["lugar"]["campos"]:

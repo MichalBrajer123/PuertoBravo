@@ -57,6 +57,7 @@ from .escuelas import Escuelas
 from .pecios import Pecios
 from .limpieza import Limpieza
 from .defensa import Defensa
+from .iglesias import Iglesias
 
 UMBRAL_ESTRELLAS = [1, 4, 8, 13, 20]
 
@@ -101,7 +102,7 @@ def migrar(d):
 
 class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3, Adultos, Vida, Online, EnLinea, Charla, Intimidad, Necesidades, Azar, Combustible, Realismo, MisVehiculos, Calle, Guerra,
               Domicilio, Atracos, Golpes, Vuelo, Pactos, Contratos, Reacciones, Convivencia, Agente, Compra, Reconquista, Escolta, Destinos, Honrado,
-              Alquiler, Mochila, Bolsa, Capo, Imperio, Persecucion, Recompensas, Tuneo, Acrobacias, Escuelas, Pecios, Limpieza, Defensa):
+              Alquiler, Mochila, Bolsa, Capo, Imperio, Persecucion, Recompensas, Tuneo, Acrobacias, Escuelas, Pecios, Limpieza, Defensa, Iglesias):
     pausa_mundo = False
 
     def __init__(self, app, guardado=None, personaje=None):
@@ -221,6 +222,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.escuelas_iniciar()          # retos de las escuelas de vuelo y de navegación (escuelas.py)
         self.pecios_iniciar()            # buceo con propulsor y pecios (pecios.py)
         self.limpieza_iniciar()          # el agua limpia: la basura, la limpieza y quien tira basura (limpieza.py)
+        self.iglesias_iniciar()          # la vida en las iglesias: la procesión que suena y las campanas que llaman a misa (iglesias.py)
         if guardado:
             self.cargar_dict(guardado)
         else:
@@ -2143,6 +2145,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.actualizar_extras(dt)
         self.actualizar_limpieza(dt)                             # quien tira basura cerca del agua (limpieza.py)
         self.actualizar_defensa(dt)                              # el gas pimienta: quien lo ha recibido tose hasta que se le pasa (defensa.py)
+        self.actualizar_iglesias(dt)                             # las campanas de misa y la banda de la procesión (iglesias.py)
         self.actualizar_adultos(dt)
         self.actualizar_calle(dt)
         self.actualizar_reconquista(dt)
@@ -2246,6 +2249,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         from . import locales
         locales.dia(self)                                        # los locales que has tomado: lo que dan y lo que trama su dueño de antes (issue 55)
         self.dia_limpieza()                                      # el agua que nadie limpia se ensucia un poco (limpieza.py)
+        self.dia_iglesias()                                      # los cepillos y la boda a la que no fuiste (iglesias.py)
         from . import sistemas
         sistemas.paga(self)
         sistemas.sucesos_territorio(self)
@@ -2395,7 +2399,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
                         extra = " " + self.pista_de_llegada(nuevo)
                     elif nuevo.tipo in ("muelle", "embarcadero", "estacion", "pesca"):
                         extra = tr(" Pulsa Intro.")
-                    elif nuevo.tipo != "monumento":
+                    elif nuevo.tipo != "monumento" or self.es_iglesia_activa(nuevo):
                         extra = tr(" Pulsa Intro para entrar.")
                     self.decir(nuevo.nombre + "." + extra)
         # objetos: bucle localizador y recogida automática del dinero

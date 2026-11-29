@@ -10,7 +10,7 @@ import os
 import numpy as np
 
 SR = 44100
-VERSION_CACHE = 33
+VERSION_CACHE = 34
 PI2 = 2 * np.pi
 
 
@@ -1452,6 +1452,7 @@ def _ocio():
     S["cinturon_quitar"] = _norm(cq, 0.5)
     _sonidos_limpieza(S)
     _sonidos_defensa(S)
+    _sonidos_iglesia(S)
     return S
 
 
@@ -1579,6 +1580,165 @@ def _sonidos_defensa(S):
     _poner(ac, (_seno(1244.5, 1.6) + 0.6 * _seno(1318.5, 1.6)) * sube ** 2 * 0.12, 0.0, 1.0)
     _poner(ac, _filtro(r.standard_normal(len(tv)), 60, 300) * sube * 0.3, 0.0, 1.0)
     S["acecho"] = _norm(_bordes(ac, 8), 0.5)
+def _eco_nave(x, r, cola=2.4, mezcla=0.45):
+    """La cola larga de una nave de piedra: el sonido seco y su reverberación oscura, de una respuesta de ruido que se apaga."""
+    n = int(SR * cola)
+    ir = _filtro(r.standard_normal(n), 150, 2600) * np.exp(-_t(cola) / (cola / 5.0))
+    ir[: int(SR * 0.012)] = 0.0
+    L = len(x) + n
+    y = np.fft.irfft(np.fft.rfft(x, L) * np.fft.rfft(ir, L), L)
+    y /= np.max(np.abs(y)) or 1.0
+    out = np.zeros(L)
+    out[: len(x)] += x / (np.max(np.abs(x)) or 1.0)
+    return out + mezcla * y
+
+
+def _campana(f, d, tau, a=1.0):
+    """Una campana de bronce: parciales inarmónicos que se apagan a distinto ritmo."""
+    return a * sum(g * _seno(f * k, d) * _decae(d, tau * t, 0.002) for k, g, t in ((0.5, 0.5, 1.4), (1.0, 1.0, 1.0), (1.19, 0.6, 0.7), (1.5, 0.45, 0.6),
+                                                                              (2.0, 0.35, 0.45), (2.74, 0.2, 0.3), (3.76, 0.12, 0.2)))
+
+
+def _voces(fs, d, r, vib=5.0, aire=0.15):
+    """Un grupo de voces cantando una vocal: varias voces por nota, algo desafinadas y con vibrato, por formantes."""
+    t = _t(d)
+    out = np.zeros(len(t))
+    for f in fs:
+        for _ in range(4):
+            fv = f * (1 + r.uniform(-0.006, 0.006))
+            fase = PI2 * np.cumsum(fv * (1 + 0.006 * np.sin(PI2 * r.uniform(vib - 1, vib + 1) * t + r.uniform(0, 6)))) / SR
+            out += sum((0.9 ** k) * np.sin(fase * k) for k in range(1, 12))
+    out = _filtro(out, 180, 3200) + 0.5 * _filtro(out, 600, 1100) + aire * _filtro(r.standard_normal(len(t)), 800, 5000)
+    env = np.minimum(1.0, t / 0.25) * np.minimum(1.0, (d - t) / 0.4)
+    return out * env
+
+
+def _sonidos_iglesia(S):
+    """La vida en las iglesias (1.8.1): la nave de piedra, las campanas de misa, el órgano, el canto de la asamblea, el rezo,
+    los pasos en la nave, la puerta pesada, el confesionario, las monedas en el cepillo, la banda de la procesión, el arroz y
+    los aplausos de la boda, la vela, el toque de difuntos, la campanilla del altar y los anillos. Cada uno con su propia
+    semilla, para no cambiar ningún otro, y sin parecerse a las señales de orientación (lugar_iglesia es la campana de la calle)."""
+    r = np.random.default_rng(6801)                              # la nave: un aire grave y quieto, una tos lejana, un banco que cruje y pasos al fondo
+    d = 8.0
+    na = _filtro(r.standard_normal(int(SR * d)), 40, 380) * 0.5 + 0.08 * _filtro(r.standard_normal(int(SR * d)), 800, 3000)
+    secos = np.zeros(int(SR * d))
+    for t0 in (1.2, 1.7, 2.2, 2.7):
+        _poner(secos, _filtro(r.standard_normal(int(SR * 0.06)), 200, 2000) * _decae(0.06, 0.012), t0, 0.35)
+    _poner(secos, _filtro(r.standard_normal(int(SR * 0.25)), 300, 2500) * _decae(0.25, 0.06) * (0.6 + 0.4 * np.sin(PI2 * 30 * _t(0.25))), 4.6, 0.3)
+    _poner(secos, _filtro(_barrido(320, 260, 0.35, "sierra"), 200, 1500) * np.sin(np.pi * _t(0.35) / 0.35), 6.1, 0.15)
+    lejos = _eco_nave(secos, r, 1.8, 0.8)[: int(SR * d)]
+    S["nave_iglesia"] = _norm(_bucle(na / (np.max(np.abs(na)) or 1) * 0.5 + lejos * 0.45, 200), 0.4)
+    r = np.random.default_rng(6802)                              # las campanas que llaman a misa: dos campanas que repican alternándose
+    ca = np.zeros(int(SR * 5.5))
+    for k in range(8):
+        f = 392.0 if k % 2 == 0 else 330.0
+        _poner(ca, _campana(f, 2.2, 0.9), k * 0.42, 0.9 if k % 2 == 0 else 0.75)
+    S["campanas_misa"] = _norm(_eco_nave(ca, r, 1.2, 0.25)[: int(SR * 6.2)], 0.6)
+    r = np.random.default_rng(6803)                              # el órgano: cuatro acordes de tubo, con el bajo del pedal, que se pierden en la nave
+    org = np.zeros(int(SR * 6.0))
+    for k, ac in enumerate(((130.8, 196.0, 261.6, 329.6), (174.6, 220.0, 261.6, 349.2), (196.0, 246.9, 293.7, 392.0), (130.8, 196.0, 261.6, 329.6))):
+        dd = 1.6
+        tt = _t(dd)
+        x = sum(sum((0.55 ** h) * _seno(f * (h + 1), dd) for h in range(6)) for f in ac) + 0.8 * _seno(ac[0] / 2, dd)
+        x *= np.minimum(1.0, tt / 0.06) * np.minimum(1.0, (dd - tt) / 0.12)
+        _poner(org, x + 0.02 * r.standard_normal(len(x)), k * 1.4)
+    S["organo"] = _norm(_eco_nave(_filtro(org, hi=4000), r, 2.5, 0.5)[: int(SR * 7.5)], 0.55)
+    r = np.random.default_rng(6804)                              # el canto de la asamblea: una melodía sencilla cantada por mucha gente
+    can = np.zeros(int(SR * 5.0))
+    for k, f in enumerate((220.0, 246.9, 261.6, 246.9, 220.0, 196.0, 220.0)):
+        dd = 0.75 if k < 6 else 1.0
+        _poner(can, _voces((f, f * 1.5 if k % 3 == 0 else f * 1.26), dd + 0.15, r), k * 0.68)
+    S["canto_asamblea"] = _norm(_eco_nave(can, r, 2.2, 0.5)[: int(SR * 6.0)], 0.5)
+    r = np.random.default_rng(6805)                              # el murmullo del rezo: muchas voces graves hablando bajito a la vez, sin palabras
+    d = 3.2
+    tt = _t(d)
+    mu = np.zeros(len(tt))
+    for _ in range(14):
+        f0 = r.uniform(95, 210)
+        ritmo = r.uniform(3.0, 5.5)
+        silabas = 0.5 + 0.5 * np.sin(PI2 * ritmo * tt + r.uniform(0, 6))
+        mu += _filtro(_sierra(f0, d) + 0.4 * r.standard_normal(len(tt)), 250, 1400) * silabas ** 2
+    mu *= np.minimum(1.0, tt / 0.4) * np.minimum(1.0, (d - tt) / 0.6)
+    S["rezo_murmullo"] = _norm(_eco_nave(mu, r, 1.6, 0.4)[: int(SR * 3.8)], 0.4)
+    r = np.random.default_rng(6806)                              # pasos en la nave: zapatos sobre losas de piedra, con su eco
+    pa = np.zeros(int(SR * 2.2))
+    for k in range(4):
+        _poner(pa, _filtro(r.standard_normal(int(SR * 0.05)), 400, 5000) * _decae(0.05, 0.01) + 0.4 * _seno(180, 0.05) * _decae(0.05, 0.015), k * 0.48, 0.8 if k % 2 else 1.0)
+    S["pasos_nave"] = _norm(_eco_nave(pa, r, 1.6, 0.55)[: int(SR * 3.0)], 0.5)
+    r = np.random.default_rng(6807)                              # la puerta de la iglesia: madera gruesa que cruje en los goznes y un golpe hondo
+    pu = np.zeros(int(SR * 1.6))
+    tv = _t(0.8)
+    gozne = _filtro(_barrido(140, 95, 0.8, "sierra") * (0.6 + 0.4 * np.sin(PI2 * 23 * tv)), 300, 2600) * np.sin(np.pi * tv / 0.8)
+    _poner(pu, gozne, 0.0, 0.5)
+    _poner(pu, _filtro(r.standard_normal(int(SR * 0.3)), 30, 260) * _decae(0.3, 0.08) + 0.7 * _seno(62, 0.3) * _decae(0.3, 0.1), 0.82, 1.0)
+    S["puerta_iglesia"] = _norm(_eco_nave(pu, r, 1.8, 0.35)[: int(SR * 2.6)], 0.6)
+    r = np.random.default_rng(6808)                              # el confesionario: la portezuela de madera, la rejilla que se corre y alguien que se arrodilla
+    co = np.zeros(int(SR * 1.5))
+    _poner(co, _filtro(r.standard_normal(int(SR * 0.08)), 300, 3000) * _decae(0.08, 0.02) + 0.5 * _seno(240, 0.08) * _decae(0.08, 0.03), 0.0, 0.9)
+    tv = _t(0.35)
+    _poner(co, _filtro(r.standard_normal(len(tv)), 1500, 6000) * np.sin(np.pi * tv / 0.35) * (0.7 + 0.3 * np.sin(PI2 * 40 * tv)), 0.35, 0.35)
+    _poner(co, _filtro(r.standard_normal(int(SR * 0.04)), 800, 4000) * _decae(0.04, 0.01), 0.72, 0.5)
+    _poner(co, _filtro(r.standard_normal(int(SR * 0.2)), 60, 500) * _decae(0.2, 0.05), 1.0, 0.7)
+    S["confesionario"] = _norm(co, 0.5)
+    r = np.random.default_rng(6809)                              # monedas en el cepillo: caen en una caja de madera y tintinean entre ellas
+    ce = np.zeros(int(SR * 1.2))
+    for k in range(6):
+        t0 = 0.05 + k * r.uniform(0.06, 0.12)
+        f = r.uniform(3200, 5200)
+        _poner(ce, (_seno(f, 0.12) + 0.5 * _seno(f * 1.47, 0.12)) * _decae(0.12, 0.025), t0, r.uniform(0.3, 0.7))
+        _poner(ce, _filtro(r.standard_normal(int(SR * 0.05)), 150, 1200) * _decae(0.05, 0.012), t0, 0.5)
+    _poner(ce, _filtro(r.standard_normal(int(SR * 0.12)), 80, 600) * _decae(0.12, 0.04), 0.7, 0.4)
+    S["cepillo_monedas"] = _norm(ce, 0.5)
+    r = np.random.default_rng(6810)                              # la banda de la procesión: una marcha lenta de trompetas y tuba, el bombo y la caja
+    d = 8.0
+    ba = np.zeros(int(SR * d))
+    mel = (392.0, 392.0, 440.0, 392.0, 349.2, 329.6, 293.7, 329.6, 349.2, 392.0, 349.2, 329.6, 293.7, 261.6, 293.7, 329.6)
+    paso = d / len(mel)
+    for k, f in enumerate(mel):
+        dd = paso * 0.95
+        tt = _t(dd)
+        trompeta = sum((0.7 ** h) * _seno(f * (h + 1), dd) for h in range(7)) * np.minimum(1.0, tt / 0.04) * np.minimum(1.0, (dd - tt) / 0.06)
+        _poner(ba, trompeta, k * paso, 0.45)
+        if k % 2 == 0:
+            fb = (98.0, 87.3, 73.4, 65.4)[(k // 4) % 4]
+            _poner(ba, _filtro(_sierra(fb, paso * 1.8), hi=500) * _decae(paso * 1.8, 0.4), k * paso, 0.4)
+            _poner(ba, _filtro(r.standard_normal(int(SR * 0.3)), 30, 160) * _decae(0.3, 0.09) + 0.8 * _seno(55, 0.3) * _decae(0.3, 0.1), k * paso, 0.8)
+        else:
+            _poner(ba, _filtro(r.standard_normal(int(SR * 0.12)), 800, 6000) * _decae(0.12, 0.03), k * paso, 0.35)
+    S["procesion_banda"] = _norm(_bucle(_filtro(ba, hi=5000), 120), 0.55)
+    r = np.random.default_rng(6811)                              # la salida de la boda: el arroz que cae como lluvia fina, aplausos y un «¡vivan!»
+    bo = np.zeros(int(SR * 3.0))
+    for _ in range(900):
+        _poner(bo, _filtro(r.standard_normal(int(SR * 0.006)), 3000, 12000) * _decae(0.006, 0.0015, 0.0003), r.uniform(0.0, 2.2), r.uniform(0.05, 0.25))
+    for _ in range(140):
+        _poner(bo, _filtro(r.standard_normal(int(SR * 0.025)), 600, 5000) * _decae(0.025, 0.006), r.uniform(0.2, 2.8), r.uniform(0.2, 0.5))
+    _poner(bo, _voces((523.3, 659.3), 0.6, r, vib=6.0, aire=0.4) * np.linspace(1.0, 0.6, int(SR * 0.6)), 1.3, 0.12)
+    S["boda_arroz"] = _norm(bo, 0.55)
+    r = np.random.default_rng(6812)                              # encender una vela: la cerilla que se rasca, prende y una llama suave
+    ve = np.zeros(int(SR * 1.6))
+    _poner(ve, _filtro(r.standard_normal(int(SR * 0.12)), 1500, 9000) * _decae(0.12, 0.03), 0.0, 0.8)
+    _poner(ve, _filtro(r.standard_normal(int(SR * 0.3)), 300, 3000) * _decae(0.3, 0.08, 0.01), 0.1, 0.9)
+    tv = _t(1.1)
+    _poner(ve, _filtro(r.standard_normal(len(tv)), 80, 700) * (0.5 + 0.5 * np.abs(_filtro(r.standard_normal(len(tv)), hi=6) * 6)) * np.minimum(1.0, (1.1 - tv) / 0.3), 0.35, 0.25)
+    S["vela_encender"] = _norm(ve, 0.45)
+    r = np.random.default_rng(6813)                              # el toque de difuntos: una campana grave, sola y muy despacio
+    di = np.zeros(int(SR * 7.0))
+    for k in range(3):
+        _poner(di, _campana(196.0, 4.0, 1.6), k * 2.2, 1.0)
+    S["toque_difuntos"] = _norm(_eco_nave(di, r, 1.5, 0.3)[: int(SR * 7.5)], 0.6)
+    r = np.random.default_rng(6814)                              # la campanilla del altar: tres sacudidas de una campanilla de mano, aguda y limpia
+    cm = np.zeros(int(SR * 2.0))
+    for k in range(3):
+        for q in range(5):
+            _poner(cm, _campana(2350.0, 0.6, 0.18), k * 0.45 + q * 0.035, 0.5)
+    S["campanilla"] = _norm(_eco_nave(cm, r, 1.6, 0.45)[: int(SR * 2.8)], 0.45)
+    r = np.random.default_rng(6815)                              # los anillos: dos aros de oro que tintinean al tocarse y un acorde pequeño que sube
+    an = np.zeros(int(SR * 1.8))
+    for t0, f in ((0.0, 4100.0), (0.18, 4650.0)):
+        _poner(an, (_seno(f, 0.7) + 0.4 * _seno(f * 2.76, 0.7)) * _decae(0.7, 0.18, 0.001), t0, 0.5)
+    for k, f in enumerate((523.3, 659.3, 784.0)):
+        _poner(an, _nota(f, 0.8, 0.3, (1, 0.3, 0.1)), 0.45 + 0.15 * k, 0.5)
+    S["anillos"] = _norm(_eco_nave(an, r, 1.4, 0.35)[: int(SR * 2.6)], 0.45)
 
 
 def _sonidos_acustica(S):
@@ -1670,7 +1830,7 @@ def _sonidos_acustica(S):
 
 # Sonidos que el juego reproduce en bucle: si los sustituyes, el final debe empalmar con el principio.
 PREFIJOS_BUCLE = ("amb_", "motor_", "lugar_", "loc_")
-BUCLES = {"amb_pabellon", "control_policia", "avion", "tren", "tranvia", "bajo_agua", "rodadura", "alarma", "sirena", "sirena_ambulancia", "fuego", "ganzua", "intermitente", "lluvia", "latido", "multitud", "helicoptero_policia", "guardacostas", "freno_tren", "paso_nivel", "caballos_galope", "viento_caida", "paracaidas_planeo", "propulsor", "lluvia_suelo", "lluvia_charco", "lluvia_cabina", "lluvia_chapa", "musica_local", "charla"}
+BUCLES = {"amb_pabellon", "control_policia", "avion", "tren", "tranvia", "bajo_agua", "rodadura", "alarma", "sirena", "sirena_ambulancia", "fuego", "ganzua", "intermitente", "lluvia", "latido", "multitud", "helicoptero_policia", "guardacostas", "freno_tren", "paso_nivel", "caballos_galope", "viento_caida", "paracaidas_planeo", "propulsor", "lluvia_suelo", "lluvia_charco", "lluvia_cabina", "lluvia_chapa", "musica_local", "charla", "nave_iglesia", "procesion_banda"}
 
 
 def es_bucle(nombre):
