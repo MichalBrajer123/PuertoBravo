@@ -539,7 +539,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         j = self.j.a_dict()
         j["x"], j["y"] = px, py
         j["mapa"] = self.mundo.id
-        if self.mundo.id == "arena":                             # en el pabellón no se queda nadie: la partida te deja en la puerta del gimnasio
+        if self.mundo.tipo == "recinto":                         # en el pabellón o la galería no se queda nadie: la partida te deja en su puerta
             j["mapa"], j["x"], j["y"] = self.vuelta_arena()
         j["guardaespaldas"] = sum(1 for p in self.personas if p.tipo == "aliado" and not p.muerto and not getattr(p, "de_banda", False))
         d = {"version": FORMATO, "jugador": j, "reloj": self.reloj, "dia": self.dia, "momento": time.time(),

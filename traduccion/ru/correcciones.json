@@ -7837,5 +7837,17 @@
   "{profesor} explica la materia del día.": "{profesor} объясняет тему дня.",
   "{profesor} sigue con la explicación. ¿Qué haces?": "{profesor} продолжает объяснять. Что вы делаете?",
   "¡Has aprobado la carrera entera! Te esperan en la universidad para la ceremonia de graduación.": "Вы сдали всю программу! В университете вас ждут на церемонию выпуска.",
-  "¡Te has graduado! {nombre}. {abre}": "Вы выпустились! {nombre}. {abre}"
+  "¡Te has graduado! {nombre}. {abre}": "Вы выпустились! {nombre}. {abre}",
+  "Fondo de la galería": "Дальний конец тира",
+  "Galería del club de tiro": "Тир стрелкового клуба",
+  "La galería cerrada del club de tiro olímpico, con los puestos de tiro y las dianas al fondo. Aquí solo estáis tú y los muñecos de prácticas.": "Закрытый тир Олимпийского стрелкового клуба: стрелковые позиции и мишени в глубине. Здесь только вы и тренировочные манекены.",
+  "Pared norte": "Северная стена",
+  "Pared sur": "Южная стена",
+  "Puesto de tiro": "Стрелковая позиция",
+  "Puestos de tiro": "Стрелковые позиции",
+  "Tu puesto en la galería del club de tiro. Al terminar el tutorial vuelves a la puerta del club.": "Ваша позиция в тире стрелкового клуба. Когда обучение закончится, вы вернётесь к двери клуба.",
+  "Lugar cerrado donde se juegan sus pasos del lugar de inicio": "Закрытое место, где проходят шаги в месте начала",
+  "Para un tutorial: sus pasos en el lugar donde empieza se juegan en este lugar cerrado, como la galería del club de tiro, sin nadie de la calle. Al acabar se vuelve a la puerta. En un servidor se juega a la puerta, como antes.": "Для обучения: шаги в месте, где оно начинается, проходят в этом закрытом месте, как в тире стрелкового клуба, без людей с улицы. В конце вы возвращаетесь к двери. На сервере всё проходит у двери, как раньше.",
+  "Sales de la galería a la puerta del club de tiro.": "Вы выходите из тира к двери стрелкового клуба.",
+  "Pasas a la galería cerrada del club de tiro: aquí no hay nadie de la calle, solo tú y los muñecos de prácticas.": "Вы проходите в закрытый тир стрелкового клуба: здесь никого с улицы, только вы и тренировочные манекены."
 }

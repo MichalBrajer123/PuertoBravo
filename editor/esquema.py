@@ -133,6 +133,7 @@ ESQUEMAS = {
         c("requiere", tr("Misiones que hay que completar antes"), "refs", ref="mision"),
         c("resumen", tr("Resumen para el móvil"), "largo"),
         c("tutorial", tr("Es un tutorial: mientras dura, la policía no acude"), "si_no"),
+        c("recinto", tr("Lugar cerrado donde se juegan sus pasos del lugar de inicio"), "ref", tr("Para un tutorial: sus pasos en el lugar donde empieza se juegan en este lugar cerrado, como la galería del club de tiro, sin nadie de la calle. Al acabar se vuelve a la puerta. En un servidor se juega a la puerta, como antes."), ref="lugar", si=lambda d: bool(d.get("tutorial"))),
         c("explicacion", tr("Es una explicación: no se juega, se lee en el móvil"), "si_no", tr("Con sí, no es una misión que se empiece en un lugar: sale en el móvil, en Misiones, con la palabra Explicación delante, "
           "y al pulsar Intro se leen seguidas las frases de todos sus pasos de diálogo. Los demás pasos no cuentan. Al llegar al final queda hecha y da su recompensa.")),
         c("vehiculo_libre", tr("Se puede hacer con el vehículo del jugador"), "si_no", tr("Solo cuenta si la misión tiene un paso de robar un vehículo. Con no, que es lo normal, la misión exige el suyo: "

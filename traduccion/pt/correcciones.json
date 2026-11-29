@@ -7896,5 +7896,17 @@
  "{profesor} explica la materia del día.": "{profesor} explica a matéria do dia.",
  "{profesor} sigue con la explicación. ¿Qué haces?": "{profesor} continua com a explicação. O que você faz?",
  "¡Has aprobado la carrera entera! Te esperan en la universidad para la ceremonia de graduación.": "Você passou no curso inteiro! Te esperam na universidade para a cerimônia de formatura.",
- "¡Te has graduado! {nombre}. {abre}": "Você se formou! {nombre}. {abre}"
+ "¡Te has graduado! {nombre}. {abre}": "Você se formou! {nombre}. {abre}",
+ "Fondo de la galería": "Fundo da galeria",
+ "Galería del club de tiro": "Galeria do clube de tiro",
+ "La galería cerrada del club de tiro olímpico, con los puestos de tiro y las dianas al fondo. Aquí solo estáis tú y los muñecos de prácticas.": "A galeria fechada do Clube de Tiro Olímpico, com os postos de tiro e os alvos ao fundo. Aqui só estão você e os bonecos de prática.",
+ "Pared norte": "Parede norte",
+ "Pared sur": "Parede sul",
+ "Puesto de tiro": "Posto de tiro",
+ "Puestos de tiro": "Postos de tiro",
+ "Tu puesto en la galería del club de tiro. Al terminar el tutorial vuelves a la puerta del club.": "Seu posto na galeria do clube de tiro. Ao terminar o tutorial você volta para a porta do clube.",
+ "Lugar cerrado donde se juegan sus pasos del lugar de inicio": "Lugar fechado onde se jogam seus passos do lugar de início",
+ "Para un tutorial: sus pasos en el lugar donde empieza se juegan en este lugar cerrado, como la galería del club de tiro, sin nadie de la calle. Al acabar se vuelve a la puerta. En un servidor se juega a la puerta, como antes.": "Para um tutorial: seus passos no lugar onde começa são jogados neste lugar fechado, como a galeria do clube de tiro, sem ninguém da rua. Ao terminar, volta-se para a porta. Num servidor é jogado na porta, como antes.",
+ "Sales de la galería a la puerta del club de tiro.": "Você sai da galeria para a porta do clube de tiro.",
+ "Pasas a la galería cerrada del club de tiro: aquí no hay nadie de la calle, solo tú y los muñecos de prácticas.": "Você entra na galeria fechada do clube de tiro: aqui não há ninguém da rua, só você e os bonecos de prática."
 }

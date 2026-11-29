@@ -44,8 +44,9 @@ def test_el_tutorial_de_combate_se_juega_desde_cualquier_sitio(robot):
     dinero, abatidos = p.j.dinero, p.j.stats["enemigos"]
     _empezar_desde_el_movil(robot)
     assert robot.app.pila[-1] is not p                                            # el diálogo del tutorial
-    assert any("te llevo a Club de tiro" in t for t in robot.app.voz.registro[-6:]), robot.dicho()
-    assert math.hypot(club.x - p.j.x, club.y - p.j.y) < 20                        # ya está en el club, como dice el narrador
+    assert any("galería cerrada del club de tiro" in t for t in robot.app.voz.registro[-6:]), robot.dicho()
+    assert p.mundo.id == "galeria_tiro" and p.mundo.tipo == "recinto"             # dentro del club, como dice el narrador (issue 71)
+    assert not [x for x in p.personas if not x.muerto and x not in p.mision["enemigos"] and x.tipo != "aliado"]
     robot.saltar_dialogos()
     robot.frames(5)
     assert "bate" in p.j.armas and p.j.arma == "bate" and len(p.mision["enemigos"]) == 1
@@ -88,6 +89,7 @@ def test_el_tutorial_de_combate_se_juega_desde_cualquier_sitio(robot):
     robot.saltar_dialogos()
     robot.frames(5)
     assert "tut02" in p.completadas and p.mision is None
+    assert p.mundo.id == club.mapa and math.hypot(club.x - p.j.x, club.y - p.j.y) < 20   # al acabar, a la puerta del club
     assert p.j.estrellas == 0 and p.j.stats["enemigos"] == abatidos               # muñecos: ni policía ni cuentan como enemigos
     assert p.j.dinero == dinero + 50                                              # la recompensa, y nada de botín por el suelo
     assert "abatido" not in " ".join(robot.app.voz.registro[-60:])
@@ -103,7 +105,7 @@ def test_te_lleva_tambien_desde_un_vehiculo_un_interior_u_otra_localidad(robot):
     p._subir(v, False, callar=True)
     assert p.j.veh is v
     p.iniciar_mision(tut)
-    assert p.j.veh is None and math.hypot(club.x - p.j.x, club.y - p.j.y) < 20
+    assert p.j.veh is None and p.mundo.id == "galeria_tiro"
     robot.saltar_dialogos()
     robot.frames(3)
     robot.tecla(pygame.K_q)
@@ -111,17 +113,18 @@ def test_te_lleva_tambien_desde_un_vehiculo_un_interior_u_otra_localidad(robot):
     p.abandonar_mision() if hasattr(p, "abandonar_mision") else p.fallar_mision("prueba")
     robot.saltar_dialogos()
     p.mision = None
+    assert p.mundo.id == club.mapa                                                # abandonarlo te saca a la puerta del club
     # desde otra localidad
     otro = next(m for m in p.mapas.values() if m.id != club.mapa and m.tipo != "mar")
     p.cambiar_mapa(otro.id, *otro.punto_libre(otro.ancho / 2, otro.alto / 2))
     assert p.mundo.id == otro.id
     p.iniciar_mision(tut)
-    assert p.mundo.id == club.mapa and math.hypot(club.x - p.j.x, club.y - p.j.y) < 20
+    assert p.mundo.id == "galeria_tiro"
     robot.saltar_dialogos()
     robot.frames(3)
     robot.tecla(pygame.K_q)
     assert robot.app.voz.registro[-1].startswith("Fijado: Muñeco de prácticas")
-    # si ya estás en la puerta, no te mueve ni lo dice
+    # si ya estás dentro, no te mueve ni lo dice
     p.mision = None
     antes = (p.j.x, p.j.y)
     n = len(robot.app.voz.registro)

@@ -15,7 +15,7 @@ def _empezar(robot, ident):
     p.iniciar_mision(m)
     robot.saltar_dialogos()
     paso = m["pasos"][p.mision["paso"]]
-    ini = p.lugares[paso["lugar"]] if paso.get("lugar") else None
+    ini = p._lugar_paso(paso) if paso.get("lugar") else None              # el de combate, en la galería del club (issue 71)
     if ini is not None:
         if ini.mapa != p.mundo.id:
             p.cambiar_mapa(ini.mapa, ini.x, ini.y)

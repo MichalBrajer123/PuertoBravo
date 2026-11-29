@@ -17,6 +17,7 @@ HABILIDADES = {
 MODELOS_ENCARGO = ["sedan", "deportivo", "todoterreno", "furgoneta", "moto", "descapotable", "pickup", "utilitario", "buggy", "limusina"]
 ARENA = "arena"                  # el pabellón de los combates del gimnasio (data/datos/mapas/arena.json)
 ARENA_RING = "arena_ring"
+SALIDA_RECINTO = {"galeria_tiro": "club_tiro"}   # a qué puerta se sale de cada recinto si no se sabe de dónde venías
 
 LOGROS = [
     ("primera", tr("De vuelta a casa"), tr("Completa tu primera misión."), lambda p: len(p.completadas) >= 1),
@@ -28,7 +29,7 @@ LOGROS = [
     ("empresario", tr("Empresario"), tr("Ten tres negocios."), lambda p: sum(1 for i in p.j.propiedades if p.lug(i) and p.lug(i).tipo == "negocio") >= 3),
     ("viajero", tr("Trotamundos"), tr("Visita todas las localidades."), lambda p: all(any(b["id"] in p.j.barrios_vistos for b in m.barrios) for m in p.mapas.values() if m.tipo != "recinto")),
     ("explorador", tr("Explorador"), tr("Visita cien lugares."), lambda p: len(p.j.visitados) >= 100),
-    ("cartografo", tr("Cartógraf[o|a]"), tr("Visita todos los lugares del juego."), lambda p: len(p.j.visitados) >= sum(1 for l in p.lugares.values() if l.mapa != ARENA)),
+    ("cartografo", tr("Cartógraf[o|a]"), tr("Visita todos los lugares del juego."), lambda p: len(p.j.visitados) >= sum(1 for l in p.lugares.values() if p.mapas[l.mapa].tipo != "recinto")),
     ("coleccionista", tr("Coleccionista"), tr("Encuentra diez objetos de colección."), lambda p: len(p.j.casetes) >= 10),
     ("completista", tr("Lo tengo todo"), tr("Encuentra todos los objetos de colección."), lambda p: len(p.j.casetes) >= p.total_casetes()),
     ("pescador", tr("Lobo de mar"), tr("Pesca veinticinco peces."), lambda p: p.j.stats.get("peces", 0) >= 25),
@@ -450,6 +451,9 @@ class Extras2:
         r = r or getattr(self, "_arena_vuelta", None)
         if r and r.get("mapa") in self.mapas:
             return r["mapa"], float(r["x"]), float(r["y"])
+        if self.mundo.id in SALIDA_RECINTO and SALIDA_RECINTO[self.mundo.id] in self.lugares:
+            l = self.lugares[SALIDA_RECINTO[self.mundo.id]]
+            return l.mapa, l.x, l.y
         l = next((l for l in self.lugares.values() if l.tipo == "gimnasio" and l.mapa == "puerto_bravo"), None) \
             or next((l for l in self.lugares.values() if l.tipo == "gimnasio"), None)
         if l is not None:
@@ -458,8 +462,9 @@ class Extras2:
         return l.mapa, l.x, l.y
 
     def salir_arena(self, m=None):
-        if self.mundo.id != ARENA:
+        if getattr(self.mundo, "tipo", "") != "recinto":        # el pabellón o la galería del club de tiro
             return
+        pabellon = self.mundo.id == ARENA
         if m and m.get("arena"):
             self._arena_vuelta = m["arena"]
         mapa, x, y = self.vuelta_arena()
@@ -470,7 +475,7 @@ class Extras2:
             self.teletransportar(x, y)
         finally:
             self.mision = ms
-        self.decir(tr("Sales del pabellón a la puerta del gimnasio."))
+        self.decir(tr("Sales del pabellón a la puerta del gimnasio.") if pabellon else tr("Sales de la galería a la puerta del club de tiro."))
 
     def empezar_boxeo(self, l):
         self.empezar_combate(l, self.combate_def("boxeo") or {"id": "boxeo", "nombre": tr("Combate de boxeo")})

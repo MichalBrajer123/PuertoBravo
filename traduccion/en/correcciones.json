@@ -7723,5 +7723,17 @@
  "{profesor} explica la materia del día.": "{profesor} explains the day's material.",
  "{profesor} sigue con la explicación. ¿Qué haces?": "{profesor} continues with the explanation. What do you do?",
  "¡Has aprobado la carrera entera! Te esperan en la universidad para la ceremonia de graduación.": "You've passed the entire degree! They're waiting for you at the university for the graduation ceremony.",
- "¡Te has graduado! {nombre}. {abre}": "You've graduated! {nombre}. {abre}"
+ "¡Te has graduado! {nombre}. {abre}": "You've graduated! {nombre}. {abre}",
+ "Fondo de la galería": "Back of the range",
+ "Galería del club de tiro": "Shooting club range",
+ "La galería cerrada del club de tiro olímpico, con los puestos de tiro y las dianas al fondo. Aquí solo estáis tú y los muñecos de prácticas.": "The indoor range of the Olympic shooting club, with the shooting booths and the targets at the back. Only you and the practice dummies are here.",
+ "Pared norte": "North wall",
+ "Pared sur": "South wall",
+ "Puesto de tiro": "Shooting booth",
+ "Puestos de tiro": "Shooting booths",
+ "Tu puesto en la galería del club de tiro. Al terminar el tutorial vuelves a la puerta del club.": "Your booth in the shooting club range. When the tutorial ends you go back to the club's door.",
+ "Lugar cerrado donde se juegan sus pasos del lugar de inicio": "Indoor place where its steps at the starting place are played",
+ "Para un tutorial: sus pasos en el lugar donde empieza se juegan en este lugar cerrado, como la galería del club de tiro, sin nadie de la calle. Al acabar se vuelve a la puerta. En un servidor se juega a la puerta, como antes.": "For a tutorial: its steps at the place where it starts are played in this indoor place, like the shooting club range, with nobody from the street. At the end you go back to the door. On a server it's played at the door, as before.",
+ "Sales de la galería a la puerta del club de tiro.": "You leave the range for the shooting club's door.",
+ "Pasas a la galería cerrada del club de tiro: aquí no hay nadie de la calle, solo tú y los muñecos de prácticas.": "You go into the shooting club's indoor range: nobody from the street is here, just you and the practice dummies."
 }

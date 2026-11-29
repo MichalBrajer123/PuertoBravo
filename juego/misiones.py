@@ -209,7 +209,20 @@ class Misiones:
         paso = next((q for q in m["pasos"] if q["tipo"] not in ("dialogo", "dar", "decision")), None)
         justo = bool(paso and paso["tipo"] == "eliminar" and paso.get("ya"))          # hay que estar en la misma puerta
         if justo:
-            l = self._lugar_paso(paso) or l
+            l = self.lugares.get(paso.get("lugar", "")) or l
+        dentro = self.recinto_tutorial(m)
+        if justo and dentro is not None:                         # el de combate, dentro del club: sin nadie de la calle (issue 71)
+            if self.mundo.id == dentro.mapa:
+                return
+            if self.j.veh:
+                self.salir_vehiculo(forzado=True)
+            self.salir_interior(silencio=True)
+            if l is not None:
+                self._arena_vuelta = {"mapa": l.mapa, "x": l.x, "y": l.y}
+            self.cambiar_mapa(dentro.mapa, dentro.x, dentro.y)
+            self.teletransportar(dentro.x, dentro.y)
+            self.decir(tr("Pasas a la galería cerrada del club de tiro: aquí no hay nadie de la calle, solo tú y los muñecos de prácticas."))
+            return
         if l is None:
             return
         x, y = self.pos()
@@ -225,7 +238,20 @@ class Misiones:
         self.decir(tr('Para este tutorial te llevo a {nombre}, en {describir}.').format(nombre=(l.nombre), describir=(self.mundo.describir(self.j.x, self.j.y))))
 
     def _lugar_paso(self, p):
-        return self.lugares.get(p.get("lugar", ""))
+        l = self.lugares.get(p.get("lugar", ""))
+        m = (self.mision or {}).get("def") or {}
+        dentro = self.recinto_tutorial(m)
+        if dentro is not None and l is not None and l.id == m.get("lugar"):
+            return dentro                                        # sus pasos en el club se juegan en la galería, dentro
+        return l
+
+    def recinto_tutorial(self, m):
+        """El lugar cerrado donde se juega un tutorial («recinto» en sus datos, como la galería del club de tiro), o None:
+        sin él, en un servidor o si un mod lo quita, el tutorial se juega a la puerta, como antes."""
+        r = self.lugares.get((m or {}).get("recinto", "")) if m else None
+        if r is None or getattr(self, "en_servidor", False) or r.mapa not in self.mapas:
+            return None
+        return r
 
     # ------------------------------------------------- explicaciones y prácticas de los tutoriales
     def explicacion(self, m):

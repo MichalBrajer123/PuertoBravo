@@ -7939,5 +7939,17 @@
   "{profesor} explica la materia del día.": "{profesor} giảng nội dung của buổi hôm nay.",
   "{profesor} sigue con la explicación. ¿Qué haces?": "{profesor} tiếp tục giảng bài. Bạn làm gì?",
   "¡Has aprobado la carrera entera! Te esperan en la universidad para la ceremonia de graduación.": "Bạn đã đỗ toàn bộ ngành học! Trường đại học đang chờ bạn đến dự lễ tốt nghiệp.",
-  "¡Te has graduado! {nombre}. {abre}": "Bạn đã tốt nghiệp! {nombre}. {abre}"
+  "¡Te has graduado! {nombre}. {abre}": "Bạn đã tốt nghiệp! {nombre}. {abre}",
+  "Fondo de la galería": "Cuối trường bắn",
+  "Galería del club de tiro": "Trường bắn của câu lạc bộ",
+  "La galería cerrada del club de tiro olímpico, con los puestos de tiro y las dianas al fondo. Aquí solo estáis tú y los muñecos de prácticas.": "Trường bắn trong nhà của Câu lạc bộ bắn súng Olympic, với các ô bắn và bia ở cuối. Ở đây chỉ có bạn và các hình nhân tập luyện.",
+  "Pared norte": "Tường phía bắc",
+  "Pared sur": "Tường phía nam",
+  "Puesto de tiro": "Ô bắn",
+  "Puestos de tiro": "Các ô bắn",
+  "Tu puesto en la galería del club de tiro. Al terminar el tutorial vuelves a la puerta del club.": "Ô bắn của bạn trong trường bắn của câu lạc bộ. Khi hướng dẫn kết thúc, bạn quay lại cửa câu lạc bộ.",
+  "Lugar cerrado donde se juegan sus pasos del lugar de inicio": "Nơi kín nơi diễn ra các bước tại điểm bắt đầu",
+  "Para un tutorial: sus pasos en el lugar donde empieza se juegan en este lugar cerrado, como la galería del club de tiro, sin nadie de la calle. Al acabar se vuelve a la puerta. En un servidor se juega a la puerta, como antes.": "Dành cho hướng dẫn: các bước tại nơi bắt đầu được chơi ở nơi kín này, như trường bắn của câu lạc bộ, không có ai từ ngoài đường. Khi xong, bạn quay lại cửa. Trên máy chủ thì chơi ở cửa, như trước.",
+  "Sales de la galería a la puerta del club de tiro.": "Bạn rời trường bắn ra cửa câu lạc bộ bắn súng.",
+  "Pasas a la galería cerrada del club de tiro: aquí no hay nadie de la calle, solo tú y los muñecos de prácticas.": "Bạn vào trường bắn trong nhà của câu lạc bộ: ở đây không có ai từ ngoài đường, chỉ có bạn và các hình nhân tập luyện."
 }

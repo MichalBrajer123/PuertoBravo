@@ -1552,6 +1552,7 @@
    "capitulo": 0,
    "contacto": "Tutorial",
    "lugar": "club_tiro",
+   "recinto": "galeria_tiro_puesto",
    "requiere": [],
    "tutorial": true,
    "resumen": "Tutorial jugable de combate: fijar un objetivo, golpear, disparar y recargar, contra muñecos que no se defienden. No se puede fallar.",

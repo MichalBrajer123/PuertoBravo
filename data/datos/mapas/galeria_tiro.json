@@ -1,0 +1,23 @@
+{
+  "id": "galeria_tiro",
+  "tipo": "recinto",
+  "nombre": "Galería del club de tiro",
+  "trafico": 0,
+  "peatones": 0,
+  "policia": false,
+  "aparcados": false,
+  "sin_sucesos": true,
+  "transporte": false,
+  "avenidas": ["Puestos de tiro", "Fondo de la galería"],
+  "calles": ["Pared sur", "Pared norte"],
+  "barrios": [
+    {"id": "galeria_tiro", "nombre": "Galería del club de tiro", "i": [0, 0], "j": [0, 0], "ambiente": "amb_pabellon", "vehiculos": [],
+     "descripcion": "La galería cerrada del club de tiro olímpico, con los puestos de tiro y las dianas al fondo. Aquí solo estáis tú y los muñecos de prácticas."}
+  ],
+  "bloques": {"0,0": "plaza"},
+  "lugares": [
+    {"id": "galeria_tiro_puesto", "nombre": "Puesto de tiro", "tipo": "galeria", "sonido": "lugar_generico", "bloque": [0, 0], "xy": [36, 36],
+     "desc": "Tu puesto en la galería del club de tiro. Al terminar el tutorial vuelves a la puerta del club."}
+  ],
+  "casetes": []
+}

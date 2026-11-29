@@ -8145,5 +8145,17 @@
   "{profesor} explica la materia del día.": "{profesor} tłumaczy dzisiejszy materiał.",
   "{profesor} sigue con la explicación. ¿Qué haces?": "{profesor} tłumaczy dalej. Co robisz?",
   "¡Has aprobado la carrera entera! Te esperan en la universidad para la ceremonia de graduación.": "Zdał[eś|aś] cały kierunek! Czekają na ciebie na uniwersytecie na uroczystości wręczenia dyplomów.",
-  "¡Te has graduado! {nombre}. {abre}": "Ukończył[eś|aś] studia! {nombre}. {abre}"
+  "¡Te has graduado! {nombre}. {abre}": "Ukończył[eś|aś] studia! {nombre}. {abre}",
+  "Fondo de la galería": "Koniec strzelnicy",
+  "Galería del club de tiro": "Strzelnica klubu strzeleckiego",
+  "La galería cerrada del club de tiro olímpico, con los puestos de tiro y las dianas al fondo. Aquí solo estáis tú y los muñecos de prácticas.": "Kryta strzelnica Klubu strzelectwa olimpijskiego, ze stanowiskami strzeleckimi i tarczami w głębi. Jesteś tu tylko ty i manekiny treningowe.",
+  "Pared norte": "Ściana północna",
+  "Pared sur": "Ściana południowa",
+  "Puesto de tiro": "Stanowisko strzeleckie",
+  "Puestos de tiro": "Stanowiska strzeleckie",
+  "Tu puesto en la galería del club de tiro. Al terminar el tutorial vuelves a la puerta del club.": "Twoje stanowisko na strzelnicy klubu. Po samouczku wracasz pod drzwi klubu.",
+  "Lugar cerrado donde se juegan sus pasos del lugar de inicio": "Zamknięte miejsce, w którym rozgrywa się kroki z miejsca startu",
+  "Para un tutorial: sus pasos en el lugar donde empieza se juegan en este lugar cerrado, como la galería del club de tiro, sin nadie de la calle. Al acabar se vuelve a la puerta. En un servidor se juega a la puerta, como antes.": "Dla samouczka: jego kroki w miejscu, w którym się zaczyna, rozgrywa się w tym zamkniętym miejscu, jak na strzelnicy klubu, bez nikogo z ulicy. Na koniec wraca się pod drzwi. Na serwerze rozgrywa się pod drzwiami, jak dawniej.",
+  "Sales de la galería a la puerta del club de tiro.": "Wychodzisz ze strzelnicy pod drzwi klubu strzeleckiego.",
+  "Pasas a la galería cerrada del club de tiro: aquí no hay nadie de la calle, solo tú y los muñecos de prácticas.": "Wchodzisz na krytą strzelnicę klubu strzeleckiego: nie ma tu nikogo z ulicy, tylko ty i manekiny treningowe."
 }

@@ -28332,6 +28332,9 @@
 "Fondeadero de la Roca del Diablo": [
 "data/datos/mapas/mar.json"
 ],
+"Fondo de la galería": [
+"data/datos/mapas/galeria_tiro.json"
+],
 "Forma de cobro de todos tus negocios: {cobro_txt}": [
 "juego/menus_juego.py"
 ],
@@ -29203,6 +29206,10 @@
 ],
 "Galería de tiro: {precio} euros la tanda": [
 "juego/menus_juego.py"
+],
+"Galería del club de tiro": [
+"data/datos/mapas/galeria_tiro.json",
+"data/datos/mapas/galeria_tiro.json"
 ],
 "Gallardo": [
 "data/datos/gente.json"
@@ -34943,6 +34950,9 @@
 ],
 "La galerna": [
 "data/datos/estadio_universidad.json"
+],
+"La galería cerrada del club de tiro olímpico, con los puestos de tiro y las dianas al fondo. Aquí solo estáis tú y los muñecos de prácticas.": [
+"data/datos/mapas/galeria_tiro.json"
 ],
 "La ganancia por hora que un jugador no usa no se pierde: se le guarda hasta este número de horas, también mientras está fuera, para que una buena racha quepa entera. Con 1, nunca tiene más margen que el de una hora.": [
 "servidor/opciones.py"
@@ -40816,6 +40826,9 @@
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema_vehiculos.py"
+],
+"Lugar cerrado donde se juegan sus pasos del lugar de inicio": [
+"editor/esquema.py"
 ],
 "Lugar con un contacto": [
 "juego/catalogo_sonidos.py"
@@ -48668,6 +48681,9 @@
 "Para un taller de Marsella que los vende de segunda mano.": [
 "data/datos/vida.json"
 ],
+"Para un tutorial: sus pasos en el lugar donde empieza se juegan en este lugar cerrado, como la galería del club de tiro, sin nadie de la calle. Al acabar se vuelve a la puerta. En un servidor se juega a la puerta, como antes.": [
+"editor/esquema.py"
+],
 "Para una gala o una cena de las que no se olvidan.": [
 "data/datos/vida.json"
 ],
@@ -48980,6 +48996,12 @@
 "Pareces buena persona. Con eso me basta.": [
 "juego/respuestas_datos2.py"
 ],
+"Pared norte": [
+"data/datos/mapas/galeria_tiro.json"
+],
+"Pared sur": [
+"data/datos/mapas/galeria_tiro.json"
+],
 "Pared.": [
 "juego/partida.py"
 ],
@@ -49186,6 +49208,9 @@
 ],
 "Pasas": [
 "juego/ocio_poquer.py"
+],
+"Pasas a la galería cerrada del club de tiro: aquí no hay nadie de la calle, solo tú y los muñecos de prácticas.": [
+"juego/misiones.py"
 ],
 "Pasas al pabellón de los combates: aquí no hay nadie de la calle, solo tu rival y los tuyos.": [
 "juego/extras2.py"
@@ -52369,11 +52394,17 @@
 "juego/ferrocarril.py",
 "data/datos/ferrocarril.json"
 ],
+"Puesto de tiro": [
+"data/datos/mapas/galeria_tiro.json"
+],
 "Puesto {v}: {nombre}. {int} turnos por periodo, {int2} euros de nómina": [
 "juego/menus_honrado.py"
 ],
 "Puestos de fruta, embutidos y encurtidos bajo una cubierta de hierro.": [
 "data/datos/ciudad.json"
+],
+"Puestos de tiro": [
+"data/datos/mapas/galeria_tiro.json"
 ],
 "Puestos, del primero al más alto": [
 "editor/esquema_honrado.py"
@@ -55753,6 +55784,9 @@
 ],
 "Sales de la cobertura.": [
 "juego/partida.py"
+],
+"Sales de la galería a la puerta del club de tiro.": [
+"juego/extras2.py"
 ],
 "Sales de la guarida esperando un golpe por la espalda que no llega. Todavía.": [
 "data/datos/misiones_honrada.json"
@@ -64155,6 +64189,9 @@
 ],
 "Tu primera ronda de cobros en San Lucero. Hay que dejar claro quién manda ahora.": [
 "data/datos/misiones_extra2.json"
+],
+"Tu puesto en la galería del club de tiro. Al terminar el tutorial vuelves a la puerta del club.": [
+"data/datos/mapas/galeria_tiro.json"
 ],
 "Tu puesto tiene responsabilidad. {texto}": [
 "juego/honrado.py"
