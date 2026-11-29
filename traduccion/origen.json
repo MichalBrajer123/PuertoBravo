@@ -12501,6 +12501,9 @@
 "Con no, los jugadores no pueden herirse, atracarse ni robarse entre sí.": [
 "servidor/opciones.py"
 ],
+"Con no, que es lo de serie, en Vida social sale todo el mundo y quien no te atrae es una amistad, para tomar algo o salir. Con sí, solo sale quien te atrae según Me atraen: a quien no, ni se le ve, ni te llama ni te invita, aunque ya os conocierais. Tu pareja y quien vive contigo salen siempre. A quien no te interese también lo puedes quitar de tu móvil, sea quien sea.": [
+"juego/menus_juego.py"
+],
 "Con no, que es lo de siempre, los barrios se conquistan y se defienden desde el móvil, en Territorios. Con sí, cada barrio de las ciudades es de una banda y los suyos andan por sus calles. Un barrio se conquista yendo allí: al tumbar a dos de los suyos, o plantándoles cara desde el móvil cuando ya estás dentro, la banda viene a por ti en tres oleadas. Tu propia banda acude a ayudarte. No hay que salir del barrio hasta acabar. Y cuando ataquen un barrio tuyo, lo defiendes entrando en él. En un servidor en línea no cuenta: allí los barrios son de las bandas de los jugadores.": [
 "juego/menus_juego.py"
 ],
@@ -12570,7 +12573,7 @@
 "Con quién juegas. Elige abajo a alguien del local, a un amigo que te haya dado su número o a quien va contigo.": [
 "juego/ocio.py"
 ],
-"Con quién puedes coquetear, y quién sale en Vida social: a quien no te atrae ni se le ve, ni te llama ni te invita. Tu pareja y quien vive contigo salen siempre.": [
+"Con quién puedes coquetear. A quien no te atrae se le trata como amistad: podéis quedar, tomar algo o salir, pero sin coqueteo.": [
 "juego/menus_juego.py"
 ],
 "Con qué tiempo": [
@@ -21778,6 +21781,9 @@
 ],
 "En San Lucero, la ciudad universitaria, doña Remedios tiene un problema con una banda.": [
 "data/datos/misiones_extra.json"
+],
+"En Vida social, solo quien me atrae": [
+"juego/menus_juego.py"
 ],
 "En Villaseca nadie olvida quién dijo qué aquella tarde.": [
 "data/datos/misiones_extra2.json"

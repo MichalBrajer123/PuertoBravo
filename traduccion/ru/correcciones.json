@@ -5534,7 +5534,6 @@
   "Arranca contigo dentro": "Трогается с вами в машине",
   "Coches con los que puede venir": "Машины, на которых может приехать",
   "Con más, te escribe que os veis allí.": "Если больше, пишет, что увидитесь на месте.",
-  "Con quién puedes coquetear, y quién sale en Vida social: a quien no te atrae ni se le ve, ni te llama ni te invita. Tu pareja y quien vive contigo salen siempre.": "С кем можно флиртовать и кто есть в Социальной жизни: того, кто вас не привлекает, не видно, он не звонит и не приглашает. Ваш партнёр и тот, кто живёт с вами, видны всегда.",
   "Déjalo en general: solo se usa el primero. En un servidor en línea no hay quedadas, así que tampoco esto.": "Оставьте general: используется только первый. На онлайн-сервере встреч нет, поэтому и этого нет.",
   "Estrellas de búsqueda con las que todavía viene": "Звёзд розыска, при которых всё ещё приезжает",
   "Intro cambia entre sí y no. Con sí, un rato antes de la hora te escribe que sale, llega por la calle, toca el claxon y te subes con la F: te lleva al sitio de la cita y aparca. Si en ese momento no puede, te lo dice y os veis allí.": "Enter переключает да и нет. Если да, незадолго до времени вам пишут, что выезжают, подъезжают по улице, сигналят, и вы садитесь клавишей F: вас отвозят на место встречи и паркуются. Если в этот момент не получается, вам скажут, и вы встретитесь на месте.",
@@ -6024,5 +6023,8 @@
   "Tu {nombre} está lleno: {v}.": "Ваш {nombre} полон: {v}.",
   "El espray de defensa es para defenderte, no para atracar a nadie.": "Баллончик для самообороны — чтобы защищаться, а не чтобы кого-то грабить.",
   "Cadencia: una pulverización cada {v} segundos.": "Темп: одно распыление каждые {v} секунды.",
-  "Daño: ninguno, es un espray de defensa. A quien le da en la cara le deja tosiendo, sin ver y sin poder atacar unos {n} segundos.": "Урон: нет, это баллончик для самообороны. Тот, кому попало в лицо, кашляет, ничего не видит и не может нападать около {n} секунд."
+  "Daño: ninguno, es un espray de defensa. A quien le da en la cara le deja tosiendo, sin ver y sin poder atacar unos {n} segundos.": "Урон: нет, это баллончик для самообороны. Тот, кому попало в лицо, кашляет, ничего не видит и не может нападать около {n} секунд.",
+  "Con no, que es lo de serie, en Vida social sale todo el mundo y quien no te atrae es una amistad, para tomar algo o salir. Con sí, solo sale quien te atrae según Me atraen: a quien no, ni se le ve, ni te llama ni te invita, aunque ya os conocierais. Tu pareja y quien vive contigo salen siempre. A quien no te interese también lo puedes quitar de tu móvil, sea quien sea.": "Если «нет» (по умолчанию), в «Социальной жизни» видны все, а те, кто вас не привлекает, — друзья: с ними можно выпить или куда-нибудь сходить. Если «да», видны только те, кто вас привлекает по настройке «Меня привлекают»: остальных не видно, они не звонят и не приглашают, даже если вы уже знакомы. Ваша пара и тот, кто живёт с вами, видны всегда. Любого, кто вам неинтересен, можно также убрать из телефона.",
+  "Con quién puedes coquetear. A quien no te atrae se le trata como amistad: podéis quedar, tomar algo o salir, pero sin coqueteo.": "С кем можно флиртовать. Те, кто вас не привлекает, остаются друзьями: можно встретиться, выпить или куда-нибудь сходить, но без флирта.",
+  "En Vida social, solo quien me atrae": "В «Социальной жизни» только те, кто меня привлекает"
 }

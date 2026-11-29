@@ -5595,7 +5595,6 @@
  "Arranca contigo dentro": "Arranca com você dentro",
  "Coches con los que puede venir": "Carros com que pode vir",
  "Con más, te escribe que os veis allí.": "Com mais, te escreve que vocês se veem lá.",
- "Con quién puedes coquetear, y quién sale en Vida social: a quien no te atrae ni se le ve, ni te llama ni te invita. Tu pareja y quien vive contigo salen siempre.": "Com quem você pode flertar, e quem aparece na Vida social: quem não te atrai não aparece, não te liga nem te convida. Seu par e quem mora com você aparecem sempre.",
  "Déjalo en general: solo se usa el primero. En un servidor en línea no hay quedadas, así que tampoco esto.": "Deixe como geral: apenas o primeiro é usado. Num servidor online não há encontros, então isto também não.",
  "Estrellas de búsqueda con las que todavía viene": "Estrelas de procurado com as quais ainda vem",
  "Intro cambia entre sí y no. Con sí, un rato antes de la hora te escribe que sale, llega por la calle, toca el claxon y te subes con la F: te lleva al sitio de la cita y aparca. Si en ese momento no puede, te lo dice y os veis allí.": "Enter alterna entre sim e não. Com sim, um pouco antes da hora te escreve que está saindo, chega pela rua, buzina e você entra com a F: te leva ao lugar do encontro e estaciona. Se nesse momento não puder, te avisa e vocês se veem lá.",
@@ -6083,5 +6082,8 @@
  "Tu {nombre} está lleno: {v}.": "O seu {nombre} está cheio: {v}.",
  "El espray de defensa es para defenderte, no para atracar a nadie.": "O spray de defesa é para se defender, não para assaltar ninguém.",
  "Cadencia: una pulverización cada {v} segundos.": "Cadência: uma borrifada a cada {v} segundos.",
- "Daño: ninguno, es un espray de defensa. A quien le da en la cara le deja tosiendo, sin ver y sin poder atacar unos {n} segundos.": "Dano: nenhum, é um spray de defesa. Quem é atingido no rosto fica tossindo, sem enxergar e sem poder atacar por uns {n} segundos."
+ "Daño: ninguno, es un espray de defensa. A quien le da en la cara le deja tosiendo, sin ver y sin poder atacar unos {n} segundos.": "Dano: nenhum, é um spray de defesa. Quem é atingido no rosto fica tossindo, sem enxergar e sem poder atacar por uns {n} segundos.",
+ "Con no, que es lo de serie, en Vida social sale todo el mundo y quien no te atrae es una amistad, para tomar algo o salir. Con sí, solo sale quien te atrae según Me atraen: a quien no, ni se le ve, ni te llama ni te invita, aunque ya os conocierais. Tu pareja y quien vive contigo salen siempre. A quien no te interese también lo puedes quitar de tu móvil, sea quien sea.": "Com não, que é o padrão, todo mundo aparece na Vida social e quem não te atrai é uma amizade, para tomar algo ou sair. Com sim, só aparece quem te atrai segundo Estou atraído por: quem não, nem aparece, nem te liga nem te convida, mesmo que vocês já se conhecessem. Seu par e quem mora com você aparecem sempre. Quem não te interessar também pode ser removido do seu celular, seja quem for.",
+ "Con quién puedes coquetear. A quien no te atrae se le trata como amistad: podéis quedar, tomar algo o salir, pero sin coqueteo.": "Com quem você pode flertar. Quem não te atrai é tratado como amizade: vocês podem se encontrar, tomar algo ou sair, mas sem flerte.",
+ "En Vida social, solo quien me atrae": "Na Vida social, só quem me atrai"
 }
