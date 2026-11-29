@@ -298,6 +298,55 @@ def sitios_de(act):
     return list(act.get("lugares") or _SITIOS.get(act["id"], []))
 
 
+def plan_disponible(p, act):
+    """¿Se puede proponer este plan? Ir al fútbol (estadio.py) solo con la opción «El estadio y el Atlético Bravo»."""
+    from . import estadio
+    return not estadio.es_plan(act) or estadio.activo(p)
+
+
+def planes(p):
+    """Los planes de los datos (adultos.json, actividades) que se pueden proponer ahora."""
+    return [a for a in p.dato_adulto("actividades") if plan_disponible(p, a)]
+
+
+def precio_plan(p, act):
+    """Lo que cuesta el plan para los dos. Ir al fútbol, las dos entradas de la categoría en que juega el Atlético."""
+    from . import estadio
+    if estadio.es_plan(act) and estadio.activo(p):
+        return 0 if p.en_servidor else int(p.est_liga()["precio"]) * 2
+    return int(act.get("precio", 0) or 0)
+
+
+def _trabaja(p, pers, m):
+    """¿Está trabajando esta persona en ese minuto absoluto? Solo con los horarios de la gente."""
+    if pers is None or modo(p) == "apagado":
+        return False
+    desde, hasta, libre = horario_persona(p, pers)
+    return (m // 1440 - 1) % 7 != libre and _en_franja(m % 1440, desde, hasta)
+
+
+def huecos_plan(p, pers, act):
+    """Las horas a las que se puede quedar para este plan: [(texto, minuto absoluto)]. Para ir al fútbol, solo antes de
+    un partido del Atlético en casa, en los próximos días, en la puerta del estadio un rato antes del pitido."""
+    from . import estadio
+    if not estadio.es_plan(act):
+        return huecos(p, pers)
+    from .iglesias import hora_dicha
+    E = estadio.AJ
+    t = ahora(p)
+    lista = []
+    for k, a, b, m in p.est_casa_proximos(t):
+        cita = m - E.entero("cita_antes")
+        if cita <= t + 15 or m // 1440 > p.dia + E.entero("plan_dias"):
+            continue
+        if _trabaja(p, pers, cita):
+            continue
+        cuando = p.est_cuando(k)
+        lista.append((tr("{cuando}, {partido}: quedáis a las {hora} en la puerta").format(
+            cuando=cuando[:1].upper() + cuando[1:], partido=p.est_partido_txt(k, a, b), hora=hora_dicha(cita % 1440)), cita))
+    return lista
+
+
 def sirve(lugar, act):
     """¿Se hace este plan en este lugar? Por su tipo (cine, bar...) o porque el plan nombra ese lugar concreto (un museo)."""
     tipos = sitios_de(act)
@@ -351,6 +400,11 @@ def iniciar_cita(p, pers, act, lugar=None, al_confirmar=None):
     vivir_cita. Con ella, primero eliges qué hacer y luego cómo pagáis; lo que pasa se aplica al pagar.
     Un plan que es un juego del tiempo libre (su campo «ocio», como los bolos, 1.8.0) se juega primero, contra quien
     tienes la cita, y después la cita sigue como siempre."""
+    from . import estadio
+    if estadio.es_plan(act) and estadio.activo(p):              # ir al fútbol: el partido de casa juntos (menus_estadio.py)
+        from . import menus_estadio
+        if menus_estadio.cita(p, pers, act, lugar, al_confirmar):
+            return True
     if lugar is not None:                                        # en un museo, la cita es la visita juntos (museos.py)
         from . import museos
         if museos.es_museo(p, lugar):
@@ -402,7 +456,7 @@ def iniciar_cita(p, pers, act, lugar=None, al_confirmar=None):
         return f
 
     ops = [Opcion(accion, pasar_a_la_cuenta(escena), ayuda=tr("Después decides cómo pagáis. Hasta entonces, con Escape te vas sin gastar nada y el plan sigue en pie."))]
-    gustos = [a["nombre"] for a in p.dato_adulto("actividades") if a["id"] in pers.get("gustos", ()) and a["id"] != act["id"]]
+    gustos = [a["nombre"] for a in planes(p) if a["id"] in pers.get("gustos", ()) and a["id"] != act["id"]]
     if gustos:
         respuesta = AJ.frase("frases_cita_otro_dia", n=nombre, plan=random.choice(gustos).lower())
         ops.append(Opcion(tr("Preguntar qué le gustaría hacer otro día"), pasar_a_la_cuenta(respuesta),
@@ -413,9 +467,10 @@ def iniciar_cita(p, pers, act, lugar=None, al_confirmar=None):
     return True
 
 
-def vivir_cita(p, pers, act, lugar=None, cobrar=True, al_confirmar=None, solo_despedida=False):
+def vivir_cita(p, pers, act, lugar=None, cobrar=True, al_confirmar=None, solo_despedida=False, previo=None):
     """El plan pasa de verdad: se paga, pasa el tiempo, os acerca y se cuenta en escenas. False si no se pudo pagar.
-    `al_confirmar`, si lo hay, se llama justo después de pagar, antes de que pase nada (las citas interactivas)."""
+    `al_confirmar`, si lo hay, se llama justo después de pagar, antes de que pase nada (las citas interactivas).
+    `previo`, lo que se dice antes, en el mismo diálogo (cómo acabó el partido, si la cita era ir al fútbol)."""
     from .menus import Dialogo
     pid = pers["id"]
     r = p.relacion(pid)
@@ -437,7 +492,8 @@ def vivir_cita(p, pers, act, lugar=None, cobrar=True, al_confirmar=None, solo_de
     p.pasar_horas(act["horas"])
     p.cambiar_animo(8 if gusta else 3)
     p.son("cita", cat="interfaz")
-    lineas = [(tr("Narrador"), tr('{nombre} con {nombre2}').format(nombre=(act['nombre']), nombre2=(pers['nombre'])) + (tr(', en {nombre}').format(nombre=(lugar.nombre)) if lugar is not None else "") + ".")]
+    lineas = [(tr("Narrador"), x) for x in (previo or []) if x]
+    lineas += [(tr("Narrador"), tr('{nombre} con {nombre2}').format(nombre=(act['nombre']), nombre2=(pers['nombre'])) + (tr(', en {nombre}').format(nombre=(lugar.nombre)) if lugar is not None else "") + ".")]
     if frase_ropa:
         lineas.append((tr("Narrador"), frase_ropa))
     p.app.abrir(Dialogo(p.app, lineas + escenas(p, pers, act, gusta, solo_despedida)))
@@ -477,11 +533,8 @@ def huecos(p, pers=None):
         if m in vistos:
             continue
         vistos.add(m)
-        if pers is not None and modo(p) != "apagado":
-            desde, hasta, libre = horario_persona(p, pers)
-            d = (m // 1440 - 1) % 7
-            if d != libre and _en_franja(m % 1440, desde, hasta):
-                continue                                         # a esa hora está trabajando
+        if _trabaja(p, pers, m):
+            continue                                             # a esa hora está trabajando
         if txt == tr("Dentro de una hora"):
             txt = tr('Dentro de un rato, a las {_hora}').format(_hora=(_hora(m)))
         lista.append((txt, m))
@@ -500,7 +553,8 @@ def invitacion_valida(p, r):
     if plan is None:
         return None
     if (not isinstance(plan, dict) or not isinstance(plan.get("min"), (int, float)) or plan["min"] <= ahora(p)
-            or r.get("estado") == "ex" or not plan.get("act") or p.lug(plan.get("lugar")) is None):
+            or r.get("estado") == "ex" or not plan.get("act") or p.lug(plan.get("lugar")) is None
+            or not any(a["id"] == plan["act"] for a in planes(p))):     # un plan que ya no se puede hacer (el fútbol, con su opción apagada)
         r.pop("invitacion", None)
         return None
     return plan
@@ -539,12 +593,22 @@ def invitacion_diaria(p, rng=random):
         base = p.lug(pers.get("lugar")) if pers else None
         if base is None:
             continue
-        planes = [a for a in p.dato_adulto("actividades") if a["id"] in pers.get("gustos", ())]
+        suyos = [a for a in planes(p) if a["id"] in pers.get("gustos", ())]
         libres = [m for _, m in huecos(p, pers) if primero <= m <= ultimo]
-        if not planes or not libres:
+        if not suyos or not libres:
             continue
-        otros = [a for a in planes if a["id"] != r.get("ultimo_plan_propuesto")] or planes
+        otros = [a for a in suyos if a["id"] != r.get("ultimo_plan_propuesto")] or suyos
         act = rng.choice(otros)
+        from . import estadio
+        if estadio.es_plan(act):                                 # el fútbol, solo a la hora de un partido en casa (estadio.py)
+            futbol = [m for _, m in huecos_plan(p, pers, act) if primero <= m <= ultimo]
+            if futbol:
+                libres = futbol
+            else:
+                resto = [a for a in suyos if not estadio.es_plan(a)]
+                if not resto:
+                    continue
+                act = rng.choice(resto)
         sitio = sitio_para(p, act, base)
         if sitio is None:
             continue
@@ -655,6 +719,9 @@ def atender_invitacion(p, pers, llamada=False):
     else:
         titulo = tr("Invitación de {n}").format(n=pers["nombre"])
     titulo += " " + detalle
+    propone = _propone_futbol(p, plan)
+    if propone:
+        titulo += " " + propone
 
     def contestar(si):
         def f():
@@ -669,6 +736,18 @@ def atender_invitacion(p, pers, llamada=False):
                                 Opcion(tr("Colgar") if llamada else tr("Volver"), lambda: p.app.cerrar(menu),
                                        ayuda=tr("Sin contestar: la invitación sigue en pie hasta la hora del plan, en el móvil y en Vida social."))])
     p.app.abrir(menu)
+
+
+def _propone_futbol(p, plan):
+    """Lo que dice quien te invita al fútbol, con el rival de ese partido (estadio.py); vacío si el plan es otro."""
+    from . import estadio
+    act = next((a for a in planes(p) if a["id"] == plan.get("act")), None)
+    if act is None or not estadio.es_plan(act):
+        return ""
+    partido = next((x for x in p.est_casa_proximos(plan["min"]) if x[3] - plan["min"] <= estadio.AJ.entero("cita_antes") + 60), None)
+    if partido is None:
+        return ""
+    return estadio.AJ.frase("frases_cita_propone", rival=p.est_rival(partido[1], partido[2]))
 
 
 def responder_invitacion(p, pers, aceptar):
@@ -697,7 +776,7 @@ def quedar(p, con, nombre, lugar, minuto, act_id=None):
     p.son("movil", cat="interfaz", vol=0.6)
     from . import recogida                                       # si puede pasar a buscarte en su coche, se dice (recogida.py)
     extra = recogida.ofrecer_txt(p, quedadas(p)[-1])
-    p.decir(tr('Quedáis {v} a las {_hora} en {nombre}. Media hora antes te lo recuerdo. Ve con tiempo: si no apareces, se lo tomará mal.').format(v=(tr('hoy') if minuto // 1440 == p.dia else tr('mañana')), _hora=(_hora(minuto)), nombre=(lugar.nombre)) + (" " + extra if extra else ""), True)
+    p.decir(tr('Quedáis {v} a las {_hora} en {nombre}. Media hora antes te lo recuerdo. Ve con tiempo: si no apareces, se lo tomará mal.').format(v=(tr('hoy') if minuto // 1440 == p.dia else tr('mañana') if minuto // 1440 == p.dia + 1 else tr('el {dia}').format(dia=p.fecha_txt(minuto // 1440))), _hora=(_hora(minuto)), nombre=(lugar.nombre)) + (" " + extra if extra else ""), True)
 
 
 def actualizar(p, dt):
@@ -860,7 +939,12 @@ def menu_quedar(p, pers, al_terminar=None):
     def hora(act):
         def abrir():
             sitio = sitio_para(p, act, base)
-            lista = huecos(p, pers)
+            lista = huecos_plan(p, pers, act)
+            from . import estadio
+            if not lista and estadio.es_plan(act):                # sin partido en casa a la vista: se dice cuándo es el próximo
+                app.son("error")
+                app.decir(p.est_sin_partido_txt(), True)
+                return
 
             def fijar(m):
                 def f():
@@ -879,11 +963,19 @@ def menu_quedar(p, pers, al_terminar=None):
             app.abrir(mh)
         return abrir
     mm = Menu(app, tr('Quedar con {nombre}: ¿para qué?').format(nombre=(pers['nombre'])),
-              [Opcion(f"{a['nombre']}" + (tr(': {precio} euros').format(precio=(a['precio'])) if a.get("precio") else ""), hora(a),
-                      ayuda=tr("Después eliges la hora. Es en un sitio que sirve para este plan, cerca de donde suele estar, y se paga allí, cuando lo vivís. Si es de los planes que le gustan, os acerca más."))
-               for a in p.dato_adulto("actividades")] + [Opcion(tr("Volver"), lambda: app.cerrar(mm))],
+              [Opcion(f"{a['nombre']}" + (tr(': {precio} euros').format(precio=precio_plan(p, a)) if precio_plan(p, a) else ""), hora(a),
+                      ayuda=ayuda_plan(p, a))
+               for a in planes(p)] + [Opcion(tr("Volver"), lambda: app.cerrar(mm))],
               intro=tr("El plan se vive allí: id a la hora. Si no apareces, se lo tomará mal"))
     app.abrir(mm)
+
+
+def ayuda_plan(p, act):
+    """La ayuda de F1 de un plan al quedar."""
+    from . import estadio
+    if estadio.es_plan(act):
+        return tr("Solo a la hora de un partido del Atlético Bravo en casa: quedáis en la puerta del Estadio Municipal un rato antes y veis el partido juntos, desde la grada. Las dos entradas se pagan allí. Cuenta como una cita.")
+    return tr("Después eliges la hora. Es en un sitio que sirve para este plan, cerca de donde suele estar, y se paga allí, cuando lo vivís. Si es de los planes que le gustan, os acerca más.")
 
 
 def menu_quedar_conocido(p, c):

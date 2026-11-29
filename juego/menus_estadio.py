@@ -30,8 +30,9 @@ def _cronologia(p, k, a, b):
     return sorted(ev, key=lambda e: (e[0], e[1] != "gol")), rng
 
 
-def partido(p, l, k, a, b, compania=None, radio=False):
-    """Un partido del Atlético Bravo, por partes y con su sonido. compania: [{"tipo", "nombre", "pid" o "ficha"}]."""
+def partido(p, l, k, a, b, compania=None, radio=False, cita=None):
+    """Un partido del Atlético Bravo, por partes y con su sonido. compania: [{"tipo", "nombre", "pid" o "ficha"}].
+    cita: (persona, plan) si es el plan de Vida social de ir al fútbol: al acabar cuenta como una cita (encuentros.vivir_cita)."""
     compania = compania or []
     eq = p.est_equipos()
     local, visitante = eq[a]["nombre"], eq[b]["nombre"]
@@ -81,6 +82,11 @@ def partido(p, l, k, a, b, compania=None, radio=False):
         if compania and not radio:
             partes.insert(0, AJ.frase("frases_comp_final", n=n_comp))
         c.final = " ".join(x for x in partes if x)
+        if cita is not None:                                     # el plan de ir al fútbol: cuenta como una cita, con lo que pasa al final
+            from . import encuentros
+            pers, act = cita
+            texto, c.final = c.final, None
+            encuentros.vivir_cita(p, pers, dict(act, precio=0, horas=0), l, cobrar=False, solo_despedida=True, previo=[texto])
 
     def antes():
         p.pasar_horas(AJ("partido_horas") * max(0.1, c.hechos / max(1, c.total)))
@@ -105,6 +111,8 @@ def partido(p, l, k, a, b, compania=None, radio=False):
                 (tr("Aplaudir a los jugadores"), tr("Un aplauso para el equipo."), lambda: c.decir(tr("Aplaudes con los demás mientras los jugadores saludan."))),
                 (tr("Seguir sentad[o|a] en tu asiento"), tr("Cada uno vive el fútbol a su manera."), lambda: c.decir(tr("Te quedas sentad[o|a], mirando el césped.")))])
         c.paso(AJ("seg_medio"), tr("la salida de los equipos"), salida)
+        if cita is not None:
+            c.paso(AJ("seg_corto"), tr("en la grada con {n}").format(n=n_comp), lambda: c.decir(AJ.frase("frases_cita_grada", n=n_comp)))
     c.paso(AJ("seg_corto"), tr("el pitido inicial"), lambda: (c.son("silbato_arbitro", vol=0.8), c.decir(AJ.frase("frases_inicio", arbitro=arbitro))))
 
     def evento(minuto, tipo, lado):
@@ -240,6 +248,51 @@ def entrar_al_partido(p, l, k, a, b, previo=None):
     m = Menu(app, tr("Taquilla: {partido}. ¿Con quién vas?").format(partido=p.est_partido_txt(k, a, b)), ops)
     app.abrir(m)
     return m
+
+
+def cita(p, pers, act, lugar=None, al_confirmar=None):
+    """El plan de Vida social de ir al fútbol (adultos.json, actividades: futbol) al llegar al estadio con la cita en curso
+    (encuentros.iniciar_cita): te espera en la puerta y, al entrar, el partido de casa se vive juntos y cuenta como una cita.
+    False si no es el estadio o la opción está apagada; si hoy no hay partido en casa, lo dice y no pasa nada."""
+    if not E.activo(p):
+        return False
+    if lugar is None:                                            # una cita desde el móvil, sin ir en persona: en el estadio
+        lugar = next((p.lug(x) for x in E.lugares() if p.lug(x) is not None), None)
+    if not E.es_estadio(p, lugar):
+        return False
+    app = p.app
+    p.est_resolver()
+    hoy = p.est_cita_partido()
+    if hoy is None:
+        app.son("error")
+        app.decir(p.est_sin_partido_txt(), True)
+        return True
+    k, a, b = hoy
+    from .iglesias import hora_dicha
+    precio = 0 if p.en_servidor else int(p.est_liga()["precio"]) * 2
+    nombre = pers["nombre"]
+
+    def entrar():
+        if precio and not p.pagar(precio):
+            return
+        app.cerrar(m)
+        if al_confirmar:
+            al_confirmar()
+        p.j.stats["entradas_futbol"] = p.j.stats.get("entradas_futbol", 0) + 2
+        espera = p.est_minuto() - p.reloj
+        if espera > 0:
+            p.son("pasan_horas", cat="interfaz")
+            p.pasar_horas(espera / 60.0)
+        partido(p, lugar, k, a, b, [{"tipo": "pareja", "nombre": nombre, "pid": pers["id"]}], cita=(pers, act))
+    texto = (tr("Entrar juntos: dos entradas, {euros}").format(euros=euros(precio)) if precio else tr("Entrar juntos al partido"))
+    ayuda = tr("Veis el partido juntos desde la grada: los goles, el descanso y la vuelta. Al acabar cuenta como una cita y os acerca. Si os vais antes, no cuenta.")
+    if p.en_servidor:
+        ayuda += " " + tr("En un servidor en línea la entrada es gratis.")
+    m = Menu(app, AJ.frase("frases_cita_puerta", n=nombre, partido=p.est_partido_txt(k, a, b), hora=hora_dicha(p.est_minuto())),
+             [Opcion(texto, entrar, callado=True, ayuda=ayuda),
+              Opcion(tr("Ahora no"), lambda: app.cerrar(m), ayuda=tr("Os vais sin entrar y sin gastar nada. Como Escape."))])
+    app.abrir(m)
+    return True
 
 
 def menu_lugar(p, l):

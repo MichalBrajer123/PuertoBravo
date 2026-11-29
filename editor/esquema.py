@@ -343,7 +343,9 @@ ESQUEMAS = {
         c("horas", tr("Horas que dura"), "decimal", req=True, defecto=2),
         c("lugares", tr("Tipos de sitio donde se hace"), "textos",
           tr("Un tipo de lugar por línea, por ejemplo cine, o bar, taberna y club. Una cita en persona se viene contigo y el plan pasa al llegar a un sitio de esos; "
-          "al quedar, el juego elige uno cerca de donde suele estar esa persona. Vacío, un paseo: se hace caminando, sin sitio fijo.")),
+          "al quedar, el juego elige uno cerca de donde suele estar esa persona. Vacío, un paseo: se hace caminando, sin sitio fijo. "
+          "También vale el identificador de un lugar concreto, como museo o estadio: un plan en el estadio es ir al fútbol, que solo se queda "
+          "a la hora de un partido del Atlético Bravo en casa y se vive en la grada.")),
         c("cita_accion", tr("Cita interactiva: qué se elige hacer"), "texto", tr("Con la opción de las citas interactivas, lo que eliges al llegar, por ejemplo Salir a la pista. Vacío, lo de serie.")),
         c("cita_escenas", tr("Cita interactiva: lo que pasa"), "textos", tr("Una por línea, con {n}, su nombre; se cuenta una al azar. Vacío, lo de serie."))]},
     "regalo": {"titulo": tr("Regalo"), "resumen": lambda d: tr('{get}: {get2} euros').format(get=(d.get('nombre', '?')), get2=(d.get('precio', 0))), "campos": [
