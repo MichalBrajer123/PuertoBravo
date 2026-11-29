@@ -486,7 +486,8 @@ def vida_social(p, directo=None):
                 ocultas += 1
                 continue
             r = j.relaciones.get(pers["id"])
-            if r is None and not te_atrae(p, pers):              # a quien no conoces y no te atrae no se te ofrece como relación
+            from . import encuentros
+            if not encuentros.sale_en_vida_social(p, pers["id"]):      # con Me atraen, solo quien te atrae; tu pareja y quien vive contigo, siempre
                 continue
             if r is None:
                 if aqui is not None and aqui.id == pers["lugar"]:

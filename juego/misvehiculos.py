@@ -752,6 +752,13 @@ class MisVehiculos:
 
     def _chofer_dice(self, cual, despues=""):
         c = self.chofer
+        propias = c.get("frases") if c else None
+        if propias is not None:                                  # tu pareja que pasa a buscarte (recogida.py): sus frases, ya con su nombre
+            lista = propias.get(cual) or []
+            partes = ([random.choice(lista)] if lista else []) + ([despues] if despues else [])
+            if partes:
+                self.decir(" ".join(partes))
+            return
         self.decir(f"{c['nombre']}: {random.choice(LISTAS[cual])}" + (" " + despues if despues else ""))
 
     def chofer_modelos(self):
@@ -805,6 +812,10 @@ class MisVehiculos:
             c["t"] = 6.0
             if c["intentos"] >= 5:
                 self.chofer = None
+                if c.get("pareja"):                              # tu pareja no ha cobrado nada: os veis allí
+                    from .recogida import AJ as AJ_RECOGIDA
+                    self.decir(AJ_RECOGIDA.frase("frases_no_puede", n=c["nombre"]))
+                    return
                 self.j.dinero += self.precio("chofer", 80)
                 self.decir(tr("Tu chófer no encuentra cómo llegar hasta aquí. Te devuelven el dinero."))
             return
@@ -818,7 +829,9 @@ class MisVehiculos:
         else:
             if ficha is not None:
                 self.decir(tr('{nombre} no ha encontrado ese vehículo en el garaje: viene con uno de la banda.').format(nombre=(c['nombre'])))
-            v = self.crear_vehiculo(c["modelo"], pos[0], pos[1], pos[2], None, tr('{_modelo_nombre} de {v}').format(_modelo_nombre=(_modelo_nombre(self, c['modelo'])), v=(self.j.banda_nombre or tr('tu banda'))), "banda")
+            dueno = c.get("dueno") or self.j.banda_nombre or tr('tu banda')       # el de tu pareja, si es quien viene (recogida.py)
+            v = self.crear_vehiculo(c["modelo"], pos[0], pos[1], pos[2], None, tr('{_modelo_nombre} de {v}').format(_modelo_nombre=(_modelo_nombre(self, c['modelo'])), v=dueno),
+                                    "pareja" if c.get("pareja") else "banda")
             v.propio = True
         v.ia, v.ocupado, v.vel, v.con_chofer = "chofer", True, 9.0, True
         c.update(estado="viene", veh=v, t_limite=self.t + 75.0)
@@ -865,11 +878,17 @@ class MisVehiculos:
             c["estado"] = "contigo"
             c["sin_destino"] = 0.0
             c["tenia_gps"] = None
+            if c.get("pareja"):                                  # tu pareja te lleva sola al sitio de la cita
+                from . import recogida
+                recogida.al_subir(self)
             return True
         return False
 
     def chofer_texto_subir(self, v):
         c = self.chofer
+        if c.get("pareja"):
+            l = self.lug(c.get("lugar"))
+            return tr('Subes al coche de {nombre}, de pasajero: te lleva a {lugar}. Con F te bajas.').format(nombre=c["nombre"], lugar=self.nombre_lugar(l) if l else "")
         return (tr('Subes a {nombre} de pasajero: conduce {nombre2}. Marca un destino con la L y te lleva. Con Q fijas y con Control disparas. Con F te bajas, y te espera. Para despedirlo, el móvil, en Servicios.').format(nombre=(v.nombre), nombre2=(c['nombre'])))
 
     def chofer_tecla(self, k):
@@ -888,7 +907,7 @@ class MisVehiculos:
         if c["estado"] == "espera":
             c["t"] -= dt
             if c["t"] <= 0:
-                if not self.j.banda:
+                if not self.j.banda and not c.get("pareja"):          # tu pareja no es de la banda
                     self.chofer = None
                     self.decir(tr("Ya no queda nadie en tu banda para venir a recogerte."))
                 else:
@@ -936,7 +955,8 @@ class MisVehiculos:
             return False
         self.chofer = None
         v = c.get("veh")
-        frase = f"{c['nombre']}: {random.choice(LISTAS['chofer_frases_adios'])} "
+        propias = (c.get("frases") or {}).get("chofer_frases_adios")
+        frase = (random.choice(propias) + " ") if propias else f"{c['nombre']}: {random.choice(LISTAS['chofer_frases_adios'])} "
         if c["estado"] == "espera" or v is None or v.muerto:
             if not callar:
                 self.decir(frase + tr("Se da la vuelta antes de llegar."), True)

@@ -2104,7 +2104,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         if self.acompanante:
             from . import sistemas
             sistemas.paso_acompanante(self, dt)
-        if self.j.quedadas:
+        if self.j.quedadas or (getattr(self, "chofer", None) or {}).get("pareja"):      # con tu pareja de camino, aunque ya no haya quedada
             from . import encuentros
             encuentros.actualizar(self, dt)
         self.actualizar_capo(dt)                                 # de noche, alguien puede intentar atracarte (capo.py)                      # avisos, llegadas y plantones de lo que has quedado

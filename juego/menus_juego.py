@@ -1133,7 +1133,7 @@ def opciones(app):
         seccion(tr("Contenido para adultos"), [
             Opcion(lambda: tr('Contenido para mayores de 18 años: {v}').format(v=(tr('activado') if cfg['adultos'] else tr('desactivado'))), ajuste=adultos,
                    ayuda=tr("Añade relaciones sentimentales y sexuales, ligar con cualquiera, aventuras, compañía de pago, drogas y trapicheo, contado de forma sensual pero sin escenas explícitas. Todo tiene consecuencias en el ánimo, la salud, la reputación y las relaciones. Desactivado, nada de eso aparece en el juego.")),
-            lista("atraccion", tr("Me atraen"), tr("Con quién puedes coquetear.")),
+            lista("atraccion", tr("Me atraen"), tr("Con quién puedes coquetear, y quién sale en Vida social: a quien no te atrae ni se le ve, ni te llama ni te invita. Tu pareja y quien vive contigo salen siempre.")),
             lista("mi_genero", tr("Soy"), tr("Sirve para saber a quién le puedes gustar. Si prefieres no decirlo, le puedes gustar a cualquiera.")),
             si_no("noche_por_pasos", tr("La noche con alguien, paso a paso"),
                   tr("Con sí, cuando pasas la noche con alguien decides tú qué haces en cada momento y la otra persona responde. Fijarte en lo que quiere, y parar si te lo pide, es lo que hace que salga bien. "

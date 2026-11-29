@@ -3822,6 +3822,9 @@
 "Afinidad que hace falta para que te invite": [
 "editor/esquema.py"
 ],
+"Afinidad que hace falta, si no es tu pareja": [
+"editor/esquema.py"
+],
 "Afinidad que pierdes si no": [
 "editor/esquema.py"
 ],
@@ -4309,6 +4312,9 @@
 ],
 "Al probarlas, a veces le encantan y otras pide parar.": [
 "editor/esquema_noches.py"
+],
+"Al quedar, que puede pasar a buscarte": [
+"editor/esquema.py"
 ],
 "Al quedaros a solas, {n} se detiene a escucharte. «Ahora tenemos tiempo. ¿Qué te apetece?»": [
 "data/datos/escenas_privadas.json"
@@ -5247,6 +5253,9 @@
 "Aparca un coche robado en la puerta y mételo aquí: no te cuesta nada, se vende más barato, y al venderlo pueden descubrir que era robado.": [
 "juego/locales.py"
 ],
+"Aparca y bajáis juntos": [
+"editor/esquema.py"
+],
 "Aparcado delante y sin apagar el motor. Cuando salgáis, arranco.": [
 "juego/golpes.py",
 "data/datos/vida.json"
@@ -5828,6 +5837,9 @@
 ],
 "Arranca antes: el nitro empuja cuando ya vas rodando.": [
 "juego/tuneo.py"
+],
+"Arranca contigo dentro": [
+"editor/esquema.py"
 ],
 "Arranca la actividad con los que han aceptado y vuelves al juego. Hace falta que haya aceptado al menos uno.": [
 "juego/menus_enlinea.py",
@@ -10918,6 +10930,9 @@
 "Coches apilados de tres en tres.": [
 "juego/sistemas.py"
 ],
+"Coches con los que puede venir": [
+"editor/esquema.py"
+],
 "Coches de segunda mano y los buggies de la playa.": [
 "data/mods/costa_dorada.json"
 ],
@@ -12336,6 +12351,9 @@
 "Con más nivel pican antes y el pescado vale más.": [
 "juego/menus_vida.py"
 ],
+"Con más, te escribe que os veis allí.": [
+"editor/esquema.py"
+],
 "Con nivel {n}: {multa} euros de multa, {horas} horas de calabozo y te quedas sin tus armas de fuego": [
 "juego/calle.py"
 ],
@@ -12420,7 +12438,7 @@
 "Con quién juegas. Elige abajo a alguien del local, a un amigo que te haya dado su número o a quien va contigo.": [
 "juego/ocio.py"
 ],
-"Con quién puedes coquetear.": [
+"Con quién puedes coquetear, y quién sale en Vida social: a quien no te atrae ni se le ve, ni te llama ni te invita. Tu pareja y quien vive contigo salen siempre.": [
 "juego/menus_juego.py"
 ],
 "Con qué tiempo": [
@@ -17433,6 +17451,9 @@
 "editor/esquema_tren.py",
 "editor/esquema_vehiculos.py",
 "editor/esquema_vuelo.py"
+],
+"Déjalo en general: solo se usa el primero. En un servidor en línea no hay quedadas, así que tampoco esto.": [
+"editor/esquema.py"
 ],
 "Déjalo en general: solo se usa el primero. Nada de esto cuenta en un servidor en línea.": [
 "editor/esquema.py",
@@ -24624,6 +24645,9 @@
 "Estrategia, personal y finanzas. Lo más alto que se estudia en la comarca.": [
 "data/datos/vida.json"
 ],
+"Estrellas de búsqueda con las que todavía viene": [
+"editor/esquema.py"
+],
 "Estrenar el juguete": [
 "data/datos/noches.json"
 ],
@@ -26087,6 +26111,18 @@
 "juego/catalogo_sonidos.py"
 ],
 "Frases": [
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema.py",
@@ -29836,6 +29872,7 @@
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema.py",
+"editor/esquema.py",
 "editor/esquema_acustica.py",
 "editor/esquema_golpes.py",
 "editor/esquema_golpes.py",
@@ -30254,6 +30291,9 @@
 ],
 "Intro cambia entre sí y no. Con no, esta clase de componentes no sale en la lista ni te avisa al arrancar.": [
 "juego/menus_componentes.py"
+],
+"Intro cambia entre sí y no. Con sí, un rato antes de la hora te escribe que sale, llega por la calle, toca el claxon y te subes con la F: te lleva al sitio de la cita y aparca. Si en ese momento no puede, te lo dice y os veis allí.": [
+"juego/recogida.py"
 ],
 "Intro cambia. Aterrizar en el campo te deja en tierra, en el helipuerto o en la pista. Entrar volando bajo te deja en el aire sobre la localidad, para posarte donde quieras: es lo que conviene si llevas un aparato que no debe ver nadie.": [
 "juego/vuelo_pantalla.py"
@@ -33589,6 +33629,9 @@
 "Le dices que mejor otro día": [
 "editor/esquema.py"
 ],
+"Le dices que no": [
+"editor/esquema.py"
+],
 "Le dices que no os queda. ": [
 "juego/dependiente.py"
 ],
@@ -33600,6 +33643,9 @@
 ],
 "Le dices que sin problema. {n} se relaja y te coge la mano. Esta noche será otra cosa.": [
 "data/datos/noches.json"
+],
+"Le dices que sí": [
+"editor/esquema.py"
 ],
 "Le dices que te gustaría quedar algún día. Puede salir bien o mal, según la confianza, tu ánimo y lo que busque la otra persona. Un no es un no.": [
 "juego/menus_charla.py"
@@ -34240,6 +34286,9 @@
 "Llega uno armado con pistola, te sigue y pelea a tu lado. Además cobra {precio} euros cada medianoche. Puedes llevar dos como mucho.": [
 "juego/menus_extra.py"
 ],
+"Llega y toca el claxon": [
+"editor/esquema.py"
+],
 "Llega {nombre}: agentes con casco y fusil, en un vehículo que aguanta mucho. {situar}.": [
 "juego/persecucion.py",
 "data/datos/vida.json"
@@ -34348,6 +34397,9 @@
 ],
 "Llegas {p} de {n}.": [
 "juego/ocio_juegos.py"
+],
+"Llegáis antes de la hora": [
+"editor/esquema.py"
 ],
 "Llegáis juntos a casa.": [
 "juego/sistemas.py"
@@ -39020,6 +39072,9 @@
 "juego/bolsa.py",
 "data/datos/vida.json"
 ],
+"Minutos antes de la cita en que sale a buscarte": [
+"editor/esquema.py"
+],
 "Minutos antes de una quedada en que se avisa": [
 "editor/esquema.py"
 ],
@@ -41551,6 +41606,9 @@
 ],
 "No presto. Así no pierdo ni el dinero ni los amigos.": [
 "juego/respuestas_datos1.py"
+],
+"No puede pasar a buscarte": [
+"editor/esquema.py"
 ],
 "No puedes aterrizar aquí: debajo hay un edificio. Busca una calle o un espacio abierto; la tecla C te dice sobre qué estás.": [
 "juego/conduccion.py",
@@ -50741,6 +50799,9 @@
 "editor/esquema_policia.py",
 "editor/esquema_policia.py"
 ],
+"Sale {get} minutos antes de la cita": [
+"editor/esquema.py"
+],
 "Salen los caballos": [
 "editor/esquema_ocio.py"
 ],
@@ -51426,6 +51487,9 @@
 "juego/convivencia.py"
 ],
 "Se cumplen en orden.": [
+"editor/esquema.py"
+],
+"Se da la vuelta": [
 "editor/esquema.py"
 ],
 "Se da la vuelta antes de llegar.": [
@@ -52292,6 +52356,9 @@
 ],
 "Segundos que tarda en abrirse o cogerse": [
 "editor/esquema_golpes.py"
+],
+"Segundos que tarda en aparecer por la calle, como poco": [
+"editor/esquema.py"
 ],
 "Segundos que tarda en llegar": [
 "editor/esquema.py"
@@ -54231,6 +54298,9 @@
 "Subes a {n}": [
 "juego/ocio_poquer.py"
 ],
+"Subes al coche de {nombre}, de pasajero: te lleva a {lugar}. Con F te bajas.": [
+"juego/misvehiculos.py"
+],
 "Subes al taxi": [
 "juego/pantallas.py"
 ],
@@ -55354,8 +55424,14 @@
 "Te escondes y te encuentran": [
 "editor/esquema_locales.py"
 ],
+"Te escribe que sale": [
+"editor/esquema.py"
+],
 "Te espera": [
 "juego/menus_lugares.py"
+],
+"Te espera en el coche": [
+"editor/esquema.py"
 ],
 "Te esperan en el campo": [
 "editor/esquema_vuelo.py"
@@ -55669,6 +55745,10 @@
 ],
 "Te llega el rumor un día antes, con el barrio.": [
 "juego/reconquista.py"
+],
+"Te llega un mensaje de {n}: «Voy para allá. En {cuanto} estoy contigo.»": [
+"juego/recogida.py",
+"data/datos/vida.json"
 ],
 "Te lleva a la caja con la cesta como está. Allí pagas, o devuelves algo si no te llega.": [
 "juego/compra.py"
@@ -58399,6 +58479,13 @@
 "Tu papel. Dentro, o abres tú la caja, o cubres a quien la abre y te ocupas de lo que venga. En la huida, o conduces tú, o vas de pasajero y disparas con la Q y Control.": [
 "juego/golpes.py"
 ],
+"Tu pareja pasa a buscarte en su coche": [
+"editor/esquema.py",
+"editor/esquema.py"
+],
+"Tu pareja siempre puede pasar a buscarte.": [
+"editor/esquema.py"
+],
 "Tu pareja te cuenta al oído lo que le gustaría probar, o te propone algo para esta noche.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -61053,6 +61140,9 @@
 "editor/esquema.py",
 "editor/esquema.py"
 ],
+"Una por línea, con {n} y {cuanto}, lo que tarda.": [
+"editor/esquema.py"
+],
 "Una por línea, con {n} y {d}, los días que le quedan.": [
 "editor/esquema.py"
 ],
@@ -61126,12 +61216,27 @@
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py"
+],
+"Una por línea, con {n}. Al anular la quedada o si se pasa la hora.": [
 "editor/esquema.py"
 ],
 "Una por línea, con {n}. Detrás se dice el plan.": [
 "editor/esquema.py"
 ],
 "Una por línea, con {n}. Escríbelas de forma que valgan para un hombre y para una mujer.": [
+"editor/esquema.py"
+],
+"Una por línea, con {n}. Estás en otra localidad, en una misión, en el mar o con la policía detrás.": [
 "editor/esquema.py"
 ],
 "Una por línea, con {n}. Se cumple dándole al menos lo que diga «Lo menos que cuenta si te pidió dinero».": [
@@ -61607,6 +61712,9 @@
 ],
 "Uno al azar al firmar. Si empieza por exigente, evalúa más duro; por paciente, más blando.": [
 "editor/esquema_honrado.py"
+],
+"Uno al azar de estos: su propio coche, nunca uno robado.": [
+"editor/esquema.py"
 ],
 "Uno de ellos se revuelve contra ti: «¡Tú no te metas!».": [
 "juego/agente.py",
@@ -63954,6 +64062,7 @@
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema.py",
+"editor/esquema.py",
 "editor/esquema_golpes.py",
 "editor/esquema_golpes.py",
 "editor/esquema_golpes.py",
@@ -64592,6 +64701,9 @@
 ],
 "Ya vas detrás de {alias}. Termina con eso, o deja el encargo en el tablón.": [
 "juego/recompensas.py"
+],
+"Ya vas en coche": [
+"editor/esquema.py"
 ],
 "Ya ves.": [
 "juego/respuestas.py",
@@ -66113,7 +66225,8 @@
 "juego/imperio.py"
 ],
 "cosa de un minuto": [
-"juego/misvehiculos.py"
+"juego/misvehiculos.py",
+"juego/recogida.py"
 ],
 "crea un código de invitación de un solo uso; con un número detrás, crea varios": [
 "servidor/nucleo.py"
@@ -69063,7 +69176,8 @@
 "juego/partida.py"
 ],
 "menos de un minuto": [
-"juego/misvehiculos.py"
+"juego/misvehiculos.py",
+"juego/recogida.py"
 ],
 "mensaje ": [
 "panel_servidor/ventana.py"
@@ -74348,6 +74462,10 @@
 "{n} apaga la lámpara y te guía por la mano hasta que os acomodáis. En la oscuridad te llega una frase dicha con una sonrisa. «Menudo día para acabar tan bien.»": [
 "data/datos/escenas_privadas.json"
 ],
+"{n} aparca y bajáis juntos.": [
+"juego/recogida.py",
+"data/datos/vida.json"
+],
 "{n} aparece con prisa: «Me ha pillado cerca. Vamos a ello».": [
 "data/datos/ocio.json"
 ],
@@ -74359,6 +74477,10 @@
 "data/datos/vida.json"
 ],
 "{n} armas nuevas salen del taller esta noche. Ya hay {total} en la caja fuerte.": [
+"data/datos/vida.json"
+],
+"{n} arranca: «Allá vamos.»": [
+"juego/recogida.py",
 "data/datos/vida.json"
 ],
 "{n} arruga la nariz: «Mejor después de una ducha, ¿vale?»": [
@@ -74438,6 +74560,10 @@
 ],
 "{n} deja de moverse un momento. «¿Podemos parar? No me está gustando.»": [
 "data/datos/noches.json"
+],
+"{n} deja el coche aparcado y bajáis los dos.": [
+"juego/recogida.py",
+"data/datos/vida.json"
 ],
 "{n} deja la mano abierta junto a la tuya. «¿Te quedas conmigo esta noche?»": [
 "data/datos/escenas_privadas.json"
@@ -74697,11 +74823,21 @@
 "{n} oye a alguien en la calle jurar que solo va a tocar el claxon una vez más. Los dos contáis seis. «Hombre de palabra.» Es lo primero que dice en varios minutos y te ríes tan fuerte que tienes que apoyarte en su brazo. No lo retira. Cuando pasa el coche, descubres que el silencio con esta persona tiene sitio para ti dentro.": [
 "data/datos/relatos_privados.json"
 ],
+"{n} para a tu lado y baja la ventanilla: «¿Nos vamos?»": [
+"juego/recogida.py",
+"data/datos/vida.json"
+],
 "{n} paradas": [
 "juego/ferrocarril.py"
 ],
 "{n} parte una chocolatina con toda la concentración del mundo y te da a elegir mitad. Los dos cogéis la pequeña a la vez. Después de tres intentos os la coméis a medias y queda la grande intacta. «Puerto Bravo debería mandarnos a negociar el presupuesto.» Te limpia una miga de la manga y deja la mano allí un instante.": [
 "data/datos/relatos_privados.json"
+],
+"{n} pasa a buscarte en su coche: no": [
+"juego/recogida.py"
+],
+"{n} pasa a buscarte en su coche: sí": [
+"juego/recogida.py"
 ],
 "{n} pasa por las propuestas. ": [
 "juego/menus.py"
@@ -74723,6 +74859,10 @@
 "{n} pone agua a hervir y te pregunta si hoy prefieres compañía o conversación.": [
 "data/datos/escenas_privadas.json"
 ],
+"{n} pone música bajita y arranca.": [
+"juego/recogida.py",
+"data/datos/vida.json"
+],
 "{n} pone rumbo a {nombre}, lejos de aquí. Con la L eliges tú otro destino.": [
 "juego/golpes.py"
 ],
@@ -74740,6 +74880,10 @@
 ],
 "{n} prueba un poco: «Oye, pues te ha quedado muy bien».": [
 "juego/compra.py",
+"data/datos/vida.json"
+],
+"{n} puede pasar a buscarte en su coche: díselo en Vida social, Tus quedadas.": [
+"juego/recogida.py",
 "data/datos/vida.json"
 ],
 "{n} puntos menos de resistencia": [
@@ -75004,12 +75148,32 @@
 "juego/convivencia.py",
 "data/datos/vida.json"
 ],
+"{n} te escribe: «Ahora no puedo pasar a buscarte. Nos vemos allí.»": [
+"juego/recogida.py",
+"data/datos/vida.json"
+],
+"{n} te escribe: «Salgo ya a buscarte en mi coche. Tardo {cuanto}.»": [
+"juego/recogida.py",
+"data/datos/vida.json"
+],
 "{n} te escribe: «Te he estado esperando en {lugar}. Ya me voy.» No le ha sentado nada bien.": [
 "juego/encuentros.py",
 "data/datos/vida.json"
 ],
+"{n} te escribe: «Vale, me doy la vuelta.»": [
+"juego/recogida.py",
+"data/datos/vida.json"
+],
+"{n} te escribe: «Veo que ya vas en coche. Nos vemos allí.»": [
+"juego/recogida.py",
+"data/datos/vida.json"
+],
 "{n} te escucha sin interrumpir. Al final te coge la mano: «No me lo vuelvas a hacer.»": [
 "juego/encuentros.py",
+"data/datos/vida.json"
+],
+"{n} te espera en el coche, con el motor en marcha.": [
+"juego/recogida.py",
 "data/datos/vida.json"
 ],
 "{n} te esperaba con un discurso preparado. Al verte, se salta el discurso y te pregunta qué quieres.": [
@@ -75120,6 +75284,10 @@
 ],
 "{n} tiene una lista de canciones preparadas para esta noche, pero la primera en sonar es una lección de italiano. Una voz muy segura os dice cómo declarar un equipaje extraviado. Antes de que {n} pueda quitarla, repites la frase con una pronunciación espantosa. Cuando llega la música de verdad, la mano que buscaba el botón está descansando en la tuya.": [
 "data/datos/relatos_privados.json"
+],
+"{n} toca el claxon: «Ya estoy aquí. Sube.»": [
+"juego/recogida.py",
+"data/datos/vida.json"
 ],
 "{n} trae dos mandarinas y se apuesta algo a que puede pelar una de un tirón.": [
 "data/datos/escenas_privadas.json"
@@ -75345,6 +75513,10 @@
 ],
 "{n}: {v} kilómetros por hora, {l} metros": [
 "editor/esquema_tren.py"
+],
+"{n}: «Ya hemos llegado. Esperamos aquí a que sea la hora.»": [
+"juego/recogida.py",
+"data/datos/vida.json"
 ],
 "{n}: «¿Has visto {cosa}? Gracias otra vez». Lo dice de corazón.": [
 "juego/convivencia.py",
@@ -77004,6 +77176,10 @@
 "«Hay noches en las que no quiero decidir nada. Que me digas tú qué hacer, y yo solo me deje llevar.»": [
 "data/datos/noches.json"
 ],
+"«Hecho: voy a por ti», te dice {n}.": [
+"juego/recogida.py",
+"data/datos/vida.json"
+],
 "«Hijo, ¿me ayudas? Quería {cosas}, pero no encuentro nada».": [
 "data/datos/vida.json"
 ],
@@ -77143,6 +77319,10 @@
 "juego/noches.py",
 "data/datos/noches.json"
 ],
+"«Paso a buscarte, entonces», te dice {n}. Te escribirá cuando salga.": [
+"juego/recogida.py",
+"data/datos/vida.json"
+],
 "«Ponme {cosas}, anda».": [
 "data/datos/vida.json"
 ],
@@ -77264,6 +77444,10 @@
 ],
 "«Un día te voy a poner una silla en medio del salón, te voy a sentar, y no vas a poder tocar hasta que yo lo diga.»": [
 "data/datos/noches.json"
+],
+"«Vale, nos vemos allí», te dice {n}.": [
+"juego/recogida.py",
+"data/datos/vida.json"
 ],
 "«Vaya servicio», murmura al salir.": [
 "data/datos/vida.json"

@@ -515,7 +515,7 @@ def invitacion_diaria(p, rng=random):
     cand.sort(key=lambda par: _dia_invitacion(par[1]))         # a quien hace más que no te invita, antes
     for pid, r in cand:
         if (pid in p.j.ocultos_social or r.get("estado") == "ex" or dias_de_planton(p, r) or p.hielo_ex(r)
-                or r.get("afinidad", 0) < AJ.entero("invitacion_afinidad")):
+                or r.get("afinidad", 0) < AJ.entero("invitacion_afinidad") or not sale_en_vida_social(p, pid)):
             continue
         try:
             dias = p.dia - int(r.get("ultimo", p.dia))
@@ -542,6 +542,16 @@ def invitacion_diaria(p, rng=random):
     return None
 
 
+def sale_en_vida_social(p, pid):
+    """¿Sale esta persona en tu Vida social? Con la opción Me atraen, solo quien te atrae: a quien no, ni se le ve ni te
+    llama ni te invita, aunque ya os conocierais (lo pidieron en el foro). Tu pareja y quien vive contigo, siempre."""
+    if pid in (p.j.pareja, getattr(p.j, "convive", "")):
+        return True
+    pers = p.persona_social(pid)
+    g = (pers or {}).get("genero")
+    return g not in ("h", "m") or p.me_atrae(g)
+
+
 def _dia_invitacion(r):
     """El día de la última invitación de esta persona; una partida de antes de la 1.7.7 no lo tiene: hace mucho."""
     try:
@@ -555,7 +565,7 @@ def llamada_social(p):
     if p.en_servidor or not p.vida_sentimental():
         return None
     for pid, r in p.j.relaciones.items():
-        if pid in p.j.ocultos_social:
+        if pid in p.j.ocultos_social or not sale_en_vida_social(p, pid):
             continue
         plan = invitacion_valida(p, r)
         if plan is None:
@@ -672,7 +682,9 @@ def quedar(p, con, nombre, lugar, minuto, act_id=None):
     quedadas(p)[:] = [q for q in quedadas(p) if q["con"] != con]
     quedadas(p).append({"con": con, "nombre": nombre, "lugar": lugar.id, "min": int(minuto), "act": act_id, "estado": "pendiente", "avisado": False})
     p.son("movil", cat="interfaz", vol=0.6)
-    p.decir(tr('Quedáis {v} a las {_hora} en {nombre}. Media hora antes te lo recuerdo. Ve con tiempo: si no apareces, se lo tomará mal.').format(v=(tr('hoy') if minuto // 1440 == p.dia else tr('mañana')), _hora=(_hora(minuto)), nombre=(lugar.nombre)), True)
+    from . import recogida                                       # si puede pasar a buscarte en su coche, se dice (recogida.py)
+    extra = recogida.ofrecer_txt(p, quedadas(p)[-1])
+    p.decir(tr('Quedáis {v} a las {_hora} en {nombre}. Media hora antes te lo recuerdo. Ve con tiempo: si no apareces, se lo tomará mal.').format(v=(tr('hoy') if minuto // 1440 == p.dia else tr('mañana')), _hora=(_hora(minuto)), nombre=(lugar.nombre)) + (" " + extra if extra else ""), True)
 
 
 def actualizar(p, dt):
@@ -682,6 +694,8 @@ def actualizar(p, dt):
         return
     p._t_quedadas = 1.0
     lista = quedadas(p)
+    from . import recogida
+    recogida.actualizar(p)                                       # tu pareja sale a buscarte a su hora, o se da la vuelta
     if not lista:
         return
     t = ahora(p)
@@ -698,6 +712,7 @@ def actualizar(p, dt):
         if q.get("estado") == "pendiente" and aqui is not None and aqui.id == l.id and q["min"] - AJ.entero("espera_minutos") <= t <= q["min"] + AJ.entero("espera_minutos"):
             q["estado"] = "juntos"
             lista.remove(q)
+            recogida.al_llegar(p, q)                             # si te ha traído, aparca y bajáis juntos
             _encuentro(p, q, l)
             continue
         if q.get("estado") == "pendiente" and t > q["min"] + AJ.entero("espera_minutos"):
@@ -909,6 +924,10 @@ def menu_quedadas(p):
             dia = "hoy" if q["min"] // 1440 == p.dia else "mañana" if q["min"] // 1440 == p.dia + 1 else tr('el día {v}').format(v=(q['min'] // 1440))
             lista.append(Opcion(tr('Con {nombre}, {dia} a las {_hora}, en {nombre_lugar}. Intro lo marca en el GPS').format(nombre=(q['nombre']), dia=(dia), _hora=(_hora(q['min'])), nombre_lugar=(p.nombre_lugar(l))), gps,
                                 ayuda=tr("Vuelves al juego con el GPS apuntando al sitio. Llega a tiempo: si no apareces, se lo toma mal.")))
+            from . import recogida
+            o = recogida.opcion(p, q, lambda: m)                         # que pase a buscarte en su coche, o no
+            if o is not None:
+                lista.append(o)
             lista.append(Opcion(tr('Anular la quedada con {nombre}').format(nombre=(q['nombre'])), anular, ayuda=tr("Avisar con tiempo sienta mucho mejor que un plantón, pero algo sienta.")))
         if not lista:
             lista.append(Opcion(tr("No has quedado con nadie"), ayuda=tr("Para quedar, abre la ficha de alguien de tu vida social en el móvil.")))
