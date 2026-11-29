@@ -493,6 +493,18 @@ a { color: #9fd0ff; }
 <h3>Nếu bị mất kết nối ngay sau khi mua sắm</h3>
 <p>Nhân vật được lưu trên máy chủ sau mỗi ba phần tư phút và kể từ 1.7.1, được lưu sau vài giây sau một giao dịch mua: hai hoặc ba giây sau lần mua đầu tiên và nếu người chơi tiếp tục chi tiêu, tối đa là sau mỗi mười hai giây. Nếu dù vậy kết nối của ai đó bị ngắt trước khi trò chơi kịp lưu, máy chủ sẽ hoàn lại vào số dư của họ khoản tiền họ đã chi tiêu kể từ lần lưu cuối: những gì họ mua chưa có trên nhân vật nhưng số tiền cũng không bị mất. Một dòng thông báo sẽ xuất hiện trong nhật ký. Cơ chế này không thể bị lợi dụng để trục lợi: tiền đã chuyển cho người chơi khác, tiền máy chủ đã thu phí và nhà cửa đã mua sẽ không được hoàn lại.</p>
 
+<h3>Thành phố của bản 1.8.1: giải đấu của Atlético Bravo, cá cược, bảo tàng và các cảnh</h3>
+<p>Từ phiên bản 1.8.1, máy chủ cũng quản lý những gì diễn ra trong thành phố và liên quan đến tiền:</p>
+<ul>
+<li>Giải đấu của Atlético Bravo do máy chủ quản lý và giống nhau cho mọi người: các hạng đấu, các đội và các con số lấy từ thế giới của trò chơi, còn kết quả lấy từ một hạt giống mà chỉ máy chủ biết. Mỗi kết quả chỉ được công bố khi trận đấu bắt đầu: không ai biết trước, kể cả với một trò chơi bị sửa đổi. Cuối mùa, máy chủ quyết định lên hạng hay xuống hạng. Cổ động viên của mọi người đều có ích: mỗi người chơi xem một trận ở sân giúp đội mạnh hơn một chút ở mùa sau.</li>
+<li>Tiền cược được đặt với máy chủ, máy chủ kiểm tra trận chưa bắt đầu, số tiền không vượt quá <code>apuesta_max</code> (mặc định 500 euro), người chơi có mang đủ tiền, và không có quá <code>apuestas_a_la_vez</code> vé cược chưa giải quyết (mặc định 5). Máy chủ thu tiền, ghi vào tài khoản và, khi trận kết thúc, trả tiền thắng theo tỷ lệ cược nó đã đưa ra. Khoản thưởng đó không tính vào mức kiếm tiền theo giờ. Ai không kết nối khi trận kết thúc sẽ nhận tiền khi vào lại.</li>
+<li><code>liga_futbol</code>: với <code>no</code>, không có giải đấu của máy chủ; vé vào sân miễn phí và không có cá cược. Mặc định là có.</li>
+<li>Nghề bảo quản bảo tàng là thêm một hợp đồng cố định: máy chủ ghi nhận, đếm các ca làm và trả lương, như các hợp đồng khác. Những gì bán cho bảo tàng và tiền thưởng triển lãm là các việc lặp lại, có mức trần; tiền boa của các đoàn khách được tính vào mức kiếm tiền theo giờ. Phi vụ trộm bảo tàng có nội gián không có trên bất kỳ máy chủ nào.</li>
+<li>Trường đại học và thư viện không làm phát sinh tiền ngoài số tiền bỏ ra (học phí và tiền phạt): chúng đi cùng nhân vật của mỗi người, được lưu trên máy chủ.</li>
+<li><code>escenas_a_salvo</code>: với <code>si</code>, như mặc định, người đang ở giữa một cảnh diễn ra từng phần bên trong một tòa nhà (một buổi học, một bài thi, một ca làm ở bảo tàng, một trận đấu, một thánh lễ) không thể bị làm bị thương hay bị trấn lột, và cũng không thể làm hại ai: trên máy chủ thế giới không dừng lại vì họ, nên họ được giữ an toàn. Người vừa đánh nhau xong không thể trốn vào một cảnh: phải qua nửa phút mới được an toàn.</li>
+<li>Cần thế giới của bản 1.8.1 trở lên. Với trò chơi cũ hơn vẫn chơi như thường, không có những điều này; còn trò chơi bản 1.8.1 trên máy chủ cũ hơn vẫn như trước: vé miễn phí, không cá cược, không có đại học hay mượn sách và không có việc ở bảo tàng, và trò chơi sẽ nói rõ.</li>
+</ul>
+
 <h2 id="rol">19. Nhập vai qua văn bản, giọng nói và radio trên phương tiện</h2>
 <h3>Các kênh nhập vai</h3>
 <p>Khi tùy chọn <code>rol</code> đặt là <code>si</code> (mặc định), ngoài ô chat thông thường người chơi còn có:</p>
@@ -1238,6 +1250,36 @@ a { color: #9fd0ff; }
 </ul>
 <h4>Giảm giá theo uy tín tại các cửa hàng: <code>trato_prestigio</code></h4>
 <p>Chọn si: người có danh tiếng tốt trong khu phố sẽ được các cửa hàng giảm giá chút ít, còn kẻ có tiếng xấu sẽ bị đội giá, tương tự như khi chơi offline ở mức độ mềm mỏng. Chỉ người chơi bản 1.7.1 trở lên mới nhận thấy điều này. Chọn no: mọi người đều trả giá như nhau.</p>
+<ul>
+<li>Các giá trị: si (có) hoặc no (không).</li>
+<li>Mặc định: <code>si</code>.</li>
+<li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
+</ul>
+<h3>Thành phố</h3>
+<p>Giải đấu của Atlético Bravo cùng cá cược, và được an toàn trong các cảnh diễn ra từng phần.</p>
+<h4>Giải đấu của Atlético Bravo và cá cược: <code>liga_futbol</code></h4>
+<p>Với si, mùa giải của Atlético Bravo do máy chủ quản lý và giống nhau cho mọi người: cùng các trận đấu, cùng kết quả và cùng bảng xếp hạng. Kết quả không ai biết cho đến khi mỗi trận bắt đầu. Có thể cá cược ở sân vận động và ở các nhà cái: máy chủ thu tiền cược, ghi lại và trả tiền thắng khi trận kết thúc, không tính vào mức kiếm tiền theo giờ. Cần phiên bản 1.8.1 của trò chơi trở lên. Với no, vé vào sân miễn phí và không có cá cược.</p>
+<ul>
+<li>Các giá trị: si (có) hoặc no (không).</li>
+<li>Mặc định: <code>si</code>.</li>
+<li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
+</ul>
+<h4>Mức cược bóng đá tối đa: <code>apuesta_max</code></h4>
+<p>Số tiền tối đa có thể cược một lần cho một trận, tính bằng euro.</p>
+<ul>
+<li>Một số nguyên từ 1 đến 1000000.</li>
+<li>Mặc định: <code>500</code>.</li>
+<li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
+</ul>
+<h4>Số vé cược bóng đá cùng lúc: <code>apuestas_a_la_vez</code></h4>
+<p>Số vé cược chưa giải quyết mà một người chơi có thể có cùng lúc.</p>
+<ul>
+<li>Một số nguyên từ 1 đến 50.</li>
+<li>Mặc định: <code>5</code>.</li>
+<li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
+</ul>
+<h4>An toàn trong các cảnh: <code>escenas_a_salvo</code></h4>
+<p>Với si, người đang ở giữa một cảnh diễn ra từng phần bên trong một tòa nhà (một buổi học, một bài thi, một ca làm ở bảo tàng, một trận đấu trên khán đài, một thánh lễ) không thể bị làm bị thương hay bị trấn lột, và cũng không thể làm hại ai, cho đến khi rời cảnh. Người vừa đánh nhau xong không thể thoát bằng cách vào một cảnh. Với no, họ có thể bị tấn công như bất kỳ ai. Người chơi bản 1.8.1 trở lên sẽ thấy điều này.</p>
 <ul>
 <li>Các giá trị: si (có) hoặc no (không).</li>
 <li>Mặc định: <code>si</code>.</li>

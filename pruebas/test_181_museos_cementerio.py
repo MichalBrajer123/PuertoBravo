@@ -443,7 +443,10 @@ def test_en_un_servidor(robot):
         p.en_servidor = False
     from juego import enlinea
     empleos = enlinea.empleos_para_servidor(p.datos)
-    assert "museos" not in empleos["puestos"] and "hosteleria" in empleos["puestos"]      # el mundo del servidor no cambia
+    # Desde que un servidor lleva la ciudad (test_181_servidor_ciudad.py), el mundo trae también el contrato de los museos,
+    # para que él pague su nómina; un juego solo se lo pide a un servidor que lo lleva. La huella no cambia.
+    assert "museos" in empleos["puestos"] and "hosteleria" in empleos["puestos"]
+    assert enlinea.huella_datos(p.datos) == "addff00016e2b189"
 
 
 def test_con_la_opcion_apagada_son_monumentos(robot):

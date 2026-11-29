@@ -15,8 +15,10 @@ acerca los ascensos y abre trabajos de titulado en la Oficina de empleo.
 - La beca: con buenas notas o mucho prestigio y poco dinero, la matrícula es gratis mientras no suspendas.
 - Al aprobar todo, la ceremonia de graduación, y el título es tuyo para siempre (j.titulos, como los de academia).
 
-Todo se apaga con la opción «La universidad». En un servidor en línea no hay matrícula ni clases: el dinero y los
-títulos los arbitra él.
+Todo se apaga con la opción «La universidad». En un servidor en línea que lleva la ciudad (1.8.1 o posterior) se estudia
+igual: la matrícula sale de tu bolsillo, el progreso y los títulos van con tu personaje, que se guarda en el servidor, y
+mientras dura una clase o un examen quedas a salvo. Lo único que no cuenta allí es el plus de la nómina: la paga el
+servidor, con sus cifras. En un servidor anterior no hay matrícula ni clases.
 """
 from .i18n import tr
 import random
@@ -211,7 +213,7 @@ class Universidad:
         return self.uni()["hoy"].get(que) == self.dia
 
     def uni_motivo(self):
-        if self.en_servidor:
+        if self.en_servidor and not self.sv_ciudad():
             return tr("En un servidor en línea no hay matrícula ni clases: el dinero y los títulos los arbitra él.")
         return ""
 
@@ -454,6 +456,8 @@ class Universidad:
             partes.append(tr("Cuenta también como {lista}.").format(lista=tr(" y ").join(self.hon_titulo_nombre(t) for t in c["equivale"])))
         if c["empleos"]:
             partes.append(tr("En su contrato fijo cobras un {pct} por ciento más de nómina y asciendes antes.").format(pct=int(AJ("plus_nomina"))))
+            if self.en_servidor:
+                partes.append(tr("En un servidor la nómina la paga él, con sus cifras: allí el plus no cuenta, pero asciendes antes igual."))
         if c["jornada_nombre"]:
             partes.append(tr("En la Oficina de empleo tienes un trabajo nuevo para titulados: {nombre}.").format(nombre=c["jornada_nombre"]))
         return " ".join(partes)
@@ -647,7 +651,7 @@ def menu_lugar(p, l):
     if p.j.veh:
         app.decir(tr("{nombre}. Bájate del vehículo con F para entrar.").format(nombre=l.nombre), True)
         return None
-    fiesta_ahora = dia_semana(p) == AJ.entero("fiesta_dia") and p.reloj >= AJ("fiesta_hora") * 60 and not p.en_servidor
+    fiesta_ahora = dia_semana(p) == AJ.entero("fiesta_dia") and p.reloj >= AJ("fiesta_hora") * 60 and (not p.en_servidor or p.sv_ciudad())
     if not p.uni_abierta() and not fiesta_ahora and not p.en_servidor:
         app.son("error")
         app.decir(AJ.frase("frases_cerrada", abre=f"{AJ.entero('abre')}:00"), True)
@@ -658,6 +662,9 @@ def menu_lugar(p, l):
 
     def titulo():
         return l.nombre + ". " + p.uni_resumen()
+
+    if p.en_servidor and p.sv_ciudad() and p.uni_una_vez("servidor"):
+        p.decir(tr("En este servidor la universidad abre a cualquier hora; las clases, en su horario. Tu progreso va con tu personaje."))
 
     def accion(f, motivo):
         def g():

@@ -1105,7 +1105,8 @@ def opciones(app):
                   "contigo, como una cita; en la sala del pirata Tuerto hay pistas de su tesoro; se puede trabajar de conservador, con visitas guiadas, conservación, "
                   "guardias de noche, exposiciones, tasaciones y ascensos; lo que encuentras buceando se dona o se vende al museo; y en el Cementerio de la Alameda "
                   "está la tumba de tu padre, con sus flores y sus recuerdos, que llegan según avanza la historia. Para quien va por el lado oscuro, un golpe al museo "
-                  "con ayuda desde dentro. Con no, son monumentos, como antes. En un servidor en línea se visitan sin pagar, pero no hay trabajo ni compras.")),
+                  "con ayuda desde dentro. Con no, son monumentos, como antes. En un servidor en línea se visitan sin pagar; en uno de la versión 1.8.1 o posterior "
+                  "se trabaja de conservador y se vende al museo, pero el golpe es solo sin conexión.")),
             si_no("justicia_carcel", tr("El juicio y la cárcel"),
                   tr("Con sí, una detención grave, con nivel de búsqueda tres o más, no acaba en una noche de calabozo: el juez de guardia, un abogado que eliges (y el que ya tengas contratado), "
                   "la fianza para esperar fuera o la prisión provisional, y un juicio que se vive por partes, con la acusación, las pruebas de lo que de verdad hiciste, los testigos "
@@ -1124,17 +1125,20 @@ def opciones(app):
                      "suben de categoría y los últimos bajan. Los partidos de casa se viven en el Estadio Municipal, por partes y con su sonido (el público, los cánticos, "
                      "el silbato y los goles), solo o con tu pareja o un amigo; los de fuera se oyen por la radio en una casa de apuestas. Se apuesta al resultado en la "
                      "taquilla o en una casa de apuestas, y la radio y el periódico cuentan cómo va el equipo. Con no, el estadio es un monumento, como antes. "
-                     "En un servidor en línea la entrada es gratis y no se apuesta.")),
+                     "En un servidor en línea de la versión 1.8.1 o posterior la temporada la lleva el servidor, la misma para todos, y las apuestas las cobra y "
+                     "las paga él; en uno anterior la entrada es gratis y no se apuesta.")),
             si_no("vida_universidad", tr("La universidad"),
                   tr("Con sí, que es lo de serie, en la Universidad de San Lucero te matriculas en una carrera (empresa, ingeniería, enfermería, derecho o turismo), vas a "
                      "clase, estudias y te examinas, con compañeros, becas y alguna fiesta. El grado cuenta como los títulos de academia a los que equivale, paga más en su "
                      "contrato fijo, acerca los ascensos y abre trabajos de titulado en la Oficina de empleo. Con no, la universidad es un monumento, como antes, y los "
-                     "grados que tengas no cuentan. En un servidor en línea no hay matrícula ni clases.")),
+                     "grados que tengas no cuentan. En un servidor en línea de la versión 1.8.1 o posterior se estudia igual y tu progreso va con tu personaje; "
+                     "en uno anterior no hay matrícula ni clases.")),
             si_no("vida_biblioteca", tr("La biblioteca"),
                   tr("Con sí, que es lo de serie, en la Biblioteca Municipal se escuchan audiolibros por capítulos, leídos por el lector de pantalla, que pasan el rato y suben "
                      "el ánimo; y se estudian libros que se notan en el juego: mecánica, cocina, primeros auxilios, idiomas, pesca y conducción. Con el carné, gratis, te "
                      "llevas libros en préstamo y los escuchas desde el móvil; si los devuelves tarde, multa. Con no, la biblioteca es un monumento, como antes, y lo "
-                     "aprendido en los libros no cuenta. En un servidor en línea no hay carné ni préstamos: se escucha y se estudia en la sala.")),
+                     "aprendido en los libros no cuenta. En un servidor en línea de la versión 1.8.1 o posterior hay carné, préstamos y multas como sin conexión; "
+                     "en uno anterior solo se escucha y se estudia en la sala.")),
             si_no("trabajos_mundo", tr("Trabajos de la mina, el campo y el ferry"),
                   tr("Con sí, que es lo de serie, se trabaja donde el mundo ya lo cuenta. En la Mina La Esperanza de Monteferro, turnos de mañana, tarde y noche: la jaula, las galerías de oído, "
                   "los barrenos, la pega, el pico y las vagonetas, con el entibado que cruje, el grisú, el cansancio y los accidentes; es el trabajo mejor pagado, y mejora cuando la mina pasa a la cooperativa de los mineros. "

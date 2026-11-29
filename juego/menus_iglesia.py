@@ -21,8 +21,10 @@ INTRO = (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_SPACE)
 
 
 class Ceremonia:
-    """Una escena de oído con tiempo: los momentos van pasando solos; en algunos se elige."""
+    """Una escena de oído con tiempo: los momentos van pasando solos; en algunos se elige. En un servidor no se para el
+    mundo de los demás: mientras dura, quedas a salvo (enlinea.sv_estado), y se dice al empezar."""
     pausa_mundo = True
+    a_salvo = True
 
     def __init__(self, p, titulo, al_acabar=None, al_salir=None, final=None):
         self.p = p
@@ -123,7 +125,9 @@ class Ceremonia:
         if not self.empezado:
             self.empezado = True
             self.t = self.pasos[0][0] if self.pasos else 0.0
-            self.app.decir(self.titulo + ". " + tr("Escape para salir antes; Intro, al momento siguiente; F1, las teclas."), True)
+            salvo = getattr(self.p, "en_servidor", False) and self.p.sv_a_salvo()
+            self.app.decir(self.titulo + ". " + tr("Escape para salir antes; Intro, al momento siguiente; F1, las teclas.")
+                           + (" " + tr("En el servidor el mundo sigue, pero mientras dura la escena estás a salvo: nadie puede hacerte daño.") if salvo else ""), True)
             return
         if self._pendiente is not None and self.app.pila and self.app.pila[-1] is self:
             f, self._pendiente = self._pendiente, None

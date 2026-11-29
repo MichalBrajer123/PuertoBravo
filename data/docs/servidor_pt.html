@@ -493,6 +493,18 @@ a { color: #9fd0ff; }
 <h3>Se a conexão cair logo após a compra</h3>
 <p>O personagem é salvo no servidor a cada três quartos de minuto e, desde 1.7.1, alguns segundos após uma compra: dois ou três segundos após a primeira e, se o jogador continuar gastando, no máximo a cada doze. Se mesmo assim a conexão de alguém cair antes do jogo ser salvo, o servidor devolve ao saldo o que gastou desde o último save: o que comprou não fica no personagem, mas o dinheiro também não foi perdido. Uma linha aparece no log. Não pode ser usado para ganhar dinheiro: o que foi dado a outro jogador, o que o servidor cobrou e as casas compradas não voltam.</p>
 
+<h3>A cidade da 1.8.1: a liga do Atlético Bravo, as apostas, o museu e as cenas</h3>
+<p>Desde a versão 1.8.1, o servidor também cuida do que acontece na cidade e mexe com dinheiro:</p>
+<ul>
+<li>A liga do Atlético Bravo é levada pelo servidor e é a mesma para todos: as divisões, os times e os números vêm do mundo do jogo, e os resultados, de uma semente que só o servidor conhece. Cada resultado é revelado quando o jogo começa: ninguém sabe antes, nem com um jogo adulterado. No fim da temporada, o servidor decide o acesso ou o rebaixamento. A torcida de todos conta: cada jogador que vê um jogo no estádio deixa o time um pouco mais forte na temporada seguinte.</li>
+<li>As apostas são feitas com o servidor, que confere que o jogo não começou, que o valor não passa de <code>apuesta_max</code> (de fábrica, 500 euros), que o jogador o leva consigo e que ele não tem mais de <code>apuestas_a_la_vez</code> sem resolver (de fábrica, 5). Ele cobra, anota na conta e, quando o jogo acaba, paga o que sair com a cotação que deu. Esse prêmio não gasta o ganho por hora. Quem não está conectado quando o jogo acaba recebe ao entrar de novo.</li>
+<li><code>liga_futbol</code>: com <code>no</code>, não há liga do servidor; a entrada do estádio é grátis e não se aposta. De fábrica, sim.</li>
+<li>O ofício de conservador de museu é mais um contrato fixo: o servidor o anota, conta os turnos e paga o salário, como os outros. O que se vende ao museu e o prêmio de uma exposição são serviços repetíveis, com o seu teto; as gorjetas dos grupos contam contra o ganho por hora. O golpe ao museu com ajuda de dentro não existe em nenhum servidor.</li>
+<li>A universidade e a biblioteca não mexem com mais dinheiro do que o que se gasta (a matrícula e as multas): vão com o personagem de cada um, que fica salvo no servidor.</li>
+<li><code>escenas_a_salvo</code>: com <code>si</code>, que é como vem, quem está no meio de uma cena por partes dentro de um edifício (uma aula, uma prova, um turno do museu, um jogo, uma missa) não pode ser ferido nem assaltado, nem ferir ninguém: num servidor o mundo não para por ele, então ele fica a salvo. Quem vem de uma briga não escapa entrando numa cena: só fica a salvo depois de meio minuto.</li>
+<li>É preciso o mundo da 1.8.1 ou posterior. Com um jogo anterior se joga igual, sem nada disso; e um jogo da 1.8.1 num servidor anterior continua como antes: entrada grátis, sem apostas, sem universidade nem empréstimos e sem trabalho no museu, e o jogo avisa.</li>
+</ul>
+
 <h2 id="rol">19. Roleplay de texto, voz e rádio veicular</h2>
 <h3>Canais de dramatização</h3>
 <p>Com o<code>rol</code>opção definida como<code>si</code>, e é assim que acontece, os jogadores têm, além do chat habitual:</p>
@@ -1237,6 +1249,36 @@ a { color: #9fd0ff; }
 </ul>
 <h4>Descontos permanentes em lojas: <code>trato_prestigio</code></h4>
 <p>Com o si, as lojas dão um pequeno desconto para quem tem bom nome entre os vizinhos e cobram mais para quem tem um péssimo nome, como quando se joga offline no nível soft. Somente jogadores com a versão 1.7.1 ou posterior percebem isso. Sem não, todos pagam o mesmo.</p>
+<ul>
+<li>Valores: sim ou não.</li>
+<li>Padrão: <code>si</code>.</li>
+<li>Aplica-se sem reiniciar o servidor.</li>
+</ul>
+<h3>A cidade</h3>
+<p>A liga do Atlético Bravo com as suas apostas, e ficar a salvo nas cenas por partes.</p>
+<h4>Liga do Atlético Bravo e as suas apostas: <code>liga_futbol</code></h4>
+<p>Com si, a temporada do Atlético Bravo é levada pelo servidor e é a mesma para todos: os mesmos jogos, os mesmos resultados e a mesma classificação. Os resultados não se sabem até cada jogo começar. Pode-se apostar no estádio e nas casas de apostas: o servidor cobra a aposta, anota e paga o que sair quando o jogo acaba, sem gastar o ganho por hora. É preciso a versão 1.8.1 do jogo ou posterior. Com no, a entrada do estádio é grátis e não se aposta.</p>
+<ul>
+<li>Valores: sim ou não.</li>
+<li>Padrão: <code>si</code>.</li>
+<li>Aplica-se sem reiniciar o servidor.</li>
+</ul>
+<h4>Aposta máxima no futebol: <code>apuesta_max</code></h4>
+<p>O máximo que se pode apostar de uma vez num jogo, em euros.</p>
+<ul>
+<li>Um número inteiro entre 1 e 1000000.</li>
+<li>Padrão: <code>500</code>.</li>
+<li>Aplica-se sem reiniciar o servidor.</li>
+</ul>
+<h4>Apostas no futebol ao mesmo tempo: <code>apuestas_a_la_vez</code></h4>
+<p>Quantas apostas sem resolver um jogador pode ter ao mesmo tempo.</p>
+<ul>
+<li>Um número inteiro entre 1 e 50.</li>
+<li>Padrão: <code>5</code>.</li>
+<li>Aplica-se sem reiniciar o servidor.</li>
+</ul>
+<h4>A salvo nas cenas: <code>escenas_a_salvo</code></h4>
+<p>Com si, quem está no meio de uma cena por partes dentro de um edifício (uma aula, uma prova, um turno do museu, um jogo na arquibancada, uma missa) não pode ser ferido nem assaltado, nem ferir ninguém, até sair dela. Quem vem de uma briga não escapa entrando numa cena. Com no, pode ser atacado como qualquer um. Quem joga com a versão 1.8.1 ou posterior percebe isso.</p>
 <ul>
 <li>Valores: sim ou não.</li>
 <li>Padrão: <code>si</code>.</li>

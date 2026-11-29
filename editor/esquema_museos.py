@@ -182,7 +182,7 @@ SECCIONES = [("vida_museos", tr("Los museos: números y frases"), "ajuste_museo"
              ("grupos_museo", tr("Grupos de visitantes"), "grupo_museo"), ("exposiciones_museo", tr("Exposiciones temporales"), "exposicion_museo"),
              ("hallazgos_museo", tr("Lo que el museo compra"), "hallazgo_museo"), ("recuerdos_padre", tr("Recuerdos del padre"), "recuerdo_padre"),
              ("cementerios", tr("Cementerios"), "cementerio")]
-CAMPO_SIN_SERVIDOR = c("sin_servidor", tr("Solo sin conexión"), "si_no", tr("Con sí, en un servidor en línea no se puede firmar, como el de los museos."))
+CAMPO_SIN_SERVIDOR = c("sin_servidor", tr("Solo sin conexión"), "si_no", tr("Con sí, solo se puede firmar sin conexión o en un servidor en línea de la versión 1.8.1 o posterior, como el de los museos."))
 
 
 def aplicar(esquemas, secciones):

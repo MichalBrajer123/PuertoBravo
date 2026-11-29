@@ -3,7 +3,8 @@ vivido desde la grada (o por la radio, en una casa de apuestas), la clasificaci�
 
 El partido es una Escena (ciudad_viva.py): los momentos pasan solos con su sonido y el narrador habla por el lector; en
 algunos se elige con un menú pequeño cuya última opción es no hacer nada. Escape sale antes de que acabe. El resultado
-no depende de que vayas: sale de la semilla de la partida (estadio.py), así que la temporada es la misma si no vas.
+no depende de que vayas: sale de la semilla de la partida (estadio.py), así que la temporada es la misma si no vas. En
+un servidor que lleva la liga, el resultado lo da el servidor al empezar el partido, el mismo para todos.
 """
 from .i18n import tr
 import random
@@ -63,6 +64,7 @@ def partido(p, l, k, a, b, compania=None, radio=False, cita=None):
             st["vistos"].append(clave)
             if not radio:
                 st["apoyo"] = float(st.get("apoyo", 0.0)) + 1.0          # la grada cuenta: el equipo será algo más fuerte la temporada que viene
+                p.est_sv_visto(k)                                        # en un servidor, la grada de todos
         mp, mr = marcador["p"], marcador["r"]
         if p.est_una_vez("animo_partido"):
             f = 0.5 if radio else 1.0
@@ -155,7 +157,7 @@ def partido(p, l, k, a, b, compania=None, radio=False, cita=None):
         texto = AJ.frase("frases_descanso", marcador=marcador_txt())
         if radio:
             return c.decir(texto)
-        precio = 0 if p.en_servidor else AJ.entero("bocadillo_precio")
+        precio = 0 if p.est_gratis() else AJ.entero("bocadillo_precio")
 
         def bocadillo():
             if precio and not p.pagar(precio):
@@ -209,7 +211,7 @@ def _candidatos(p):
 def entrar_al_partido(p, l, k, a, b, previo=None):
     """La taquilla: con quién vas, pagar las entradas y, si es pronto, esperar en la grada."""
     app = p.app
-    precio = 0 if p.en_servidor else int(p.est_liga()["precio"])
+    precio = 0 if p.est_gratis() else int(p.est_liga()["precio"])
 
     def ir(cand):
         def f():
@@ -304,7 +306,10 @@ def menu_lugar(p, l):
     p.est_resolver()
 
     def titulo():
-        return l.nombre + ". " + tr("Tienes {dinero} euros").format(dinero=p.j.dinero)
+        t = l.nombre + ". " + tr("Tienes {dinero} euros").format(dinero=p.j.dinero)
+        if p.en_servidor and p.est_sv() is not None:
+            t += ". " + tr("La temporada es la del servidor, la misma para todos")
+        return t
 
     def esperar(k, a, b):
         def f():
@@ -312,6 +317,9 @@ def menu_lugar(p, l):
             p.pasar_horas(max(0.0, p.est_minuto() - AJ("abre_antes") - p.reloj) / 60.0)
             m.refrescar(True)
         return f
+
+    def abre():
+        return hora_txt(p.est_abre())
 
     def opciones():
         ops = [Opcion(lambda: p.est_resumen(), ayuda=tr("La temporada del Atlético Bravo: la categoría, el puesto y el próximo partido."))]
@@ -324,18 +332,24 @@ def menu_lugar(p, l):
             if visto:
                 ops.insert(0, Opcion(tr("Ya has visto el partido de hoy"), ayuda=tr("El resultado está en la clasificación.")))
             else:
-                precio = 0 if p.en_servidor else int(p.est_liga()["precio"])
+                precio = 0 if p.est_gratis() else int(p.est_liga()["precio"])
                 txt = tr("Comprar entrada y ver el partido: {partido}, a las {hora}. {euros} la entrada").format(partido=p.est_partido_txt(k, a, b), hora=hora_txt(p.est_minuto()), euros=euros(precio)) \
                     if precio else tr("Entrar a ver el partido: {partido}, a las {hora}").format(partido=p.est_partido_txt(k, a, b), hora=hora_txt(p.est_minuto()))
                 ops.insert(0, Opcion(txt, lambda: entrar_al_partido(p, l, k, a, b, m),
                                      ayuda=tr("Eliges con quién vas y el partido se vive desde la grada, por partes, con el público, los cánticos, el silbato y los goles. Escape para irte antes.")
-                                     + (" " + tr("En un servidor en línea la entrada es gratis.") if p.en_servidor else "")))
-        elif hoy and hoy[1] == 0 and p.reloj < p.est_minuto() - AJ("abre_antes"):
+                                     + (" " + tr("En un servidor en línea la entrada es gratis.") if p.est_gratis() else "")
+                                     + (" " + tr("En este servidor el partido es el mismo para todos, y mientras lo ves desde la grada estás a salvo.") if p.est_sv() is not None else "")))
+        elif hoy and hoy[1] == 0 and p.reloj < p.est_abre():
             k, a, b = hoy
             ops.insert(0, Opcion(tr("Hoy hay partido: {partido}, a las {hora}. La taquilla abre a las {abre}").format(
-                partido=p.est_partido_txt(k, a, b), hora=hora_txt(p.est_minuto()), abre=hora_txt(p.est_minuto() - AJ("abre_antes"))),
-                esperar(k, a, b) if not p.en_servidor and p.est_minuto() - AJ("abre_antes") - p.reloj <= 240 else None,
-                ayuda=tr("Si falta poco, Intro te deja esperando por aquí hasta que abre la taquilla.")))
+                partido=p.est_partido_txt(k, a, b), hora=hora_txt(p.est_minuto()), abre=abre()),
+                esperar(k, a, b) if not p.en_servidor and p.est_abre() - p.reloj <= 240 else None,
+                ayuda=tr("En este servidor la taquilla abre a la hora del partido: hasta que empieza, nadie sabe cómo acabará.") if p.est_sv() is not None else
+                tr("Si falta poco, Intro te deja esperando por aquí hasta que abre la taquilla.")))
+        elif hoy and hoy[1] == 0 and p.est_sv() is not None and p.reloj <= p.est_minuto() + AJ("tarde") and not p._est_sabido(hoy[0]):
+            k, a, b = hoy
+            ops.insert(0, Opcion(tr("Abriendo la taquilla: {partido}. Un momento").format(partido=p.est_partido_txt(k, a, b)),
+                                 ayuda=tr("El servidor está a punto de dar el partido. En unos segundos se puede entrar.")))
         elif hoy and hoy[2] == 0:
             k, a, b = hoy
             ops.insert(1, Opcion(tr("Hoy el Atlético juega fuera, en el campo del {rival}. Se oye por la radio en las casas de apuestas").format(rival=p.est_rival(a, b)),
@@ -349,18 +363,20 @@ def menu_lugar(p, l):
             ops.append(Opcion(tr("La historia reciente del club"), lambda: menu_historial(p), ayuda=tr("Cómo acabó cada temporada que has vivido.")))
         return ops
     m = Menu(app, titulo, opciones, intro=l.desc if p.est_una_vez("entrar_estadio") else None)
+    p._est_menu = m                                              # para ponerlo al día cuando el servidor da un partido
     app.abrir(m)
     return m
 
 
 def opciones_apostar(p):
     if p.est_motivo():
-        return [Opcion(tr("Apuestas: ") + p.est_motivo(), ayuda=tr("En un servidor en línea no se apuesta."))]
+        return [Opcion(tr("Apuestas: ") + p.est_motivo(), ayuda=tr("En un servidor en línea anterior a la 1.8.1, o en uno que no lleva la liga, no se apuesta."))]
     ops = []
     prox = p.est_proximo()
     if prox and not (p.est_dia(prox[0]) == p.dia and p.reloj >= p.est_minuto()):
         ops.append(Opcion(tr("Apostar al próximo partido del Atlético"), lambda: menu_apostar(p),
-                          ayuda=tr("A que gana uno, a empate o a que gana el otro, con su cuota. Se cobra al acabar el partido, aunque no lo veas.")))
+                          ayuda=tr("A que gana uno, a empate o a que gana el otro, con su cuota. Se cobra al acabar el partido, aunque no lo veas.")
+                          + (" " + tr("En este servidor la apuesta la cobra, la apunta y la paga el servidor, con un máximo por apuesta.") if p.est_sv() is not None else "")))
     if p.est()["apuestas"]:
         ops.append(Opcion(lambda: tr("Tus apuestas al fútbol: {n}").format(n=len(p.est()["apuestas"])), lambda: menu_mis_apuestas(p),
                           ayuda=tr("Las que tienes hechas y aún no se han jugado.")))
@@ -438,7 +454,7 @@ def menu_calendario(p):
 def menu_historial(p):
     ops = []
     for h in reversed(p.est()["historial"]):
-        lg = next((x for x in E.LIGAS if x["id"] == h.get("liga")), None)
+        lg = next((x for x in p.est_ligas() if x["id"] == h.get("liga")), None)
         zona = {"ascenso": tr(": subió de categoría"), "descenso": tr(": bajó de categoría")}.get(h.get("zona"), "")
         ops.append(Opcion(tr("Temporada {t}, en {liga}: acabó {puesto}{zona}").format(t=h["temporada"], liga=lg["nombre"] if lg else h.get("liga"), puesto=puesto_txt(h["puesto"]), zona=zona)))
     p.app.abrir(Menu(p.app, tr("La historia reciente del Atlético Bravo"), ops))
@@ -461,6 +477,9 @@ def menu_apostar(p):
         if n > 0 and n not in cantidades:
             cantidades.append(n)
     cantidades = cantidades or [5, 20, 100]
+    sv = p.est_sv()
+    if sv is not None and sv.get("max"):                         # en un servidor, hasta lo que admite él
+        cantidades = [n for n in cantidades if n <= int(sv["max"])] or [int(sv["max"])]
     sel = {"s": 0, "c": min(1, len(cantidades) - 1)}
 
     def seleccion_txt():

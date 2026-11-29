@@ -30,6 +30,7 @@ from .bots import Bots
 from .trafico import Trafico
 from .peatones import Peatones
 from .policia import Policia
+from .ciudad import Ciudad, liga_valida
 
 VERSION_RED = 2                   # la versión del protocolo que habla este servidor
 PROTOCOLO_MIN = 2                 # la más antigua con la que todavía se entiende
@@ -44,7 +45,10 @@ FUNCIONES = ("vehiculos", "combate", "bandas", "barrios", "grupos", "propiedades
              # a cada juego se le habla con lo que su versión conoce (un arma o un vehículo nuevos le llegan como el más
              # parecido), el personaje no pierde nada al pasar por una versión anterior, y los contratos fijos cobran
              # una nómina que paga el servidor
-             "equivalencias", "nominas")
+             "equivalencias", "nominas",
+             # desde la 1.8.1: la liga del Atlético Bravo, la misma para todos, con sus apuestas; el contrato de los museos con
+             # su nómina; y quien está en una escena por partes (una clase, un turno del museo, un partido) queda a salvo
+             "ciudad")
 CANALES =("todos", "cerca", "banda", "priv", "grupo")
 CANALES_ROL = ("ic", "ooc", "yo")                 # en personaje, fuera de personaje y una acción
 # Órdenes que cualquiera puede escribir en el chat con una barra delante, también con un juego anterior a los canales de rol.
@@ -233,6 +237,7 @@ class Jugador:
         self.cat = None            # qué armas y vehículos conoce su juego, si lo ha dicho él al entrar (un mundo sin firma)
         self.suyo = None           # los nombres de lo que trae su mundo, para decirle qué no coincide
         self.contrato = {}         # su contrato fijo, como lo lleva el servidor: empleo, puesto, turnos y cuándo cobra
+        self.escena = False        # su juego dice que está en una escena por partes, dentro de un edificio: a salvo
 
     def dist(self, otro):
         return math.hypot(self.x - otro.x, self.y - otro.y)
@@ -241,7 +246,7 @@ class Jugador:
         return {"id": self.id, "nombre": self.nombre, "banda": self.banda, "ia": self.bot}
 
 
-class Servidor(Bots, Trafico, Peatones, Policia):
+class Servidor(Bots, Trafico, Peatones, Policia, Ciudad):
     def __init__(self, config=None, mundo=None, reloj_real=time.time):
         self.cfg = dict(CONFIG)
         self.cfg.update(config or {})
@@ -323,6 +328,7 @@ class Servidor(Bots, Trafico, Peatones, Policia):
         self.trafico_iniciar()
         self.peatones_iniciar()
         self.policia_iniciar()
+        self.ciudad_iniciar()
         try:                                                  # a quién buscaba la policía cuando el servidor se paró: no se libra por el reinicio
             for cuenta, puntos in dict(self.alm.meta("buscados", {})).items():
                 self.buscados_fuera[int(cuenta)] = (float(puntos), time.monotonic())
@@ -369,6 +375,7 @@ class Servidor(Bots, Trafico, Peatones, Policia):
             if not mundo.get("provisional"):
                 self._recordar_catalogo(mundo["huella"], mundo)
         self.empleos = compat.empleos_validos(mundo)
+        self._liga_def = liga_valida(mundo)                  # la liga del Atlético Bravo, si el mundo la trae (1.8.1 o posterior)
         for c in self.catalogos.values():                     # lo más parecido a cada cosa se calcula con el mundo que hay: otra vez
             c["eq"].clear()
         for j in getattr(self, "jugadores", {}).values():
@@ -823,7 +830,7 @@ class Servidor(Bots, Trafico, Peatones, Policia):
     def _enviar(self, j, obj, hecho=None):
         """Pone un mensaje en la cola de un jugador. ``hecho`` es el mismo mensaje ya escrito, cuando va a muchos."""
         t = obj.get("t")
-        if t in ("dinero", "paga_mision", "nomina") and not j.bot:      # lo que da el servidor queda apuntado: es dinero justificado
+        if t in ("dinero", "paga_mision", "nomina", "apuesta_cobro") and not j.bot:      # lo que da el servidor queda apuntado: es dinero justificado
             j.credito += max(0, int(obj.get("n", 0)))
         elif t in ("baja", "atraco_ok", "robo_fin") and not j.bot:
             j.credito += max(0, int(obj.get("botin", 0)))
@@ -1192,6 +1199,8 @@ class Servidor(Bots, Trafico, Peatones, Policia):
                          "rol": si(self.cfg["rol"]), "rol_metros": int(self.cfg["rol_metros"]), "radio_coches": si(self.cfg["radio_coches"]),
                          # la vida honrada, conectado: si hay nóminas de contrato fijo y si las tiendas tratan según el prestigio
                          "nominas": self._nominas() is not None, "trato_prestigio": si(self.cfg["trato_prestigio"]),
+                         # lo de la 1.8.1: la liga del Atlético y sus apuestas, y si en las escenas se queda a salvo
+                         "liga": self.liga_def() is not None, "apuesta_max": int(self.cfg["apuesta_max"]), "escenas": si(self.cfg["escenas_a_salvo"]),
                          "economia": self._economia_datos(j),
                          "precios": {k: int(self.cfg[k]) for k in ("precio_banda", "precio_barrio", "renta_barrio", "precio_guerra", "guerra_espera", "guerra_dura")}},
             "ficha": j.ficha,
@@ -1215,6 +1224,7 @@ class Servidor(Bots, Trafico, Peatones, Policia):
                            "se quedan guardados en el servidor y los tendrás otra vez cuando entres con esa versión."), "notificacion")
         self._a_todos({"t": "entra", "id": j.id, "nombre": j.nombre, "banda": j.banda}, menos=j)
         self.po_entra(j)
+        self.ciudad_entra(j)                                  # sus apuestas al fútbol y cómo va la temporada (1.8.1)
         if self.parando and self.parando != "apagado" and self._parada_fin > time.monotonic():      # entra en plena cuenta atrás: que lo sepa
             self._anunciar_parada(j, self.parando, self._parada_fin - time.monotonic(), VUELVE.get(self.parando, 0))
         self.log(tr("Entra %s%s. Hay %d.") % (j.nombre, (tr(", con el juego %s") % j.juego) if j.juego else "", self._cuantos()))
@@ -1315,6 +1325,8 @@ class Servidor(Bots, Trafico, Peatones, Policia):
                                    "contra otros jugadores cuenta como ir con las manos."))
             j.barrio = e.get("b") if isinstance(e.get("b"), str) else None
             j.agachado, j.interior = bool(e.get("ag")), bool(e.get("in"))
+            if "ec" in e or j.escena:                         # lo de la 1.8.1: en mitad de una escena, a salvo
+                self.escena_estado(j, e.get("ec"))
             # Lo de la 1.7.1, que un juego anterior no manda: de quién va de pasajero y qué emisora del juego lleva puesta.
             if "pj" in e:
                 pj = e.get("pj")
@@ -1843,6 +1855,8 @@ class Servidor(Bots, Trafico, Peatones, Policia):
         return {"reloj": round(self.reloj, 1), "dia": self.dia, "lluvia": self.lluvia, "luces": round(self.t_luces, 2)}
 
     def segura(self, j):
+        if self.a_salvo(j):                                   # en mitad de una escena, dentro de un edificio
+            return True
         if not si(self.cfg["zonas_seguras"]):
             return False
         if j.interior:
@@ -2018,6 +2032,8 @@ class Servidor(Bots, Trafico, Peatones, Policia):
         self._guerras_paso(dt)
         self._robos_paso()
         self._misiones_grupo_paso(dt)
+        if k % 5 == 0:
+            self.liga_paso()
         if k % 60 == 0:
             tope = self.ahora() - 3600.0 * int(self.cfg["vehiculos_horas"])
             for v in [v for v in self.vehiculos.values() if v["por"] is None and v.get("t", 0) < tope]:
@@ -2497,6 +2513,10 @@ class Servidor(Bots, Trafico, Peatones, Policia):
             motivo = es("Acabas de llegar: todavía no puedes atacar a nadie.")
         elif ahora < o.protegido:
             motivo = es("%s acaba de llegar y está protegido unos segundos.") % o.nombre
+        elif self.a_salvo(a):
+            motivo = es("Estás en mitad de una escena, dentro de un edificio: no puedes herir a nadie.")
+        elif self.a_salvo(o):
+            motivo = es("%s está dentro de un edificio, en mitad de una escena: no se le puede herir.") % o.nombre
         elif self.segura(a) or self.segura(o):
             motivo = es("Zona segura: aquí nadie puede herir a nadie.")
         else:
