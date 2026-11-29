@@ -23,6 +23,8 @@ def test_con_me_atraen_solo_sale_quien_te_atrae_aunque_ya_os_conocierais(robot):
     p.relacion(hombre["id"])["afinidad"] = 60                     # os conocíais de antes de cambiar la opción
     p.relacion(mujer["id"])["afinidad"] = 60
     p.cfg["atraccion"] = "mujeres"
+    assert encuentros.sale_en_vida_social(p, hombre["id"])        # de serie sale todo el mundo: quien no te atrae, como amistad
+    p.cfg["social_solo_atrae"] = True
     assert not encuentros.sale_en_vida_social(p, hombre["id"]) and encuentros.sale_en_vida_social(p, mujer["id"])
     menus_adultos.vida_social(p)
     textos = " ".join(o.texto for o in robot.app.pila[-1].opciones)
@@ -42,6 +44,7 @@ def test_quien_no_te_atrae_no_te_invita(robot):
     r = p.relacion(hombre["id"])
     r.update(afinidad=80, ultimo=p.dia - 2)
     p.cfg["atraccion"] = "mujeres"
+    p.cfg["social_solo_atrae"] = True
     for pid in list(p.j.relaciones):
         if pid != hombre["id"]:
             p.j.relaciones.pop(pid)

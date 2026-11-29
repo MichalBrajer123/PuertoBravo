@@ -543,9 +543,10 @@ def invitacion_diaria(p, rng=random):
 
 
 def sale_en_vida_social(p, pid):
-    """¿Sale esta persona en tu Vida social? Con la opción Me atraen, solo quien te atrae: a quien no, ni se le ve ni te
-    llama ni te invita, aunque ya os conocierais (lo pidieron en el foro). Tu pareja y quien vive contigo, siempre."""
-    if pid in (p.j.pareja, getattr(p.j, "convive", "")):
+    """¿Sale esta persona en tu Vida social? Con la opción En Vida social, solo quien me atrae, solo quien te atrae según
+    Me atraen: a quien no, ni se le ve ni te llama ni te invita, aunque ya os conocierais (lo pidieron en el foro). Con no,
+    que es lo de serie, sale todo el mundo y quien no te atrae es una amistad. Tu pareja y quien vive contigo, siempre."""
+    if not p.cfg["social_solo_atrae"] or pid in (p.j.pareja, getattr(p.j, "convive", "")):
         return True
     pers = p.persona_social(pid)
     g = (pers or {}).get("genero")

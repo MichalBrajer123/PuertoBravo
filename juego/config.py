@@ -101,6 +101,7 @@ POR_DEFECTO = {
     "voces_grabadas": True,        # en las escenas, usar las voces grabadas que haya en data/voces
     "voces_propias": True,         # con un personaje propio, generar en este equipo las frases que dicen su nombre
     "atraccion": "todos",          # contenido para adultos: quién te atrae
+    "social_solo_atrae": False,    # en Vida social solo sale quien te atrae (Me atraen); con no, quien no te atrae sale como amistad
     "mi_genero": "x",              # contenido para adultos: cómo te ven los demás (x = no dicho)
     "vida_realista": False,        # hambre y sueño
     "combustible": False,          # los vehículos gastan combustible y hay que repostar
