@@ -244,6 +244,10 @@ def html_teclas(nivel=3):
         for clave, lista in ocio.items():
             partes.append(f"<{h}>" + tr("Tiempo libre: {v}").format(v=ayuda.TITULOS_OCIO.get(clave, clave).lower() if clave != "comunes" else tr("en todos los juegos")) + f"</{h}>")
             partes.append(_lista(lista))
+    ceremonia = getattr(ayuda, "TECLAS_CEREMONIA", None)
+    if ceremonia:
+        partes.append(f"<{h}>" + tr("En una ceremonia de la iglesia: la misa, la confesión, la boda y las demás") + f"</{h}>")
+        partes.append(_lista(ceremonia))
     extra = getattr(ayuda, "TECLAS_ADULTOS", None)
     if extra:
         partes.append(f"<{h}>" + tr("Con el contenido para adultos activado") + f"</{h}>")

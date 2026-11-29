@@ -1,0 +1,813 @@
+{
+  "nota": "La vida en las iglesias (1.8.1): misa, confesión, comunión, fiestas con procesión, coro, bautizos y funerales, velas, donativos, boda por la iglesia, el cepillo y una congregación ficticia que sirve de tapadera. Cada iglesia es un lugar que ya está en un mapa. Los mods suman o sustituyen por id.",
+  "vida_iglesia": [
+    {
+      "id": "general",
+      "misa_antes": 15,
+      "misa_tarde": 15,
+      "misa_horas": 0.75,
+      "esperar_max": 4,
+      "abre": 8,
+      "cierra": 21,
+      "seg_corto": 4,
+      "seg_medio": 7,
+      "seg_largo": 10,
+      "misa_animo": 6,
+      "comunion_animo": 4,
+      "bendicion_animo": 2,
+      "paz_animo": 1,
+      "donativo_prestigio_euros": 50,
+      "donativo_prestigio": 0.5,
+      "donativo_prestigio_max": 3,
+      "vela_precio": 1,
+      "vela_animo": 2,
+      "rezar_minutos": 15,
+      "rezar_animo": 3,
+      "confesion_animo": 12,
+      "pequenas_animo": 4,
+      "penitencia_dias": 7,
+      "penitencia_prestigio": 2,
+      "penitencia_animo": 5,
+      "cepillo_inicial": 60,
+      "cepillo_dia": 20,
+      "cepillo_max": 300,
+      "cepillo_puntos": 3,
+      "cepillo_prestigio": 5,
+      "cepillo_visto_pct": 35,
+      "cepillo_visto_misa_pct": 90,
+      "cepillo_fama": 5,
+      "bautizo_pct": 20,
+      "funeral_pct": 12,
+      "bautizo_hora": 13,
+      "funeral_hora": 17,
+      "evento_horas": 2,
+      "bautizo_animo": 4,
+      "funeral_prestigio": 1,
+      "ceremonia_horas": 1,
+      "procesion_minutos": 60,
+      "procesion_oir": 160,
+      "procesion_animo": 6,
+      "procesion_prestigio": 1,
+      "campanas_oir": 150,
+      "coro_animo": 6,
+      "coro_prestigio": 0.5,
+      "coro_horas": 1.5,
+      "boda_precio": 600,
+      "boda_horas": 4,
+      "boda_dias_max": 14,
+      "boda_hora": 12,
+      "boda_tarde": 2,
+      "boda_prestigio": 3,
+      "boda_falta_afinidad": 15,
+      "frases_entrar": [
+        "Empujas la puerta pesada de {iglesia}. Dentro, la piedra fresca, el olor a cera y los pasos que resuenan en la nave."
+      ],
+      "frases_cerrada": [
+        "{iglesia} está cerrada a estas horas. Abre a las {abre}."
+      ],
+      "horas_misa": [
+        "Misas: {laborables}. Los domingos, {domingos}."
+      ],
+      "frases_misa_campanas": [
+        "Las campanas llaman a misa. La gente va entrando y ocupa los bancos."
+      ],
+      "frases_misa_entrada": [
+        "Suena el órgano y todos se ponen en pie: {cura} entra por el pasillo central y sube al altar."
+      ],
+      "frases_misa_canto": [
+        "La asamblea canta el canto de entrada. Unas voces van por delante y otras por detrás, y la nave lo junta todo."
+      ],
+      "colecta_cantidades": [
+        "1",
+        "2",
+        "5",
+        "10",
+        "20",
+        "50"
+      ],
+      "frases_misa_saludo": [
+        "{cura} abre los brazos: «El Señor esté con vosotros».",
+        "{cura} saluda a la asamblea: «La paz esté con vosotros»."
+      ],
+      "frases_misa_respuesta": [
+        "«Y con tu espíritu», responde la asamblea a una sola voz."
+      ],
+      "frases_misa_perdon": [
+        "Un momento de silencio para reconocer lo que cada uno lleva dentro. Se oye toser a alguien al fondo."
+      ],
+      "frases_misa_lectura": [
+        "Una vecina sube al ambón y lee la primera lectura: la del profeta que anuncia que los que lloran serán consolados.",
+        "Un hombre mayor lee la primera lectura: la del pueblo que cruza el desierto y no pierde la esperanza.",
+        "Una chica joven lee la carta del apóstol: el amor es paciente, es amable, no lleva cuentas del mal."
+      ],
+      "frases_misa_fin_lectura": [
+        "«Palabra de Dios». Y la asamblea responde: «Te alabamos, Señor»."
+      ],
+      "frases_misa_salmo": [
+        "El coro canta el salmo y la gente repite el estribillo, bajito al principio y luego con más fuerza."
+      ],
+      "frases_misa_evangelio": [
+        "Todos se ponen en pie para el evangelio. {cura} lee la parábola del sembrador, que echa la semilla en toda clase de tierra.",
+        "Todos se ponen en pie para el evangelio. {cura} lee la del hijo que se fue y el padre que lo esperaba cada tarde.",
+        "Todos se ponen en pie para el evangelio. {cura} lee la de los pescadores que no habían pescado nada en toda la noche."
+      ],
+      "frases_misa_homilia": [
+        "Te sientas. {cura} deja el libro, mira a la gente y empieza la homilía."
+      ],
+      "frases_misa_credo": [
+        "La asamblea se pone en pie y reza el credo, cada uno a su ritmo, como un murmullo que llena la nave."
+      ],
+      "frases_misa_colecta": [
+        "Mientras el coro canta, dos voluntarios pasan por los bancos con la cesta de la colecta."
+      ],
+      "frases_misa_colecta_das": [
+        "Dejas {euros} en la cesta. El voluntario te da las gracias con la cabeza."
+      ],
+      "frases_misa_colecta_nada": [
+        "La cesta pasa de largo. Nadie mira lo que echa cada uno."
+      ],
+      "frases_misa_consagracion": [
+        "Silencio. Suena una campanilla y la gente se arrodilla. Solo se oye la voz de {cura} y alguna rodilla que cruje."
+      ],
+      "frases_misa_padrenuestro": [
+        "Todos rezan el padrenuestro juntos. Alguien te coge la mano sin decir nada."
+      ],
+      "frases_misa_paz": [
+        "«Daos fraternalmente la paz». La gente se vuelve hacia los de al lado."
+      ],
+      "frases_misa_paz_das": [
+        "Le das la mano a la señora de al lado: «La paz». Te sonríe: «La paz, hij[o|a]».",
+        "Te vuelves hacia el banco de atrás y le das la mano a un hombre con las manos de pescador: «La paz»."
+      ],
+      "frases_misa_comunion_aviso": [
+        "Antes de la comunión, {cura} recuerda: «Quien vaya a comulgar, que lo haga habiéndose confesado si lleva algo grave en la conciencia. Quien no, puede acercarse con los brazos cruzados y recibir la bendición»."
+      ],
+      "frases_misa_comunion": [
+        "Haces la fila con los demás. {cura} te da la comunión: «El Cuerpo de Cristo». «Amén». Vuelves al banco en silencio."
+      ],
+      "frases_misa_bendicion_sola": [
+        "Haces la fila con los brazos cruzados sobre el pecho. {cura} te pone la mano en la cabeza y te bendice. Vuelves al banco."
+      ],
+      "frases_misa_comunion_no": [
+        "Te quedas en el banco mientras los demás comulgan. Nadie te mira por eso."
+      ],
+      "frases_misa_bendicion": [
+        "{cura} bendice a todos: «Podéis ir en paz». «Demos gracias a Dios», responde la asamblea."
+      ],
+      "frases_misa_salida": [
+        "Suena el órgano otra vez y la gente sale despacio, charlando en la puerta. Las campanas despiden la misa."
+      ],
+      "frases_misa_sales_antes": [
+        "Te levantas sin hacer ruido y sales antes de que acabe la misa."
+      ],
+      "frases_misa_fiesta": [
+        "Hoy es la misa mayor de las fiestas de {patron}: la iglesia está llena, hay flores en el altar y el coro al completo."
+      ],
+      "frases_misa_coro": [
+        "Cantas con el coro desde el lateral. Tu voz se pierde entre las demás, y eso es lo bonito."
+      ],
+      "frases_confesion_inicio": [
+        "Te arrodillas en el confesionario de madera. Al otro lado de la rejilla, la voz de {cura}: «Ave María Purísima»."
+      ],
+      "frases_confesion_respuesta": [
+        "«Sin pecado concebida», respondes en voz baja."
+      ],
+      "frases_confesion_pregunta": [
+        "«Dime, ¿qué te pesa?»",
+        "«Cuéntame lo que quieras. Aquí no hay prisa»."
+      ],
+      "frases_confesion_nada": [
+        "«¿Nada que te pese? Bueno. A veces también hay que venir a dar las gracias»."
+      ],
+      "frases_confesion_pequenas": [
+        "Le cuentas las pequeñas cosas de cada día: una mala contestación, una mentira piadosa, la paciencia que se acaba. «Eso nos pasa a todos. Lo importante es darse cuenta»."
+      ],
+      "frases_confesion_mientes": [
+        "Dices que no has hecho nada malo. Al otro lado, un silencio largo. «Si algún día quieres hablar de verdad, aquí estaré»."
+      ],
+      "frases_confesion_calla": [
+        "«Lo que no estés listo para contar, ya lo contarás. Nadie te obliga»."
+      ],
+      "frases_confesion_absolucion": [
+        "{cura} reza en voz baja y traza una cruz: «Yo te absuelvo de tus pecados. Vete en paz»."
+      ],
+      "frases_confesion_secreto": [
+        "«Lo que se dice aquí no sale de aquí. Ni a la policía, ni a nadie. Eso ya lo sabes»."
+      ],
+      "frases_penitencia_cumplida": [
+        "Has cumplido la penitencia que te puso {cura}. Te sientes en paz contigo mism[o|a]."
+      ],
+      "frases_vela": [
+        "Echas la moneda, enciendes una vela ante el altar de {patron} y te quedas un momento mirando la llama."
+      ],
+      "frases_rezar": [
+        "Te sientas en un banco del fondo y rezas en silencio. Se oye un murmullo de rezos, los pasos de alguien y nada más. Al rato, sales más tranquil[o|a]."
+      ],
+      "frases_donativo": [
+        "Echas {euros} en el cepillo. Las monedas caen en la caja de madera."
+      ],
+      "frases_cepillo_robas": [
+        "Fuerzas la cerradura del cepillo con la navaja. Dentro hay {euros} euros en monedas y billetes pequeños."
+      ],
+      "frases_cepillo_visto": [
+        "Una señora que rezaba en primera fila se vuelve y te ve: «¡Al ladrón! ¡Están robando el cepillo!»"
+      ],
+      "frases_cepillo_vacio": [
+        "El cepillo está casi vacío: alguien lo vació hace poco."
+      ],
+      "frases_bautizo_anuncio": [
+        "Hoy, a las {hora}, el bautizo de {nombre}, de la familia {apellido}."
+      ],
+      "frases_bautizo": [
+        "La familia {apellido} se reúne junto a la pila. Los abuelos, con su mejor traje; un primo pequeño que no para quieto.",
+        "{cura} derrama el agua sobre la cabeza de {nombre}: «Yo te bautizo en el nombre del Padre, y del Hijo, y del Espíritu Santo». {nombre} llora con todas sus fuerzas y todos se ríen.",
+        "A la salida, los padrinos tiran caramelos y monedas a los niños del barrio, que se pelean por ellos."
+      ],
+      "frases_funeral_anuncio": [
+        "Hoy, a las {hora}, el funeral de {nombre} {apellido}, de toda la vida del barrio."
+      ],
+      "frases_funeral": [
+        "La iglesia está llena de gente vestida de oscuro. Las campanas tocan a muerto, despacio.",
+        "{cura} habla de {nombre}: de lo que trabajó, de la gente que quiso y de las tardes en la plaza. Alguien llora bajito en la primera fila.",
+        "A la salida, la familia recibe el pésame en la puerta."
+      ],
+      "frases_fiesta_anuncio": [
+        "Hoy son las fiestas de {patron} en {lugar}: misa mayor a las {misa} y procesión a las {procesion}."
+      ],
+      "frases_procesion_empieza": [
+        "Empieza la procesión de {patron}: la banda arranca y la imagen sale a hombros por la puerta de {iglesia}."
+      ],
+      "frases_procesion": [
+        "Caminas detrás de la imagen, entre la gente, con la banda delante. Los balcones están adornados con colchas.",
+        "En la esquina, los costaleros paran a descansar. Una mujer canta desde un balcón y la calle entera se calla para oírla.",
+        "La banda vuelve a arrancar y la imagen sigue su camino, despacio, entre aplausos."
+      ],
+      "frases_procesion_fin": [
+        "La imagen vuelve a entrar en {iglesia} entre vivas y aplausos. Los cohetes estallan en el cielo."
+      ],
+      "frases_procesion_calle": [
+        "Se oye la banda de la procesión de {patron} por las calles."
+      ],
+      "frases_coro_apuntarte": [
+        "La directora del coro te prueba la voz con un par de escalas y te apunta: «Ensayamos los {dia} a las {hora}. No faltes»."
+      ],
+      "frases_coro_ensayo": [
+        "Ensayo del coro. La directora reparte las partituras y da el tono con el órgano.",
+        "Cantáis el himno de {patron} tres veces seguidas. La tercera, por fin, os sale a todos a la vez.",
+        "La directora os felicita y os manda a casa: «El domingo, así»."
+      ],
+      "frases_boda_fecha": [
+        "{cura} apunta la fecha en el libro de la parroquia: el {dia}, a las {hora}, aquí, en {iglesia}. «Os espero un rato antes»."
+      ],
+      "frases_boda_campanas": [
+        "Las campanas repican a boda. Los invitados esperan en la puerta, con sus mejores galas."
+      ],
+      "frases_boda_entrada": [
+        "Suena la marcha nupcial en el órgano. {pareja} entra por el pasillo central del brazo de su padrino y se pone a tu lado."
+      ],
+      "frases_boda_lectura": [
+        "Una amiga de {pareja} lee la carta del apóstol: «El amor es paciente, es servicial; el amor no tiene envidia»."
+      ],
+      "frases_boda_homilia": [
+        "{cura} os habla a los dos: que el matrimonio es como una barca, que se rema a la vez o no avanza.",
+        "{cura} os habla a los dos: que el amor no se tiene, se hace, cada día, en las cosas pequeñas."
+      ],
+      "frases_boda_votos": [
+        "{cura} os pide que os deis el consentimiento. Te toca a ti."
+      ],
+      "votos": [
+        "Yo te quiero a ti como espos[a|o], y me entrego a ti, y prometo serte fiel en la prosperidad y en la adversidad, en la salud y en la enfermedad, todos los días de mi vida.",
+        "Te elijo a ti, hoy y cada mañana. Prometo cuidarte, escucharte y no soltarte la mano ni cuando venga mala mar.",
+        "No sé decir cosas bonitas, ya lo sabes. Pero prometo estar. Siempre."
+      ],
+      "frases_boda_votos_pareja": [
+        "{pareja} te mira a los ojos y dice los suyos, con la voz temblando. En la segunda fila alguien se suena la nariz."
+      ],
+      "frases_boda_anillos": [
+        "El padrino os acerca los anillos. Le pones el suyo a {pareja} y {pareja} te pone el tuyo."
+      ],
+      "frases_boda_declara": [
+        "{cura} sonríe: «Lo que Dios ha unido, que no lo separe el hombre. Podéis besaros»."
+      ],
+      "frases_boda_beso": [
+        "Os besáis y la iglesia entera aplaude."
+      ],
+      "frases_boda_abrazo": [
+        "Os abrazáis fuerte, y la iglesia entera aplaude."
+      ],
+      "frases_boda_arroz": [
+        "A la salida os espera una lluvia de arroz y pétalos, las campanas repicando y los gritos de «¡vivan los novios!»."
+      ],
+      "frases_boda_hecha": [
+        "Os habéis casado en {iglesia}. {pareja} no suelta tu mano."
+      ],
+      "frases_boda_falta": [
+        "Faltasteis a vuestra boda en {iglesia}. {pareja} no está contenta. Habla otra vez con {cura} para fijar otra fecha."
+      ],
+      "charla_saludo": [
+        "{cura}: «Bienvenid[o|a] a esta casa, que es de todos»."
+      ],
+      "charla_fe": [
+        "{cura}: «La fe no es tener todas las respuestas. Es seguir caminando aunque no las tengas»."
+      ],
+      "charla_consejo": [
+        "{cura}: «Lo que no puedas arreglar hoy, déjalo dormir. Mañana se ve distinto»."
+      ],
+      "charla_vida": [
+        "{cura}: «Aquí vienen a verme pescadores, camareros, policías y algún que otro sinvergüenza. A todos les abro la puerta»."
+      ],
+      "charla_boda": [
+        "{cura}: «¿Os queréis casar? Qué alegría. Fijamos el día cuando queráis»."
+      ]
+    }
+  ],
+  "iglesias": [
+    {
+      "id": "san_telmo",
+      "lugar": "iglesia",
+      "cura": "don Anselmo",
+      "cura_genero": "h",
+      "cura_caracter": "afable",
+      "cura_desc": "Don Anselmo Ferrer, el párroco de San Telmo. Sesenta y ocho años, hijo y nieto de pescadores, con las manos grandes y la risa fácil. Lleva treinta años en el Barrio Viejo y conoce a todo el mundo por su nombre.",
+      "abre": 8,
+      "cierra": 21,
+      "misas": [
+        "9:00",
+        "19:00"
+      ],
+      "misas_sabado": [
+        "19:00"
+      ],
+      "misas_domingo": [
+        "10:00",
+        "12:00",
+        "19:00"
+      ],
+      "patron": "San Telmo",
+      "fiesta_cada": 28,
+      "fiesta_dia": 14,
+      "fiesta_misa": "12:00",
+      "procesion": "19:00",
+      "coro_dia": "jueves",
+      "coro_hora": "20:00",
+      "boda_precio": 600,
+      "charla_saludo": [
+        "{cura}: «¡Hombre, cuánto bueno por aquí! Pasa, pasa, que la casa de Dios no cierra a nadie la puerta»."
+      ],
+      "charla_iglesia": [
+        "{cura}: «San Telmo es el patrón de los marineros. Esta iglesia la levantaron los pescadores con sus manos, en el siglo dieciocho, piedra a piedra. Por eso la campana se oye desde el mar: para que los de fuera supieran volver»."
+      ],
+      "charla_fe": [
+        "{cura}: «Mi padre decía que en el mar nadie es ateo cuando viene la tormenta. Yo creo que la fe es eso: saber que no estás solo cuando todo se mueve»."
+      ],
+      "charla_consejo": [
+        "{cura}: «Si algo te pesa, suéltalo poco a poco, como quien larga cabo. De golpe se te va la barca»."
+      ],
+      "charla_vida": [
+        "{cura}: «Yo iba para pescador, como mi padre. Pero un invierno el mar se llevó a mi hermano, y algo cambió. Desde entonces, en lugar de redes, echo una mano»."
+      ]
+    },
+    {
+      "id": "cumbre",
+      "lugar": "ff_ermita",
+      "cura": "don Julián",
+      "cura_genero": "h",
+      "cura_caracter": "sereno",
+      "cura_desc": "Don Julián, el cura que sube a la ermita los domingos desde el pueblo. Habla poco y despacio, camina todo el valle a pie y sabe el nombre de cada árbol.",
+      "abre": 9,
+      "cierra": 19,
+      "solo_domingos": true,
+      "misas_domingo": [
+        "12:00"
+      ],
+      "patron": "la Virgen de la Cumbre",
+      "fiesta_cada": 28,
+      "fiesta_dia": 21,
+      "fiesta_misa": "12:00",
+      "procesion": "18:00",
+      "boda_precio": 400,
+      "charla_saludo": [
+        "{cura}: «Buenas. Siéntate, que la cuesta cansa»."
+      ],
+      "charla_iglesia": [
+        "{cura}: «La ermita es más vieja que el pueblo. Dicen que un pastor encontró aquí la imagen, entre las piedras. Desde entonces, cada año, el valle entero sube en romería»."
+      ],
+      "charla_fe": [
+        "{cura}: «Aquí arriba, con este silencio, la fe se oye mejor. Abajo hay mucho ruido»."
+      ],
+      "charla_consejo": [
+        "{cura}: «Camina. Las cosas se ordenan solas cuando uno anda»."
+      ],
+      "charla_vida": [
+        "{cura}: «Tengo tres pueblos y una ermita. Los domingos subo andando. El médico dice que por eso no me muero»."
+      ]
+    },
+    {
+      "id": "san_isidro",
+      "lugar": "vs_iglesia",
+      "cura": "don Ramiro",
+      "cura_genero": "h",
+      "cura_caracter": "campechano",
+      "cura_desc": "Don Ramiro Peña, el cura de Villaseca. Cincuenta y dos años, campechano, del equipo del pueblo hasta la médula y con un tractor viejo que arregla él mismo.",
+      "abre": 8,
+      "cierra": 21,
+      "misas": [
+        "20:00"
+      ],
+      "misas_sabado": [
+        "20:00"
+      ],
+      "misas_domingo": [
+        "11:00",
+        "20:00"
+      ],
+      "patron": "San Isidro",
+      "fiesta_cada": 28,
+      "fiesta_dia": 7,
+      "fiesta_misa": "12:00",
+      "procesion": "19:00",
+      "coro_dia": "martes",
+      "coro_hora": "20:30",
+      "boda_precio": 450,
+      "charla_saludo": [
+        "{cura}: «¡Buenas! ¿Vienes a misa o a preguntarme por el partido del domingo? Que de las dos cosas sé»."
+      ],
+      "charla_iglesia": [
+        "{cura}: «La iglesia de San Isidro tiene más de cuatrocientos años, y las cigüeñas del campanario, casi los mismos. San Isidro era labrador: el patrón de los que trabajan la tierra. Aquí le tenemos mucha devoción»."
+      ],
+      "charla_fe": [
+        "{cura}: «La fe es como sembrar: echas la semilla, esperas y no sabes muy bien qué va a salir. Pero sin echarla no sale nada»."
+      ],
+      "charla_consejo": [
+        "{cura}: «Lo que se rompe se arregla, como el tractor. Lo que no se arregla es lo que no se intenta»."
+      ],
+      "charla_vida": [
+        "{cura}: «Me ordenaron en la ciudad, pero soy de pueblo. Cuando me mandaron aquí, mi madre lloró de alegría»."
+      ]
+    },
+    {
+      "id": "catedral",
+      "lugar": "sl_catedral",
+      "cura": "don Ignacio",
+      "cura_genero": "h",
+      "cura_caracter": "culto",
+      "cura_desc": "Don Ignacio Valcárcel, canónigo de la Catedral de San Lucero. Sesenta años, profesor de historia en la universidad, serio pero amable, con una biblioteca que no le cabe en casa.",
+      "abre": 8,
+      "cierra": 21,
+      "misas": [
+        "8:30",
+        "13:00",
+        "19:30"
+      ],
+      "misas_sabado": [
+        "13:00",
+        "19:30"
+      ],
+      "misas_domingo": [
+        "10:00",
+        "12:00",
+        "13:00",
+        "19:30"
+      ],
+      "patron": "San Lucero",
+      "fiesta_cada": 28,
+      "fiesta_dia": 27,
+      "fiesta_misa": "12:00",
+      "procesion": "20:00",
+      "coro_dia": "miércoles",
+      "coro_hora": "19:00",
+      "boda_precio": 900,
+      "charla_saludo": [
+        "{cura}: «Buenas tardes. Bienvenid[o|a] a la catedral. Si quiere, le cuento algo de ella»."
+      ],
+      "charla_iglesia": [
+        "{cura}: «La catedral se empezó en el siglo trece y se terminó tres siglos después: por eso tiene un poco de cada estilo. El órgano es del dieciocho y todavía suena como el primer día»."
+      ],
+      "charla_fe": [
+        "{cura}: «He estudiado mucho, y cuanto más sé, más preguntas tengo. La fe no está reñida con las preguntas: vive de ellas»."
+      ],
+      "charla_consejo": [
+        "{cura}: «Antes de decidir algo grande, duerma una noche. Y después, otra. Las prisas son malas consejeras»."
+      ],
+      "charla_vida": [
+        "{cura}: «Doy clase de historia por las mañanas y por las tardes estoy aquí. Mis alumnos dicen que soy el único profesor que también confiesa»."
+      ]
+    },
+    {
+      "id": "san_roque",
+      "lugar": "vo_ermita",
+      "cura": "don Fermín",
+      "cura_genero": "h",
+      "cura_caracter": "sereno",
+      "cura_desc": "Don Fermín, el cura que lleva la ermita de San Roque. Mayor, tranquilo, con un perro que le sigue a todas partes, como al santo.",
+      "abre": 9,
+      "cierra": 19,
+      "misas_domingo": [
+        "12:00"
+      ],
+      "solo_domingos": true,
+      "patron": "San Roque",
+      "fiesta_cada": 28,
+      "fiesta_dia": 16,
+      "fiesta_misa": "12:00",
+      "procesion": "19:00",
+      "boda_precio": 400,
+      "charla_iglesia": [
+        "{cura}: «San Roque cuidaba de los enfermos y un perro le llevaba pan. Por eso mi perro viene a misa: tradición obliga»."
+      ]
+    }
+  ],
+  "sermones": [
+    {
+      "id": "perdon",
+      "titulo": "El perdón",
+      "partes": [
+        "«Hoy quiero hablaros del perdón. No del que se pide, que es difícil, sino del que se da, que lo es todavía más».",
+        "«El hijo que se fue lo gastó todo. Y el padre, cada tarde, salía al camino a mirar. No para echarle nada en cara: para verlo volver».",
+        "«Todos tenemos a alguien a quien no hemos perdonado. A veces, a nosotros mismos. Y eso pesa más que cualquier saco».",
+        "«Esta semana, pensad en esa persona. No hace falta llamarla. Basta con empezar a soltar»."
+      ]
+    },
+    {
+      "id": "mar",
+      "titulo": "El trabajo y el mar",
+      "partes": [
+        "«Los pescadores salen de noche y vuelven de madrugada. Muchas veces, con las redes vacías. Y al día siguiente, vuelven a salir».",
+        "«Eso es la esperanza: no saber si va a haber pesca y echar las redes igual».",
+        "«En esta ciudad hay mucho trabajo honrado que nadie ve: la que limpia el portal antes de que amanezca, el que conduce el autobús de las seis».",
+        "«Que nunca nos parezca poca cosa lo que hacemos bien. Ahí también está Dios, entre las redes y las escobas»."
+      ]
+    },
+    {
+      "id": "mayores",
+      "titulo": "Cuidar a los mayores",
+      "partes": [
+        "«Esta semana he visitado a muchos de nuestros mayores. Algunos llevan días sin hablar con nadie».",
+        "«Nos enseñaron a andar, a hablar, a pescar, a sembrar. Y ahora, a veces, no tenemos ni diez minutos para ellos».",
+        "«Una visita, una llamada, un rato en el banco de la plaza. No cuesta dinero y vale más que cualquier regalo».",
+        "«El que cuida a un mayor está cuidando su propio futuro. Y, sobre todo, está devolviendo lo que recibió»."
+      ]
+    },
+    {
+      "id": "forastero",
+      "titulo": "El forastero",
+      "partes": [
+        "«El que llega de fuera no conoce las calles, ni las costumbres, ni a nadie. Todos hemos sido forasteros alguna vez».",
+        "«En el evangelio, el que ayuda al herido del camino no es el sacerdote ni el importante: es un extranjero que pasaba por allí».",
+        "«Abrir la puerta da miedo. Pero una ciudad que cierra todas sus puertas acaba muy sola».",
+        "«Si esta semana alguien os pregunta por una calle, no le indiquéis solo el camino: acompañadle un trecho»."
+      ]
+    },
+    {
+      "id": "paciencia",
+      "titulo": "La paciencia",
+      "partes": [
+        "«Vivimos con prisa. Queremos todo ya: el dinero, el éxito, las respuestas».",
+        "«El labrador no tira de la planta para que crezca antes. Si lo hace, la arranca».",
+        "«Hay cosas en la vida que solo se arreglan con tiempo: una herida, una amistad rota, un error de juventud».",
+        "«Tened paciencia con los demás. Y tened paciencia con vosotros mismos, que también estáis creciendo»."
+      ]
+    },
+    {
+      "id": "esperanza",
+      "titulo": "La esperanza tras una pérdida",
+      "partes": [
+        "«Muchos de los que estáis hoy aquí habéis perdido a alguien este año. Y venís con ese hueco dentro».",
+        "«No os voy a decir que no duele. Duele. Jesús también lloró por su amigo».",
+        "«Pero el amor no se acaba con la muerte. Se queda en lo que nos enseñaron, en cómo nos miraban, en lo que hacemos por ellos».",
+        "«Cuando volváis a casa, encended una luz por ellos. Y seguid viviendo, que eso es lo que querrían»."
+      ]
+    },
+    {
+      "id": "tierra",
+      "titulo": "La tierra y la semilla",
+      "iglesias": [
+        "san_isidro",
+        "cumbre",
+        "san_roque"
+      ],
+      "partes": [
+        "«San Isidro era labrador. Cuentan que mientras rezaba, los ángeles le araban la tierra. Yo no he visto ángeles con arado, pero sí a muchos vecinos echando una mano».",
+        "«La semilla que cae en buena tierra da fruto. Y la buena tierra se trabaja: se cava, se abona, se riega».",
+        "«El corazón es igual. Si no se cuida, se llena de piedras y de zarzas».",
+        "«Esta semana, quitad una piedra. Solo una. Ya veréis cómo se nota»."
+      ]
+    },
+    {
+      "id": "dinero",
+      "titulo": "El dinero y lo que vale",
+      "iglesias": [
+        "catedral",
+        "san_telmo"
+      ],
+      "partes": [
+        "«Hay quien dice que todo tiene un precio. Yo os digo que lo más importante no lo tiene».",
+        "«Se puede comprar una casa, pero no un hogar. Se puede comprar compañía, pero no un amigo».",
+        "«El dinero es un buen criado y un mal amo. Cuando manda él, todo lo demás obedece».",
+        "«Preguntaos esta semana: lo que tengo, ¿me sirve a mí, o yo le sirvo a ello?»."
+      ]
+    }
+  ],
+  "pecados": [
+    {
+      "id": "danar",
+      "stat": "enemigos",
+      "gravedad": 3,
+      "confiesas": "He hecho daño a otras personas, mucho daño. Más de una vez: {n} veces.",
+      "respuestas": [
+        "«Eso es muy grave, y lo sabes, porque has venido. La vida de cada persona es sagrada. Pide perdón a Dios y, si puedes, a quien dejaste herido o a los suyos»."
+      ]
+    },
+    {
+      "id": "atracos",
+      "stat": "atracos",
+      "gravedad": 3,
+      "devolver": true,
+      "confiesas": "He atracado. {n} veces.",
+      "respuestas": [
+        "«Robar a punta de miedo deja una herida en quien lo sufre que tarda mucho en cerrarse. Lo que se quita, se devuelve, como se pueda»."
+      ]
+    },
+    {
+      "id": "secuestros",
+      "stat": "secuestros",
+      "gravedad": 3,
+      "confiesas": "He retenido a gente contra su voluntad. {n} veces.",
+      "respuestas": [
+        "«Quitarle a alguien la libertad es quitarle casi todo. Esto no se arregla con rezar: hay que cambiar de vida»."
+      ]
+    },
+    {
+      "id": "locales",
+      "stat": "atracos_locales",
+      "gravedad": 2,
+      "devolver": true,
+      "confiesas": "He atracado tiendas y locales. {n} veces.",
+      "respuestas": [
+        "«Detrás de cada mostrador hay alguien que se levanta a las seis. Piensa en esa persona la próxima vez»."
+      ]
+    },
+    {
+      "id": "coches",
+      "stat": "vehiculos_robados",
+      "gravedad": 2,
+      "devolver": true,
+      "minimo": 1,
+      "confiesas": "He robado vehículos. {n} en total.",
+      "respuestas": [
+        "«Lo que es de otro es de otro, aunque esté aparcado en la calle. Algún día alguien te dejará a ti a pie, y entenderás»."
+      ]
+    },
+    {
+      "id": "hurtos",
+      "stat": "hurtos",
+      "gravedad": 2,
+      "devolver": true,
+      "confiesas": "He robado cosas, o dinero. {n} veces.",
+      "respuestas": [
+        "«Gracias por decirlo. Lo robado pesa más que lo ganado, ¿verdad? Lo que se pueda devolver, se devuelve»."
+      ]
+    },
+    {
+      "id": "cepillos",
+      "stat": "cepillos",
+      "gravedad": 2,
+      "devolver": true,
+      "confiesas": "He robado el cepillo de una iglesia. {n} veces.",
+      "respuestas": [
+        "«Ese dinero era para los que no tienen. No te voy a echar la bronca: ya te la estás echando tú. Devuélvelo como puedas»."
+      ]
+    },
+    {
+      "id": "trapicheo",
+      "stat": "vendido",
+      "gravedad": 2,
+      "confiesas": "He vendido sustancias que hacen daño, por {n} euros.",
+      "respuestas": [
+        "«Cada dosis que vendes es la desgracia de una familia. Conozco a muchas de esas madres: vienen aquí a llorar»."
+      ]
+    },
+    {
+      "id": "tributos",
+      "stat": "tributos_cobrados",
+      "gravedad": 2,
+      "confiesas": "He cobrado a otros por dejarles en paz. {n} veces.",
+      "respuestas": [
+        "«Vivir del miedo de los demás es la peor forma de vivir. Para ellos y para ti»."
+      ]
+    },
+    {
+      "id": "destrozos",
+      "stat": "destrozos",
+      "gravedad": 1,
+      "confiesas": "He destrozado cosas que no eran mías. {n} veces.",
+      "respuestas": [
+        "«Lo que se rompe se puede arreglar o pagar. Empieza por ahí»."
+      ]
+    },
+    {
+      "id": "blanqueo",
+      "stat": "blanqueado",
+      "gravedad": 1,
+      "minimo": 100,
+      "confiesas": "He movido dinero que no podía justificar: {n} euros.",
+      "respuestas": [
+        "«El dinero sucio mancha las manos que lo tocan, aunque luego se lave. Piensa de dónde viene»."
+      ]
+    },
+    {
+      "id": "peleas",
+      "stat": "peleas_banda",
+      "gravedad": 1,
+      "confiesas": "Me he peleado, más de lo que debería. {n} veces.",
+      "respuestas": [
+        "«La rabia es mala consejera. Cuenta hasta diez, y si no basta, hasta cien»."
+      ]
+    }
+  ],
+  "penitencias": [
+    {
+      "id": "rezar_leve",
+      "tipo": "rezar",
+      "gravedad": 1,
+      "texto": "reza un rato en silencio en cualquier iglesia y piensa en lo que has hecho."
+    },
+    {
+      "id": "limosna_leve",
+      "tipo": "limosna",
+      "gravedad": 1,
+      "euros": 10,
+      "texto": "deja una limosna de {euros} euros en el cepillo de cualquier iglesia."
+    },
+    {
+      "id": "rezar_media",
+      "tipo": "rezar",
+      "gravedad": 2,
+      "texto": "vuelve otro día, reza en silencio y pide perdón por lo que has hecho."
+    },
+    {
+      "id": "limosna_media",
+      "tipo": "limosna",
+      "gravedad": 2,
+      "euros": 50,
+      "texto": "da {euros} euros de limosna para los que no tienen, en el cepillo o en la colecta."
+    },
+    {
+      "id": "devolver_media",
+      "tipo": "devolver",
+      "gravedad": 2,
+      "euros": 100,
+      "texto": "devuelve lo que puedas de lo que te llevaste: deja {euros} euros en el cepillo, para los pobres de la parroquia."
+    },
+    {
+      "id": "voluntariado_media",
+      "tipo": "voluntariado",
+      "gravedad": 2,
+      "texto": "echa una mano a los demás: haz un voluntariado en el banco de alimentos o en una asociación."
+    },
+    {
+      "id": "devolver_grave",
+      "tipo": "devolver",
+      "gravedad": 3,
+      "euros": 300,
+      "texto": "devuelve parte de lo que quitaste: deja {euros} euros en el cepillo, para los que lo pasan mal."
+    },
+    {
+      "id": "voluntariado_grave",
+      "tipo": "voluntariado",
+      "gravedad": 3,
+      "texto": "haz algo por los demás con tus manos: un voluntariado en el banco de alimentos o en una asociación del barrio."
+    }
+  ],
+  "congregaciones": [
+    {
+      "id": "alba_serena",
+      "lugar": "fabrica",
+      "nombre": "Comunidad del Alba Serena",
+      "fundador": "el hermano Teodoro",
+      "desc": "En una nave de la fábrica abandonada, una pancarta de tela: «Comunidad del Alba Serena. Puertas abiertas». Dentro, sillas plegables, un altar de madera contrachapada y un ordenador con muchas cuentas.",
+      "blanqueo_max": 4000,
+      "blanqueo_comision": 14,
+      "blanqueo_riesgo": 5,
+      "inspeccion_pct": 6,
+      "multa": 3000,
+      "cierre_dias": 5,
+      "prestigio_pillado": 5,
+      "frases_puerta": [
+        "Una asociación que se hace llamar comunidad espiritual. No tiene nada que ver con ninguna iglesia: se reúnen los domingos y piden donativos."
+      ],
+      "frases_presenta": [
+        "El hermano Teodoro, traje caro y sonrisa de anuncio, te habla bajito: «Aquí todos los donativos son bienvenidos, y no preguntamos de dónde vienen. Te damos tu recibo de donación, con su sello y su desgravación. Por las molestias, nos quedamos una pequeña parte»."
+      ],
+      "frases_donativo": [
+        "El hermano Teodoro cuenta los billetes sin mirarte y te tiende un recibo de la Comunidad del Alba Serena."
+      ],
+      "frases_inspeccion": [
+        "Llega una inspección de Hacienda: revisan las cuentas de la comunidad y tiran del hilo hasta tu recibo. Multa de {multa} euros, antecedentes, y la nave precintada {dias} días."
+      ],
+      "frases_cerrada": [
+        "La nave está precintada por Hacienda. Quedan {dias} días."
+      ]
+    }
+  ]
+}

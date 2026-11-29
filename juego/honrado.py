@@ -1835,29 +1835,44 @@ class Honrado:
         self.cambiar_animo(15)
         self.decir(AJ.frase("frases_compromiso", n=pers["nombre"]) + tr(' La boda puede ser dentro de {entero} días.').format(entero=(AJ.entero('boda_dias'))), True)
 
-    def hon_casarse(self, pers):
+    def hon_boda_motivo(self, pers, pronto=True):
+        """Por qué no os podéis casar ahora, o cadena vacía. Lo usan la boda sencilla y la boda por la iglesia (iglesias.py).
+        Con pronto=False no mira si ha pasado el tiempo desde que os prometisteis (para fijar una fecha más adelante)."""
         j = self.j
         r = self.relacion(pers["id"])
         if r.get("compromiso") == "casados":
-            return self.decir(tr("Ya estáis casados."), True)
+            return tr("Ya estáis casados.")
         if r.get("compromiso") != "prometidos" or j.pareja != pers["id"]:
-            return self.decir(tr("Antes tenéis que estar prometidos."), True)
+            return tr("Antes tenéis que estar prometidos.")
         faltan = int(r.get("compromiso_dia", self.dia)) + AJ.entero("boda_dias") - self.dia
-        if faltan > 0:
-            return self.decir(tr('Una boda no se prepara en un día: podréis casaros dentro de {faltan} {v}.').format(faltan=(faltan), v=(tr('día') if faltan == 1 else tr('días'))), True)
+        if pronto and faltan > 0:
+            return tr('Una boda no se prepara en un día: podréis casaros dentro de {faltan} {v}.').format(faltan=(faltan), v=(tr('día') if faltan == 1 else tr('días')))
         if j.estrellas:
-            self.app.son("error")
-            return self.decir(tr("Con la policía buscándote no hay boda que valga."), True)
-        if not self.pagar_sin_fiar(AJ.entero("boda_precio")):
-            return None
+            return tr("Con la policía buscándote no hay boda que valga.")
+        return ""
+
+    def hon_boda_celebrar(self, pers, frase=None, horas=6, prestigio=0.0):
+        """Os casáis: el estado de casados, la afinidad, el ánimo y el prestigio. La boda sencilla y la de la iglesia acaban aquí."""
+        j = self.j
+        r = self.relacion(pers["id"])
         r["compromiso"], r["boda_dia"], r["ultimo"] = "casados", self.dia, self.dia
         r["afinidad"] = 100
         j.stats["bodas"] = j.stats.get("bodas", 0) + 1
-        self.pasar_horas(6)
+        self.pasar_horas(horas)
         self.son("pareja", cat="interfaz")
         self.cambiar_animo(25)
-        self.cambiar_ciudadania(AJ("boda_prestigio"))
-        self.decir(AJ.frase("frases_boda", n=pers["nombre"]) + tr(' Son las {hora_txt}.').format(hora_txt=(self.hora_txt())), True)
+        self.cambiar_ciudadania(AJ("boda_prestigio") + prestigio)
+        self.decir((frase or AJ.frase("frases_boda", n=pers["nombre"])) + tr(' Son las {hora_txt}.').format(hora_txt=(self.hora_txt())), True)
+
+    def hon_casarse(self, pers):
+        motivo = self.hon_boda_motivo(pers)
+        if motivo:
+            if self.j.estrellas and motivo == tr("Con la policía buscándote no hay boda que valga."):
+                self.app.son("error")
+            return self.decir(motivo, True)
+        if not self.pagar_sin_fiar(AJ.entero("boda_precio")):
+            return None
+        self.hon_boda_celebrar(pers)
 
     # ------------------------------------------------------------------ el paso de los días y el tic
     def dia_honrado(self):

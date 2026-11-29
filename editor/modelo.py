@@ -252,10 +252,10 @@ class Catalogo:
                  "fantasia": ("fantasias", b.get("fantasias", [])),
                  "arquetipo_sustancia": ("arquetipos_sustancias", b.get("arquetipos_sustancias", [])),
                  "juego_ocio": ("juegos_ocio", b.get("juegos_ocio", [])), "presa_caza": ("presas_caza", b.get("presas_caza", [])),
-                 "licencia_ocio": ("licencias_ocio", b.get("licencias_ocio", []))}
+                 "licencia_ocio": ("licencias_ocio", b.get("licencias_ocio", [])), "iglesia": ("iglesias", b.get("iglesias", []))}
         if ref in tabla:
             clave, lista = tabla[ref]
-            campo = "titulo" if ref == "mision" else "nombre"
+            campo = "titulo" if ref == "mision" else "cura" if ref == "iglesia" else "nombre"
             out = {x["id"]: str(x.get(campo, x["id"])) for x in lista}
             for x in sec.get(clave, []):
                 if x.get("id"):

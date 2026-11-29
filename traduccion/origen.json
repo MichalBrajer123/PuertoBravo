@@ -2613,6 +2613,7 @@
 "editor/esquema.py"
 ],
 "1 euro": [
+"juego/iglesias.py",
 "juego/ocio.py"
 ],
 "1 kilo": [
@@ -2868,8 +2869,20 @@
 "A la que sube el piloto automático.": [
 "editor/esquema_vuelo.py"
 ],
+"A la salida os espera una lluvia de arroz y pétalos, las campanas repicando y los gritos de «¡vivan los novios!».": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
 "A la salida, el de la corbata te espera junto a su coche.": [
 "data/datos/misiones_extra2.json"
+],
+"A la salida, la familia recibe el pésame en la puerta.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
+"A la salida, los padrinos tiran caramelos y monedas a los niños del barrio, que se pelean por ellos.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
 ],
 "A la sartén": [
 "editor/esquema.py"
@@ -3420,6 +3433,9 @@
 "Ac&tualizar las listas\tF6": [
 "panel_servidor/ventana.py"
 ],
+"Acaba la procesión": [
+"editor/esquema_iglesias.py"
+],
 "Acaban": [
 "editor/esquema_vuelo.py"
 ],
@@ -3579,6 +3595,12 @@
 "Acerca del panel": [
 "panel_servidor/ventana.py"
 ],
+"Acercarte a comulgar": [
+"juego/menus_iglesia.py"
+],
+"Acercarte a recibir la bendición": [
+"juego/menus_iglesia.py"
+],
 "Acercarte para un beso": [
 "data/datos/escenas_privadas.json"
 ],
@@ -3611,6 +3633,12 @@
 ],
 "Acompañar a alguien hasta un lugar": [
 "editor/esquema.py"
+],
+"Acompañar en el dolor también es estar.": [
+"juego/menus_iglesia.py"
+],
+"Acompañar la procesión de {patron}": [
+"juego/menus_iglesia.py"
 ],
 "Acompañarle a buscarlo": [
 "juego/dependiente.py"
@@ -4259,6 +4287,9 @@
 "Al entrar bajo techo, el helicóptero te pierde de vista.": [
 "juego/calle.py"
 ],
+"Al entrar en la iglesia": [
+"editor/esquema_iglesias.py"
+],
 "Al entrar os interrumpe el despertador de {n}. Sigue puesto a la hora del turno de ayer.": [
 "data/datos/escenas_privadas.json"
 ],
@@ -4271,6 +4302,9 @@
 ],
 "Al forzar un coche, de cada cien, cuántos tienen algo en la guantera": [
 "editor/esquema.py"
+],
+"Al hacer un donativo": [
+"editor/esquema_iglesias.py"
 ],
 "Al ingresar": [
 "editor/esquema.py"
@@ -5148,6 +5182,9 @@
 "Anselmo, doña Remedios y yo hemos tenido una idea. Un acuerdo entre los tres sitios: el vino, el mercado y el periódico, sin dueños por medio.": [
 "data/datos/misiones_extra2.json"
 ],
+"Ante el altar, por quien quieras. Te deja un momento de calma.": [
+"juego/menus_iglesia.py"
+],
 "Antecedentes": [
 "editor/esquema_honrado.py",
 "editor/esquema_honrado.py",
@@ -5184,6 +5221,10 @@
 ],
 "Antes de firmar nada, date una vuelta. En el centro cívico del Barrio Viejo pregunta por Paulino: da las clases. Y pásate por el comedor social, que allí se conoce al barrio de verdad.": [
 "data/datos/misiones_honrada.json"
+],
+"Antes de la comunión, {cura} recuerda: «Quien vaya a comulgar, que lo haga habiéndose confesado si lleva algo grave en la conciencia. Quien no, puede acercarse con los brazos cruzados y recibir la bendición».": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
 ],
 "Antes de levantaros os repartís las últimas dos tiritas.": [
 "data/datos/escenas_privadas.json"
@@ -5269,6 +5310,15 @@
 ],
 "Anuncio a todos": [
 "panel_servidor/ventana.py"
+],
+"Anuncio de las fiestas": [
+"editor/esquema_iglesias.py"
+],
+"Anuncio de un bautizo": [
+"editor/esquema_iglesias.py"
+],
+"Anuncio de un funeral": [
+"editor/esquema_iglesias.py"
 ],
 "Apagando.": [
 "servidor/nucleo.py"
@@ -5478,6 +5528,9 @@
 "Apuntarlo tal cual y avisar a tu jefe": [
 "data/datos/vida.json"
 ],
+"Apuntarte al coro": [
+"juego/menus_iglesia.py"
+],
 "Apuntas a la {n}.": [
 "juego/ocio_juegos.py"
 ],
@@ -5651,6 +5704,9 @@
 ],
 "Aquí no pueden venir a buscarte: sal a la calle.": [
 "juego/guerra.py"
+],
+"Aquí no se celebran bodas": [
+"editor/esquema_iglesias.py"
 ],
 "Aquí no se corre por dinero. Se corre por favores, que valen más.": [
 "data/datos/misiones_extra3.json"
@@ -5963,6 +6019,9 @@
 "juego/compra.py",
 "data/datos/vida.json"
 ],
+"Arroz y aplausos": [
+"juego/catalogo_sonidos.py"
+],
 "Arroz, un paquete": [
 "juego/compra.py",
 "data/datos/vida.json"
@@ -6063,6 +6122,12 @@
 ],
 "Asistencia: sin policía": [
 "juego/menus_juego.py"
+],
+"Asistir al bautizo de {nombre}": [
+"juego/menus_iglesia.py"
+],
+"Asistir al funeral de {nombre} {apellido}": [
+"juego/menus_iglesia.py"
 ],
 "Astilleros del Poniente": [
 "data/datos/vida.json"
@@ -7139,6 +7204,9 @@
 "Banda con la que cambia la relación": [
 "editor/esquema.py"
 ],
+"Banda de la procesión": [
+"juego/catalogo_sonidos.py"
+],
 "Banda de pinchos": [
 "juego/catalogo_sonidos.py"
 ],
@@ -7327,6 +7395,9 @@
 "Bautiza este vehículo, gratis. El juego dirá ese nombre al subir, al localizarlo y en las listas, y el vehículo queda a tu nombre: ya no se pierde en la calle.": [
 "juego/menus_juego.py"
 ],
+"Bautizos, funerales, fiestas y coro": [
+"editor/esquema_iglesias.py"
+],
 "Bazar": [
 "juego/compra.py",
 "data/datos/vida.json"
@@ -7437,6 +7508,9 @@
 ],
 "Berta": [
 "data/mods/penas_altas.json"
+],
+"Besar a {nombre}": [
+"juego/menus_iglesia.py"
 ],
 "Besarle antes de que diga nada": [
 "juego/laboratorio.py"
@@ -7643,6 +7717,9 @@
 "editor/esquema_imperio.py",
 "editor/esquema_imperio.py"
 ],
+"Blanqueo de dinero con donativos a una falsa congregación": [
+"juego/menus_iglesia.py"
+],
 "Blindaje": [
 "juego/sistemas.py",
 "data/datos/vida.json"
@@ -7721,6 +7798,51 @@
 ],
 "Bocina de camión": [
 "juego/catalogo_sonidos.py"
+],
+"Boda: el abrazo": [
+"editor/esquema_iglesias.py"
+],
+"Boda: el arroz a la salida": [
+"editor/esquema_iglesias.py"
+],
+"Boda: el beso": [
+"editor/esquema_iglesias.py"
+],
+"Boda: el sacerdote os declara casados": [
+"editor/esquema_iglesias.py"
+],
+"Boda: faltasteis": [
+"editor/esquema_iglesias.py"
+],
+"Boda: la entrada": [
+"editor/esquema_iglesias.py"
+],
+"Boda: la homilía": [
+"editor/esquema_iglesias.py"
+],
+"Boda: la lectura": [
+"editor/esquema_iglesias.py"
+],
+"Boda: las campanas": [
+"editor/esquema_iglesias.py"
+],
+"Boda: los anillos": [
+"editor/esquema_iglesias.py"
+],
+"Boda: los votos de tu pareja": [
+"editor/esquema_iglesias.py"
+],
+"Boda: los votos que puedes elegir": [
+"editor/esquema_iglesias.py"
+],
+"Boda: se fija la fecha": [
+"editor/esquema_iglesias.py"
+],
+"Boda: te toca decir los votos": [
+"editor/esquema_iglesias.py"
+],
+"Boda: ya estáis casados": [
+"editor/esquema_iglesias.py"
 ],
 "Bodega La Cepa": [
 "data/datos/ciudad.json"
@@ -8302,6 +8424,9 @@
 "Cada cuántos días se reparten dividendos": [
 "editor/esquema.py"
 ],
+"Cada cuántos días son las fiestas": [
+"editor/esquema_iglesias.py"
+],
 "Cada cuántos kilómetros se pincha, de media": [
 "editor/esquema.py"
 ],
@@ -8322,6 +8447,9 @@
 ],
 "Cada detención y cada multa que pagas a un agente queda apuntada, más grave cuanto más te buscaban. Caducan solas con el tiempo.": [
 "juego/menus_honrado.py"
+],
+"Cada día admiten hasta un tope. Vuelve mañana.": [
+"juego/menus_iglesia.py"
 ],
 "Cada día cuelgan encargos nuevos. Vuelve mañana.": [
 "juego/contratos.py"
@@ -9159,6 +9287,16 @@
 "Caminante": [
 "juego/extras2.py"
 ],
+"Caminas con la banda y los vecinos por las calles, detrás de la imagen, y vuelves con ella a la iglesia.": [
+"juego/menus_iglesia.py"
+],
+"Caminas detrás de la imagen, entre la gente, con la banda delante. Los balcones están adornados con colchas.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
+"Caminas en silencio, entre la gente.": [
+"juego/menus_iglesia.py"
+],
 "Caminas hasta {}": [
 "juego/sistemas.py"
 ],
@@ -9292,7 +9430,13 @@
 "Campana del tranvía": [
 "juego/catalogo_sonidos.py"
 ],
+"Campanas de misa": [
+"juego/catalogo_sonidos.py"
+],
 "Campanilla de la puerta de la tienda": [
+"juego/catalogo_sonidos.py"
+],
+"Campanilla del altar": [
 "juego/catalogo_sonidos.py"
 ],
 "Campanitas del heladero": [
@@ -9359,6 +9503,28 @@
 "Canta boleros a medianoche y rock cuando nadie mira. Tímida fuera del escenario, y en él no hay quien le quite los ojos de encima.": [
 "data/mods/noches_de_neon.json"
 ],
+"Cantar bajito, siguiendo a los demás": [
+"juego/menus_iglesia.py"
+],
+"Cantar con fuerza": [
+"juego/menus_iglesia.py"
+],
+"Cantar con la gente": [
+"juego/menus_iglesia.py"
+],
+"Cantas bajito, pegad[o|a] a la voz de tu compañero, hasta que te la sabes.": [
+"juego/menus_iglesia.py"
+],
+"Cantas con el coro desde el lateral. Tu voz se pierde entre las demás, y eso es lo bonito.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
+"Cantas con fuerza. La directora te pide, con un gesto, que no tanto.": [
+"juego/menus_iglesia.py"
+],
+"Cantas las coplas con los vecinos, aunque no te sabes la letra entera.": [
+"juego/menus_iglesia.py"
+],
 "Cantera de pizarra": [
 "data/mods/penas_altas.json"
 ],
@@ -9367,6 +9533,9 @@
 ],
 "Cantidad: {v}": [
 "juego/ocio.py"
+],
+"Cantidades que se ofrecen en la colecta y en el cepillo, en euros": [
+"editor/esquema_iglesias.py"
 ],
 "Cantimplora de Los Aljibes": [
 "data/mods/bahia_del_ocaso.json"
@@ -9380,8 +9549,15 @@
 "Cantina del Salinero": [
 "data/mods/isla_de_los_vientos.json"
 ],
+"Canto de la asamblea": [
+"juego/catalogo_sonidos.py"
+],
 "Canto, toco y bailo. Y todo bien.": [
 "juego/respuestas_datos1.py"
+],
+"Cantáis el himno de {patron} tres veces seguidas. La tercera, por fin, os sale a todos a la vez.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
 ],
 "Capataz": [
 "data/mods/valdeolmos.json"
@@ -9736,6 +9912,7 @@
 "juego/extras2.py"
 ],
 "Carácter": [
+"editor/esquema_iglesias.py",
 "editor/esquema_ocio.py"
 ],
 "Carácter de la gente": [
@@ -9800,6 +9977,9 @@
 ],
 "Casad{o} veinte años, que se dice pronto. Nos conocimos en la feria, en los coches de choque, y desde entonces no hemos dejado de chocar.": [
 "juego/respuestas_datos1.py"
+],
+"Casaros por la iglesia: habla con el sacerdote de una iglesia": [
+"juego/menus_iglesia.py"
 ],
 "Casaros: una boda sencilla, {entero} euros": [
 "juego/menus_adultos.py"
@@ -10043,6 +10223,9 @@
 ],
 "Cederle el mando de la banda": [
 "juego/menus_enlinea.py"
+],
+"Celebrar vuestra boda: {n} euros": [
+"juego/menus_iglesia.py"
 ],
 "Celia Montes": [
 "juego/recompensas.py",
@@ -11430,6 +11613,18 @@
 "editor/esquema_honrado.py",
 "editor/esquema_locales.py"
 ],
+"Comisión, por ciento": [
+"editor/esquema_iglesias.py"
+],
+"Como 12:00.": [
+"editor/esquema_iglesias.py"
+],
+"Como 19:00. Suena por las calles alrededor de la iglesia.": [
+"editor/esquema_iglesias.py"
+],
+"Como 20:00.": [
+"editor/esquema_iglesias.py"
+],
 "Como 23:30.": [
 "editor/esquema_tren.py"
 ],
@@ -11441,6 +11636,9 @@
 ],
 "Como en un taller: cuentan la avería y tú sabes qué arreglo hace falta.": [
 "editor/esquema_locales.py"
+],
+"Como enemigos, vehiculos_robados o atracos: lo que ha subido desde tu última confesión.": [
+"editor/esquema_iglesias.py"
 ],
 "Como la venda o las esposas: se compra una vez y vale para siempre.": [
 "editor/esquema_noches.py"
@@ -11472,11 +11670,17 @@
 "Como los demás delitos: con 1 o más cae el primer nivel de búsqueda. Con cero, no hay delito.": [
 "editor/esquema.py"
 ],
+"Como muchos vecinos, con una vela en la mano.": [
+"juego/menus_iglesia.py"
+],
 "Como nuevo": [
 "juego/imperio.py"
 ],
 "Como para vivir.": [
 "juego/respuestas_datos1.py"
+],
+"Como penitencia: {texto}": [
+"juego/menus_iglesia.py"
 ],
 "Como sale en Opciones, Qué sucesos callejeros salen.": [
 "editor/esquema.py"
@@ -11505,6 +11709,9 @@
 "Como se dice: «Tiras a el triple veinte».": [
 "editor/esquema_ocio.py"
 ],
+"Como se le llama: don Anselmo.": [
+"editor/esquema_iglesias.py"
+],
 "Como se le nombra en el tablón y en lo que se dice: el Tuerto, la Gata...": [
 "editor/esquema_policia.py"
 ],
@@ -11522,6 +11729,9 @@
 ],
 "Como un rey. ¿No se me nota?": [
 "juego/respuestas_datos1.py"
+],
+"Como una ermita.": [
+"editor/esquema_iglesias.py"
 ],
 "Como una sobredosis.": [
 "editor/esquema_sustancias.py"
@@ -11808,6 +12018,9 @@
 "juego/comunidad.py",
 "data/datos/comunidad.json"
 ],
+"Comunidad del Alba Serena": [
+"data/datos/iglesias.json"
+],
 "Coméis pipas mirando a los que pescan desde el espigón.": [
 "juego/convivencia.py",
 "data/datos/vida.json"
@@ -11875,6 +12088,9 @@
 "Con abogado, tanto por ciento de lo que sube el rumor": [
 "editor/esquema_honrado.py"
 ],
+"Con algo de 2 o más sin confesar no se comulga, y decide la penitencia.": [
+"editor/esquema_iglesias.py"
+],
 "Con algo de fama en la calle o con escolta, se lo piensan y te dejan en paz.": [
 "juego/honrado.py"
 ],
@@ -11920,6 +12136,9 @@
 ],
 "Con cero, eligen siempre el mismo.": [
 "editor/esquema.py"
+],
+"Con cero, gratis.": [
+"editor/esquema_iglesias.py"
 ],
 "Con cero, la denuncia se dice pero no cuenta.": [
 "editor/esquema.py"
@@ -12029,6 +12248,9 @@
 ],
 "Con el mando: la cruceta son las flechas; {a}, Intro; {b}, Escape; {x}, el Tabulador; {y}, la N; {rb}, la D; y {back}, esta ayuda.": [
 "juego/ocio_juegos.py"
+],
+"Con el mando: {a}, Intro; {b}, Escape; {x}, el Tabulador; {y}, la N; y {back}, esta ayuda.": [
+"juego/menus_iglesia.py"
 ],
 "Con el modo IA activado en Opciones, la persona contesta con total libertad a lo que escribas.": [
 "juego/menus_charla.py"
@@ -12247,6 +12469,7 @@
 "juego/guerra.py"
 ],
 "Con la policía buscándote no hay boda que valga.": [
+"juego/honrado.py",
 "juego/honrado.py"
 ],
 "Con la policía buscándote no puedes entrar de servicio.": [
@@ -12399,6 +12622,9 @@
 ],
 "Con lo recogido alcanza para dos de las cuatro fuentes. Las encienden esa misma tarde, sin televisión.": [
 "data/mods/bahia_del_ocaso.json"
+],
+"Con los brazos cruzados sobre el pecho: el sacerdote te bendice. Vale siempre, también sin confesarte.": [
+"juego/menus_iglesia.py"
 ],
 "Con los libros no basta: necesito al contable declarando. Está escondido en el Gran Hotel y no se fía de mis agentes.": [
 "data/datos/misiones_extra2.json"
@@ -12598,6 +12824,9 @@
 "Con si, quien firma un contrato fijo en la oficina de empleo cobra su nómina al acabar cada periodo. La paga el servidor: él cuenta los turnos y pone la cifra, que sale de los datos del juego y no gasta la ganancia por hora. Con no, en este servidor no hay contratos fijos. Hace falta que el mundo del servidor sea el de la versión 1.7.1 o posterior.": [
 "servidor/opciones.py"
 ],
+"Con su artículo: el hermano Teodoro.": [
+"editor/esquema_iglesias.py"
+],
 "Con su edad no se unirá nunca: no insistas.": [
 "juego/reacciones.py"
 ],
@@ -12749,6 +12978,9 @@
 "juego/menus_juego.py"
 ],
 "Con sí, que es lo de serie, cuando te buscan mucho y vas en un vehículo la policía se adelanta mirando hacia dónde vas: corta la calle por delante con patrullas cruzadas, y lo avisa el juego con los metros y el nombre de la calle; el control suena desde donde está. Puedes desviarte antes de llegar o romperlo a toda velocidad, pero te hace daño y sube la búsqueda. Otras veces una patrulla tira una banda de pinchos en tu carril: cámbiate de carril o gira; si la pisas, revienta una rueda, el coche frena peor y no pasa de media velocidad. Los neumáticos reforzados del taller aguantan mejor. Con no, nada de esto. En un servidor con policía común no sale.": [
+"juego/menus_juego.py"
+],
+"Con sí, que es lo de serie, en las iglesias se entra: la misa a sus horas, más los domingos, vivida por partes y con su sonido (las campanas, el órgano, las lecturas, la homilía, la colecta, la paz, la comunión y la bendición); la confesión, que cuenta lo que de verdad has hecho y nunca te denuncia; velas, rezos y donativos; las fiestas del patrón con su procesión por las calles; el coro; los bautizos y funerales de los vecinos; y la boda por la iglesia si estáis prometidos. Para quien va por el lado oscuro, forzar el cepillo y una congregación de puerta abierta que blanquea donativos. Con no, las iglesias son monumentos con su campana, como antes. En un servidor en línea no hay colecta, donativos, boda, cepillo ni congregación.": [
 "juego/menus_juego.py"
 ],
 "Con sí, que es lo de serie, lo que sacas con la caña y no es un pez, como una bota vieja o un neumático, va a una bolsa de basura que se deja en un contenedor del puerto o de la lonja: la cooperativa paga un poco o, si no cobras, sube tu prestigio. En el puerto, en la lonja, en los muelles y en los puntos de pesca hay trabajo de limpieza, pagado o de voluntario. Cada zona de agua tiene lo limpia que está: cuanto más limpia, menos basura y más peces buenos; si nadie limpia, empeora un poco cada día. La radio lo cuenta. Con no, todo es como antes: la basura no vale nada y desaparece. En un servidor en línea la basura y la limpieza no se pagan: se hacen de voluntario.": [
@@ -13072,6 +13304,42 @@
 "Confecciones La Sierra": [
 "data/datos/mapas/monteferro.json"
 ],
+"Confesarte con {cura}": [
+"juego/menus_iglesia.py"
+],
+"Confesionario": [
+"juego/catalogo_sonidos.py"
+],
+"Confesión y penitencia": [
+"editor/esquema_iglesias.py"
+],
+"Confesión: el saludo": [
+"editor/esquema_iglesias.py"
+],
+"Confesión: el secreto": [
+"editor/esquema_iglesias.py"
+],
+"Confesión: la absolución": [
+"editor/esquema_iglesias.py"
+],
+"Confesión: la pregunta del sacerdote": [
+"editor/esquema_iglesias.py"
+],
+"Confesión: las pequeñas cosas": [
+"editor/esquema_iglesias.py"
+],
+"Confesión: mientes": [
+"editor/esquema_iglesias.py"
+],
+"Confesión: no hay nada que contar": [
+"editor/esquema_iglesias.py"
+],
+"Confesión: te callas algo": [
+"editor/esquema_iglesias.py"
+],
+"Confesión: tu respuesta": [
+"editor/esquema_iglesias.py"
+],
 "Confianza": [
 "editor/esquema.py",
 "editor/esquema.py",
@@ -13126,6 +13394,12 @@
 ],
 "Confunde y desorienta": [
 "editor/esquema_sustancias.py"
+],
+"Congregaciones que sirven de tapadera": [
+"editor/esquema_iglesias.py"
+],
+"Congregación que sirve de tapadera": [
+"editor/esquema_iglesias.py"
 ],
 "Conquista de {nombre}": [
 "juego/extras3.py"
@@ -13234,6 +13508,12 @@
 ],
 "Contar un chiste": [
 "juego/menus_charla.py"
+],
+"Contarle las pequeñas cosas de cada día": [
+"juego/menus_iglesia.py"
+],
+"Contarle que os queréis casar": [
+"juego/menus_iglesia.py"
 ],
 "Contenedor de la cooperativa": [
 "juego/catalogo_sonidos.py"
@@ -13470,6 +13750,9 @@
 ],
 "Contárselo a Matilde y llevar las pruebas a la inspectora": [
 "data/datos/misiones_honrada.json"
+],
+"Contárselo todo": [
+"juego/menus_iglesia.py"
 ],
 "Contárselo todo a la boticaria": [
 "data/mods/costa_dorada.json"
@@ -14109,6 +14392,9 @@
 "Cuidado por el puerto, que andan Los Calaveras.": [
 "data/datos/gente.json"
 ],
+"Cuidar a los mayores": [
+"data/datos/iglesias.json"
+],
 "Cumple cinco contratos del tablón.": [
 "juego/extras2.py"
 ],
@@ -14394,6 +14680,9 @@
 "Cuánto se mueve la mira con cada pulsación": [
 "editor/esquema_ocio.py"
 ],
+"Cuánto tiene que haber subido para contarse": [
+"editor/esquema_iglesias.py"
+],
 "Cuánto tira cada día el precio hacia el de partida, por ciento": [
 "editor/esquema.py"
 ],
@@ -14546,6 +14835,8 @@
 ],
 "Cómo es": [
 "editor/esquema.py",
+"editor/esquema_iglesias.py",
+"editor/esquema_iglesias.py",
 "editor/esquema_locales.py"
 ],
 "Cómo es el barrio. No escribas aquí de qué banda es: para eso está el campo anterior, y así la frase cambia cuando el barrio cambia de manos.": [
@@ -14626,6 +14917,9 @@
 "Cómo invitar a un amigo: direcciones y puerto": [
 "juego/menus_online.py"
 ],
+"Cómo la dice el sacerdote": [
+"editor/esquema_iglesias.py"
+],
 "Cómo llama el juego a la persona: el contable, tu prima Lola.": [
 "editor/esquema.py"
 ],
@@ -14649,6 +14943,9 @@
 ],
 "Cómo responde": [
 "editor/esquema.py"
+],
+"Cómo saluda": [
+"editor/esquema_iglesias.py"
 ],
 "Cómo se anuncia en el tablón": [
 "editor/esquema.py"
@@ -14742,6 +15039,9 @@
 ],
 "Cómo se presenta lo que dice alguien al pasar": [
 "editor/esquema.py"
+],
+"Cómo se presenta quien la lleva": [
+"editor/esquema_iglesias.py"
 ],
 "Cómo se pronuncia tu nombre": [
 "juego/menus_vida.py"
@@ -14947,8 +15247,17 @@
 "Dar el golpe de todas formas": [
 "juego/reconquista.py"
 ],
+"Dar el pésame a la familia": [
+"juego/menus_iglesia.py"
+],
 "Dar la cara, disculparte y arreglarlo": [
 "data/datos/vida.json"
+],
+"Dar la paz a quien tienes al lado": [
+"juego/menus_iglesia.py"
+],
+"Dar otra cantidad": [
+"juego/menus_iglesia.py"
 ],
 "Dar un golpe a su escondite. Paga {entero} euros": [
 "juego/reconquista.py"
@@ -14959,6 +15268,9 @@
 "Dar una vuelta por el barrio, sin rumbo": [
 "juego/convivencia.py",
 "data/datos/vida.json"
+],
+"Dar {euros}": [
+"juego/menus_iglesia.py"
 ],
 "Dardo": [
 "juego/catalogo_sonidos.py"
@@ -15042,6 +15354,9 @@
 ],
 "Das el alto": [
 "editor/esquema.py"
+],
+"Das el pésame a la familia. Te aprietan la mano: «Gracias por venir».": [
+"juego/menus_iglesia.py"
 ],
 "Das la cara y lo arreglas. El cliente se va más tranquilo de lo que vino.": [
 "data/datos/vida.json"
@@ -15134,6 +15449,9 @@
 ],
 "De 1 a 6.": [
 "editor/esquema.py"
+],
+"De 1, leve, a 3, muy grave.": [
+"editor/esquema_iglesias.py"
 ],
 "De Belmonte se cuentan mil cosas. Que si tiene una caja fuerte del tamaño de una habitación, que si no duerme nunca... Yo lo vi una vez de lejos. Es más bajito de lo que parece.": [
 "juego/respuestas_datos1.py"
@@ -15479,6 +15797,9 @@
 "De qué depende lo bien que lo hace": [
 "editor/esquema_golpes.py"
 ],
+"De qué trata": [
+"editor/esquema_iglesias.py"
+],
 "De serie, el 5, el más alto.": [
 "editor/esquema_policia.py"
 ],
@@ -15628,6 +15949,9 @@
 ],
 "Decir los botones del mando en lugar de las teclas: {v}": [
 "juego/menus_extra.py"
+],
+"Decir que no has hecho nada malo": [
+"juego/menus_iglesia.py"
 ],
 "Decir que sí": [
 "juego/escenas_privadas.py",
@@ -15788,6 +16112,9 @@
 "Dejar de alquilar la plaza": [
 "juego/vuelo_pantalla.py"
 ],
+"Dejar el coro": [
+"juego/menus_iglesia.py"
+],
 "Dejar el encargo de {alias}": [
 "juego/recompensas.py"
 ],
@@ -15842,6 +16169,15 @@
 "Dejar que {dueno} lo lleve y te pague tributo": [
 "juego/locales.py"
 ],
+"Dejar un donativo en el cepillo": [
+"juego/menus_iglesia.py"
+],
+"Dejar un donativo. Llevas {dinero} euros": [
+"juego/menus_iglesia.py"
+],
+"Dejar {euros}": [
+"juego/menus_iglesia.py"
+],
 "Dejarla en la comisaría": [
 "data/datos/vida.json"
 ],
@@ -15886,6 +16222,9 @@
 "Dejas de caminar solo.": [
 "juego/partida.py",
 "juego/partida.py"
+],
+"Dejas de cantar en él. Puedes volver cuando quieras.": [
+"juego/menus_iglesia.py"
 ],
 "Dejas de esperar a {nombre}. {guardado} Para volver, entra otra vez desde Jugar en un servidor.": [
 "juego/reconexion.py"
@@ -15968,9 +16307,16 @@
 "juego/honrado.py",
 "data/datos/vida.json"
 ],
+"Dejas un donativo": [
+"editor/esquema_iglesias.py"
+],
 "Dejas {barrio} atrás: la pelea se acaba.": [
 "juego/guerra.py",
 "data/datos/vida.json"
+],
+"Dejas {euros} en la cesta. El voluntario te da las gracias con la cabeza.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
 ],
 "Dejas {lugar} a tu {lado}, a {km} kilómetros.": [
 "juego/vuelo.py",
@@ -16035,6 +16381,9 @@
 "Dentro de una hora": [
 "juego/encuentros.py",
 "juego/encuentros.py"
+],
+"Dentro de una iglesia": [
+"juego/catalogo_sonidos.py"
 ],
 "Dentro de {dias} días te pasan las facturas y los impuestos: unos {euros} euros. Se cobran solos, primero de tu cuenta del banco.": [
 "juego/honrado.py",
@@ -16471,7 +16820,8 @@
 ],
 "Despedirte": [
 "juego/menus.py",
-"juego/menus_charla.py"
+"juego/menus_charla.py",
+"juego/menus_iglesia.py"
 ],
 "Despedirte: el paseo termina aquí": [
 "juego/menus_adultos.py"
@@ -16755,6 +17105,9 @@
 "Devolver {nombre} a {banda_interesada} a cambio de dinero": [
 "juego/pactos.py"
 ],
+"Devolver: dejar dinero para los pobres": [
+"editor/esquema_iglesias.py"
+],
 "Devolverle el beso con ganas": [
 "data/datos/escenas_privadas.json"
 ],
@@ -16958,6 +17311,10 @@
 "Dices que no con la cabeza. Las sillas se mueven todas a la vez.": [
 "data/datos/misiones_extra2.json"
 ],
+"Dices que no has hecho nada malo. Al otro lado, un silencio largo. «Si algún día quieres hablar de verdad, aquí estaré».": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
 "Dices que no. Para entrar más adelante, tendrán que volver a invitarte.": [
 "juego/menus_enlinea.py"
 ],
@@ -16966,6 +17323,12 @@
 ],
 "Dices {total}. Tu rival dice {suyo}. Abrís los puños: tú {mias}, tu rival {suyas}. Son {real}.": [
 "juego/mesa.py"
+],
+"Dices: «Sí, quiero».": [
+"juego/menus_iglesia.py"
+],
+"Dices: «{v}»": [
+"juego/menus_iglesia.py"
 ],
 "Dicho a %s.": [
 "servidor/nucleo.py"
@@ -17302,8 +17665,23 @@
 "Don Anselmo": [
 "data/datos/misiones_extra2.json"
 ],
+"Don Anselmo Ferrer, el párroco de San Telmo. Sesenta y ocho años, hijo y nieto de pescadores, con las manos grandes y la risa fácil. Lleva treinta años en el Barrio Viejo y conoce a todo el mundo por su nombre.": [
+"data/datos/iglesias.json"
+],
 "Don Anselmo tiene cita en el hospital y le han dicho que no vaya solo, que el barrio está revuelto.": [
 "data/datos/misiones_extra2.json"
+],
+"Don Fermín, el cura que lleva la ermita de San Roque. Mayor, tranquilo, con un perro que le sigue a todas partes, como al santo.": [
+"data/datos/iglesias.json"
+],
+"Don Ignacio Valcárcel, canónigo de la Catedral de San Lucero. Sesenta años, profesor de historia en la universidad, serio pero amable, con una biblioteca que no le cabe en casa.": [
+"data/datos/iglesias.json"
+],
+"Don Julián, el cura que sube a la ermita los domingos desde el pueblo. Habla poco y despacio, camina todo el valle a pie y sabe el nombre de cada árbol.": [
+"data/datos/iglesias.json"
+],
+"Don Ramiro Peña, el cura de Villaseca. Cincuenta y dos años, campechano, del equipo del pueblo hasta la médula y con un tractor viejo que arregla él mismo.": [
+"data/datos/iglesias.json"
 ],
 "Don de gentes": [
 "juego/vida.py"
@@ -17326,6 +17704,10 @@
 "Donativo por adoptar un perro en la protectora": [
 "data/datos/vida.json"
 ],
+"Donativos: ": [
+"juego/menus_iglesia.py",
+"juego/menus_iglesia.py"
+],
 "Donde está el banco había una vaquería, y donde la vaquería, antes, un huerto de mi tío abuelo. Lo vendió por cuatro perras y un burro. El burro vivió veinte años.": [
 "juego/respuestas_datos1.py"
 ],
@@ -17342,8 +17724,14 @@
 "Dos amigas se ríen de algo que no llegas a oír.": [
 "juego/sistemas.py"
 ],
+"Dos aros de oro que tintinean al tocarse y tres notas que suben: os ponéis los anillos en la boda.": [
+"juego/catalogo_sonidos.py"
+],
 "Dos bandas aliadas": [
 "editor/esquema.py"
+],
+"Dos campanas repican alternándose: llaman a misa. Cerca de una iglesia suenan un rato antes de que empiece; dentro, al empezar y al acabar.": [
+"juego/catalogo_sonidos.py"
 ],
 "Dos caras": [
 "juego/extras2.py"
@@ -17600,6 +17988,7 @@
 "editor/esquema_acustica.py",
 "editor/esquema_golpes.py",
 "editor/esquema_honrado.py",
+"editor/esquema_iglesias.py",
 "editor/esquema_limpieza.py",
 "editor/esquema_locales.py",
 "editor/esquema_noches.py",
@@ -17636,6 +18025,12 @@
 "Déjame la cerradura a mí, tú vigila la puerta de la cámara.": [
 "juego/golpes.py",
 "data/datos/vida.json"
+],
+"Día de ensayo del coro": [
+"editor/esquema_iglesias.py"
+],
+"Día de las fiestas dentro de ese ciclo": [
+"editor/esquema_iglesias.py"
 ],
 "Día que libra": [
 "editor/esquema.py"
@@ -17691,6 +18086,9 @@
 ],
 "Días entre inspecciones, como poco": [
 "editor/esquema_honrado.py"
+],
+"Días entre los que se puede elegir la fecha": [
+"editor/esquema_iglesias.py"
 ],
 "Días hasta poder repetirlo contra la misma banda": [
 "editor/esquema.py"
@@ -17755,6 +18153,9 @@
 "Días que dura una moda": [
 "editor/esquema_imperio.py"
 ],
+"Días que dura una penitencia sin cumplir": [
+"editor/esquema_iglesias.py"
+],
 "Días que dura una tregua, como poco": [
 "editor/esquema.py"
 ],
@@ -17784,6 +18185,9 @@
 ],
 "Días que pasan como poco entre una invitación y la siguiente": [
 "editor/esquema.py"
+],
+"Días que queda precintada": [
+"editor/esquema_iglesias.py"
 ],
 "Días que queda precintada la nave": [
 "editor/esquema_imperio.py"
@@ -17974,11 +18378,19 @@
 "Echas la caña: el anzuelo cae al agua.": [
 "juego/catalogo_sonidos.py"
 ],
+"Echas la moneda, enciendes una vela ante el altar de {patron} y te quedas un momento mirando la llama.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
 "Echas tu bolsa de basura al contenedor del puerto o de la lonja: la tapa, lo que cae dentro y el golpe al cerrarla.": [
 "juego/catalogo_sonidos.py"
 ],
 "Echas un producto a la cesta: un golpe sordo y el alambre que tiembla. Más grave, lo devuelves al estante.": [
 "juego/catalogo_sonidos.py"
+],
+"Echas {euros} en el cepillo. Las monedas caen en la caja de madera.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
 ],
 "Echas {n} piezas al contenedor de la cooperativa, {kilos} en total, sin cobrar nada. Los pescadores te lo agradecen y se corre la voz.": [
 "juego/limpieza.py",
@@ -18613,6 +19025,9 @@
 "El arma: {nombre}": [
 "juego/menus_enlinea.py"
 ],
+"El arroz que cae como lluvia fina, los aplausos y un «¡vivan!»: la salida de una boda, o un bautizo.": [
+"juego/catalogo_sonidos.py"
+],
 "El atracador ha huido con el botín.": [
 "data/datos/vida.json"
 ],
@@ -18723,8 +19138,17 @@
 "El barrio que creció alrededor de la prisión de Monteferro, donde pasaste tres años.": [
 "data/datos/mapas/monteferro.json"
 ],
+"El bautizo de {nombre}": [
+"juego/menus_iglesia.py"
+],
+"El bautizo, momento a momento": [
+"editor/esquema_iglesias.py"
+],
 "El baño": [
 "editor/esquema.py"
+],
+"El beso de los novios.": [
+"juego/menus_iglesia.py"
 ],
 "El bidón es de la barca de los víveres. Alguien la ha vaciado aquí, y no fueron las gaviotas.": [
 "data/mods/isla_de_los_vientos.json"
@@ -18879,6 +19303,16 @@
 ],
 "El centro de Monteferro: el banco, el hospital y las oficinas de la compañía minera.": [
 "data/datos/mapas/monteferro.json"
+],
+"El cepillo": [
+"editor/esquema_iglesias.py"
+],
+"El cepillo está casi vacío: alguien lo vació hace poco.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
+"El cepillo está vacío": [
+"editor/esquema_iglesias.py"
 ],
 "El certificado cambia si reinstalan el servidor. Si nadie te ha avisado, puede que alguien se esté haciendo pasar por él.": [
 "juego/menus_enlinea.py"
@@ -19119,6 +19553,9 @@
 "El conductor: ": [
 "juego/agente.py"
 ],
+"El confesionario de {iglesia}": [
+"juego/menus_iglesia.py"
+],
 "El conservador": [
 "data/datos/misiones_extra3.json",
 "data/datos/misiones_extra3.json",
@@ -19174,6 +19611,13 @@
 ],
 "El corazón va a toda prisa. Detrás llega un bajón con cansancio y mal humor, y engancha. Mezclado con otro que acelera, el corazón puede no aguantar.": [
 "data/datos/sustancias.json"
+],
+"El coro canta el salmo y la gente repite el estribillo, bajito al principio y luego con más fuerza.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
+"El coro ensaya los {dia} a las {hora}.": [
+"juego/menus_iglesia.py"
 ],
 "El coto te compra la carne y las pieles.": [
 "juego/ocio.py"
@@ -19327,6 +19771,9 @@
 "El dinero va y viene. Sobre todo va.": [
 "juego/respuestas_datos1.py"
 ],
+"El dinero y lo que vale": [
+"data/datos/iglesias.json"
+],
 "El director del banco": [
 "data/datos/misiones_honrada.json",
 "data/datos/misiones_honrada.json",
@@ -19413,6 +19860,9 @@
 "El encargo: déjalo junto a {nombre}, en {nombre2}, sin el radar encima. Pagan {paga} euros. La tecla O te lo recuerda.": [
 "juego/vuelo.py"
 ],
+"El ensayo del coro, momento a momento": [
+"editor/esquema_iglesias.py"
+],
 "El escape deportivo petardea al levantar el pie del acelerador: unos estallidos secos y graves.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -19461,11 +19911,20 @@
 "El fondo no se rinde: ha mandado gente a estropear la vendimia.": [
 "data/datos/misiones_extra2.json"
 ],
+"El forastero": [
+"data/datos/iglesias.json"
+],
 "El fuego amigo lo decide el jefe.": [
 "servidor/nucleo.py"
 ],
 "El fuego sube deprisa. Desde el otro lado del muelle alguien grita tu nombre.": [
 "data/datos/misiones.json"
+],
+"El funeral de {nombre} {apellido}": [
+"juego/menus_iglesia.py"
+],
+"El funeral, momento a momento": [
+"editor/esquema_iglesias.py"
 ],
 "El furgón": [
 "data/datos/misiones_extra.json"
@@ -19626,6 +20085,12 @@
 "El helicóptero te ha perdido de vista.": [
 "juego/calle.py"
 ],
+"El hermano Teodoro cuenta los billetes sin mirarte y te tiende un recibo de la Comunidad del Alba Serena.": [
+"data/datos/iglesias.json"
+],
+"El hermano Teodoro, traje caro y sonrisa de anuncio, te habla bajito: «Aquí todos los donativos son bienvenidos, y no preguntamos de dónde vienen. Te damos tu recibo de donación, con su sello y su desgravación. Por las molestias, nos quedamos una pequeña parte».": [
+"data/datos/iglesias.json"
+],
 "El hermano de Carmela sabe dónde está la prueba de que eres inocente.": [
 "data/datos/misiones_extra2.json"
 ],
@@ -19665,6 +20130,9 @@
 ],
 "El hombre no discute el precio. Tiene el dinero preparado.": [
 "data/mods/bahia_del_ocaso.json"
+],
+"El horario de misas": [
+"editor/esquema_iglesias.py"
 ],
 "El horno al fondo y la caja. Aquí se pide.": [
 "juego/sistemas.py"
@@ -19886,6 +20354,9 @@
 ],
 "El lugar del otro mapa en el que apareces.": [
 "editor/esquema.py"
+],
+"El lugar que ya está en el mapa: un monumento con campana. Al entrar, abre la iglesia.": [
+"editor/esquema_iglesias.py"
 ],
 "El lunes, El Faro abre con la foto del concejal entrando en el juzgado. No te has hecho ric[o|a], pero en el Barrio Viejo ya no pagas un café. Y la tía Encarna recorta la portada y la pega en la pared del bar.": [
 "data/datos/misiones_extra2.json"
@@ -20177,6 +20648,10 @@
 "El pacto del muelle": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"El padrino os acerca los anillos. Le pones el suyo a {pareja} y {pareja} te pone el tuyo.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
 "El palo corta el aire y golpea la bola.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -20237,6 +20712,9 @@
 ],
 "El pedido tarda, como poco, estos minutos del juego": [
 "editor/esquema.py"
+],
+"El perdón": [
+"data/datos/iglesias.json"
 ],
 "El periodista coge el sobre y el reportaje se queda en un cajón.": [
 "juego/honrado.py",
@@ -20381,6 +20859,9 @@
 ],
 "El primer aviso es al montarlo, con los metros que falten.": [
 "editor/esquema_policia.py"
+],
+"El primer día de la partida es el 1, un lunes.": [
+"editor/esquema_iglesias.py"
 ],
 "El primer nombre": [
 "data/mods/el_diablo.json"
@@ -20571,6 +21052,27 @@
 ],
 "El río de la ciudad, que es ahora un camino de arena y piedras. Los críos juegan donde antes se pescaba.": [
 "data/mods/bahia_del_ocaso.json"
+],
+"El sacerdote": [
+"editor/esquema_iglesias.py"
+],
+"El sacerdote da un consejo": [
+"editor/esquema_iglesias.py"
+],
+"El sacerdote de esta iglesia.": [
+"juego/menus_iglesia.py"
+],
+"El sacerdote habla de la fe": [
+"editor/esquema_iglesias.py"
+],
+"El sacerdote habla de su vida": [
+"editor/esquema_iglesias.py"
+],
+"El sacerdote saluda, si su iglesia no dice lo suyo": [
+"editor/esquema_iglesias.py"
+],
+"El sacerdote, cuando le decís que os queréis casar": [
+"editor/esquema_iglesias.py"
 ],
 "El sacristán": [
 "data/datos/misiones_extra2.json",
@@ -20928,6 +21430,9 @@
 "El tornero te avisa: sin acero no hay armas.": [
 "data/datos/vida.json"
 ],
+"El trabajo y el mar": [
+"data/datos/iglesias.json"
+],
 "El trabajo, como siempre: mucho y mal pagado.": [
 "juego/respuestas_datos1.py"
 ],
@@ -21080,6 +21585,9 @@
 ],
 "El {cifras}, del día {sorteo}: salió el {cifras2}. Sin premio": [
 "juego/loteria.py"
+],
+"El {dia}, a las {hora}": [
+"juego/menus_iglesia.py"
 ],
 "El {n} dice todos los botones.": [
 "juego/menus.py"
@@ -21452,6 +21960,13 @@
 "Empieza la pelea en la puerta. Si no lo defiendes antes de la medianoche que toca, lo pierdes.": [
 "juego/locales.py"
 ],
+"Empieza la procesión": [
+"editor/esquema_iglesias.py"
+],
+"Empieza la procesión de {patron}: la banda arranca y la imagen sale a hombros por la puerta de {iglesia}.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
 "Empieza la promoción de {lugar}: {promo}.": [
 "juego/imperio.py",
 "data/datos/vida.json"
@@ -21588,6 +22103,10 @@
 ],
 "Empujas la puerta de {nombre} y se acaba la música. {quien} te ha reconocido.": [
 "juego/contratos.py"
+],
+"Empujas la puerta pesada de {iglesia}. Dentro, la piedra fresca, el olor a cera y los pasos que resuenan en la nave.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
 ],
 "Empujas la puerta y las ruletas siguen girando. Saldaña te ve y grita. Acaba con todos.": [
 "data/mods/el_diablo.json"
@@ -21729,6 +22248,9 @@
 "En conducción libre, te sales de la calzada por el lado en el que suena.": [
 "juego/catalogo_sonidos.py"
 ],
+"En cualquier iglesia, el sacerdote fija con vosotros la fecha. La ceremonia se vive por partes, con los votos que eliges, y al acabar estáis casados, como con la boda sencilla.": [
+"juego/menus_iglesia.py"
+],
 "En cualquier momento": [
 "juego/menus_juego.py",
 "juego/teclado.py",
@@ -21833,6 +22355,9 @@
 ],
 "En el cine de aquí las palomitas cuestan más que la entrada.": [
 "juego/respuestas_datos2.py"
+],
+"En el confesionario: le cuentas lo que de verdad has hecho, lo callas o mientes. Te responde según lo que cuentes y te pone una penitencia. Lo que se dice allí no sale de allí: nunca te denuncia. Alivia el ánimo.": [
+"juego/menus_iglesia.py"
 ],
 "En el contenedor, cobrando": [
 "editor/esquema_limpieza.py"
@@ -22219,6 +22744,10 @@
 ],
 "En la ermita no hay nadie, pero se oye una radial abajo, en la fuente. Baja y échalos.": [
 "data/datos/misiones_extra3.json"
+],
+"En la esquina, los costaleros paran a descansar. Una mujer canta desde un balcón y la calle entera se calla para oírla.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
 ],
 "En la estación te dicen.": [
 "juego/respuestas_datos1.py"
@@ -22669,6 +23198,9 @@
 "En un servidor en línea la medalla cuenta, pero sin premio: el dinero lo lleva el servidor.": [
 "juego/escuelas.py"
 ],
+"En un servidor en línea la misa empieza cuando llegas.": [
+"juego/menus_iglesia.py"
+],
 "En un servidor en línea las armas que vendas a otro jugador se le dan en mano, desde el menú de los jugadores que tienes cerca, y que te pague con dinero.": [
 "juego/imperio.py"
 ],
@@ -22687,6 +23219,15 @@
 ],
 "En un servidor en línea los retos de ocio entre jugadores no están. Juega contra la gente del local o solo.": [
 "juego/ocio.py"
+],
+"En un servidor en línea no hay bodas.": [
+"juego/menus_iglesia.py"
+],
+"En un servidor en línea no hay colecta ni donativos.": [
+"juego/menus_iglesia.py"
+],
+"En un servidor en línea no hay colecta: la cesta pasa de largo.": [
+"juego/menus_iglesia.py"
 ],
 "En un servidor en línea no hay contratos fijos, créditos, impuestos ni dirección de negocios: el dinero lo arbitra el servidor.": [
 "juego/honrado.py"
@@ -22796,8 +23337,17 @@
 "En una casa tuya": [
 "editor/esquema_noches.py"
 ],
+"En una ceremonia de la iglesia. {tecla}: {que}.": [
+"juego/menus_juego.py"
+],
+"En una ceremonia de la iglesia: la misa, la confesión, la boda y las demás": [
+"herramientas/generar_datos.py"
+],
 "En una cita, sin ducharte": [
 "editor/esquema.py"
+],
+"En una nave de la fábrica abandonada, una pancarta de tela: «Comunidad del Alba Serena. Puertas abiertas». Dentro, sillas plegables, un altar de madera contrachapada y un ordenador con muchas cuentas.": [
+"data/datos/iglesias.json"
 ],
 "En una partida nueva y en una de antes de esta versión: hasta entonces no se cobra nada.": [
 "editor/esquema_honrado.py"
@@ -22884,6 +23434,9 @@
 ],
 "En {idioma}: {n}": [
 "juego/comunidad.py"
+],
+"En {iglesia}.": [
+"juego/iglesias.py"
 ],
 "En {lugar} dicen que {zona} vuelve a dar buenas capturas: menos plástico y más peces.": [
 "data/datos/limpieza.json"
@@ -23037,6 +23590,13 @@
 "juego/vuelo.py",
 "data/datos/vida.json"
 ],
+"Encender una vela": [
+"juego/catalogo_sonidos.py",
+"juego/menus_iglesia.py"
+],
+"Encender una vela: {euros}": [
+"juego/menus_iglesia.py"
+],
 "Enciclopedia de sustancias": [
 "juego/menus_adultos.py",
 "juego/menus_adultos.py"
@@ -23052,6 +23612,9 @@
 ],
 "Enciendes las velas una a una mientras suena un disco viejo. La habitación huele a canela.": [
 "data/datos/noches.json"
+],
+"Enciendes una vela": [
+"editor/esquema_iglesias.py"
 ],
 "Encontráis sitio en la pista y seguís el ritmo juntos.": [
 "juego/encuentros.py",
@@ -23135,6 +23698,19 @@
 "juego/compra.py",
 "data/datos/vida.json",
 "data/datos/vida.json"
+],
+"Ensaya una vez a la semana y canta en las misas de los domingos y de las fiestas.": [
+"juego/menus_iglesia.py"
+],
+"Ensayar con el coro": [
+"juego/menus_iglesia.py"
+],
+"Ensayo del coro de {iglesia}": [
+"juego/menus_iglesia.py"
+],
+"Ensayo del coro. La directora reparte las partituras y da el tono con el órgano.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
 ],
 "Enseñarle con calma, aunque el turno vaya más lento": [
 "data/datos/vida.json"
@@ -23305,6 +23881,9 @@
 "Entras en {nombre}.": [
 "juego/partida.py"
 ],
+"Entras o sales de una iglesia: la puerta de madera gruesa cruje en los goznes y se cierra con un golpe hondo.": [
+"juego/catalogo_sonidos.py"
+],
 "Entras por primera vez en {get}. Elige con qué personaje vas a jugar aquí.": [
 "juego/menus_enlinea.py"
 ],
@@ -23393,6 +23972,9 @@
 ],
 "Entregarlo a la guardia civil": [
 "data/datos/misiones_extra.json"
+],
+"Entregas como donativo a la {nombre}": [
+"juego/menus_iglesia.py"
 ],
 "Entregas el aparato de la compañía en el hangar.": [
 "juego/vuelo.py"
@@ -23726,6 +24308,9 @@
 "Es un delito. Puede darte lo que lleve, o gritar pidiendo ayuda.": [
 "juego/menus_charla.py"
 ],
+"Es un delito: si alguien te ve, llama a la policía y los vecinos lo sabrán. Lo que saques es dinero que no puedes justificar.": [
+"juego/menus_iglesia.py"
+],
 "Es un empleo de confianza y piden el certificado de antecedentes penales. Con los que tienes en vigor, no te contratan.": [
 "juego/honrado.py"
 ],
@@ -23875,6 +24460,7 @@
 "juego/ayuda.py",
 "juego/ayuda.py",
 "juego/ayuda.py",
+"juego/ayuda.py",
 "juego/ferrocarril.py",
 "juego/ferrocarril.py",
 "juego/ferrocarril.py",
@@ -23894,6 +24480,9 @@
 ],
 "Escape deportivo: el motor ruge y petardea, y la policía te oye de más lejos": [
 "editor/esquema_vehiculos.py"
+],
+"Escape para salir antes; Intro, al momento siguiente; F1, las teclas.": [
+"juego/menus_iglesia.py"
 ],
 "Escape: el motor suena más bajo y la policía te oye de menos lejos": [
 "editor/esquema.py"
@@ -24011,6 +24600,12 @@
 "Escribe con tus palabras: saludar, preguntar por un sitio, contar algo, hacer un cumplido. ": [
 "juego/menus_charla.py"
 ],
+"Escribe cuántos euros quieres dar y pulsa Intro. Escape para no dar nada.": [
+"juego/menus_iglesia.py"
+],
+"Escribe cuántos euros y pulsa Intro. Escape para no dejar nada.": [
+"juego/menus_iglesia.py"
+],
 "Escribe decir, el nombre de alguien que esté dentro, dos puntos y el mensaje.": [
 "servidor/nucleo.py"
 ],
@@ -24047,8 +24642,14 @@
 "Escribes cuánto metes de lo que llevas encima. Ingresar puede cualquiera de la banda; sacar, solo el jefe y su mano derecha.": [
 "juego/menus_enlinea.py"
 ],
+"Escribes cuánto quieres dar.": [
+"juego/menus_iglesia.py"
+],
 "Escribes cuánto y te lo llevas encima. Queda apuntado en la caja con tu nombre.": [
 "juego/menus_enlinea.py"
+],
+"Escribes cuánto.": [
+"juego/menus_iglesia.py"
 ],
 "Escribes cuánto. Sale de lo que llevas encima y le llega esté donde esté.": [
 "juego/menus_enlinea.py"
@@ -24107,6 +24708,15 @@
 ],
 "Escucharle un rato": [
 "juego/dependiente.py"
+],
+"Escuchas a los demás y tarareas por lo bajo.": [
+"juego/menus_iglesia.py"
+],
+"Escuchas en silencio.": [
+"juego/menus_iglesia.py"
+],
+"Escuchas sin responder.": [
+"juego/menus_iglesia.py"
 ],
 "Escucho música... yo sol{o}, en casa.": [
 "juego/respuestas_datos1.py"
@@ -24192,6 +24802,12 @@
 "juego/conduccion.py",
 "juego/enlinea.py",
 "servidor/trafico.py"
+],
+"Ese día hay misa mayor y procesión por las calles.": [
+"juego/menus_iglesia.py"
+],
+"Ese día, aquí, en {iglesia}.": [
+"juego/menus_iglesia.py"
 ],
 "Ese empleo no existe en la versión del juego con la que va este servidor.": [
 "servidor/nucleo.py"
@@ -24469,6 +25085,9 @@
 "Esperando a que acaben los demás: faltan {n}.": [
 "juego/online.py"
 ],
+"Esperar en un banco a la misa de las {hora}": [
+"juego/menus_iglesia.py"
+],
 "Esperaré {tiempo_txt} más como mucho. {salir} deja de esperar y sale al menú principal.": [
 "juego/reconexion.py"
 ],
@@ -24679,6 +25298,9 @@
 ],
 "Estado mínimo para que lo acepten, por ciento": [
 "editor/esquema_imperio.py"
+],
+"Estadística de la partida de la que sale": [
+"editor/esquema_iglesias.py"
 ],
 "Estadísticas": [
 "juego/menus_juego.py",
@@ -24958,6 +25580,9 @@
 "editor/esquema.py",
 "data/datos/vida.json"
 ],
+"Está a punto de empezar la misa": [
+"juego/menus_iglesia.py"
+],
 "Está a {km_txt} kilómetros, rumbo {rumbo_txt}": [
 "juego/vuelo.py"
 ],
@@ -25021,6 +25646,9 @@
 "Está lloviendo: el suelo resbala más y se oye peor.": [
 "juego/catalogo_sonidos.py"
 ],
+"Está precintado.": [
+"juego/menus_iglesia.py"
+],
 "Está puesto el freno de emergencia. Con el vehículo parado, quítalo con {esp}.": [
 "juego/ferrocarril.py"
 ],
@@ -25047,6 +25675,9 @@
 ],
 "Estáis prometidos": [
 "juego/menus_adultos.py"
+],
+"Estáis prometidos: elegís el día y {cura} os casa aquí, en una ceremonia de verdad. Cuesta {n} euros, que se pagan el día de la boda.": [
+"juego/menus_iglesia.py"
 ],
 "Están": [
 "data/datos/vida.json"
@@ -25130,6 +25761,9 @@
 "juego/sistemas.py"
 ],
 "Estás dentro de un local y fuera llueve: las gotas golpean el tejado.": [
+"juego/catalogo_sonidos.py"
+],
+"Estás dentro de una iglesia: la nave de piedra, quieta y fresca, con una tos lejana, un banco que cruje y pasos al fondo, todo con su eco largo.": [
 "juego/catalogo_sonidos.py"
 ],
 "Estás despegando: espera a estar en el aire.": [
@@ -25383,6 +26017,9 @@
 "Euros de crédito por punto de solvencia": [
 "editor/esquema_honrado.py"
 ],
+"Euros de donativo por cada paso de prestigio": [
+"editor/esquema_iglesias.py"
+],
 "Euros de ingresos por semana que valen un punto de solvencia": [
 "editor/esquema_honrado.py"
 ],
@@ -25397,6 +26034,21 @@
 ],
 "Euros por kilo que paga la cooperativa en el contenedor": [
 "editor/esquema_limpieza.py"
+],
+"Euros que admite al día": [
+"editor/esquema_iglesias.py"
+],
+"Euros que caben, como mucho, en el cepillo": [
+"editor/esquema_iglesias.py"
+],
+"Euros que entran cada día en el cepillo": [
+"editor/esquema_iglesias.py"
+],
+"Euros que hay en el cepillo de una iglesia al empezar": [
+"editor/esquema_iglesias.py"
+],
+"Euros, para una limosna o para devolver": [
+"editor/esquema_iglesias.py"
 ],
 "Evaluaciones buenas para ascender": [
 "editor/esquema_honrado.py"
@@ -25727,11 +26379,18 @@
 "editor/esquema_tren.py",
 "editor/esquema_tren.py"
 ],
+"Faltasteis a vuestra boda en {iglesia}. {pareja} no está contenta. Habla otra vez con {cura} para fijar otra fecha.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
 "Fama con la que empieza, de 0 a 100": [
 "editor/esquema_imperio.py"
 ],
 "Fama en la calle con la que las bandas respetan tus negocios": [
 "editor/esquema_honrado.py"
+],
+"Fama en la calle desde la que aparece la opción de forzarlo": [
+"editor/esquema_iglesias.py"
 ],
 "Fama en la calle necesaria": [
 "editor/esquema.py"
@@ -25977,6 +26636,12 @@
 "Felicidades...": [
 "juego/respuestas_datos2.py"
 ],
+"Felicitar a la familia": [
+"juego/menus_iglesia.py"
+],
+"Felicitas a los padres, que te dan las gracias y un puñado de caramelos.": [
+"juego/menus_iglesia.py"
+],
 "Feria de la Noria": [
 "data/datos/ciudad.json"
 ],
@@ -26056,6 +26721,9 @@
 ],
 "Fiesta en el yate": [
 "data/datos/misiones_adultos.json"
+],
+"Fiestas, coro y bodas": [
+"editor/esquema_iglesias.py"
 ],
 "Fijado: ": [
 "juego/combate.py"
@@ -26362,6 +27030,9 @@
 "Fortaleza": [
 "juego/vida.py"
 ],
+"Forzar el cepillo de los donativos": [
+"juego/menus_iglesia.py"
+],
 "Fosa del Calamar": [
 "data/datos/mapas/mar.json"
 ],
@@ -26468,6 +27139,7 @@
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema.py",
+"editor/esquema_iglesias.py",
 "editor/esquema_imperio.py",
 "editor/esquema_imperio.py",
 "editor/esquema_limpieza.py",
@@ -27040,8 +27712,15 @@
 "Fuerza, de 0 a 100": [
 "editor/esquema_ocio.py"
 ],
+"Fuerzas el cepillo": [
+"editor/esquema_iglesias.py"
+],
 "Fuerzas la cerradura de {nombre}": [
 "juego/conduccion.py"
+],
+"Fuerzas la cerradura del cepillo con la navaja. Dentro hay {euros} euros en monedas y billetes pequeños.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
 ],
 "Fui a comprar ayer y casi me da algo. ¡Los tomates a precio de oro! Le dije al frutero: ¿esto qué es, fruta o joyería? Se rió, pero no me rebajó ni un céntimo.": [
 "juego/respuestas_datos1.py"
@@ -27770,6 +28449,9 @@
 "Grave, potente y larga. Nadie se queda sin oírla.": [
 "data/datos/vida.json"
 ],
+"Gravedad": [
+"editor/esquema_iglesias.py"
+],
 "Gravedad del antecedente, de 1 a 3": [
 "editor/esquema_vuelo.py"
 ],
@@ -28132,6 +28814,9 @@
 "Guías, packs de sonidos, mods, vídeos y cualquier otra cosa que hagan los jugadores.": [
 "data/datos/comunidad.json"
 ],
+"Género": [
+"editor/esquema_iglesias.py"
+],
 "Género ilegal en una discoteca": [
 "juego/imperio.py"
 ],
@@ -28266,6 +28951,18 @@
 "Hablar con el gestor discreto": [
 "juego/menus_capo.py"
 ],
+"Hablar con {cura}": [
+"juego/menus_iglesia.py"
+],
+"Hablar con {cura} de vuestra boda": [
+"juego/menus_iglesia.py"
+],
+"Hablar con {fundador}": [
+"juego/menus_iglesia.py"
+],
+"Hablar de la fe": [
+"juego/menus_iglesia.py"
+],
 "Hablar de lo que quiere cada uno": [
 "juego/escenas_privadas.py"
 ],
@@ -28292,6 +28989,9 @@
 ],
 "Hablas con uno de los tuyos": [
 "editor/esquema_golpes.py"
+],
+"Hablas con {cura}": [
+"juego/menus_iglesia.py"
 ],
 "Hablas con {nombre}": [
 "juego/menus_charla.py"
@@ -28421,6 +29121,9 @@
 "juego/convivencia.py",
 "juego/menus_adultos.py"
 ],
+"Hacer un «donativo» de {n} euros sin justificar": [
+"juego/menus_iglesia.py"
+],
 "Hacer una reverencia y ofrecerle la mano": [
 "data/datos/escenas_privadas.json"
 ],
@@ -28441,6 +29144,17 @@
 ],
 "Haces facturas de exportación por": [
 "juego/menus_imperio.py"
+],
+"Haces la fila con los brazos cruzados sobre el pecho. {cura} te pone la mano en la cabeza y te bendice. Vuelves al banco.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
+"Haces la fila con los demás y recibes la comunión.": [
+"juego/menus_iglesia.py"
+],
+"Haces la fila con los demás. {cura} te da la comunión: «El Cuerpo de Cristo». «Amén». Vuelves al banco en silencio.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
 ],
 "Haces la misión con {nombre}: lo que hay que llevar va contigo.": [
 "juego/misiones.py"
@@ -28648,6 +29362,10 @@
 ],
 "Has contado tres entregas. Los tres sobres se los ha llevado el mismo hombre, y ha subido a un coche del ayuntamiento.": [
 "data/datos/misiones_extra2.json"
+],
+"Has cumplido la penitencia que te puso {cura}. Te sientes en paz contigo mism[o|a].": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
 ],
 "Has dado las vueltas que te tocaban.": [
 "juego/ferrocarril.py"
@@ -28910,6 +29628,9 @@
 "Hay %d: ": [
 "servidor/nucleo.py",
 "servidor/nucleo.py"
+],
+"Hay algo que devolver": [
+"editor/esquema_iglesias.py"
 ],
 "Hay alguien esperándote en el Mirador de la Bahía. No ha querido entrar. Dice que lo que viene ahora depende de todo lo que has hecho hasta hoy.": [
 "data/datos/misiones_extra2.json"
@@ -29182,23 +29903,56 @@
 "He abierto el puerto en tu router: tus amigos de fuera de casa ya pueden entrar con la dirección de internet.": [
 "juego/upnp.py"
 ],
+"He atracado tiendas y locales. {n} veces.": [
+"data/datos/iglesias.json"
+],
+"He atracado. {n} veces.": [
+"data/datos/iglesias.json"
+],
+"He cobrado a otros por dejarles en paz. {n} veces.": [
+"data/datos/iglesias.json"
+],
+"He destrozado cosas que no eran mías. {n} veces.": [
+"data/datos/iglesias.json"
+],
 "He estado en el Mercado Central, en el puesto de la fruta. Tiene que estar por allí. Yo con estas piernas no llego. ¿Vas tú?": [
 "data/datos/misiones_honrada.json"
 ],
 "He estado en todas partes. Y en todas me conocen.": [
 "juego/respuestas_datos2.py"
 ],
+"He hecho daño a otras personas, mucho daño. Más de una vez: {n} veces.": [
+"data/datos/iglesias.json"
+],
 "He leído lo del concejal de Puerto Bravo en el periódico. Dicen que los papeles los llevaste tú. No me sorprende.": [
 "data/datos/misiones_extra2.json"
 ],
+"He movido dinero que no podía justificar: {n} euros.": [
+"data/datos/iglesias.json"
+],
 "He pedido al router que cierre el puerto.": [
 "panel_servidor/ventana.py"
+],
+"He retenido a gente contra su voluntad. {n} veces.": [
+"data/datos/iglesias.json"
+],
+"He robado cosas, o dinero. {n} veces.": [
+"data/datos/iglesias.json"
+],
+"He robado el cepillo de una iglesia. {n} veces.": [
+"data/datos/iglesias.json"
+],
+"He robado vehículos. {n} en total.": [
+"data/datos/iglesias.json"
 ],
 "He roto más corazones que platos.": [
 "juego/respuestas_datos2.py"
 ],
 "He salido poco. Una vez fui a la capital y me perdí.": [
 "juego/respuestas_datos2.py"
+],
+"He vendido sustancias que hacen daño, por {n} euros.": [
+"data/datos/iglesias.json"
 ],
 "Hecho está. Ahora toca ver adónde lleva.": [
 "data/datos/misiones_extra2.json"
@@ -29435,7 +30189,8 @@
 "data/datos/gente.json"
 ],
 "Hombre": [
-"editor/esquema.py"
+"editor/esquema.py",
+"editor/esquema_iglesias.py"
 ],
 "Hombre de ": [
 "juego/contratos.py",
@@ -29460,16 +30215,40 @@
 "data/datos/vida.json"
 ],
 "Hora a la que abre": [
-"editor/esquema.py"
+"editor/esquema.py",
+"editor/esquema_iglesias.py"
+],
+"Hora a la que abre una iglesia que no dice la suya": [
+"editor/esquema_iglesias.py"
 ],
 "Hora a la que cierra": [
-"editor/esquema.py"
+"editor/esquema.py",
+"editor/esquema_iglesias.py",
+"editor/esquema_iglesias.py"
 ],
 "Hora cambiada.": [
 "servidor/nucleo.py"
 ],
 "Hora de irse a casa, eso seguro.": [
 "juego/respuestas_datos1.py"
+],
+"Hora de la misa mayor": [
+"editor/esquema_iglesias.py"
+],
+"Hora de la procesión": [
+"editor/esquema_iglesias.py"
+],
+"Hora de las bodas": [
+"editor/esquema_iglesias.py"
+],
+"Hora de los bautizos": [
+"editor/esquema_iglesias.py"
+],
+"Hora de los funerales": [
+"editor/esquema_iglesias.py"
+],
+"Hora del ensayo": [
+"editor/esquema_iglesias.py"
 ],
 "Hora desde la que puede sonar el móvil": [
 "editor/esquema.py"
@@ -29484,6 +30263,7 @@
 "editor/esquema.py"
 ],
 "Horario": [
+"editor/esquema_iglesias.py",
 "editor/esquema_imperio.py",
 "editor/esquema_imperio.py"
 ],
@@ -29515,6 +30295,9 @@
 ],
 "Horario {h}. Ahora da {euros} euros al día.": [
 "juego/locales.py"
+],
+"Horario: ": [
+"juego/menus_iglesia.py"
 ],
 "Horario: {horario}": [
 "juego/menus_honrado.py"
@@ -29549,6 +30332,9 @@
 "Horas de juego hasta necesitar una ducha de verdad": [
 "editor/esquema.py"
 ],
+"Horas de margen para llegar a tu boda": [
+"editor/esquema_iglesias.py"
+],
 "Horas de salida": [
 "editor/esquema_tren.py"
 ],
@@ -29567,6 +30353,9 @@
 "Horas del juego que tardan, como poco": [
 "editor/esquema.py"
 ],
+"Horas en que aún se llega a un bautizo o un funeral": [
+"editor/esquema_iglesias.py"
+],
 "Horas para responder en tranquilo": [
 "editor/esquema.py"
 ],
@@ -29577,8 +30366,20 @@
 "Horas que dura el día en la exposición": [
 "editor/esquema_locales.py"
 ],
+"Horas que dura la boda con la celebración": [
+"editor/esquema_iglesias.py"
+],
 "Horas que dura la jornada entera": [
 "editor/esquema_locales.py"
+],
+"Horas que dura la misa": [
+"editor/esquema_iglesias.py"
+],
+"Horas que dura un bautizo o un funeral": [
+"editor/esquema_iglesias.py"
+],
+"Horas que dura un ensayo del coro": [
+"editor/esquema_iglesias.py"
 ],
 "Horas que dura un vehículo en la calle": [
 "servidor/opciones.py"
@@ -29610,6 +30411,9 @@
 ],
 "Horas que quedan siempre al despertar o al salir del hospital": [
 "editor/esquema.py"
+],
+"Horas que se puede esperar sentado a la misa siguiente": [
+"editor/esquema_iglesias.py"
 ],
 "Horchata con fartons": [
 "data/mods/costa_dorada.json"
@@ -29730,6 +30534,10 @@
 "Hoy es fiesta: las calles están llenas de gente y hay menos coches.": [
 "juego/azar.py"
 ],
+"Hoy es la misa mayor de las fiestas de {patron}: la iglesia está llena, hay flores en el altar y el coro al completo.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
 "Hoy están todos en la guarida, con su jefe, el Huesos. Ocho. Si entras tú, mañana el puerto es tranquilo. Te doy algo para la fiesta.": [
 "data/datos/misiones_extra2.json"
 ],
@@ -29837,6 +30645,13 @@
 "Hoy se cambian los papeles: el clic de las esposas suena en tus muñecas, y {n} se toma su tiempo, mucho tiempo.": [
 "data/datos/noches.json"
 ],
+"Hoy solo escuchas.": [
+"juego/menus_iglesia.py"
+],
+"Hoy son las fiestas de {patron} en {lugar}: misa mayor a las {misa} y procesión a las {procesion}.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
 "Hoy tenías la mano fina: está para chuparse los dedos.": [
 "juego/compra.py",
 "data/datos/vida.json"
@@ -29914,6 +30729,9 @@
 "Hoy ya lo has llevado tú. Vuelve mañana.": [
 "juego/locales.py"
 ],
+"Hoy ya no admiten más donativos, o no llevas dinero negro encima": [
+"juego/menus_iglesia.py"
+],
 "Hoy ya no queda nada que romper aquí.": [
 "juego/imperio.py"
 ],
@@ -29936,6 +30754,14 @@
 ],
 "Hoy {n} se llama de otra manera y tiene otra vida. Te cuenta mentiras preciosas toda la noche, y al llegar a casa ya no le hace falta ninguna.": [
 "data/datos/noches.json"
+],
+"Hoy, a las {hora}, el bautizo de {nombre}, de la familia {apellido}.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
+"Hoy, a las {hora}, el funeral de {nombre} {apellido}, de toda la vida del barrio.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
 ],
 "Hoy, de oferta: {lower}. ": [
 "juego/compra.py"
@@ -29988,6 +30814,7 @@
 "Huecos: ": [
 "editor/esquema_golpes.py",
 "editor/esquema_honrado.py",
+"editor/esquema_iglesias.py",
 "editor/esquema_imperio.py",
 "editor/esquema_limpieza.py",
 "editor/esquema_locales.py",
@@ -29995,6 +30822,22 @@
 "editor/esquema_tren.py",
 "editor/esquema_vehiculos.py",
 "editor/esquema_vuelo.py"
+],
+"Huecos: {dias}.": [
+"editor/esquema_iglesias.py"
+],
+"Huecos: {nombre} y {fundador}.": [
+"editor/esquema_iglesias.py",
+"editor/esquema_iglesias.py"
+],
+"Huecos: {nombre}, {multa} y {dias}.": [
+"editor/esquema_iglesias.py"
+],
+"Huecos: {nombre}.": [
+"editor/esquema_iglesias.py"
+],
+"Huecos: {n}, cuánto.": [
+"editor/esquema_iglesias.py"
 ],
 "Huele a aceite. Herramientas colgadas por tamaños.": [
 "data/datos/vida.json"
@@ -30095,6 +30938,9 @@
 "Ibas en un grupo de misión: ": [
 "juego/enlinea.py"
 ],
+"Id a la iglesia ese día, un rato antes, y elegid Celebrar vuestra boda.": [
+"juego/menus_iglesia.py"
+],
 "Identidad cambiada. En los servidores donde jugabas con ella, vuelves a ser tú.": [
 "juego/menus_enlinea.py"
 ],
@@ -30175,6 +31021,12 @@
 "editor/esquema_honrado.py",
 "editor/esquema_honrado.py",
 "editor/esquema_honrado.py",
+"editor/esquema_iglesias.py",
+"editor/esquema_iglesias.py",
+"editor/esquema_iglesias.py",
+"editor/esquema_iglesias.py",
+"editor/esquema_iglesias.py",
+"editor/esquema_iglesias.py",
 "editor/esquema_imperio.py",
 "editor/esquema_imperio.py",
 "editor/esquema_imperio.py",
@@ -30237,7 +31089,8 @@
 "juego/componentes.py"
 ],
 "Iglesia": [
-"juego/catalogo_sonidos.py"
+"juego/catalogo_sonidos.py",
+"editor/esquema_iglesias.py"
 ],
 "Iglesia de San Isidro": [
 "data/datos/mapas/villaseca.json"
@@ -30247,6 +31100,12 @@
 ],
 "Iglesia de piedra del siglo dieciocho, patrón de los marineros. Su campana se oye en todo el Barrio Viejo.": [
 "data/datos/ciudad.json"
+],
+"Iglesias y sus sacerdotes": [
+"editor/esquema_iglesias.py"
+],
+"Iglesias, misa, fiestas y bodas": [
+"juego/catalogo_sonidos.py"
 ],
 "Igualar con todo lo que te queda: {n}": [
 "juego/ocio_poquer.py"
@@ -30308,6 +31167,9 @@
 "editor/esquema_imperio.py",
 "editor/esquema_imperio.py",
 "editor/esquema_imperio.py"
+],
+"Inclinas la cabeza hacia los de al lado, que te devuelven el gesto.": [
+"juego/menus_iglesia.py"
 ],
 "Incluye {lista}.": [
 "juego/ferrocarril.py"
@@ -30505,6 +31367,7 @@
 "juego/menus_honrado.py"
 ],
 "Intro": [
+"juego/ayuda.py",
 "juego/ayuda.py",
 "juego/ayuda.py",
 "juego/ayuda.py",
@@ -30786,6 +31649,9 @@
 ],
 "Intro: sacarla, repostarla, revisarla o cambiarle el nombre.": [
 "juego/vuelo_pantalla.py"
+],
+"Inventado: no debe parecerse a ninguna confesión ni iglesia de verdad.": [
+"editor/esquema_iglesias.py"
 ],
 "Inventario": [
 "juego/menus_juego.py",
@@ -31562,6 +32428,14 @@
 "La armería más cara y mejor surtida de la ciudad.": [
 "data/datos/ciudad.json"
 ],
+"La asamblea canta el canto de entrada. Unas voces van por delante y otras por detrás, y la nave lo junta todo.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
+"La asamblea se pone en pie y reza el credo, cada uno a su ritmo, como un murmullo que llena la nave.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
 "La asistencia viene a donde esté tu vehículo: tienes que estar en él o al lado.": [
 "juego/combustible.py"
 ],
@@ -31613,6 +32487,10 @@
 "La banda que lo pide": [
 "editor/esquema_imperio.py"
 ],
+"La banda vuelve a arrancar y la imagen sigue su camino, despacio, entre aplausos.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
 "La barca del martes": [
 "data/mods/isla_de_los_vientos.json"
 ],
@@ -31637,7 +32515,14 @@
 "juego/catalogo_sonidos.py"
 ],
 "La boda": [
-"editor/esquema_honrado.py"
+"editor/esquema_honrado.py",
+"editor/esquema_iglesias.py"
+],
+"La boda por la iglesia: ": [
+"juego/menus_iglesia.py"
+],
+"La boda queda a medias. Podéis empezarla otra vez mientras dure la hora.": [
+"juego/menus_iglesia.py"
 ],
 "La bola entra en el hoyo.": [
 "juego/catalogo_sonidos.py"
@@ -31920,8 +32805,15 @@
 "juego/agente.py",
 "data/datos/vida.json"
 ],
+"La ceremonia, vivida: la entrada, la lectura, los votos que eliges, los anillos, el beso y el arroz a la salida. Al acabar, estáis casados.": [
+"juego/menus_iglesia.py"
+],
 "La cesta está vacía.": [
 "juego/compra.py"
+],
+"La cesta pasa de largo. Nadie mira lo que echa cada uno.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
 ],
 "La cesta se queda en la tienda con todo dentro. No pasa nada más.": [
 "juego/compra.py"
@@ -32170,6 +33062,14 @@
 "La dirección tiene que empezar por https.": [
 "juego/actualizador.py"
 ],
+"La directora del coro te prueba la voz con un par de escalas y te apunta: «Ensayamos los {dia} a las {hora}. No faltes».": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
+"La directora os felicita y os manda a casa: «El domingo, así».": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
 "La discoteca de los universitarios. Un negocio redondo.": [
 "data/datos/mapas/san_lucero.json"
 ],
@@ -32238,6 +33138,9 @@
 "La espera da tiempo a la otra banda para prepararse. Gana quien más gente tenga dentro del barrio y más rivales tumbe.": [
 "juego/menus_enlinea.py"
 ],
+"La esperanza tras una pérdida": [
+"data/datos/iglesias.json"
+],
 "La estación de San Lucero, con autobuses a toda la comarca.": [
 "data/datos/mapas/san_lucero.json"
 ],
@@ -32280,6 +33183,16 @@
 ],
 "La familia bien, gracias. Cada uno a lo suyo.": [
 "juego/respuestas_datos1.py"
+],
+"La familia de {nombre} recibe el pésame en la puerta.": [
+"juego/menus_iglesia.py"
+],
+"La familia {apellido} recibe a la gente en la puerta.": [
+"juego/menus_iglesia.py"
+],
+"La familia {apellido} se reúne junto a la pila. Los abuelos, con su mejor traje; un primo pequeño que no para quieto.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
 ],
 "La familia, como todas: unos días mejor y otros peor.": [
 "juego/respuestas_datos1.py"
@@ -32435,6 +33348,9 @@
 "La hipoteca la acabo de pagar a los ochenta, si llego.": [
 "juego/respuestas_datos2.py"
 ],
+"La historia de la iglesia, contada por él.": [
+"juego/menus_iglesia.py"
+],
 "La historia de prosperar honradamente en Puerto Bravo. Intro marca en el GPS dónde sigue, si ya cumples lo que pide.": [
 "juego/menus_honrado.py"
 ],
@@ -32452,6 +33368,17 @@
 ],
 "La iglesia del pueblo, con un nido de cigüeñas en el campanario.": [
 "data/datos/mapas/villaseca.json"
+],
+"La iglesia está cerrada": [
+"editor/esquema_iglesias.py"
+],
+"La iglesia está llena de gente vestida de oscuro. Las campanas tocan a muerto, despacio.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
+"La imagen vuelve a entrar en {iglesia} entre vivas y aplausos. Los cohetes estallan en el cielo.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
 ],
 "La información de la versión no está firmada.": [
 "juego/actualizador.py"
@@ -32620,6 +33547,15 @@
 "La mira va de menos uno a uno. Si la zona es pequeña, el paso se acorta solo.": [
 "editor/esquema_ocio.py"
 ],
+"La misa": [
+"editor/esquema_iglesias.py"
+],
+"La misa, la confesión, la boda, la procesión, el coro, los bautizos y los funerales. Dentro, F1 dice estas teclas. Con el mando, A o Equis es Intro y B o Círculo, Escape.": [
+"juego/menus_juego.py"
+],
+"La misa, por partes y con su sonido: las campanas, la entrada, las lecturas, la homilía, la colecta, la paz, la comunión y la bendición. En algunos momentos participas con un menú pequeño. Escape para salir antes.": [
+"juego/menus_iglesia.py"
+],
 "La misión de {nombre} se ha quedado sin terminar.": [
 "juego/enlinea.py"
 ],
@@ -32677,6 +33613,9 @@
 ],
 "La nave está precintada": [
 "editor/esquema_imperio.py"
+],
+"La nave está precintada por Hacienda. Quedan {dias} días.": [
+"data/datos/iglesias.json"
 ],
 "La nave está precintada por la policía. Vuelve dentro de {dias}.": [
 "juego/imperio.py",
@@ -32745,6 +33684,9 @@
 "La opción «{texto_visible}» de {descripcion} no tiene letra de acceso (&).": [
 "editor/accesibilidad/revision_teclado.py"
 ],
+"La paciencia": [
+"data/datos/iglesias.json"
+],
 "La paga extra, en euros": [
 "editor/esquema_golpes.py"
 ],
@@ -32806,6 +33748,9 @@
 ],
 "La pelota bota en tu campo, por el lado por el que llega: golpea justo después.": [
 "juego/catalogo_sonidos.py"
+],
+"La penitencia será devolver: dejar dinero para los pobres.": [
+"editor/esquema_iglesias.py"
 ],
 "La periodista": [
 "data/datos/misiones.json"
@@ -32917,6 +33862,9 @@
 "La portada sale con el nombre y la firma. A la semana, la Sede de Aguas del Ocaso está precintada y los camiones cisterna reparten sin cobrar. Llueve, por fin, un jueves por la tarde, y media ciudad sale a la calle a mojarse.": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"La portezuela de madera del confesionario, la rejilla que se corre y alguien que se arrodilla.": [
+"juego/catalogo_sonidos.py"
+],
 "La presidenta": [
 "data/mods/valdeolmos.json",
 "data/mods/valdeolmos.json"
@@ -32952,6 +33900,15 @@
 "La primera, del periódico. La redactora dice que el juicio del concejal empieza el mes que viene, y que te guarda un sitio en la primera fila.": [
 "data/datos/misiones_extra2.json"
 ],
+"La procesión de {patron}": [
+"juego/menus_iglesia.py"
+],
+"La procesión se oye por la calle": [
+"editor/esquema_iglesias.py"
+],
+"La procesión, momento a momento": [
+"editor/esquema_iglesias.py"
+],
 "La prueba da positivo. Te ponen tratamiento por {coste} euros y en unos días estarás bien. La próxima vez, con protección.": [
 "juego/intimidad.py"
 ],
@@ -32980,6 +33937,9 @@
 ],
 "La que dice cada calzado en su campo Suela.": [
 "editor/esquema_acustica.py"
+],
+"La que te puso el sacerdote al confesarte. Cumplirla te da algo de prestigio. Se pasa sola en unos días si no la cumples.": [
+"juego/menus_iglesia.py"
 ],
 "La quiero para la puerta de la tienda. Alquila una lancha, ve despacio al llegar y súbela a bordo.": [
 "data/datos/misiones_extra3.json"
@@ -33056,6 +34016,9 @@
 ],
 "La respuesta de la IA no se pudo leer.": [
 "juego/ia.py"
+],
+"La respuesta de siempre.": [
+"juego/menus_iglesia.py"
 ],
 "La rodeas por la {v}.": [
 "juego/vuelo_pantalla.py"
@@ -33198,6 +34161,9 @@
 "La tienda íntima, contenido para adultos": [
 "editor/esquema_noches.py"
 ],
+"La tierra y la semilla": [
+"data/datos/iglesias.json"
+],
 "La tormenta queda atrás.": [
 "juego/vuelo.py",
 "data/datos/vida.json"
@@ -33273,6 +34239,16 @@
 "La vida del capo: tu gente, tu dinero y el blanqueo": [
 "editor/esquema.py",
 "editor/esquema.py"
+],
+"La vida en las iglesias": [
+"juego/menus_juego.py"
+],
+"La vida en las iglesias (1.8.1): misa, confesión, comunión, fiestas con procesión, coro, bautizos y funerales, velas, donativos, boda por la iglesia, el cepillo y una congregación ficticia que sirve de tapadera. Cada iglesia es un lugar que ya está en un mapa. Los mods suman o sustituyen por id.": [
+"data/datos/iglesias.json"
+],
+"La vida en las iglesias: números y frases": [
+"editor/esquema_iglesias.py",
+"editor/esquema_iglesias.py"
 ],
 "La vida realista está desactivada: no pasas hambre, sed ni sueño. Se activa en Opciones, Combate y dificultad.": [
 "juego/partida.py",
@@ -33510,6 +34486,14 @@
 "Las calles se cuentan desde el sur y las avenidas desde el oeste.": [
 "editor/esquema.py"
 ],
+"Las campanas llaman a misa. La gente va entrando y ocupa los bancos.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
+"Las campanas repican a boda. Los invitados esperan en la puerta, con sus mejores galas.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
 "Las cargas que esperan hoy: por mar, de noche, o por aire, en una pista escondida.": [
 "juego/menus_imperio.py"
 ],
@@ -33554,6 +34538,9 @@
 ],
 "Las consecuencias están apagadas: el prestigio solo cuenta en la paga, el banco y la policía, como antes": [
 "juego/honrado.py"
+],
+"Las coplas de siempre.": [
+"juego/menus_iglesia.py"
 ],
 "Las cosas vuelven poco a poco a su sitio. Te sientes cansad[o|a] y muy pensativ[o|a].": [
 "data/datos/sustancias.json"
@@ -33617,6 +34604,15 @@
 "Las fechas del estante": [
 "juego/dependiente.py"
 ],
+"Las fiestas de {patron} son el {dia}, con misa mayor a las {misa} y procesión a las {procesion}.": [
+"juego/menus_iglesia.py"
+],
+"Las fiestas de {patron}: el {dia}": [
+"juego/menus_iglesia.py"
+],
+"Las fiestas del patrón: la misa mayor y la procesión por las calles, que se oye desde lejos.": [
+"juego/menus_iglesia.py"
+],
 "Las fiestas son preciosas. Tienes que venir.": [
 "juego/respuestas_datos1.py"
 ],
@@ -33646,6 +34642,9 @@
 ],
 "Las mejores pizzas de Puerto Bravo. Siempre buscan repartidores.": [
 "data/datos/ciudad.json"
+],
+"Las misas de entre semana y las de los domingos. Se puede entrar un rato antes y hasta poco después de que empiecen.": [
+"juego/menus_iglesia.py"
 ],
 "Las misiones pagan la mitad. Cada modificador activo te hace ganar experiencia un veinticinco por ciento más deprisa.": [
 "juego/menus_juego.py"
@@ -33843,6 +34842,10 @@
 "Le cuentas las monedas en voz alta, una a una, para que no se lie.": [
 "data/datos/vida.json"
 ],
+"Le cuentas las pequeñas cosas de cada día: una mala contestación, una mentira piadosa, la paciencia que se acaba. «Eso nos pasa a todos. Lo importante es darse cuenta».": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
 "Le das a {get}.": [
 "juego/enlinea.py"
 ],
@@ -33865,6 +34868,13 @@
 ],
 "Le das efectivo y te lo devuelve limpio en el banco a los pocos días, quedándose una buena parte. Alguna vez desaparece con el dinero.": [
 "juego/menus_capo.py"
+],
+"Le das la mano a la señora de al lado: «La paz». Te sonríe: «La paz, hij[o|a]».": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
+"Le das la mano y le deseas la paz.": [
+"juego/menus_iglesia.py"
 ],
 "Le das la paga extra": [
 "editor/esquema_golpes.py"
@@ -34638,6 +35648,9 @@
 "Llega una banda forastera": [
 "editor/esquema.py"
 ],
+"Llega una inspección de Hacienda: revisan las cuentas de la comunidad y tiran del hilo hasta tu recibo. Multa de {multa} euros, antecedentes, y la nave precintada {dias} días.": [
+"data/datos/iglesias.json"
+],
 "Llega una patrulla y se bajan {ocupantes} agentes. {situar}. Van a por quien te ha atacado, no a por ti.": [
 "juego/calle.py"
 ],
@@ -35022,6 +36035,9 @@
 "Llevar tú el control": [
 "data/datos/noches.json"
 ],
+"Llevar una vela encendida": [
+"juego/menus_iglesia.py"
+],
 "Llevarle a un agente": [
 "data/datos/vida.json"
 ],
@@ -35062,6 +36078,9 @@
 ],
 "Llevas contrabando por mar y te han visto: el motor de la patrullera y su sirena, en el sitio por donde viene. Aléjate hasta dejar de oírla.": [
 "juego/catalogo_sonidos.py"
+],
+"Llevas cosas graves sin confesar: puedes acercarte a recibir la bendición, o confesarte antes de otra misa.": [
+"juego/menus_iglesia.py"
 ],
 "Llevas demasiado sin beber. Estás perdiendo salud.": [
 "juego/necesidades.py"
@@ -35255,6 +36274,9 @@
 "Lo correcto, y rápido.": [
 "data/datos/vida.json"
 ],
+"Lo cuentas tal cual. Sale de lo que has hecho en la partida.": [
+"juego/menus_iglesia.py"
+],
 "Lo de San Lucero nos interesa. Un mercado con un solo dueño es un mercado ordenado. Ya le llamaremos.": [
 "data/datos/misiones_extra2.json"
 ],
@@ -35363,6 +36385,9 @@
 "Lo dices en la plaza, en voz alta. Hay quien aplaude y quien se marcha. Anselmo te pone una mano en el hombro.": [
 "data/datos/misiones_extra2.json"
 ],
+"Lo dices tú, mirando a {nombre}.": [
+"juego/menus_iglesia.py"
+],
 "Lo dicho.": [
 "juego/respuestas_datos2.py"
 ],
@@ -35431,6 +36456,9 @@
 ],
 "Lo justo para el chiringuito.": [
 "data/datos/vida.json"
+],
+"Lo justo, sin adornos.": [
+"juego/menus_iglesia.py"
 ],
 "Lo justo.": [
 "juego/respuestas_datos2.py"
@@ -35686,8 +36714,17 @@
 "editor/esquema_policia.py",
 "editor/esquema_policia.py"
 ],
+"Lo que cuenta": [
+"editor/esquema_iglesias.py"
+],
 "Lo que cuenta al final de una escena privada con uno de sus relatos. Vacío, no hay despedida propia.": [
 "editor/esquema.py"
+],
+"Lo que cuenta de su iglesia": [
+"editor/esquema_iglesias.py"
+],
+"Lo que cuenta de su vida": [
+"editor/esquema_iglesias.py"
 ],
 "Lo que cuenta el charlatán, los insultos del maleducado, cómo pide descuento, cómo se oye al ladrón (hueco {seccion}) o cómo le ayudas a la persona mayor.": [
 "editor/esquema_locales.py"
@@ -35770,6 +36807,9 @@
 "Lo que dejó apuntado el instalador: en qué paso falló, con qué archivo y qué hacer para que la próxima vez salga bien.": [
 "juego/menus_actualizar.py"
 ],
+"Lo que des va a la parroquia. Llevas {dinero} euros.": [
+"juego/menus_iglesia.py"
+],
 "Lo que descuenta cada queja, por ciento": [
 "editor/esquema_tren.py"
 ],
@@ -35800,6 +36840,9 @@
 "Lo que dice ante un vehículo oficial": [
 "editor/esquema.py"
 ],
+"Lo que dice cuando le contáis que os casáis": [
+"editor/esquema_iglesias.py"
+],
 "Lo que dice cuando no hay destino marcado": [
 "editor/esquema.py"
 ],
@@ -35808,6 +36851,9 @@
 ],
 "Lo que dice cuando ya le han traído otros iguales": [
 "editor/esquema.py"
+],
+"Lo que dice de la fe": [
+"editor/esquema_iglesias.py"
 ],
 "Lo que dice de ti mientras te buscan. Los controles, los pinchos y los refuerzos se dicen al momento.": [
 "editor/esquema_policia.py"
@@ -35853,6 +36899,12 @@
 ],
 "Lo que dice tu personaje. Lo oye quien esté a menos de {metros} metros. También con Mayúsculas F10 durante el juego y, con mando, en el menú de acciones. Hay frases ya escritas: Tabulador, o el botón X o Cuadrado, pasa por ellas.": [
 "juego/menus_enlinea.py"
+],
+"Lo que dice, por partes": [
+"editor/esquema_iglesias.py"
+],
+"Lo que dices al confesarlo": [
+"editor/esquema_iglesias.py"
 ],
 "Lo que elige el jugador": [
 "editor/esquema.py",
@@ -36043,6 +37095,9 @@
 "Lo que no corre prisa no pisa a lo último que dijo.": [
 "editor/esquema_policia.py"
 ],
+"Lo que no cuentes sigue ahí; puedes volver otro día.": [
+"juego/menus_iglesia.py"
+],
 "Lo que no es un pez y sacas con la caña, como una bota vieja o un neumático, va a tu bolsa de basura. Aquí se deja: la cooperativa paga un poco por kilo o, si no cobras, sube tu prestigio.": [
 "juego/limpieza.py"
 ],
@@ -36094,6 +37149,9 @@
 "Lo que pasa después, tras un relato": [
 "editor/esquema.py"
 ],
+"Lo que pasa el reloj del juego al acabar. Si sales antes, una parte.": [
+"editor/esquema_iglesias.py"
+],
 "Lo que pasa en el aire. Turbulencias, otro aparato a tu altura al que hay que dejar paso subiendo o bajando, y tormentas que puedes rodear, pasar por encima si tu aparato sube lo bastante, o atravesar. Con lluvia hay más viento y más tormentas.": [
 "juego/vuelo_pantalla.py"
 ],
@@ -36139,6 +37197,9 @@
 "Lo que piden, por ciento de lo que da el negocio a la semana": [
 "editor/esquema_honrado.py"
 ],
+"Lo que piensa, sin sermones. No hace falta ser creyente para preguntar.": [
+"juego/menus_iglesia.py"
+],
 "Lo que pierde abandonado, por ciento": [
 "editor/esquema_locales.py"
 ],
@@ -36174,8 +37235,14 @@
 "Lo que quedaba en las cajas, {resto} euros, te llega {v}.": [
 "juego/extras3.py"
 ],
+"Lo que quieras, para la parroquia. Cuenta para tu prestigio, poco a poco, y para una penitencia de limosna o de devolver algo.": [
+"juego/menus_iglesia.py"
+],
 "Lo que regatea menos tras una prueba, por ciento": [
 "editor/esquema_locales.py"
+],
+"Lo que responde el sacerdote": [
+"editor/esquema_iglesias.py"
 ],
 "Lo que resta cada cliente que se va enfadado": [
 "editor/esquema_locales.py"
@@ -36304,6 +37371,9 @@
 "Lo que se ensucia cada día una zona": [
 "editor/esquema_limpieza.py"
 ],
+"Lo que se espera antes de pasar al siguiente. Con Intro se pasa antes.": [
+"editor/esquema_iglesias.py"
+],
 "Lo que se explica al empezar una persecución en vehículo": [
 "editor/esquema.py"
 ],
@@ -36352,6 +37422,10 @@
 "Lo que se publica aparte del juego, sin esperar a una versión nueva: un idioma, sus voces, la documentación corregida, un pack de sonidos o un mod. Se busca en la misma fuente que las versiones, y se instala sin cerrar el juego. Todo va firmado por quien publica el juego.": [
 "juego/menus_actualizar.py"
 ],
+"Lo que se puede confesar": [
+"editor/esquema_iglesias.py",
+"editor/esquema_iglesias.py"
+],
 "Lo que se queda de más, por ciento": [
 "editor/esquema.py"
 ],
@@ -36363,6 +37437,9 @@
 ],
 "Lo que se suma por cada punto de rareza, por ciento": [
 "editor/esquema_imperio.py"
+],
+"Lo que se ve si no llevas dinero negro": [
+"editor/esquema_iglesias.py"
 ],
 "Lo que sirven aquí, con su precio. Cada cosa dice cuánta hambre y cuánta sed quita con la vida realista, y cuánta salud da.": [
 "juego/menus_juego.py"
@@ -36434,6 +37511,9 @@
 "servidor/opciones.py"
 ],
 "Lo que suena al acabar una misión, en el trabajo honrado y cuando cambia cómo te ven o cómo estás.": [
+"juego/catalogo_sonidos.py"
+],
+"Lo que suena dentro de una iglesia y en sus ceremonias: la nave de piedra, las campanas, el órgano, el canto, la procesión por las calles y la boda. La nave y la banda de la procesión se repiten sin corte: el final debe empalmar con el principio.": [
 "juego/catalogo_sonidos.py"
 ],
 "Lo que suena es la radio del vehículo de {nombre}. Si no quieres oír las radios de los demás, se quita en Opciones, Sonido y música.": [
@@ -36899,6 +37979,9 @@
 "Los alquileres están imposibles. Pagas más por menos.": [
 "juego/respuestas_datos2.py"
 ],
+"Los anillos": [
+"juego/catalogo_sonidos.py"
+],
 "Los antecedentes penales están desactivados en Opciones.": [
 "juego/honrado.py"
 ],
@@ -37190,6 +38273,9 @@
 ],
 "Los hermanos Lobo me deben una cosa que no se devuelve con dinero. Y alguien les ha ido con el cuento.": [
 "data/mods/el_diablo.json"
+],
+"Los horarios, las próximas fiestas, el coro y lo que hay hoy: bautizos y funerales.": [
+"juego/menus_iglesia.py"
 ],
 "Los impactos cercanos apagan brevemente los sonidos del mundo. Las voces y las señales de orientación siguen claras.": [
 "juego/menus_juego.py"
@@ -37615,6 +38701,9 @@
 "Lucía vuelca un puñado de monedas sobre la mesa y dibuja con ellas el bar que algún día será suyo. Dos euros son la cocina. Diez céntimos eres tú. Te pone al extremo de la barra y luego cambia de idea y te acerca a su sitio. «Desde allí me tocaría gritarte para ligar contigo. Bastante hago eso en el trabajo.»": [
 "data/datos/relatos_privados.json"
 ],
+"Luego se pasa sola, sin castigo.": [
+"editor/esquema_iglesias.py"
+],
 "Lugar": [
 "editor/esquema.py",
 "editor/esquema.py",
@@ -37631,6 +38720,10 @@
 ],
 "Lugar de llegada": [
 "editor/esquema.py"
+],
+"Lugar del mapa": [
+"editor/esquema_iglesias.py",
+"editor/esquema_iglesias.py"
 ],
 "Lugar donde acaba, en vez de la estación": [
 "editor/esquema_tren.py"
@@ -38494,6 +39587,9 @@
 "Me has dejado cuatro hombres sin trabajar una semana. Siéntate. Aquí me llaman la Fundi.": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"Me he peleado, más de lo que debería. {n} veces.": [
+"data/datos/iglesias.json"
+],
 "Me he tenido que dar una vuelta: había una patrulla. Llego enseguida.": [
 "juego/golpes.py",
 "data/datos/vida.json"
@@ -39087,11 +40183,17 @@
 "Metros a los que se nota una rampa sin estar alineado": [
 "editor/esquema_vehiculos.py"
 ],
+"Metros a los que se oye la banda de la procesión": [
+"editor/esquema_iglesias.py"
+],
 "Metros a los que se oye un local desde la calle": [
 "editor/esquema_acustica.py"
 ],
 "Metros a los que se oye una pieza": [
 "editor/esquema_limpieza.py"
+],
+"Metros a los que se oyen las campanas que llaman a misa": [
+"editor/esquema_iglesias.py"
 ],
 "Metros a los que se sigue a los demás al detalle": [
 "servidor/opciones.py"
@@ -39464,6 +40566,9 @@
 "Miedo no, respeto.": [
 "juego/respuestas_datos2.py"
 ],
+"Mientes. El sacerdote no te va a delatar, pero tampoco te puede absolver de lo que no cuentas.": [
+"juego/menus_iglesia.py"
+],
 "Mientras duermes, los vehículos guardados en este garaje se quedan reparados.": [
 "juego/sistemas.py",
 "data/datos/vida.json"
@@ -39474,8 +40579,15 @@
 "Mientras dure el veto, compra a otro proveedor. Cuando pase, te vuelven a vender.": [
 "juego/menus_adultos.py"
 ],
+"Mientras el coro canta, dos voluntarios pasan por los bancos con la cesta de la colecta.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
 "Mientras el servidor volvía, otro jugador se ha llevado el vehículo en el que ibas: te quedas a pie.": [
 "juego/enlinea.py"
+],
+"Mientras está precintada": [
+"editor/esquema_iglesias.py"
 ],
 "Mientras haya salud, lo demás se arregla.": [
 "juego/respuestas_datos1.py"
@@ -39544,6 +40656,9 @@
 "Minutos antes de la cita en que sale a buscarte": [
 "editor/esquema.py"
 ],
+"Minutos antes de la misa en que ya se puede entrar a oírla": [
+"editor/esquema_iglesias.py"
+],
 "Minutos antes de una quedada en que se avisa": [
 "editor/esquema.py"
 ],
@@ -39565,8 +40680,14 @@
 "Minutos del juego que te retiene": [
 "editor/esquema_honrado.py"
 ],
+"Minutos después de empezar en que aún se llega": [
+"editor/esquema_iglesias.py"
+],
 "Minutos hasta que empieza una guerra": [
 "servidor/opciones.py"
+],
+"Minutos que dura la procesión": [
+"editor/esquema_iglesias.py"
 ],
 "Minutos que dura una guerra": [
 "servidor/opciones.py"
@@ -39579,6 +40700,9 @@
 ],
 "Minutos que se espera como mucho a que vuelva el servidor": [
 "juego/menus_juego.py"
+],
+"Minutos que se pasan rezando en silencio": [
+"editor/esquema_iglesias.py"
 ],
 "Minutos que se puede esperar en el andén una salida": [
 "editor/esquema_tren.py"
@@ -39702,6 +40826,109 @@
 ],
 "Mis vehículos: {mis_en_calle} en la calle, de {tope}, y {mis_en_garajes} en garajes": [
 "juego/misvehiculos.py"
+],
+"Misa en {iglesia}": [
+"juego/menus_iglesia.py"
+],
+"Misa mayor de las fiestas": [
+"editor/esquema_iglesias.py"
+],
+"Misa mayor de {patron} en {iglesia}": [
+"juego/menus_iglesia.py"
+],
+"Misa: cantas con el coro": [
+"editor/esquema_iglesias.py"
+],
+"Misa: comulgas": [
+"editor/esquema_iglesias.py"
+],
+"Misa: das en la colecta": [
+"editor/esquema_iglesias.py"
+],
+"Misa: das la paz": [
+"editor/esquema_iglesias.py"
+],
+"Misa: el acto penitencial": [
+"editor/esquema_iglesias.py"
+],
+"Misa: el aviso antes de la comunión": [
+"editor/esquema_iglesias.py"
+],
+"Misa: el canto de entrada": [
+"editor/esquema_iglesias.py"
+],
+"Misa: el credo": [
+"editor/esquema_iglesias.py"
+],
+"Misa: el evangelio": [
+"editor/esquema_iglesias.py"
+],
+"Misa: el final de la lectura": [
+"editor/esquema_iglesias.py"
+],
+"Misa: el padrenuestro": [
+"editor/esquema_iglesias.py"
+],
+"Misa: el salmo": [
+"editor/esquema_iglesias.py"
+],
+"Misa: el saludo del sacerdote": [
+"editor/esquema_iglesias.py"
+],
+"Misa: empieza la homilía": [
+"editor/esquema_iglesias.py"
+],
+"Misa: la bendición final": [
+"editor/esquema_iglesias.py"
+],
+"Misa: la colecta": [
+"editor/esquema_iglesias.py"
+],
+"Misa: la consagración": [
+"editor/esquema_iglesias.py"
+],
+"Misa: la entrada del sacerdote": [
+"editor/esquema_iglesias.py"
+],
+"Misa: la paz": [
+"editor/esquema_iglesias.py"
+],
+"Misa: la primera lectura": [
+"editor/esquema_iglesias.py"
+],
+"Misa: la respuesta de la asamblea": [
+"editor/esquema_iglesias.py"
+],
+"Misa: la salida": [
+"editor/esquema_iglesias.py"
+],
+"Misa: las campanas": [
+"editor/esquema_iglesias.py"
+],
+"Misa: no das nada": [
+"editor/esquema_iglesias.py"
+],
+"Misa: recibes solo la bendición": [
+"editor/esquema_iglesias.py"
+],
+"Misa: sales antes": [
+"editor/esquema_iglesias.py"
+],
+"Misa: te quedas en el banco": [
+"editor/esquema_iglesias.py"
+],
+"Misas de lunes a viernes": [
+"editor/esquema_iglesias.py"
+],
+"Misas del domingo": [
+"editor/esquema_iglesias.py"
+],
+"Misas del sábado": [
+"editor/esquema_iglesias.py"
+],
+"Misas: {laborables}. Los domingos, {domingos}.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
 ],
 "Misiones": [
 "editor/esquema.py"
@@ -39918,6 +41145,9 @@
 ],
 "Momentos de la noche en las escenas privadas, contenido para adultos": [
 "editor/esquema.py"
+],
+"Monedas en el cepillo": [
+"juego/catalogo_sonidos.py"
 ],
 "Mono de trabajo": [
 "data/datos/vida.json"
@@ -40140,11 +41370,17 @@
 "Mozo de carga": [
 "data/mods/valdeolmos.json"
 ],
+"Mucha gente canta a la vez una melodía sencilla, unas voces por delante y otras por detrás: el canto de la misa o el coro.": [
+"juego/catalogo_sonidos.py"
+],
 "Mucha gente grita y huye a la vez: un tiroteo, una explosión o un atropello ha sembrado el pánico a tu alrededor.": [
 "juego/catalogo_sonidos.py"
 ],
 "Mucha suerte si juegas. Pero con cabeza, ¿eh?": [
 "juego/respuestas_datos2.py"
+],
+"Muchas voces rezan bajito a la vez, sin que se entiendan las palabras: la asamblea responde o alguien reza en silencio.": [
+"juego/catalogo_sonidos.py"
 ],
 "Mucho ruido.": [
 "juego/respuestas_datos1.py"
@@ -40224,7 +41460,8 @@
 "editor/formulario.py"
 ],
 "Mujer": [
-"editor/esquema.py"
+"editor/esquema.py",
+"editor/esquema_iglesias.py"
 ],
 "Mulo Pickup": [
 "data/datos/vehiculos.json"
@@ -40267,6 +41504,9 @@
 "Multa por {motivo}: {importe} euros y {int} puntos del carné.": [
 "juego/realismo.py"
 ],
+"Multa si hay inspección": [
+"editor/esquema_iglesias.py"
+],
 "Multa si te pillan los guardacostas, en euros": [
 "editor/esquema_imperio.py"
 ],
@@ -40308,6 +41548,9 @@
 "editor/esquema_acustica.py"
 ],
 "Murmullo de mucha gente": [
+"juego/catalogo_sonidos.py"
+],
+"Murmullo de rezo": [
 "juego/catalogo_sonidos.py"
 ],
 "Muros de hormigón, alambre de espino y torres de vigilancia. Pasaste tres años aquí dentro.": [
@@ -40591,6 +41834,9 @@
 "Nadie lo reclama: es tuyo sin rencores ni represalias.": [
 "juego/locales.py"
 ],
+"Nadie mira lo que echa cada uno.": [
+"juego/menus_iglesia.py"
+],
 "Nadie ofrece nada por tu cabeza": [
 "juego/menus_enlinea.py"
 ],
@@ -40619,12 +41865,18 @@
 "Nadie te busca: no hay ante quién rendirse.": [
 "juego/calle.py"
 ],
+"Nadie te dice nada: cada uno vive la misa a su manera.": [
+"juego/menus_iglesia.py"
+],
 "Nadie te ha visto cogerla.": [
 "data/datos/misiones_honrada.json"
 ],
 "Nadie te ha visto. Esta vez.": [
 "juego/ocio.py",
 "data/datos/ocio.json"
+],
+"Nadie te ha visto. Sales sin prisa.": [
+"juego/menus_iglesia.py"
 ],
 "Nadie tiene papel todavía. Da al menos uno, o vuelve atrás y empieza el atraco de siempre.": [
 "juego/golpes.py"
@@ -41396,6 +42648,9 @@
 "No cuesta nada más que un rato.": [
 "data/datos/vida.json"
 ],
+"No dar nada esta vez": [
+"juego/menus_iglesia.py"
+],
 "No debes nada de fiado.": [
 "juego/honrado.py"
 ],
@@ -41548,6 +42803,9 @@
 "No había sitio suficiente en el disco. Libera espacio y vuelve a intentarlo.": [
 "juego/actualizador.py"
 ],
+"No hace falta saberse las fórmulas.": [
+"juego/menus_iglesia.py"
+],
 "No hace ruido": [
 "juego/combate.py"
 ],
@@ -41583,6 +42841,9 @@
 ],
 "No has escrito nada.": [
 "juego/menus_juego.py"
+],
+"No has hecho nada grave, pero hay cosas que pesan igual.": [
+"juego/menus_iglesia.py"
 ],
 "No has ido a defender {local}: {banda} se lo ha devuelto a {dueno}.": [
 "data/datos/vida.json"
@@ -42072,6 +43333,9 @@
 "No pasa el frío ni en Fuentefría.": [
 "data/datos/vida.json"
 ],
+"No pasa nada por no darla.": [
+"juego/menus_iglesia.py"
+],
 "No pasa nada.": [
 "juego/respuestas_datos2.py"
 ],
@@ -42434,6 +43698,10 @@
 ],
 "No sé cómo darte las gracias. Bueno, sí: sube cuando quieras a la torre, que desde arriba se ve todo San Lucero.": [
 "data/datos/misiones_extra3.json"
+],
+"No sé decir cosas bonitas, ya lo sabes. Pero prometo estar. Siempre.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
 ],
 "No sé nada.": [
 "juego/respuestas_datos1.py",
@@ -43056,6 +44324,7 @@
 "editor/esquema_golpes.py",
 "editor/esquema_honrado.py",
 "editor/esquema_honrado.py",
+"editor/esquema_iglesias.py",
 "editor/esquema_imperio.py",
 "editor/esquema_imperio.py",
 "editor/esquema_locales.py",
@@ -43146,6 +44415,9 @@
 "Nombre del puesto": [
 "editor/esquema_honrado.py",
 "editor/esquema_locales.py"
+],
+"Nombre del sacerdote": [
+"editor/esquema_iglesias.py"
 ],
 "Nombre del servidor": [
 "servidor/opciones.py"
@@ -43759,6 +45031,10 @@
 "Orujo de hierbas de contrabando. Sube el ánimo más que una copa y tumba antes: a la cuarta seguida acabas en el hospital.": [
 "data/mods/costa_dorada.json"
 ],
+"Os abrazáis fuerte, y la iglesia entera aplaude.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
 "Os acerca un poco. Una vez al día.": [
 "juego/convivencia.py"
 ],
@@ -43773,6 +45049,10 @@
 "Os apartáis un momento. {n} pregunta si quieres seguir o dejarlo aquí.": [
 "juego/escenas_privadas.py",
 "juego/laboratorio.py"
+],
+"Os besáis y la iglesia entera aplaude.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
 ],
 "Os buscáis con prisa, como si llevarais semanas esperándolo. Nadie duerme mucho.": [
 "data/datos/noches.json"
@@ -43805,6 +45085,10 @@
 ],
 "Os estáis conociendo": [
 "juego/menus_adultos.py"
+],
+"Os habéis casado en {iglesia}. {pareja} no suelta tu mano.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
 ],
 "Os habéis estado provocando toda la tarde. Ahora se cobra cada mirada.": [
 "data/datos/noches.json"
@@ -43887,11 +45171,17 @@
 "juego/encuentros.py",
 "data/datos/vida.json"
 ],
+"Os toca. ¿Cómo cantas?": [
+"juego/menus_iglesia.py"
+],
 "Os vais a vivir allí los dos. A partir de ahora es en esa casa donde está.": [
 "juego/convivencia.py"
 ],
 "Otra agencia. Y ahora saben que existes.": [
 "data/mods/el_diablo.json"
+],
+"Otra cantidad": [
+"juego/menus_iglesia.py"
 ],
 "Otra licencia en regla.": [
 "editor/esquema_ocio.py"
@@ -43939,6 +45229,9 @@
 "Otros trabajos no necesitan vehículo. En la Pizzería Vesubio se reparten pizzas. En las tabernas hay un tablón de encargos. En los gimnasios, combates de boxeo. En las armerías, galería de tiro.": [
 "data/datos/misiones.json"
 ],
+"Oye diez misas enteras y acompaña una procesión.": [
+"juego/extras2.py"
+],
 "Oye, ya que estás: la biblioteca nos presta una caja de libros para el curso de adultos y no tengo a quién mandar. ¿Me la traes? Son para gente que está aprendiendo a leer con sesenta años.": [
 "data/datos/misiones_honrada.json"
 ],
@@ -43958,6 +45251,12 @@
 ],
 "Oído, de 0 a 100": [
 "editor/esquema_ocio.py"
+],
+"Oír la misa mayor de {patron}": [
+"juego/menus_iglesia.py"
+],
+"Oír misa": [
+"juego/menus_iglesia.py"
 ],
 "PASO ": [
 "juego/actualizador.py",
@@ -44406,6 +45705,9 @@
 "Para antes del todo para bajarte.": [
 "juego/ferrocarril.py"
 ],
+"Para aprenderte la melodía.": [
+"juego/menus_iglesia.py"
+],
 "Para aprenderte una ciudad sin moverte, pulsa F9: el explorador de mapa mueve un cursor de cruce en cruce y te dice qué hay en cada uno.": [
 "juego/ayuda.py"
 ],
@@ -44483,6 +45785,9 @@
 ],
 "Para contar por dónde va el jugador. Dos misiones de ramas distintas pueden llevar el mismo número.": [
 "editor/esquema_honrado.py"
+],
+"Para cuando algo te pesa y no sabes qué hacer.": [
+"juego/menus_iglesia.py"
 ],
 "Para cuando notes algo raro: quien revise el registro sabrá en qué momento fue.": [
 "juego/mando.py"
@@ -44587,6 +45892,9 @@
 ],
 "Para explorar sin preocuparte de nada.": [
 "juego/menus_juego.py"
+],
+"Para fijar el día, elige en la iglesia Hablar de vuestra boda.": [
+"juego/menus_iglesia.py"
 ],
 "Para formar uno, abre En línea, Quién hay, elige a alguien e invítale a tu grupo de misión. Caben cuatro.": [
 "juego/menus_enlinea.py"
@@ -44736,6 +46044,9 @@
 "Para que se noten los cambios en los mods, sal del juego y vuelve a abrirlo.": [
 "juego/gestor_mods.py"
 ],
+"Para que solo lo encuentre quien va por el lado oscuro.": [
+"editor/esquema_iglesias.py"
+],
 "Para que una moto hundida no deje la bahía limpia de golpe.": [
 "editor/esquema_limpieza.py"
 ],
@@ -44756,6 +46067,9 @@
 ],
 "Para quien solo quiere conducir: tres coches y una moto nuevos, un concesionario y un taller de preparación, tres carreras por Puerto Bravo, un piloto para elegir y dos misiones al volante.": [
 "data/mods/motor_y_asfalto.json"
+],
+"Para qué gravedad": [
+"editor/esquema_iglesias.py"
 ],
 "Para qué las quieren": [
 "editor/esquema_imperio.py"
@@ -45222,6 +46536,9 @@
 "Parrillada de carne": [
 "data/datos/vida.json"
 ],
+"Parroquian[o|a]": [
+"juego/extras2.py"
+],
 "Parte de tus ingresos que se queda el embargo, por ciento": [
 "editor/esquema_honrado.py"
 ],
@@ -45258,6 +46575,9 @@
 ],
 "Pasa a ser el jefe y tú quedas de mano derecha.": [
 "juego/menus_enlinea.py"
+],
+"Pasa el tiempo sentad[o|a] en la iglesia hasta que empieza la misa.": [
+"juego/menus_iglesia.py"
 ],
 "Pasa por El Aljibe a llenar la garrafa.": [
 "data/mods/isla_de_los_vientos.json"
@@ -45540,6 +46860,9 @@
 "Pasos en la calzada, pie izquierdo": [
 "juego/catalogo_sonidos.py"
 ],
+"Pasos en la nave": [
+"juego/catalogo_sonidos.py"
+],
 "Pasos en una plaza, pie derecho": [
 "juego/catalogo_sonidos.py"
 ],
@@ -45624,6 +46947,9 @@
 ],
 "Patrón raquero": [
 "data/mods/isla_de_los_vientos.json"
+],
+"Patrón, con su artículo si lo lleva": [
+"editor/esquema_iglesias.py"
 ],
 "Paula": [
 "data/mods/motor_y_asfalto.json",
@@ -45810,6 +47136,9 @@
 "juego/pactos.py",
 "juego/pactos.py"
 ],
+"Pedirle consejo": [
+"juego/menus_iglesia.py"
+],
 "Pedirle el número y ser amigos": [
 "juego/menus_charla.py"
 ],
@@ -45901,6 +47230,15 @@
 ],
 "Pendiente de brillante": [
 "data/datos/vida.json"
+],
+"Penitencia": [
+"editor/esquema_iglesias.py"
+],
+"Penitencia cumplida": [
+"editor/esquema_iglesias.py"
+],
+"Penitencias": [
+"editor/esquema_iglesias.py"
 ],
 "Pensión La Caracola": [
 "data/datos/mapas/cala_brava.json"
@@ -46755,6 +48093,9 @@
 "Ponerte a cubierto, o salir": [
 "juego/mando.py"
 ],
+"Ponerte en pie con los demás": [
+"juego/menus_iglesia.py"
+],
 "Ponerte {lower}": [
 "juego/vestuario.py"
 ],
@@ -47136,6 +48477,12 @@
 "Precio de la asistencia en carretera": [
 "editor/esquema.py"
 ],
+"Precio de la boda aquí": [
+"editor/esquema_iglesias.py"
+],
+"Precio de la boda en una iglesia que no dice el suyo": [
+"editor/esquema_iglesias.py"
+],
 "Precio de la mochila grande, en euros": [
 "editor/esquema.py"
 ],
@@ -47168,6 +48515,9 @@
 ],
 "Precio de una rueda de repuesto": [
 "editor/esquema.py"
+],
+"Precio de una vela": [
+"editor/esquema_iglesias.py"
 ],
 "Precio del curso de recuperación de puntos": [
 "editor/esquema.py"
@@ -47284,6 +48634,15 @@
 ],
 "Preguntar qué se cuenta": [
 "juego/menus_charla.py"
+],
+"Preguntarle por las misas, las fiestas y el coro": [
+"juego/menus_iglesia.py"
+],
+"Preguntarle por su vida": [
+"juego/menus_iglesia.py"
+],
+"Preguntarle por {iglesia}": [
+"juego/menus_iglesia.py"
 ],
 "Preguntarle primero si le apetece": [
 "juego/noches.py"
@@ -47425,6 +48784,9 @@
 "Prestigio ciudadano": [
 "juego/catalogo_sonidos.py"
 ],
+"Prestigio de cada paso": [
+"editor/esquema_iglesias.py"
+],
 "Prestigio desde el que las bandas te tratan como buena gente": [
 "editor/esquema_honrado.py"
 ],
@@ -47468,6 +48830,9 @@
 "Prestigio por pieza, de voluntario": [
 "editor/esquema_limpieza.py"
 ],
+"Prestigio que da acompañar la procesión": [
+"editor/esquema_iglesias.py"
+],
 "Prestigio que da al completarla": [
 "editor/esquema_honrado.py"
 ],
@@ -47480,12 +48845,24 @@
 "Prestigio que da conseguir un título": [
 "editor/esquema_honrado.py"
 ],
+"Prestigio que da cumplir la penitencia": [
+"editor/esquema_iglesias.py"
+],
+"Prestigio que da dar el pésame en un funeral": [
+"editor/esquema_iglesias.py"
+],
 "Prestigio que da encargarte tú": [
 "editor/esquema_limpieza.py"
+],
+"Prestigio que da la boda por la iglesia, además del de la boda sencilla": [
+"editor/esquema_iglesias.py"
 ],
 "Prestigio que da o quita": [
 "editor/esquema_honrado.py",
 "editor/esquema_honrado.py"
+],
+"Prestigio que da un ensayo del coro": [
+"editor/esquema_iglesias.py"
 ],
 "Prestigio que da un periodo bien evaluado": [
 "editor/esquema_honrado.py"
@@ -47493,8 +48870,17 @@
 "Prestigio que da una denuncia que sale bien": [
 "editor/esquema_limpieza.py"
 ],
+"Prestigio que dan los donativos, como mucho, al día": [
+"editor/esquema_iglesias.py"
+],
 "Prestigio que pierdes si cae": [
 "editor/esquema_policia.py"
+],
+"Prestigio que pierdes si te pillan": [
+"editor/esquema_iglesias.py"
+],
+"Prestigio que pierdes si te ven": [
+"editor/esquema_iglesias.py"
 ],
 "Prestigio que quita comprar sus deudas": [
 "editor/esquema_locales.py"
@@ -47656,6 +49042,9 @@
 "Probabilidad de que Hacienda empiece a preguntar, por ciento": [
 "editor/esquema_imperio.py"
 ],
+"Probabilidad de que Hacienda haga preguntas, por ciento": [
+"editor/esquema_iglesias.py"
+],
 "Probabilidad de que Hacienda lo note cada noche, por ciento": [
 "editor/esquema_locales.py"
 ],
@@ -47737,6 +49126,9 @@
 "Probabilidad de que salga mal, por ciento": [
 "editor/esquema_honrado.py"
 ],
+"Probabilidad de que te vean, por ciento": [
+"editor/esquema_iglesias.py"
+],
 "Probabilidad de que un día te inviten, en por ciento": [
 "editor/esquema.py"
 ],
@@ -47754,14 +49146,23 @@
 "Probabilidad de semáforo en rojo en un cruce, por ciento": [
 "editor/esquema_tren.py"
 ],
+"Probabilidad de un bautizo cada día en cada iglesia, por ciento": [
+"editor/esquema_iglesias.py"
+],
 "Probabilidad de un control al cambiar de localidad por carretera, por ciento": [
 "editor/esquema_imperio.py"
+],
+"Probabilidad de un funeral cada día, por ciento": [
+"editor/esquema_iglesias.py"
 ],
 "Probabilidad de un golpe en la prueba, por ciento": [
 "editor/esquema_locales.py"
 ],
 "Probabilidad de una decisión de responsabilidad en cada turno, por ciento": [
 "editor/esquema_honrado.py"
+],
+"Probabilidad de una inspección de la congregación, por ciento": [
+"editor/esquema_iglesias.py"
 ],
 "Probabilidad de una pelea cada noche sin seguridad, por ciento": [
 "editor/esquema_imperio.py"
@@ -47971,6 +49372,12 @@
 "juego/ferrocarril.py",
 "data/datos/ferrocarril.json"
 ],
+"Próxima misa: {cuando}": [
+"juego/menus_iglesia.py"
+],
+"Próxima misa: {cuando}.": [
+"juego/menus_iglesia.py"
+],
 "Próxima parada, {estacion}. No olviden sus pertenencias al bajar.": [
 "data/datos/ferrocarril.json"
 ],
@@ -48051,6 +49458,12 @@
 ],
 "Puedes trabajar con un taxi, repartir pizzas, conducir ambulancias, autobuses y camiones, pescar, correr carreras, comprar casas, negocios, coches y barcos, o jugarte el dinero en el casino. El móvil, con la tecla M, lo reúne todo.": [
 "juego/ayuda.py"
+],
+"Puedes venir a esa hora.": [
+"juego/menus_iglesia.py"
+],
+"Puerta de la iglesia": [
+"juego/catalogo_sonidos.py"
 ],
 "Puerta de un vehículo": [
 "juego/catalogo_sonidos.py"
@@ -48438,6 +49851,9 @@
 "Puntos de búsqueda si lo descubren": [
 "editor/esquema_locales.py"
 ],
+"Puntos de búsqueda si te ven forzarlo": [
+"editor/esquema_iglesias.py"
+],
 "Puntos de control": [
 "editor/esquema.py"
 ],
@@ -48630,6 +50046,9 @@
 ],
 "Que recurra tu abogado: {v} euros": [
 "juego/honrado.py"
+],
+"Que se te oiga.": [
+"juego/menus_iglesia.py"
 ],
 "Que te curen: {v} euros. Salud actual {int}": [
 "juego/menus_juego.py"
@@ -48959,6 +50378,9 @@
 "Quién es y cuánta confianza te tiene. Con más confianza acepta más cosas: ser amigos, hacerte un favor o unirse a tu banda.": [
 "juego/menus_charla.py"
 ],
+"Quién es y cómo llegó aquí.": [
+"juego/menus_iglesia.py"
+],
 "Quién es, dónde suele estar y, si ya lo sabes, el estilo de ropa que le gusta. Ir vestido a su gusto se nota en las citas.": [
 "juego/menus_adultos.py"
 ],
@@ -48978,8 +50400,14 @@
 "Quién la encarga": [
 "editor/esquema.py"
 ],
+"Quién la lleva": [
+"editor/esquema_iglesias.py"
+],
 "Quién lleva el grupo y quiénes vais en él. Caben cuatro.": [
 "juego/menus_enlinea.py"
+],
+"Quién lleva esto y cómo funcionan los «donativos».": [
+"juego/menus_iglesia.py"
 ],
 "Quién lo pide y para qué": [
 "editor/esquema_imperio.py"
@@ -49122,6 +50550,7 @@
 "servidor/opciones.py"
 ],
 "Qué hay que hacer": [
+"editor/esquema_iglesias.py",
 "editor/esquema_vehiculos.py"
 ],
 "Qué interesante lo que cuentas.": [
@@ -50123,6 +51552,9 @@
 "Relaciones, solo con el contenido para adultos": [
 "juego/catalogo_sonidos.py"
 ],
+"Relación que se pierde si faltáis a vuestra boda": [
+"editor/esquema_iglesias.py"
+],
 "Relaja y cambia cómo notas el tiempo y los sonidos. Te ríes con facilidad, te entra hambre y los reflejos van más lentos.": [
 "data/datos/sustancias.json"
 ],
@@ -50447,6 +51879,15 @@
 "Respiras hondo y le contestas con educación. Se queda sin argumentos.": [
 "juego/dependiente.py"
 ],
+"Responder: «Sin pecado concebida»": [
+"juego/menus_iglesia.py"
+],
+"Responder: «Y con tu espíritu»": [
+"juego/menus_iglesia.py"
+],
+"Respondes con la asamblea.": [
+"juego/menus_iglesia.py"
+],
 "Restablecer las teclas originales": [
 "juego/menus_juego.py"
 ],
@@ -50628,6 +52069,15 @@
 ],
 "Revólveres, que no dejan casquillos.": [
 "data/datos/vida.json"
+],
+"Rezar en silencio": [
+"juego/menus_iglesia.py"
+],
+"Rezar en silencio en una iglesia": [
+"editor/esquema_iglesias.py"
+],
+"Rezas en silencio": [
+"editor/esquema_iglesias.py"
 ],
 "Reúne 10000 euros entre efectivo y banco.": [
 "juego/extras2.py"
@@ -51478,8 +52928,14 @@
 "juego/compra.py",
 "data/datos/vida.json"
 ],
+"Sales en silencio.": [
+"juego/menus_iglesia.py"
+],
 "Sales sin abrir las puertas": [
 "editor/esquema_tren.py"
+],
+"Sales sin molestar.": [
+"juego/menus_iglesia.py"
 ],
 "Sales tarde, pero cuadras.": [
 "data/datos/vida.json"
@@ -51745,6 +53201,12 @@
 "Saludar": [
 "juego/menus_charla.py"
 ],
+"Saludar a {cura}": [
+"juego/menus_iglesia.py"
+],
+"Saludar con una inclinación de cabeza": [
+"juego/menus_iglesia.py"
+],
 "Salva": [
 "data/datos/misiones_honrada.json",
 "data/datos/misiones_honrada.json",
@@ -51800,7 +53262,11 @@
 "Sam": [
 "data/datos/personajes.json"
 ],
+"San Isidro": [
+"data/datos/iglesias.json"
+],
 "San Lucero": [
+"data/datos/iglesias.json",
 "data/datos/limpieza.json",
 "data/datos/mapas/san_lucero.json"
 ],
@@ -51821,6 +53287,15 @@
 ],
 "San Lucero, por lo legal": [
 "data/datos/misiones_extra2.json"
+],
+"San Roque": [
+"data/datos/iglesias.json"
+],
+"San Telmo": [
+"data/datos/iglesias.json"
+],
+"San Telmo, la Virgen de la Cumbre. Sin valor, no hay fiestas.": [
+"editor/esquema_iglesias.py"
 ],
 "Sanchís": [
 "data/datos/gente.json"
@@ -52347,8 +53822,15 @@
 "Se os olvida el mundo durante horas. Cuando volvéis a mirar el reloj, ya clarea.": [
 "data/datos/noches.json"
 ],
+"Se oye con F1 al hablar con él.": [
+"editor/esquema_iglesias.py"
+],
 "Se oye el último autobús. {n} comprueba que ambos tenéis cómo volver antes de proponerte que te quedes.": [
 "data/datos/escenas_privadas.json"
+],
+"Se oye la banda de la procesión de {patron} por las calles.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
 ],
 "Se oye que hay alguien moviendo los hilos en el puerto. Gente nueva.": [
 "juego/charla.py"
@@ -52693,17 +54175,46 @@
 "Seguir a pie a su recadero hasta la guarida, y entonces eliminarle": [
 "editor/esquema.py"
 ],
+"Seguir caminando en silencio": [
+"juego/menus_iglesia.py"
+],
 "Seguir comprando": [
 "juego/compra.py"
 ],
 "Seguir conduciendo": [
 "juego/ferrocarril.py"
 ],
+"Seguir en el banco": [
+"juego/menus_iglesia.py"
+],
+"Seguir en silencio": [
+"juego/menus_iglesia.py",
+"juego/menus_iglesia.py"
+],
+"Seguir en tu sitio": [
+"juego/menus_iglesia.py"
+],
+"Seguir escuchando": [
+"juego/menus_iglesia.py"
+],
+"Seguir sentad[o|a] en el banco": [
+"juego/menus_iglesia.py"
+],
 "Seguir tu camino": [
-"juego/honrado.py"
+"juego/honrado.py",
+"juego/menus_iglesia.py"
 ],
 "Seguir volando": [
 "juego/vuelo_pantalla.py"
+],
+"Seguir: abrazar a {nombre}": [
+"juego/menus_iglesia.py"
+],
+"Seguir: decir el «sí, quiero» y nada más": [
+"juego/menus_iglesia.py"
+],
+"Seguir: salir en silencio": [
+"juego/menus_iglesia.py"
 ],
 "Segunda entrega: el Comedor Vecinal.": [
 "data/mods/bahia_del_ocaso.json"
@@ -52794,6 +54305,12 @@
 ],
 "Segundos de travesía entre un suceso y el siguiente, más o menos": [
 "editor/esquema_vuelo.py"
+],
+"Segundos de un momento largo": [
+"editor/esquema_iglesias.py"
+],
+"Segundos de un momento normal": [
+"editor/esquema_iglesias.py"
 ],
 "Segundos de vuelo que pasan en cada segundo de travesía": [
 "editor/esquema_vuelo.py"
@@ -53024,6 +54541,9 @@
 "Segundos que vale lo que decidió el compartimento oculto en un cacheo": [
 "editor/esquema_vehiculos.py"
 ],
+"Segundos reales de un momento corto de la ceremonia": [
+"editor/esquema_iglesias.py"
+],
 "Segundos sin poder herir ni ser herido al entrar y al reaparecer.": [
 "servidor/opciones.py"
 ],
@@ -53223,6 +54743,12 @@
 ],
 "Sergio": [
 "data/datos/gente.json"
+],
+"Sermones de la misa": [
+"editor/esquema_iglesias.py"
+],
+"Sermón": [
+"editor/esquema_iglesias.py"
 ],
 "Servicio Comarcal de Emergencias": [
 "data/datos/vida.json"
@@ -53486,6 +55012,9 @@
 ],
 "Si hay huelga, mejor quedarse en casa.": [
 "juego/respuestas_datos1.py"
+],
+"Si hay inspección": [
+"editor/esquema_iglesias.py"
 ],
 "Si hay redada en el taller, estas no se las llevan.": [
 "juego/menus_imperio.py"
@@ -53898,6 +55427,10 @@
 "Silencio, olor a papel viejo y una sección de audiolibros mejor surtida de lo que cabría esperar.": [
 "data/datos/ciudad.json"
 ],
+"Silencio. Suena una campanilla y la gente se arrodilla. Solo se oye la voz de {cura} y alguna rodilla que cruje.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
 "Silencio. Te has quedado sin combustible y bajas planeando.": [
 "juego/vuelo.py",
 "data/datos/vida.json"
@@ -53996,6 +55529,7 @@
 "juego/reconquista.py"
 ],
 "Sin marcar ninguna, en todas.": [
+"editor/esquema_iglesias.py",
 "editor/esquema_limpieza.py"
 ],
 "Sin marcar ninguna, sale en el de todas.": [
@@ -54051,6 +55585,10 @@
 ],
 "Sin ninguna, en todos los cotos.": [
 "editor/esquema_ocio.py"
+],
+"Sin ninguna, las de entre semana.": [
+"editor/esquema_iglesias.py",
+"editor/esquema_iglesias.py"
 ],
 "Sin ninguna, las de la tienda de comida.": [
 "editor/esquema_locales.py"
@@ -54117,6 +55655,9 @@
 ],
 "Sin valor, no se les ve por la calle. Con valor, entre la gente de los barrios que son de esta banda hay alguno de los suyos.": [
 "editor/esquema.py"
+],
+"Sin valor, no tiene coro.": [
+"editor/esquema_iglesias.py"
 ],
 "Sin valor, se puede hacer en cualquier parte.": [
 "editor/esquema.py"
@@ -54304,6 +55845,12 @@
 "Solo a quien tiene un negocio y nadie respeta en la calle.": [
 "editor/esquema_honrado.py"
 ],
+"Solo abre los domingos y en sus fiestas": [
+"editor/esquema_iglesias.py"
+],
+"Solo abre los domingos y en sus fiestas. Misa a las {domingos}.": [
+"juego/iglesias.py"
+],
 "Solo afecta a quien entra por primera vez: quien ya tiene personaje vuelve a entrar siempre.": [
 "servidor/opciones.py"
 ],
@@ -54406,6 +55953,9 @@
 ],
 "Solo en el tablón de estas localidades": [
 "editor/esquema_policia.py"
+],
+"Solo en estas iglesias": [
+"editor/esquema_iglesias.py"
 ],
 "Solo en estas localidades": [
 "editor/esquema.py",
@@ -55185,11 +56735,23 @@
 "Suena el teléfono en el piso de la abuela. Algo va mal.": [
 "data/datos/misiones.json"
 ],
+"Suena el órgano otra vez y la gente sale despacio, charlando en la puerta. Las campanas despiden la misa.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
+"Suena el órgano y todos se ponen en pie: {cura} entra por el pasillo central y sube al altar.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
 "Suena en la dirección del siguiente punto de la ruta. Cuanto más cerca estás, más rápido se repite.": [
 "juego/catalogo_sonidos.py"
 ],
 "Suena la campanilla de la puerta.": [
 "data/datos/vida.json"
+],
+"Suena la marcha nupcial en el órgano. {pareja} entra por el pasillo central del brazo de su padrino y se pone a tu lado.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
 ],
 "Suena la radio de fondo al entrar": [
 "editor/esquema.py"
@@ -55261,6 +56823,9 @@
 ],
 "Sus camiones salen de: {lista}": [
 "juego/menus_extra.py"
+],
+"Sus consejos": [
+"editor/esquema_iglesias.py"
 ],
 "Sus locales y sus bancos": [
 "editor/esquema_imperio.py"
@@ -55476,6 +57041,7 @@
 "juego/recompensas.py"
 ],
 "Tabulador": [
+"juego/ayuda.py",
 "juego/ayuda.py",
 "juego/ayuda.py",
 "juego/ferrocarril.py",
@@ -55831,9 +57397,16 @@
 "Te apoyas en él para inventarle otro final. Le notas la risa en el hombro antes de oírla. A medio cuento te pregunta bajito si puede besarte y esta vez espera tu respuesta sin adelantarse.": [
 "data/datos/relatos_privados.json"
 ],
+"Te apuntas al coro": [
+"editor/esquema_iglesias.py"
+],
 "Te apuntas. Si es una carrera, tienes que llevar encima el dinero de la apuesta. Empieza cuando lo diga quien la ha propuesto.": [
 "juego/menus_enlinea.py",
 "juego/menus_online.py"
+],
+"Te arrodillas en el confesionario de madera. Al otro lado de la rejilla, la voz de {cura}: «Ave María Purísima».": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
 ],
 "Te atacaron primero y hay testigos que lo cuentan así: esto no va a empezar ninguna guerra.": [
 "juego/honrado.py",
@@ -55963,12 +57536,18 @@
 "Te dan un número que no lleves ya para el próximo sorteo. Hasta {TOPE_BOLETOS} boletos por sorteo.": [
 "juego/loteria.py"
 ],
+"Te dan un recibo de donación y sale limpio, menos su comisión del {pct} por ciento. Tiene su riesgo: Hacienda puede hacer preguntas, y una inspección de la congregación te costaría una multa y antecedentes.": [
+"juego/menus_iglesia.py"
+],
 "Te dan un {modelo} vacío, sin viajeros: solo para conducir.": [
 "juego/ferrocarril.py",
 "data/datos/ferrocarril.json"
 ],
 "Te dan una carta. Pide más o plántate. Las figuras valen medio punto y las demás, su número. Si pasas de siete y media, pierdes. Cuando te plantas, la banca saca cartas hasta igualarte o pasarse: si te iguala, gana ella. Ganar paga el doble de lo apostado; ganar con siete y media justas, el triple.": [
 "juego/sistemas.py"
+],
+"Te dan una vela y la llevas encendida, protegiéndola del aire con la mano.": [
+"juego/menus_iglesia.py"
 ],
 "Te dan vehículo: {nombre}. El tuyo se queda aparcado y a salvo.": [
 "juego/misvehiculos.py"
@@ -56008,6 +57587,9 @@
 ],
 "Te desahogas, pero cuenta como un error y no se irá contento.": [
 "juego/dependiente.py"
+],
+"Te despides de la directora del coro.": [
+"juego/menus_iglesia.py"
 ],
 "Te despides de tu perro para siempre y se queda aquí. No te devuelven el donativo. Luego puedes adoptar otro.": [
 "juego/menus_extra.py"
@@ -56059,6 +57641,10 @@
 ],
 "Te duchas en los vestuarios": [
 "juego/menus_lugares.py"
+],
+"Te elijo a ti, hoy y cada mañana. Prometo cuidarte, escucharte y no soltarte la mano ni cuando venga mala mar.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
 ],
 "Te encargas tú": [
 "editor/esquema_limpieza.py"
@@ -56376,6 +57962,16 @@
 "Te levantas con {f} fichas: {r}. Tienes {v}.": [
 "juego/ocio_poquer.py"
 ],
+"Te levantas cuando entra el sacerdote, como todos.": [
+"juego/menus_iglesia.py"
+],
+"Te levantas sin hacer ruido y sales antes de que acabe la misa.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
+"Te levantas y sales del confesionario.": [
+"juego/menus_iglesia.py"
+],
 "Te levantas.": [
 "juego/ocio_juegos.py",
 "juego/partida.py"
@@ -56631,6 +58227,9 @@
 "Te pones en medio y te cae el manotazo que no era para ti. Al menos, del susto, paran.": [
 "data/datos/vida.json"
 ],
+"Te pones en pie.": [
+"juego/menus_iglesia.py"
+],
 "Te pones un chaleco antibalas.": [
 "juego/misiones.py"
 ],
@@ -56705,8 +58304,24 @@
 "Te quedas corto": [
 "editor/esquema_tren.py"
 ],
+"Te quedas en el banco mientras los demás comulgan. Nadie te mira por eso.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
 "Te quedas en el menú principal. El servidor sigue en tu lista, en Jugar en un servidor.": [
 "juego/reconexion.py"
+],
+"Te quedas en silencio un momento.": [
+"juego/menus_iglesia.py"
+],
+"Te quedas en tu sitio.": [
+"juego/menus_iglesia.py"
+],
+"Te quedas sentad[o|a] mientras los demás se acercan.": [
+"juego/menus_iglesia.py"
+],
+"Te quedas sentad[o|a], escuchando.": [
+"juego/menus_iglesia.py"
 ],
 "Te quedas sin abogado": [
 "editor/esquema_honrado.py"
@@ -56783,8 +58398,16 @@
 "Te sientas en la mesa y cada apuesta te cuesta {a} euros. Lo que ganas depende de a qué apuestes.": [
 "juego/menus_extra.py"
 ],
+"Te sientas en un banco del fondo y rezas en silencio. Se oye un murmullo de rezos, los pasos de alguien y nada más. Al rato, sales más tranquil[o|a].": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
 "Te sientas un rato. Son las {hora_txt}.": [
 "juego/sistemas.py"
+],
+"Te sientas. {cura} deja el libro, mira a la gente y empieza la homilía.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
 ],
 "Te sientes fatal. El cuerpo se queja.": [
 "juego/necesidades.py",
@@ -56859,6 +58482,9 @@
 "Te ven en un vehículo": [
 "editor/esquema_policia.py"
 ],
+"Te ven forzar el cepillo": [
+"editor/esquema_iglesias.py"
+],
 "Te ven llegar y salen pitando. Lo que han tirado se queda en el agua: recógelo.": [
 "juego/limpieza.py",
 "data/datos/limpieza.json"
@@ -56886,6 +58512,10 @@
 ],
 "Te vuelve a ver": [
 "editor/esquema_vuelo.py"
+],
+"Te vuelves hacia el banco de atrás y le das la mano a un hombre con las manos de pescador: «La paz».": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
 ],
 "Te {v} a ver la tele. Te sube el ánimo. Son las {hora_txt}.": [
 "juego/sistemas.py"
@@ -57160,6 +58790,9 @@
 ],
 "Terminar la cita": [
 "juego/encuentros.py"
+],
+"Terminar: no contar nada más": [
+"juego/menus_iglesia.py"
 ],
 "Territorio conquistado": [
 "juego/catalogo_sonidos.py"
@@ -57457,6 +59090,9 @@
 "Tienes ya {n} barrios, y eso no pasa desapercibido.": [
 "juego/reconquista.py",
 "data/datos/vida.json"
+],
+"Tienes {dinero} euros": [
+"juego/menus_iglesia.py"
 ],
 "Tienes {f} fichas.": [
 "juego/ocio_poquer.py"
@@ -57893,6 +59529,9 @@
 "Todo lo demás con {n}: regalos, gestos, pasar la noche": [
 "juego/convivencia.py"
 ],
+"Todo lo que llevas dentro, de una vez.": [
+"juego/menus_iglesia.py"
+],
 "Todo lo que sube por un pedregal.": [
 "data/mods/penas_altas.json"
 ],
@@ -57963,6 +59602,22 @@
 ],
 "Todos registrados": [
 "editor/esquema_vehiculos.py"
+],
+"Todos rezan el padrenuestro juntos. Alguien te coge la mano sin decir nada.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
+"Todos se ponen en pie para el evangelio. {cura} lee la de los pescadores que no habían pescado nada en toda la noche.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
+"Todos se ponen en pie para el evangelio. {cura} lee la del hijo que se fue y el padre que lo esperaba cada tarde.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
+"Todos se ponen en pie para el evangelio. {cura} lee la parábola del sembrador, que echa la semilla en toda clase de tierra.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
 ],
 "Todos tus vehículos, con su nombre, su modelo, su estado, sus mejoras y dónde está cada uno. Desde ahí marcas cualquiera en el GPS, pides que te lo traigan, lo mandas a un garaje o le cambias el nombre. Son tuyos los que compras, los que mejoras en un taller, los que sacas de un garaje y los que bautizas: esos no desaparecen aunque te alejes o cojas otro.": [
 "juego/menus_juego.py"
@@ -58182,6 +59837,9 @@
 "Tope de salud de más, en tanto por ciento": [
 "editor/esquema.py",
 "editor/esquema.py"
+],
+"Toque de difuntos": [
+"juego/catalogo_sonidos.py"
 ],
 "Tormenta en el rumbo": [
 "editor/esquema_vuelo.py"
@@ -58673,6 +60331,9 @@
 ],
 "Tres plantas de aparcamiento siempre llenas.": [
 "data/datos/ciudad.json"
+],
+"Tres sacudidas de una campanilla de mano, aguda y limpia: el momento más solemne de la misa, en silencio.": [
+"juego/catalogo_sonidos.py"
 ],
 "Tres salidas esta semana a la gasolinera del este, y las tres veces no ardía nada.": [
 "data/datos/misiones_extra3.json"
@@ -59170,6 +60831,9 @@
 "Tu pedido de {local} llega a {donde} en unos {falta} minutos.": [
 "juego/domicilio.py"
 ],
+"Tu penitencia: ": [
+"juego/menus_iglesia.py"
+],
 "Tu perro busca por el olfato el objeto más cercano.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -59619,6 +61283,9 @@
 "data/datos/misiones_extra2.json",
 "data/datos/misiones_extra2.json",
 "data/datos/misiones_extra2.json"
+],
+"Un abrazo largo, delante de todos.": [
+"juego/menus_iglesia.py"
 ],
 "Un administrador ha apagado el servidor.": [
 "servidor/nucleo.py"
@@ -60145,6 +61812,9 @@
 "Un gesto de cariño, cara a cara. Hace falta cierta confianza, y cada uno se puede repetir una vez al día.": [
 "juego/menus_adultos.py"
 ],
+"Un gesto, sin tocar a nadie.": [
+"juego/menus_iglesia.py"
+],
 "Un geólogo y sus cajas": [
 "juego/vuelo.py",
 "data/datos/vida.json"
@@ -60226,6 +61896,10 @@
 ],
 "Un hombre grita de susto y sale corriendo.": [
 "juego/catalogo_sonidos.py"
+],
+"Un hombre mayor lee la primera lectura: la del pueblo que cruza el desierto y no pierde la esperanza.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
 ],
 "Un hombre mayor se ha caído en un paso de peatones. Sangra por una ceja y no se levanta.": [
 "data/datos/vida.json"
@@ -60325,6 +61999,9 @@
 "Un lugar del mar o una pista escondida. Los de serie son del tipo escondite.": [
 "editor/esquema_imperio.py"
 ],
+"Un lugar que ya está en el mapa. Solo abre su puerta a quien lleva dinero negro.": [
+"editor/esquema_iglesias.py"
+],
 "Un límite vale hasta que pasa la cola.": [
 "editor/esquema_tren.py"
 ],
@@ -60373,6 +62050,10 @@
 ],
 "Un modelo local es una inteligencia artificial pequeña que funciona en tu propio ordenador: es gratis, no necesita internet ni clave, y nada de lo que escribes sale de tu equipo. Contesta más despacio y con menos gracia que los servicios de internet, y cuanto más antiguo es el ordenador, más tarda. El juego descarga dos cosas a la carpeta data, ia local: el programa llama punto c p p, de código abierto, y el modelo que elijas. Mientras el modo IA lo use, el juego lo arranca al abrirse y lo cierra siempre al salir: nunca queda nada abierto.": [
 "juego/menus_charla.py"
+],
+"Un momento de silencio para reconocer lo que cada uno lleva dentro. Se oye toser a alguien al fondo.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
 ],
 "Un momento.": [
 "juego/vozgen.py"
@@ -60588,6 +62269,12 @@
 "Un ramo de flores": [
 "data/datos/adultos.json"
 ],
+"Un rato cantando con los demás. Sube el ánimo.": [
+"juego/menus_iglesia.py"
+],
+"Un rato sentad[o|a] en un banco del fondo, en silencio. Pasa un cuarto de hora y te tranquiliza. Si tu penitencia es rezar, la cumples.": [
+"juego/menus_iglesia.py"
+],
 "Un regalo a domicilio da este por ciento de la afinidad que daría en mano": [
 "editor/esquema.py"
 ],
@@ -60777,6 +62464,9 @@
 "Un vaso de agua del grifo.": [
 "juego/menus_cocina.py"
 ],
+"Un vecino del pueblo. La ceremonia se vive por partes; al acabar puedes saludar a la familia.": [
+"juego/menus_iglesia.py"
+],
 "Un vecino ha notado el olor y ha llamado a la policía.": [
 "juego/laboratorio.py"
 ],
@@ -60838,6 +62528,9 @@
 "Un volquete baja cargado de la mina cuando el pueblo duerme.": [
 "data/mods/penas_altas.json"
 ],
+"Un voluntariado en una asociación": [
+"editor/esquema_iglesias.py"
+],
 "Un zapato cae al suelo con tal estruendo que os da la risa en mitad del beso. El otro lo quitáis con más cuidado. Mucho después, {n} encuentra un calcetín bajo la almohada. «Conque ahí estaba.» Compartís un vaso de agua sin salir de la cama.": [
 "data/datos/escenas_privadas.json"
 ],
@@ -60875,6 +62568,10 @@
 "Una ambulancia: la tuya, o la que acude tras un tiroteo o un atropello.": [
 "juego/catalogo_sonidos.py"
 ],
+"Una amiga de {pareja} lee la carta del apóstol: «El amor es paciente, es servicial; el amor no tiene envidia».": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
 "Una antigua conservera con las pintadas de calaveras a medio borrar. Los Calaveras ya no mandan en este barrio y aquí no queda nadie de guardia.": [
 "data/datos/ciudad.json"
 ],
@@ -60886,6 +62583,9 @@
 ],
 "Una armería grande y bien surtida, con las armas más modernas.": [
 "data/datos/mapas/san_lucero.json"
+],
+"Una asociación que se hace llamar comunidad espiritual. No tiene nada que ver con ninguna iglesia: se reúnen los domingos y piden donativos.": [
+"data/datos/iglesias.json"
 ],
 "Una avenida, de sur a norte": [
 "editor/esquema.py"
@@ -61000,6 +62700,9 @@
 "juego/sistemas.py",
 "data/datos/vida.json"
 ],
+"Una campana grave, sola y muy despacio: un funeral.": [
+"juego/catalogo_sonidos.py"
+],
 "Una cantidad por línea.": [
 "editor/esquema_ocio.py"
 ],
@@ -61076,8 +62779,15 @@
 "juego/menus_juego.py",
 "juego/menus_lugares.py"
 ],
+"Una cerilla que se rasca y prende, y la llama suave de una vela.": [
+"juego/catalogo_sonidos.py"
+],
 "Una cerveza, un café, un bocadillo. Gana más lealtad que hablando. Una vez al día.": [
 "juego/golpes.py"
+],
+"Una chica joven lee la carta del apóstol: el amor es paciente, es amable, no lleva cuentas del mal.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
 ],
 "Una ciudad grande y nueva en la costa oeste: seis barrios, tres bandas, más de cincuenta lugares y una historia propia en veintiuna misiones, en una ciudad en sequía donde el agua es el contrabando. Con vida honrada, cinco vehículos, tres armas, tres carreras y dos personajes.": [
 "data/mods/bahia_del_ocaso.json"
@@ -61250,6 +62960,9 @@
 "juego/limpieza.py",
 "data/datos/limpieza.json"
 ],
+"Una hora por línea, como 19:00 o 9:30.": [
+"editor/esquema_iglesias.py"
+],
 "Una hora. No hay nada que agradezcan más.": [
 "data/datos/vida.json"
 ],
@@ -61299,6 +63012,9 @@
 "Una librería con solera. Está en venta.": [
 "data/datos/mapas/san_lucero.json"
 ],
+"Una limosna en el cepillo o en la colecta": [
+"editor/esquema_iglesias.py"
+],
 "Una locomotora diésel y veinte vagones. Tarda en coger velocidad y mucho más en perderla.": [
 "data/datos/ferrocarril.json"
 ],
@@ -61326,6 +63042,9 @@
 ],
 "Una manta, una película que ninguno de los dos acaba viendo y unas manos que no se están quietas.": [
 "data/datos/noches.json"
+],
+"Una marcha lenta de trompetas y tuba, con el bombo y la caja: la procesión de las fiestas. Por la calle suena desde donde va, y se mueve.": [
+"juego/catalogo_sonidos.py"
 ],
 "Una marquesina con un banco y el cartel de la línea. El tranvía recorre Bahía del Ocaso parando en todos los barrios.": [
 "data/mods/bahia_del_ocaso.json",
@@ -61565,6 +63284,9 @@
 "Una palabra sin espacios: reloj, portatil.": [
 "editor/esquema.py"
 ],
+"Una palabra: afable, sereno, culto. Para quien edita; lo que dice va en sus frases.": [
+"editor/esquema_iglesias.py"
+],
 "Una palabra: honrado, prudente, doble, redimido. El logro del buen camino pide la clase honrado.": [
 "editor/esquema_honrado.py"
 ],
@@ -61585,6 +63307,9 @@
 ],
 "Una parte de la explicación. Las demás, con las flechas arriba y abajo.": [
 "juego/golpes.py"
+],
+"Una parte por línea: se dicen en orden, con un rato entre una y otra. Huecos: {cura}, {iglesia} y {patron}.": [
+"editor/esquema_iglesias.py"
 ],
 "Una partida de bola ocho contra alguien del local, un amigo o quien va contigo. Apuntas con un tono: suena del lado hacia el que tienes que girar el taco, más agudo cuanto más cerca, y da un toque doble cuando estás bien. Luego eliges la fuerza.": [
 "data/datos/ocio.json"
@@ -62073,6 +63798,9 @@
 "Una por línea. Hueco: {cosas}, lo que quiere.": [
 "editor/esquema_locales.py"
 ],
+"Una por línea. Huecos: {cura}. Sin ninguna, las de serie.": [
+"editor/esquema_iglesias.py"
+],
 "Una por línea. Las dice el lector, con su nombre delante. Lo que cambie según el protagonista sea él o ella va entre corchetes: A por [él|ella].": [
 "editor/esquema.py"
 ],
@@ -62090,6 +63818,9 @@
 ],
 "Una por línea. Se ofrecen al hablar en personaje en un servidor con canales de rol.": [
 "editor/esquema.py"
+],
+"Una por línea. Sin ninguna, la descripción del lugar.": [
+"editor/esquema_iglesias.py"
 ],
 "Una por línea. {banda} es la banda y {barrio}, el barrio.": [
 "editor/esquema.py"
@@ -62142,6 +63873,7 @@
 "editor/esquema.py"
 ],
 "Una por línea; se dice una al azar.": [
+"editor/esquema_iglesias.py",
 "editor/esquema_imperio.py",
 "editor/esquema_locales.py",
 "editor/esquema_locales.py",
@@ -62151,6 +63883,7 @@
 "Una por línea; se dice una al azar. ": [
 "editor/esquema_golpes.py",
 "editor/esquema_honrado.py",
+"editor/esquema_iglesias.py",
 "editor/esquema_limpieza.py",
 "editor/esquema_locales.py",
 "editor/esquema_ocio.py",
@@ -62220,6 +63953,10 @@
 ],
 "Una señora de sesenta años, moño gris, rebeca de punto y gafas colgadas de un cordón. Parece que nunca ha roto un plato.": [
 "data/datos/vida.json"
+],
+"Una señora que rezaba en primera fila se vuelve y te ve: «¡Al ladrón! ¡Están robando el cepillo!»": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
 ],
 "Una señora se queja de que ya no se puede aparcar en ningún sitio.": [
 "juego/sistemas.py"
@@ -62296,6 +64033,10 @@
 "Una vecina mayor sube la cuesta con cuatro bolsas de la compra y se para cada diez pasos.": [
 "data/datos/vida.json"
 ],
+"Una vecina sube al ambón y lee la primera lectura: la del profeta que anuncia que los que lloran serán consolados.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
 "Una venda de seda": [
 "data/datos/noches.json"
 ],
@@ -62344,6 +64085,12 @@
 "Unas manos te pasan {n} cajas de {mercancia}. Nadie dice su nombre.": [
 "juego/imperio.py",
 "data/datos/vida.json"
+],
+"Unas monedas caen en una caja de madera y tintinean entre ellas: das en la colecta o en el cepillo, o alguien lo vacía.": [
+"juego/catalogo_sonidos.py"
+],
+"Unas palabras para los padres.": [
+"juego/menus_iglesia.py"
 ],
 "Unidad": [
 "editor/esquema.py"
@@ -62653,6 +64400,9 @@
 "Uno. Es muy bueno.": [
 "juego/respuestas_datos1.py"
 ],
+"Unos acordes de órgano que se pierden en la nave: la entrada del sacerdote, la bendición o la boda.": [
+"juego/catalogo_sonidos.py"
+],
 "Unos cuatreros me han robado el tractor nuevo y lo tienen en La Era, tan tranquilos. Aquí todos son primos de alguien y nadie quiere líos.": [
 "data/datos/misiones_extra.json"
 ],
@@ -62745,6 +64495,9 @@
 "Uy, si te contara lo que me hizo ayer el pequeño...": [
 "juego/respuestas_datos1.py"
 ],
+"Va al cepillo de la parroquia.": [
+"juego/menus_iglesia.py"
+],
 "Va bien, gracias. Siempre hay faena, y eso es bueno.": [
 "juego/respuestas_datos1.py"
 ],
@@ -62761,6 +64514,9 @@
 ],
 "Va demasiado rápido para abrir la puerta. Ponte delante: frenará.": [
 "juego/enlinea.py"
+],
+"Va detrás de «Como penitencia:». Huecos: {euros}.": [
+"editor/esquema_iglesias.py"
 ],
 "Va en el vehículo de la huida y dispara por la ventanilla a los que os persiguen.": [
 "juego/golpes.py",
@@ -63502,6 +65258,9 @@
 "Velas en la mesilla, en la ventana y en el suelo. Una música lenta llena los huecos de la conversación.": [
 "data/datos/noches.json"
 ],
+"Velas, rezos y donativos": [
+"editor/esquema_iglesias.py"
+],
 "Velero Brisa del Sur": [
 "data/datos/vehiculos.json"
 ],
@@ -63717,6 +65476,9 @@
 ],
 "Vengo de trabajar y voy a casa. Sin más.": [
 "juego/respuestas_datos2.py"
+],
+"Venid un rato antes. Si faltáis, se pierde la fecha y hay que fijar otra.": [
+"juego/menus_iglesia.py"
 ],
 "Venta al mercado, en tanto por ciento": [
 "servidor/opciones.py"
@@ -64642,6 +66404,9 @@
 "Vuelves a la caseta del coto.": [
 "juego/ocio_juegos.py"
 ],
+"Vuelves a la iglesia.": [
+"juego/menus_iglesia.py"
+],
 "Vuelves a la lista de fantasías.": [
 "juego/noches.py"
 ],
@@ -64698,6 +66463,15 @@
 "Vuelvo en un momento.": [
 "juego/gente.py",
 "data/datos/gente.json"
+],
+"Vuestra boda en {iglesia}": [
+"juego/menus_iglesia.py"
+],
+"Vuestra boda por la iglesia: {cuando}, en {iglesia}": [
+"juego/menus_iglesia.py"
+],
+"Vuestra boda: {cuando}, en {iglesia}": [
+"juego/menus_iglesia.py"
 ],
 "Válvula del turbo": [
 "juego/catalogo_sonidos.py"
@@ -64882,6 +66656,9 @@
 ],
 "Y dile a tu jefa que no me mire así cuando venga, que las dos sabemos lo que es levantar un negocio sola.": [
 "data/mods/bahia_del_ocaso.json"
+],
+"Y durante la misa": [
+"editor/esquema_iglesias.py"
 ],
 "Y el asalto que preparaban a {barrio} queda suspendido.": [
 "juego/reconquista.py",
@@ -65761,6 +67538,10 @@
 "Yo te cubro.": [
 "juego/partida.py"
 ],
+"Yo te quiero a ti como espos[a|o], y me entrego a ti, y prometo serte fiel en la prosperidad y en la adversidad, en la salud y en la enfermedad, todos los días de mi vida.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
 "Yo una vez cogí el autobús equivocado y acabé en la sierra. Me comí un cordero buenísimo, eso sí.": [
 "juego/respuestas_datos1.py"
 ],
@@ -65851,6 +67632,9 @@
 ],
 "Zapatos de vestir": [
 "data/datos/vida.json"
+],
+"Zapatos sobre losas de piedra, con su eco: alguien se pone en pie o va hacia el altar.": [
+"juego/catalogo_sonidos.py"
 ],
 "Zarpa en barco": [
 "juego/partida.py"
@@ -67083,6 +68867,9 @@
 "da por megafonía el aviso de la próxima parada": [
 "juego/ayuda.py"
 ],
+"da {euros} euros de limosna para los que no tienen, en el cepillo o en la colecta.": [
+"data/datos/iglesias.json"
+],
 "da {int} de salud": [
 "juego/compra.py",
 "juego/domicilio.py"
@@ -67118,15 +68905,19 @@
 "juego/ocio_juegos.py"
 ],
 "de la madrugada": [
+"juego/iglesias.py",
 "juego/partida.py"
 ],
 "de la mañana": [
+"juego/iglesias.py",
 "juego/partida.py"
 ],
 "de la noche": [
+"juego/iglesias.py",
 "juego/partida.py"
 ],
 "de la tarde": [
+"juego/iglesias.py",
 "juego/partida.py"
 ],
 "de más cerca a más lejos": [
@@ -67154,6 +68945,9 @@
 ],
 "declarar una guerra": [
 "servidor/nucleo.py"
+],
+"deja una limosna de {euros} euros en el cepillo de cualquier iglesia.": [
+"data/datos/iglesias.json"
 ],
 "dejar que lleve el control toda la noche": [
 "data/datos/noches.json"
@@ -67267,6 +69061,12 @@
 "devuelve el sonido elegido a su volumen de serie. Con mando, se hace desde la lista Sonidos cambiados de ese mismo menú": [
 "herramientas/generar_datos.py"
 ],
+"devuelve lo que puedas de lo que te llevaste: deja {euros} euros en el cepillo, para los pobres de la parroquia.": [
+"data/datos/iglesias.json"
+],
+"devuelve parte de lo que quitaste: deja {euros} euros en el cepillo, para los que lo pasan mal.": [
+"data/datos/iglesias.json"
+],
 "diamantes": [
 "juego/ocio_poquer.py"
 ],
@@ -67329,8 +69129,21 @@
 "juego/partida.py"
 ],
 "don Anselmo": [
+"data/datos/iglesias.json",
 "data/datos/misiones_extra2.json",
 "data/datos/vida.json"
+],
+"don Fermín": [
+"data/datos/iglesias.json"
+],
+"don Ignacio": [
+"data/datos/iglesias.json"
+],
+"don Julián": [
+"data/datos/iglesias.json"
+],
+"don Ramiro": [
+"data/datos/iglesias.json"
 ],
 "donde está {nombre}": [
 "juego/sistemas.py"
@@ -67402,6 +69215,9 @@
 ],
 "eagle, dos bajo par": [
 "juego/ocio_juegos.py"
+],
+"echa una mano a los demás: haz un voluntariado en el banco de alimentos o en una asociación.": [
+"data/datos/iglesias.json"
 ],
 "echas unas monedas": [
 "juego/sistemas.py"
@@ -67514,6 +69330,9 @@
 "servidor/bots.py",
 "data/datos/gente.json"
 ],
+"el acto penitencial": [
+"juego/menus_iglesia.py"
+],
 "el albarán de la barcaza": [
 "data/mods/bahia_del_ocaso.json"
 ],
@@ -67583,6 +69402,9 @@
 "el baño": [
 "juego/sistemas.py"
 ],
+"el beso": [
+"juego/menus_iglesia.py"
+],
 "el blindado de las bombas": [
 "data/mods/bahia_del_ocaso.json"
 ],
@@ -67630,6 +69452,9 @@
 "editor/accesibilidad/revision_teclado.py",
 "editor/accesibilidad/revision_teclado.py"
 ],
+"el canto de entrada": [
+"juego/menus_iglesia.py"
+],
 "el casino|la ruleta|apostar|las apuestas|jugar a las cartas|el poker|la loteria|un decimo|el gordo|el bingo|la suerte|tienes suerte|mala suerte|buena suerte": [
 "juego/respuestas_datos2.py"
 ],
@@ -67675,6 +69500,9 @@
 ],
 "el control {__name__}": [
 "editor/accesibilidad/revision_teclado.py"
+],
+"el credo": [
+"juego/menus_iglesia.py"
 ],
 "el cruce de {v} con {v2}": [
 "juego/pantallas.py"
@@ -67742,8 +69570,15 @@
 "el editor de mods": [
 "juego/actualizador.py"
 ],
+"el ensayo": [
+"juego/menus_iglesia.py",
+"juego/menus_iglesia.py"
+],
 "el este del islote": [
 "data/datos/vida.json"
+],
+"el evangelio": [
+"juego/menus_iglesia.py"
 ],
 "el faro viejo": [
 "data/datos/vida.json"
@@ -67753,6 +69588,9 @@
 ],
 "el foso del motor": [
 "data/datos/vida.json"
+],
+"el fundador": [
+"juego/menus_iglesia.py"
 ],
 "el galeón del arrecife": [
 "data/datos/vida.json"
@@ -67781,6 +69619,9 @@
 ],
 "el helicóptero": [
 "juego/combate.py"
+],
+"el hermano Teodoro": [
+"data/datos/iglesias.json"
 ],
 "el ingreso en la policía": [
 "juego/menus_honrado.py"
@@ -67850,6 +69691,9 @@
 ],
 "el oeste del islote": [
 "data/datos/vida.json"
+],
+"el padrenuestro": [
+"juego/menus_iglesia.py"
 ],
 "el panel del servidor en línea": [
 "juego/actualizador.py",
@@ -67928,6 +69772,9 @@
 "el punto marcado": [
 "juego/pantallas.py"
 ],
+"el párroco": [
+"juego/iglesias.py"
+],
 "el recadero de ": [
 "juego/contratos.py"
 ],
@@ -67958,6 +69805,17 @@
 "el río de {mapa}": [
 "juego/limpieza.py",
 "data/datos/limpieza.json"
+],
+"el sacerdote": [
+"juego/iglesias.py"
+],
+"el salmo": [
+"juego/menus_iglesia.py",
+"juego/menus_iglesia.py"
+],
+"el saludo": [
+"juego/menus_iglesia.py",
+"juego/menus_iglesia.py"
 ],
 "el salón": [
 "juego/sistemas.py",
@@ -68073,6 +69931,9 @@
 "el volquete cargado": [
 "data/mods/penas_altas.json"
 ],
+"el {dia}": [
+"juego/iglesias.py"
+],
 "el {n}": [
 "juego/ocio_juegos.py"
 ],
@@ -68130,6 +69991,9 @@
 ],
 "empezar o terminar un trabajo con el vehículo": [
 "juego/mando.py"
+],
+"empieza": [
+"juego/menus_iglesia.py"
 ],
 "empieza en {max} minutos": [
 "juego/menus_enlinea.py"
@@ -68211,6 +70075,9 @@
 ],
 "en personaje": [
 "juego/enlinea.py"
+],
+"en qué momento de la ceremonia estás y cuántos quedan": [
+"juego/ayuda.py"
 ],
 "en rojo": [
 "juego/ferrocarril.py"
@@ -68374,6 +70241,7 @@
 "juego/respuestas_datos1.py"
 ],
 "estas teclas": [
+"juego/ayuda.py",
 "juego/ayuda.py"
 ],
 "este": [
@@ -68776,6 +70644,9 @@
 "hay un asalto en curso": [
 "juego/reconquista.py"
 ],
+"haz algo por los demás con tus manos: un voluntariado en el banco de alimentos o en una asociación del barrio.": [
+"data/datos/iglesias.json"
+],
 "hebreo": [
 "juego/i18n.py"
 ],
@@ -68819,6 +70690,7 @@
 "hoy": [
 "juego/encuentros.py",
 "juego/encuentros.py",
+"juego/iglesias.py",
 "juego/reconquista.py",
 "juego/sistemas.py"
 ],
@@ -69052,6 +70924,12 @@
 "juego/gente.py",
 "data/datos/gente.json"
 ],
+"la Virgen": [
+"juego/menus_iglesia.py"
+],
+"la Virgen de la Cumbre": [
+"data/datos/iglesias.json"
+],
 "la Viuda": [
 "data/datos/gente.json",
 "data/datos/vida.json"
@@ -69071,6 +70949,9 @@
 "la abogada": [
 "juego/contratos.py",
 "data/datos/vida.json"
+],
+"la absolución": [
+"juego/menus_iglesia.py"
 ],
 "la avioneta hundida": [
 "data/datos/vida.json"
@@ -69093,6 +70974,9 @@
 "juego/sistemas.py",
 "data/datos/vida.json",
 "data/datos/vida.json"
+],
+"la bendición": [
+"juego/menus_iglesia.py"
 ],
 "la bocina del tren, o la campana del tranvía. Tócala antes de cada paso a nivel y si hay algo en la vía": [
 "juego/ayuda.py"
@@ -69174,6 +71058,15 @@
 "la cola": [
 "juego/sistemas.py"
 ],
+"la colecta": [
+"juego/menus_iglesia.py"
+],
+"la comunión": [
+"juego/menus_iglesia.py"
+],
+"la consagración": [
+"juego/menus_iglesia.py"
+],
 "la costa de San Lucero": [
 "data/datos/limpieza.json"
 ],
@@ -69204,6 +71097,9 @@
 ],
 "la de Álex": [
 "juego/vozgen.py"
+],
+"la despedida": [
+"juego/menus_iglesia.py"
 ],
 "la diana": [
 "juego/ocio_juegos.py"
@@ -69240,6 +71136,8 @@
 "juego/honrado.py"
 ],
 "la entrada": [
+"juego/menus_iglesia.py",
+"juego/menus_iglesia.py",
 "juego/sistemas.py"
 ],
 "la ermita": [
@@ -69281,6 +71179,11 @@
 "la granja de los Peña": [
 "data/datos/ferrocarril.json"
 ],
+"la homilía": [
+"juego/menus_iglesia.py",
+"juego/menus_iglesia.py",
+"juego/menus_iglesia.py"
+],
 "la hora y el horario: cuándo llegas a la próxima parada y si vas adelantado o retrasado": [
 "juego/ayuda.py"
 ],
@@ -69298,6 +71201,9 @@
 ],
 "la issue de la comunidad": [
 "juego/comunidad.py"
+],
+"la lectura": [
+"juego/menus_iglesia.py"
 ],
 "la libreta de Seisdedos": [
 "data/mods/bahia_del_ocaso.json"
@@ -69407,6 +71313,9 @@
 "juego/compra.py",
 "data/datos/vida.json"
 ],
+"la paz": [
+"juego/menus_iglesia.py"
+],
 "la pescadería": [
 "juego/compra.py",
 "data/datos/vida.json"
@@ -69471,6 +71380,11 @@
 ],
 "la sala de rotativas": [
 "juego/sistemas.py"
+],
+"la salida": [
+"juego/menus_iglesia.py",
+"juego/menus_iglesia.py",
+"juego/menus_iglesia.py"
 ],
 "la salud|estas enfermo|estas enferma|el medico|el hospital|te duele|un dolor|la gripe|un resfriado|las pastillas|la farmacia|estas herido|estas herida|te has hecho dano": [
 "juego/respuestas_datos1.py"
@@ -69538,6 +71452,9 @@
 "la vertical de la Playa Dorada": [
 "data/datos/vida.json"
 ],
+"la vuelta": [
+"juego/menus_iglesia.py"
+],
 "la zona de espera": [
 "juego/sistemas.py"
 ],
@@ -69572,6 +71489,11 @@
 "las camisetas": [
 "data/datos/vida.json"
 ],
+"las campanas": [
+"juego/menus_iglesia.py",
+"juego/menus_iglesia.py",
+"juego/menus_iglesia.py"
+],
 "las cinco cifras: el bote": [
 "juego/loteria.py"
 ],
@@ -69605,6 +71527,10 @@
 ],
 "las jaulas": [
 "juego/sistemas.py"
+],
+"las lecturas": [
+"juego/menus_iglesia.py",
+"juego/menus_iglesia.py"
 ],
 "las mesas": [
 "juego/sistemas.py"
@@ -69753,6 +71679,10 @@
 "lo mismo, pero diciendo que es por mantenimiento. Detrás se pueden poner los segundos de aviso": [
 "servidor/nucleo.py"
 ],
+"lo que cuentas": [
+"juego/menus_iglesia.py",
+"juego/menus_iglesia.py"
+],
 "lo que debes de fiado": [
 "juego/honrado.py"
 ],
@@ -69786,6 +71716,9 @@
 ],
 "los abrigos y las chaquetas": [
 "data/datos/vida.json"
+],
+"los anillos": [
+"juego/menus_iglesia.py"
 ],
 "los aseos": [
 "juego/sistemas.py"
@@ -69854,6 +71787,10 @@
 "los vestuarios": [
 "juego/sistemas.py"
 ],
+"los votos": [
+"juego/menus_iglesia.py",
+"juego/menus_iglesia.py"
+],
 "los {banda} que envías": [
 "juego/reconquista.py"
 ],
@@ -69920,6 +71857,7 @@
 "mañana": [
 "juego/encuentros.py",
 "juego/encuentros.py",
+"juego/iglesias.py",
 "juego/reconquista.py"
 ],
 "mañana a las nueve de la noche": [
@@ -70027,6 +71965,9 @@
 ],
 "mirar lo que caduca en {seccion}": [
 "juego/dependiente.py"
+],
+"misa de {get} horas, boda de {get2} euros": [
+"editor/esquema_iglesias.py"
 ],
 "miércoles": [
 "juego/partida.py"
@@ -70267,6 +72208,10 @@
 "no ha contestado": [
 "panel_servidor/ventana.py"
 ],
+"no hay": [
+"juego/iglesias.py",
+"juego/iglesias.py"
+],
 "no hay nadie esperando": [
 "juego/dependiente.py"
 ],
@@ -70305,6 +72250,9 @@
 ],
 "no se pudo leer: {__name__}: {e}": [
 "juego/registro.py"
+],
+"no se puede en un servidor, donde el dinero lo arbitra él": [
+"juego/iglesias.py"
 ],
 "no tener antecedentes penales en vigor": [
 "juego/honrado.py"
@@ -70544,6 +72492,9 @@
 "pasaje y carga para pilotos con licencia": [
 "juego/vuelo_pantalla.py"
 ],
+"pasar al momento siguiente sin esperar": [
+"juego/ayuda.py"
+],
 "paso a nivel de {nombre}": [
 "juego/ferrocarril.py"
 ],
@@ -70704,6 +72655,10 @@
 ],
 "por la izquierda": [
 "juego/ocio_juegos.py"
+],
+"por las calles": [
+"juego/menus_iglesia.py",
+"juego/menus_iglesia.py"
 ],
 "por las nubes": [
 "juego/adultos.py"
@@ -71009,6 +72964,9 @@
 "repetir la indicación del GPS": [
 "juego/mando.py"
 ],
+"repetir lo último que se ha dicho": [
+"juego/ayuda.py"
+],
 "repite la indicación del GPS. En una misión, sin destino marcado, vuelve a marcar lo que pide la misión; sin misión, recupera el último destino que quitaste": [
 "juego/ayuda.py"
 ],
@@ -71038,6 +72996,9 @@
 ],
 "reyes": [
 "juego/ocio_poquer.py"
+],
+"reza un rato en silencio en cualquier iglesia y piensa en lo que has hecho.": [
+"data/datos/iglesias.json"
 ],
 "rival": [
 "juego/misiones.py"
@@ -71071,6 +73032,9 @@
 "juego/conduccion.py",
 "juego/enlinea.py",
 "juego/enlinea.py"
+],
+"robo en una iglesia": [
+"juego/menus_iglesia.py"
 ],
 "robos con escalo en pisos": [
 "data/datos/vida.json"
@@ -71134,6 +73098,9 @@
 ],
 "sales del recorrido": [
 "juego/sistemas.py"
+],
+"salir antes de que acabe. En un momento de elegir, Escape es no hacer nada y la ceremonia sigue": [
+"juego/ayuda.py"
 ],
 "salir conmigo": [
 "juego/charla.py"
@@ -72659,6 +74626,9 @@
 "vuelve a leer servidor.conf y aplica lo que se puede cambiar sin reiniciar": [
 "servidor/nucleo.py"
 ],
+"vuelve otro día, reza en silencio y pide perdón por lo que has hecho.": [
+"data/datos/iglesias.json"
+],
 "vuelves a él en cuanto {v} entre y lo rehaga.": [
 "juego/enlinea.py"
 ],
@@ -73234,6 +75204,136 @@
 "{cosa}: no queda. Habrá que encargar género.": [
 "juego/dependiente.py"
 ],
+"{cuando} a las {hora}": [
+"juego/iglesias.py"
+],
+"{cura} abre los brazos: «El Señor esté con vosotros».": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
+"{cura} apunta la fecha en el libro de la parroquia: el {dia}, a las {hora}, aquí, en {iglesia}. «Os espero un rato antes».": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
+"{cura} bendice a todos: «Podéis ir en paz». «Demos gracias a Dios», responde la asamblea.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
+"{cura} derrama el agua sobre la cabeza de {nombre}: «Yo te bautizo en el nombre del Padre, y del Hijo, y del Espíritu Santo». {nombre} llora con todas sus fuerzas y todos se ríen.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
+"{cura} habla de {nombre}: de lo que trabajó, de la gente que quiso y de las tardes en la plaza. Alguien llora bajito en la primera fila.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
+"{cura} os habla a los dos: que el amor no se tiene, se hace, cada día, en las cosas pequeñas.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
+"{cura} os habla a los dos: que el matrimonio es como una barca, que se rema a la vez o no avanza.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
+"{cura} os pide que os deis el consentimiento. Te toca a ti.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
+"{cura} reza en voz baja y traza una cruz: «Yo te absuelvo de tus pecados. Vete en paz».": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
+"{cura} saluda a la asamblea: «La paz esté con vosotros».": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
+"{cura} sonríe: «Lo que Dios ha unido, que no lo separe el hombre. Podéis besaros».": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
+"{cura}: «Antes de decidir algo grande, duerma una noche. Y después, otra. Las prisas son malas consejeras».": [
+"data/datos/iglesias.json"
+],
+"{cura}: «Aquí arriba, con este silencio, la fe se oye mejor. Abajo hay mucho ruido».": [
+"data/datos/iglesias.json"
+],
+"{cura}: «Aquí vienen a verme pescadores, camareros, policías y algún que otro sinvergüenza. A todos les abro la puerta».": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
+"{cura}: «Bienvenid[o|a] a esta casa, que es de todos».": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
+"{cura}: «Buenas tardes. Bienvenid[o|a] a la catedral. Si quiere, le cuento algo de ella».": [
+"data/datos/iglesias.json"
+],
+"{cura}: «Buenas. Siéntate, que la cuesta cansa».": [
+"data/datos/iglesias.json"
+],
+"{cura}: «Camina. Las cosas se ordenan solas cuando uno anda».": [
+"data/datos/iglesias.json"
+],
+"{cura}: «Doy clase de historia por las mañanas y por las tardes estoy aquí. Mis alumnos dicen que soy el único profesor que también confiesa».": [
+"data/datos/iglesias.json"
+],
+"{cura}: «He estudiado mucho, y cuanto más sé, más preguntas tengo. La fe no está reñida con las preguntas: vive de ellas».": [
+"data/datos/iglesias.json"
+],
+"{cura}: «La catedral se empezó en el siglo trece y se terminó tres siglos después: por eso tiene un poco de cada estilo. El órgano es del dieciocho y todavía suena como el primer día».": [
+"data/datos/iglesias.json"
+],
+"{cura}: «La ermita es más vieja que el pueblo. Dicen que un pastor encontró aquí la imagen, entre las piedras. Desde entonces, cada año, el valle entero sube en romería».": [
+"data/datos/iglesias.json"
+],
+"{cura}: «La fe es como sembrar: echas la semilla, esperas y no sabes muy bien qué va a salir. Pero sin echarla no sale nada».": [
+"data/datos/iglesias.json"
+],
+"{cura}: «La fe no es tener todas las respuestas. Es seguir caminando aunque no las tengas».": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
+"{cura}: «La iglesia de San Isidro tiene más de cuatrocientos años, y las cigüeñas del campanario, casi los mismos. San Isidro era labrador: el patrón de los que trabajan la tierra. Aquí le tenemos mucha devoción».": [
+"data/datos/iglesias.json"
+],
+"{cura}: «Lo que no puedas arreglar hoy, déjalo dormir. Mañana se ve distinto».": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
+"{cura}: «Lo que se rompe se arregla, como el tractor. Lo que no se arregla es lo que no se intenta».": [
+"data/datos/iglesias.json"
+],
+"{cura}: «Me ordenaron en la ciudad, pero soy de pueblo. Cuando me mandaron aquí, mi madre lloró de alegría».": [
+"data/datos/iglesias.json"
+],
+"{cura}: «Mi padre decía que en el mar nadie es ateo cuando viene la tormenta. Yo creo que la fe es eso: saber que no estás solo cuando todo se mueve».": [
+"data/datos/iglesias.json"
+],
+"{cura}: «San Roque cuidaba de los enfermos y un perro le llevaba pan. Por eso mi perro viene a misa: tradición obliga».": [
+"data/datos/iglesias.json"
+],
+"{cura}: «San Telmo es el patrón de los marineros. Esta iglesia la levantaron los pescadores con sus manos, en el siglo dieciocho, piedra a piedra. Por eso la campana se oye desde el mar: para que los de fuera supieran volver».": [
+"data/datos/iglesias.json"
+],
+"{cura}: «Si algo te pesa, suéltalo poco a poco, como quien larga cabo. De golpe se te va la barca».": [
+"data/datos/iglesias.json"
+],
+"{cura}: «Tengo tres pueblos y una ermita. Los domingos subo andando. El médico dice que por eso no me muero».": [
+"data/datos/iglesias.json"
+],
+"{cura}: «Yo iba para pescador, como mi padre. Pero un invierno el mar se llevó a mi hermano, y algo cambió. Desde entonces, en lugar de redes, echo una mano».": [
+"data/datos/iglesias.json"
+],
+"{cura}: «¡Buenas! ¿Vienes a misa o a preguntarme por el partido del domingo? Que de las dos cosas sé».": [
+"data/datos/iglesias.json"
+],
+"{cura}: «¡Hombre, cuánto bueno por aquí! Pasa, pasa, que la casa de Dios no cierra a nadie la puerta».": [
+"data/datos/iglesias.json"
+],
+"{cura}: «¿Os queréis casar? Qué alegría. Fijamos el día cuando queráis».": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
 "{c} llega {p}.": [
 "juego/ocio_juegos.py"
 ],
@@ -73607,6 +75707,9 @@
 "{get}, en {get2}: {len} puestos": [
 "editor/esquema_honrado.py"
 ],
+"{get}, gravedad {get2}": [
+"editor/esquema_iglesias.py"
+],
 "{get}, guardado en {v}: {precio} euros": [
 "juego/menus_extra.py"
 ],
@@ -73641,6 +75744,8 @@
 "editor/esquema_limpieza.py"
 ],
 "{get}: {get2}": [
+"editor/esquema_iglesias.py",
+"editor/esquema_iglesias.py",
 "editor/esquema_imperio.py",
 "editor/esquema_imperio.py"
 ],
@@ -73772,8 +75877,18 @@
 "{h} h {m} min {s} s": [
 "juego/ocio.py"
 ],
+"{h} y {m:02d} {franja}": [
+"juego/iglesias.py"
+],
+"{h} {franja}": [
+"juego/iglesias.py"
+],
 "{id} paso {get}": [
 "juego/partida.py"
+],
+"{iglesia} está cerrada a estas horas. Abre a las {abre}.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
 ],
 "{inicio} Vas a atender a unos {n} clientes. Flechas izquierda y derecha para moverte, Intro para usar cada sitio, {tecla} para oír qué pide el cliente y qué llevas, F1 para la ayuda y Escape para terminar.": [
 "juego/dependiente.py"
@@ -74765,6 +76880,8 @@
 "juego/honrado.py"
 ],
 "{nombre}. Bájate del vehículo con F para entrar.": [
+"juego/menus_iglesia.py",
+"juego/menus_iglesia.py",
 "juego/menus_juego.py"
 ],
 "{nombre}. Bájate del vehículo para coger el autobús.": [
@@ -74817,6 +76934,9 @@
 ],
 "{nombre}. La carretera está cortada.": [
 "juego/menus_lugares.py"
+],
+"{nombre}. Llevas {dinero} euros, {negro} sin justificar": [
+"juego/menus_iglesia.py"
 ],
 "{nombre}. No hay ayuda para este control.": [
 "editor/accesibilidad/ayuda.py"
@@ -75510,6 +77630,7 @@
 ],
 "{n} euros": [
 "juego/dependiente.py",
+"juego/iglesias.py",
 "juego/ocio.py"
 ],
 "{n} golpea un ritmo en la mesa y espera a que adivines la canción.": [
@@ -76427,6 +78548,10 @@
 "{paga} y {destino}": [
 "editor/esquema_vuelo.py"
 ],
+"{pareja} te mira a los ojos y dice los suyos, con la voz temblando. En la segunda fila alguien se suena la nariz.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
 "{partes}, {neto} y {botin}": [
 "editor/esquema_golpes.py"
 ],
@@ -76826,6 +78951,9 @@
 ],
 "{titulo}. {resumen}": [
 "juego/partida.py"
+],
+"{titulo}: {parte}. Momento {n} de {total}.": [
+"juego/menus_iglesia.py"
 ],
 "{total_g} euros a los {guardias} guardias de tus barrios": [
 "juego/reconquista.py"
@@ -77970,6 +80098,9 @@
 "¡Última curva! {a} aprieta, {b} no se rinde, ¡y cuidado con {c}!": [
 "data/datos/ocio.json"
 ],
+"«Abrir la puerta da miedo. Pero una ciudad que cierra todas sus puertas acaba muy sola».": [
+"data/datos/iglesias.json"
+],
 "«Amor en el desguace»: lloras, y no sabes si de pena o de risa.": [
 "juego/menus_lugares.py"
 ],
@@ -77996,12 +80127,33 @@
 "juego/dependiente.py",
 "data/datos/vida.json"
 ],
+"«Cada dosis que vendes es la desgracia de una familia. Conozco a muchas de esas madres: vienen aquí a llorar».": [
+"data/datos/iglesias.json"
+],
+"«Cuando volváis a casa, encended una luz por ellos. Y seguid viviendo, que eso es lo que querrían».": [
+"data/datos/iglesias.json"
+],
+"«Cuéntame lo que quieras. Aquí no hay prisa».": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
 "«Dame tiempo. Mucho tiempo», te dice {n}.": [
 "juego/encuentros.py",
 "data/datos/vida.json"
 ],
+"«Daos fraternalmente la paz». La gente se vuelve hacia los de al lado.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
 "«Despacio. Hoy quiero que dure.»": [
 "juego/laboratorio.py"
+],
+"«Detrás de cada mostrador hay alguien que se levanta a las seis. Piensa en esa persona la próxima vez».": [
+"data/datos/iglesias.json"
+],
+"«Dime, ¿qué te pesa?»": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
 ],
 "«Dios te lo pague», te dice, y te deja una moneda de propina.": [
 "data/datos/vida.json"
@@ -78019,14 +80171,59 @@
 "«El comisario honrado»: ciencia ficción, según el señor de la butaca de al lado.": [
 "juego/menus_lugares.py"
 ],
+"«El corazón es igual. Si no se cuida, se llena de piedras y de zarzas».": [
+"data/datos/iglesias.json"
+],
+"«El dinero es un buen criado y un mal amo. Cuando manda él, todo lo demás obedece».": [
+"data/datos/iglesias.json"
+],
+"«El dinero sucio mancha las manos que lo tocan, aunque luego se lave. Piensa de dónde viene».": [
+"data/datos/iglesias.json"
+],
+"«El hijo que se fue lo gastó todo. Y el padre, cada tarde, salía al camino a mirar. No para echarle nada en cara: para verlo volver».": [
+"data/datos/iglesias.json"
+],
+"«El labrador no tira de la planta para que crezca antes. Si lo hace, la arranca».": [
+"data/datos/iglesias.json"
+],
+"«El que cuida a un mayor está cuidando su propio futuro. Y, sobre todo, está devolviendo lo que recibió».": [
+"data/datos/iglesias.json"
+],
+"«El que llega de fuera no conoce las calles, ni las costumbres, ni a nadie. Todos hemos sido forasteros alguna vez».": [
+"data/datos/iglesias.json"
+],
 "«El último tranvía»: un drama lentísimo en el que no pasa nada, pero pasa muy bien.": [
 "juego/menus_lugares.py"
+],
+"«En el evangelio, el que ayuda al herido del camino no es el sacerdote ni el importante: es un extranjero que pasaba por allí».": [
+"data/datos/iglesias.json"
+],
+"«En esta ciudad hay mucho trabajo honrado que nadie ve: la que limpia el portal antes de que amanezca, el que conduce el autobús de las seis».": [
+"data/datos/iglesias.json"
 ],
 "«Eres un sol», dice al despedirse.": [
 "data/datos/vida.json"
 ],
+"«Ese dinero era para los que no tienen. No te voy a echar la bronca: ya te la estás echando tú. Devuélvelo como puedas».": [
+"data/datos/iglesias.json"
+],
+"«Eso es la esperanza: no saber si va a haber pesca y echar las redes igual».": [
+"data/datos/iglesias.json"
+],
+"«Eso es muy grave, y lo sabes, porque has venido. La vida de cada persona es sagrada. Pide perdón a Dios y, si puedes, a quien dejaste herido o a los suyos».": [
+"data/datos/iglesias.json"
+],
 "«Eso sí que lo recuerdo», dice cuando le recuerdas cómo se buscaron vuestras manos hace un rato. Os quedáis así, con los dedos enlazados. Esta vez nadie abre ningún caramelo.": [
 "data/datos/relatos_privados.json"
+],
+"«Esta semana he visitado a muchos de nuestros mayores. Algunos llevan días sin hablar con nadie».": [
+"data/datos/iglesias.json"
+],
+"«Esta semana, pensad en esa persona. No hace falta llamarla. Basta con empezar a soltar».": [
+"data/datos/iglesias.json"
+],
+"«Esta semana, quitad una piedra. Solo una. Ya veréis cómo se nota».": [
+"data/datos/iglesias.json"
 ],
 "«Esta sí era para ti.» Escucháis el primer estribillo con las frentes juntas. Ni siquiera el italiano habría encontrado una forma más clara de decirlo.": [
 "data/datos/relatos_privados.json"
@@ -78036,6 +80233,12 @@
 ],
 "«Fuera de temporada», dice el guarda mientras saca el talonario.": [
 "data/datos/ocio.json"
+],
+"«Gracias por contármelo. No es fácil».": [
+"juego/menus_iglesia.py"
+],
+"«Gracias por decirlo. Lo robado pesa más que lo ganado, ¿verdad? Lo que se pueda devolver, se devuelve».": [
+"data/datos/iglesias.json"
 ],
 "«Gracias, hombre, gracias».": [
 "data/datos/vida.json"
@@ -78063,8 +80266,14 @@
 "«Hasta mañana».": [
 "data/datos/vida.json"
 ],
+"«Hay cosas en la vida que solo se arreglan con tiempo: una herida, una amistad rota, un error de juventud».": [
+"data/datos/iglesias.json"
+],
 "«Hay noches en las que no quiero decidir nada. Que me digas tú qué hacer, y yo solo me deje llevar.»": [
 "data/datos/noches.json"
+],
+"«Hay quien dice que todo tiene un precio. Yo os digo que lo más importante no lo tiene».": [
+"data/datos/iglesias.json"
 ],
 "«Hecho: voy a por ti», te dice {n}.": [
 "juego/recogida.py",
@@ -78083,6 +80292,9 @@
 "juego/noches.py",
 "data/datos/noches.json"
 ],
+"«Hoy quiero hablaros del perdón. No del que se pide, que es difícil, sino del que se da, que lo es todavía más».": [
+"data/datos/iglesias.json"
+],
 "«Hoy», contesta al cabo de un rato. Gira el papel hacia ti. Debajo del título ha dibujado cómo os cogíais de la mano al llegar. Tiene una mancha de tomate en lugar de firma.": [
 "data/datos/relatos_privados.json"
 ],
@@ -78092,6 +80304,12 @@
 "«La próxima vez, {plan}», te dice {n}.": [
 "juego/encuentros.py",
 "data/datos/vida.json"
+],
+"«La rabia es mala consejera. Cuenta hasta diez, y si no basta, hasta cien».": [
+"data/datos/iglesias.json"
+],
+"«La semilla que cae en buena tierra da fruto. Y la buena tierra se trabaja: se cava, se abona, se riega».": [
+"data/datos/iglesias.json"
 ],
 "«La venganza del boquerón»: cine de terror marinero. Sales con hambre.": [
 "juego/menus_lugares.py"
@@ -78108,8 +80326,25 @@
 "«Lo pensaré», dice, y no lo piensa: se marcha.": [
 "data/datos/vida.json"
 ],
+"«Lo que es de otro es de otro, aunque esté aparcado en la calle. Algún día alguien te dejará a ti a pie, y entenderás».": [
+"data/datos/iglesias.json"
+],
 "«Lo que más me apetece ahora mismo es un masaje largo. Con aceite. Y sin prisas por acabarlo.»": [
 "data/datos/noches.json"
+],
+"«Lo que no estés listo para contar, ya lo contarás. Nadie te obliga».": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
+"«Lo que se dice aquí no sale de aquí. Ni a la policía, ni a nadie. Eso ya lo sabes».": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
+"«Lo que se rompe se puede arreglar o pagar. Empieza por ahí».": [
+"data/datos/iglesias.json"
+],
+"«Los pescadores salen de noche y vuelven de madrugada. Muchas veces, con las redes vacías. Y al día siguiente, vuelven a salir».": [
+"data/datos/iglesias.json"
 ],
 "«Mañana madrugo», dice {n}, sin soltarte la mano. «Pero esta noche me gustaría que te quedaras. ¿Quieres?»": [
 "data/datos/escenas_privadas.json"
@@ -78152,6 +80387,9 @@
 "«Menuda birria de tienda», suelta al salir.": [
 "data/datos/vida.json"
 ],
+"«Muchos de los que estáis hoy aquí habéis perdido a alguien este año. Y venís con ese hueco dentro».": [
+"data/datos/iglesias.json"
+],
 "«Muy bien», dice, y busca el dinero.": [
 "data/datos/vida.json"
 ],
@@ -78167,6 +80405,9 @@
 "juego/encuentros.py",
 "data/datos/vida.json"
 ],
+"«No os voy a decir que no duele. Duele. Jesús también lloró por su amigo».": [
+"data/datos/iglesias.json"
+],
 "«No pienses tanto. Ven aquí.»": [
 "juego/laboratorio.py"
 ],
@@ -78181,6 +80422,9 @@
 ],
 "«No, no, eso no», dice. Vuelves a dejarlo en el estante.": [
 "data/datos/vida.json"
+],
+"«Nos enseñaron a andar, a hablar, a pescar, a sembrar. Y ahora, a veces, no tenemos ni diez minutos para ellos».": [
+"data/datos/iglesias.json"
 ],
 "«No». Lo dices sin levantar la voz. El Mellao sonríe con los dientes que le quedan y se va despacio.": [
 "data/datos/misiones_honrada.json"
@@ -78199,6 +80443,10 @@
 "«Oye, tú. {cosas}. Y espabila».": [
 "data/datos/vida.json"
 ],
+"«Palabra de Dios». Y la asamblea responde: «Te alabamos, Señor».": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
 "«Para esto me voy a otro sitio».": [
 "data/datos/vida.json"
 ],
@@ -78213,6 +80461,9 @@
 "juego/recogida.py",
 "data/datos/vida.json"
 ],
+"«Pero el amor no se acaba con la muerte. Se queda en lo que nos enseñaron, en cómo nos miraban, en lo que hacemos por ellos».": [
+"data/datos/iglesias.json"
+],
 "«Ponme {cosas}, anda».": [
 "data/datos/vida.json"
 ],
@@ -78225,6 +80476,9 @@
 "«Por esta vez». El acta desaparece en su maletín, y el sobre también.": [
 "juego/honrado.py",
 "data/datos/vida.json"
+],
+"«Preguntaos esta semana: lo que tengo, ¿me sirve a mí, o yo le sirvo a ello?».": [
+"data/datos/iglesias.json"
 ],
 "«Pues en el súper de enfrente me lo dejan más barato».": [
 "data/datos/vida.json"
@@ -78239,6 +80493,9 @@
 "juego/locales.py",
 "data/datos/vida.json"
 ],
+"«Que nunca nos parezca poca cosa lo que hacemos bien. Ahí también está Dios, entre las redes y las escobas».": [
+"data/datos/iglesias.json"
+],
 "«Quería {cosas}. Y me hará un precio, ¿no?»": [
 "data/datos/vida.json"
 ],
@@ -78250,6 +80507,9 @@
 ],
 "«Quiero que me vendes los ojos y me hagas adivinar dónde vas a besarme la próxima vez.»": [
 "data/datos/noches.json"
+],
+"«Quitarle a alguien la libertad es quitarle casi todo. Esto no se arregla con rezar: hay que cambiar de vida».": [
+"data/datos/iglesias.json"
 ],
 "«Qué bien te queda eso», te dice {n}. Has acertado con la ropa.": [
 "juego/vestuario.py",
@@ -78268,18 +80528,30 @@
 "juego/honrado.py",
 "data/datos/vida.json"
 ],
+"«Robar a punta de miedo deja una herida en quien lo sufre que tarda mucho en cerrarse. Lo que se quita, se devuelve, como se pueda».": [
+"data/datos/iglesias.json"
+],
 "«Rápido, por favor: {cosas}. Llego tarde».": [
 "data/datos/vida.json"
 ],
 "«Rápidos y jubilados»: persecuciones en utilitario a cuarenta por hora. Una joya.": [
 "juego/menus_lugares.py"
 ],
+"«San Isidro era labrador. Cuentan que mientras rezaba, los ángeles le araban la tierra. Yo no he visto ángeles con arado, pero sí a muchos vecinos echando una mano».": [
+"data/datos/iglesias.json"
+],
 "«Se me va de presupuesto», dice {cliente}.": [
 "juego/locales.py",
 "data/datos/vida.json"
 ],
+"«Se puede comprar una casa, pero no un hogar. Se puede comprar compañía, pero no un amigo».": [
+"data/datos/iglesias.json"
+],
 "«Si eso son {total}», protesta. Lo corriges.": [
 "juego/dependiente.py"
+],
+"«Si esta semana alguien os pregunta por una calle, no le indiquéis solo el camino: acompañadle un trecho».": [
+"data/datos/iglesias.json"
 ],
 "«Si te digo que estoy un poco de los nervios, ¿me crees?» Le coges la mano y se la llevas a tu pecho para que note que tu corazón también va deprisa.": [
 "data/datos/relatos_privados.json"
@@ -78287,12 +80559,19 @@
 "«Siempre he tenido curiosidad por esos juguetes que venden en el club. Me gustaría probar uno contigo.»": [
 "data/datos/noches.json"
 ],
+"«Sin pecado concebida», respondes en voz baja.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
+],
 "«Sorpréndeme. Hazme reír.»": [
 "juego/laboratorio.py"
 ],
 "«Sí. Claro que sí». {n} te abraza. Desde hoy estáis prometidos.": [
 "juego/honrado.py",
 "data/datos/vida.json"
+],
+"«Tened paciencia con los demás. Y tened paciencia con vosotros mismos, que también estáis creciendo».": [
+"data/datos/iglesias.json"
 ],
 "«Tengo una idea para esta noche», dice {n}. «{f}. ¿Te apetece?»": [
 "data/datos/noches.json"
@@ -78305,6 +80584,9 @@
 ],
 "«Tiburones en la Gran Vía»: tan mala que el público aplaude de pie.": [
 "juego/menus_lugares.py"
+],
+"«Todos tenemos a alguien a quien no hemos perdonado. A veces, a nosotros mismos. Y eso pesa más que cualquier saco».": [
+"data/datos/iglesias.json"
 ],
 "«Tranquil[o|a], que tú eres de casa». Quedan {euros} euros apuntados en la libreta.": [
 "juego/honrado.py",
@@ -78335,6 +80617,9 @@
 "«Un día te voy a poner una silla en medio del salón, te voy a sentar, y no vas a poder tocar hasta que yo lo diga.»": [
 "data/datos/noches.json"
 ],
+"«Una visita, una llamada, un rato en el banco de la plaza. No cuesta dinero y vale más que cualquier regalo».": [
+"data/datos/iglesias.json"
+],
 "«Vale, nos vemos allí», te dice {n}.": [
 "juego/recogida.py",
 "data/datos/vida.json"
@@ -78344,6 +80629,16 @@
 ],
 "«Venga, un descuentito, que vengo siempre».": [
 "data/datos/vida.json"
+],
+"«Vivimos con prisa. Queremos todo ya: el dinero, el éxito, las respuestas».": [
+"data/datos/iglesias.json"
+],
+"«Vivir del miedo de los demás es la peor forma de vivir. Para ellos y para ti».": [
+"data/datos/iglesias.json"
+],
+"«Y con tu espíritu», responde la asamblea a una sola voz.": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
 ],
 "«Ya nadie tiene paciencia con los viejos», suspira.": [
 "data/datos/vida.json"
@@ -78392,6 +80687,9 @@
 "juego/encuentros.py",
 "data/datos/vida.json"
 ],
+"«¿Algo más?»": [
+"juego/menus_iglesia.py"
+],
 "«¿Cómo que {dices}? Si eso son {total}», protesta. Te disculpas y lo corriges.": [
 "data/datos/vida.json"
 ],
@@ -78408,6 +80706,10 @@
 ],
 "«¿Me hace un descuento?»": [
 "juego/dependiente.py"
+],
+"«¿Nada que te pese? Bueno. A veces también hay que venir a dar las gracias».": [
+"juego/iglesias.py",
+"data/datos/iglesias.json"
 ],
 "«¿No me lo puedes dejar un poco más barato?»": [
 "data/datos/vida.json"
@@ -78466,11 +80768,23 @@
 "¿Cualquiera con nombre y apellidos?": [
 "data/datos/misiones_extra.json"
 ],
+"¿Cuánto das?": [
+"juego/menus_iglesia.py"
+],
 "¿Cuánto le das a {nombre}? Tienes {dinero} euros": [
 "juego/convivencia.py"
 ],
+"¿Cuántos euros das en la colecta? Llevas {dinero}.": [
+"juego/menus_iglesia.py"
+],
+"¿Cuántos euros dejas en el cepillo? Llevas {dinero}.": [
+"juego/menus_iglesia.py"
+],
 "¿Cuántos son?": [
 "data/datos/misiones_extra2.json"
+],
+"¿Cómo la acompañas?": [
+"juego/menus_iglesia.py"
 ],
 "¿Cómo pasáis el rato?": [
 "juego/encuentros.py"
@@ -78577,11 +80891,18 @@
 "¿Quién te manda? ¡Te pago el doble!": [
 "data/datos/gente.json"
 ],
+"¿Qué día os casáis?": [
+"juego/menus_iglesia.py"
+],
 "¿Qué haces?": [
+"juego/menus_iglesia.py",
 "juego/misiones.py"
 ],
 "¿Qué hay en el paquete?": [
 "data/datos/misiones.json"
+],
+"¿Qué le dices?": [
+"juego/menus_iglesia.py"
 ],
 "¿Qué opciones quieres dejar como vienen de serie? No se guarda nada hasta que pulses Aceptar o Aplicar.": [
 "panel_servidor/configuracion.py"
@@ -78763,22 +81084,58 @@
 "editor/esquema.py",
 "editor/esquema_noches.py"
 ],
+"Ánimo que da acercarse a recibir la bendición": [
+"editor/esquema_iglesias.py"
+],
+"Ánimo que da acompañar la procesión": [
+"editor/esquema_iglesias.py"
+],
+"Ánimo que da comulgar, una vez al día": [
+"editor/esquema_iglesias.py"
+],
+"Ánimo que da confesar solo las pequeñas cosas": [
+"editor/esquema_iglesias.py"
+],
+"Ánimo que da confesarse de algo, una vez al día": [
+"editor/esquema_iglesias.py"
+],
+"Ánimo que da cumplir la penitencia": [
+"editor/esquema_iglesias.py"
+],
+"Ánimo que da dar la paz": [
+"editor/esquema_iglesias.py"
+],
 "Ánimo que da de más un plato de categoría": [
 "editor/esquema.py"
 ],
 "Ánimo que da el baño": [
 "editor/esquema_limpieza.py"
 ],
+"Ánimo que da encender una vela, una vez al día": [
+"editor/esquema_iglesias.py"
+],
 "Ánimo que da estrenarlo": [
 "editor/esquema.py",
 "editor/esquema.py"
+],
+"Ánimo que da felicitar a la familia de un bautizo": [
+"editor/esquema_iglesias.py"
 ],
 "Ánimo que da o quita": [
 "editor/esquema.py",
 "editor/esquema_honrado.py"
 ],
+"Ánimo que da oír misa entera, una vez al día": [
+"editor/esquema_iglesias.py"
+],
 "Ánimo que da quedar con un conocido": [
 "editor/esquema.py"
+],
+"Ánimo que da rezar, una vez al día": [
+"editor/esquema_iglesias.py"
+],
+"Ánimo que da un ensayo del coro": [
+"editor/esquema_iglesias.py"
 ],
 "Ánimo que quita un plato quemado": [
 "editor/esquema.py"
@@ -78812,6 +81169,9 @@
 ],
 "Órdenes: ": [
 "servidor/nucleo.py"
+],
+"Órgano": [
+"juego/catalogo_sonidos.py"
 ],
 "Óscar": [
 "data/datos/gente.json"

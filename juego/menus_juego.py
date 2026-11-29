@@ -523,6 +523,10 @@ def ayuda_teclas(app, contexto):
         for g, lista in ayuda.TECLAS_OCIO.items():
             for tecla, que in lista:
                 ops.append(Opcion(f"{ayuda.TITULOS_OCIO.get(g, g)}. {tecla}: {que}.", ayuda=tr("Dentro de cada juego del tiempo libre, F1 dice sus teclas. Con el mando, la cruceta son las flechas, A o Equis es Intro y B o Círculo, Escape.")))
+    if contexto == "todo":                                       # las ceremonias de la iglesia (1.8.1): la misa, la confesión, la boda...
+        ops += [Opcion(tr("En una ceremonia de la iglesia. {tecla}: {que}.").format(tecla=tecla, que=que),
+                       ayuda=tr("La misa, la confesión, la boda, la procesión, el coro, los bautizos y los funerales. Dentro, F1 dice estas teclas. Con el mando, A o Equis es Intro y B o Círculo, Escape."))
+                for tecla, que in ayuda.TECLAS_CEREMONIA]
     md = app.mando
     if md.conectado or contexto == "todo":
         lineas = [Opcion(t, ayuda=tr("Lo que hace este botón del mando. Los botones se reasignan en Opciones, Mando.")) for t in md.lineas_ayuda({"pie": ("pie", "menu"), "coche": ("coche", "menu"), "todo": ("pie", "coche", "menu")}[contexto])]
@@ -1086,6 +1090,12 @@ def opciones(app):
                    ayuda=tr("Cámbialo con las flechas. Con horarios, la ficha de cada persona dice cuándo está en su sitio y qué día libra; fuera de esas horas, llámale o proponle quedar. "
                          "Con los locales, al llegar a uno cerrado el juego dice cuándo abre. Lo que pide una misión o un trabajo en curso está siempre abierto, y tus casas y negocios también. "
                          "El primer día de la partida es lunes.")),
+            si_no("vida_iglesias", tr("La vida en las iglesias"),
+                  tr("Con sí, que es lo de serie, en las iglesias se entra: la misa a sus horas, más los domingos, vivida por partes y con su sonido (las campanas, el órgano, "
+                  "las lecturas, la homilía, la colecta, la paz, la comunión y la bendición); la confesión, que cuenta lo que de verdad has hecho y nunca te denuncia; "
+                  "velas, rezos y donativos; las fiestas del patrón con su procesión por las calles; el coro; los bautizos y funerales de los vecinos; y la boda por la iglesia "
+                  "si estáis prometidos. Para quien va por el lado oscuro, forzar el cepillo y una congregación de puerta abierta que blanquea donativos. "
+                  "Con no, las iglesias son monumentos con su campana, como antes. En un servidor en línea no hay colecta, donativos, boda, cepillo ni congregación.")),
         ], tr("Ser buena persona, delincuente o las dos cosas: cuánto pesan el prestigio y la fama, los impuestos, los antecedentes y las relaciones.")),
         Opcion(tr("Personas e inteligencia artificial"), lambda: __import__("juego.menus_charla", fromlist=["x"]).opciones_ia(app),
                ayuda=tr("Cómo contestan las personas de la calle cuando les escribes lo que quieres: con el motor del juego o con una inteligencia artificial.")),
@@ -1740,6 +1750,10 @@ def lugar(p, l):
     if l.tipo in ("exportacion", "contrabando", "taller_armas", "escondite"):          # los negocios del crimen (imperio.py)
         from . import menus_imperio as mi
         f = {"exportacion": mi.exportacion, "contrabando": mi.contrabando, "taller_armas": mi.taller_armas, "escondite": mi.escondite}[l.tipo]
+    from . import iglesias
+    if f is None and iglesias.es_suyo(p, l):                     # una iglesia o la congregación (iglesias.py, menus_iglesia.py)
+        from . import menus_iglesia
+        f = menus_iglesia.menu_lugar
     from . import acrobacias
     if f is None and not en_coche and l.id in acrobacias.SALTOS_EDIFICIO:     # un sitio alto desde el que se salta en paracaídas (issue 58)
         f = acrobacias.menu_edificio

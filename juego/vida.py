@@ -273,14 +273,16 @@ class Vida:
         """Al entrar en un local: la puerta y su ambiente de fondo mientras estés dentro."""
         self.salir_interior(silencio=True)
         self._local = l                                          # el comercio donde estás: si te aprecian, te fían
-        self.son("puerta_entrar", cat="interfaz", vol=0.7)
-        self.interior = self.mez.sonar(l.sonido, bucle=True, cat="interfaz", vol=0.22)
+        from . import iglesias
+        templo = iglesias.es_templo(self, l)                     # una iglesia: la puerta pesada y la nave de piedra, con su eco
+        self.son("puerta_iglesia" if templo else "puerta_entrar", cat="interfaz", vol=0.7)
+        self.interior = self.mez.sonar("nave_iglesia" if templo else l.sonido, bucle=True, cat="interfaz", vol=0.3 if templo else 0.22)
         # Al recorrer un local el oyente está dentro; la calle entra por la puerta.
         (ax, ay), _ = self.mundo.ancla(l.x, l.y)
         dx, dy = ax - l.x, ay - l.y
         norma = max(1., math.hypot(dx, dy))
         self.mez.puerta_interior = (l.x + 2 * dx / norma, l.y + 2 * dy / norma)
-        self.mez.entorno = "nave" if l.tipo in ("taller", "desguace", "gimnasio") else "interior"
+        self.mez.entorno = "iglesia" if templo else "nave" if l.tipo in ("taller", "desguace", "gimnasio") else "interior"
         if self.lluvia:
             from .acustica import lluvia
             self.lluvia_interior = self.mez.sonar(lluvia(False, None, bajo_techo=True), bucle=True, cat="interfaz", vol=.23)
@@ -289,6 +291,7 @@ class Vida:
         self.hilo_musical(l)
 
     def salir_interior(self, silencio=False):
+        era = getattr(self, "_local", None)
         self._local = None
         self.mez.puerta_interior = None
         if getattr(self, "lluvia_interior", None):
@@ -300,4 +303,5 @@ class Vida:
             self.interior = None
             self.fin_hilo_musical()
             if not silencio:
-                self.son("puerta_salir", cat="interfaz", vol=0.6)
+                from . import iglesias
+                self.son("puerta_iglesia" if iglesias.es_templo(self, era) else "puerta_salir", cat="interfaz", vol=0.6)
