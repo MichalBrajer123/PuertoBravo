@@ -56,6 +56,7 @@ from .acrobacias import Acrobacias
 from .escuelas import Escuelas
 from .pecios import Pecios
 from .limpieza import Limpieza
+from .defensa import Defensa
 
 UMBRAL_ESTRELLAS = [1, 4, 8, 13, 20]
 
@@ -100,7 +101,7 @@ def migrar(d):
 
 class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3, Adultos, Vida, Online, EnLinea, Charla, Intimidad, Necesidades, Azar, Combustible, Realismo, MisVehiculos, Calle, Guerra,
               Domicilio, Atracos, Golpes, Vuelo, Pactos, Contratos, Reacciones, Convivencia, Agente, Compra, Reconquista, Escolta, Destinos, Honrado,
-              Alquiler, Mochila, Bolsa, Capo, Imperio, Persecucion, Recompensas, Tuneo, Acrobacias, Escuelas, Pecios, Limpieza):
+              Alquiler, Mochila, Bolsa, Capo, Imperio, Persecucion, Recompensas, Tuneo, Acrobacias, Escuelas, Pecios, Limpieza, Defensa):
     pausa_mundo = False
 
     def __init__(self, app, guardado=None, personaje=None):
@@ -1313,7 +1314,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         if self.nadando:
             t += tr('Estás {v}. Fuerzas {int} por ciento, aire {int2}. ').format(v=(tr('buceando') if self.buceando else tr('nadando')), int=(int(self.aguante)), int2=(int(self.aire)))
         t += tr("Arma: ") + a["nombre"]
-        if a["tipo"] in ("fuego", "explosivo"):
+        if a["tipo"] in ("fuego", "explosivo", "defensa"):
             from .combate import municion_txt
             t += ", " + municion_txt(a, j.armas[j.arma])
         t += tr('. Botiquines: {get}. Ánimo {animo_txt}. Entre los vecinos, {ciudadania_txt}. En la calle, {reputacion_txt}.').format(get=(j.objetos.get('botiquin', 0)), animo_txt=(self.animo_txt()), ciudadania_txt=(self.ciudadania_txt()), reputacion_txt=(self.reputacion_txt()))
@@ -2141,6 +2142,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.actualizar_trabajo(dt)
         self.actualizar_extras(dt)
         self.actualizar_limpieza(dt)                             # quien tira basura cerca del agua (limpieza.py)
+        self.actualizar_defensa(dt)                              # el gas pimienta: quien lo ha recibido tose hasta que se le pasa (defensa.py)
         self.actualizar_adultos(dt)
         self.actualizar_calle(dt)
         self.actualizar_reconquista(dt)

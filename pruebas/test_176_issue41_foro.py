@@ -104,8 +104,8 @@ def _un_suceso(robot, p):
 
 def test_los_sucesos_salen_de_los_datos_y_se_quitan_por_tipo(robot):
     p = _partida(robot)
-    assert [s["id"] for s in p.datos["sucesos"]] == ["maletin", "atraco", "banda"]
-    p.cfg["sucesos_apagados"] = ["atraco", "banda"]
+    assert [s["id"] for s in p.datos["sucesos"]] == ["maletin", "atraco", "banda", "te_siguen"]
+    p.cfg["sucesos_apagados"] = ["atraco", "banda", "te_siguen"]
     assert [s["id"] for s in p.sucesos_posibles()] == ["maletin"]
     ev = _un_suceso(robot, p)
     assert ev and ev["tipo"] == "maletin" and ev["clase"] == "objeto" and "maletín" in robot.dicho()
