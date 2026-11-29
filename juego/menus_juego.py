@@ -527,6 +527,9 @@ def ayuda_teclas(app, contexto):
         ops += [Opcion(tr("En una ceremonia de la iglesia. {tecla}: {que}.").format(tecla=tecla, que=que),
                        ayuda=tr("La misa, la confesión, la boda, la procesión, el coro, los bautizos y los funerales. Dentro, F1 dice estas teclas. Con el mando, A o Equis es Intro y B o Círculo, Escape."))
                 for tecla, que in ayuda.TECLAS_CEREMONIA]
+        ops += [Opcion(tr("En un partido, una clase, un examen o un audiolibro. {tecla}: {que}.").format(tecla=tecla, que=que),
+                       ayuda=tr("El fútbol en el estadio o por la radio, las clases y los exámenes de la universidad y los libros de la biblioteca. Dentro, F1 dice estas teclas."))
+                for tecla, que in ayuda.TECLAS_ESCENA]
     md = app.mando
     if md.conectado or contexto == "todo":
         lineas = [Opcion(t, ayuda=tr("Lo que hace este botón del mando. Los botones se reasignan en Opciones, Mando.")) for t in md.lineas_ayuda({"pie": ("pie", "menu"), "coche": ("coche", "menu"), "todo": ("pie", "coche", "menu")}[contexto])]
@@ -1096,6 +1099,22 @@ def opciones(app):
                   "velas, rezos y donativos; las fiestas del patrón con su procesión por las calles; el coro; los bautizos y funerales de los vecinos; y la boda por la iglesia "
                   "si estáis prometidos. Para quien va por el lado oscuro, forzar el cepillo y una congregación de puerta abierta que blanquea donativos. "
                   "Con no, las iglesias son monumentos con su campana, como antes. En un servidor en línea no hay colecta, donativos, boda, cepillo ni congregación.")),
+            si_no("vida_estadio", tr("El estadio y el Atlético Bravo"),
+                  tr("Con sí, que es lo de serie, el Atlético Bravo juega su liga: una jornada cada pocos días, con su clasificación, y al final de la temporada los primeros "
+                     "suben de categoría y los últimos bajan. Los partidos de casa se viven en el Estadio Municipal, por partes y con su sonido (el público, los cánticos, "
+                     "el silbato y los goles), solo o con tu pareja o un amigo; los de fuera se oyen por la radio en una casa de apuestas. Se apuesta al resultado en la "
+                     "taquilla o en una casa de apuestas, y la radio y el periódico cuentan cómo va el equipo. Con no, el estadio es un monumento, como antes. "
+                     "En un servidor en línea la entrada es gratis y no se apuesta.")),
+            si_no("vida_universidad", tr("La universidad"),
+                  tr("Con sí, que es lo de serie, en la Universidad de San Lucero te matriculas en una carrera (empresa, ingeniería, enfermería, derecho o turismo), vas a "
+                     "clase, estudias y te examinas, con compañeros, becas y alguna fiesta. El grado cuenta como los títulos de academia a los que equivale, paga más en su "
+                     "contrato fijo, acerca los ascensos y abre trabajos de titulado en la Oficina de empleo. Con no, la universidad es un monumento, como antes, y los "
+                     "grados que tengas no cuentan. En un servidor en línea no hay matrícula ni clases.")),
+            si_no("vida_biblioteca", tr("La biblioteca"),
+                  tr("Con sí, que es lo de serie, en la Biblioteca Municipal se escuchan audiolibros por capítulos, leídos por el lector de pantalla, que pasan el rato y suben "
+                     "el ánimo; y se estudian libros que se notan en el juego: mecánica, cocina, primeros auxilios, idiomas, pesca y conducción. Con el carné, gratis, te "
+                     "llevas libros en préstamo y los escuchas desde el móvil; si los devuelves tarde, multa. Con no, la biblioteca es un monumento, como antes, y lo "
+                     "aprendido en los libros no cuenta. En un servidor en línea no hay carné ni préstamos: se escucha y se estudia en la sala.")),
         ], tr("Ser buena persona, delincuente o las dos cosas: cuánto pesan el prestigio y la fama, los impuestos, los antecedentes y las relaciones.")),
         Opcion(tr("Personas e inteligencia artificial"), lambda: __import__("juego.menus_charla", fromlist=["x"]).opciones_ia(app),
                ayuda=tr("Cómo contestan las personas de la calle cuando les escribes lo que quieres: con el motor del juego o con una inteligencia artificial.")),
@@ -1639,7 +1658,8 @@ def movil(p):
                          ayuda=tr("Los saltos con rampa que llevas hechos y los que te faltan, con una pista de dónde están; tus medallas de las escuelas, tus marcas con el paracaídas, "
                                "las carreras aéreas y lo que has sacado de los pecios.")),
                   ] + ([Opcion(lambda: p.limpieza_txt(), lambda: menu_agua(p),
-                               ayuda=tr("Cómo está el agua de cada zona, lo que has sacado de cada una y lo que llevas en la bolsa de basura."))] if p.cfg["limpieza_agua"] else []) + [
+                               ayuda=tr("Cómo está el agua de cada zona, lo que has sacado de cada una y lo que llevas en la bolsa de basura."))] if p.cfg["limpieza_agua"] else []) + \
+                  __import__("juego.ciudad_viva", fromlist=["x"]).opciones_movil(p, Opcion) + [
                   Opcion(tr("Estadísticas"), estadisticas, ayuda=tr("Las cifras de tu partida: misiones, dinero, tiempo jugado, lugares visitados, distancias y más."))]
         return lista
     def ops_y_llamada():
@@ -1764,6 +1784,9 @@ def lugar(p, l):
     if f is None and iglesias.es_suyo(p, l):                     # una iglesia o la congregación (iglesias.py, menus_iglesia.py)
         from . import menus_iglesia
         f = menus_iglesia.menu_lugar
+    from . import ciudad_viva
+    if f is None and ciudad_viva.es_suyo(p, l):                  # el estadio, la universidad o la biblioteca (ciudad_viva.py, 1.8.1)
+        f = ciudad_viva.menu_lugar
     from . import acrobacias
     if f is None and not en_coche and l.id in acrobacias.SALTOS_EDIFICIO:     # un sitio alto desde el que se salta en paracaídas (issue 58)
         f = acrobacias.menu_edificio
@@ -2487,7 +2510,8 @@ def _taller(p, l):
     v = j.veh or aparcado
 
     def coste():
-        return int(p.precio("reparacion_base", 40) + (1 - v.salud / v.salud_max) * max(300, v.modelo["valor"]) * 0.3)
+        from .biblioteca import factor_taller                    # si sabes mecánica, te cobran menos (biblioteca.py)
+        return int((p.precio("reparacion_base", 40) + (1 - v.salud / v.salud_max) * max(300, v.modelo["valor"]) * 0.3) * factor_taller(p))
 
     def reparar():
         reventada = getattr(v, "reventada", False) and getattr(v, "pinchada", False)
@@ -2718,7 +2742,8 @@ def _periodico(p, l):
                  tr("Hoy en El Faro: atraco millonario en el Casino Belmonte."),
                  tr("Hoy en El Faro: el comisario Varela, detenido. Las grabaciones que hunden a Belmonte."),
                  tr("Hoy en El Faro: Puerto Bravo respira. Belmonte, a disposición judicial.")]
-    p.app.decir(f"{l.nombre}. {titulares[min(len(titulares) - 1, n * len(titulares) // 21)]}", True)
+    deportes = p.est_titular() if hasattr(p, "est_titular") else ""          # el Atlético Bravo (estadio.py)
+    p.app.decir(f"{l.nombre}. {titulares[min(len(titulares) - 1, n * len(titulares) // 21)]}" + (" " + deportes if deportes else ""), True)
 
 
 def _bar(p, l):

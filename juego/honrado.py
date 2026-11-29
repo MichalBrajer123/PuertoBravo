@@ -462,7 +462,8 @@ class Honrado:
         self.cambiar_ciudadania(AJ("chavales_prestigio"))
 
     def hon_abogado_precio(self, a):
-        return AJ.entero("abogado_precio") * a["g"]
+        from . import universidad
+        return int(AJ.entero("abogado_precio") * a["g"] * universidad.factor_abogado(self))      # con Derecho, un compañero de la facultad te defiende por menos
 
     def hon_rebajar(self, a):
         """Un abogado recurre una condena: baja un grado, o desaparece si era leve. Una vez por antecedente."""
@@ -493,10 +494,16 @@ class Honrado:
     # ------------------------------------------------------------------ estudios con título
     def hon_titulos(self):
         """Los títulos que ya tienes: sus identificadores."""
-        return [k for k, v in self.j.titulos.items() if isinstance(v, dict) and v.get("ok")]
+        from . import universidad
+        tengo = [k for k, v in self.j.titulos.items() if isinstance(v, dict) and v.get("ok") and (not v.get("universidad") or universidad.activo(self))]
+        return tengo + [t for t in universidad.equivalentes(self) if t not in tengo]      # un grado cuenta como los títulos a los que equivale
 
     def hon_titulo(self, ident):
-        return next((t for t in self.datos.get("titulos", []) if t.get("id") == ident), None)
+        t = next((t for t in self.datos.get("titulos", []) if t.get("id") == ident), None)
+        if t is None:                                            # un grado de la universidad (universidad.py)
+            from . import universidad
+            t = universidad.carrera(ident)
+        return t
 
     def hon_titulo_nombre(self, ident):
         t = self.hon_titulo(ident)
@@ -626,7 +633,8 @@ class Honrado:
     def hon_cuenta_turno(self, clave):
         """¿Ese trabajo cuenta como turno de tu contrato? clave: «jornada:camarero» u «oficio:taxi»."""
         c = self.hon_empleo() if self.j.contrato else None
-        return bool(c) and clave in (c.get("cuenta") or [])
+        from . import universidad
+        return bool(c) and (clave in (c.get("cuenta") or []) or universidad.cuenta_turno(self, c, clave))
 
     def hon_turno(self, clave):
         """Has hecho un turno o un servicio: si es de tu contrato, se apunta, con su calidad."""
@@ -792,7 +800,8 @@ class Honrado:
         calidad = sum(ct["calidad"]) / len(ct["calidad"]) if ct["calidad"] else 0.0
         nota = 60.0 * cumplimiento + 0.4 * calidad
         duro = 5 if ct["caracter"].startswith("exigente") else -5 if ct["caracter"].startswith("paciente") else 0
-        sueldo = int(_n(p, "sueldo"))
+        from . import universidad
+        sueldo = int(_n(p, "sueldo") * (1 + universidad.plus_nomina(self, c) / 100.0))      # con un grado que sirve aquí, más
         tope = AJ.entero("avisos_despido")
         kw = {"jefe": ct["jefe"], "tope": tope}
         ct["periodos"] += 1
@@ -827,7 +836,8 @@ class Honrado:
 
     def _hon_ascenso(self, c, ct):
         k = int(ct["puesto"])
-        if ct["meritos"] < AJ("meritos_ascenso") or k + 1 >= len(c["puestos"]):
+        from . import universidad
+        if ct["meritos"] < AJ("meritos_ascenso") - universidad.atajo_ascenso(self, c) or k + 1 >= len(c["puestos"]):
             return
         nuevo = c["puestos"][k + 1]
         falta = self.hon_puesto_falta(nuevo)

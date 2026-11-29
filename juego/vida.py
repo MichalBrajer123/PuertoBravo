@@ -142,7 +142,8 @@ class Vida:
 
     def mult_trabajo(self, tipo):
         c = self.j.ciudadania
-        return (1.0 + 0.12 * self.rango(tipo)) * (1.2 if c >= 75 else 1.1 if c >= 40 else 1.0)
+        from .biblioteca import plus_idiomas
+        return (1.0 + 0.12 * self.rango(tipo)) * (1.2 if c >= 75 else 1.1 if c >= 40 else 1.0) * (1.0 + plus_idiomas(self))      # con idiomas, los turistas (biblioteca.py)
 
     def servicio_hecho(self, tipo, nombre):
         antes = self.rango(tipo)
@@ -273,16 +274,17 @@ class Vida:
         """Al entrar en un local: la puerta y su ambiente de fondo mientras estés dentro."""
         self.salir_interior(silencio=True)
         self._local = l                                          # el comercio donde estás: si te aprecian, te fían
-        from . import iglesias
+        from . import ciudad_viva, iglesias
         templo = iglesias.es_templo(self, l)                     # una iglesia: la puerta pesada y la nave de piedra, con su eco
+        propio = None if templo else ciudad_viva.interior_de(self, l)      # el estadio, la universidad o la biblioteca: su sonido de dentro
         self.son("puerta_iglesia" if templo else "puerta_entrar", cat="interfaz", vol=0.7)
-        self.interior = self.mez.sonar("nave_iglesia" if templo else l.sonido, bucle=True, cat="interfaz", vol=0.3 if templo else 0.22)
+        self.interior = self.mez.sonar("nave_iglesia" if templo else propio[0] if propio else l.sonido, bucle=True, cat="interfaz", vol=0.3 if templo else 0.22)
         # Al recorrer un local el oyente está dentro; la calle entra por la puerta.
         (ax, ay), _ = self.mundo.ancla(l.x, l.y)
         dx, dy = ax - l.x, ay - l.y
         norma = max(1., math.hypot(dx, dy))
         self.mez.puerta_interior = (l.x + 2 * dx / norma, l.y + 2 * dy / norma)
-        self.mez.entorno = "iglesia" if templo else "nave" if l.tipo in ("taller", "desguace", "gimnasio") else "interior"
+        self.mez.entorno = "iglesia" if templo else propio[1] if propio else "nave" if l.tipo in ("taller", "desguace", "gimnasio") else "interior"
         if self.lluvia:
             from .acustica import lluvia
             self.lluvia_interior = self.mez.sonar(lluvia(False, None, bajo_techo=True), bucle=True, cat="interfaz", vol=.23)

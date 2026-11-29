@@ -99,6 +99,9 @@ SECCIONES_LIMPIEZA = ("limpieza", "aguas_limpieza", "basuras")
 # La vida en las iglesias (iglesias.json, iglesias.py, 1.8.1): los números y las frases, las iglesias con su sacerdote, los
 # sermones, lo que se puede confesar, las penitencias y la congregación que sirve de tapadera
 SECCIONES_IGLESIAS = ("vida_iglesia", "iglesias", "sermones", "pecados", "penitencias", "congregaciones")
+# El estadio, la universidad y la biblioteca (estadio_universidad.json, estadio.py, universidad.py y biblioteca.py, 1.8.1): los
+# números y las frases de cada uno, las ligas del Atlético Bravo, las carreras y los libros
+SECCIONES_ESTADIO = ("vida_estadio", "ligas", "vida_universidad", "carreras_universidad", "vida_biblioteca", "libros_biblioteca")
 SECCIONES_OCIO = ("ocio", "juegos_ocio", "rivales_ocio", "zonas_dardos", "palos_golf", "hoyos_golf", "mesas_poquer", "caballos", "presas_caza",
                   "licencias_ocio", "pruebas_deportivas")
 # Contenido para adultos de la noche con alguien: cada archivo y sus secciones. Los mods las suman o las sustituyen por id.
@@ -189,6 +192,13 @@ def cargar_datos(con_mods=True, traducir=True):
     for clave in SECCIONES_IGLESIAS:
         v = igl.get(clave, [])
         d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
+    try:
+        eu = _leer_json(os.path.join(rutas.DATOS, "estadio_universidad.json"))
+    except (OSError, ValueError):
+        eu = {}                                                # unos datos antiguos, sin el archivo: el estadio, la universidad y la biblioteca, vacíos
+    for clave in SECCIONES_ESTADIO:
+        v = eu.get(clave, [])
+        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
     from . import gente
     try:
         gen = _leer_json(os.path.join(rutas.DATOS, "gente.json"))
@@ -228,7 +238,7 @@ def cargar_datos(con_mods=True, traducir=True):
                 continue
             for nuevo in mod.get("gente", []) if isinstance(mod.get("gente", []), list) else []:      # las listas de la gente se suman, o se sustituyen si el mod lo pide
                 d["gente"] = [gente.fusionar_gente(d["gente"][0] if d["gente"] else {}, nuevo)]
-            for clave in ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO + SECCIONES_ACUSTICA + SECCIONES_LIMPIEZA + SECCIONES_IGLESIAS:
+            for clave in ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO + SECCIONES_ACUSTICA + SECCIONES_LIMPIEZA + SECCIONES_IGLESIAS + SECCIONES_ESTADIO:
                 for nuevo in mod.get(clave, []):
                     lista = d[clave]
                     ident = nuevo.get("id")
@@ -299,6 +309,7 @@ def cargar_datos(con_mods=True, traducir=True):
     pecios.configurar(d)
     from . import limpieza                                     # noqa: F401  (apunta sus ajustes al cargarse)
     from . import iglesias                                     # noqa: F401  (apunta sus ajustes al cargarse)
+    from . import biblioteca, estadio, universidad             # noqa: F401  (apuntan sus ajustes al cargarse)
     from . import agente, ajustes, alquiler, atracos, bolsa, capo, compra, contratos, convivencia, dependiente, desguace, domicilio, encuentros, escolta, honrado, locales, mochila, necesidades, ocio, pactos, persecucion, reacciones, recompensas, reconquista, vestuario      # noqa: F401  (cada uno apunta sus ajustes al cargarse)
     from . import defensa                                      # noqa: F401  (el gas pimienta: apunta sus ajustes al cargarse)
     ajustes.configurar_todos(d)
@@ -306,6 +317,9 @@ def cargar_datos(con_mods=True, traducir=True):
     acustica.configurar(d)
     limpieza.configurar(d)                                     # las zonas de agua y la basura que se recoge (issue 67)
     iglesias.configurar(d)                                     # las iglesias, los sermones, los pecados, las penitencias y la congregación
+    estadio.configurar(d)                                      # las ligas del Atlético Bravo
+    universidad.configurar(d)                                  # las carreras de la universidad
+    biblioteca.configurar(d)                                   # los libros de la biblioteca
     return d
 
 

@@ -707,6 +707,8 @@ def menu_caballos(p, l, g, intro=None):
             o.append(Opcion(tr("Carrera {n}, a las {h}: {k} caballos. Favorito: {f}, {c}").format(n=c["n"], h=_hora(c["hora"]), k=len(c["corredores"]), f=fav["nombre"], c=cuota_txt(fav))
                             + (tr(". Ya corrida") if vista else ""), (lambda: (app.son("error"), p.decir(tr("Esa carrera ya se ha corrido. Elige otra."), True))) if vista else abrir_carrera(c),
                             ayuda=", ".join(f"{x['nombre']}, {cuota_txt(x)}" for x in c["corredores"])))
+        from . import menus_estadio                              # el Atlético Bravo: apostar y, si juega fuera, la radio (1.8.1)
+        o += menus_estadio.opciones_casa_apuestas(p, l, lambda: app.cerrar(m))
         o.append(Opcion(tr("Volver"), lambda: app.cerrar(m)))
         return o
     m = Menu(app, lambda: l.nombre + ". " + tr("Tienes {v}").format(v=euros(p.j.dinero)), ops,

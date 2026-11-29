@@ -116,6 +116,9 @@ class Jugador:
         self.retos = {}              # los retos de las escuelas: {reto: {"m": medalla de 1 a 3, "s": mejor nota}} (escuelas.py)
         self.pecios = []             # lo que has sacado de los pecios: ["pecio:cosa"] (pecios.py)
         self.equipo_buceo = False    # el equipo de buceo con propulsor
+        self.estadio = {}            # el Atlético Bravo: {"temporada", "liga", "inicio", "fuerza", "apoyo", "apuestas", "historial", "vistos"} (estadio.py)
+        self.universidad = {}        # la universidad: {"carrera", "progreso": {carrera: {...}}, "companeros", "graduados"} (universidad.py)
+        self.biblioteca = {}         # la biblioteca: {"carne", "prestados", "multa", "progreso", "leidos", "saber"} (biblioteca.py)
         self.iglesia = {}            # la vida en las iglesias: {"base": estadísticas confesadas, "penitencia", "coro", "boda", "cepillo", "hoy"...} (iglesias.py)
         self.limpieza = {}           # el agua limpia: {"zonas": {zona: 0-100}, "bolsa": [basura pescada], "kilos": {zona: kg}, "balneario", "dia"} (limpieza.py)
         self.hangares = {}           # tus plazas de hangar: {campo: {"propia", "naves": [fichas], "pagado": día, "debe": euros}} (vuelo.py)
