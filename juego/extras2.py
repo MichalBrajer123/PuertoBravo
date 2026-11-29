@@ -72,6 +72,9 @@ LOGROS = [
      lambda p: bool(__import__("juego.pecios", fromlist=["x"]).PECIOS) and all(pe["id"] + ":" + c["id"] in p.j.pecios for pe in __import__("juego.pecios", fromlist=["x"]).PECIOS for c in pe["cosas"])),
     ("agua_limpia", tr("[Guardián|Guardiana] del agua"), tr("Saca cien kilos de basura del mar, de los ríos y de los lagos."), lambda p: p.j.stats.get("basura_kilos", 0) >= 100),
     ("parroquia", tr("Parroquian[o|a]"), tr("Oye diez misas enteras y acompaña una procesión."), lambda p: p.j.stats.get("misas", 0) >= 10 and p.j.stats.get("procesiones", 0) >= 1),
+    ("de_sol_a_sol", tr("De sol a sol"), tr("Cumple un turno entero en la mina, un jornal en el campo, vende una cosecha de tu parcela y haz una travesía de marinero o de patrón."),
+     lambda p: p.j.stats.get("mina_turnos", 0) >= 1 and p.j.stats.get("jornales_campo", 0) >= 1 and p.j.stats.get("cosecha_vendida", 0) > 0
+     and (p.j.stats.get("travesias_marinero", 0) + p.j.stats.get("travesias_patron", 0)) >= 1),
 ]
 
 

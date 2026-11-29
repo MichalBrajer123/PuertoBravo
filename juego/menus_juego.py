@@ -527,6 +527,9 @@ def ayuda_teclas(app, contexto):
         ops += [Opcion(tr("En una ceremonia de la iglesia. {tecla}: {que}.").format(tecla=tecla, que=que),
                        ayuda=tr("La misa, la confesión, la boda, la procesión, el coro, los bautizos y los funerales. Dentro, F1 dice estas teclas. Con el mando, A o Equis es Intro y B o Círculo, Escape."))
                 for tecla, que in ayuda.TECLAS_CEREMONIA]
+        ops += [Opcion(tr("En la mina, el campo y el ferry. {tecla}: {que}.").format(tecla=tecla, que=que),
+                       ayuda=tr("Los turnos de la mina, las faenas del campo y los trabajos del ferry. Dentro, F1 dice las teclas de cada uno."))
+                for tecla, que in ayuda.TECLAS_FAENA]
     md = app.mando
     if md.conectado or contexto == "todo":
         lineas = [Opcion(t, ayuda=tr("Lo que hace este botón del mando. Los botones se reasignan en Opciones, Mando.")) for t in md.lineas_ayuda({"pie": ("pie", "menu"), "coche": ("coche", "menu"), "todo": ("pie", "coche", "menu")}[contexto])]
@@ -1096,6 +1099,12 @@ def opciones(app):
                   "velas, rezos y donativos; las fiestas del patrón con su procesión por las calles; el coro; los bautizos y funerales de los vecinos; y la boda por la iglesia "
                   "si estáis prometidos. Para quien va por el lado oscuro, forzar el cepillo y una congregación de puerta abierta que blanquea donativos. "
                   "Con no, las iglesias son monumentos con su campana, como antes. En un servidor en línea no hay colecta, donativos, boda, cepillo ni congregación.")),
+            si_no("trabajos_mundo", tr("Trabajos de la mina, el campo y el ferry"),
+                  tr("Con sí, que es lo de serie, se trabaja donde el mundo ya lo cuenta. En la Mina La Esperanza de Monteferro, turnos de mañana, tarde y noche: la jaula, las galerías de oído, "
+                  "los barrenos, la pega, el pico y las vagonetas, con el entibado que cruje, el grisú, el cansancio y los accidentes; es el trabajo mejor pagado, y mejora cuando la mina pasa a la cooperativa de los mineros. "
+                  "En la cooperativa de Villaseca, los jornales del tío Anselmo según la estación y el tiempo (arar y cosechar con el tractor, varear la aceituna, vendimiar y cargar sacos) "
+                  "y una parcela alquilada para sembrar, cuidar y vender tu cosecha. Y el ferry a Isla Tortuga: billete y travesía de pasajero, de marinero o, con la licencia, de patrón. "
+                  "Cada sitio tiene su contrato fijo. Con no, la mina, la cooperativa y la terminal del ferry son lo que eran. En un servidor en línea solo se viaja en el ferry de pasajero.")),
         ], tr("Ser buena persona, delincuente o las dos cosas: cuánto pesan el prestigio y la fama, los impuestos, los antecedentes y las relaciones.")),
         Opcion(tr("Personas e inteligencia artificial"), lambda: __import__("juego.menus_charla", fromlist=["x"]).opciones_ia(app),
                ayuda=tr("Cómo contestan las personas de la calle cuando les escribes lo que quieres: con el motor del juego o con una inteligencia artificial.")),
@@ -1764,6 +1773,10 @@ def lugar(p, l):
     if f is None and iglesias.es_suyo(p, l):                     # una iglesia o la congregación (iglesias.py, menus_iglesia.py)
         from . import menus_iglesia
         f = menus_iglesia.menu_lugar
+    from . import trabajos_mundo
+    if f is None and trabajos_mundo.es_suyo(p, l):               # la mina, la cooperativa del campo o la terminal del ferry (issue 68)
+        from . import menus_trabajos_mundo
+        f = menus_trabajos_mundo.menu_lugar
     from . import acrobacias
     if f is None and not en_coche and l.id in acrobacias.SALTOS_EDIFICIO:     # un sitio alto desde el que se salta en paracaídas (issue 58)
         f = acrobacias.menu_edificio

@@ -10,7 +10,7 @@ import os
 import numpy as np
 
 SR = 44100
-VERSION_CACHE = 34
+VERSION_CACHE = 35
 PI2 = 2 * np.pi
 
 
@@ -1453,6 +1453,7 @@ def _ocio():
     _sonidos_limpieza(S)
     _sonidos_defensa(S)
     _sonidos_iglesia(S)
+    _sonidos_trabajos_mundo(S)
     return S
 
 
@@ -1741,6 +1742,180 @@ def _sonidos_iglesia(S):
     S["anillos"] = _norm(_eco_nave(an, r, 1.4, 0.35)[: int(SR * 2.6)], 0.45)
 
 
+def _sonidos_trabajos_mundo(S):
+    """Los trabajos de la mina, el campo y el ferry (issue 68, 1.8.1): la jaula, la galería, la perforadora, el pico, la
+    vagoneta, el entibado que cruje, el detector de grisú, el derrumbe y la pala; el surco, la linde, la vara, la aceituna en
+    la manta, la tijera, el saco, las hojas de la rama y el riego; y la bocina, el motor, la megafonía, las olas contra el
+    casco, el cabo y la rampa del ferry. Cada uno con su propia semilla (8201 a 8223), para no cambiar ningún otro."""
+    r = np.random.default_rng(8201)                              # la jaula: el cable que chirría, la reja, el traqueteo y el viento del pozo
+    d = 4.0
+    tt = _t(d)
+    ja = 0.5 * _filtro(r.standard_normal(len(tt)), 80, 900) * (0.6 + 0.4 * np.sin(PI2 * 0.7 * tt))
+    ja += 0.25 * _filtro(_barrido(900, 700, d, "sierra"), 600, 2500) * (0.5 + 0.5 * np.sin(PI2 * 3.1 * tt)) ** 4
+    for k in range(int(d * 2.2)):
+        _poner(ja, _filtro(r.standard_normal(int(SR * 0.05)), 200, 2500) * _decae(0.05, 0.012), 0.2 + k / 2.2 + r.uniform(-0.05, 0.05), 0.5)
+    _poner(ja, _filtro(r.standard_normal(int(SR * 0.25)), 100, 3000) * _decae(0.25, 0.06) + 0.6 * _seno(110, 0.25) * _decae(0.25, 0.08), 0.0, 1.0)
+    ja *= np.minimum(1.0, tt / 0.1) * np.minimum(1.0, (d - tt) / 0.5)
+    S["jaula_mina"] = _norm(ja, 0.6)
+    r = np.random.default_rng(8202)                              # la galería: goteo, el aire de la ventilación y martillos muy lejos
+    d = 8.0
+    tt = _t(d)
+    ga = 0.6 * _filtro(r.standard_normal(len(tt)), 50, 400) * (0.8 + 0.2 * np.sin(PI2 * 0.15 * tt))
+    for _ in range(14):
+        f = r.uniform(900, 1800)
+        _poner(ga, _barrido(f, f * 1.6, 0.05) * _decae(0.05, 0.015), r.uniform(0, d - 0.1), r.uniform(0.15, 0.35))
+    lejos = np.zeros(len(tt))
+    for k in range(int(d * 6)):
+        _poner(lejos, _filtro(r.standard_normal(int(SR * 0.03)), 150, 900) * _decae(0.03, 0.01), 2.0 + k / 6.0 if k < 18 else 5.5 + (k - 18) / 6.0, 0.12)
+    S["galeria_mina"] = _norm(_bucle(ga + lejos, 200), 0.4)
+    r = np.random.default_rng(8203)                              # la perforadora: el martillo neumático contra la roca, muy rápido y metálico
+    d = 2.0
+    tt = _t(d)
+    golpes = (0.5 + 0.5 * np.sign(np.sin(PI2 * 28 * tt))) * _filtro(r.standard_normal(len(tt)), 300, 4500)
+    pe = golpes + 0.4 * _filtro(_sierra(56, d), 100, 1200) + 0.3 * _filtro(r.standard_normal(len(tt)), 2000, 8000)
+    S["perforadora"] = _norm(_bucle(pe, 80), 0.6)
+    r = np.random.default_rng(8204)                              # el pico: un golpe seco de acero en la roca y las esquirlas que caen
+    pi_ = np.zeros(int(SR * 0.7))
+    _poner(pi_, (_seno(1850, 0.15) + 0.5 * _seno(3100, 0.15)) * _decae(0.15, 0.03, 0.0005), 0.0, 0.6)
+    _poner(pi_, _filtro(r.standard_normal(int(SR * 0.1)), 200, 4000) * _decae(0.1, 0.02, 0.0005), 0.0, 1.0)
+    for _ in range(8):
+        _poner(pi_, _filtro(r.standard_normal(int(SR * 0.02)), 1500, 6000) * _decae(0.02, 0.005), r.uniform(0.12, 0.55), r.uniform(0.15, 0.35))
+    S["pico_roca"] = _norm(pi_, 0.6)
+    r = np.random.default_rng(8205)                              # la vagoneta: ruedas de hierro por los raíles, con el golpe de cada junta
+    d = 2.2
+    tt = _t(d)
+    va = 0.5 * _filtro(r.standard_normal(len(tt)), 100, 1500) * (0.7 + 0.3 * np.sin(PI2 * 9 * tt)) + 0.25 * _filtro(_sierra(70, d), hi=600)
+    for k in range(5):
+        _poner(va, _filtro(r.standard_normal(int(SR * 0.06)), 80, 1200) * _decae(0.06, 0.015) + 0.5 * _seno(90, 0.06) * _decae(0.06, 0.02), 0.2 + k * 0.42, 0.9)
+    va *= np.minimum(1.0, tt / 0.3) * np.minimum(1.0, (d - tt) / 0.4)
+    S["vagoneta"] = _norm(va, 0.6)
+    r = np.random.default_rng(8206)                              # el entibado que cruje: madera que se queja bajo el peso, a tirones
+    cr = np.zeros(int(SR * 2.0))
+    for k in range(4):
+        dd = r.uniform(0.18, 0.4)
+        tv = _t(dd)
+        f0 = r.uniform(70, 130)
+        tir = _filtro(_barrido(f0, f0 * 0.8, dd, "sierra") * (0.5 + 0.5 * np.sign(np.sin(PI2 * r.uniform(25, 45) * tv))), 200, 3000) * np.sin(np.pi * tv / dd)
+        _poner(cr, tir, 0.1 + k * 0.42 + r.uniform(0, 0.1), 0.8)
+    _poner(cr, _filtro(r.standard_normal(int(SR * 0.12)), 400, 3000) * _decae(0.12, 0.03), 1.75, 0.6)
+    S["crujido_entibado"] = _norm(cr, 0.7)
+    tt = _t(0.12)                                                # el detector de grisú: un pitido agudo y rápido, como una alarma de bolsillo
+    bi = np.zeros(int(SR * 1.2))
+    for k in range(6):
+        _poner(bi, _cuadrada(3150, 0.12) * np.minimum(1.0, tt / 0.004) * np.minimum(1.0, (0.12 - tt) / 0.004), k * 0.2, 0.35)
+    S["alarma_grisu"] = _norm(_filtro(bi, hi=7000), 0.45)
+    r = np.random.default_rng(8208)                              # el derrumbe: piedras que caen, un golpe grave y polvo
+    de = np.zeros(int(SR * 2.6))
+    _poner(de, _filtro(r.standard_normal(int(SR * 0.6)), 30, 300) * _decae(0.6, 0.2) + 0.7 * _seno(45, 0.6) * _decae(0.6, 0.25), 0.0, 1.0)
+    for _ in range(70):
+        dd = r.uniform(0.03, 0.09)
+        _poner(de, _filtro(r.standard_normal(int(SR * dd)), r.uniform(200, 800), 5000) * _decae(dd, dd / 4), r.uniform(0.0, 2.0), r.uniform(0.1, 0.5))
+    _poner(de, _filtro(r.standard_normal(int(SR * 1.5)), 500, 4000) * np.linspace(0.3, 0.0, int(SR * 1.5)), 0.8, 0.3)
+    S["derrumbe"] = _norm(de, 0.75)
+    r = np.random.default_rng(8209)                              # la pala: rasca el suelo, carga y echa el mineral en la vagoneta de hierro
+    pa = np.zeros(int(SR * 1.1))
+    tv = _t(0.3)
+    _poner(pa, _filtro(r.standard_normal(len(tv)), 800, 6000) * np.sin(np.pi * tv / 0.3), 0.0, 0.5)
+    for _ in range(25):
+        _poner(pa, _filtro(r.standard_normal(int(SR * 0.025)), 300, 3500) * _decae(0.025, 0.007), r.uniform(0.55, 0.85), r.uniform(0.2, 0.5))
+    _poner(pa, (_seno(420, 0.3) + 0.4 * _seno(1130, 0.3)) * _decae(0.3, 0.07), 0.55, 0.4)
+    S["palada_mineral"] = _norm(pa, 0.6)
+    r = np.random.default_rng(8210)                              # el surco: la reja que abre la tierra, un rumor terroso continuo
+    d = 4.0
+    tt = _t(d)
+    su = _filtro(r.standard_normal(len(tt)), 120, 1400) * (0.75 + 0.25 * np.sin(PI2 * 1.3 * tt) * np.sin(PI2 * 0.37 * tt))
+    for _ in range(40):
+        _poner(su, _filtro(r.standard_normal(int(SR * 0.02)), 300, 2500) * _decae(0.02, 0.006), r.uniform(0, d - 0.05), r.uniform(0.2, 0.5))
+    S["surco_tierra"] = _norm(_bucle(su, 150), 0.5)
+    r = np.random.default_rng(8211)                              # la linde: piedras y rastrojo seco bajo la rueda, áspero y claro
+    li = np.zeros(int(SR * 0.6))
+    for _ in range(18):
+        _poner(li, _filtro(r.standard_normal(int(SR * 0.025)), 1200, 7000) * _decae(0.025, 0.006), r.uniform(0, 0.45), r.uniform(0.3, 0.8))
+    for _ in range(4):
+        _poner(li, (_seno(r.uniform(900, 1400), 0.06)) * _decae(0.06, 0.012), r.uniform(0, 0.4), 0.4)
+    S["linde_aviso"] = _norm(li, 0.6)
+    r = np.random.default_rng(8212)                              # varear: el varazo silbando en las ramas y las aceitunas que caen
+    vr = np.zeros(int(SR * 1.4))
+    tv = _t(0.12)
+    _poner(vr, _filtro(r.standard_normal(len(tv)), 1500, 6000) * np.sin(np.pi * tv / 0.12), 0.0, 0.6)
+    _poner(vr, _filtro(r.standard_normal(int(SR * 0.08)), 200, 3000) * _decae(0.08, 0.02), 0.12, 0.9)
+    _poner(vr, _filtro(r.standard_normal(int(SR * 0.5)), 2000, 8000) * _decae(0.5, 0.15), 0.12, 0.3)
+    for _ in range(30):
+        _poner(vr, _filtro(r.standard_normal(int(SR * 0.012)), 800, 4000) * _decae(0.012, 0.003), r.uniform(0.25, 1.2), r.uniform(0.15, 0.45))
+    S["varear"] = _norm(vr, 0.6)
+    r = np.random.default_rng(8213)                              # la aceituna en la manta: muchos frutos pequeños cayendo sobre tela
+    am = np.zeros(int(SR * 1.5))
+    for _ in range(90):
+        _poner(am, _filtro(r.standard_normal(int(SR * 0.015)), 150, 1500) * _decae(0.015, 0.004), r.uniform(0, 1.3), r.uniform(0.1, 0.4))
+    am += 0.08 * _filtro(r.standard_normal(len(am)), 300, 2000) * np.linspace(1, 0, len(am))
+    S["aceitunas_manta"] = _norm(am, 0.5)
+    r = np.random.default_rng(8214)                              # la tijera de vendimia: dos cortes secos y metálicos y el racimo que cae en el cubo
+    ti = np.zeros(int(SR * 0.9))
+    for t0 in (0.0, 0.18):
+        _poner(ti, (_seno(4200, 0.05) + 0.6 * _seno(6100, 0.05)) * _decae(0.05, 0.008, 0.0003), t0, 0.5)
+        _poner(ti, _filtro(r.standard_normal(int(SR * 0.03)), 2500, 9000) * _decae(0.03, 0.006, 0.0003), t0, 0.6)
+    _poner(ti, _filtro(r.standard_normal(int(SR * 0.15)), 100, 1200) * _decae(0.15, 0.04) + 0.4 * _seno(160, 0.15) * _decae(0.15, 0.05), 0.5, 0.8)
+    S["tijera_vendimia"] = _norm(ti, 0.55)
+    r = np.random.default_rng(8215)                              # el saco: el roce de la arpillera al cargarlo y un golpe sordo y pesado
+    sa = np.zeros(int(SR * 1.0))
+    tv = _t(0.35)
+    _poner(sa, _filtro(r.standard_normal(len(tv)), 600, 4000) * np.sin(np.pi * tv / 0.35), 0.0, 0.4)
+    _poner(sa, _filtro(r.standard_normal(int(SR * 0.3)), 40, 400) * _decae(0.3, 0.07) + 0.8 * _seno(70, 0.3) * _decae(0.3, 0.08), 0.4, 1.0)
+    S["saco_cargar"] = _norm(sa, 0.6)
+    r = np.random.default_rng(8216)                              # las hojas de la rama: un susurro de hojas de olivo que se mueven
+    ho = np.zeros(int(SR * 0.8))
+    tv = _t(0.7)
+    _poner(ho, _filtro(r.standard_normal(len(tv)), 2500, 9000) * np.sin(np.pi * tv / 0.7) * (0.6 + 0.4 * np.abs(_filtro(r.standard_normal(len(tv)), hi=25) * 8)), 0.0, 0.7)
+    S["hojas_rama"] = _norm(ho, 0.45)
+    r = np.random.default_rng(8217)                              # el riego: el agua que sale de la acequia y corre por los surcos
+    d = 2.5
+    tt = _t(d)
+    ri = _filtro(r.standard_normal(len(tt)), 400, 5000) * (0.7 + 0.3 * np.sin(PI2 * 2.3 * tt)) * np.minimum(1.0, tt / 0.4) * np.minimum(1.0, (d - tt) / 0.6)
+    for _ in range(25):
+        f = r.uniform(500, 1100)
+        _poner(ri, _barrido(f, f * 1.4, 0.04) * _decae(0.04, 0.012), r.uniform(0.2, 2.2), 0.15)
+    S["riego"] = _norm(ri, 0.5)
+    ft = _t(2.4)                                                 # la bocina del ferry: dos notas graves y largas, como un buque grande
+    fb = np.zeros(int(SR * 2.6))
+    for f, g in ((87.3, 1.0), (110.0, 0.7)):
+        x = sum((0.75 ** h) * _seno(f * (h + 1), 2.4) for h in range(10)) * np.minimum(1.0, ft / 0.15) * np.minimum(1.0, (2.4 - ft) / 0.3)
+        _poner(fb, x, 0.0, g)
+    S["ferry_bocina"] = _norm(_filtro(fb, hi=2500), 0.7)
+    r = np.random.default_rng(8219)                              # el motor del ferry: un diésel grande y lento, con la vibración del casco
+    d = 4.0
+    tt = _t(d)
+    fm = 0.6 * _filtro(_sierra(38, d), hi=300) * (0.7 + 0.3 * np.sin(PI2 * 6.3 * tt)) + 0.4 * _filtro(r.standard_normal(len(tt)), 40, 250) + 0.15 * _filtro(_seno(152, d), hi=500)
+    S["ferry_motor"] = _norm(_bucle(fm, 120), 0.5)
+    mf = np.zeros(int(SR * 1.6))                                 # la megafonía del ferry: tres notas que bajan, ding, dong, dang
+    for k, f in enumerate((784.0, 659.3, 523.3)):
+        _poner(mf, _nota(f, 0.9, 0.35, (1, 0.25, 0.08)), k * 0.33, 0.6)
+    S["megafonia_ferry"] = _norm(mf, 0.5)
+    r = np.random.default_rng(8221)                              # las olas contra el casco: golpes de agua lentos y el siseo de la espuma
+    d = 6.0
+    tt = _t(d)
+    ol = 0.25 * _filtro(r.standard_normal(len(tt)), 300, 3000)
+    for k in range(5):
+        dd = 1.0
+        tv = _t(dd)
+        _poner(ol, _filtro(r.standard_normal(len(tv)), 60, 900) * np.sin(np.pi * tv / dd) ** 2, 0.3 + k * 1.15, 1.0)
+        _poner(ol, _filtro(r.standard_normal(len(tv)), 2000, 7000) * np.sin(np.pi * tv / dd) ** 3, 0.6 + k * 1.15, 0.3)
+    S["olas_casco"] = _norm(_bucle(ol, 200), 0.45)
+    r = np.random.default_rng(8222)                              # el cabo: la estacha que vuela, cae y se tensa crujiendo
+    ca = np.zeros(int(SR * 1.3))
+    tv = _t(0.3)
+    _poner(ca, _filtro(r.standard_normal(len(tv)), 800, 5000) * np.sin(np.pi * tv / 0.3), 0.0, 0.4)
+    _poner(ca, _filtro(r.standard_normal(int(SR * 0.1)), 100, 1500) * _decae(0.1, 0.025), 0.32, 0.8)
+    tv = _t(0.5)
+    _poner(ca, _filtro(_barrido(180, 240, 0.5, "sierra") * (0.5 + 0.5 * np.sign(np.sin(PI2 * 30 * tv))), 300, 2500) * np.sin(np.pi * tv / 0.5), 0.6, 0.35)
+    S["cabo_amarre"] = _norm(ca, 0.55)
+    r = np.random.default_rng(8223)                              # la rampa del ferry: el chirrido de las bisagras y el golpe de hierro en el muelle
+    ra = np.zeros(int(SR * 2.2))
+    tv = _t(1.4)
+    _poner(ra, _filtro(_barrido(200, 150, 1.4, "sierra") * (0.6 + 0.4 * np.sin(PI2 * 11 * tv)), 400, 3000) * np.sin(np.pi * tv / 1.4), 0.0, 0.4)
+    _poner(ra, _filtro(r.standard_normal(int(SR * 0.4)), 50, 1500) * _decae(0.4, 0.1) + (_seno(140, 0.4) + 0.5 * _seno(390, 0.4)) * _decae(0.4, 0.12), 1.4, 1.0)
+    S["rampa_ferry"] = _norm(ra, 0.65)
+
+
 def _sonidos_acustica(S):
     """Las capas del sonido del mundo (1.7.8): cambio de marcha, suspensión, suelas, lluvia según dónde caiga,
     la música y la charla que salen por la puerta de un local y una risa. Con su propia semilla, para no cambiar
@@ -1830,7 +2005,7 @@ def _sonidos_acustica(S):
 
 # Sonidos que el juego reproduce en bucle: si los sustituyes, el final debe empalmar con el principio.
 PREFIJOS_BUCLE = ("amb_", "motor_", "lugar_", "loc_")
-BUCLES = {"amb_pabellon", "control_policia", "avion", "tren", "tranvia", "bajo_agua", "rodadura", "alarma", "sirena", "sirena_ambulancia", "fuego", "ganzua", "intermitente", "lluvia", "latido", "multitud", "helicoptero_policia", "guardacostas", "freno_tren", "paso_nivel", "caballos_galope", "viento_caida", "paracaidas_planeo", "propulsor", "lluvia_suelo", "lluvia_charco", "lluvia_cabina", "lluvia_chapa", "musica_local", "charla", "nave_iglesia", "procesion_banda"}
+BUCLES = {"amb_pabellon", "control_policia", "avion", "tren", "tranvia", "bajo_agua", "rodadura", "alarma", "sirena", "sirena_ambulancia", "fuego", "ganzua", "intermitente", "lluvia", "latido", "multitud", "helicoptero_policia", "guardacostas", "freno_tren", "paso_nivel", "caballos_galope", "viento_caida", "paracaidas_planeo", "propulsor", "lluvia_suelo", "lluvia_charco", "lluvia_cabina", "lluvia_chapa", "musica_local", "charla", "nave_iglesia", "procesion_banda", "galeria_mina", "perforadora", "alarma_grisu", "surco_tierra", "ferry_motor", "olas_casco"}
 
 
 def es_bucle(nombre):

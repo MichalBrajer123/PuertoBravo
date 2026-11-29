@@ -19,7 +19,7 @@ li { margin-bottom: .3em; }
 <h2>1. Dónde está cada cosa</h2>
 <ul>
 <li><code>data\sonidos</code>: todos los efectos de sonido, repartidos en subcarpetas.</li>
-<li><code>data\sonidos\por_defecto</code>: los sonidos de serie, un archivo por sonido. Son 395 archivos. Si falta alguno o lo borras, el juego lo vuelve a crear.</li>
+<li><code>data\sonidos\por_defecto</code>: los sonidos de serie, un archivo por sonido. Son 418 archivos. Si falta alguno o lo borras, el juego lo vuelve a crear.</li>
 <li><code>data\radio</code>: la música de las emisoras, un archivo por emisora.</li>
 <li><code>data\radio\mi_musica</code>: tu propia emisora. Copia aquí las canciones que quieras.</li>
 <li><code>data\musica</code>: la música de ambiente, con una carpeta por situación y varias piezas en cada una.</li>
@@ -55,7 +55,7 @@ li { margin-bottom: .3em; }
 <p>Cada grabación viene a un volumen distinto. Para que eso no estropee el equilibrio del juego, al cargar un sonido que has cambiado el juego lo lleva al mismo nivel que tenía el original: mide el tramo más fuerte de tu archivo, lo compara con el del sonido original y lo sube o lo baja lo que haga falta, sin dejar que sature. Así unos pasos no pueden quedar más fuertes que un disparo, ni una baliza inaudible. Se puede desactivar en Opciones, Sonido y música, Igualar el volumen de los sonidos cambiados.</p>
 <p>Si aun así un sonido concreto te parece fuerte o flojo, ve a Opciones, Sonido y música, Ajustar el volumen de cada sonido. Están todos, por los mismos grupos que la lista del final de este documento: Intro lo hace sonar y las flechas izquierda y derecha lo bajan o lo suben, del 30 al 200 por ciento. Buscar un sonido lo encuentra por una palabra de su nombre, sin tener que saber en qué grupo está. El menú dice cuántos sonidos tienes cambiados, en total y en cada grupo, y deja devolver a su volumen de serie uno solo, un grupo entero o todos. El ajuste se guarda con tus opciones y va por el nombre del archivo, así que no se pierde al actualizar el juego.</p>
 <h3>Escuchar cualquier sonido dentro del juego</h3>
-<p>En el menú principal y en el de pausa, Aprender los sonidos tiene los 395 sonidos del juego: primero el grupo Los más importantes, después Buscar un sonido y después todos, por los mismos grupos que la lista del final de este documento y en el mismo orden. Entra en un grupo y pulsa Intro sobre un sonido: el juego dice cómo se llama y qué significa, y lo hace sonar a él solo, con el pack que tengas puesto. Con Buscar un sonido escribes una palabra, por ejemplo sirena, y salen todos los que la tienen en el nombre o en la explicación, con tildes o sin ellas. Sirve para comprobar cómo ha quedado una grabación tuya sin tener que provocar el sonido jugando.</p>
+<p>En el menú principal y en el de pausa, Aprender los sonidos tiene los 418 sonidos del juego: primero el grupo Los más importantes, después Buscar un sonido y después todos, por los mismos grupos que la lista del final de este documento y en el mismo orden. Entra en un grupo y pulsa Intro sobre un sonido: el juego dice cómo se llama y qué significa, y lo hace sonar a él solo, con el pack que tengas puesto. Con Buscar un sonido escribes una palabra, por ejemplo sirena, y salen todos los que la tienen en el nombre o en la explicación, con tildes o sin ellas. Sirve para comprobar cómo ha quedado una grabación tuya sin tener que provocar el sonido jugando.</p>
 
 <h2>3. Packs de sonidos</h2>
 <p>Un pack es una carpeta con archivos que se llaman igual que los sonidos del juego. Los packs van dentro de <code>data\sonidos</code>, cada uno en su subcarpeta, al lado de <code>por_defecto</code>, y se eligen dentro del juego en Opciones, Sonido y música, Pack de sonidos, con las flechas izquierda y derecha. El cambio se oye al momento y no toca tus archivos de <code>data\sonidos\por_defecto</code>: para volver atrás, elige «por defecto».</p>
@@ -64,7 +64,7 @@ li { margin-bottom: .3em; }
 <li>El volumen de cada sonido del pack se iguala al del original, como se explica arriba.</li>
 <li>Los packs que vienen con el juego traen exactamente los mismos archivos que <code>por_defecto</code>, con los mismos nombres: ni uno más ni uno menos. Sus grabaciones son de dominio público (licencia CC0) y salen de kenney.nl, opengameart.org, freesound.org y bigsoundbank.com.</li>
 <li>Los tonos de los canales de rol (<code>chat_personaje</code>, <code>chat_fuera</code> y <code>chat_accion</code>) y el de la espera al servidor (<code>espera_servidor</code>) son en todos los packs los de serie, a propósito: son un código de tonos y conviene que suenen siempre igual.</li>
-<li>De serie vienen instalados los packs «Alternativo», con 395 sonidos, «Envolvente», con 395 sonidos, «Realista», con 395 sonidos, «Retro», con 395 sonidos. Cada uno trae todos los sonidos del juego: sustituyen por grabaciones de dominio público todo lo que no es orientación, y conservan el original en los sonidos de orientación: balizas, tonos, semáforos, radar, localizadores y sonidos de los lugares. El archivo <code>CREDITOS.txt</code> de cada pack dice de dónde sale cada sonido y cuáles son originales.</li>
+<li>De serie vienen instalados los packs «Alternativo», con 418 sonidos, «Envolvente», con 418 sonidos, «Realista», con 418 sonidos, «Retro», con 418 sonidos. Cada uno trae todos los sonidos del juego: sustituyen por grabaciones de dominio público todo lo que no es orientación, y conservan el original en los sonidos de orientación: balizas, tonos, semáforos, radar, localizadores y sonidos de los lugares. El archivo <code>CREDITOS.txt</code> de cada pack dice de dónde sale cada sonido y cuáles son originales.</li>
 </ul>
 <h3>Hacer tu propio pack</h3>
 <ol>
@@ -128,7 +128,7 @@ li { margin-bottom: .3em; }
 <p>El nombre del archivo es el que aparece al principio de cada línea, con la extensión <code>.flac</code> en los que trae el juego. Los tuyos pueden llevar cualquiera de las admitidas. Detrás va el nombre con el que el juego lo dice en voz alta y lo que significa oírlo.</p>
 <p>Los grupos son los mismos, con los mismos nombres y en el mismo orden, que en Aprender los sonidos y en Opciones, Sonido y música, Ajustar el volumen de cada sonido. Van por lo que se hace en el juego. Dentro de cada grupo, los sonidos están por orden alfabético del nombre que se dice. Cada grupo es un encabezado: salta de uno a otro con la tecla H, o busca una palabra con la búsqueda de tu navegador.</p>
 
-<p>Son 22 grupos:</p>
+<p>Son 23 grupos:</p>
 <ol>
 <li>Orientación y GPS: 19 sonidos.</li>
 <li>Sonidos de los lugares: 37 sonidos.</li>
@@ -149,6 +149,7 @@ li { margin-bottom: .3em; }
 <li>Jugar en línea y rol: 7 sonidos.</li>
 <li>Pesca, casino y juegos: 39 sonidos.</li>
 <li>Iglesias, misa, fiestas y bodas: 15 sonidos.</li>
+<li>La mina, el campo y el ferry: 23 sonidos.</li>
 <li>Ambientes y clima: 26 sonidos.</li>
 <li>Relaciones, solo con el contenido para adultos: 9 sonidos.</li>
 <li>Sustancias y trapicheo, solo con el contenido para adultos: 17 sonidos.</li>
@@ -571,6 +572,33 @@ li { margin-bottom: .3em; }
 <li><code>pasos_nave</code>: Pasos en la nave. Zapatos sobre losas de piedra, con su eco: alguien se pone en pie o va hacia el altar. Dura 3,00 segundos.</li>
 <li><code>puerta_iglesia</code>: Puerta de la iglesia. Entras o sales de una iglesia: la puerta de madera gruesa cruje en los goznes y se cierra con un golpe hondo. Dura 2,60 segundos.</li>
 <li><code>toque_difuntos</code>: Toque de difuntos. Una campana grave, sola y muy despacio: un funeral. Dura 7,50 segundos.</li>
+</ul>
+<h3>La mina, el campo y el ferry</h3>
+<p>23 sonidos. Los trabajos de la Mina La Esperanza, de la cooperativa de Villaseca y del ferry a las islas: lo que guía, lo que avisa de un peligro y lo que se oye al trabajar. La galería, la perforadora, el detector de grisú, el surco, el motor del ferry y las olas se repiten sin corte: el final debe empalmar con el principio.</p>
+<ul>
+<li><code>aceitunas_manta</code>: Aceituna en la manta. Muchos frutos pequeños cayendo sobre la tela: recoges la manta o vacías el cubo en el remolque. Dura 1,50 segundos.</li>
+<li><code>ferry_bocina</code>: Bocina del ferry. Dos notas graves y largas: el ferry zarpa, llega o avisa a un velero. Dura 2,60 segundos.</li>
+<li><code>cabo_amarre</code>: Cabo de amarre. Un cabo que vuela, cae y se tensa crujiendo: largas o tomas amarras. Dura 1,30 segundos.</li>
+<li><code>crujido_entibado</code>: Cruje el entibado. La madera que sujeta el techo se queja bajo el peso, por un lado. Apártate ya, con flecha abajo. Dura 2,00 segundos.</li>
+<li><code>derrumbe</code>: Derrumbe. Piedras que caen y un golpe grave: un derrumbe en la mina, o la pega que rompe la roca. Dura 2,60 segundos.</li>
+<li><code>alarma_grisu</code>: Detector de grisú. Un pitido agudo y rápido: hay grisú en el aire. Ni una chispa: retírate a la galería ventilada. Se reproduce en bucle. Dura 1,20 segundos.</li>
+<li><code>surco_tierra</code>: El surco. La tierra que se abre al arar o al cosechar: suena hacia donde está el surco. Llévalo delante con el volante. Se reproduce en bucle. Dura 3,85 segundos.</li>
+<li><code>galeria_mina</code>: Galería de la mina. Estás bajo tierra: el goteo, el aire de la ventilación y martillos muy lejos. Se reproduce en bucle. Dura 7,80 segundos.</li>
+<li><code>jaula_mina</code>: La jaula de la mina. Bajas o subes por el pozo de la mina: el cable que chirría, la reja, el traqueteo y el viento del pozo. Dura 4,00 segundos.</li>
+<li><code>megafonia_ferry</code>: Megafonía del ferry. Tres notas que bajan: un aviso por la megafonía del ferry. Dura 1,60 segundos.</li>
+<li><code>ferry_motor</code>: Motor del ferry. Un diésel grande y lento, con la vibración del casco: vas a bordo del ferry. Se reproduce en bucle. Dura 3,88 segundos.</li>
+<li><code>olas_casco</code>: Olas contra el casco. Golpes de agua lentos y el siseo de la espuma: el mar contra el ferry. Se reproduce en bucle. Dura 5,80 segundos.</li>
+<li><code>palada_mineral</code>: Palada de mineral. La pala rasca el suelo y echa el mineral en la vagoneta de hierro. Dura 1,10 segundos.</li>
+<li><code>perforadora</code>: Perforadora. El martillo perforador contra la roca: perforas un barreno. En los cruces de las galerías, el de los compañeros suena hacia donde está el tajo: síguelo. Se reproduce en bucle. Dura 1,92 segundos.</li>
+<li><code>pico_roca</code>: Pico en la roca. Un golpe de pico y las esquirlas que caen: saneas el techo del tajo, o escardas tu parcela. Dura 0,70 segundos.</li>
+<li><code>hojas_rama</code>: Rama con fruto. Un susurro de hojas: la rama con fruto que toca varear o cortar suena a tu izquierda, a tu derecha o delante. También al sembrar. Dura 0,80 segundos.</li>
+<li><code>rampa_ferry</code>: Rampa del ferry. Las bisagras que chirrían y el golpe de hierro: la rampa del ferry baja o sube. Dura 2,20 segundos.</li>
+<li><code>riego</code>: Riego. El agua sale de la acequia y corre por los surcos de tu parcela. Dura 2,50 segundos.</li>
+<li><code>linde_aviso</code>: Te sales del surco. Piedras y rastrojo bajo la rueda, por un lado: el tractor se está saliendo del surco por ese lado. Dura 0,60 segundos.</li>
+<li><code>tijera_vendimia</code>: Tijera de vendimia. Dos cortes secos y el racimo que cae en el cubo. Dura 0,90 segundos.</li>
+<li><code>saco_cargar</code>: Un saco. El roce de la arpillera y un golpe sordo y pesado: cargas un saco, o guardas tu cosecha. Dura 1,00 segundos.</li>
+<li><code>vagoneta</code>: Vagoneta. Ruedas de hierro por los raíles: empujas una vagoneta de mineral hasta el pozo. Dura 2,20 segundos.</li>
+<li><code>varear</code>: Varear. La vara silba entre las ramas y caen las aceitunas. Dura 1,40 segundos.</li>
 </ul>
 <h3>Ambientes y clima</h3>
 <p>26 sonidos. Bucles largos que suenan de fondo en cada barrio, con la lluvia y de noche, y sonidos sueltos que aparecen de vez en cuando alrededor.</p>

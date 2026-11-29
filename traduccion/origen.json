@@ -1971,6 +1971,9 @@
 ", del mod": [
 "editor/modelo.py"
 ],
+", dentro de {n} minutos": [
+"juego/menus_trabajos_mundo.py"
+],
 ", el banco te da el doble de interés": [
 "juego/honrado.py"
 ],
@@ -2074,11 +2077,20 @@
 ", junto al {v}": [
 "juego/mesa.py"
 ],
+", labrada": [
+"juego/trabajos_mundo.py"
+],
 ", le da curiosidad": [
 "juego/noches.py"
 ],
 ", le encanta": [
 "juego/noches.py"
+],
+", le faltan {n} días": [
+"juego/trabajos_mundo.py"
+],
+", listo para cosechar": [
+"juego/trabajos_mundo.py"
 ],
 ", lo llevas puesto": [
 "juego/vestuario.py",
@@ -2150,6 +2162,9 @@
 ],
 ", robado": [
 "juego/locales.py"
+],
+", sale ya": [
+"juego/menus_trabajos_mundo.py"
 ],
 ", saltada": [
 "juego/menus_juego.py"
@@ -2276,7 +2291,8 @@
 "juego/menus_honrado.py"
 ],
 ". Ahora no puedes: {motivo}": [
-"juego/menus_honrado.py"
+"juego/menus_honrado.py",
+"juego/menus_trabajos_mundo.py"
 ],
 ". Ahora no te la dan": [
 "juego/menus_honrado.py"
@@ -2392,6 +2408,9 @@
 ],
 ". Hay cambios sin guardar": [
 "editor/ventana.py"
+],
+". Hoy no: {m}": [
+"juego/menus_trabajos_mundo.py"
 ],
 ". Hoy, de unos {botin} euros, te quedarían {int}": [
 "juego/golpes.py"
@@ -2527,6 +2546,9 @@
 ". Te deja {renta} euros cada medianoche": [
 "juego/menus_juego.py"
 ],
+". Te falta la licencia": [
+"juego/menus_trabajos_mundo.py"
+],
 ". Te falta {falta}": [
 "juego/menus_honrado.py"
 ],
@@ -2614,7 +2636,8 @@
 ],
 "1 euro": [
 "juego/iglesias.py",
-"juego/ocio.py"
+"juego/ocio.py",
+"juego/trabajos_mundo.py"
 ],
 "1 kilo": [
 "juego/limpieza.py"
@@ -2890,6 +2913,9 @@
 ],
 "A la sartén": [
 "editor/esquema.py"
+],
+"A la vía.": [
+"juego/faenas.py"
 ],
 "A las afueras: una pista corta de tierra, una manga de viento y una caseta. Llegan y salen avionetas de línea, y se alquilan avionetas.": [
 "juego/mundo.py",
@@ -3345,6 +3371,10 @@
 "Abres el paracaídas: el siseo de la tela y el tirón seco cuando se llena.": [
 "juego/catalogo_sonidos.py"
 ],
+"Abres la acequia y riegas la parcela. La tierra bebe con ganas.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "Abres la exposición": [
 "editor/esquema_locales.py"
 ],
@@ -3417,6 +3447,9 @@
 ],
 "Abrir la página de descargas en el navegador": [
 "juego/menus_actualizar.py"
+],
+"Abrir los surcos para la siembra. El tractor va solo y tú lo llevas por el surco de oído.": [
+"data/datos/trabajos_mundo.json"
 ],
 "Abrir mi partida a mis amigos": [
 "juego/menus_online.py"
@@ -3498,6 +3531,10 @@
 "Acceso y administración": [
 "servidor/opciones.py"
 ],
+"Accidente grave. Los compañeros te sacan en camilla hasta la jaula y de allí al Hospital Minero. La mutua te paga la baja: {euros} euros.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "Acciones": [
 "juego/mando.py"
 ],
@@ -3518,6 +3555,9 @@
 ],
 "Aceite, frenos y ruedas. Si le toca y no la pasas, los frenos van perdiendo. Arregla también un pinchazo.": [
 "juego/menus_juego.py"
+],
+"Aceituna en la manta": [
+"juego/catalogo_sonidos.py"
 ],
 "Acelera bastante más y corre algo más. Se oye: al soltar el acelerador después de ir a fondo, sopla la válvula del turbo.": [
 "data/datos/vida.json"
@@ -3622,6 +3662,9 @@
 ],
 "Acierta": [
 "editor/esquema_golpes.py"
+],
+"Aciertos: {b}. Fallos: {m}.": [
+"juego/faenas.py"
 ],
 "Acompaña a Custodia a la Taberna El Lingote, en los muelles.": [
 "data/mods/bahia_del_ocaso.json"
@@ -3936,6 +3979,9 @@
 "Agentes que salen del control": [
 "editor/esquema_policia.py"
 ],
+"Agotado": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Agradecimientos: a quienes prueban el juego y avisan de los fallos. Los sonidos son mejorables y toda ayuda con ellos es bienvenida": [
 "juego/menus_juego.py"
 ],
@@ -3953,6 +3999,12 @@
 ],
 "Agua para El Abrevadero": [
 "data/mods/bahia_del_ocaso.json"
+],
+"Agua que pierde cada día en verano": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Agua que pierde la parcela cada día": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Agua turbia": [
 "data/mods/bahia_del_ocaso.json"
@@ -4074,6 +4126,9 @@
 "Ahora no hay nada en temporada: toda la caza está en veda.": [
 "juego/ocio.py"
 ],
+"Ahora no llegas: ya ha empezado.": [
+"juego/menus_trabajos_mundo.py"
+],
 "Ahora no se puede usar el nitro.": [
 "juego/tuneo.py"
 ],
@@ -4138,6 +4193,9 @@
 "Ahora, llévalas a {lugar}.": [
 "juego/imperio.py"
 ],
+"Ahora, {est}, no se siembra nada.": [
+"juego/menus_trabajos_mundo.py"
+],
 "Ahorras, pero se te irán enfriando.": [
 "juego/capo.py"
 ],
@@ -4156,6 +4214,9 @@
 ],
 "Ahí están: dos tipos pegándose delante de {nombre}. Bájate, acércate y da el alto con la H, o sepáralos como puedas.": [
 "juego/agente.py"
+],
+"Ahí no hay fruto: la rama suena a tu {lado}.": [
+"juego/faenas.py"
 ],
 "Ahí solo valen letras, espacios y guiones.": [
 "juego/menus_vida.py"
@@ -4306,6 +4367,9 @@
 "Al entrar, dejas a {perro} fuera. Ha perdido tu rastro.": [
 "juego/persecucion.py",
 "data/datos/vida.json"
+],
+"Al final la lanza un compañero. El ferry queda amarrado.": [
+"juego/faenas.py"
 ],
 "Al final se cansa y se va por otra calle.": [
 "data/datos/vida.json"
@@ -4669,6 +4733,10 @@
 "Alguien está vendiendo vino falso con la etiqueta de los Olmedo.": [
 "data/mods/valdeolmos.json"
 ],
+"Alguien grita en cubierta: «¡Delfines!». Un grupo salta junto a la proa durante un buen rato. Los niños aplauden.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "Alguien ha avisado a la Guardia de que hubo sobres de por medio. Quítatelos de encima.": [
 "data/datos/misiones_extra2.json"
 ],
@@ -4806,6 +4874,9 @@
 "Alondra": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"Alquila una parcela pequeña, siembra lo que toque en la estación, riégala, escárdala, cosecha y vende aquí tu cosecha.": [
+"juego/menus_trabajos_mundo.py"
+],
 "Alquilada a {get} desde el día {get2}, por unos {get3} euros al día. Llevas cobrados {get4} euros.": [
 "juego/alquiler.py"
 ],
@@ -4820,6 +4891,9 @@
 ],
 "Alquilar la casa: unos {renta_de} euros al día": [
 "juego/alquiler.py"
+],
+"Alquilar la parcela": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Alquilar tus casas": [
 "editor/esquema.py",
@@ -4852,6 +4926,12 @@
 "Alquilar una lancha: {precio} euros": [
 "juego/menus_lugares.py"
 ],
+"Alquilar una parcela {d} días: {e}": [
+"juego/menus_trabajos_mundo.py"
+],
+"Alquilar una parcela: no se puede en un servidor": [
+"juego/menus_trabajos_mundo.py"
+],
 "Alquilar una plaza: {precio} euros al día": [
 "juego/vuelo_pantalla.py"
 ],
@@ -4860,6 +4940,12 @@
 ],
 "Alquilas una escopeta con {n} cartuchos.": [
 "juego/ocio.py"
+],
+"Alquiler de la parcela de una cooperativa que no dice el suyo": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Alquiler de su parcela": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Alquileres: {euros} euros de {n}.": [
 "juego/alquiler.py",
@@ -4941,6 +5027,12 @@
 ],
 "Amarillo, con capucha. Ni una gota.": [
 "data/datos/vida.json"
+],
+"Amarrando: Espacio cuando el bolardo suene delante.": [
+"juego/faenas.py"
+],
+"Amarras fuera y rampa arriba: el ferry sale del puerto.": [
+"juego/faenas.py"
 ],
 "Ambiente de barrio tranquilo": [
 "juego/catalogo_sonidos.py"
@@ -5234,6 +5326,10 @@
 ],
 "Antes de atracar un banco, un local o un proveedor puedes repartir papeles entre los tuyos: conductor, vigilante, escolta, el de la caja y tirador.": [
 "juego/sistemas.py"
+],
+"Antes de cargar hay que sanear: con el pico, bajas las piedras sueltas del techo. Espacio para picar.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
 ],
 "Antes de decidir, habláis de lo que os apetece, de vuestros límites y de protección.": [
 "juego/escenas_privadas.py"
@@ -5801,6 +5897,9 @@
 ],
 "Aquí, dando una vuelta. Hay que estirar las piernas.": [
 "juego/respuestas_datos2.py"
+],
+"Arar con el tractor": [
+"data/datos/trabajos_mundo.json"
 ],
 "Archivo de la llave del certificado": [
 "servidor/opciones.py"
@@ -7036,6 +7135,9 @@
 "Bajan {b} y suben {s}.": [
 "juego/ferrocarril.py"
 ],
+"Bajando en la jaula a la planta {n}.": [
+"juego/faenas.py"
+],
 "Bajar": [
 "editor/formulario.py"
 ],
@@ -7051,6 +7153,9 @@
 "Bajar el ritmo sin decir nada": [
 "juego/laboratorio.py"
 ],
+"Bajar en el turno {nombre}, que entra a las {hora}": [
+"juego/menus_trabajos_mundo.py"
+],
 "Bajar la música": [
 "juego/mando.py"
 ],
@@ -7065,6 +7170,9 @@
 ],
 "Bajas a la vía y caminas hasta {nombre}.": [
 "juego/ferrocarril.py"
+],
+"Bajas a tierra en {d}. Son las {hora}.": [
+"juego/faenas.py"
 ],
 "Bajas a {int} metros. Tan bajo no vuela el piloto automático: pilotas tú.": [
 "juego/vuelo_pantalla.py"
@@ -7086,6 +7194,9 @@
 ],
 "Bajas las manos.": [
 "juego/calle.py"
+],
+"Bajas o subes por el pozo de la mina: el cable que chirría, la reja, el traqueteo y el viento del pozo.": [
+"juego/catalogo_sonidos.py"
 ],
 "Bajo de los Meros": [
 "data/datos/mapas/mar.json"
@@ -7133,6 +7244,9 @@
 ],
 "Balas por cargador": [
 "editor/esquema.py"
+],
+"Baldea la cubierta: Espacio, {n} veces más.": [
+"juego/faenas.py"
 ],
 "Baldomero entra en el casino por la puerta de servicio. Por la rendija le ves vaciar tres sobres en la mesa de un hombre que apunta en una libreta.": [
 "data/datos/misiones_honrada.json"
@@ -7340,6 +7454,13 @@
 ],
 "Barrenero furtivo": [
 "data/mods/penas_altas.json"
+],
+"Barreno hecho: llevas {n} de {total}.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
+"Barrenos que hay que perforar": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Barrio": [
 "editor/esquema.py"
@@ -7613,8 +7734,15 @@
 "Bien... no hablamos mucho.": [
 "juego/respuestas_datos1.py"
 ],
+"Bien: a la primera.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "Bien: el barco gira como tú quieres. Sigue navegando, te faltan unos {int} metros.": [
 "juego/misiones.py"
+],
+"Bien: {b}. Fallos: {m}.": [
+"juego/faenas.py"
 ],
 "Bienvenid[o|a] a la asociación. Las reuniones son los jueves. Y si alguien viene a pedirte dinero que no sea Hacienda, me lo cuentas.": [
 "data/datos/misiones_honrada.json"
@@ -7692,6 +7820,9 @@
 ],
 "Billete de tren: parte fija": [
 "data/datos/vida.json"
+],
+"Billete del {barco} {salida}: {e}": [
+"juego/menus_trabajos_mundo.py"
 ],
 "Billetes con los que pagan los clientes": [
 "editor/esquema_locales.py"
@@ -7823,6 +7954,9 @@
 "data/datos/vida.json"
 ],
 "Bocina de camión": [
+"juego/catalogo_sonidos.py"
+],
+"Bocina del ferry": [
 "juego/catalogo_sonidos.py"
 ],
 "Boda: el abrazo": [
@@ -8343,7 +8477,8 @@
 "juego/extras2.py"
 ],
 "Bájate antes del vehículo.": [
-"juego/ferrocarril.py"
+"juego/ferrocarril.py",
+"juego/trabajos_mundo.py"
 ],
 "Bájate del vehículo con F y pulsa Intro para elegir barco.": [
 "juego/partida.py"
@@ -8353,6 +8488,9 @@
 ],
 "Bájate del vehículo.": [
 "juego/vuelo.py"
+],
+"Bájate del vehículo: el ferry de las islas solo lleva pasaje.": [
+"juego/menus_trabajos_mundo.py"
 ],
 "Búscate la vida.": [
 "juego/respuestas_datos2.py"
@@ -8413,6 +8551,9 @@
 ],
 "Cabina de {que}. El vehículo va solo por la vía: tú llevas el manipulador. {arr} da un punto más de tracción, o quita freno; {aba} quita tracción y, pasado el neutro, frena más. {esp} es el freno de emergencia; parado, otra pulsación lo quita. {h} toca la bocina, o la campana del tranvía: tócala antes de cada paso a nivel y si hay algo en la vía. {p} abre y cierra las puertas, con el vehículo parado en el andén. {a} da el aviso de la próxima parada por megafonía. {intro} dice la velocidad, el límite, el manipulador, la próxima parada y cómo vas de horario; {w}, solo la velocidad y el límite; {tab}, lo que viene por delante; {t}, la hora y el horario. {ini} llama al puesto de mando: para pedir paso ante una señal averiada, avisar de un viajero que se encuentra mal o repetir el último aviso. {esc} abre el menú de la cabina, para bajarte. El juego te avisa de las señales, los límites, las curvas, los pasos a nivel y el andén. Hay que parar con la cabeza del tren en la marca del andén: si te pasas o te quedas corto, los viajeros se quejan. Con las puertas abiertas no hay tracción. Pasar una señal en rojo, o ir muy por encima del límite, hace frenar al sistema de seguridad. Al terminar se cobra la paga, con extras por llegar a la hora y por una marcha suave, y descuentos por las quejas y las faltas.": [
 "juego/ferrocarril.py"
+],
+"Cabo de amarre": [
+"juego/catalogo_sonidos.py"
 ],
 "Cabos, anzuelos, bocadillos y botiquines para la gente de mar.": [
 "data/datos/ciudad.json"
@@ -8682,6 +8823,9 @@
 "Cada travesía tiene el suyo, de una dirección distinta.": [
 "editor/esquema_vuelo.py"
 ],
+"Cada turno de aquí cuenta para tu contrato fijo. Se mira y se deja en el móvil, en Vida, reputación y consecuencias, Tu trabajo.": [
+"juego/menus_trabajos_mundo.py"
+],
 "Cada título lleva varias sesiones, una al día. Al completarlas, es tuyo para siempre": [
 "juego/menus_honrado.py"
 ],
@@ -8772,6 +8916,9 @@
 ],
 "Cada viernes me faltan cajas del almacén. No son caras, pero son de las que se venden con receta.": [
 "data/datos/misiones_extra3.json"
+],
+"Cada voz dice su tecla. F1, las teclas.": [
+"juego/faenas.py"
 ],
 "Cada vuelo se hace una vez al día. Mañana habrá otros encargos.": [
 "juego/vuelo_pantalla.py"
@@ -9529,6 +9676,27 @@
 "Cansad{o}, pero content{o}.": [
 "juego/respuestas_datos1.py"
 ],
+"Cansancio de cada golpe, palada o empujón": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Cansancio de cada paso por las galerías": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Cansancio de cada saco": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Cansancio desde el que estás agotado": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Cansancio desde el que un saco da un tirón en la espalda": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Cansancio que quita descansar con la R": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Cansancio: {n} de 100.": [
+"juego/faenas.py"
+],
 "Canta boleros a medianoche y rock cuando nadie mira. Tímida fuera del escenario, y en él no hay quien le quite los ojos de encima.": [
 "data/mods/noches_de_neon.json"
 ],
@@ -9673,6 +9841,9 @@
 "Cargador de {int} balas": [
 "juego/combate.py"
 ],
+"Cargando la vagoneta {v}: {n} de {total} paladas. Intro.": [
+"juego/faenas.py"
+],
 "Cargando sonidos...": [
 "juego/app.py"
 ],
@@ -9680,6 +9851,15 @@
 "juego/menus_juego.py",
 "juego/menus_juego.py",
 "juego/menus_juego.py"
+],
+"Cargar sacos": [
+"juego/faenas.py"
+],
+"Cargar sacos en el almacén": [
+"data/datos/trabajos_mundo.json"
+],
+"Cargar sacos en el remolque": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Cargas de nitro que da cada nivel": [
 "editor/esquema_vehiculos.py"
@@ -10936,6 +11116,9 @@
 "Ciudad": [
 "editor/esquema.py"
 ],
+"Ciudad de Poniente": [
+"data/datos/trabajos_mundo.json"
+],
 "Ciudad del tranvía": [
 "editor/esquema_tren.py"
 ],
@@ -11158,6 +11341,10 @@
 ],
 "Cobras bien, y en Peñas Altas nadie sabrá nunca lo que había.": [
 "data/mods/penas_altas.json"
+],
+"Cobras el turno: {euros} euros. {detalle}": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
 ],
 "Cobras lo que ofrecen y durante siete días nadie ataca tus barrios. Esa banda te respeta algo más.": [
 "juego/sistemas.py"
@@ -11398,6 +11585,10 @@
 "Coge la mercancía de los armarios de tus casas. Sin mercancía guardada, no hay nada que vender.": [
 "juego/golpes.py"
 ],
+"Coge la pala: Intro para cargar el mineral en la vagoneta.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "Coge lo que necesites. Hoy no se ahorra.": [
 "data/mods/bahia_del_ocaso.json"
 ],
@@ -11558,6 +11749,9 @@
 "Comer juntos": [
 "juego/convivencia.py"
 ],
+"Comer un bocadillo: {e}": [
+"juego/menus_trabajos_mundo.py"
+],
 "Comer, beber, cocinar en casa y que llamen a la puerta.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -11696,6 +11890,9 @@
 "Como lo dirá el juego.": [
 "editor/esquema.py"
 ],
+"Como los de la oficina de empleo: un jefe, unos turnos cada periodo, una evaluación y una nómina, además de lo que cobras por cada turno. Con buenas evaluaciones, asciendes.": [
+"juego/menus_trabajos_mundo.py"
+],
 "Como los demás delitos: con 1 o más cae el primer nivel de búsqueda. Con cero, no hay delito.": [
 "editor/esquema.py"
 ],
@@ -11785,6 +11982,9 @@
 ],
 "Compartís unas palomitas y os reís en el mismo sitio.": [
 "data/datos/adultos.json"
+],
+"Compañía Minera de Monteferro": [
+"data/datos/vida.json"
 ],
 "Compinche": [
 "juego/recompensas.py"
@@ -12281,6 +12481,10 @@
 "Con el identificador de un tipo que ya tiene escenas, las de tu mod las sustituyen.": [
 "editor/esquema.py"
 ],
+"Con el mal tiempo la mar se pica: el ferry cabecea y más de uno busca una bolsa.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "Con el mando: cruceta arriba y abajo recorren las letras, cruceta derecha escribe la letra elegida y cruceta izquierda borra la última. {n} pone un espacio. {n2} cambia entre minúsculas, mayúsculas, números y signos. ": [
 "juego/menus.py"
 ],
@@ -12315,14 +12519,23 @@
 "Con el nombre a cien da ese tanto más; con el nombre a cero, ese tanto menos.": [
 "editor/esquema_honrado.py"
 ],
+"Con el piquete": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Con el plan como está. Hace falta que al menos uno de los tuyos tenga papel.": [
 "juego/golpes.py"
 ],
 "Con el reclamo, se acerca y se oye más a menudo.": [
 "editor/esquema_ocio.py"
 ],
+"Con el saco al hombro: flecha arriba hacia el remolque, faltan {n} pasos.": [
+"juego/faenas.py"
+],
 "Con el susto, {animal} sale corriendo de la vía.": [
 "data/datos/ferrocarril.json"
+],
+"Con el tractor: arar o cosechar siguiendo el surco": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Con el tren casi parado, {animal} se quita de en medio.": [
 "data/datos/ferrocarril.json"
@@ -12348,6 +12561,9 @@
 "Con ella puedes hacer vuelos comerciales de pasaje y de carga desde los helipuertos, los aeropuertos y los aeródromos.": [
 "data/datos/vida.json"
 ],
+"Con ella puedes llevar el ferry a las islas de patrón, desde la terminal del ferry o el muelle de la isla, y ascender a patrón y a capitán en la Naviera del Poniente.": [
+"data/datos/vida.json"
+],
 "Con ella puedes trabajar de maquinista de tren y de mercancías y de conductor de tranvía, y sacar trenes y tranvías vacíos del depósito y de las cocheras.": [
 "data/datos/vida.json"
 ],
@@ -12362,6 +12578,10 @@
 ],
 "Con esta humedad no se seca ni la ropa.": [
 "juego/respuestas_datos1.py"
+],
+"Con esta lluvia el campo está hecho barro: hoy esa faena no se puede.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
 ],
 "Con esta lluvia no hay quien salga.": [
 "juego/charla.py"
@@ -12525,6 +12745,9 @@
 "Con la policía buscándote no te dejan ni acercarte a la cabina.": [
 "juego/ferrocarril.py"
 ],
+"Con la policía buscándote no te dejan ni acercarte.": [
+"juego/trabajos_mundo.py"
+],
 "Con la policía buscándote, aquí no te dan trabajo. Vuelve cuando te hayan perdido.": [
 "juego/recompensas.py",
 "data/datos/vida.json"
@@ -12602,6 +12825,9 @@
 ],
 "Con la tecla J recoges heridos y los llevas al hospital contrarreloj.": [
 "data/datos/vehiculos.json"
+],
+"Con la vara larga, rama a rama, y las mantas debajo. La aceituna mojada se pudre: con lluvia no se varea.": [
+"data/datos/trabajos_mundo.json"
 ],
 "Con la vida realista, aquí se bebe gratis: en su menú sale Beber agua de la fuente. Sirve para parques, plazas, paseos o cualquier lugar.": [
 "editor/esquema.py"
@@ -12865,6 +13091,12 @@
 "Con si, quien firma un contrato fijo en la oficina de empleo cobra su nómina al acabar cada periodo. La paga el servidor: él cuenta los turnos y pone la cifra, que sale de los datos del juego y no gasta la ganancia por hora. Con no, en este servidor no hay contratos fijos. Hace falta que el mundo del servidor sea el de la versión 1.7.1 o posterior.": [
 "servidor/opciones.py"
 ],
+"Con su artículo, si lo lleva: Ramiro, el capataz.": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Con su artículo.": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Con su artículo: el hermano Teodoro.": [
 "editor/esquema_iglesias.py"
 ],
@@ -12976,6 +13208,9 @@
 "Con sí, es un hipódromo; con no, una casa de apuestas donde se oyen por la radio.": [
 "editor/esquema_ocio.py"
 ],
+"Con sí, hay que vaciar el cubo en el remolque cuando se llena; con no, se recogen las mantas en cada árbol.": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Con sí, las escenas de las misiones suenan con una voz distinta para cada personaje, en lugar de leerlas tu lector de pantalla, y el texto sigue saliendo en braille. Te llaman por el nombre del personaje con el que juegas y te hablan en masculino o en femenino, según hayas elegido. La frase que no tenga voz la dice tu lector. Con no, todo lo dice tu lector de pantalla o, si no usas lector, la voz de Windows.": [
 "juego/menus_juego.py"
 ],
@@ -13025,6 +13260,9 @@
 "juego/menus_juego.py"
 ],
 "Con sí, que es lo de serie, lo que sacas con la caña y no es un pez, como una bota vieja o un neumático, va a una bolsa de basura que se deja en un contenedor del puerto o de la lonja: la cooperativa paga un poco o, si no cobras, sube tu prestigio. En el puerto, en la lonja, en los muelles y en los puntos de pesca hay trabajo de limpieza, pagado o de voluntario. Cada zona de agua tiene lo limpia que está: cuanto más limpia, menos basura y más peces buenos; si nadie limpia, empeora un poco cada día. La radio lo cuenta. Con no, todo es como antes: la basura no vale nada y desaparece. En un servidor en línea la basura y la limpieza no se pagan: se hacen de voluntario.": [
+"juego/menus_juego.py"
+],
+"Con sí, que es lo de serie, se trabaja donde el mundo ya lo cuenta. En la Mina La Esperanza de Monteferro, turnos de mañana, tarde y noche: la jaula, las galerías de oído, los barrenos, la pega, el pico y las vagonetas, con el entibado que cruje, el grisú, el cansancio y los accidentes; es el trabajo mejor pagado, y mejora cuando la mina pasa a la cooperativa de los mineros. En la cooperativa de Villaseca, los jornales del tío Anselmo según la estación y el tiempo (arar y cosechar con el tractor, varear la aceituna, vendimiar y cargar sacos) y una parcela alquilada para sembrar, cuidar y vender tu cosecha. Y el ferry a Isla Tortuga: billete y travesía de pasajero, de marinero o, con la licencia, de patrón. Cada sitio tiene su contrato fijo. Con no, la mina, la cooperativa y la terminal del ferry son lo que eran. En un servidor en línea solo se viaja en el ferry de pasajero.": [
 "juego/menus_juego.py"
 ],
 "Con sí, que es lo de serie, si llevas un escáner de frecuencias, que se compra en algunas tiendas y bazares, o vas en un coche de la policía robado, cuando te buscan oyes la radio de la policía: un chasquido de la emisora y el lector dice lo que hablan. Describen tu vehículo y su color o tu ropa, hacia dónde vas y por qué calle, y avisan de los controles, los pinchos, los refuerzos y de cuando te pierden. Sirve para saber dónde te buscan. Funciona también en un servidor en línea, salvo lo que lleva allí el servidor.": [
@@ -13197,6 +13435,9 @@
 ],
 "Con {n}. Vacío con Preguntar: entonces dice lo que quiere.": [
 "editor/esquema.py"
+],
+"Con {t}.": [
+"juego/faenas.py"
 ],
 "Con él aguantas bajo el agua unos {s} segundos, buceas deprisa y su sonar te lleva a los pecios del fondo del mar, que guardan objetos de valor. Para bucear, bájate del barco en el mar y pulsa X.": [
 "juego/pecios.py"
@@ -13729,6 +13970,15 @@
 "Contrato cumplido. Vuelve a {nombre} a cobrar.": [
 "juego/extras2.py"
 ],
+"Contrato fijo de la mina": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Contrato fijo de la naviera": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Contrato fijo del campo": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Contrato: {quien}": [
 "juego/extras2.py"
 ],
@@ -13809,6 +14059,16 @@
 ],
 "Cooperativa agrícola": [
 "data/datos/mapas/villaseca.json"
+],
+"Cooperativa agrícola de Villaseca": [
+"data/datos/trabajos_mundo.json",
+"data/datos/vida.json"
+],
+"Cooperativa del campo": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Cooperativas del campo": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Copa de helado con nata": [
 "data/datos/vida.json"
@@ -13915,6 +14175,9 @@
 "Correr.": [
 "juego/partida.py"
 ],
+"Corres al refugio y te agachas tras el muro.": [
+"juego/faenas.py"
+],
 "Corres como nadie y casi no notas los golpes. El bajón te quita salud y ánimo, y es lo que más engancha.": [
 "data/datos/adultos.json"
 ],
@@ -13970,6 +14233,9 @@
 "Cosas que caben en un pedido": [
 "editor/esquema.py"
 ],
+"Cosas que pasan en la travesía": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Cosas que pide un cliente, como mucho": [
 "editor/esquema_locales.py"
 ],
@@ -13978,6 +14244,17 @@
 ],
 "Cosecha urgente": [
 "data/datos/misiones_extra.json"
+],
+"Cosechar": [
+"juego/menus_trabajos_mundo.py",
+"editor/esquema_trabajos_mundo.py"
+],
+"Cosechar el trigo y el girasol": [
+"data/datos/trabajos_mundo.json"
+],
+"Cosechas tu {cultivo}: {kg} kilos, guardados en el almacén de la cooperativa.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
 ],
 "Costa Dorada": [
 "data/mods/costa_dorada.json",
@@ -14094,11 +14371,27 @@
 "Cruce: calle": [
 "editor/esquema_vehiculos.py"
 ],
+"Cruces de galerías hasta el tajo, como poco": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Cruje el entibado": [
+"juego/catalogo_sonidos.py"
+],
+"Cruzar el piquete como esquirol": [
+"juego/menus_trabajos_mundo.py"
+],
 "Cruzas el paso a nivel de {nombre} sin tocar la bocina.": [
 "juego/ferrocarril.py"
 ],
 "Cruzas el paso a nivel de {nombre} sin tocar la bocina. El puesto de mando lo anota.": [
 "data/datos/ferrocarril.json"
+],
+"Cruzas el piquete": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Cruzas el piquete escoltado por los guardias de la compañía. Te llaman esquirol a la cara y alguien te escupe. La compañía paga bien a quien rompe la huelga.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
 ],
 "Crédito concedido: {importe} euros, ingresados en tu cuenta. Lo devuelves en {n} cuotas de {cuota} euros, una cada {entero} días. Se cobran solas, con aviso dos días antes.": [
 "juego/honrado.py"
@@ -14189,6 +14482,9 @@
 ],
 "Cuando hay rebajas, la gente se vuelve loca.": [
 "juego/respuestas_datos1.py"
+],
+"Cuando la mina pasa a los mineros.": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Cuando le das el dinero": [
 "editor/esquema.py"
@@ -14350,6 +14646,13 @@
 "Cuatrocientos euros cada medianoche, para siempre, y Los Lagartos pasan a trabajar para ti. Pierdes fama y a Remedios.": [
 "data/datos/misiones_extra2.json"
 ],
+"Cubierta limpia.": [
+"juego/faenas.py"
+],
+"Cubo vaciado en el remolque.": [
+"juego/faenas.py",
+"juego/faenas.py"
+],
 "Cucurucho de pescado frito": [
 "data/datos/vida.json"
 ],
@@ -14442,7 +14745,16 @@
 "Cuidar a los mayores": [
 "data/datos/iglesias.json"
 ],
+"Cultivo de la parcela": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Cultivos de la parcela": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Cumple cinco contratos del tablón.": [
+"juego/extras2.py"
+],
+"Cumple un turno entero en la mina, un jornal en el campo, vende una cosecha de tu parcela y haz una travesía de marinero o de patrón.": [
 "juego/extras2.py"
 ],
 "Cumplido eso: de cada cien días, en cuántos llega": [
@@ -14730,6 +15042,9 @@
 "Cuánto se mueve la mira con cada pulsación": [
 "editor/esquema_ocio.py"
 ],
+"Cuánto sube, por ciento": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Cuánto tiene que haber subido para contarse": [
 "editor/esquema_iglesias.py"
 ],
@@ -14898,6 +15213,12 @@
 "Cómo es el sitio": [
 "editor/esquema_vehiculos.py"
 ],
+"Cómo es el trabajo en el ferry": [
+"juego/menus_trabajos_mundo.py"
+],
+"Cómo es el trabajo en la mina": [
+"juego/menus_trabajos_mundo.py"
+],
 "Cómo es este sitio. Intro lo vuelve a leer.": [
 "juego/acrobacias.py",
 "juego/menus_juego.py",
@@ -14923,6 +15244,9 @@
 ],
 "Cómo está el vehículo en el que vas: su estado, sus mejoras, el combustible y las averías.": [
 "juego/mando.py"
+],
+"Cómo está tu parcela. Intro lo vuelve a leer.": [
+"juego/menus_trabajos_mundo.py"
 ],
 "Cómo está y qué necesita {perro}": [
 "juego/menus_extra.py"
@@ -15054,6 +15378,9 @@
 "editor/esquema.py",
 "editor/esquema_ocio.py"
 ],
+"Cómo se juega": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Cómo se juega con amigos. No hace falta ningún servidor: tu propio juego hace de servidor.": [
 "data/datos/misiones.json"
 ],
@@ -15068,6 +15395,9 @@
 ],
 "Cómo se llama a los rivales de las carreras de las misiones": [
 "editor/esquema.py"
+],
+"Cómo se llama cada planta, con su artículo": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Cómo se llama el furgón blindado": [
 "editor/esquema_policia.py"
@@ -15507,6 +15837,9 @@
 "De 1, leve, a 3, muy grave.": [
 "editor/esquema_iglesias.py"
 ],
+"De 100. La lluvia la sube.": [
+"editor/esquema_trabajos_mundo.py"
+],
 "De Belmonte se cuentan mil cosas. Que si tiene una caja fuerte del tamaño de una habitación, que si no duerme nunca... Yo lo vi una vez de lejos. Es más bajito de lo que parece.": [
 "juego/respuestas_datos1.py"
 ],
@@ -15772,6 +16105,9 @@
 "De madrugada, los estudiantes con coche se retan aquí.": [
 "data/datos/mapas/san_lucero.json"
 ],
+"De marinero, el contramaestre da voces y cada una se cumple con su tecla: larga a proa con flecha arriba, a popa con flecha abajo, los cabos de babor y estribor con las flechas izquierda y derecha, subir la rampa con Intro y trincar los coches con Espacio. En la travesía hay pasajeros mareados, hombre al agua y cubierta que baldear. Al llegar se lanza la estacha con Espacio cuando el bolardo suena delante. De patrón, con la licencia de patrón de pasaje que se saca en una academia: el telégrafo con flecha arriba y abajo, el timón con izquierda y derecha, la bocina con la H y la megafonía con la A, siguiendo la baliza del puerto de destino y sin salirse del canal balizado.": [
+"juego/menus_trabajos_mundo.py"
+],
 "De menos cien a cien. Con treinta o más, esa banda te deja en paz; con menos treinta o menos, va a por ti.": [
 "editor/esquema.py"
 ],
@@ -15849,6 +16185,9 @@
 "juego/menus_charla.py",
 "juego/menus_charla.py"
 ],
+"De pasajero: la travesía dura unos {n} minutos, con la megafonía, el mar y la cafetería. Intro adelanta, Escape llega ya.": [
+"juego/menus_trabajos_mundo.py"
+],
 "De paseo. A estas horas se está bien en {barrio}.": [
 "juego/respuestas_datos2.py"
 ],
@@ -15858,8 +16197,14 @@
 "De por ahí.": [
 "juego/respuestas_datos1.py"
 ],
+"De quién es después de la misión de la cooperativa": [
+"editor/esquema_trabajos_mundo.py"
+],
 "De quién es el récord": [
 "editor/esquema_ocio.py"
+],
+"De quién es, con su artículo": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "De quién son": [
 "editor/esquema.py"
@@ -15886,6 +16231,9 @@
 ],
 "De servicio como policía, o a quien buscas por una recompensa: das el alto a quien tengas cerca. A quien se rinde se le esposa con el botón de interactuar, a su lado.": [
 "juego/mando.py"
+],
+"De sol a sol": [
+"juego/extras2.py"
 ],
 "De taller: lleno de bolsillos y un poco de grasa.": [
 "data/datos/vida.json"
@@ -16191,8 +16539,17 @@
 "Dejar el grupo": [
 "juego/menus_enlinea.py"
 ],
+"Dejar el puente al segundo oficial: no cobras": [
+"juego/faenas.py"
+],
 "Dejar el servicio y bajarte aquí: no cobras": [
 "juego/ferrocarril.py"
+],
+"Dejar el turno y subir: cobras solo las vagonetas, sin pluses": [
+"juego/faenas.py"
+],
+"Dejar el turno: no cobras esta travesía": [
+"juego/faenas.py"
 ],
 "Dejar este vuelo": [
 "juego/vuelo_pantalla.py"
@@ -16208,6 +16565,15 @@
 ],
 "Dejar la cesta y salir": [
 "juego/compra.py"
+],
+"Dejar la faena: cobras los kilos que llevas": [
+"juego/faenas.py"
+],
+"Dejar la faena: cobras los sacos cargados": [
+"juego/faenas.py"
+],
+"Dejar la faena: cobras los surcos hechos": [
+"juego/faenas.py"
 ],
 "Dejar la limpieza": [
 "juego/limpieza.py"
@@ -16274,6 +16640,9 @@
 "juego/pactos.py",
 "juego/reconquista.py"
 ],
+"Dejarlo aquí": [
+"juego/faenas.py"
+],
 "Dejarlo en un aviso": [
 "juego/agente.py"
 ],
@@ -16322,11 +16691,20 @@
 "juego/recompensas.py",
 "data/datos/vida.json"
 ],
+"Dejas el puente al segundo oficial, que lleva el ferry a puerto. No cobras la travesía.": [
+"juego/faenas.py"
+],
 "Dejas el servicio a medias: no cobras.": [
 "juego/ferrocarril.py"
 ],
 "Dejas el trabajo para empezar la misión.": [
 "juego/misiones.py"
+],
+"Dejas el turno a medias y subes en la jaula. Cobras {e} por {v} vagonetas, sin pluses. Son las {hora}.": [
+"juego/faenas.py"
+],
+"Dejas el turno a medias: la naviera no te paga esta travesía.": [
+"juego/faenas.py"
 ],
 "Dejas el vehículo de trabajo: se acaba el servicio.": [
 "juego/conduccion.py"
@@ -16359,6 +16737,9 @@
 ],
 "Dejas la máquina.": [
 "juego/pantallas.py"
+],
+"Dejas la parcela a medio labrar.": [
+"juego/menus_trabajos_mundo.py"
 ],
 "Dejas la pelea para empezar la misión.": [
 "juego/misiones.py"
@@ -16568,6 +16949,9 @@
 "Derrotas con las que una banda queda desmantelada": [
 "editor/esquema.py"
 ],
+"Derrumbe": [
+"juego/catalogo_sonidos.py"
+],
 "Desaladora Aguas del Ocaso": [
 "data/mods/bahia_del_ocaso.json"
 ],
@@ -16576,6 +16960,9 @@
 ],
 "Descansa, que se te ve cara de cansancio.": [
 "juego/respuestas_datos1.py"
+],
+"Descansar": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Descansar ocho horas y recuperar la salud": [
 "juego/menus_juego.py"
@@ -16672,6 +17059,7 @@
 "editor/esquema_ocio.py",
 "editor/esquema_ocio.py",
 "editor/esquema_ocio.py",
+"editor/esquema_trabajos_mundo.py",
 "editor/esquema_tren.py"
 ],
 "Descripción cuando el barrio cambia de manos": [
@@ -16752,6 +17140,13 @@
 "Desde el móvil: eliges el plan y la hora, y el juego busca un sitio que sirva. Media hora antes te lo recuerda. Si llegas a tiempo, el plan se vive allí; si no apareces, plantón, y le sienta mal.": [
 "juego/menus_adultos.py"
 ],
+"Desde el puente: telégrafo, timón, canal balizado, veleros y atraque. Extra por puntualidad, descuentos por las quejas del pasaje y sanciones. ": [
+"juego/menus_trabajos_mundo.py"
+],
+"Desde el refugio oyes la pega: un trueno sordo que hace temblar la galería. Cuando se asienta el polvo, volvéis al tajo.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "Desde el vehículo no puedes usar el espray: bájate antes.": [
 "juego/defensa.py",
 "data/datos/vida.json"
@@ -16761,6 +17156,9 @@
 ],
 "Desde entonces, le encanta.": [
 "editor/esquema_noches.py"
+],
+"Desde entonces, más paga, mejor nómina y menos riesgo.": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Desde ese momento es tuyo: no desaparece al alejarte ni al coger otro, y se guarda con la partida.": [
 "juego/misvehiculos.py"
@@ -16806,6 +17204,16 @@
 "Desde que empieza la reconquista o desde la anterior.": [
 "editor/esquema.py"
 ],
+"Desde que la acabas hasta que acabas la de la cooperativa, la mina está en huelga: piquete o esquirol.": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Desde que la acabas, la nómina de todos los puestos sube. Como la mina cuando pasa a la cooperativa.": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Desde que la mina es de la cooperativa, hay entibado nuevo, más ventilación y mejor sueldo. Carmela lo dijo: la mina es de quien la trabaja.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "Desde qué hora se mueve": [
 "editor/esquema_imperio.py"
 ],
@@ -16829,6 +17237,9 @@
 ],
 "Desde {seccion} oyes un crujido de envoltorio y una cremallera: alguien se ha guardado algo.": [
 "data/datos/vida.json"
+],
+"Desde «Huelga general», la mina es de los mineros: más sueldo, mejor nómina y menos riesgo.": [
+"juego/menus_trabajos_mundo.py"
 ],
 "Desertor de {banda_nombre}": [
 "juego/extras3.py"
@@ -17067,6 +17478,9 @@
 "Destino: {nombre}. Allí, en el menú de la oficina, eliges la jornada y cuenta como turno.": [
 "juego/menus_honrado.py"
 ],
+"Destino: {nombre}. Allí, pulsa Intro y elige el turno: cuenta para tu contrato.": [
+"juego/menus_honrado.py"
+],
 "Destrozar el local, que es de {empresa}": [
 "juego/menus_imperio.py"
 ],
@@ -17085,6 +17499,9 @@
 ],
 "Desvío a {nom}. {como}, el GPS vuelve a {nombre}. Con Mayúsculas G cancelas el desvío y vuelves a lo que llevabas.": [
 "juego/partida.py"
+],
+"Detector de grisú": [
+"juego/catalogo_sonidos.py"
 ],
 "Detector de radares": [
 "juego/catalogo_sonidos.py",
@@ -17549,6 +17966,21 @@
 "Dinero: {dinero} euros. Ganado en total: {dinero_ganado}": [
 "juego/menus_juego.py"
 ],
+"Ding, dong. «Buenos días, señoras y señores. La Naviera del Poniente les da la bienvenida a bordo del {barco}, con destino {destino}. La travesía durará unos {minutos} minutos. Los chalecos salvavidas están bajo los asientos».": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
+"Ding, dong. «Les informamos de que la cafetería de la cubierta dos ya está abierta».": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
+"Ding, dong. «Señoras y señores, en breves momentos llegaremos a {destino}. Les rogamos que no olviden sus pertenencias. Gracias por viajar con nosotros».": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
+"Ding, dong. «Señoras y señores, les habla el patrón. Buena travesía».": [
+"juego/faenas.py"
+],
 "Dios": [
 "juego/respuestas.py"
 ],
@@ -17835,6 +18267,9 @@
 "Dos compañeros discuten por los turnos del fin de semana y los dos te miran a ti.": [
 "data/datos/vida.json"
 ],
+"Dos cortes secos y el racimo que cae en el cubo.": [
+"juego/catalogo_sonidos.py"
+],
 "Dos de {banda} han pasado por {negocio}: quieren {euros} euros cada semana «por protección». Tienes {dias} días para contestar; está en el móvil, en Vida, reputación y consecuencias, Asuntos pendientes.": [
 "juego/honrado.py",
 "data/datos/vida.json"
@@ -17883,6 +18318,9 @@
 "Dos notas a la vez, como los coches europeos de antes.": [
 "data/datos/vida.json"
 ],
+"Dos notas graves y largas: el ferry zarpa, llega o avisa a un velero.": [
+"juego/catalogo_sonidos.py"
+],
 "Dos plantas, espectáculo a medianoche y la cola más larga de la ciudad.": [
 "data/mods/noches_de_neon.json"
 ],
@@ -17898,6 +18336,9 @@
 "Dos sombras te cortan el paso en un callejón: «Suelta lo que lleves».": [
 "juego/capo.py",
 "data/datos/vida.json"
+],
+"Dos surcos con el tractor, siguiendo el surco de oído. Lo que siembres después crecerá más fuerte. Con lluvia no se puede.": [
+"juego/menus_trabajos_mundo.py"
 ],
 "Dos taxis y un taxista dormido.": [
 "data/mods/costa_dorada.json"
@@ -18081,6 +18522,7 @@
 "editor/esquema_policia.py",
 "editor/esquema_policia.py",
 "editor/esquema_sustancias.py",
+"editor/esquema_trabajos_mundo.py",
 "editor/esquema_tren.py",
 "editor/esquema_vehiculos.py",
 "editor/esquema_vuelo.py"
@@ -18136,6 +18578,9 @@
 "Días de baja del herido, como poco": [
 "editor/esquema_golpes.py"
 ],
+"Días de cada alquiler": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Días de cada periodo de trabajo": [
 "editor/esquema_honrado.py"
 ],
@@ -18175,6 +18620,9 @@
 "Días entre los que se puede elegir la fecha": [
 "editor/esquema_iglesias.py"
 ],
+"Días hasta la cosecha": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Días hasta poder repetirlo contra la misma banda": [
 "editor/esquema.py"
 ],
@@ -18207,6 +18655,9 @@
 ],
 "Días que aguanta": [
 "editor/esquema.py"
+],
+"Días que aguanta la cosecha lista sin echarse a perder": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Días que aguantan las raciones en la nevera": [
 "editor/esquema.py"
@@ -18985,6 +19436,9 @@
 "juego/catalogo_sonidos.py",
 "editor/esquema_limpieza.py"
 ],
+"El agua sale de la acequia y corre por los surcos de tu parcela.": [
+"juego/catalogo_sonidos.py"
+],
 "El agua sigue igual de cara y tú cobras tu parte cada noche. En el Cauce Seco hay quien te saluda con miedo y quien ya no te saluda. El periódico publicó otra cosa en portada.": [
 "data/mods/bahia_del_ocaso.json"
 ],
@@ -19123,6 +19577,10 @@
 ],
 "El arroz que cae como lluvia fina, los aplausos y un «¡vivan!»: la salida de una boda, o un bautizo.": [
 "juego/catalogo_sonidos.py"
+],
+"El artillero carga los barrenos de explosivo y grita: «¡Pega! ¡Todos al refugio!». Tienes {segundos} segundos: flecha abajo para retirarte.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
 ],
 "El atracador ha huido con el botín.": [
 "data/datos/vida.json"
@@ -19346,8 +19804,35 @@
 "El camión de las garrafas": [
 "data/mods/valdeolmos.json"
 ],
+"El campo": [
+"data/datos/vida.json"
+],
 "El campo del Atlético Bravo, eterno aspirante a subir de categoría.": [
 "data/datos/ciudad.json"
+],
+"El campo: con lluvia no se puede": [
+"editor/esquema_trabajos_mundo.py"
+],
+"El campo: el jefe aún no se fía": [
+"editor/esquema_trabajos_mundo.py"
+],
+"El campo: el jefe de la cooperativa": [
+"editor/esquema_trabajos_mundo.py"
+],
+"El campo: el tractor": [
+"editor/esquema_trabajos_mundo.py"
+],
+"El campo: la paga": [
+"editor/esquema_trabajos_mundo.py"
+],
+"El campo: los jornales": [
+"editor/esquema_trabajos_mundo.py"
+],
+"El campo: subir al tractor": [
+"editor/esquema_trabajos_mundo.py"
+],
+"El campo: varear, vendimiar y sacos": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "El candado está cortado con una cizalla. Dentro hay cajas de madera sin marcar, y huele a gasóleo.": [
 "data/mods/costa_dorada.json"
@@ -19362,6 +19847,7 @@
 "data/mods/penas_altas.json"
 ],
 "El capataz": [
+"juego/faenas.py",
 "data/datos/misiones_extra.json"
 ],
 "El capataz de Belmonte está en la bodega de Villaseca amenazando a los dueños.": [
@@ -19728,8 +20214,18 @@
 "El cuartel general de la policía de Puerto Bravo. Dicen que el comisario Varela cobra más de Belmonte que del Estado.": [
 "data/datos/ciudad.json"
 ],
+"El cubo lleno": [
+"editor/esquema_trabajos_mundo.py"
+],
+"El cubo va lleno: vacíalo en el remolque con Intro.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "El cuerpo se queja": [
 "editor/esquema.py"
+],
+"El cultivo de tu parcela se ha secado del todo: se ha perdido.": [
+"juego/trabajos_mundo.py"
 ],
 "El cura de antes daba unos sermones de hora y media. El de ahora, quince minutos y a casa. Hemos salido ganando.": [
 "juego/respuestas_datos2.py"
@@ -20013,6 +20509,53 @@
 "data/datos/misiones_extra3.json",
 "data/datos/misiones_extra3.json"
 ],
+"El ferry": [
+"data/datos/vida.json"
+],
+"El ferry atraca con un golpe suave contra las defensas del muelle. La rampa baja y bajas a tierra en {destino}. Son las {hora}.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
+"El ferry de Puerto Bravo a Isla Tortuga. Se empieza de marinero; con la licencia de patrón de pasaje se lleva el barco.": [
+"data/datos/vida.json"
+],
+"El ferry se balancea despacio. Por las ventanas entra la luz del mar y el olor a sal.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
+"El ferry: abre la cafetería": [
+"editor/esquema_trabajos_mundo.py"
+],
+"El ferry: atraca": [
+"editor/esquema_trabajos_mundo.py"
+],
+"El ferry: aviso de llegada": [
+"editor/esquema_trabajos_mundo.py"
+],
+"El ferry: bienvenida por megafonía": [
+"editor/esquema_trabajos_mundo.py"
+],
+"El ferry: delfines": [
+"editor/esquema_trabajos_mundo.py"
+],
+"El ferry: el mar": [
+"editor/esquema_trabajos_mundo.py"
+],
+"El ferry: el patrón": [
+"editor/esquema_trabajos_mundo.py"
+],
+"El ferry: embarcar": [
+"editor/esquema_trabajos_mundo.py"
+],
+"El ferry: mala mar": [
+"editor/esquema_trabajos_mundo.py"
+],
+"El ferry: pasaje y marinero": [
+"editor/esquema_trabajos_mundo.py"
+],
+"El ferry: te mareas": [
+"editor/esquema_trabajos_mundo.py"
+],
 "El fin del mundo lo anuncian cada año y aquí seguimos.": [
 "juego/respuestas_datos2.py"
 ],
@@ -20267,6 +20810,9 @@
 "El hospital de la ciudad. Urgencias a la vuelta.": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"El identificador de la cooperativa. Sin valor, en todas.": [
+"editor/esquema_trabajos_mundo.py"
+],
 "El identificador de otra empresa: cuando esta cae, su rival sube.": [
 "editor/esquema_imperio.py"
 ],
@@ -20515,6 +21061,9 @@
 "El margen de la puntería para acertar en ella. Más pequeño, más difícil.": [
 "editor/esquema_ocio.py"
 ],
+"El martillo perforador contra la roca: perforas un barreno. En los cruces de las galerías, el de los compañeros suena hacia donde está el tajo: síguelo.": [
+"juego/catalogo_sonidos.py"
+],
 "El mejor arroz de la costa.": [
 "data/mods/costa_dorada.json"
 ],
@@ -20632,6 +21181,10 @@
 ],
 "El motor tose y se para: te has quedado sin combustible.": [
 "juego/catalogo_sonidos.py"
+],
+"El motor vibra bajo los pies y las olas golpean el casco con un ritmo lento.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
 ],
 "El mueble Cocina equipada y nevera grande.": [
 "editor/esquema.py"
@@ -20807,6 +21360,10 @@
 "El parque de bomberos del polígono. Siempre hay un camión listo en la puerta.": [
 "data/datos/ciudad.json"
 ],
+"El pasaje se agolpa en la rampa preguntando si ya hemos llegado: no has anunciado la llegada con la A.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "El paso se cumple cuando el jugador hace eso de verdad, no al llegar a un sitio. Sirve para los tutoriales.": [
 "editor/esquema.py"
 ],
@@ -20949,6 +21506,9 @@
 ],
 "El precio cambia cada día. Cuantas más cajas guardes, más fácil es una redada.": [
 "juego/menus_imperio.py"
+],
+"El precio cambia un poco cada día.": [
+"juego/menus_trabajos_mundo.py"
 ],
 "El precio de cada caja cambia cada día.": [
 "editor/esquema_imperio.py"
@@ -21158,6 +21718,9 @@
 ],
 "El ring, en el centro del pabellón. Al terminar el combate vuelves a la puerta del gimnasio.": [
 "data/datos/mapas/arena.json"
+],
+"El roce de la arpillera y un golpe sordo y pesado: cargas un saco, o guardas tu cosecha.": [
+"juego/catalogo_sonidos.py"
 ],
 "El ruido de los neumáticos de tu vehículo. Suena más fuerte cuanto más corres.": [
 "juego/catalogo_sonidos.py"
@@ -21420,6 +21983,9 @@
 "El sueldo llega justo a fin de mes, y a veces ni eso.": [
 "juego/respuestas_datos1.py"
 ],
+"El surco": [
+"juego/catalogo_sonidos.py"
+],
 "El surtidor está llenando el depósito.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -21469,6 +22035,10 @@
 "El taxi te deja en {nombre} por {coste} euros. Son las {hora_txt}.": [
 "juego/menus_juego.py"
 ],
+"El techo suena firme. Ya se puede cargar el mineral.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "El teléfono de {n} da dos tonos y salta el buzón. Te ha colgado.": [
 "juego/encuentros.py",
 "data/datos/vida.json"
@@ -21476,6 +22046,9 @@
 "El teléfono del gestor ya no existe. Ni tu dinero.": [
 "juego/capo.py",
 "data/datos/vida.json"
+],
+"El telégrafo ya está al tope.": [
+"juego/faenas.py"
 ],
 "El tendero repasa la cuenta: son {total} y llevas {dinero}. Te faltan {falta}. Devuelve algo de la cesta.": [
 "juego/compra.py",
@@ -21556,6 +22129,9 @@
 ],
 "El trabajo, como siempre: mucho y mal pagado.": [
 "juego/respuestas_datos1.py"
+],
+"El tractor avanza solo. Flecha izquierda y derecha mueven el volante: el ruido de la tierra abierta suena hacia donde está el surco, llévalo delante. Si oyes piedras y rastrojo, te estás saliendo por ese lado. Al oír «cabecera», Intro para dar la vuelta; pasarse te mete en el ribazo. ": [
+"juego/faenas.py"
 ],
 "El tractor de Anselmo": [
 "data/datos/misiones_extra.json"
@@ -21638,6 +22214,9 @@
 "El tímido": [
 "editor/esquema.py"
 ],
+"El tío Anselmo": [
+"data/datos/trabajos_mundo.json"
+],
 "El valle es de quien lo trabaja. Toma, y la escopeta te la quedas.": [
 "data/mods/valdeolmos.json"
 ],
@@ -21672,6 +22251,14 @@
 "El vehículo: ": [
 "juego/destinos.py"
 ],
+"El velero pasa rozándote la proa. El patrón te grita algo por la radio y el pasaje se asusta.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
+"El velero te ha oído y se aparta. Paso libre.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "El verano es para los de fuera. Los de aquí trabajamos.": [
 "juego/respuestas_datos1.py"
 ],
@@ -21685,6 +22272,9 @@
 ],
 "El viento en la cara, cuando vas en helicóptero.": [
 "juego/catalogo_sonidos.py"
+],
+"El viento, las gaviotas y el mar. Con mala mar, el aire fresco evita el mareo.": [
+"juego/menus_trabajos_mundo.py"
 ],
 "El volquete de noche": [
 "data/mods/penas_altas.json"
@@ -22113,11 +22703,17 @@
 "Empieza una promoción": [
 "editor/esquema_imperio.py"
 ],
+"Empieza una recolección": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Empieza una ronda": [
 "editor/esquema_limpieza.py"
 ],
 "Empiezan las turbulencias": [
 "editor/esquema_vuelo.py"
+],
+"Empiezan los sacos": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Empiezas a abrir: {txt}. Tardará unos {int} segundos. Quédate al lado; si te apartas, se para.": [
 "juego/misiones.py"
@@ -22222,6 +22818,9 @@
 "Empresas de la bolsa": [
 "editor/esquema.py"
 ],
+"Empujando la vagoneta hasta el pozo: flecha arriba.": [
+"juego/faenas.py"
+],
 "Empujas la puerta de {nombre} y se acaba la música. {quien} te ha reconocido.": [
 "juego/contratos.py"
 ],
@@ -22231,6 +22830,9 @@
 ],
 "Empujas la puerta y las ruletas siguen girando. Saldaña te ve y grita. Acaba con todos.": [
 "data/mods/el_diablo.json"
+],
+"Empujones hasta el pozo": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "En ": [
 "juego/partida.py"
@@ -22423,6 +23025,10 @@
 "En el albarán hay un nombre conocido: Belmonte.": [
 "data/mods/valdeolmos.json"
 ],
+"En el almacén hay {sacos} sacos para cargar en el remolque. Espacio para echarte uno al hombro, flecha arriba para llevarlo y, en el remolque, Intro para dejarlo.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "En el almacén no hay nada que colocar ahora.": [
 "juego/dependiente.py"
 ],
@@ -22488,6 +23094,9 @@
 ],
 "En el contenedor, sin cobrar": [
 "editor/esquema_limpieza.py"
+],
+"En el control de embarque hay un agente mirando una foto tuya. Hoy no viajas.": [
+"juego/menus_trabajos_mundo.py"
 ],
 "En el control de seguridad hay dos agentes mirando una foto tuya. Vuelve cuando no te busquen.": [
 "juego/menus_lugares.py"
@@ -22596,8 +23205,17 @@
 "En el póquer: sube sin llevar nada.": [
 "editor/esquema_ocio.py"
 ],
+"En el refugio, esperando la pega.": [
+"juego/faenas.py"
+],
 "En el registro de {local} encuentran tu alijo. Lo pierdes.": [
 "data/datos/vida.json"
+],
+"En el remolque.": [
+"juego/faenas.py"
+],
+"En el remolque: Intro para dejar el saco.": [
+"juego/faenas.py"
 ],
 "En el ring no me dura nadie dos asaltos.": [
 "juego/respuestas_datos1.py"
@@ -22769,6 +23387,9 @@
 "En hora punta se tarda más en coche que a pie.": [
 "juego/respuestas_datos1.py"
 ],
+"En infinitivo: varear la rama, cortar el racimo.": [
+"editor/esquema_trabajos_mundo.py"
+],
 "En kilómetros por hora. Sin valor, el de la línea.": [
 "editor/esquema_tren.py"
 ],
@@ -22801,6 +23422,10 @@
 ],
 "En la armería venden de todo, con papeles o sin ellos, según a quién preguntes.": [
 "juego/respuestas_datos2.py"
+],
+"En la bocamina hay un piquete: los mineros están en huelga contra la compañía de Belmonte. Nadie baja.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
 ],
 "En la bolsa compras acciones de las empresas de la comarca. Ganas si las vendes más caras de lo que te costaron, y pierdes si las vendes más baratas. Los precios se mueven cada medianoche: unas empresas poco, otras mucho, y de vez en cuando una noticia las hace dar un salto. Algunas reparten dividendos cada {entero} días: un tanto por ciento de lo que vale cada acción, que te llega al banco sin vender nada. Lo que pasa en la historia también las mueve. Mientras tengas acciones, cada medianoche el juego te dice cuánto valen y cuánto ganas o pierdes.": [
 "juego/bolsa.py"
@@ -22910,6 +23535,9 @@
 "En la mesa: {c}": [
 "juego/ocio_poquer.py"
 ],
+"En la mina, el campo y el ferry. {tecla}: {que}.": [
+"juego/menus_juego.py"
+],
 "En la misma casa o la misma red: {deletrear}": [
 "juego/menus_online.py"
 ],
@@ -23013,6 +23641,12 @@
 "En las fiestas bailo hasta que me echan.": [
 "juego/respuestas_datos1.py"
 ],
+"En las galerías, flecha arriba avanza; en un cruce, flecha izquierda, derecha o arriba elige el camino: sigue el ruido de los martillos del tajo. En el tajo, Espacio perfora los barrenos y, después de la pega, pica el techo para sanearlo; Intro carga una palada en la vagoneta y flecha arriba la empuja hasta el pozo. Flecha abajo te aparta: de un entibado que cruje, al refugio cuando gritan «¡pega!» y a la galería ventilada si pita el grisú. Con grisú, nunca Espacio: las chispas lo hacen estallar. ": [
+"juego/faenas.py"
+],
+"En las galerías: cruce {k} de {n}.": [
+"juego/faenas.py"
+],
 "En las mismas unidades. Cuanto más bajo, más pronto hay que empezar a frenar.": [
 "editor/esquema_tren.py"
 ],
@@ -23056,6 +23690,9 @@
 "En los textos de la historia sustituye a Dani.": [
 "editor/esquema.py"
 ],
+"En los trabajos de la mina, el campo y el ferry": [
+"herramientas/generar_datos.py"
+],
 "En los trenes de viajeros": [
 "editor/esquema_tren.py"
 ],
@@ -23091,6 +23728,9 @@
 "En mi sitio. Desde aquí veo las dos esquinas.": [
 "juego/golpes.py",
 "data/datos/vida.json"
+],
+"En minúscula, como va en una frase: tomates, trigo.": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "En minúscula, para {f}: un juego con los pies.": [
 "editor/esquema_noches.py"
@@ -23185,6 +23825,9 @@
 "En plena forma": [
 "juego/extras2.py"
 ],
+"En plena travesía hacia {d}.": [
+"juego/faenas.py"
+],
 "En plena vendimia nadie baja al pueblo a por el pan. La panadera necesita a alguien con ruedas.": [
 "data/datos/misiones_extra3.json"
 ],
@@ -23250,6 +23893,9 @@
 "En todos los juegos del tiempo libre": [
 "juego/ayuda.py"
 ],
+"En todos los trabajos de la mina y el campo.": [
+"editor/esquema_trabajos_mundo.py"
+],
 "En tu barco": [
 "editor/esquema_noches.py"
 ],
@@ -23314,6 +23960,9 @@
 "En un servidor en línea el dinero del fondo no cuenta: el dinero lo lleva el servidor.": [
 "juego/pecios.py"
 ],
+"En un servidor en línea el dinero lo arbitra él.": [
+"juego/menus_trabajos_mundo.py"
+],
 "En un servidor en línea el salto cuenta, pero sin premio: el dinero lo lleva el servidor.": [
 "juego/acrobacias.py"
 ],
@@ -23322,6 +23971,9 @@
 ],
 "En un servidor en línea la banda es de jugadores: no se recluta a la gente de la calle.": [
 "juego/reacciones.py"
+],
+"En un servidor en línea la cooperativa no compra cosechas: el dinero lo arbitra él.": [
+"juego/trabajos_mundo.py"
 ],
 "En un servidor en línea la cooperativa no paga: el dinero lo lleva el servidor. Puedes dejarla sin cobrar y sube tu prestigio.": [
 "juego/limpieza.py"
@@ -23384,6 +24036,9 @@
 "En un servidor en línea no se alquilan casas: el dinero lo arbitra el servidor.": [
 "juego/alquiler.py"
 ],
+"En un servidor en línea no se alquilan parcelas: el dinero lo arbitra él.": [
+"juego/trabajos_mundo.py"
+],
 "En un servidor en línea no se asalta a los proveedores.": [
 "juego/atracos.py"
 ],
@@ -23419,6 +24074,9 @@
 ],
 "En un servidor en línea y jugando con amigos no se secuestran aeronaves: la policía y el dinero los lleva el servidor.": [
 "juego/vuelo.py"
+],
+"En un servidor en línea y jugando con amigos no se trabaja en la mina, en el campo ni en el ferry: mientras trabajas el mundo se para, y eso no se puede hacer con más gente.": [
+"juego/trabajos_mundo.py"
 ],
 "En un servidor que lleva la cuenta del dinero, lo que ganas por tu cuenta tiene un tope por hora. No cuentan contra él las misiones de la historia, lo que te da el servidor o te dan otros jugadores, ni los encargos repetibles que el servidor reconoce. Lo que pase del tope se retira, y el juego te dice cuánto.": [
 "juego/menus_enlinea.py"
@@ -23866,17 +24524,27 @@
 "juego/atracos.py",
 "data/datos/vida.json"
 ],
+"Enseñas el billete y subes por la rampa al {barco}. La bocina suena dos veces: zarpáis hacia {destino}.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "Entera. No me lo esperaba. Desde hoy la Peña no toca una tubería del Cauce.": [
 "data/mods/bahia_del_ocaso.json"
 ],
 "Entero y todo. Pues igual no sois tan mala gente los de la capital. Vuelve cuando quieras, que trabajo no falta.": [
 "data/datos/misiones_extra.json"
 ],
+"Entibado nuevo y más ventilación.": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Entonces no hay manera.": [
 "data/datos/misiones_extra2.json"
 ],
 "Entra %s%s. Hay %d.": [
 "servidor/nucleo.py"
+],
+"Entra a las {hora}: esperarás en la bocamina.": [
+"juego/menus_trabajos_mundo.py"
 ],
 "Entra alguien a mirar coches.": [
 "juego/locales.py"
@@ -24327,6 +24995,10 @@
 "Es de noche: grillos.": [
 "juego/catalogo_sonidos.py"
 ],
+"Es de {e}": [
+"juego/menus_trabajos_mundo.py",
+"juego/menus_trabajos_mundo.py"
+],
 "Es del buen camino: da prestigio en vez de fama y se ofrece sin obligar": [
 "editor/esquema_honrado.py"
 ],
@@ -24362,6 +25034,9 @@
 ],
 "Es el último paso de la relación. Si rompéis, se acaba también el matrimonio.": [
 "juego/menus_adultos.py"
+],
+"Es invierno": [
+"juego/trabajos_mundo.py"
 ],
 "Es la antelación con la que puede llegar el mejor aviso.": [
 "editor/esquema.py"
@@ -24399,8 +25074,14 @@
 "Es lo que te ha pasado tu amigo: empieza por puertobravo, dos puntos, barra, barra. Puedes pegarla con Control V.": [
 "juego/menus_online.py"
 ],
+"Es otoño": [
+"juego/trabajos_mundo.py"
+],
 "Es para cocinar: se usa en las recetas": [
 "juego/menus_cocina.py"
+],
+"Es primavera": [
+"juego/trabajos_mundo.py"
 ],
 "Es que... no llevo. Perdona.": [
 "juego/respuestas_datos1.py"
@@ -24522,6 +25203,9 @@
 "Es una tentación: aprovecharse": [
 "editor/esquema_honrado.py"
 ],
+"Es verano": [
+"juego/trabajos_mundo.py"
+],
 "Es viernes. El maletín sale de la sede a las ocho.": [
 "data/mods/bahia_del_ocaso.json"
 ],
@@ -24564,6 +25248,17 @@
 "Esa empresa ya no cotiza.": [
 "juego/bolsa.py"
 ],
+"Esa faena no es de esta estación.": [
+"juego/trabajos_mundo.py"
+],
+"Esa galería está cerrada con tablas y un letrero de peligro: no se pasa. Vuelves al cruce.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
+"Esa galería se acaba en un hundimiento viejo. Das la vuelta y vuelves al cruce.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "Esa invitación ya la ha usado alguien: no hay nada que anular.": [
 "panel_servidor/ventana.py"
 ],
@@ -24603,10 +25298,15 @@
 "Esa ranura está vacía.": [
 "juego/menus_juego.py"
 ],
+"Esa sale dentro de mucho. Elige una más cercana.": [
+"juego/menus_trabajos_mundo.py",
+"juego/menus_trabajos_mundo.py"
+],
 "Esa sale dentro de mucho: a las {hora}. Elige una más cercana.": [
 "juego/ferrocarril.py"
 ],
 "Escape": [
+"juego/ayuda.py",
 "juego/ayuda.py",
 "juego/ayuda.py",
 "juego/ayuda.py",
@@ -24637,6 +25337,12 @@
 ],
 "Escape: el motor suena más bajo y la policía te oye de menos lejos": [
 "editor/esquema.py"
+],
+"Escardar": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Escardar las malas hierbas: {h} horas": [
+"juego/menus_trabajos_mundo.py"
 ],
 "Escena": [
 "editor/esquema.py"
@@ -25000,6 +25706,9 @@
 "juego/encuentros.py",
 "juego/encuentros.py"
 ],
+"Ese turno ya ha empezado hace rato y el siguiente es muy tarde. Elige otro.": [
+"juego/trabajos_mundo.py"
+],
 "Ese vehículo es alquilado: no es tuyo para venderlo. Devuélvelo o déjalo donde te digan.": [
 "juego/desguace.py",
 "data/datos/vida.json"
@@ -25173,6 +25882,8 @@
 "juego/ayuda.py",
 "juego/ayuda.py",
 "juego/ayuda.py",
+"juego/ayuda.py",
+"juego/faenas.py",
 "juego/ferrocarril.py",
 "juego/ferrocarril.py",
 "juego/ferrocarril.py",
@@ -25182,6 +25893,9 @@
 ],
 "Espacio ataca al que tienes fijado. Con un arma de cuerpo a cuerpo tienes que acercarte hasta tenerlo al lado.": [
 "data/datos/misiones.json"
+],
+"Espacio te echa un saco al hombro; flecha arriba lo lleva hasta el remolque, paso a paso; allí, Intro lo deja. Con mucho cansancio, la espalda se resiente: descansa con la R. ": [
+"juego/faenas.py"
 ],
 "Especialista de cine": [
 "juego/extras2.py"
@@ -25204,6 +25918,9 @@
 ],
 "Espera al servidor": [
 "juego/catalogo_sonidos.py"
+],
+"Espera en la galería ventilada a que se vaya el grisú.": [
+"juego/faenas.py"
 ],
 "Espera fuera con el vehículo en marcha y da ventaja en la huida": [
 "editor/esquema_golpes.py"
@@ -25244,6 +25961,17 @@
 ],
 "Esperas en el andén hasta las {hora}.": [
 "juego/ferrocarril.py"
+],
+"Esperas en la bocamina, con los del relevo, hasta las {hora}.": [
+"juego/menus_trabajos_mundo.py"
+],
+"Esperas en la galería ventilada hasta que el detector se calla. El grisú se ha ido: vuelves al tajo.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
+"Esperas en la terminal hasta las {hora}.": [
+"juego/menus_trabajos_mundo.py",
+"juego/menus_trabajos_mundo.py"
 ],
 "Espero a un amigo que siempre llega tarde.": [
 "juego/respuestas_datos2.py"
@@ -25391,6 +26119,15 @@
 ],
 "Estaciones en las que se caza": [
 "editor/esquema_ocio.py"
+],
+"Estaciones en que crece bien": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Estaciones en que se hace": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Estaciones en que se siembra": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Estación de autobuses": [
 "juego/catalogo_sonidos.py",
@@ -25879,11 +26616,18 @@
 "Estás agachad[o|a]: caminas despacio. ": [
 "juego/partida.py"
 ],
+"Estás agotad[o|a]: los brazos no te responden y así llegan los accidentes. Descansa un momento con la R.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "Estás al lado.": [
 "juego/pantallas.py"
 ],
 "Estás aquí: plantarles cara": [
 "juego/menus_extra.py"
+],
+"Estás bajo tierra: el goteo, el aire de la ventilación y martillos muy lejos.": [
+"juego/catalogo_sonidos.py"
 ],
 "Estás buceando: un rumor sordo con burbujas.": [
 "juego/catalogo_sonidos.py"
@@ -25962,6 +26706,9 @@
 ],
 "Estás en el centro de la ciudad: tráfico lejano.": [
 "juego/catalogo_sonidos.py"
+],
+"Estás en el cruce: elige camino.": [
+"juego/faenas.py"
 ],
 "Estás en el mar, lejos de la costa.": [
 "juego/catalogo_sonidos.py"
@@ -26198,11 +26945,26 @@
 "Euros encima a partir de los que te pueden atracar": [
 "editor/esquema.py"
 ],
+"Euros por kilo de una faena que no dice los suyos": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Euros por kilo en la cooperativa": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Euros por kilo en la limpieza pagada": [
 "editor/esquema_limpieza.py"
 ],
 "Euros por kilo que paga la cooperativa en el contenedor": [
 "editor/esquema_limpieza.py"
+],
+"Euros por kilo, en una recolección": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Euros por saco": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Euros por saco de una faena que no dice los suyos": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Euros que admite al día": [
 "editor/esquema_iglesias.py"
@@ -26372,6 +27134,9 @@
 "Extra por cumplirlo, por ciento": [
 "editor/esquema_tren.py"
 ],
+"Extra por llegar a la hora, por ciento": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Extra por puntualidad, por ciento de la paga": [
 "editor/esquema_tren.py"
 ],
@@ -26422,6 +27187,12 @@
 ],
 "F1 explica lo que va a pasar": [
 "juego/menus_actualizar.py"
+],
+"F1, las teclas.": [
+"juego/faenas.py",
+"juego/faenas.py",
+"juego/faenas.py",
+"juego/faenas.py"
 ],
 "F7 y F8": [
 "juego/ayuda.py"
@@ -26485,6 +27256,15 @@
 "Facultades, bares baratos y estudiantes a todas horas.": [
 "data/datos/mapas/san_lucero.json"
 ],
+"Faena con el tractor": [
+"juego/faenas.py"
+],
+"Faena del campo": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Faenas del campo": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Fallas. El {n} huye entre los matorrales. Te quedan {c}.": [
 "juego/ocio_juegos.py"
 ],
@@ -26527,6 +27307,9 @@
 ],
 "Faltan {de_baja}, que están": [
 "juego/sistemas.py"
+],
+"Faltan {d} para el muelle de {dest}. Velocidad, {v} nudos; límite, {l}. Telégrafo: {m}. Rumbo: {r}.": [
+"juego/faenas.py"
 ],
 "Faltan {euros} en la caja: salen de tu sueldo.": [
 "juego/dependiente.py"
@@ -26857,6 +27640,13 @@
 "Ferretería Hierro": [
 "data/datos/ciudad.json"
 ],
+"Ferry amarrado en {destino}. La naviera te paga {euros} euros. {detalle}": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
+"Ferry {barco} hacia {dest}": [
+"juego/menus_trabajos_mundo.py"
+],
 "Fiable y equilibrada. Doce balas por cargador.": [
 "data/datos/armas.json"
 ],
@@ -26954,6 +27744,10 @@
 ],
 "Fin de la tanda: {n} dianas de {RONDAS}.": [
 "juego/pantallas.py"
+],
+"Fin de la travesía. La naviera te paga {euros} euros. {detalle}": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
 ],
 "Fin de la vuelta: {g} golpes, {d}.": [
 "juego/ocio_juegos.py"
@@ -27065,6 +27859,9 @@
 "Firmar el contrato": [
 "juego/menus_honrado.py"
 ],
+"Firmar el contrato fijo con {empresa}: empiezas de {puesto}, {n} euros de nómina": [
+"juego/menus_trabajos_mundo.py"
+],
 "Firmar: la fachada limpia y el dinero por detrás": [
 "data/datos/misiones_honrada.json"
 ],
@@ -27103,6 +27900,7 @@
 "juego/ayuda.py",
 "juego/ayuda.py",
 "juego/ayuda.py",
+"juego/ayuda.py",
 "juego/ayuda.py"
 ],
 "Flecha arriba": [
@@ -27116,6 +27914,12 @@
 ],
 "Flecha arriba da tracción y flecha abajo frena, un punto cada vez. {f1} lo explica todo.": [
 "juego/ferrocarril.py"
+],
+"Flecha arriba para avanzar por la galería.": [
+"juego/faenas.py"
+],
+"Flecha arriba y abajo mueven el telégrafo de máquinas, un punto cada vez: avante o atrás. Izquierda y derecha meten timón a babor o a estribor. La baliza del puerto de destino suena hacia donde está: llévala delante. En los canales de salida y de llegada, las boyas suenan si te acercas a su borde, y el límite es de {lc} nudos; en mar abierto, {lm}. Para atracar, llega al muelle a menos de {at} nudos. H, la bocina, para avisar a los veleros; A, la megafonía para anunciar la llegada; W, la velocidad; Intro, cómo vas.": [
+"juego/faenas.py"
 ],
 "Flecha arriba y flecha abajo": [
 "juego/ayuda.py",
@@ -27132,6 +27936,9 @@
 "Flecha izquierda": [
 "juego/vuelo_pantalla.py"
 ],
+"Flecha izquierda y derecha te mueven bajo el árbol o a lo largo de la cepa: la rama con fruto suena a tu izquierda, a tu derecha o delante. Cuando suene delante, Espacio. Intro recoge la manta o vacía el cubo en el remolque cuando toca. ": [
+"juego/faenas.py"
+],
 "Flecha izquierda y flecha derecha": [
 "juego/ayuda.py",
 "juego/ayuda.py",
@@ -27146,6 +27953,7 @@
 "juego/ayuda.py"
 ],
 "Flechas": [
+"juego/ayuda.py",
 "juego/ayuda.py"
 ],
 "Flechas arriba y abajo eligen a qué zona tiras; cuanto más vale, más pequeña es. Intro empieza a apuntar. ": [
@@ -27344,6 +28152,7 @@
 "editor/esquema_ocio.py",
 "editor/esquema_policia.py",
 "editor/esquema_sustancias.py",
+"editor/esquema_trabajos_mundo.py",
 "editor/esquema_tren.py",
 "editor/esquema_tren.py",
 "editor/esquema_tren.py",
@@ -27820,6 +28629,9 @@
 "Fuera de alcance: {metros}.": [
 "juego/combate.py"
 ],
+"Fuera de ellas sufre cada día. Sin marcar, las de la siembra.": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Fuera de la diana.": [
 "juego/ocio_juegos.py"
 ],
@@ -28016,6 +28828,9 @@
 ],
 "Gafas, cadenas, anillos, relojes, gorras, bolsos, cinturones, pulseras, bufandas, corbatas, perfumes... Uno de cada clase.": [
 "juego/vestuario.py"
+],
+"Galería de la mina": [
+"juego/catalogo_sonidos.py"
 ],
 "Galería de tiro. Sonarán diez dianas: a la izquierda, al centro o a la derecha. Pulsa enseguida flecha izquierda, flecha arriba o flecha derecha según de dónde venga el sonido. Preparados.": [
 "juego/pantallas.py"
@@ -28464,6 +29279,12 @@
 "Golpe {g}. Llevas {p}.": [
 "juego/ocio_juegos.py"
 ],
+"Golpes de agua lentos y el siseo de la espuma: el mar contra el ferry.": [
+"juego/catalogo_sonidos.py"
+],
+"Golpes de pico para sanear el techo": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Golpes preparados: cómo funciona. Recorre la explicación con las flechas": [
 "juego/golpes.py"
 ],
@@ -28548,6 +29369,9 @@
 ],
 "Grados como mucho para que el salto sea limpio": [
 "editor/esquema_vehiculos.py"
+],
+"Grados de cada toque de timón": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Grados por segundo que gira": [
 "editor/esquema_vehiculos.py"
@@ -29751,6 +30575,10 @@
 "Has terminado un curso en una academia y sube una habilidad.": [
 "juego/catalogo_sonidos.py"
 ],
+"Has terminado {planta}. Llevas {kg} kilos.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "Has tirado antes de tiempo y espantas a los peces.": [
 "juego/extras.py"
 ],
@@ -29762,6 +30590,12 @@
 ],
 "Has vuelto en buen momento. O en malo, según se mire.": [
 "juego/respuestas_datos2.py"
+],
+"Hasta acabar su misión, no la ofrece.": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Hasta acabarla, solo los sacos y a precio de forastero.": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Hasta cuántos golpes sigue aprendiendo": [
 "editor/esquema_golpes.py"
@@ -29788,6 +30622,9 @@
 "data/datos/gente.json",
 "data/datos/gente.json",
 "data/datos/gente.json"
+],
+"Hasta que te ganes su confianza, solo hay sacos, y a precio de forastero.": [
+"juego/menus_trabajos_mundo.py"
 ],
 "Hasta qué hora": [
 "editor/esquema_imperio.py"
@@ -29986,6 +30823,9 @@
 "Hay un valor que no vale": [
 "panel_servidor/configuracion.py"
 ],
+"Hay un velero cruzándose.": [
+"juego/faenas.py"
+],
 "Hay una banda nueva, Los Lagartos, que cobra por dejar trabajar. Ahora mismo hay tres en la plaza de la Catedral, junto a la Fuente de los Leones, asustando a los tenderos.": [
 "data/datos/misiones_extra.json"
 ],
@@ -30150,6 +30990,10 @@
 ],
 "Hecho por {AUTOR}": [
 "juego/menus_juego.py"
+],
+"Hecho, y a tiempo.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
 ],
 "Hecho. En la cuenta hay {banco} euros y llevas encima {dinero}.": [
 "juego/menus_lugares.py"
@@ -30461,6 +31305,9 @@
 "Horario de un tipo de local": [
 "editor/esquema.py"
 ],
+"Horario de {nombre}: salidas a las {h}": [
+"juego/menus_trabajos_mundo.py"
+],
 "Horario y paga": [
 "editor/esquema_tren.py",
 "editor/esquema_tren.py",
@@ -30514,6 +31361,12 @@
 "Horas de calabozo de más por cada nivel a partir del 2": [
 "editor/esquema.py"
 ],
+"Horas de cosechar": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Horas de escardar": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Horas de ganancia que se pueden acumular": [
 "servidor/opciones.py"
 ],
@@ -30526,8 +31379,20 @@
 "Horas de margen para llegar a tu boda": [
 "editor/esquema_iglesias.py"
 ],
+"Horas de regar": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Horas de retraso con las que aún se entra al turno": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Horas de salida": [
 "editor/esquema_tren.py"
+],
+"Horas de salida a la ida": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Horas de salida a la vuelta": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Horas de un baño en el balneario": [
 "editor/esquema_limpieza.py"
@@ -30543,6 +31408,9 @@
 ],
 "Horas del juego que tardan, como poco": [
 "editor/esquema.py"
+],
+"Horas en el piquete": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Horas en que aún se llega a un bautizo o un funeral": [
 "editor/esquema_iglesias.py"
@@ -30571,6 +31439,12 @@
 ],
 "Horas que dura un ensayo del coro": [
 "editor/esquema_iglesias.py"
+],
+"Horas que dura un jornal entero en el campo": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Horas que dura un turno": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Horas que dura un vehículo en la calle": [
 "servidor/opciones.py"
@@ -30603,6 +31477,12 @@
 "Horas que quedan siempre al despertar o al salir del hospital": [
 "editor/esquema.py"
 ],
+"Horas que se puede esperar en la bocamina a que entre el turno": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Horas que se puede esperar en la terminal": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Horas que se puede esperar sentado a la misa siguiente": [
 "editor/esquema_iglesias.py"
 ],
@@ -30632,6 +31512,9 @@
 ],
 "Hospital Universitario": [
 "data/datos/mapas/san_lucero.json"
+],
+"Hospital al que te llevan tras un accidente grave": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Hospital de la Bahía": [
 "data/mods/bahia_del_ocaso.json"
@@ -30876,14 +31759,23 @@
 "Hoy ya habéis salido. {nombre} tiene cosas que hacer.": [
 "juego/sistemas.py"
 ],
+"Hoy ya has bajado a la mina. Un turno al día: el cuerpo no da para más.": [
+"juego/trabajos_mundo.py"
+],
 "Hoy ya has echado tus horas aquí. Vuelve mañana.": [
 "juego/honrado.py"
+],
+"Hoy ya has echado un jornal en el campo. Vuelve mañana.": [
+"juego/trabajos_mundo.py"
 ],
 "Hoy ya has echado una mano. Vuelve mañana.": [
 "juego/vida.py"
 ],
 "Hoy ya has estado con los chavales. Vuelve mañana.": [
 "juego/honrado.py"
+],
+"Hoy ya has estado en el piquete.": [
+"juego/trabajos_mundo.py"
 ],
 "Hoy ya has hablado un rato con {n}.": [
 "juego/golpes.py"
@@ -31011,6 +31903,7 @@
 "editor/esquema_limpieza.py",
 "editor/esquema_locales.py",
 "editor/esquema_ocio.py",
+"editor/esquema_trabajos_mundo.py",
 "editor/esquema_tren.py",
 "editor/esquema_vehiculos.py",
 "editor/esquema_vuelo.py"
@@ -31255,6 +32148,12 @@
 "editor/esquema_policia.py",
 "editor/esquema_sustancias.py",
 "editor/esquema_sustancias.py",
+"editor/esquema_trabajos_mundo.py",
+"editor/esquema_trabajos_mundo.py",
+"editor/esquema_trabajos_mundo.py",
+"editor/esquema_trabajos_mundo.py",
+"editor/esquema_trabajos_mundo.py",
+"editor/esquema_trabajos_mundo.py",
 "editor/esquema_tren.py",
 "editor/esquema_tren.py",
 "editor/esquema_tren.py",
@@ -31365,7 +32264,10 @@
 "juego/menus_iglesia.py"
 ],
 "Incluye {lista}.": [
-"juego/ferrocarril.py"
+"juego/faenas.py",
+"juego/ferrocarril.py",
+"juego/trabajos_mundo.py",
+"juego/trabajos_mundo.py"
 ],
 "Indicaciones habladas del GPS": [
 "juego/menus_juego.py"
@@ -31523,6 +32425,9 @@
 "Intento de soborno a un inspector y blanqueo": [
 "juego/honrado.py"
 ],
+"Intentos de lanzar la estacha": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Intercambiar números para una cita": [
 "juego/menus_charla.py"
 ],
@@ -31573,6 +32478,8 @@
 "juego/ayuda.py",
 "juego/ayuda.py",
 "juego/ayuda.py",
+"juego/ayuda.py",
+"juego/faenas.py",
 "juego/ferrocarril.py",
 "juego/menus_cocina.py",
 "juego/menus_cocina.py",
@@ -31695,6 +32602,9 @@
 "Intro la vuelve a poner en Vida social.": [
 "juego/menus_adultos.py"
 ],
+"Intro llega antes.": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Intro lo abre en tu navegador.": [
 "juego/comunidad.py"
 ],
@@ -31788,14 +32698,23 @@
 "Intro para llamar. Cada día te cuenta una cosa.": [
 "juego/menus_charla.py"
 ],
+"Intro para llegar ya. F1, las teclas.": [
+"juego/faenas.py"
+],
 "Intro para marcarlo en el GPS, enviarle dinero": [
 "juego/menus_online.py"
 ],
 "Intro para volver a jugar esta misión. Repetirla no da recompensa ni cambia la historia.": [
 "juego/menus_juego.py"
 ],
+"Intro pasa al momento siguiente. N repite lo último. Tabulador dice en qué momento de la travesía estás. Escape te lleva ya al puerto de destino.": [
+"juego/menus_trabajos_mundo.py"
+],
 "Intro pasa al siguiente campo de esa localidad.": [
 "juego/vuelo_pantalla.py"
+],
+"Intro pasa antes.": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Intro retira el que elijas": [
 "juego/dependiente.py"
@@ -31834,6 +32753,9 @@
 "juego/menus_juego.py",
 "juego/menus_juego.py"
 ],
+"Intro, al momento siguiente; Escape, llegar ya; F1, las teclas.": [
+"juego/menus_trabajos_mundo.py"
+],
 "Intro, o las flechas izquierda y derecha, lo activan o lo desactivan. El cambio se nota al volver a abrir el juego.": [
 "juego/gestor_mods.py"
 ],
@@ -31855,6 +32777,9 @@
 ],
 "Invertir en el barrio: {entero} euros. Tienes {dinero}": [
 "juego/reconquista.py"
+],
+"Invierno": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Invitaciones": [
 "editor/esquema.py",
@@ -31940,6 +32865,9 @@
 "juego/menus_honrado.py"
 ],
 "Ir a hacer un turno: {nombres}, en la oficina de empleo": [
+"juego/menus_honrado.py"
+],
+"Ir a hacer un turno: {nombre}, en {sitio}": [
 "juego/menus_honrado.py"
 ],
 "Ir a la caja a pagar": [
@@ -32136,6 +33064,12 @@
 "Jornadas en la cantera y oficios de la sierra.": [
 "data/mods/penas_altas.json"
 ],
+"Jornal de base": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Jornal de base de una faena que no dice el suyo": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Jubilarme con salud. Lo demás me sobra.": [
 "juego/respuestas_datos2.py"
 ],
@@ -32288,6 +33222,9 @@
 "Junto a la fábrica abandonada, por la Calle del Mirador hacia el oeste.": [
 "data/datos/vida.json"
 ],
+"Junto a la pila de sacos: Espacio para cargar uno.": [
+"juego/faenas.py"
+],
 "Junto a la puerta, el teclado de una alarma con su lucecita roja.": [
 "data/datos/vida.json"
 ],
@@ -32314,6 +33251,15 @@
 ],
 "Keta": [
 "data/datos/adultos.json"
+],
+"Kilos de cada rama": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Kilos de una cosecha perfecta": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Kilos que caben en el cubo de vendimia": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Kilos que pesa": [
 "editor/esquema_limpieza.py"
@@ -32497,6 +33443,9 @@
 "La Marina vuelve a oler a marisco y no a pólvora. La lancha es tuya: la tienes amarrada en el puerto deportivo.": [
 "data/datos/misiones_extra.json"
 ],
+"La Mina La Esperanza, en Monteferro. El trabajo más duro y mejor pagado de la comarca. Cuando la mina pasa a la cooperativa de los mineros, la nómina sube.": [
+"data/datos/vida.json"
+],
 "La N": [
 "juego/vuelo_pantalla.py"
 ],
@@ -32576,6 +33525,10 @@
 ],
 "La Universidad de San Lucero investiga por qué los estudiantes duermen tan poco.": [
 "juego/extras2.py"
+],
+"La aceituna está en las mantas: recógelas con Intro y echa el fruto al remolque.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
 ],
 "La actualización no se pudo instalar y se ha dejado la versión que tenías, la {VERSION}. {motivo} Lo tienes otra vez en Opciones, Actualizaciones, y el detalle está en la carpeta de registros, en el archivo actualizacion punto log.": [
 "juego/menus_actualizar.py"
@@ -32761,6 +33714,9 @@
 ],
 "La boya donde empiezan las regatas de lanchas.": [
 "data/datos/mapas/mar.json"
+],
+"La cabecera": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "La cafetera silba. Al lado, la nevera de los refrescos.": [
 "data/datos/vida.json"
@@ -33062,6 +34018,9 @@
 "La comisaría de la sierra.": [
 "data/datos/mapas/monteferro.json"
 ],
+"La compañía paga un extra a los esquiroles, pero los vecinos no lo olvidan: baja tu prestigio. Puedes seguir yendo al piquete, aunque ya nadie te mirará igual.": [
+"juego/menus_trabajos_mundo.py"
+],
 "La compañía se lleva hoy la caja: los sueldos que nos deben de seis meses, en un camión blindado que sale del Banco Minero.": [
 "data/datos/misiones_extra2.json"
 ],
@@ -33125,6 +34084,15 @@
 "La copia al portapapeles. Es como una contraseña larga: no se la des a nadie.": [
 "juego/menus_enlinea.py"
 ],
+"La cosecha está lista": [
+"editor/esquema_trabajos_mundo.py"
+],
+"La cosecha va al almacén de la cooperativa, para venderla cuando quieras.": [
+"juego/menus_trabajos_mundo.py"
+],
+"La cosechadora detrás del tractor, surco a surco, con el polvo del verano.": [
+"data/datos/trabajos_mundo.json"
+],
 "La crupier": [
 "data/mods/bahia_del_ocaso.json"
 ],
@@ -33167,6 +34135,9 @@
 "La da el servicio que hayas elegido.": [
 "juego/ia.py"
 ],
+"La de la misión de la cooperativa.": [
+"editor/esquema_trabajos_mundo.py"
+],
 "La de la náutica": [
 "data/datos/misiones_extra3.json",
 "data/datos/misiones_extra3.json",
@@ -33182,6 +34153,9 @@
 ],
 "La de toda la caza se llama caza.": [
 "editor/esquema_ocio.py"
+],
+"La de una mina que no dice la suya.": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "La de una zona que no dice la suya, como las que se hacen solas en cada localidad.": [
 "editor/esquema_limpieza.py"
@@ -33333,6 +34307,10 @@
 ],
 "La esperanza tras una pérdida": [
 "data/datos/iglesias.json"
+],
+"La estacha cae al agua. La recoges y vuelves a intentarlo.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
 ],
 "La estación de San Lucero, con autobuses a toda la comarca.": [
 "data/datos/mapas/san_lucero.json"
@@ -33553,6 +34531,9 @@
 "La historia mueve algunas: belmonte y minas. Una empresa nueva va a su aire.": [
 "editor/esquema.py"
 ],
+"La huelga dura hasta que la mina deje de ser de Belmonte. Puedes unirte al piquete o cruzarlo.": [
+"juego/menus_trabajos_mundo.py"
+],
 "La huella del archivo de la versión no es válida.": [
 "juego/actualizador.py"
 ],
@@ -33602,6 +34583,13 @@
 ],
 "La invitación": [
 "data/datos/misiones.json"
+],
+"La jaula de la mina": [
+"juego/catalogo_sonidos.py"
+],
+"La jaula se para con un golpe seco. Estás en la planta {planta}: huele a piedra mojada y a aceite. El tajo está al fondo, y desde allí te llega el ruido de los martillos: síguelo.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
 ],
 "La jefa de la Escudería Viento Sur busca un probador.": [
 "data/mods/motor_y_asfalto.json"
@@ -33687,6 +34675,9 @@
 "La lámpara está tibia y los raíles brillan: por aquí han pasado vagonetas esta misma noche.": [
 "data/mods/penas_altas.json"
 ],
+"La madera que sujeta el techo se queja bajo el peso, por un lado. Apártate ya, con flecha abajo.": [
+"juego/catalogo_sonidos.py"
+],
 "La madre baja las escaleras de la catedral de dos en dos. La niña le enseña el globo antes de dejarse abrazar.": [
 "data/datos/misiones_extra3.json"
 ],
@@ -33739,6 +34730,107 @@
 ],
 "La mesa: {c}": [
 "juego/ocio_poquer.py"
+],
+"La mina, de la cooperativa": [
+"editor/esquema_trabajos_mundo.py"
+],
+"La mina, el campo y el ferry": [
+"juego/catalogo_sonidos.py"
+],
+"La mina, el campo y el ferry: números y frases": [
+"editor/esquema_trabajos_mundo.py",
+"editor/esquema_trabajos_mundo.py"
+],
+"La mina, en huelga": [
+"editor/esquema_trabajos_mundo.py"
+],
+"La mina: a cargar": [
+"editor/esquema_trabajos_mundo.py"
+],
+"La mina: abajo": [
+"editor/esquema_trabajos_mundo.py"
+],
+"La mina: accidente grave": [
+"editor/esquema_trabajos_mundo.py"
+],
+"La mina: bajar en la jaula": [
+"editor/esquema_trabajos_mundo.py"
+],
+"La mina: barreno hecho": [
+"editor/esquema_trabajos_mundo.py"
+],
+"La mina: buen camino": [
+"editor/esquema_trabajos_mundo.py"
+],
+"La mina: cruje el entibado": [
+"editor/esquema_trabajos_mundo.py"
+],
+"La mina: derrumbe": [
+"editor/esquema_trabajos_mundo.py"
+],
+"La mina: el grisú se va": [
+"editor/esquema_trabajos_mundo.py"
+],
+"La mina: el tajo": [
+"editor/esquema_trabajos_mundo.py"
+],
+"La mina: el turno": [
+"editor/esquema_trabajos_mundo.py"
+],
+"La mina: explota el grisú": [
+"editor/esquema_trabajos_mundo.py"
+],
+"La mina: galería sin salida": [
+"editor/esquema_trabajos_mundo.py"
+],
+"La mina: grisú": [
+"editor/esquema_trabajos_mundo.py"
+],
+"La mina: herido leve": [
+"editor/esquema_trabajos_mundo.py"
+],
+"La mina: la huelga": [
+"editor/esquema_trabajos_mundo.py"
+],
+"La mina: la paga": [
+"editor/esquema_trabajos_mundo.py",
+"editor/esquema_trabajos_mundo.py"
+],
+"La mina: la pega te alcanza": [
+"editor/esquema_trabajos_mundo.py"
+],
+"La mina: la pega, desde el refugio": [
+"editor/esquema_trabajos_mundo.py"
+],
+"La mina: peligro y cansancio": [
+"editor/esquema_trabajos_mundo.py"
+],
+"La mina: sanear el techo": [
+"editor/esquema_trabajos_mundo.py"
+],
+"La mina: te apartas a tiempo": [
+"editor/esquema_trabajos_mundo.py"
+],
+"La mina: te mareas con el gas": [
+"editor/esquema_trabajos_mundo.py"
+],
+"La mina: techo saneado": [
+"editor/esquema_trabajos_mundo.py"
+],
+"La mina: turno cumplido": [
+"editor/esquema_trabajos_mundo.py"
+],
+"La mina: un cruce": [
+"editor/esquema_trabajos_mundo.py"
+],
+"La mina: vagoneta en el pozo": [
+"editor/esquema_trabajos_mundo.py"
+],
+"La mina: vagoneta llena": [
+"editor/esquema_trabajos_mundo.py"
+],
+"La mina: ¡pega!": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "La mira va de menos uno a uno. Si la zona es pequeña, el paso se acorta solo.": [
 "editor/esquema_ocio.py"
@@ -33887,6 +34979,9 @@
 "La paga extra, en euros": [
 "editor/esquema_golpes.py"
 ],
+"La pala rasca el suelo y echa el mineral en la vagoneta de hierro.": [
+"juego/catalogo_sonidos.py"
+],
 "La panadera": [
 "data/datos/misiones_extra3.json",
 "data/datos/misiones_extra3.json",
@@ -33901,6 +34996,15 @@
 ],
 "La parada principal de taxis. Puedes pedir que te lleven a cualquier sitio o ponerte tú al volante y hacer carreras.": [
 "data/datos/ciudad.json"
+],
+"La parcela": [
+"editor/esquema_trabajos_mundo.py"
+],
+"La parcela está seca": [
+"editor/esquema_trabajos_mundo.py"
+],
+"La parcela ya está sembrada.": [
+"juego/trabajos_mundo.py"
 ],
 "La parte nueva de San Lucero: bancos, la estación, la comisaría y el bingo.": [
 "data/datos/mapas/san_lucero.json"
@@ -34361,6 +35465,12 @@
 "La tienda íntima, contenido para adultos": [
 "editor/esquema_noches.py"
 ],
+"La tierra que se abre al arar o al cosechar: suena hacia donde está el surco. Llévalo delante con el volante.": [
+"juego/catalogo_sonidos.py"
+],
+"La tierra se seca cada día, más en verano. La lluvia riega sola.": [
+"juego/menus_trabajos_mundo.py"
+],
 "La tierra y la semilla": [
 "data/datos/iglesias.json"
 ],
@@ -34402,6 +35512,9 @@
 ],
 "La tubería lleva una etiqueta de encargo. Quien paga el cobre no es la Peña: es una empresa llamada Aguas del Ocaso.": [
 "data/mods/bahia_del_ocaso.json"
+],
+"La vara silba entre las ramas y caen las aceitunas.": [
+"juego/catalogo_sonidos.py"
 ],
 "La velocidad punta de más la da cada nivel de la mejora (cuánto da cada nivel).": [
 "editor/esquema_vehiculos.py"
@@ -34523,6 +35636,12 @@
 "Laboratorio. Tienes material para {material} {v}": [
 "juego/laboratorio.py"
 ],
+"Labrar la parcela con el tractor": [
+"juego/menus_trabajos_mundo.py"
+],
+"Labrar tu parcela": [
+"juego/menus_trabajos_mundo.py"
+],
 "Ladrido": [
 "juego/catalogo_sonidos.py"
 ],
@@ -34592,6 +35711,9 @@
 ],
 "Lanzas el anzuelo. Cuando oigas que pican, pulsa Espacio enseguida. No te muevas.": [
 "juego/extras.py"
+],
+"Lanzas el aro por el otro lado. Un compañero lanza otro a tiempo y lo sacan, pero el contramaestre lo apunta.": [
+"juego/faenas.py"
 ],
 "Larga, negra y con los cristales tintados.": [
 "data/mods/noches_de_neon.json"
@@ -34679,6 +35801,9 @@
 ],
 "Las bandas vencidas intentan recuperar tus barrios. La lealtad baja si pasan días sin que pises el barrio; la defensa sube con guardias, refuerzos, lealtad y tu banda; y la amenaza dice si se prepara algo contra él. Todo se maneja más abajo, en Defensa de tus barrios.": [
 "juego/menus_extra.py"
+],
+"Las bisagras que chirrían y el golpe de hierro: la rampa del ferry baja o sube.": [
+"juego/catalogo_sonidos.py"
 ],
 "Las botellas de nitro están vacías: en un taller te las llenan.": [
 "data/datos/vida.json"
@@ -34801,6 +35926,9 @@
 "Las etiquetas llevan el sello de una imprenta de Puerto Bravo. Alguien de la ciudad paga todo esto.": [
 "data/mods/valdeolmos.json"
 ],
+"Las faenas cambian con la estación: cada estación dura una semana. Con lluvia, con el tractor no se puede.": [
+"juego/menus_trabajos_mundo.py"
+],
 "Las fases. Un golpe preparado tiene cinco, y el juego las dice: entrada, control, caja, salida y huida. La tecla O te dice en cuál vas. La caja ya no se coge al momento: tarda entre {entero} y {entero2} segundos según el local, y más en un banco. Se oye cómo avanza. Si te apartas, se para.": [
 "juego/golpes.py"
 ],
@@ -34833,6 +35961,9 @@
 ],
 "Las hipotecas se piden al comprar: ve a la casa o al negocio que quieras y elige comprar con hipoteca": [
 "juego/menus_honrado.py"
+],
+"Las malas hierbas crecen cada día y le quitan fuerza al cultivo.": [
+"juego/menus_trabajos_mundo.py"
 ],
 "Las manos atadas": [
 "data/datos/noches.json"
@@ -34963,6 +36094,9 @@
 "Las teclas W, A, S y D son tu bastón: dicen qué hay en cada dirección y a qué distancia está la pared.": [
 "juego/ayuda.py"
 ],
+"Las teclas de este trabajo": [
+"juego/faenas.py"
+],
 "Las teclas de la cabina y lo que hay que hacer.": [
 "juego/ferrocarril.py"
 ],
@@ -34983,6 +36117,9 @@
 ],
 "Las vendes al precio de hoy y te dice si con ellas ganas o pierdes respecto a lo que te costaron. Si tienes menos de diez, vendes las que tengas.": [
 "juego/menus_extra.py"
+],
+"Las voces del contramaestre se cumplen con su tecla, antes de que pasen unos segundos: «larga a proa», flecha arriba; «larga a popa», flecha abajo; «cabo de babor», flecha izquierda; «cabo de estribor», flecha derecha; «sube la rampa», Intro; «trinca los coches», Espacio. En la travesía: un pasajero mareado se atiende con Intro; con «hombre al agua», la flecha del lado por el que ha caído lanza el aro; baldear la cubierta es Espacio. Al llegar, el bolardo del muelle suena y se mueve: Espacio lanza la estacha cuando suena delante. ": [
+"juego/faenas.py"
 ],
 "Las voces grabadas de las escenas de la historia en otros idiomas. Las del español vienen con el juego.": [
 "juego/menus_componentes.py"
@@ -35297,6 +36434,9 @@
 "Le llevas de la mano hasta un agente. Antes de irte, el niño te dice adiós con la manita.": [
 "data/datos/vida.json"
 ],
+"Le llevas una bolsa y un vaso de agua, y le acompañas a cubierta a que le dé el aire. Te lo agradece.": [
+"juego/faenas.py"
+],
 "Le mandas {lower} a domicilio, con {envio} euros de envío. {nombre} te escribe para darte las gracias{v}. En mano le habría hecho más ilusión. Ahora {afinidad_txt}.": [
 "juego/menus_adultos.py"
 ],
@@ -35598,6 +36738,9 @@
 "Licencia de conducción ferroviaria": [
 "data/datos/vida.json"
 ],
+"Licencia de patrón de pasaje": [
+"data/datos/vida.json"
+],
 "Licencia de piloto comercial": [
 "data/datos/vida.json"
 ],
@@ -35606,6 +36749,9 @@
 ],
 "Licencia que pide": [
 "editor/esquema_tren.py"
+],
+"Licencia que pide para llevarlo": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Licencias y permisos": [
 "editor/esquema_ocio.py"
@@ -36018,6 +37164,10 @@
 "Llegas al suelo demasiado deprisa y te das un buen golpe.": [
 "data/datos/vida.json"
 ],
+"Llegas al tajo, el frente de arranque. {capataz} te da la perforadora: «Hoy toca dar {barrenos} barrenos. Luego, la pega, y a cargar».": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "Llegas antes de hora": [
 "editor/esquema_tren.py"
 ],
@@ -36051,6 +37201,10 @@
 ],
 "Llegas {p} de {n}.": [
 "juego/ocio_juegos.py"
+],
+"Llegáis a {destino}. Hay que lanzar la estacha al bolardo del muelle: el bolardo suena y se mueve de un lado a otro con el balanceo. Lánzala con Espacio cuando lo oigas justo delante.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
 ],
 "Llegáis antes de la hora": [
 "editor/esquema.py"
@@ -36308,6 +37462,9 @@
 ],
 "Llevabas tanto sin entrar que {nombre} ha vuelto al mercado. Te quedan {n} euros de su valor.": [
 "juego/enlinea.py"
+],
+"Llevar el ferry de patrón en la salida {salida}: unos {e}": [
+"juego/menus_trabajos_mundo.py"
 ],
 "Llevar el timón: navegar unos metros y cambiar de rumbo": [
 "editor/esquema.py"
@@ -36692,7 +37849,9 @@
 ],
 "Lo explica todo, sin empezar nada.": [
 "juego/ferrocarril.py",
-"juego/ferrocarril.py"
+"juego/ferrocarril.py",
+"juego/menus_trabajos_mundo.py",
+"juego/menus_trabajos_mundo.py"
 ],
 "Lo fresco va a la nevera y lo demás a la despensa, hasta donde quepa. Lo que no quepa se queda contigo.": [
 "juego/menus_cocina.py"
@@ -36999,6 +38158,9 @@
 "Lo que corre cuando se cansa": [
 "editor/esquema_policia.py"
 ],
+"Lo que corre el tiempo en el puente": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Lo que corre, en metros por segundo": [
 "editor/esquema_policia.py",
 "editor/esquema_policia.py"
@@ -37200,6 +38362,9 @@
 "editor/esquema_honrado.py",
 "editor/esquema_honrado.py"
 ],
+"Lo que empuja la mar a un lado": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Lo que encuentres o robes por ahí va a la mochila, si te cabe.": [
 "juego/mochila.py"
 ],
@@ -37247,6 +38412,9 @@
 ],
 "Lo que hace al tomarla. Lo que llevas se toma desde tus sustancias, con Mayúsculas Z.": [
 "juego/menus_adultos.py"
+],
+"Lo que hace cada tecla aquí.": [
+"juego/faenas.py"
 ],
 "Lo que hace con el depósito lleno.": [
 "editor/esquema_vuelo.py"
@@ -37411,6 +38579,9 @@
 "Lo que paga como poco, aunque esté saturado, por ciento": [
 "editor/esquema.py"
 ],
+"Lo que paga de más la compañía a un esquirol, por ciento": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Lo que paga el encargo, como poco": [
 "editor/esquema_vuelo.py"
 ],
@@ -37440,6 +38611,9 @@
 ],
 "Lo que pasa después, tras un relato": [
 "editor/esquema.py"
+],
+"Lo que pasa el reloj del juego al acabar.": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Lo que pasa el reloj del juego al acabar. Si sales antes, una parte.": [
 "editor/esquema_iglesias.py"
@@ -37542,8 +38716,17 @@
 "Lo que resta cada error": [
 "editor/esquema_locales.py"
 ],
+"Lo que resta cada fallo de la paga del marinero, por ciento": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Lo que resta cada queja del pasaje, por ciento": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Lo que resta cada tarea o cliente que se queda sin hacer": [
 "editor/esquema_locales.py"
+],
+"Lo que resta cada vez que te pierdes en las galerías, por ciento de la base": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Lo que sabes de sus gustos en la intimidad. ": [
 "juego/noches.py"
@@ -37702,6 +38885,9 @@
 "Lo que se paga, al ser detenido, por cada helicóptero derribado": [
 "editor/esquema.py"
 ],
+"Lo que se paga, por ciento, a quien aún no se ha ganado la confianza": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Lo que se pide en los locales con esta carta. Cada uno dice cuánta hambre y cuánta sed quita y cuánta salud da.": [
 "editor/esquema.py"
 ],
@@ -37727,8 +38913,14 @@
 "Lo que se queda un camello, por ciento": [
 "editor/esquema.py"
 ],
+"Lo que se siembra depende de la estación.": [
+"juego/menus_trabajos_mundo.py"
+],
 "Lo que se suma por cada punto de rareza, por ciento": [
 "editor/esquema_imperio.py"
+],
+"Lo que se tuerce el tractor solo, en metros por segundo": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Lo que se ve si no llevas dinero negro": [
 "editor/esquema_iglesias.py"
@@ -37774,6 +38966,9 @@
 ],
 "Lo que sube lo que da, por ciento sobre la base": [
 "editor/esquema_honrado.py"
+],
+"Lo que sube o baja cada día el precio de la cosecha, por ciento": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Lo que sube o baja el negocio con su nombre, por ciento": [
 "editor/esquema_honrado.py"
@@ -38585,6 +39780,9 @@
 "juego/bolsa.py",
 "data/datos/vida.json"
 ],
+"Los jornales del tío Anselmo: arar, cosechar, varear la aceituna, vendimiar y cargar sacos, según la estación.": [
+"data/datos/vida.json"
+],
 "Los justos. Ni muchos ni pocos.": [
 "juego/respuestas_datos1.py"
 ],
@@ -38619,6 +39817,9 @@
 ],
 "Los mensajes de la partida, del más reciente al más antiguo.": [
 "juego/menus_online.py"
+],
+"Los mineros están en huelga": [
+"juego/menus_trabajos_mundo.py"
 ],
 "Los mods se instalan en Opciones, Actualizaciones, Componentes, o se hacen con el editor de mods.": [
 "juego/gestor_mods.py"
@@ -38796,6 +39997,9 @@
 "Los trabajos con vehículo se empiezan todos igual: te subes al vehículo adecuado y pulsas la J. Un taxi para llevar clientes, una ambulancia, un autobús, un camión, una furgoneta de helados.": [
 "data/datos/misiones.json"
 ],
+"Los trabajos de la Mina La Esperanza, de la cooperativa de Villaseca y del ferry a las islas: lo que guía, lo que avisa de un peligro y lo que se oye al trabajar. La galería, la perforadora, el detector de grisú, el surco, el motor del ferry y las olas se repiten sin corte: el final debe empalmar con el principio.": [
+"juego/catalogo_sonidos.py"
+],
 "Los tres del banco trabajan para ti, aunque todavía no lo sepan. El ayuntamiento, el campo y el mercado. Falta ordenarlo.": [
 "data/datos/misiones_extra2.json"
 ],
@@ -38810,6 +40014,9 @@
 ],
 "Los turistas vienen por los ciervos, hij[o|a]. Sin ciervos no hay balneario.": [
 "data/datos/misiones_extra2.json"
+],
+"Los turnos de la mina, las faenas del campo y los trabajos del ferry. Dentro, F1 dice las teclas de cada uno.": [
+"juego/menus_juego.py"
 ],
 "Los tuyos que estén cerca y los de la banda": [
 "juego/golpes.py"
@@ -39024,7 +40231,9 @@
 ],
 "Lugar del mapa": [
 "editor/esquema_iglesias.py",
-"editor/esquema_iglesias.py"
+"editor/esquema_iglesias.py",
+"editor/esquema_trabajos_mundo.py",
+"editor/esquema_trabajos_mundo.py"
 ],
 "Lugar donde acaba, en vez de la estación": [
 "editor/esquema_tren.py"
@@ -39145,6 +40354,12 @@
 "Límite del tren, {a}; del tranvía, {b}; manipulador de {c} puntos": [
 "editor/esquema_tren.py"
 ],
+"Límite en el canal, en nudos": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Límite en mar abierto, en nudos": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Límite tras pasar una señal en amarillo, hasta la siguiente": [
 "editor/esquema_tren.py"
 ],
@@ -39172,8 +40387,14 @@
 "Línea de tren o de tranvía": [
 "editor/esquema_tren.py"
 ],
+"Línea del ferry": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Líneas de tren y de tranvía: paradas, límites y horarios": [
 "editor/esquema_tren.py"
+],
+"Líneas del ferry": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Lúa": [
 "juego/persecucion.py",
@@ -39223,6 +40444,9 @@
 ],
 "Mal.": [
 "juego/respuestas_datos2.py"
+],
+"Malas hierbas que crecen cada día": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Maleducado: le contestas con calma o no": [
 "editor/esquema_locales.py"
@@ -39420,6 +40644,9 @@
 "Marca en el GPS dónde hay aparcado un vehículo de ese oficio. Tres servicios hacen un turno.": [
 "juego/menus_honrado.py"
 ],
+"Marca en el GPS dónde se trabaja. Cada turno entero cuenta para tu contrato.": [
+"juego/menus_honrado.py"
+],
 "Marca en el GPS la oficina de empleo más cercana. Allí eliges la jornada, y cuenta como turno de tu contrato.": [
 "juego/menus_honrado.py"
 ],
@@ -39533,6 +40760,30 @@
 "data/mods/costa_dorada.json",
 "data/mods/costa_dorada.json",
 "data/mods/costa_dorada.json"
+],
+"Marinero en el ferry": [
+"juego/faenas.py"
+],
+"Marinero: empieza el turno": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Marinero: estacha al agua": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Marinero: estacha en el bolardo": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Marinero: la paga": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Marinero: lanzar la estacha": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Marinero: voz cumplida": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Marinero: voz fallada": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Marineros, dados y un tablón de encargos que es mejor no leer en voz alta.": [
 "data/datos/ciudad.json"
@@ -39761,6 +41012,10 @@
 ],
 "Mañana sale lo del casino. Los repartidores no se atreven, así que me queda una persona de confianza: tú.": [
 "data/mods/bahia_del_ocaso.json"
+],
+"Mañana se acaba el alquiler de tu parcela de Villaseca. Si no lo renuevas en la cooperativa, la pierdes con lo que tenga.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
 ],
 "Mañana se paga la nómina entera, por primera vez desde el verano. Aquí no se te va a olvidar.": [
 "data/datos/misiones_extra3.json"
@@ -40005,6 +41260,9 @@
 "Megafonía del andén: tren con destino {destino}, va a efectuar su salida. Atención al cierre de puertas.": [
 "data/datos/ferrocarril.json"
 ],
+"Megafonía del ferry": [
+"juego/catalogo_sonidos.py"
+],
 "Megafonía del tren": [
 "juego/catalogo_sonidos.py"
 ],
@@ -40037,6 +41295,9 @@
 ],
 "Mejor sol{o} que mal acompañad{o}, que decía mi madre.": [
 "juego/respuestas_datos1.py"
+],
+"Mejora de la paga con la cooperativa, por ciento": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Mejora de un negocio": [
 "editor/esquema_honrado.py"
@@ -40110,6 +41371,9 @@
 ],
 "Mendoza te cuenta las monedas una a una, riéndose.": [
 "data/datos/misiones_extra.json"
+],
+"Menos con mucho cansancio.": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Menos cuanto más regatea.": [
 "editor/esquema_locales.py"
@@ -40259,6 +41523,9 @@
 "Menú, volver atrás": [
 "juego/catalogo_sonidos.py"
 ],
+"Menú: {t}": [
+"juego/faenas.py"
+],
 "Menús, móvil y avisos del juego": [
 "juego/catalogo_sonidos.py"
 ],
@@ -40385,6 +41652,9 @@
 ],
 "Metros": [
 "editor/esquema_ocio.py"
+],
+"Metros a cada lado de la derrota que tiene el canal": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Metros a los que afloja del todo": [
 "editor/esquema.py",
@@ -40536,6 +41806,9 @@
 "editor/esquema_imperio.py",
 "editor/esquema_policia.py"
 ],
+"Metros a los que te sales del surco": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Metros a los que te sigue": [
 "editor/esquema_defensa.py"
 ],
@@ -40565,6 +41838,9 @@
 ],
 "Metros a los que, si te alejas, lo levantan": [
 "editor/esquema_policia.py"
+],
+"Metros a un lado del surco que aún cuentan como bien": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Metros a un lado o a otro de la rampa que valen": [
 "editor/esquema_vehiculos.py"
@@ -40617,6 +41893,9 @@
 "Metros antes de un paso a nivel desde los que vale la bocina": [
 "editor/esquema_tren.py"
 ],
+"Metros antes del final en que se avisa de la cabecera": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Metros antes y después del cruce que dura la curva": [
 "editor/esquema_tren.py"
 ],
@@ -40626,8 +41905,17 @@
 "Metros de altitud que cambia por segundo": [
 "editor/esquema_vuelo.py"
 ],
+"Metros de cada surco": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Metros de grosor del tablero de un puente": [
 "editor/esquema_vehiculos.py"
+],
+"Metros de la travesía de una línea que no dice los suyos": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Metros de la travesía, desde el puente": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Metros de margen para parar en la marca, en tren": [
 "editor/esquema_tren.py"
@@ -40635,11 +41923,20 @@
 "Metros de un sitio con gente a los que estás a salvo": [
 "editor/esquema_defensa.py"
 ],
+"Metros de un surco": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Metros de vía tras la última estación, hasta la topera": [
 "editor/esquema_tren.py"
 ],
 "Metros del agua a los que tienes que estar en tierra": [
 "editor/esquema_limpieza.py"
+],
+"Metros del canal balizado a la salida y a la llegada": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Metros del muelle desde los que hay que anunciar la llegada": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Metros desde el cruce": [
 "editor/esquema_vehiculos.py"
@@ -40687,6 +41984,9 @@
 "Metros por segundo con el propulsor": [
 "editor/esquema_vehiculos.py"
 ],
+"Metros por segundo del tractor": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Metros por segundo desde los que se golpea el muelle": [
 "editor/esquema_vehiculos.py"
 ],
@@ -40707,6 +42007,9 @@
 ],
 "Metros que alcanza a toda fuerza": [
 "editor/esquema_ocio.py"
+],
+"Metros que corrige cada toque de volante": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Metros que da un depósito lleno a velocidad de crucero": [
 "editor/esquema.py"
@@ -40972,13 +42275,24 @@
 "data/datos/misiones_honrada.json"
 ],
 "Mina": [
-"juego/catalogo_sonidos.py"
+"juego/catalogo_sonidos.py",
+"editor/esquema_trabajos_mundo.py"
 ],
 "Mina La Esperanza": [
-"data/datos/mapas/monteferro.json"
+"data/datos/mapas/monteferro.json",
+"data/datos/trabajos_mundo.json"
+],
+"Mina: {get} euros el turno": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Minas": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Minas de Monteferro": [
 "juego/bolsa.py",
+"data/datos/vida.json"
+],
+"Minería": [
 "data/datos/vida.json"
 ],
 "Minutos antes de la cita en que sale a buscarte": [
@@ -41016,6 +42330,9 @@
 ],
 "Minutos que dura la procesión": [
 "editor/esquema_iglesias.py"
+],
+"Minutos que dura la travesía": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Minutos que dura una guerra": [
 "servidor/opciones.py"
@@ -41299,6 +42616,12 @@
 "Misión completada: %s. Ya cobraste por ayudar en ella.": [
 "servidor/nucleo.py"
 ],
+"Misión con la que pasa a la cooperativa": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Misión con la que se gana su confianza": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Misión de la zona": [
 "editor/esquema_limpieza.py"
 ],
@@ -41307,6 +42630,9 @@
 ],
 "Misión del grupo, {titulo}: {texto}": [
 "juego/menus_enlinea.py"
+],
+"Misión desde la que hay huelga": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Misión disponible": [
 "juego/catalogo_sonidos.py"
@@ -41319,6 +42645,9 @@
 ],
 "Misión necesaria para que abra": [
 "editor/esquema.py"
+],
+"Misión que mejora la nómina": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Misión {get}: {get2}": [
 "juego/voces.py"
@@ -41655,6 +42984,9 @@
 "Motor de tractor": [
 "juego/catalogo_sonidos.py"
 ],
+"Motor del ferry": [
+"juego/catalogo_sonidos.py"
+],
 "Motor en marcha.": [
 "juego/conduccion.py"
 ],
@@ -41712,6 +43044,9 @@
 ],
 "Mucho ruido.": [
 "juego/respuestas_datos1.py"
+],
+"Muchos frutos pequeños cayendo sobre la tela: recoges la manta o vacías el cubo en el remolque.": [
+"juego/catalogo_sonidos.py"
 ],
 "Mudaros a otra casa tuya": [
 "juego/convivencia.py"
@@ -41965,6 +43300,9 @@
 "Mármol, aire acondicionado y una fuente en el vestíbulo.": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"Más a menudo con mucho cansancio; menos con la cooperativa.": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Más abajo están la página del proyecto, dónde avisar de un fallo y el perfil del autor en Mastodon.": [
 "juego/menus_juego.py"
 ],
@@ -42007,6 +43345,9 @@
 "Más lejos de la marca, los viajeros se quejan al abrir.": [
 "editor/esquema_tren.py"
 ],
+"Más lento para reaccionar y más accidentes.": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Más opciones": [
 "editor/esquema.py"
 ],
@@ -42015,6 +43356,12 @@
 ],
 "Más rápido, algo más, hasta la mitad de más. Que caiga antes del siguiente cruce.": [
 "editor/esquema_vehiculos.py"
+],
+"Más rápido, golpe al muelle.": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Más salud, más kilos.": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Más seguro para ti. Tarda un poco y puede que no lleguen a tiempo.": [
 "juego/dependiente.py"
@@ -42466,6 +43813,9 @@
 "Navega hasta la Plataforma Neptuno, atraca y entra en la Sala de control.": [
 "data/datos/misiones_extra2.json"
 ],
+"Navegación, maniobra en puerto, radio, reglamento de abordajes y seguridad del pasaje, con prácticas en el puente de un ferry.": [
+"data/datos/vida.json"
+],
 "Navegación, meteorología, radio y horas de vuelo con instructor.": [
 "data/datos/vida.json"
 ],
@@ -42474,6 +43824,9 @@
 ],
 "Naviera Poniente": [
 "juego/bolsa.py",
+"data/datos/vida.json"
+],
+"Naviera del Poniente": [
 "data/datos/vida.json"
 ],
 "Necesita pista para aterrizar": [
@@ -42955,6 +44308,9 @@
 "No cobras nada, pero tu nombre sale en una placa. Ganas mucha fama.": [
 "data/datos/misiones_extra.json"
 ],
+"No cobras, pero los vecinos y tu ánimo lo agradecen. Una vez al día.": [
+"juego/menus_trabajos_mundo.py"
+],
 "No cobras, y el aparato de la compañía se queda aquí.": [
 "juego/vuelo_pantalla.py"
 ],
@@ -43057,6 +44413,9 @@
 "No es problema tuyo... o sí.": [
 "data/datos/vida.json"
 ],
+"No es tiempo de sembrar {cultivo}.": [
+"juego/trabajos_mundo.py"
+],
 "No estoy muy al día, pero si me entero de algo te lo cuento.": [
 "juego/respuestas_datos2.py"
 ],
@@ -43078,6 +44437,9 @@
 ],
 "No está mal. Disparas como principiante, pero principiante con suerte. Desde hoy mi almacén está abierto para ti, y a mejor precio que la armería del centro.": [
 "data/datos/misiones.json"
+],
+"No estás cansad[o|a].": [
+"juego/faenas.py"
 ],
 "No estás en ninguna banda": [
 "juego/menus_enlinea.py"
@@ -43139,6 +44501,9 @@
 ],
 "No hace ruido: nadie se asusta ni llama a la policía por los disparos.": [
 "data/datos/armas.json"
+],
+"No haces nada más: la travesía sigue.": [
+"juego/menus_trabajos_mundo.py"
 ],
 "No haces nada. No pasa nada.": [
 "juego/honrado.py"
@@ -43277,6 +44642,12 @@
 ],
 "No hay nada que perdonar. {nombre} no sabe a qué te refieres.": [
 "juego/encuentros.py"
+],
+"No hay nada sembrado que escardar.": [
+"juego/trabajos_mundo.py"
+],
+"No hay nada sembrado que regar.": [
+"juego/trabajos_mundo.py"
 ],
 "No hay nadie a tu alcance: el espray solo llega a {alcance}. No gastas nada.": [
 "juego/defensa.py",
@@ -43732,7 +45103,8 @@
 "juego/ferrocarril.py",
 "juego/limpieza.py",
 "juego/trabajos.py",
-"juego/trabajos.py"
+"juego/trabajos.py",
+"juego/trabajos_mundo.py"
 ],
 "No puedes trabajar mientras te busca la policía.": [
 "juego/limpieza.py",
@@ -44135,8 +45507,18 @@
 "No te haces enemigos. Tampoco cambias gran cosa.": [
 "data/datos/misiones_honrada.json"
 ],
+"No te has retirado y el gas te marea: la cabeza te da vueltas hasta que la ventilación lo limpia.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "No te la juegas, pero se lleva lo que ha cogido y cuenta como un error.": [
 "juego/dependiente.py"
+],
+"No te llega ni para un café.": [
+"juego/menus_trabajos_mundo.py"
+],
+"No te llega para el bocadillo.": [
+"juego/menus_trabajos_mundo.py"
 ],
 "No te llega para igualar entero: juegas por lo que tienes.": [
 "juego/ocio_poquer.py"
@@ -44307,6 +45689,9 @@
 "No tienes contrato fijo: trabajas por tu cuenta, cuando quieres.": [
 "juego/honrado.py"
 ],
+"No tienes cosecha que vender.": [
+"juego/trabajos_mundo.py"
+],
 "No tienes dinero en el banco.": [
 "juego/menus_capo.py"
 ],
@@ -44390,6 +45775,12 @@
 "No tienes para las facturas y los impuestos: faltan {falta} euros. Quedan a deber con un recargo. Si se repite, te embargarán parte de lo que ganes.": [
 "juego/honrado.py",
 "data/datos/vida.json"
+],
+"No tienes parcela alquilada.": [
+"juego/trabajos_mundo.py"
+],
+"No tienes parcela.": [
+"juego/trabajos_mundo.py"
 ],
 "No tienes perro.": [
 "juego/extras3.py"
@@ -44478,6 +45869,9 @@
 ],
 "No, me quedo": [
 "juego/menus_honrado.py"
+],
+"No, mejor no": [
+"juego/menus_trabajos_mundo.py"
 ],
 "No, no tengo. Sobrinos, eso sí, unos cuantos.": [
 "juego/respuestas_datos1.py"
@@ -44685,6 +46079,10 @@
 "editor/esquema_ocio.py",
 "editor/esquema_ocio.py",
 "editor/esquema_sustancias.py",
+"editor/esquema_trabajos_mundo.py",
+"editor/esquema_trabajos_mundo.py",
+"editor/esquema_trabajos_mundo.py",
+"editor/esquema_trabajos_mundo.py",
 "editor/esquema_tren.py",
 "editor/esquema_tren.py",
 "editor/esquema_tren.py",
@@ -44734,6 +46132,9 @@
 ],
 "Nombre de tu banda. Fundarla cuesta {precio} euros": [
 "juego/menus_enlinea.py"
+],
+"Nombre del barco": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Nombre del mod": [
 "editor/esquema.py"
@@ -44785,6 +46186,7 @@
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema_limpieza.py",
+"editor/esquema_trabajos_mundo.py",
 "editor/esquema_vehiculos.py",
 "editor/esquema_vehiculos.py"
 ],
@@ -44986,6 +46388,12 @@
 ],
 "Nube": [
 "data/datos/gente.json"
+],
+"Nudos a los que, como mucho, se llega al muelle": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Nudos del ferry a toda máquina": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Nueva misión disponible: {titulo}, en {nombre_lugar}.": [
 "juego/misiones.py"
@@ -45277,6 +46685,9 @@
 "data/mods/penas_altas.json",
 "data/mods/penas_altas.json"
 ],
+"Olas contra el casco": [
+"juego/catalogo_sonidos.py"
+],
 "Oleada {k} de {total}: {len} de {banda}.": [
 "juego/guerra.py"
 ],
@@ -45346,6 +46757,9 @@
 ],
 "Orden en la línea de tranvía": [
 "editor/esquema.py"
+],
+"Orden: {o} Con {t}.": [
+"juego/faenas.py"
 ],
 "Orientación y GPS": [
 "juego/catalogo_sonidos.py"
@@ -45515,6 +46929,9 @@
 "Os vais a vivir allí los dos. A partir de ahora es en esa casa donde está.": [
 "juego/convivencia.py"
 ],
+"Otoño": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Otra agencia. Y ahora saben que existes.": [
 "data/mods/el_diablo.json"
 ],
@@ -45675,6 +47092,15 @@
 "Paga base": [
 "editor/esquema.py"
 ],
+"Paga de baja tras un accidente grave, por ciento": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Paga de base de un turno": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Paga de base de un turno en la mina": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Paga de la banda: {paga}, {sueldo} euros cada uno cada medianoche": [
 "juego/capo.py"
 ],
@@ -45683,6 +47109,12 @@
 ],
 "Paga de más por llegar deprisa": [
 "editor/esquema.py"
+],
+"Paga de una travesía de marinero": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Paga de una travesía de patrón": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Paga fija del servicio": [
 "editor/esquema_tren.py"
@@ -45702,11 +47134,26 @@
 "Paga máxima reconocida por un encargo repetible": [
 "servidor/opciones.py"
 ],
+"Paga por cada vagoneta": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Paga por las ocho horas": [
 "editor/esquema.py"
 ],
 "Paga por resolverlo": [
 "editor/esquema.py"
+],
+"Paga por surco": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Paga por surco bien hecho": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Paga por vagoneta": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Paga unos {e} si cumples el turno entero: {d}": [
+"juego/menus_trabajos_mundo.py"
 ],
 "Paga unos {n} euros, más los extras por puntualidad y por marcha suave.": [
 "juego/ferrocarril.py"
@@ -45903,6 +47350,12 @@
 ],
 "Palabra con la que empieza el sitio": [
 "editor/esquema.py"
+],
+"Palada de mineral": [
+"juego/catalogo_sonidos.py"
+],
+"Paladas para llenar una vagoneta": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Palanca derecha a los lados: cambiar de carril para adelantar. Pilotando un helicóptero o una avioneta, a la derecha sube y a la izquierda baja": [
 "juego/mando.py"
@@ -46218,6 +47671,9 @@
 "Para eso hace falta la {lic}. Se saca en una academia o en la autoescuela, una sesión cada día.": [
 "juego/ferrocarril.py"
 ],
+"Para eso hace falta la {lic}. Se saca en una academia, una sesión cada día.": [
+"juego/trabajos_mundo.py"
+],
 "Para eso hace falta {a}. Se vende en la tienda discreta del club.": [
 "juego/noches.py",
 "data/datos/noches.json"
@@ -46506,6 +47962,9 @@
 ],
 "Para trabajar conmigo hay que valer.": [
 "juego/respuestas_datos2.py"
+],
+"Para trabajar en la mina durante la huelga. Te pregunta antes.": [
+"juego/menus_trabajos_mundo.py"
 ],
 "Para un conductor que valga 100; con menos, menos.": [
 "editor/esquema_golpes.py"
@@ -46837,6 +48296,9 @@
 "juego/noches.py",
 "data/datos/noches.json"
 ],
+"Parcela labrada: lo que siembres crecerá con más fuerza. Son las {hora}.": [
+"juego/menus_trabajos_mundo.py"
+],
 "Pardo": [
 "data/datos/gente.json"
 ],
@@ -47092,6 +48554,10 @@
 "Pasas volando por debajo de un puente: el aire se cierra y retumba con eco.": [
 "juego/catalogo_sonidos.py"
 ],
+"Pasas {horas} horas con la azada quitando malas hierbas. Te duelen los riñones, pero el cultivo respira.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "Pasas {horas} horas con los chavales del barrio: deberes, un partido y una charla de las que no se olvidan. En la calle se habla menos de ti y más de lo que haces. Son las {hora}.": [
 "juego/honrado.py",
 "data/datos/vida.json"
@@ -47216,6 +48682,12 @@
 "Pasos en una plaza, pie izquierdo": [
 "juego/catalogo_sonidos.py"
 ],
+"Pasos entre un cruce y el siguiente": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Pasos hasta el remolque": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Pasos que espera": [
 "editor/esquema_locales.py"
 ],
@@ -47297,6 +48769,30 @@
 ],
 "Patrón, con su artículo si lo lleva": [
 "editor/esquema_iglesias.py"
+],
+"Patrón: el velero por la proa": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Patrón: el velero se aparta": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Patrón: fuera del canal": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Patrón: golpe al muelle": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Patrón: la paga": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Patrón: sin anunciar la llegada": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Patrón: subir al puente": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Patrón: un velero": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Paula": [
 "data/mods/motor_y_asfalto.json",
@@ -47631,6 +49127,12 @@
 "Perfecto. Ya sabes orientarte a pie. Queda conducir.": [
 "data/datos/misiones.json"
 ],
+"Perforadora": [
+"juego/catalogo_sonidos.py"
+],
+"Perforando: {n} de {total} barrenos. Espacio.": [
+"juego/faenas.py"
+],
 "Perfume caro": [
 "data/datos/vida.json"
 ],
@@ -47866,6 +49368,9 @@
 "Pico de minero": [
 "data/mods/penas_altas.json"
 ],
+"Pico en la roca": [
+"juego/catalogo_sonidos.py"
+],
 "Picos, carabinas de monte y, bajo el mostrador, lo que sobró de la mina.": [
 "data/mods/penas_altas.json"
 ],
@@ -47877,6 +49382,9 @@
 ],
 "Pide descuento": [
 "editor/esquema_locales.py"
+],
+"Pide la confianza del jefe": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Pide parar": [
 "juego/catalogo_sonidos.py"
@@ -47899,6 +49407,12 @@
 ],
 "Pidiendo al router que abra el puerto...": [
 "panel_servidor/ventana.py"
+],
+"Piedras que caen y un golpe grave: un derrumbe en la mina, o la pega que rompe la roca.": [
+"juego/catalogo_sonidos.py"
+],
+"Piedras y rastrojo bajo la rueda, por un lado: el tractor se está saliendo del surco por ese lado.": [
+"juego/catalogo_sonidos.py"
 ],
 "Piercing en la oreja": [
 "data/datos/vida.json"
@@ -48205,6 +49719,9 @@
 "juego/menus.py",
 "juego/sistemas.py"
 ],
+"Plantas que tiene": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Plantas, cuadros y una alfombra": [
 "juego/sistemas.py",
 "data/datos/vida.json"
@@ -48298,6 +49815,12 @@
 ],
 "Plumas y gorro de lana": [
 "data/datos/vida.json"
+],
+"Plus de nocturnidad del turno de noche, por ciento de la base": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Plus de peligrosidad, por ciento de la base": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Plátanos": [
 "juego/compra.py",
@@ -48505,6 +50028,10 @@
 ],
 "Por aquí.": [
 "juego/respuestas_datos2.py"
+],
+"Por aquí. Los martillos se oyen más cerca.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
 ],
 "Por carretera no. En el helipuerto está el helicóptero de la compañía. ¿Has pilotado alguna vez?": [
 "data/datos/misiones_extra2.json"
@@ -48843,6 +50370,9 @@
 "Precio de la revisión": [
 "editor/esquema.py"
 ],
+"Precio de la semilla": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Precio de las armas sueltas, por ciento del de los pedidos": [
 "editor/esquema_imperio.py"
 ],
@@ -48866,6 +50396,15 @@
 ],
 "Precio de una vela": [
 "editor/esquema_iglesias.py"
+],
+"Precio del billete": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Precio del bocadillo a bordo": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Precio del café a bordo": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Precio del curso de recuperación de puntos": [
 "editor/esquema.py"
@@ -49181,6 +50720,9 @@
 "Prestigio por pieza, de voluntario": [
 "editor/esquema_limpieza.py"
 ],
+"Prestigio que cuesta cruzar el piquete": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Prestigio que da acompañar la procesión": [
 "editor/esquema_iglesias.py"
 ],
@@ -49220,6 +50762,9 @@
 ],
 "Prestigio que da una denuncia que sale bien": [
 "editor/esquema_limpieza.py"
+],
+"Prestigio que da unirse al piquete": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Prestigio que dan los donativos, como mucho, al día": [
 "editor/esquema_iglesias.py"
@@ -49285,6 +50830,9 @@
 ],
 "Prima, en tanto por ciento de la tarifa de reclutar": [
 "editor/esquema.py"
+],
+"Primavera": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Primer": [
 "juego/extras3.py",
@@ -49386,6 +50934,9 @@
 ],
 "Probabilidad de inspección al embarcar, por ciento": [
 "editor/esquema_imperio.py"
+],
+"Probabilidad de marearse con mala mar, por ciento": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Probabilidad de oír al ladrón en cada paso, por ciento": [
 "editor/esquema_locales.py"
@@ -49840,6 +51391,9 @@
 "Puedes venir a esa hora.": [
 "juego/menus_iglesia.py"
 ],
+"Puente del ferry": [
+"juego/faenas.py"
+],
 "Puerta de la iglesia": [
 "juego/catalogo_sonidos.py"
 ],
@@ -50118,6 +51672,9 @@
 "Pulsa Intro sobre uno para devolverlo a su volumen de serie": [
 "juego/menus_juego.py"
 ],
+"Pulsaciones de Espacio por barreno": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Pulsera de cuero": [
 "data/datos/vida.json"
 ],
@@ -50216,6 +51773,9 @@
 ],
 "Puntos al azar que se suman a cada barrio": [
 "editor/esquema.py"
+],
+"Puntos avante del telégrafo": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Puntos de búsqueda hasta los que llega como mucho": [
 "editor/esquema_defensa.py"
@@ -50710,6 +52270,9 @@
 "Quiosco de la Alameda": [
 "data/datos/ciudad.json"
 ],
+"Quita el hambre.": [
+"juego/menus_trabajos_mundo.py"
+],
 "Quita el marcador que guardaste el último. Los demás se quedan como están.": [
 "juego/menus_extra.py"
 ],
@@ -50724,6 +52287,9 @@
 "Quita la sed y recupera un poco después de correr o entrenar.": [
 "juego/compra.py",
 "data/datos/vida.json"
+],
+"Quita la sed.": [
+"juego/menus_trabajos_mundo.py"
 ],
 "Quita la sed. La comida también quita algo, pero menos.": [
 "juego/menus_juego.py"
@@ -50800,7 +52366,8 @@
 "editor/esquema.py"
 ],
 "Quién la lleva": [
-"editor/esquema_iglesias.py"
+"editor/esquema_iglesias.py",
+"editor/esquema_trabajos_mundo.py"
 ],
 "Quién lleva el grupo y quiénes vais en él. Caben cuatro.": [
 "juego/menus_enlinea.py"
@@ -50828,6 +52395,9 @@
 ],
 "Quién sabe.": [
 "juego/respuestas.py"
+],
+"Quién te recibe en el tajo": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Qué abre": [
 "editor/esquema_honrado.py"
@@ -51012,6 +52582,9 @@
 ],
 "Qué se envía": [
 "juego/menus_charla.py"
+],
+"Qué se hace con Espacio": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Qué se lleva": [
 "editor/esquema_vuelo.py"
@@ -51208,9 +52781,21 @@
 "Rally universitario de San Lucero": [
 "data/datos/vehiculos.json"
 ],
+"Rama con fruto": [
+"juego/catalogo_sonidos.py"
+],
+"Ramas con fruto por árbol, como poco": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Ramiro": [
 "servidor/bots.py",
 "data/datos/gente.json"
+],
+"Ramiro, el capataz": [
+"data/datos/trabajos_mundo.json"
+],
+"Rampa del ferry": [
+"juego/catalogo_sonidos.py"
 ],
 "Rampa delante, a {metros}. Hace falta ir a {velocidad} por hora.": [
 "juego/acrobacias.py",
@@ -51595,6 +53180,9 @@
 "Recoger la caja: {int} euros": [
 "juego/menus_juego.py"
 ],
+"Recoger la manta": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Recoger un objeto": [
 "editor/esquema.py"
 ],
@@ -51635,6 +53223,12 @@
 ],
 "Recoges {n} {v} de {nombre}. Llevas {v2}.": [
 "juego/calle.py"
+],
+"Recolección": [
+"juego/faenas.py"
+],
+"Recolección: varear o cortar rama a rama": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Recompensa": [
 "editor/esquema.py",
@@ -51831,6 +53425,9 @@
 "Reduce la velocidad para atracar.": [
 "juego/menus_lugares.py"
 ],
+"Reduces y el velero cruza por delante sin peligro.": [
+"juego/faenas.py"
+],
 "Reforma del local": [
 "data/datos/vida.json"
 ],
@@ -51892,6 +53489,12 @@
 ],
 "Regalos, contenido para adultos": [
 "editor/esquema.py"
+],
+"Regar": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Regar: {h} hora": [
+"juego/menus_trabajos_mundo.py"
 ],
 "Regata de las boyas": [
 "data/datos/vehiculos.json"
@@ -52068,6 +53671,9 @@
 "Rendirse: multa por cada nivel de búsqueda": [
 "editor/esquema.py"
 ],
+"Renovar el alquiler {d} días más: {e}": [
+"juego/menus_trabajos_mundo.py"
+],
 "Renta al día, en milésimas del precio de la casa": [
 "editor/esquema.py"
 ],
@@ -52079,6 +53685,9 @@
 ],
 "Renta mínima al día, en euros": [
 "editor/esquema.py"
+],
+"Renuevas el alquiler de la parcela: ahora es tuya hasta el día {d}.": [
+"juego/trabajos_mundo.py"
 ],
 "Repara, pinta y no pregunta.": [
 "data/mods/costa_dorada.json"
@@ -52490,6 +54099,12 @@
 "Ribera": [
 "data/mods/costa_dorada.json"
 ],
+"Riego": [
+"juego/catalogo_sonidos.py"
+],
+"Riesgo con la cooperativa, por ciento del de la compañía": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Riesgo de que te vean los guardacostas, por ciento": [
 "editor/esquema_imperio.py"
 ],
@@ -52817,6 +54432,9 @@
 "Ruedas de dos metros. Pasa por encima de casi todo.": [
 "data/datos/vehiculos.json"
 ],
+"Ruedas de hierro por los raíles: empujas una vagoneta de mineral hasta el pozo.": [
+"juego/catalogo_sonidos.py"
+],
 "Ruedas prestadas": [
 "data/datos/misiones.json"
 ],
@@ -53120,8 +54738,23 @@
 "Sacas {yo} contra {casa}. ¡Ganas {apuesta} euros!": [
 "juego/menus_lugares.py"
 ],
+"Saco {h} de {t}.": [
+"juego/faenas.py"
+],
+"Sacos de pienso, de grano o de abono, del almacén al remolque. Todo el año, llueva o no.": [
+"data/datos/trabajos_mundo.json"
+],
+"Sacos de una faena de carga": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Sacos, cuerdas y un cuadrilátero donde se arreglan las cosas sin armas.": [
 "data/mods/bahia_del_ocaso.json"
+],
+"Sacos, en una carga": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Sacos: {h} de {t}. Cansancio: {c} de 100.": [
+"juego/faenas.py"
 ],
 "Sagrario.": [
 "data/mods/bahia_del_ocaso.json"
@@ -53555,6 +55188,9 @@
 "Salud de más por cada victoria que lleves": [
 "editor/esquema.py"
 ],
+"Salud de más si se siembra en tierra labrada": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Salud del perro": [
 "editor/esquema_policia.py"
 ],
@@ -53566,6 +55202,9 @@
 ],
 "Salud máxima: {int} de 150. Se sube entrenando en un gimnasio": [
 "juego/menus_extra.py"
+],
+"Salud por debajo de la cual un accidente es grave": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Salud que cambia": [
 "editor/esquema.py"
@@ -53582,6 +55221,18 @@
 "Salud que da o quita": [
 "editor/esquema_honrado.py"
 ],
+"Salud que gana un día bien cuidado": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Salud que pierde con muchas malas hierbas": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Salud que pierde el cultivo un día seco": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Salud que pierde un día fuera de su estación": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Salud que pierdes al caer en una azotea": [
 "editor/esquema_vehiculos.py"
 ],
@@ -53594,6 +55245,21 @@
 "Salud que pierdes tú, como poco": [
 "editor/esquema_vuelo.py"
 ],
+"Salud que quita el tirón": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Salud que quita la pega si no te retiras": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Salud que quita marearse con el gas": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Salud que quita un derrumbe": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Salud que quita una explosión de grisú": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Salud que recupera": [
 "editor/esquema.py"
 ],
@@ -53605,6 +55271,9 @@
 ],
 "Salud {n} por ciento.": [
 "juego/partida.py"
+],
+"Salud: {s}.": [
+"juego/faenas.py"
 ],
 "Saludar": [
 "juego/menus_charla.py"
@@ -53720,8 +55389,17 @@
 "Sanción por cruzar un paso a nivel sin bocina": [
 "editor/esquema_tren.py"
 ],
+"Sanción por exceso de velocidad": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Sanción por golpear el muelle": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Sanción por rebasar una señal en rojo, en euros": [
 "editor/esquema_tren.py"
+],
+"Sanción por salirse del canal": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Sanción por un exceso de velocidad que frena el sistema": [
 "editor/esquema_tren.py"
@@ -53731,6 +55409,9 @@
 ],
 "Sandalias": [
 "data/datos/vida.json"
+],
+"Saneando el techo con el pico: Espacio.": [
+"juego/faenas.py"
 ],
 "Santos": [
 "data/mods/oficios_y_recados.json"
@@ -53787,6 +55468,12 @@
 ],
 "Se abren los cajones: empieza la carrera.": [
 "juego/catalogo_sonidos.py"
+],
+"Se acaba aquí. Lo que ya has hecho cuenta según el trabajo.": [
+"juego/faenas.py"
+],
+"Se acaba el alquiler": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Se acaba el plazo de {alias}. La recompensa ya no es para ti.": [
 "juego/recompensas.py",
@@ -53883,6 +55570,9 @@
 ],
 "Se avisa a los jugadores que haya dentro, con la cuenta atrás que tengas puesta en el servidor, que de serie son 20 segundos, y sus juegos se quedan esperando. El servidor lo guarda todo y se cierra, el juego se actualiza y, al terminar, el servidor vuelve a arrancar solo, igual que estaba, y los jugadores vuelven a entrar solos y siguen donde estaban. Si la actualización fallara, el servidor se vuelve a arrancar igualmente, con la versión que tenías. Todo queda apuntado en el archivo actualizacion punto log de la carpeta de registros.": [
 "juego/menus_actualizar.py"
+],
+"Se baja en la jaula y se recorren las galerías de oído: en cada cruce, los martillos del tajo suenan por donde hay que ir. En el tajo se perforan los barrenos con Espacio, se corre al refugio con flecha abajo cuando gritan «¡pega!», se sanea el techo con el pico y se carga el mineral en las vagonetas con Intro, empujándolas con flecha arriba hasta el pozo. Si cruje el entibado, flecha abajo te aparta; si pita el grisú, flecha abajo te retira a la galería ventilada y ni se te ocurra hacer chispas. El cansancio te hace más lento: R descansa. Es el trabajo mejor pagado del juego, con plus de peligrosidad y, de noche, de nocturnidad. Un turno al día.": [
+"juego/menus_trabajos_mundo.py"
 ],
 "Se baja uno": [
 "juego/conduccion.py"
@@ -54017,6 +55707,9 @@
 "Se dice al salir a por la carga.": [
 "editor/esquema_imperio.py"
 ],
+"Se dice como ayuda en el menú.": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Se dice cuando acaba el tiempo. Por ejemplo: Han entrado tres hombres con maletines.": [
 "editor/esquema.py"
 ],
@@ -54045,6 +55738,9 @@
 "Se están llevando las bombas del pozo del barrio.": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"Se firma en la bocamina o en la oficina de empleo.": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Se gana menos en cada venta, pero la clientela lo agradece: el nombre del negocio sube poco a poco.": [
 "juego/honrado.py"
 ],
@@ -54060,6 +55756,10 @@
 "Se guarda tu personaje en el servidor y vuelves al menú principal.": [
 "juego/menus_enlinea.py"
 ],
+"Se ha acabado el alquiler de tu parcela de Villaseca y no lo has renovado: la cooperativa se la da a otro.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "Se ha acabado el plazo de un asunto pendiente y se resuelve sin ti.": [
 "juego/honrado.py"
 ],
@@ -54072,6 +55772,9 @@
 ],
 "Se ha cortado la conexión con el servidor.": [
 "juego/reconexion.py"
+],
+"Se ha encargado otro compañero. El contramaestre lo apunta.": [
+"juego/faenas.py"
 ],
 "Se ha hecho tarde.": [
 "juego/sistemas.py"
@@ -54276,6 +55979,9 @@
 "Se oye una ambulancia: viene a atender a los heridos.": [
 "juego/calle.py"
 ],
+"Se paga a {e} el kilo, más o menos según el día. Crece bien {est}.": [
+"juego/menus_trabajos_mundo.py"
+],
 "Se paga ahora y sube la fama cada noche mientras dura.": [
 "juego/menus_imperio.py"
 ],
@@ -54294,11 +56000,17 @@
 "Se pasa el plazo": [
 "editor/esquema_policia.py"
 ],
+"Se pasa la cosecha": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Se pesca al atardecer, con el sol de cara.": [
 "data/mods/bahia_del_ocaso.json"
 ],
 "Se pide en el propio local que quiera comprar: allí mismo le dan a elegir entre pagar al contado o con hipoteca. Cuanto mejor nombre y más ingresos, mejores condiciones.": [
 "data/datos/misiones_honrada.json"
+],
+"Se pierde la parcela": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Se pierde un {pct} por ciento por el camino, y aquí no se blanquea más de lo que diga el tope del día": [
 "juego/menus_imperio.py"
@@ -54320,6 +56032,9 @@
 ],
 "Se puede hacer con el vehículo del jugador": [
 "editor/esquema.py"
+],
+"Se puede hacer con lluvia": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Se puede retar a los amigos conectados": [
 "editor/esquema_ocio.py"
@@ -54351,6 +56066,9 @@
 ],
 "Se recluta gente en Territorios, Tu banda. Hace falta tener al menos un territorio.": [
 "juego/golpes.py"
+],
+"Se recoge en cubo": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Se recorren en el orden en que aparecen. El tiempo límite, si lo pones, es para todo el recorrido.": [
 "editor/esquema.py"
@@ -54434,6 +56152,10 @@
 ],
 "Se te ha escapado. Pulsa P para lanzar otra vez.": [
 "juego/extras.py"
+],
+"Se te ha pasado la cosecha de la parcela: el {cultivo} se ha echado a perder en parte.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
 ],
 "Se te ha pegado un poco al fondo. Se puede comer, pero no es lo mismo.": [
 "juego/compra.py",
@@ -54641,6 +56363,9 @@
 "Seguir sentad[o|a] en el banco": [
 "juego/menus_iglesia.py"
 ],
+"Seguir trabajando": [
+"juego/faenas.py"
+],
 "Seguir tu camino": [
 "juego/honrado.py",
 "juego/menus_iglesia.py"
@@ -54723,11 +56448,23 @@
 "Segundos de margen para llegar a la hora": [
 "editor/esquema_tren.py"
 ],
+"Segundos de media entre un aviso de grisú y el siguiente": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Segundos de media entre un crujido del entibado y el siguiente": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Segundos de media entre un velero y el siguiente": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Segundos de más antes de darlo por perdido, con la ayuda": [
 "editor/esquema.py"
 ],
 "Segundos de más en el andén por un viajero mareado": [
 "editor/esquema_tren.py"
+],
+"Segundos de más para apartarse con la cooperativa": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Segundos de más que gana el conductor si aún no han llegado": [
 "editor/esquema_golpes.py"
@@ -54886,11 +56623,20 @@
 "Segundos para alcanzar el camión antes de que llegue": [
 "editor/esquema_imperio.py"
 ],
+"Segundos para apartarse de un entibado que cruje": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Segundos para atracar un negocio": [
 "servidor/opciones.py"
 ],
+"Segundos para avisar al velero con la bocina": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Segundos para confirmar el salto del aparato": [
 "editor/esquema_vehiculos.py"
+],
+"Segundos para cumplir una voz del contramaestre": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Segundos para dejar paso al otro aparato": [
 "editor/esquema_vuelo.py"
@@ -54900,6 +56646,9 @@
 ],
 "Segundos para llegar a un aviso": [
 "editor/esquema.py"
+],
+"Segundos para llegar al refugio antes de la pega": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Segundos para llegar si te encargas tú": [
 "editor/esquema_limpieza.py"
@@ -54933,6 +56682,9 @@
 ],
 "Segundos que dura montado": [
 "editor/esquema_policia.py"
+],
+"Segundos que dura un aviso de grisú": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Segundos que dura una turbulencia": [
 "editor/esquema_vuelo.py"
@@ -55003,8 +56755,14 @@
 "Segundos que vale lo que decidió el compartimento oculto en un cacheo": [
 "editor/esquema_vehiculos.py"
 ],
+"Segundos reales de cada momento de la travesía": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Segundos reales de un momento corto de la ceremonia": [
 "editor/esquema_iglesias.py"
+],
+"Segundos reales que tarda la jaula": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Segundos sin poder herir ni ser herido al entrar y al reaparecer.": [
 "servidor/opciones.py"
@@ -55097,6 +56855,10 @@
 "Semanas que dura el pago": [
 "editor/esquema_honrado.py"
 ],
+"Sembrar": [
+"juego/menus_trabajos_mundo.py",
+"editor/esquema_trabajos_mundo.py"
+],
 "Semiautomática y precisa a media distancia.": [
 "data/datos/armas.json"
 ],
@@ -55186,6 +56948,9 @@
 ],
 "Sentarlos y repartir los turnos entre los dos": [
 "data/datos/vida.json"
+],
+"Sentarte en el salón y descansar": [
+"juego/menus_trabajos_mundo.py"
 ],
 "Sento": [
 "data/mods/costa_dorada.json"
@@ -55656,6 +57421,9 @@
 "Si se abre solo": [
 "editor/esquema_vehiculos.py"
 ],
+"Si se acaba el alquiler sin renovarlo, pierdes la parcela con lo que tenga sembrado.": [
+"juego/menus_trabajos_mundo.py"
+],
 "Si se come sin cocinar": [
 "editor/esquema.py",
 "editor/esquema.py",
@@ -55788,6 +57556,10 @@
 "data/datos/misiones.json",
 "data/datos/misiones.json",
 "data/datos/misiones.json"
+],
+"Siembras {cultivo} en tu parcela. Estará para cosechar en unos {dias} días, si la riegas y la escardas.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
 ],
 "Siempre en tu carril: se esquiva cambiando de carril o girando.": [
 "editor/esquema_policia.py"
@@ -56000,6 +57772,9 @@
 "Sin marcar ninguna, sale en el de todas.": [
 "editor/esquema_policia.py"
 ],
+"Sin marcar ninguna, todo el año.": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Sin marcar ninguno, cuelga en el tablón de todas las tabernas. Marcando alguno, solo en el de esos sitios: por ejemplo, los encargos de una agencia, solo en su barra.": [
 "editor/esquema.py"
 ],
@@ -56103,8 +57878,15 @@
 "Sin valor, el de la estación o el del lugar.": [
 "editor/esquema_tren.py"
 ],
+"Sin valor, el de los números.": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Sin valor, el de serie de su tipo. Nunca más que la velocidad máxima del modelo.": [
 "editor/esquema_tren.py"
+],
+"Sin valor, la de los números.": [
+"editor/esquema_trabajos_mundo.py",
+"editor/esquema_trabajos_mundo.py"
 ],
 "Sin valor, la licencia de conducción ferroviaria.": [
 "editor/esquema_tren.py"
@@ -56336,6 +58118,9 @@
 "Solo con el modo de guerra de barrios en la calle encendido.": [
 "editor/esquema.py"
 ],
+"Solo con el turno entero.": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Solo con la opción de horarios. Sin valor, la del local, o la de serie.": [
 "editor/esquema.py"
 ],
@@ -56419,6 +58204,9 @@
 "Solo en el tablón de estas localidades": [
 "editor/esquema_policia.py"
 ],
+"Solo en esta cooperativa": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Solo en estas iglesias": [
 "editor/esquema_iglesias.py"
 ],
@@ -56464,6 +58252,7 @@
 "juego/menus_juego.py"
 ],
 "Solo informa. Intro lo vuelve a leer.": [
+"juego/faenas.py",
 "juego/ferrocarril.py"
 ],
 "Solo informa: Intro lo vuelve a leer. Las teclas se cambian en Opciones, Teclado: cambiar las teclas.": [
@@ -56607,11 +58396,21 @@
 ],
 "Son las {hora}": [
 "juego/ferrocarril.py",
-"juego/ferrocarril.py"
+"juego/ferrocarril.py",
+"juego/menus_trabajos_mundo.py"
 ],
 "Son las {hora}, {fecha}. {cielo} {dia_txt}": [
 "juego/partida.py",
 "juego/sistemas.py"
+],
+"Son las {hora}.": [
+"juego/faenas.py",
+"juego/faenas.py",
+"juego/faenas.py",
+"juego/faenas.py",
+"juego/faenas.py",
+"juego/faenas.py",
+"juego/trabajos_mundo.py"
 ],
 "Son las {h}.": [
 "juego/ferrocarril.py"
@@ -56647,6 +58446,9 @@
 "Sonido al empezar": [
 "editor/esquema.py",
 "editor/esquema_noches.py"
+],
+"Sonido al varear o cortar": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Sonido al verlo": [
 "editor/esquema_tren.py"
@@ -56950,6 +58752,9 @@
 "Subes": [
 "juego/vuelo_pantalla.py"
 ],
+"Subes a cubierta. El viento te despeina, las gaviotas siguen la estela y el mar brilla hasta el horizonte.": [
+"juego/menus_trabajos_mundo.py"
+],
 "Subes a la superficie tragando agua.": [
 "juego/partida.py"
 ],
@@ -56971,8 +58776,16 @@
 "Subes al coche de {nombre}, de pasajero: te lleva a {lugar}. Con F te bajas.": [
 "juego/misvehiculos.py"
 ],
+"Subes al puente del {barco}. Vas de patrón hasta {destino}: {distancia}. Flecha arriba y abajo llevan el telégrafo de máquinas, izquierda y derecha el timón. La baliza del puerto de destino suena hacia donde está: llévala delante. A la salida y a la llegada hay canal balizado y límite de velocidad.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "Subes al taxi": [
 "juego/pantallas.py"
+],
+"Subes al tractor. Hay {surcos} surcos de {largo} metros. El tractor avanza solo: tú llevas el volante. El ruido de la tierra abierta te dice dónde está el surco: síguelo con las flechas izquierda y derecha. Al llegar a la cabecera, Intro para dar la vuelta.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
 ],
 "Subes al tranvía. Vas hasta {nombre}, {len} {v}. La primera: {nombre2}. Pulsa Intro cuando quieras bajarte en la próxima.": [
 "juego/pantallas.py"
@@ -57000,6 +58813,9 @@
 "Subida al Collado": [
 "data/mods/penas_altas.json"
 ],
+"Subiendo en la jaula.": [
+"juego/faenas.py"
+],
 "Subir": [
 "editor/formulario.py"
 ],
@@ -57008,6 +58824,9 @@
 ],
 "Subir 5 cajas al almacén, para venderlas": [
 "juego/menus_imperio.py"
+],
+"Subir a cubierta a ver el mar": [
+"juego/menus_trabajos_mundo.py"
 ],
 "Subir a lo alto y saltar en paracaídas, desde {alt} metros. Llevas {n}": [
 "juego/acrobacias.py"
@@ -57281,6 +59100,35 @@
 "Sur": [
 "editor/esquema_vehiculos.py"
 ],
+"Surco derecho": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Surco torcido": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Surco {n} de {total} hecho, algo torcido.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
+"Surco {n} de {total} hecho, y bien derecho.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
+"Surco {n} de {total}: quedan {m} metros hasta la cabecera. Te desvías {d} hacia la {lado}.": [
+"juego/faenas.py"
+],
+"Surco {n} de {total}: quedan {m} metros hasta la cabecera. Vas por el centro del surco.": [
+"juego/faenas.py"
+],
+"Surcos de una faena con el tractor": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Surcos para labrar la parcela": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Surcos, con el tractor": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Surtidores bajo una marquesina y una tienda pequeña. Aquí se llena el depósito.": [
 "data/datos/mapas/cala_brava.json",
 "data/datos/mapas/fuentefria.json",
@@ -57376,6 +59224,9 @@
 ],
 "Sí, alquilarla": [
 "juego/alquiler.py"
+],
+"Sí, cruzar el piquete y trabajar para la compañía": [
+"juego/menus_trabajos_mundo.py"
 ],
 "Sí, cuando la relación va muy bien": [
 "editor/esquema.py"
@@ -57512,6 +59363,7 @@
 "juego/ayuda.py",
 "juego/ayuda.py",
 "juego/ayuda.py",
+"juego/ayuda.py",
 "juego/ferrocarril.py",
 "juego/vuelo_pantalla.py",
 "juego/vuelo_pantalla.py"
@@ -57521,6 +59373,12 @@
 ],
 "Tabulador, al escribir un texto": [
 "herramientas/generar_datos.py"
+],
+"Tabulador, cómo vas y qué toca. N repite lo último. R, descansar. Escape, el menú para seguir o dejarlo.": [
+"juego/faenas.py"
+],
+"Tabulador, cómo vas. N repite lo último. Escape, el menú.": [
+"juego/faenas.py"
 ],
 "Tajo de navaja": [
 "juego/catalogo_sonidos.py"
@@ -57599,6 +59457,9 @@
 ],
 "También decide cuántas veces le hace gracia.": [
 "editor/esquema.py"
+],
+"También en el campo, al varear o cortar.": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "También la colecta de los vecinos si echas a los del camión.": [
 "editor/esquema_limpieza.py"
@@ -57741,6 +59602,10 @@
 "Tardará {cuanto}. Cuando llegue, oirás el claxon.": [
 "juego/misvehiculos.py"
 ],
+"Tarde: lo hace otro compañero y {contramaestre} toma nota.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "Tardáis media hora, pero salen los dos conformes. Tu jefe se entera de cómo lo has llevado.": [
 "data/datos/vida.json"
 ],
@@ -57867,8 +59732,15 @@
 "juego/defensa.py",
 "data/datos/vida.json"
 ],
+"Te alejas del destino: vuelve proa a la baliza.": [
+"juego/faenas.py"
+],
 "Te alejas del puesto. Vuelve: está a {int} metros, {direccion_txt}.": [
 "juego/misiones.py"
+],
+"Te apartas a tiempo: el costero cede y caen piedras justo donde estabas.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
 ],
 "Te apoyas en él para inventarle otro final. Le notas la risa en el hombro antes de oírla. A medio cuento te pregunta bajito si puede besarte y esta vez espera tu respuesta sin adelantarse.": [
 "data/datos/relatos_privados.json"
@@ -57923,6 +59795,9 @@
 ],
 "Te buscan pero no te ven: sigue así unos segundos y los despistarás. Más agudo, es el helicóptero el que no te ve.": [
 "juego/catalogo_sonidos.py"
+],
+"Te caes de sueño. En la mina, así, no te dejan bajar: duerme antes.": [
+"juego/trabajos_mundo.py"
 ],
 "Te calzas {lower}.": [
 "juego/vestuario.py"
@@ -58212,6 +60087,9 @@
 "Te falta {_junta}": [
 "juego/menus_cocina.py"
 ],
+"Te faltan {n} pasos para el siguiente cruce.": [
+"juego/faenas.py"
+],
 "Te fían en una tienda": [
 "editor/esquema_honrado.py"
 ],
@@ -58367,8 +60245,16 @@
 "juego/limpieza.py",
 "juego/limpieza.py"
 ],
+"Te has llevado un buen golpe, pero puedes seguir.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "Te has movido: se acabó la rendición.": [
 "juego/calle.py"
+],
+"Te has pasado de la cabecera y el tractor se mete en el ribazo. Sales marcha atrás y das la vuelta como puedes.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
 ],
 "Te has pasado el andén de {estacion}: los viajeros que bajaban aquí protestan a voces.": [
 "data/datos/ferrocarril.json"
@@ -58409,6 +60295,10 @@
 ],
 "Te has quedado sin territorios y tu banda se ha disuelto.": [
 "juego/sistemas.py"
+],
+"Te has salido del surco y has pisado lo arado. Vuelves a meter el tractor en la línea.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
 ],
 "Te he dicho que no te rías. Está delante de la Heladería Polo Norte. Y date prisa, que se derriten.": [
 "data/datos/misiones_extra2.json"
@@ -58609,6 +60499,10 @@
 "Te marchas de un aviso ya empezado": [
 "editor/esquema.py"
 ],
+"Te mareas: el estómago se te sube a la garganta. Respirar aire fresco ayuda.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "Te metes en la trastienda de {local} y esperas a oscuras. Las sirenas pasan de largo.": [
 "data/datos/vida.json"
 ],
@@ -58652,6 +60546,9 @@
 ],
 "Te pasas": [
 "editor/esquema_tren.py"
+],
+"Te pasas de la cabecera": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Te pasas el andén entero": [
 "editor/esquema_tren.py"
@@ -58708,11 +60605,23 @@
 "Te pones a cocinar {lower}: {int} minutos.": [
 "juego/menus_cocina.py"
 ],
+"Te pones con los del piquete en la bocamina. Hogueras en bidones, café de puchero y canciones. Los mineros no olvidan quién estuvo con ellos.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "Te pones de pie después de estar agachado.": [
 "juego/catalogo_sonidos.py"
 ],
+"Te pones el casco, enciendes la lámpara y entras en la jaula con los compañeros del turno. La reja se cierra y bajáis al pozo: {metros} metros, a la planta {planta}.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "Te pones el delantal y te colocas detrás del mostrador de {lugar}. La jornada empieza.": [
 "data/datos/vida.json"
+],
+"Te pones el mono de la naviera y el chaleco. El contramaestre, {contramaestre}, te espera en la cubierta de popa: «Atento a mis voces y no te duermas».": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
 ],
 "Te pones en medio y hablas despacio. A los dos minutos se están dando la mano, medio avergonzados.": [
 "data/datos/vida.json"
@@ -58873,6 +60782,9 @@
 "Te retiras": [
 "juego/ocio_poquer.py"
 ],
+"Te retiras a la galería ventilada. El detector sigue pitando.": [
+"juego/faenas.py"
+],
 "Te retiras de la prueba.": [
 "juego/ocio_juegos.py"
 ],
@@ -58882,6 +60794,10 @@
 ],
 "Te roba lo que guardas en casa y desaparece, se va con otra banda o se va de la lengua y la policía registra una casa tuya.": [
 "editor/esquema.py"
+],
+"Te sales del surco": [
+"juego/catalogo_sonidos.py",
+"editor/esquema_trabajos_mundo.py"
 ],
 "Te saltas {titulo}. Cuenta como hecha, sin recompensa. Puedes repetirla cuando quieras desde el diario del móvil.": [
 "juego/misiones.py"
@@ -58901,6 +60817,13 @@
 "Te sientas en un banco del fondo y rezas en silencio. Se oye un murmullo de rezos, los pasos de alguien y nada más. Al rato, sales más tranquil[o|a].": [
 "juego/iglesias.py",
 "data/datos/iglesias.json"
+],
+"Te sientas en una butaca del salón, cierras los ojos y te dejas mecer por el barco.": [
+"juego/menus_trabajos_mundo.py"
+],
+"Te sientas en una piedra, bebes agua de la cantimplora y recuperas el aliento.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
 ],
 "Te sientas un rato. Son las {hora_txt}.": [
 "juego/sistemas.py"
@@ -58966,6 +60889,9 @@
 ],
 "Te toca. Te quedan {n}. ": [
 "juego/ocio_juegos.py"
+],
+"Te tomas un café en la barra de la cafetería, mirando el mar por el ojo de buey.": [
+"juego/menus_trabajos_mundo.py"
 ],
 "Te van a ver, eso seguro. Piérdelos antes de entregar.": [
 "data/mods/costa_dorada.json"
@@ -59068,6 +60994,9 @@
 ],
 "Telmo": [
 "data/mods/isla_de_los_vientos.json"
+],
+"Telégrafo: {m}.": [
+"juego/faenas.py"
 ],
 "Temas de los que habla la gente entre sí": [
 "editor/esquema.py"
@@ -59235,7 +61164,8 @@
 "data/datos/vida.json"
 ],
 "Termina antes el trabajo que tienes entre manos.": [
-"juego/ferrocarril.py"
+"juego/ferrocarril.py",
+"juego/trabajos_mundo.py"
 ],
 "Termina antes lo que tienes entre manos.": [
 "juego/agente.py",
@@ -59270,9 +61200,15 @@
 "juego/menus_juego.py",
 "juego/menus_juego.py"
 ],
+"Terminal de llegada": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Terminal de mercancías del puerto de Puerto Bravo": [
 "data/datos/ferrocarril.json",
 "data/datos/ferrocarril.json"
+],
+"Terminal de salida": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Terminal del ferry": [
 "data/datos/ciudad.json"
@@ -59523,6 +61459,9 @@
 "Tienes la hora, el sitio, los sobres y la libreta. Con eso, alguien que sepa buscar lo encuentra todo.": [
 "data/datos/misiones_honrada.json"
 ],
+"Tienes la licencia.": [
+"juego/menus_trabajos_mundo.py"
+],
 "Tienes la versión {VERSION}.": [
 "juego/menus_actualizar.py"
 ],
@@ -59640,12 +61579,21 @@
 "Tienes: {nombre}.": [
 "juego/partida.py"
 ],
+"Tijera de vendimia": [
+"juego/catalogo_sonidos.py"
+],
+"Tijera en mano, racimo a racimo, y el cubo al remolque cuando se llena.": [
+"data/datos/trabajos_mundo.json"
+],
 "Timbre de bicicleta": [
 "juego/catalogo_sonidos.py",
 "data/datos/vida.json"
 ],
 "Timbre de casa": [
 "juego/catalogo_sonidos.py"
+],
+"Timón a {lado}: rumbo {g} grados a {lado}.": [
+"juego/faenas.py"
 ],
 "Tino": [
 "data/mods/bahia_del_ocaso.json"
@@ -59971,6 +61919,9 @@
 "Todavía no hay nada aquí": [
 "juego/comunidad.py"
 ],
+"Todavía no hay nada que cosechar.": [
+"juego/trabajos_mundo.py"
+],
 "Todavía no hay nadie en tu banda": [
 "juego/golpes.py"
 ],
@@ -59995,6 +61946,9 @@
 ],
 "Todavía no tienes ningún servidor en la lista": [
 "juego/menus_enlinea.py"
+],
+"Todavía no: la cabecera está a {m} metros.": [
+"juego/faenas.py"
 ],
 "Todo al rojo": [
 "data/mods/el_diablo.json"
@@ -60088,6 +62042,9 @@
 ],
 "Todos los barrios y localidades del juego, con cómo es cada uno y cuáles te faltan por visitar.": [
 "juego/menus_juego.py"
+],
+"Todos los días. El último sale a medianoche.": [
+"juego/menus_trabajos_mundo.py"
 ],
 "Todos los lugares": [
 "juego/menus_juego.py"
@@ -60213,6 +62170,9 @@
 ],
 "Tomar tranquilizantes": [
 "juego/catalogo_sonidos.py"
+],
+"Tomar un café en la cafetería: {e}": [
+"juego/menus_trabajos_mundo.py"
 ],
 "Tomar una caña con tapa: {precio} euros": [
 "juego/menus_juego.py",
@@ -60429,6 +62389,9 @@
 "juego/ferrocarril.py",
 "juego/ferrocarril.py"
 ],
+"Trabajar de marinero en la salida {salida}: unos {e}": [
+"juego/menus_trabajos_mundo.py"
+],
 "Trabajar detrás del mostrador: números y frases": [
 "editor/esquema_locales.py",
 "editor/esquema_locales.py"
@@ -60519,6 +62482,9 @@
 ],
 "Trabajo. ": [
 "juego/menus_honrado.py"
+],
+"Trabajos de la mina, el campo y el ferry": [
+"juego/menus_juego.py"
 ],
 "Trabajos que cuentan como turno": [
 "editor/esquema_honrado.py"
@@ -60842,6 +62808,9 @@
 "Tres notas de campana que suben antes de un aviso: dentro del tren cuando anuncias la próxima estación, y algo más grave en el andén.": [
 "juego/catalogo_sonidos.py"
 ],
+"Tres notas que bajan: un aviso por la megafonía del ferry.": [
+"juego/catalogo_sonidos.py"
+],
 "Tres oleadas de pandilleros, cada una más dura. Si ganas, el barrio te paga {precio} euros cada medianoche.": [
 "juego/menus_extra.py"
 ],
@@ -61099,6 +63068,9 @@
 "Tu contrato fijo, si lo tienes: jefe, turnos del periodo, nómina y avisos. Los contratos se firman en las oficinas de empleo.": [
 "juego/menus_honrado.py"
 ],
+"Tu contrato: ": [
+"juego/menus_trabajos_mundo.py"
+],
 "Tu cuenta es la misma en todas las oficinas.": [
 "data/datos/mapas/san_lucero.json"
 ],
@@ -61325,6 +63297,19 @@
 "Tu papel. Dentro, o abres tú la caja, o cubres a quien la abre y te ocupas de lo que venga. En la huida, o conduces tú, o vas de pasajero y disparas con la Q y Control.": [
 "juego/golpes.py"
 ],
+"Tu parcela de Villaseca está seca: el {cultivo} se resiente. Hay que regar.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
+"Tu parcela en {nombre}": [
+"juego/menus_trabajos_mundo.py"
+],
+"Tu parcela, alquilada hasta el día {d}": [
+"juego/trabajos_mundo.py"
+],
+"Tu parcela. ": [
+"juego/menus_trabajos_mundo.py"
+],
 "Tu pareja pasa a buscarte en su coche": [
 "editor/esquema.py",
 "editor/esquema.py"
@@ -61446,6 +63431,10 @@
 "Tu voz en las escenas: {v}, {v2}": [
 "juego/menus_vida.py"
 ],
+"Tu {cultivo} de la parcela de Villaseca está para cosechar. No lo dejes pasar.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "Tu {nombre} está lleno: {v}.": [
 "juego/menus_juego.py"
 ],
@@ -61496,6 +63485,9 @@
 ],
 "Turno de noche": [
 "data/mods/noches_de_neon.json"
+],
+"Turno en la mina": [
+"juego/faenas.py"
 ],
 "Turnos de contrato que cuentan cada día": [
 "servidor/opciones.py"
@@ -61806,6 +63798,9 @@
 "Un abrazo largo, delante de todos.": [
 "juego/menus_iglesia.py"
 ],
+"Un accidente grave acaba el turno en el hospital.": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Un administrador ha apagado el servidor.": [
 "servidor/nucleo.py"
 ],
@@ -62039,6 +64034,9 @@
 "Un beso o la noche, oliendo mal": [
 "editor/esquema.py"
 ],
+"Un bocadillo de tortilla en la cafetería del ferry. Sabe a vacaciones.": [
+"juego/menus_trabajos_mundo.py"
+],
 "Un botón salta y rueda por el suelo. Ninguno de los dos se agacha a buscarlo.": [
 "data/datos/noches.json"
 ],
@@ -62050,6 +64048,9 @@
 ],
 "Un buen maestro vale más que cien libros.": [
 "juego/respuestas_datos1.py"
+],
+"Un cabo que vuela, cae y se tensa crujiendo: largas o tomas amarras.": [
+"juego/catalogo_sonidos.py"
 ],
 "Un café siempre apetece. Y con compañía, más.": [
 "juego/respuestas_datos1.py"
@@ -62223,6 +64224,10 @@
 "Un cristal y un empleado. Aquí se opera.": [
 "juego/sistemas.py"
 ],
+"Un cruce de galerías: se puede seguir a la izquierda, a la derecha o de frente. Escucha de dónde vienen los martillos del tajo.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "Un crédito pequeño ahora; una hipoteca cuando gane un poco más. Se paga en cuotas, se avisa antes de cada una, y quien paga a tiempo, la próxima vez encuentra la puerta más abierta.": [
 "data/datos/misiones_honrada.json"
 ],
@@ -62268,6 +64273,9 @@
 ],
 "Un disparo, un problema menos. Alcanza casi cien metros.": [
 "data/datos/armas.json"
+],
+"Un diésel grande y lento, con la vibración del casco: vas a bordo del ferry.": [
+"juego/catalogo_sonidos.py"
 ],
 "Un décimo para tu acompañante, como regalo: si toca, es suyo. Le hace ilusión y suma al paseo. Una vez por paseo.": [
 "juego/sistemas.py"
@@ -62357,6 +64365,9 @@
 "juego/vuelo_pantalla.py"
 ],
 "Un golpe de hacha: el silbido y el golpe sordo del filo.": [
+"juego/catalogo_sonidos.py"
+],
+"Un golpe de pico y las esquirlas que caen: saneas el techo del tajo, o escardas tu parcela.": [
 "juego/catalogo_sonidos.py"
 ],
 "Un golpe fuerte con el vehículo: se daña.": [
@@ -62527,6 +64538,18 @@
 "Un lugar que ya está en el mapa. Solo abre su puerta a quien lleva dinero negro.": [
 "editor/esquema_iglesias.py"
 ],
+"Un lugar que ya está en el mapa: al entrar, abre la bocamina.": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Un lugar que ya está en el mapa: al entrar, abre la cooperativa.": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Un lugar que ya está en el mapa: el muelle de la isla. Desde allí sale la vuelta.": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Un lugar que ya está en el mapa: la terminal del ferry del puerto.": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Un límite vale hasta que pasa la cola.": [
 "editor/esquema_tren.py"
 ],
@@ -62675,6 +64698,9 @@
 "Un partido corto. La pelota se oye venir: el golpe del rival, el bote y, justo después, tu golpe. Pulsa la flecha del lado por el que llega: izquierda, revés; derecha, derechazo; arriba, volea por el centro.": [
 "data/datos/ocio.json"
 ],
+"Un pasajero mareado en el salón: Intro para atenderle.": [
+"juego/faenas.py"
+],
 "Un paseo por el puerto y lo ves distinto. A mí me funciona.": [
 "juego/respuestas_datos2.py"
 ],
@@ -62750,6 +64776,9 @@
 ],
 "Un piso compartido que ahora puede ser solo tuyo. Garaje para tres vehículos.": [
 "data/datos/mapas/san_lucero.json"
+],
+"Un pitido agudo y rápido: hay grisú en el aire. Ni una chispa: retírate a la galería ventilada.": [
+"juego/catalogo_sonidos.py"
 ],
 "Un plato cocinado": [
 "juego/compra.py"
@@ -62833,6 +64862,9 @@
 "Un roce o un golpe flojo con el vehículo.": [
 "juego/catalogo_sonidos.py"
 ],
+"Un saco": [
+"juego/catalogo_sonidos.py"
+],
 "Un safari del sur paga bien por todoterrenos en buen estado.": [
 "data/datos/vida.json"
 ],
@@ -62906,6 +64938,9 @@
 "Un surtidor y una tienda diminuta.": [
 "data/datos/mapas/villaseca.json"
 ],
+"Un susurro de hojas: la rama con fruto que toca varear o cortar suena a tu izquierda, a tu derecha o delante. También al sembrar.": [
+"juego/catalogo_sonidos.py"
+],
 "Un sótano con buen sonido y mala ventilación. Toca alguien casi todas las noches.": [
 "data/mods/noches_de_neon.json"
 ],
@@ -62955,6 +64990,9 @@
 "Un tipo te sale al paso con una navaja: «La cartera. Ya».": [
 "juego/capo.py",
 "data/datos/vida.json"
+],
+"Un tirón en la espalda": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Un todoterreno viejo de los que arrancan siempre.": [
 "data/mods/valdeolmos.json"
@@ -63022,6 +65060,10 @@
 ],
 "Un velero de dos palos. Silencioso y marinero.": [
 "data/mods/costa_dorada.json"
+],
+"Un velero se cruza por {lado}. Toca la bocina con la H para avisarle, o reduce.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
 ],
 "Un velero tranquilo con motor auxiliar. Para pescar sin prisa.": [
 "data/datos/vehiculos.json"
@@ -63904,6 +65946,9 @@
 "Una plaza de hangar, alquilada o comprada, para guardar tus aeronaves: allí no se pierden, se revisan y se repostan. Salen en el móvil, en Mis vehículos.": [
 "juego/vuelo_pantalla.py"
 ],
+"Una por línea, como 08:00. 00:00 es medianoche.": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Una por línea, como 14:30. Sin ninguna, una cada tantos minutos.": [
 "editor/esquema_tren.py"
 ],
@@ -64347,6 +66392,9 @@
 "Una por línea. Sin ninguna, la descripción del lugar.": [
 "editor/esquema_iglesias.py"
 ],
+"Una por línea. Sin valor, las de la ida.": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Una por línea. {banda} es la banda y {barrio}, el barrio.": [
 "editor/esquema.py"
 ],
@@ -64413,6 +66461,7 @@
 "editor/esquema_limpieza.py",
 "editor/esquema_locales.py",
 "editor/esquema_ocio.py",
+"editor/esquema_trabajos_mundo.py",
 "editor/esquema_tren.py",
 "editor/esquema_vehiculos.py",
 "editor/esquema_vuelo.py"
@@ -64698,6 +66747,9 @@
 ],
 "Unirme a la partida de un amigo": [
 "juego/menus_online.py"
+],
+"Unirte al piquete unas horas": [
+"juego/menus_trabajos_mundo.py"
 ],
 "Universidad de San Lucero": [
 "data/datos/mapas/san_lucero.json"
@@ -65034,6 +67086,9 @@
 "Va al cepillo de la parroquia.": [
 "juego/menus_iglesia.py"
 ],
+"Va al principio de una frase: El tío Anselmo.": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Va bien, gracias. Siempre hay faena, y eso es bueno.": [
 "juego/respuestas_datos1.py"
 ],
@@ -65051,6 +67106,9 @@
 "Va demasiado rápido para abrir la puerta. Ponte delante: frenará.": [
 "juego/enlinea.py"
 ],
+"Va detrás de cuántas son: olivos en la finca, cepas en la viña.": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Va detrás de «Como penitencia:». Huecos: {euros}.": [
 "editor/esquema_iglesias.py"
 ],
@@ -65060,6 +67118,9 @@
 ],
 "Va en este vehículo": [
 "editor/esquema.py"
+],
+"Va en mitad de una frase: la Compañía Minera de Belmonte.": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Va en mitad de una frase: la bahía de Cala Brava, el Lago Negro.": [
 "editor/esquema_limpieza.py"
@@ -65185,6 +67246,23 @@
 ],
 "Vacío: el mostrador. En un bar, la barra.": [
 "editor/esquema_locales.py"
+],
+"Vagoneta": [
+"juego/catalogo_sonidos.py"
+],
+"Vagoneta enganchada en el pozo: llevas {n} de {total}.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
+"Vagoneta llena. Empújala por los raíles hasta el pozo: flecha arriba.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
+"Vagonetas de un turno entero": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Vagonetas: {v} de {total}. Cansancio: {c} de 100. Salud: {s}.": [
+"juego/faenas.py"
 ],
 "Vais a {nombre}.": [
 "juego/misvehiculos.py"
@@ -65319,6 +67397,12 @@
 "Varadero de la Isla": [
 "data/mods/isla_de_los_vientos.json"
 ],
+"Varear": [
+"juego/catalogo_sonidos.py"
+],
+"Varear la aceituna": [
+"data/datos/trabajos_mundo.json"
+],
 "Varela guarda en su coche patrulla una grabadora con todas sus conversaciones con Belmonte. Se cubre las espaldas, el muy zorro.": [
 "data/datos/misiones.json"
 ],
@@ -65345,6 +67429,9 @@
 "Vas a por ellos. El GPS te lleva hasta allí.": [
 "juego/limpieza.py",
 "data/datos/limpieza.json"
+],
+"Vas a {v} nudos y el límite es {l}: reduce.": [
+"juego/faenas.py"
 ],
 "Vas adelantado en {estacion}: el jefe de estación te hará esperar a tu hora.": [
 "data/datos/ferrocarril.json"
@@ -65441,6 +67528,9 @@
 "juego/adultos.py",
 "data/datos/sustancias.json"
 ],
+"Vas por {planta}, {a} de {n}: quedan {r} ramas con fruto; la siguiente suena {donde}. Llevas {kg} kilos.": [
+"juego/faenas.py"
+],
 "Vas tarde: este paquete ya no tiene propina.": [
 "juego/trabajos.py"
 ],
@@ -65452,6 +67542,9 @@
 ],
 "Vas {d} retrasad[o|a].": [
 "juego/ferrocarril.py"
+],
+"Vas {n} metros a {lado} de la derrota.": [
+"juego/faenas.py"
 ],
 "Vas {p} de {n}.": [
 "juego/ocio_juegos.py"
@@ -65712,6 +67805,9 @@
 "Veces en el hospital: {muertes}. Detenciones: {detenciones}": [
 "juego/menus_juego.py"
 ],
+"Veces más rápido que la realidad, para que una travesía no dure una hora.": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Vecinos de la comarca hablan de una persona misteriosa que aparece cuando hay problemas y se va sin decir su nombre.": [
 "juego/extras2.py"
 ],
@@ -65914,6 +68010,9 @@
 "Vender la carne y las pieles: {n} piezas por {v}": [
 "juego/ocio.py"
 ],
+"Vender la cosecha": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Vender todas": [
 "juego/menus_extra.py"
 ],
@@ -65925,6 +68024,9 @@
 ],
 "Vender todo lo de la mochila por {sum} euros": [
 "juego/mochila.py"
+],
+"Vender tu cosecha a la cooperativa: {kg} kilos de {c} a {e} el kilo": [
+"juego/menus_trabajos_mundo.py"
 ],
 "Vender tu pesca: {len} capturas por {sum} euros": [
 "juego/menus_lugares.py"
@@ -66008,6 +68110,9 @@
 "Vendimia": [
 "data/mods/valdeolmos.json"
 ],
+"Vendimiar": [
+"data/datos/trabajos_mundo.json"
+],
 "Vendérselo al capataz por 700 euros": [
 "data/mods/penas_altas.json"
 ],
@@ -66067,6 +68172,9 @@
 ],
 "Vera": [
 "data/mods/noches_de_neon.json"
+],
+"Verano": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Verde, marrón y negro. Con protecciones en el pecho.": [
 "data/datos/vida.json"
@@ -66440,6 +68548,9 @@
 "Voces": [
 "juego/componentes.py"
 ],
+"Voces al zarpar": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Voces en las escenas": [
 "juego/menus_juego.py"
 ],
@@ -66636,6 +68747,9 @@
 ],
 "Volver al objetivo: marcarlo en el GPS y en el radar": [
 "juego/menus_juego.py"
+],
+"Volver al trabajo": [
+"juego/faenas.py"
 ],
 "Volver cuando los dos estéis listos": [
 "juego/escenas_privadas.py",
@@ -67144,6 +69258,8 @@
 "editor/esquema_policia.py",
 "editor/esquema_policia.py",
 "editor/esquema_policia.py",
+"editor/esquema_trabajos_mundo.py",
+"editor/esquema_trabajos_mundo.py",
 "editor/esquema_vuelo.py",
 "editor/esquema_vuelo.py"
 ],
@@ -67156,11 +69272,17 @@
 "Y con cuidado, que si llega abollada el Sento no te paga.": [
 "data/mods/costa_dorada.json"
 ],
+"Y con el suelo mojado": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Y con flecha arriba": [
 "editor/esquema_vehiculos.py"
 ],
 "Y con lo que pagan, ya ves.": [
 "juego/charla.py"
+],
+"Y con mal tiempo": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Y con «a menudo»": [
 "editor/esquema.py"
@@ -67239,6 +69361,9 @@
 "Y en mercancías": [
 "editor/esquema_tren.py",
 "editor/esquema_tren.py"
+],
+"Y en plural, con dónde están": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Y en tranvía": [
 "editor/esquema_tren.py",
@@ -68198,6 +70323,9 @@
 "Zarpa primero: los repartos se hacen por mar.": [
 "juego/trabajos.py"
 ],
+"Zarpando.": [
+"juego/faenas.py"
+],
 "Zarpar con la lancha de prácticas del tutorial: gratis": [
 "juego/menus_lugares.py"
 ],
@@ -68206,6 +70334,9 @@
 ],
 "Zarpar: estar en el mar a bordo de un barco": [
 "editor/esquema.py"
+],
+"Zarpas a las voces del contramaestre, atiendes al pasaje en la travesía y lanzas la estacha al llegar. Cada fallo resta de la paga. Te deja en el otro puerto.": [
+"juego/menus_trabajos_mundo.py"
 ],
 "Zona de agua": [
 "editor/esquema_limpieza.py"
@@ -68300,8 +70431,14 @@
 "a la sartén": [
 "juego/compra.py"
 ],
+"a la vía": [
+"juego/faenas.py"
+],
 "a las ": [
 "juego/mundo.py"
+],
+"a las {hora} hacia {dest}": [
+"juego/menus_trabajos_mundo.py"
 ],
 "a media distancia": [
 "juego/ocio_juegos.py"
@@ -68316,6 +70453,9 @@
 "juego/online.py",
 "juego/partida.py"
 ],
+"a precio de forastero": [
+"juego/trabajos_mundo.py"
+],
 "a que te dedicas": [
 "juego/charla.py"
 ],
@@ -68327,6 +70467,9 @@
 ],
 "a tu izquierda": [
 "juego/ocio_juegos.py"
+],
+"a tu {lado}": [
+"juego/faenas.py"
 ],
 "a {int} metros, {direccion_txt}": [
 "juego/destinos.py"
@@ -68454,11 +70597,17 @@
 "agua mineral": [
 "data/datos/ferrocarril.json"
 ],
+"agua {n}": [
+"juego/trabajos_mundo.py"
+],
 "ahora pide la versión {minima} del juego o una posterior, y tú tienes una anterior.": [
 "juego/reconexion.py"
 ],
 "ahora pide una versión del juego más nueva que la tuya.": [
 "juego/reconexion.py"
+],
+"ajos": [
+"juego/trabajos_mundo.py"
 ],
 "ajustado": [
 "juego/menus_juego.py"
@@ -68678,9 +70827,15 @@
 "atropello de un agente": [
 "juego/combate.py"
 ],
+"atrás, {n} de {t}, unos {v} nudos": [
+"juego/faenas.py"
+],
 "auxiliar de emergencias": [
 "data/datos/vida.json",
 "data/datos/vida.json"
+],
+"avante, {n} de {t}, unos {v} nudos": [
+"juego/faenas.py"
 ],
 "avanzar página": [
 "juego/teclado.py"
@@ -68715,6 +70870,14 @@
 "azul": [
 "juego/persecucion.py"
 ],
+"babor": [
+"juego/faenas.py",
+"juego/faenas.py",
+"juego/faenas.py",
+"juego/faenas.py",
+"juego/faenas.py",
+"juego/faenas.py"
+],
 "baja": [
 "juego/menus_extra.py",
 "juego/vuelo_pantalla.py"
@@ -68730,6 +70893,9 @@
 ],
 "bajando": [
 "juego/adultos.py"
+],
+"bajar a tierra": [
+"juego/menus_trabajos_mundo.py"
 ],
 "bajo": [
 "juego/menus_imperio.py"
@@ -68751,6 +70917,9 @@
 ],
 "bar=La camarera": [
 "juego/atracos.py",
+"data/datos/vida.json"
+],
+"barrenista": [
 "data/datos/vida.json"
 ],
 "bastante afectad[o|a]": [
@@ -68959,8 +71128,21 @@
 "cancelar el GPS": [
 "juego/mando.py"
 ],
+"capataz": [
+"data/datos/vida.json"
+],
+"capataz de la finca": [
+"data/datos/vida.json",
+"data/datos/vida.json"
+],
+"capit[án|ana]": [
+"data/datos/vida.json"
+],
 "carga": [
 "juego/vuelo.py"
+],
+"cargar una palada, dar la vuelta en la cabecera, recoger la manta o vaciar el cubo, dejar el saco en el remolque, subir la rampa y atender a un pasajero; en la travesía de pasajero, el momento siguiente": [
+"juego/ayuda.py"
 ],
 "carrera a pie": [
 "juego/ocio.py"
@@ -68992,6 +71174,9 @@
 ],
 "cena conmigo": [
 "juego/charla.py"
+],
+"cepas en la viña": [
+"data/datos/trabajos_mundo.json"
 ],
 "cerca": [
 "juego/ocio_juegos.py"
@@ -69223,6 +71408,9 @@
 "con un arma en la mano, atracar al peatón que tengas al lado": [
 "juego/ayuda.py"
 ],
+"con {cultivo}": [
+"juego/trabajos_mundo.py"
+],
 "concejal:1, cooperativa:1, trono:1, trono:3": [
 "data/datos/misiones_extra2.json",
 "data/datos/misiones_extra2.json",
@@ -69290,6 +71478,9 @@
 "contrabando en el puerto": [
 "data/datos/vida.json"
 ],
+"contramaestre": [
+"data/datos/vida.json"
+],
 "contribución de tus viviendas": [
 "juego/honrado.py"
 ],
@@ -69326,6 +71517,9 @@
 ],
 "corriente": [
 "juego/imperio.py"
+],
+"cortar el racimo": [
+"data/datos/trabajos_mundo.json"
 ],
 "cosa de un minuto": [
 "juego/misvehiculos.py",
@@ -69423,6 +71617,9 @@
 "cómo van: los tres primeros y tu caballo": [
 "juego/ayuda.py"
 ],
+"cómo vas y qué toca ahora": [
+"juego/ayuda.py"
+],
 "da por megafonía el aviso de la próxima parada": [
 "juego/ayuda.py"
 ],
@@ -69479,13 +71676,22 @@
 "juego/iglesias.py",
 "juego/partida.py"
 ],
+"de mañana": [
+"juego/trabajos_mundo.py"
+],
 "de más cerca a más lejos": [
 "juego/menus_juego.py"
+],
+"de noche": [
+"juego/trabajos_mundo.py"
 ],
 "de pocas palabras": [
 "juego/gente.py",
 "data/datos/gente.json",
 "data/datos/gente.json"
+],
+"de tarde": [
+"juego/trabajos_mundo.py"
 ],
 "de tu banda": [
 "juego/enlinea.py"
@@ -69524,6 +71730,7 @@
 "juego/acrobacias.py"
 ],
 "delante": [
+"juego/faenas.py",
 "juego/ocio_juegos.py"
 ],
 "delante a la ": [
@@ -69569,7 +71776,8 @@
 "juego/conduccion.py",
 "juego/conduccion.py",
 "juego/ferrocarril.py",
-"juego/ocio_juegos.py"
+"juego/ocio_juegos.py",
+"juego/trabajos_mundo.py"
 ],
 "desactivada": [
 "juego/partida.py"
@@ -69577,6 +71785,9 @@
 "desactivado": [
 "juego/gestor_mods.py",
 "juego/menus_juego.py"
+],
+"descansar un momento: baja el cansancio. En la mina y en el campo": [
+"juego/ayuda.py"
 ],
 "desconocida": [
 "servidor/nucleo.py"
@@ -69586,6 +71797,9 @@
 ],
 "descripción del lugar o del barrio en el que estás": [
 "juego/ayuda.py"
+],
+"descuento por {n} quejas del pasaje": [
+"juego/faenas.py"
 ],
 "deshecha": [
 "juego/reconquista.py"
@@ -69939,6 +72153,9 @@
 "el asalto": [
 "juego/menus_adultos.py"
 ],
+"el atraque": [
+"juego/menus_trabajos_mundo.py"
+],
 "el aula": [
 "juego/sistemas.py"
 ],
@@ -70129,6 +72346,9 @@
 "el editor de mods": [
 "juego/actualizador.py"
 ],
+"el embarque": [
+"juego/menus_trabajos_mundo.py"
+],
 "el ensayo": [
 "juego/menus_iglesia.py",
 "juego/menus_iglesia.py"
@@ -70216,6 +72436,9 @@
 "el menú de tu perro: cómo está, acariciarlo, darle de comer, mandarlo a casa o llamarlo": [
 "juego/ayuda.py"
 ],
+"el menú para seguir o dejarlo. En la travesía de pasajero, llegar ya": [
+"juego/ayuda.py"
+],
 "el menú «{texto}»": [
 "editor/accesibilidad/revision_teclado.py"
 ],
@@ -70250,6 +72473,12 @@
 ],
 "el oeste del islote": [
 "data/datos/vida.json"
+],
+"el olivo": [
+"data/datos/trabajos_mundo.json"
+],
+"el olivo, la cepa.": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "el padrenuestro": [
 "juego/menus_iglesia.py"
@@ -70500,6 +72729,7 @@
 "juego/encuentros.py"
 ],
 "el árbol": [
+"juego/faenas.py",
 "editor/accesibilidad/revision_teclado.py"
 ],
 "el único que envías": [
@@ -70569,6 +72799,9 @@
 "en ": [
 "panel_servidor/ventana.py"
 ],
+"en alta mar": [
+"juego/menus_trabajos_mundo.py"
+],
 "en amarillo": [
 "juego/ferrocarril.py"
 ],
@@ -70587,6 +72820,9 @@
 "en conducción libre, endereza el coche hacia el punto cardinal más cercano": [
 "juego/ayuda.py"
 ],
+"en el almacén, {n} kilos de {cultivo}": [
+"juego/trabajos_mundo.py"
+],
 "en el centro": [
 "juego/ocio_juegos.py"
 ],
@@ -70596,6 +72832,15 @@
 "en el móvil, Territorios.": [
 "juego/sistemas.py"
 ],
+"en el puente del ferry, la bocina": [
+"juego/ayuda.py"
+],
+"en el puente del ferry, la megafonía": [
+"juego/ayuda.py"
+],
+"en el tractor y en el puente, cómo vas de velocidad o de rumbo": [
+"juego/ayuda.py"
+],
 "en esta localidad no hay dónde": [
 "juego/convivencia.py"
 ],
@@ -70603,8 +72848,17 @@
 "juego/genero.py",
 "juego/menus_vida.py"
 ],
+"en invierno": [
+"juego/trabajos_mundo.py"
+],
 "en la calle": [
 "juego/partida.py"
+],
+"en la mina, apartarte de un entibado que cruje, correr al refugio antes de la pega y retirarte del grisú": [
+"juego/ayuda.py"
+],
+"en la mina, avanzar por la galería y elegir camino en los cruces siguiendo los martillos; en el tractor, el volante; al varear o vendimiar, moverte bajo la rama; de marinero, las voces de proa, popa, babor y estribor; en el puente, el telégrafo y el timón": [
+"juego/ayuda.py"
 ],
 "en lo más fuerte": [
 "juego/adultos.py"
@@ -70628,12 +72882,18 @@
 "en orden alfabético": [
 "juego/menus_juego.py"
 ],
+"en otoño": [
+"juego/trabajos_mundo.py"
+],
 "en paro": [
 "data/datos/gente.json",
 "data/datos/gente.json"
 ],
 "en personaje": [
 "juego/enlinea.py"
+],
+"en primavera": [
+"juego/trabajos_mundo.py"
 ],
 "en qué momento de la ceremonia estás y cuántos quedan": [
 "juego/ayuda.py"
@@ -70664,6 +72924,9 @@
 ],
 "en una tienda de comida, qué llevas en la cesta y cuánto suma. Trabajando detrás del mostrador, qué pide el cliente, qué llevas y las tareas pendientes. Con mando, X o Cuadrado": [
 "juego/ayuda.py"
+],
+"en verano": [
+"juego/trabajos_mundo.py"
 ],
 "en verde": [
 "juego/ferrocarril.py"
@@ -70835,6 +73098,14 @@
 "estrenar juntos el juguete que compraste": [
 "data/datos/noches.json"
 ],
+"estribor": [
+"juego/faenas.py",
+"juego/faenas.py",
+"juego/faenas.py",
+"juego/faenas.py",
+"juego/faenas.py",
+"juego/faenas.py"
+],
 "estudiante": [
 "data/datos/gente.json"
 ],
@@ -70872,6 +73143,7 @@
 "juego/i18n.py"
 ],
 "exceso de velocidad": [
+"juego/faenas.py",
 "juego/ferrocarril.py"
 ],
 "exceso de velocidad muy grave, a {int} por hora donde el límite es {int2}": [
@@ -70938,19 +73210,23 @@
 "juego/i18n.py"
 ],
 "flecha abajo": [
+"juego/faenas.py",
 "juego/ferrocarril.py",
 "juego/teclado.py",
 "juego/vuelo_pantalla.py",
 "juego/vuelo_pantalla.py"
 ],
 "flecha arriba": [
+"juego/faenas.py",
 "juego/teclado.py"
 ],
 "flecha derecha": [
+"juego/faenas.py",
 "juego/teclado.py",
 "juego/vuelo_pantalla.py"
 ],
 "flecha izquierda": [
+"juego/faenas.py",
 "juego/teclado.py"
 ],
 "flojo": [
@@ -71048,6 +73324,10 @@
 "gerente": [
 "data/datos/vida.json"
 ],
+"gerente de la cooperativa": [
+"data/datos/vida.json",
+"data/datos/vida.json"
+],
 "gimnasio=El monitor": [
 "juego/atracos.py",
 "data/datos/vida.json"
@@ -71063,6 +73343,12 @@
 ],
 "girarte. Cuando miras hacia lo último que has oído, suena el toque doble": [
 "juego/ayuda.py"
+],
+"girasol": [
+"juego/trabajos_mundo.py"
+],
+"golpear el muelle": [
+"juego/faenas.py"
 ],
 "golpear justo después del bote: izquierda, de revés; arriba, una volea por el centro; derecha, de derecha. Hay que acertar el lado por el que llega": [
 "juego/ayuda.py"
@@ -71109,6 +73395,9 @@
 ],
 "ha cambiado|como era antes|antes era|los viejos tiempos|en tus tiempos|ya no es lo que era|la ciudad ha|todo cambia|el progreso|las obras": [
 "juego/respuestas_datos1.py"
+],
+"habas": [
+"juego/trabajos_mundo.py"
 ],
 "hablar con la persona de al lado": [
 "juego/mando.py"
@@ -71318,13 +73607,18 @@
 "juego/conduccion.py",
 "juego/conduccion.py",
 "juego/ferrocarril.py",
-"juego/ocio_juegos.py"
+"juego/ocio_juegos.py",
+"juego/trabajos_mundo.py"
 ],
 "jaja|jeje|jiji|que gracioso|que graciosa|que risa|me parto|que bueno|me rio": [
 "juego/respuestas_datos2.py"
 ],
 "japonés": [
 "juego/i18n.py"
+],
+"jef[e|a] de explotación": [
+"data/datos/vida.json",
+"data/datos/vida.json"
 ],
 "jef[e|a] de guardia": [
 "data/datos/vida.json",
@@ -71348,6 +73642,13 @@
 ],
 "jefe": [
 "servidor/nucleo.py"
+],
+"jornaler[o|a]": [
+"juego/trabajos_mundo.py",
+"data/datos/vida.json"
+],
+"jornales en el campo": [
+"juego/trabajos_mundo.py"
 ],
 "jota": [
 "juego/ocio_poquer.py"
@@ -71414,8 +73715,14 @@
 "la Cobra": [
 "data/datos/vida.json"
 ],
+"la Compañía Minera de Belmonte": [
+"data/datos/trabajos_mundo.json"
+],
 "la Contable": [
 "data/datos/vida.json"
+],
+"la Cooperativa Minera La Esperanza": [
+"data/datos/trabajos_mundo.json"
 ],
 "la Culebra": [
 "juego/gente.py",
@@ -71537,6 +73844,9 @@
 "la bendición": [
 "juego/menus_iglesia.py"
 ],
+"la bienvenida a bordo": [
+"juego/menus_trabajos_mundo.py"
+],
 "la bocina del tren, o la campana del tranvía. Tócala antes de cada paso a nivel y si hay algo en la vía": [
 "juego/ayuda.py"
 ],
@@ -71545,6 +73855,9 @@
 ],
 "la cafetera y los refrescos": [
 "data/datos/vida.json"
+],
+"la cafetería abre": [
+"juego/menus_trabajos_mundo.py"
 ],
 "la caja": [
 "juego/compra.py",
@@ -71592,6 +73905,9 @@
 ],
 "la cañada real": [
 "data/datos/ferrocarril.json"
+],
+"la cepa": [
+"data/datos/trabajos_mundo.json"
 ],
 "la cisterna de Aguas del Ocaso": [
 "data/mods/bahia_del_ocaso.json"
@@ -71792,6 +74108,12 @@
 "la llave maestra de las válvulas": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"la llegada": [
+"juego/menus_trabajos_mundo.py"
+],
+"la línea de Isla Tortuga": [
+"data/datos/trabajos_mundo.json"
+],
 "la madrina": [
 "data/mods/valdeolmos.json"
 ],
@@ -71977,6 +74299,9 @@
 "la trastienda": [
 "juego/sistemas.py"
 ],
+"la travesía": [
+"juego/menus_trabajos_mundo.py"
+],
 "la tronera de la esquina derecha del fondo": [
 "juego/ocio.py",
 "data/datos/ocio.json"
@@ -72109,6 +74434,9 @@
 "las novedades": [
 "juego/menus_juego.py"
 ],
+"las teclas de ese trabajo": [
+"juego/ayuda.py"
+],
 "las tiendas|ir de compras|comprar ropa|tu ropa|vas muy elegante|vas muy guapo|vas muy guapa|que ropa|la moda|el supermercado|hacer la compra": [
 "juego/respuestas_datos2.py"
 ],
@@ -72214,6 +74542,9 @@
 ],
 "llevas {preservativos} preservativos": [
 "juego/intimidad.py"
+],
+"llueve": [
+"juego/menus_trabajos_mundo.py"
 ],
 "lo elige el juego": [
 "juego/menus_charla.py"
@@ -72375,6 +74706,9 @@
 "maestr[o|a]": [
 "juego/vida.py"
 ],
+"malas hierbas {n}": [
+"juego/trabajos_mundo.py"
+],
 "mano derecha": [
 "juego/menus_enlinea.py",
 "servidor/nucleo.py"
@@ -72399,6 +74733,10 @@
 ],
 "marcar todos": [
 "editor/accesibilidad/ayuda.py"
+],
+"mariner[o|a]": [
+"juego/trabajos_mundo.py",
+"data/datos/vida.json"
 ],
 "marrón": [
 "juego/persecucion.py"
@@ -72470,6 +74808,9 @@
 "medio minuto": [
 "juego/reconexion.py"
 ],
+"melones": [
+"juego/trabajos_mundo.py"
+],
 "menor que": [
 "juego/teclado.py"
 ],
@@ -72480,6 +74821,9 @@
 "menos de un minuto": [
 "juego/misvehiculos.py",
 "juego/recogida.py"
+],
+"menos {n} por perderte en las galerías": [
+"juego/trabajos_mundo.py"
 ],
 "mensaje ": [
 "panel_servidor/ventana.py"
@@ -72508,6 +74852,9 @@
 "miembro": [
 "juego/menus_enlinea.py",
 "servidor/nucleo.py"
+],
+"miner[o|a]": [
+"juego/trabajos_mundo.py"
 ],
 "mineral de hierro": [
 "data/datos/ferrocarril.json"
@@ -72780,6 +75127,9 @@
 "no llegó a cerrarse y sigue en marcha": [
 "juego/actualizador.py"
 ],
+"no llueve": [
+"juego/menus_trabajos_mundo.py"
+],
 "no lo tienes": [
 "juego/menus_componentes.py"
 ],
@@ -72924,6 +75274,9 @@
 "data/datos/vida.json",
 "data/datos/vida.json"
 ],
+"olivos en la finca": [
+"data/datos/trabajos_mundo.json"
+],
 "olores sospechosos": [
 "juego/laboratorio.py"
 ],
@@ -73028,6 +75381,7 @@
 ],
 "parado": [
 "juego/actualizador.py",
+"juego/faenas.py",
 "servidor/nucleo.py"
 ],
 "pararlo un momento": [
@@ -73057,6 +75411,17 @@
 "paso a nivel de {nombre}": [
 "juego/ferrocarril.py"
 ],
+"patr[ón|ona] de pasaje": [
+"data/datos/vida.json",
+"data/datos/vida.json"
+],
+"patr[ón|ona] del ferry": [
+"juego/trabajos_mundo.py"
+],
+"pe[ón|ona] de mina": [
+"data/datos/vida.json",
+"data/datos/vida.json"
+],
 "peligroso": [
 "juego/recompensas.py"
 ],
@@ -73074,6 +75439,9 @@
 ],
 "perdon|perdona|lo siento|disculpa|disculpame|no queria|ha sido sin querer|mis disculpas": [
 "juego/respuestas_datos2.py"
+],
+"perforar y picar en la mina, varear o cortar el racimo, echarte un saco al hombro, trincar los coches y lanzar la estacha en el ferry. Con grisú, nunca": [
+"juego/ayuda.py"
 ],
 "persona": [
 "juego/atracos.py"
@@ -73530,6 +75898,7 @@
 "juego/mando.py"
 ],
 "repetir lo último que se ha dicho": [
+"juego/ayuda.py",
 "juego/ayuda.py"
 ],
 "repite la indicación del GPS. En una misión, sin destino marcado, vuelve a marcar lo que pide la misión; sin misión, recupera el último destino que quitaste": [
@@ -73673,15 +76042,24 @@
 "salir. En una tienda de comida, con algo en la cesta, pregunta antes qué haces con ella: pagar, dejarla, llevártela sin pagar o seguir comprando. Trabajando detrás del mostrador, primero avisa, y otro Escape seguido termina la jornada": [
 "juego/ayuda.py"
 ],
+"salirte del canal": [
+"juego/faenas.py"
+],
 "salta a la siguiente opción que empieza por ella. Las tildes no cuentan: la A lleva también a lo que empieza por Á": [
 "herramientas/generar_datos.py"
 ],
 "saltarte un semáforo en rojo": [
 "juego/realismo.py"
 ],
+"salud del cultivo {n} de 100": [
+"juego/trabajos_mundo.py"
+],
 "saluda con la mano": [
 "juego/gente.py",
 "data/datos/gente.json"
+],
+"sanciones de {n} euros por {que}": [
+"juego/faenas.py"
 ],
 "se apoya en la pared": [
 "data/datos/gente.json"
@@ -73854,6 +76232,9 @@
 ],
 "sin sed": [
 "juego/necesidades.py"
+],
+"sin sembrar": [
+"juego/trabajos_mundo.py"
 ],
 "sin situar": [
 "servidor/nucleo.py"
@@ -74236,6 +76617,9 @@
 "todo": [
 "juego/partida.py"
 ],
+"todo el año": [
+"editor/esquema_trabajos_mundo.py"
+],
 "todo el mundo": [
 "juego/menus_juego.py"
 ],
@@ -74254,6 +76638,12 @@
 "tomar algo|una cerveza|una cana|un vino|bebes|te gusta beber|el bar|los bares|una copa|estas borracho|estas borracha|el alcohol|un cafe": [
 "juego/respuestas_datos1.py"
 ],
+"tomates": [
+"juego/trabajos_mundo.py"
+],
+"trabajador[|a]": [
+"juego/trabajos_mundo.py"
+],
 "trabajar {int} turnos con tu contrato; llevas {get}": [
 "juego/honrado.py"
 ],
@@ -74264,11 +76654,23 @@
 "tracción {n} de {N}": [
 "juego/ferrocarril.py"
 ],
+"tractorista": [
+"data/datos/vida.json"
+],
 "tranquilo, pocos asaltos y con mucho plazo": [
 "juego/menus_juego.py"
 ],
 "transportista": [
 "juego/trabajos.py"
+],
+"travesías de marinero en el ferry": [
+"juego/trabajos_mundo.py"
+],
+"travesías de patrón del ferry": [
+"juego/trabajos_mundo.py"
+],
+"trigo": [
+"juego/trabajos_mundo.py"
 ],
 "tráfico de pastillas en las discotecas": [
 "data/datos/vida.json"
@@ -74357,6 +76759,9 @@
 ],
 "turco": [
 "juego/i18n.py"
+],
+"turnos en la mina": [
+"juego/trabajos_mundo.py"
 ],
 "turquesa": [
 "juego/persecucion.py"
@@ -74745,6 +77150,9 @@
 "juego/enlinea.py",
 "juego/enlinea.py"
 ],
+"un velero por la proa": [
+"juego/faenas.py"
+],
 "un {lower}": [
 "juego/atracos.py"
 ],
@@ -75095,6 +77503,10 @@
 ],
 "van al primer mensaje del historial y al último. En Opciones, Voz, eliges si cada mensaje nuevo te lleva al final": [
 "juego/ayuda.py"
+],
+"varear la rama": [
+"juego/faenas.py",
+"data/datos/trabajos_mundo.json"
 ],
 "vas de pasajero": [
 "juego/golpes.py"
@@ -75756,6 +78168,10 @@
 "{como} {cant} euros sin justificar. Se pierde un {pct} por ciento por el camino, {perdida} euros, pero {limpio} ya tienen papeles.": [
 "juego/imperio.py"
 ],
+"{contramaestre} resopla: «Eso no. ¡Espabila!».": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "{cosas}: caducado. Va a la basura.": [
 "juego/compra.py",
 "data/datos/vida.json"
@@ -75920,6 +78336,9 @@
 ],
 "{c}, el tuyo, va {p}.": [
 "juego/ocio_juegos.py"
+],
+"{c}: «{o}»": [
+"juego/faenas.py"
 ],
 "{descripcion} Se carga solo al abrir el juego. Para quitarlo, desactívalo en Opciones, Mods, o en el editor de mods con Control M.": [
 "juego/componentes.py"
@@ -76190,6 +78609,10 @@
 "{e} euros": [
 "juego/convivencia.py"
 ],
+"{faena}: hay {arboles} {plantas}. Cada rama con fruto suena en su sitio: muévete con las flechas izquierda y derecha hasta tenerla delante, y Espacio para {accion}.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "{falta} bajas más": [
 "juego/guerra.py"
 ],
@@ -76275,6 +78698,9 @@
 "{get} te invita a su grupo": [
 "juego/enlinea.py"
 ],
+"{get}, en {get2}": [
+"editor/esquema_trabajos_mundo.py"
+],
 "{get}, en {get2}, del mod": [
 "editor/modelo.py",
 "editor/modelo.py"
@@ -76325,10 +78751,16 @@
 "editor/esquema_iglesias.py",
 "editor/esquema_iglesias.py",
 "editor/esquema_imperio.py",
-"editor/esquema_imperio.py"
+"editor/esquema_imperio.py",
+"editor/esquema_trabajos_mundo.py",
+"editor/esquema_trabajos_mundo.py",
+"editor/esquema_trabajos_mundo.py"
 ],
 "{get}: {get2} al este, {get3} al norte": [
 "editor/esquema_vuelo.py"
+],
+"{get}: {get2} días": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "{get}: {get2} euros": [
 "editor/esquema.py",
@@ -76410,6 +78842,9 @@
 ],
 "{group} {_frase} para": [
 "juego/mando.py"
+],
+"{g} grados a {lado}": [
+"juego/faenas.py"
 ],
 "{h12} en punto {franja}": [
 "juego/partida.py"
@@ -76522,9 +78957,21 @@
 "juego/honrado.py",
 "data/datos/vida.json"
 ],
+"{jefe} no se fía de los de la capital: «De momento, sacos. Cuando me demuestres algo, hablaremos de lo demás».": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
+"{jefe} pesa tu cosecha y te paga {euros} euros por {kg} kilos de {cultivo}. «No está mal para uno de la capital».": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "{jefe} quiere ascenderte a {puesto}, pero te falta {falta}. El puesto te espera.": [
 "juego/honrado.py",
 "data/datos/vida.json"
+],
+"{jefe} te da la llave del candado: la parcela de la vega es tuya {dias} días. «Cuídala, que la tierra se acuerda».": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
 ],
 "{jefe} te da una carta: estás despedid[o|a] de {empresa}. Motivo: {motivo}.": [
 "juego/honrado.py",
@@ -76541,6 +78988,18 @@
 "{jefe} te llama al despacho: «Has faltado o lo has hecho a medias». Aviso número {avisos} de {tope}. Nómina recortada: {sueldo} euros.": [
 "juego/honrado.py",
 "data/datos/vida.json"
+],
+"{jefe} te mira de arriba abajo: «¿Vienes a trabajar o a hacer fotos? Trabajo hay, según lo que pida el campo».": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
+"{jefe} te paga el jornal: {euros} euros. {detalle}": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
+"{jefe}, con la boina calada: «El campo no espera a nadie. ¿Qué quieres hacer hoy?».": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
 ],
 "{jefe}, de {empresa}, te da la mano: «Bienvenid[o|a]». Eres {puesto}. Te piden {cupo} turnos cada {dias} días y te pagan {sueldo} euros de nómina por periodo, aparte de cada turno.": [
 "juego/honrado.py",
@@ -77468,7 +79927,10 @@
 "{nombre}. Bájate del vehículo con F para entrar.": [
 "juego/menus_iglesia.py",
 "juego/menus_iglesia.py",
-"juego/menus_juego.py"
+"juego/menus_juego.py",
+"juego/menus_trabajos_mundo.py",
+"juego/menus_trabajos_mundo.py",
+"juego/menus_trabajos_mundo.py"
 ],
 "{nombre}. Bájate del vehículo para coger el autobús.": [
 "juego/menus_lugares.py"
@@ -77539,6 +80001,9 @@
 "{nombre}. Salud {int}.{hambre}": [
 "juego/menus_juego.py"
 ],
+"{nombre}. Son las {hora}. Tienes {dinero} euros": [
+"juego/menus_trabajos_mundo.py"
+],
 "{nombre}. Tienes {dinero} euros": [
 "juego/acrobacias.py",
 "juego/menus_adultos.py",
@@ -77575,6 +80040,9 @@
 "{nombre}. {desc} ¡Ya!": [
 "juego/escuelas.py",
 "data/datos/vida.json"
+],
+"{nombre}. {est} y {tiempo}. Tienes {dinero} euros": [
+"juego/menus_trabajos_mundo.py"
 ],
 "{nombre}. {n} tiene {v} de 100 en {v2}": [
 "juego/golpes.py"
@@ -77817,6 +80285,9 @@
 ],
 "{nombre}: recogido.": [
 "juego/partida.py"
+],
+"{nombre}: semilla {s}, listo en {d} días, unos {kg} kilos": [
+"juego/menus_trabajos_mundo.py"
 ],
 "{nombre}: tu mejor marca, {n} puntos": [
 "juego/menus_juego.py"
@@ -78098,6 +80569,9 @@
 "{n} celebra cada bolo como si fuera un pleno.": [
 "data/datos/adultos.json"
 ],
+"{n} centímetros": [
+"juego/faenas.py"
+],
 "{n} cierra los ojos y apoya la frente en la tuya.": [
 "juego/laboratorio.py"
 ],
@@ -78125,6 +80599,9 @@
 "juego/convivencia.py",
 "data/datos/vida.json"
 ],
+"{n} de base": [
+"juego/trabajos_mundo.py"
+],
 "{n} de ellas están en el fondo: para subirlas, métete en el agua y bucea con la X.": [
 "juego/limpieza.py",
 "data/datos/limpieza.json"
@@ -78132,7 +80609,20 @@
 "{n} de guardia": [
 "juego/atracos.py"
 ],
+"{n} de jornal": [
+"juego/trabajos_mundo.py"
+],
+"{n} de la mejora de la cooperativa": [
+"juego/trabajos_mundo.py"
+],
+"{n} de nocturnidad": [
+"juego/trabajos_mundo.py"
+],
+"{n} de plus de peligrosidad": [
+"juego/trabajos_mundo.py"
+],
 "{n} de puntualidad": [
+"juego/faenas.py",
 "juego/ferrocarril.py"
 ],
 "{n} de {cosa}": [
@@ -78217,7 +80707,8 @@
 "{n} euros": [
 "juego/dependiente.py",
 "juego/iglesias.py",
-"juego/ocio.py"
+"juego/ocio.py",
+"juego/trabajos_mundo.py"
 ],
 "{n} golpea un ritmo en la mesa y espera a que adivines la canción.": [
 "data/datos/escenas_privadas.json"
@@ -78269,6 +80760,9 @@
 ],
 "{n} kilos": [
 "juego/limpieza.py"
+],
+"{n} kilómetros": [
+"juego/faenas.py"
 ],
 "{n} kilómetros por hora menos de punta": [
 "juego/ficha_vehiculo.py"
@@ -78336,6 +80830,9 @@
 "{n} mete su ropa en una maleta. La planta se la lleva.": [
 "juego/convivencia.py",
 "data/datos/vida.json"
+],
+"{n} metros": [
+"juego/faenas.py"
 ],
 "{n} ni se lo piensa: «No voy a ir a ningún sitio contigo.»": [
 "juego/encuentros.py",
@@ -78466,6 +80963,18 @@
 "{n} por llegar a tiempo contra el reloj": [
 "juego/ferrocarril.py"
 ],
+"{n} por {h} kilos": [
+"juego/trabajos_mundo.py"
+],
+"{n} por {h} sacos": [
+"juego/trabajos_mundo.py"
+],
+"{n} por {h} surcos": [
+"juego/trabajos_mundo.py"
+],
+"{n} por {v} vagonetas": [
+"juego/trabajos_mundo.py"
+],
 "{n} pregunta por la protección antes de decidir. «Sin preservativo, otro día.»": [
 "data/datos/escenas_privadas.json"
 ],
@@ -78485,6 +80994,9 @@
 ],
 "{n} puntos más de resistencia": [
 "juego/ficha_vehiculo.py"
+],
+"{n} que paga la compañía a los esquiroles": [
+"juego/trabajos_mundo.py"
 ],
 "{n} quiere hacerlo con protección y no llevas preservativos: se compran en la tienda discreta del club. Lo dejáis para otro día, y esta noche os sigue quedando libre.": [
 "juego/escenas_privadas.py"
@@ -79636,6 +82148,9 @@
 "{v} no te sigue a otra localidad": [
 "juego/misvehiculos.py"
 ],
+"{v} nudos; límite, {l}.": [
+"juego/faenas.py"
+],
 "{v} por ciento.": [
 "juego/menus_actualizar.py",
 "juego/menus_charla.py"
@@ -79863,6 +82378,10 @@
 "¡Avisad a los demás!": [
 "data/datos/gente.json"
 ],
+"¡Ay! Con tanto cansancio, el saco te da un tirón en la espalda. Descansa con la R.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "¡Bajad, bajad! ¡Está ahí!": [
 "data/datos/gente.json"
 ],
@@ -79878,9 +82397,19 @@
 "¡Buen golpe! {r} no llega.": [
 "juego/ocio_juegos.py"
 ],
+"¡Cabecera! Intro para dar la vuelta.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "¡Cables! Gana altura.": [
 "juego/vuelo.py",
 "data/datos/vida.json"
+],
+"¡Cabo de babor!": [
+"juego/faenas.py"
+],
+"¡Cabo de estribor!": [
+"juego/faenas.py"
 ],
 "¡Caes contra algo! El coche se resiente.": [
 "juego/acrobacias.py",
@@ -79926,6 +82455,10 @@
 ],
 "¡Corre al Bar La Gaviota y acaba con los cinco sicarios antes de que sea tarde!": [
 "data/datos/misiones.json"
+],
+"¡Cruje el entibado a tu {lado}! Apártate ya: flecha abajo.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
 ],
 "¡Cubridme, entro!": [
 "data/datos/gente.json"
@@ -80005,9 +82538,20 @@
 "juego/acrobacias.py",
 "data/datos/vida.json"
 ],
+"¡El aro cae junto a él! Lo subís a bordo empapado pero sano. El pasaje aplaude.": [
+"juego/faenas.py"
+],
 "¡El conductor abre la puerta y sale corriendo! Dale el alto con la H o alcánzale.": [
 "juego/agente.py",
 "data/datos/vida.json"
+],
+"¡El detector pita: grisú! Ni una chispa: suelta la herramienta y retírate a la galería ventilada con flecha abajo.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
+"¡El entibado cede encima de ti! Caen piedras y una viga te da de lleno.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
 ],
 "¡El furgón blindado revienta y las sacas de dinero quedan en el suelo! Toda la policía viene hacia aquí.": [
 "juego/combate.py"
@@ -80157,6 +82701,9 @@
 "¡Hay {animal} en la vía, a {distancia}! Toca la bocina o frena.": [
 "data/datos/ferrocarril.json"
 ],
+"¡Hombre al agua por {lado}! La flecha de ese lado lanza el aro.": [
+"juego/faenas.py"
+],
 "¡Hoyo en uno!": [
 "juego/ocio_juegos.py"
 ],
@@ -80170,6 +82717,10 @@
 "¡Justo a tiempo! Cuando quieras correr tú, ven aquí con cualquier vehículo. Hay carreras en el polígono, en San Lucero, en Villaseca y hasta regatas en el mar.": [
 "data/datos/misiones_extra.json"
 ],
+"¡La estacha entra en el bolardo a la primera! El ferry queda amarrado.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "¡La patrullera está a {metros}!": [
 "juego/imperio.py",
 "data/datos/vida.json"
@@ -80180,6 +82731,12 @@
 "¡Ladridos! La policía suelta a {perro}, un perro policía, que viene a por ti: {situar}. Corre, sube a un vehículo o métete en un edificio para despistarlo.": [
 "juego/persecucion.py",
 "data/datos/vida.json"
+],
+"¡Larga a popa!": [
+"juego/faenas.py"
+],
+"¡Larga a proa!": [
+"juego/faenas.py"
 ],
 "¡Largo de aquí, que esto no va contigo!": [
 "data/datos/gente.json"
@@ -80212,6 +82769,10 @@
 ],
 "¡Llegamos! Y con el peinado en su sitio. Ven luego al convite, que te has ganado un plato.": [
 "data/mods/valdeolmos.json"
+],
+"¡Llegas demasiado deprisa y el ferry golpea el muelle! Crujen las defensas y el pasaje se cae de los asientos.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
 ],
 "¡Llegas demasiado deprisa y golpeas el muelle!": [
 "juego/escuelas.py",
@@ -80300,6 +82861,10 @@
 "juego/agente.py",
 "data/datos/vida.json"
 ],
+"¡No te has retirado a tiempo! La pega te alcanza con una lluvia de piedras.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "¡Nuevo récord personal!": [
 "juego/ocio.py",
 "data/datos/ocio.json"
@@ -80322,6 +82887,15 @@
 ],
 "¡Pasas por encima sin frenar! Los viajeros se asoman asustados.": [
 "data/datos/ferrocarril.json"
+],
+"¡Pega! Flecha abajo, al refugio.": [
+"juego/faenas.py"
+],
+"¡Peligro: cruje el entibado!": [
+"juego/faenas.py"
+],
+"¡Peligro: grisú!": [
+"juego/faenas.py"
 ],
 "¡Pinchos en tu carril, a {metros}! Pásate al otro carril o gira antes de llegar.": [
 "juego/persecucion.py",
@@ -80444,6 +83018,10 @@
 "¡Salta la alarma!": [
 "juego/conduccion.py"
 ],
+"¡Saltan chispas con el grisú en el aire! Una llamarada recorre el tajo.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "¡Salto limpio! {metros} por el aire.": [
 "juego/acrobacias.py",
 "data/datos/vida.json"
@@ -80468,6 +83046,9 @@
 ],
 "¡Sospechoso armado! ¡Fuego a discreción!": [
 "data/datos/gente.json"
+],
+"¡Sube la rampa!": [
+"juego/faenas.py"
 ],
 "¡Suena la campana!": [
 "juego/extras2.py"
@@ -80504,6 +83085,10 @@
 "¡Te han visto! Despista a la policía.": [
 "juego/imperio.py"
 ],
+"¡Te sales del canal balizado! La boya suena por {lado}: corrige el rumbo.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
+],
 "¡Te saltas {estacion}! Dentro se arma un buen jaleo.": [
 "data/datos/ferrocarril.json"
 ],
@@ -80526,6 +83111,13 @@
 "¡Todo el mundo quieto! {guardia} no piensa lo mismo: a por ti.": [
 "juego/atracos.py",
 "data/datos/vida.json"
+],
+"¡Trinca los coches!": [
+"juego/faenas.py"
+],
+"¡Turno cumplido! Suena la sirena del relevo. Volvéis a la jaula y subís a la luz.": [
+"juego/trabajos_mundo.py",
+"data/datos/trabajos_mundo.json"
 ],
 "¡Título conseguido! {nombre}. {abre}": [
 "juego/honrado.py",
@@ -81354,6 +83946,9 @@
 "¿Borrar «{resumen}»?": [
 "editor/formulario.py"
 ],
+"¿Cruzas el piquete?": [
+"juego/menus_trabajos_mundo.py"
+],
 "¿Cualquiera con nombre y apellidos?": [
 "data/datos/misiones_extra.json"
 ],
@@ -81483,6 +84078,9 @@
 "¿Qué día os casáis?": [
 "juego/menus_iglesia.py"
 ],
+"¿Qué haces durante la travesía?": [
+"juego/menus_trabajos_mundo.py"
+],
 "¿Qué haces?": [
 "juego/menus_iglesia.py",
 "juego/misiones.py"
@@ -81501,6 +84099,9 @@
 ],
 "¿Qué secreto?": [
 "data/datos/misiones_extra.json"
+],
+"¿Qué siembras? {est}": [
+"juego/menus_trabajos_mundo.py"
 ],
 "¿Qué tal todo?": [
 "juego/gente.py",
@@ -81726,6 +84327,9 @@
 "Ánimo que da un ensayo del coro": [
 "editor/esquema_iglesias.py"
 ],
+"Ánimo que da unirse al piquete": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Ánimo que quita un plato quemado": [
 "editor/esquema.py"
 ],
@@ -81735,8 +84339,17 @@
 "Ánimo. Esto también pasa.": [
 "juego/respuestas_datos2.py"
 ],
+"Árbol terminado": [
+"editor/esquema_trabajos_mundo.py"
+],
 "Árbol. Muévase con las flechas; derecha despliega una rama e izquierda la pliega.": [
 "editor/accesibilidad/ayuda.py"
+],
+"Árboles o cepas de una recolección": [
+"editor/esquema_trabajos_mundo.py"
+],
+"Árboles o cepas, en una recolección": [
+"editor/esquema_trabajos_mundo.py"
 ],
 "Ático de La Colina": [
 "data/datos/ciudad.json"
@@ -81828,6 +84441,9 @@
 ],
 "árabe": [
 "juego/i18n.py"
+],
+"árboles en la finca": [
+"juego/faenas.py"
 ],
 "áéíóúüñÁÉÍÓÚÜÑ¿¡": [
 "juego/actualizador.py"

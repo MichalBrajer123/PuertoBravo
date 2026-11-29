@@ -362,6 +362,8 @@ def embarcadero(p, l):
         from . import escuelas, limpieza
         lista += escuelas.opciones_embarcadero(p, l)             # la escuela de navegación (issue 58)
         lista += limpieza.opciones_lugar(p, l, lambda: m.refrescar(False))      # el contenedor y la limpieza del agua (issue 67)
+        from . import menus_trabajos_mundo
+        lista += menus_trabajos_mundo.opciones_ferry(p, l, lambda: m.refrescar(False))     # el ferry en el muelle de una isla (issue 68)
         otros = [b for b in j.barcos if b.get("en") != l.id]
         for b in otros:
             e = p.lug(b.get("en"))

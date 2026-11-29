@@ -58,6 +58,7 @@ from .pecios import Pecios
 from .limpieza import Limpieza
 from .defensa import Defensa
 from .iglesias import Iglesias
+from .trabajos_mundo import TrabajosMundo
 
 UMBRAL_ESTRELLAS = [1, 4, 8, 13, 20]
 
@@ -102,7 +103,7 @@ def migrar(d):
 
 class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3, Adultos, Vida, Online, EnLinea, Charla, Intimidad, Necesidades, Azar, Combustible, Realismo, MisVehiculos, Calle, Guerra,
               Domicilio, Atracos, Golpes, Vuelo, Pactos, Contratos, Reacciones, Convivencia, Agente, Compra, Reconquista, Escolta, Destinos, Honrado,
-              Alquiler, Mochila, Bolsa, Capo, Imperio, Persecucion, Recompensas, Tuneo, Acrobacias, Escuelas, Pecios, Limpieza, Defensa, Iglesias):
+              Alquiler, Mochila, Bolsa, Capo, Imperio, Persecucion, Recompensas, Tuneo, Acrobacias, Escuelas, Pecios, Limpieza, Defensa, Iglesias, TrabajosMundo):
     pausa_mundo = False
 
     def __init__(self, app, guardado=None, personaje=None):
@@ -2250,6 +2251,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         locales.dia(self)                                        # los locales que has tomado: lo que dan y lo que trama su dueño de antes (issue 55)
         self.dia_limpieza()                                      # el agua que nadie limpia se ensucia un poco (limpieza.py)
         self.dia_iglesias()                                      # los cepillos y la boda a la que no fuiste (iglesias.py)
+        self.dia_trabajos_mundo()                                # la parcela del campo: el agua, las hierbas y la cosecha (trabajos_mundo.py)
         from . import sistemas
         sistemas.paga(self)
         sistemas.sucesos_territorio(self)
@@ -2399,7 +2401,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
                         extra = " " + self.pista_de_llegada(nuevo)
                     elif nuevo.tipo in ("muelle", "embarcadero", "estacion", "pesca"):
                         extra = tr(" Pulsa Intro.")
-                    elif nuevo.tipo != "monumento" or self.es_iglesia_activa(nuevo):
+                    elif nuevo.tipo != "monumento" or self.es_iglesia_activa(nuevo) or self.es_trabajo_mundo(nuevo):
                         extra = tr(" Pulsa Intro para entrar.")
                     self.decir(nuevo.nombre + "." + extra)
         # objetos: bucle localizador y recogida automática del dinero

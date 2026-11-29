@@ -215,6 +215,22 @@ TECLAS_CEREMONIA = [
     ("F1", tr("estas teclas")),
     (tr("Escape"), tr("salir antes de que acabe. En un momento de elegir, Escape es no hacer nada y la ceremonia sigue")),
 ]
+# Las teclas de los trabajos de la mina, el campo y el ferry (issue 68, faenas.py), y de la travesía en el ferry. Dentro, F1
+# dice las de ese trabajo.
+TECLAS_FAENA = [
+    (tr("Tabulador"), tr("cómo vas y qué toca ahora")),
+    ("N", tr("repetir lo último que se ha dicho")),
+    ("R", tr("descansar un momento: baja el cansancio. En la mina y en el campo")),
+    ("F1", tr("las teclas de ese trabajo")),
+    (tr("Escape"), tr("el menú para seguir o dejarlo. En la travesía de pasajero, llegar ya")),
+    (tr("Flechas"), tr("en la mina, avanzar por la galería y elegir camino en los cruces siguiendo los martillos; en el tractor, el volante; al varear o vendimiar, moverte bajo la rama; de marinero, las voces de proa, popa, babor y estribor; en el puente, el telégrafo y el timón")),
+    (tr("Flecha abajo"), tr("en la mina, apartarte de un entibado que cruje, correr al refugio antes de la pega y retirarte del grisú")),
+    (tr("Espacio"), tr("perforar y picar en la mina, varear o cortar el racimo, echarte un saco al hombro, trincar los coches y lanzar la estacha en el ferry. Con grisú, nunca")),
+    (tr("Intro"), tr("cargar una palada, dar la vuelta en la cabecera, recoger la manta o vaciar el cubo, dejar el saco en el remolque, subir la rampa y atender a un pasajero; en la travesía de pasajero, el momento siguiente")),
+    ("H", tr("en el puente del ferry, la bocina")),
+    ("A", tr("en el puente del ferry, la megafonía")),
+    ("W", tr("en el tractor y en el puente, cómo vas de velocidad o de rumbo")),
+]
 # Cómo se llama cada juego en la ayuda y en la lista de teclas.
 TITULOS_OCIO = {"comunes": tr("En todos los juegos del tiempo libre"), "billar": tr("Billar"), "dardos": tr("Dardos"), "bolos": tr("Bolos"), "golf": tr("Golf"),
                 "tenis": tr("Tenis"), "pulsos": tr("Pulsos"), "caballos": tr("Carreras de caballos"), "caza": tr("Caza"), "pruebas": tr("Carreras deportivas")}

@@ -148,7 +148,8 @@ def test_los_datos_traen_todo_y_las_opciones_vienen_como_se_pidio():
     for k in AJ._l:
         assert isinstance(aj[k], list) and aj[k] and all(str(x).strip() for x in aj[k]), k
     assert len(d["titulos"]) >= 6 and len(d["empleos_fijos"]) >= 5 and len(d["mejoras_negocio"]) == 3 and len(d["buenas_acciones"]) >= 8
-    jornadas = {"jornada:" + x["id"] for x in d["jornadas"]}
+    from juego import trabajos_mundo
+    jornadas = {"jornada:" + x["id"] for x in d["jornadas"]} | {"jornada:" + k for k in trabajos_mundo.NOMBRE_TRABAJO}     # la mina, el campo y el ferry (1.8.1)
     from juego.trabajos import NOMBRE_TRABAJO
     oficios = {"oficio:" + t for t in NOMBRE_TRABAJO}
     titulos = {t["id"] for t in d["titulos"]}
@@ -1938,10 +1939,10 @@ def test_los_sonidos_nuevos_estan_en_las_cinco_carpetas_con_su_grupo_y_su_descri
     nuevos = ("despido", "inspeccion", "factura", "titulo")
     assert sintesis.VERSION_CACHE >= 24
     S = sintesis.generar()
-    assert len(S) == 395                                         # 279 hasta la 1.7.2; la 1.7.3 trae tres más; la 1.7.7, dos; la 1.8.0, 66; doce capas del sonido del mundo y el cinturón del acompañante, dos; y las sustancias de los arquetipos, cuatro; el agua limpia, siete; y las iglesias, quince
+    assert len(S) == 418                                         # 279 hasta la 1.7.2; la 1.7.3 trae tres más; la 1.7.7, dos; la 1.8.0, 66; doce capas del sonido del mundo y el cinturón del acompañante, dos; y las sustancias de los arquetipos, cuatro; el agua limpia, siete; y las iglesias, quince; la mina, el campo y el ferry, veintitrés
     for carpeta in ("por_defecto", "realista", "alternativo", "retro", "envolvente"):
         archivos = {os.path.splitext(f)[0] for f in os.listdir(os.path.join(rutas.PACKS, carpeta)) if f.lower().endswith(rutas.EXT_AUDIO)}
-        assert set(nuevos) <= archivos and len(archivos) == 395, carpeta
+        assert set(nuevos) <= archivos and len(archivos) == 418, carpeta
     grupo = {s: t for t, lista in menus_juego.grupos_de_sonidos(sorted(S)) for s in lista}
     aprender = {x[0] for x in ayuda.SONIDOS}
     guia = open(rutas.data("docs", "cambiar_sonidos_es.html"), encoding="utf-8").read()
