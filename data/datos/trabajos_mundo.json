@@ -1,0 +1,609 @@
+{
+  "trabajos_mundo": [
+    {
+      "id": "general",
+      "mina_paga_turno": 420,
+      "mina_paga_vagoneta": 60,
+      "mina_peligrosidad": 30,
+      "mina_nocturnidad": 25,
+      "mina_coop_paga": 20,
+      "mina_esquirol_paga": 40,
+      "mina_resta_error": 4,
+      "mina_baja_pct": 50,
+      "mina_horas": 8,
+      "mina_espera_max": 3,
+      "mina_tarde_max": 1,
+      "mina_jaula_s": 8,
+      "mina_cruces_min": 2,
+      "mina_cruces_max": 4,
+      "mina_pasos_tramo": 3,
+      "mina_barrenos": 4,
+      "mina_golpes_barreno": 3,
+      "mina_refugio_s": 8,
+      "mina_golpes_sanear": 4,
+      "mina_vagonetas": 3,
+      "mina_paladas": 4,
+      "mina_empujes": 3,
+      "mina_crujido_cada": 40,
+      "mina_grisu_cada": 70,
+      "mina_reaccion_s": 6,
+      "mina_grisu_s": 10,
+      "mina_riesgo_coop": 60,
+      "mina_reaccion_coop": 2,
+      "mina_dano_derrumbe": 35,
+      "mina_dano_grisu": 60,
+      "mina_dano_voladura": 45,
+      "mina_dano_mareo": 10,
+      "mina_grave_salud": 30,
+      "mina_cansancio_golpe": 1.5,
+      "mina_cansancio_paso": 0.6,
+      "mina_descanso": 25,
+      "mina_agotado": 80,
+      "esquirol_prestigio": 6,
+      "piquete_prestigio": 2,
+      "piquete_animo": 6,
+      "piquete_horas": 3,
+      "campo_horas": 6,
+      "campo_jornal": 60,
+      "campo_sin_confianza": 70,
+      "campo_surcos": 4,
+      "campo_largo": 90,
+      "campo_vel": 4,
+      "campo_deriva": 0.35,
+      "campo_deriva_lluvia": 0.6,
+      "campo_volante": 0.25,
+      "campo_margen": 0.5,
+      "campo_fuera": 1.4,
+      "campo_cabecera": 12,
+      "campo_paga_surco": 30,
+      "campo_arboles": 4,
+      "campo_ramas_min": 2,
+      "campo_ramas_max": 4,
+      "campo_kg_rama": 7,
+      "campo_cubo_kg": 14,
+      "campo_euros_kg": 1.2,
+      "campo_sacos": 8,
+      "campo_pasos_remolque": 3,
+      "campo_euros_saco": 9,
+      "campo_cansancio_saco": 7,
+      "campo_espalda": 85,
+      "campo_dano_espalda": 5,
+      "parcela_precio": 90,
+      "parcela_dias": 7,
+      "parcela_agua_dia": 25,
+      "parcela_agua_verano": 40,
+      "parcela_hierba_dia": 12,
+      "parcela_dano_seca": 15,
+      "parcela_dano_hierba": 10,
+      "parcela_dano_fuera": 20,
+      "parcela_mejora": 5,
+      "parcela_labrada": 15,
+      "parcela_pasada_dias": 4,
+      "parcela_regar_horas": 1,
+      "parcela_escardar_horas": 2,
+      "parcela_cosechar_horas": 3,
+      "parcela_labrar_surcos": 2,
+      "parcela_precio_var": 15,
+      "ferry_espera_max": 4,
+      "ferry_cafe": 2,
+      "ferry_bocadillo": 5,
+      "ferry_mareo_pct": 40,
+      "ferry_seg": 6,
+      "marinero_orden_s": 4,
+      "marinero_ordenes": 6,
+      "marinero_sucesos": 3,
+      "marinero_resta": 10,
+      "marinero_estachas": 3,
+      "patron_metros": 2400,
+      "patron_canal": 450,
+      "patron_ancho": 40,
+      "patron_lim_canal": 8,
+      "patron_lim_mar": 18,
+      "patron_vel_max": 20,
+      "patron_puntos": 4,
+      "patron_timon": 5,
+      "patron_deriva": 0.5,
+      "patron_deriva_lluvia": 1.4,
+      "patron_atraque_vel": 2.5,
+      "patron_megafonia": 700,
+      "patron_velero_cada": 60,
+      "patron_velero_s": 12,
+      "patron_queja": 8,
+      "patron_multa_golpe": 150,
+      "patron_multa_canal": 60,
+      "patron_multa_exceso": 40,
+      "patron_puntual_extra": 25,
+      "patron_escala": 6,
+      "frases_mina_jaula": [
+        "Te pones el casco, enciendes la lámpara y entras en la jaula con los compañeros del turno. La reja se cierra y bajáis al pozo: {metros} metros, a la planta {planta}."
+      ],
+      "frases_mina_abajo": [
+        "La jaula se para con un golpe seco. Estás en la planta {planta}: huele a piedra mojada y a aceite. El tajo está al fondo, y desde allí te llega el ruido de los martillos: síguelo."
+      ],
+      "frases_mina_cruce": [
+        "Un cruce de galerías: se puede seguir a la izquierda, a la derecha o de frente. Escucha de dónde vienen los martillos del tajo."
+      ],
+      "frases_mina_ciega": [
+        "Esa galería está cerrada con tablas y un letrero de peligro: no se pasa. Vuelves al cruce.",
+        "Esa galería se acaba en un hundimiento viejo. Das la vuelta y vuelves al cruce."
+      ],
+      "frases_mina_bien": [
+        "Por aquí. Los martillos se oyen más cerca."
+      ],
+      "frases_mina_tajo": [
+        "Llegas al tajo, el frente de arranque. {capataz} te da la perforadora: «Hoy toca dar {barrenos} barrenos. Luego, la pega, y a cargar»."
+      ],
+      "frases_mina_barreno": [
+        "Barreno hecho: llevas {n} de {total}."
+      ],
+      "frases_mina_pega": [
+        "El artillero carga los barrenos de explosivo y grita: «¡Pega! ¡Todos al refugio!». Tienes {segundos} segundos: flecha abajo para retirarte."
+      ],
+      "frases_mina_pega_bien": [
+        "Desde el refugio oyes la pega: un trueno sordo que hace temblar la galería. Cuando se asienta el polvo, volvéis al tajo."
+      ],
+      "frases_mina_pega_mal": [
+        "¡No te has retirado a tiempo! La pega te alcanza con una lluvia de piedras."
+      ],
+      "frases_mina_sanear": [
+        "Antes de cargar hay que sanear: con el pico, bajas las piedras sueltas del techo. Espacio para picar."
+      ],
+      "frases_mina_saneado": [
+        "El techo suena firme. Ya se puede cargar el mineral."
+      ],
+      "frases_mina_cargar": [
+        "Coge la pala: Intro para cargar el mineral en la vagoneta."
+      ],
+      "frases_mina_llena": [
+        "Vagoneta llena. Empújala por los raíles hasta el pozo: flecha arriba."
+      ],
+      "frases_mina_vagoneta": [
+        "Vagoneta enganchada en el pozo: llevas {n} de {total}."
+      ],
+      "frases_mina_cumplido": [
+        "¡Turno cumplido! Suena la sirena del relevo. Volvéis a la jaula y subís a la luz."
+      ],
+      "frases_mina_crujido": [
+        "¡Cruje el entibado a tu {lado}! Apártate ya: flecha abajo."
+      ],
+      "frases_mina_crujido_bien": [
+        "Te apartas a tiempo: el costero cede y caen piedras justo donde estabas."
+      ],
+      "frases_mina_derrumbe": [
+        "¡El entibado cede encima de ti! Caen piedras y una viga te da de lleno."
+      ],
+      "frases_mina_grisu": [
+        "¡El detector pita: grisú! Ni una chispa: suelta la herramienta y retírate a la galería ventilada con flecha abajo."
+      ],
+      "frases_mina_grisu_bien": [
+        "Esperas en la galería ventilada hasta que el detector se calla. El grisú se ha ido: vuelves al tajo."
+      ],
+      "frases_mina_grisu_explota": [
+        "¡Saltan chispas con el grisú en el aire! Una llamarada recorre el tajo."
+      ],
+      "frases_mina_mareo": [
+        "No te has retirado y el gas te marea: la cabeza te da vueltas hasta que la ventilación lo limpia."
+      ],
+      "frases_mina_agotado": [
+        "Estás agotad[o|a]: los brazos no te responden y así llegan los accidentes. Descansa un momento con la R."
+      ],
+      "frases_mina_descanso": [
+        "Te sientas en una piedra, bebes agua de la cantimplora y recuperas el aliento."
+      ],
+      "frases_mina_herido": [
+        "Te has llevado un buen golpe, pero puedes seguir."
+      ],
+      "frases_mina_grave": [
+        "Accidente grave. Los compañeros te sacan en camilla hasta la jaula y de allí al Hospital Minero. La mutua te paga la baja: {euros} euros."
+      ],
+      "frases_mina_paga": [
+        "Cobras el turno: {euros} euros. {detalle}"
+      ],
+      "frases_mina_coop": [
+        "Desde que la mina es de la cooperativa, hay entibado nuevo, más ventilación y mejor sueldo. Carmela lo dijo: la mina es de quien la trabaja."
+      ],
+      "frases_mina_huelga": [
+        "En la bocamina hay un piquete: los mineros están en huelga contra la compañía de Belmonte. Nadie baja."
+      ],
+      "frases_piquete": [
+        "Te pones con los del piquete en la bocamina. Hogueras en bidones, café de puchero y canciones. Los mineros no olvidan quién estuvo con ellos."
+      ],
+      "frases_esquirol": [
+        "Cruzas el piquete escoltado por los guardias de la compañía. Te llaman esquirol a la cara y alguien te escupe. La compañía paga bien a quien rompe la huelga."
+      ],
+      "frases_anselmo": [
+        "{jefe} te mira de arriba abajo: «¿Vienes a trabajar o a hacer fotos? Trabajo hay, según lo que pida el campo».",
+        "{jefe}, con la boina calada: «El campo no espera a nadie. ¿Qué quieres hacer hoy?»."
+      ],
+      "frases_anselmo_desconfia": [
+        "{jefe} no se fía de los de la capital: «De momento, sacos. Cuando me demuestres algo, hablaremos de lo demás»."
+      ],
+      "frases_tractor": [
+        "Subes al tractor. Hay {surcos} surcos de {largo} metros. El tractor avanza solo: tú llevas el volante. El ruido de la tierra abierta te dice dónde está el surco: síguelo con las flechas izquierda y derecha. Al llegar a la cabecera, Intro para dar la vuelta."
+      ],
+      "frases_surco_bien": [
+        "Surco {n} de {total} hecho, y bien derecho."
+      ],
+      "frases_surco_regular": [
+        "Surco {n} de {total} hecho, algo torcido."
+      ],
+      "frases_cabecera": [
+        "¡Cabecera! Intro para dar la vuelta."
+      ],
+      "frases_ribazo": [
+        "Te has pasado de la cabecera y el tractor se mete en el ribazo. Sales marcha atrás y das la vuelta como puedes."
+      ],
+      "frases_fuera_surco": [
+        "Te has salido del surco y has pisado lo arado. Vuelves a meter el tractor en la línea."
+      ],
+      "frases_recoleccion": [
+        "{faena}: hay {arboles} {plantas}. Cada rama con fruto suena en su sitio: muévete con las flechas izquierda y derecha hasta tenerla delante, y Espacio para {accion}."
+      ],
+      "frases_arbol_fin": [
+        "Has terminado {planta}. Llevas {kg} kilos."
+      ],
+      "frases_recoger_manta": [
+        "La aceituna está en las mantas: recógelas con Intro y echa el fruto al remolque."
+      ],
+      "frases_cubo_lleno": [
+        "El cubo va lleno: vacíalo en el remolque con Intro."
+      ],
+      "frases_sacos": [
+        "En el almacén hay {sacos} sacos para cargar en el remolque. Espacio para echarte uno al hombro, flecha arriba para llevarlo y, en el remolque, Intro para dejarlo."
+      ],
+      "frases_espalda": [
+        "¡Ay! Con tanto cansancio, el saco te da un tirón en la espalda. Descansa con la R."
+      ],
+      "frases_campo_paga": [
+        "{jefe} te paga el jornal: {euros} euros. {detalle}"
+      ],
+      "frases_campo_lluvia": [
+        "Con esta lluvia el campo está hecho barro: hoy esa faena no se puede."
+      ],
+      "frases_parcela_alquiler": [
+        "{jefe} te da la llave del candado: la parcela de la vega es tuya {dias} días. «Cuídala, que la tierra se acuerda»."
+      ],
+      "frases_parcela_siembra": [
+        "Siembras {cultivo} en tu parcela. Estará para cosechar en unos {dias} días, si la riegas y la escardas."
+      ],
+      "frases_parcela_regar": [
+        "Abres la acequia y riegas la parcela. La tierra bebe con ganas."
+      ],
+      "frases_parcela_escardar": [
+        "Pasas {horas} horas con la azada quitando malas hierbas. Te duelen los riñones, pero el cultivo respira."
+      ],
+      "frases_parcela_lista": [
+        "Tu {cultivo} de la parcela de Villaseca está para cosechar. No lo dejes pasar."
+      ],
+      "frases_parcela_seca": [
+        "Tu parcela de Villaseca está seca: el {cultivo} se resiente. Hay que regar."
+      ],
+      "frases_parcela_pasada": [
+        "Se te ha pasado la cosecha de la parcela: el {cultivo} se ha echado a perder en parte."
+      ],
+      "frases_parcela_cosecha": [
+        "Cosechas tu {cultivo}: {kg} kilos, guardados en el almacén de la cooperativa."
+      ],
+      "frases_parcela_venta": [
+        "{jefe} pesa tu cosecha y te paga {euros} euros por {kg} kilos de {cultivo}. «No está mal para uno de la capital»."
+      ],
+      "frases_parcela_vence": [
+        "Mañana se acaba el alquiler de tu parcela de Villaseca. Si no lo renuevas en la cooperativa, la pierdes con lo que tenga."
+      ],
+      "frases_parcela_perdida": [
+        "Se ha acabado el alquiler de tu parcela de Villaseca y no lo has renovado: la cooperativa se la da a otro."
+      ],
+      "frases_ferry_embarque": [
+        "Enseñas el billete y subes por la rampa al {barco}. La bocina suena dos veces: zarpáis hacia {destino}."
+      ],
+      "frases_ferry_bienvenida": [
+        "Ding, dong. «Buenos días, señoras y señores. La Naviera del Poniente les da la bienvenida a bordo del {barco}, con destino {destino}. La travesía durará unos {minutos} minutos. Los chalecos salvavidas están bajo los asientos»."
+      ],
+      "frases_ferry_cafeteria_abre": [
+        "Ding, dong. «Les informamos de que la cafetería de la cubierta dos ya está abierta»."
+      ],
+      "frases_ferry_mar": [
+        "El ferry se balancea despacio. Por las ventanas entra la luz del mar y el olor a sal.",
+        "El motor vibra bajo los pies y las olas golpean el casco con un ritmo lento."
+      ],
+      "frases_ferry_delfines": [
+        "Alguien grita en cubierta: «¡Delfines!». Un grupo salta junto a la proa durante un buen rato. Los niños aplauden."
+      ],
+      "frases_ferry_picado": [
+        "Con el mal tiempo la mar se pica: el ferry cabecea y más de uno busca una bolsa."
+      ],
+      "frases_ferry_mareo": [
+        "Te mareas: el estómago se te sube a la garganta. Respirar aire fresco ayuda."
+      ],
+      "frases_ferry_llegada": [
+        "Ding, dong. «Señoras y señores, en breves momentos llegaremos a {destino}. Les rogamos que no olviden sus pertenencias. Gracias por viajar con nosotros»."
+      ],
+      "frases_ferry_atraca": [
+        "El ferry atraca con un golpe suave contra las defensas del muelle. La rampa baja y bajas a tierra en {destino}. Son las {hora}."
+      ],
+      "frases_marinero": [
+        "Te pones el mono de la naviera y el chaleco. El contramaestre, {contramaestre}, te espera en la cubierta de popa: «Atento a mis voces y no te duermas»."
+      ],
+      "frases_marinero_orden_bien": [
+        "Hecho, y a tiempo.",
+        "Bien: a la primera."
+      ],
+      "frases_marinero_orden_mal": [
+        "{contramaestre} resopla: «Eso no. ¡Espabila!».",
+        "Tarde: lo hace otro compañero y {contramaestre} toma nota."
+      ],
+      "frases_marinero_estacha": [
+        "Llegáis a {destino}. Hay que lanzar la estacha al bolardo del muelle: el bolardo suena y se mueve de un lado a otro con el balanceo. Lánzala con Espacio cuando lo oigas justo delante."
+      ],
+      "frases_marinero_estacha_bien": [
+        "¡La estacha entra en el bolardo a la primera! El ferry queda amarrado."
+      ],
+      "frases_marinero_estacha_mal": [
+        "La estacha cae al agua. La recoges y vuelves a intentarlo."
+      ],
+      "frases_marinero_paga": [
+        "Fin de la travesía. La naviera te paga {euros} euros. {detalle}"
+      ],
+      "frases_patron": [
+        "Subes al puente del {barco}. Vas de patrón hasta {destino}: {distancia}. Flecha arriba y abajo llevan el telégrafo de máquinas, izquierda y derecha el timón. La baliza del puerto de destino suena hacia donde está: llévala delante. A la salida y a la llegada hay canal balizado y límite de velocidad."
+      ],
+      "frases_patron_paga": [
+        "Ferry amarrado en {destino}. La naviera te paga {euros} euros. {detalle}"
+      ],
+      "frases_patron_golpe": [
+        "¡Llegas demasiado deprisa y el ferry golpea el muelle! Crujen las defensas y el pasaje se cae de los asientos."
+      ],
+      "frases_patron_canal": [
+        "¡Te sales del canal balizado! La boya suena por {lado}: corrige el rumbo."
+      ],
+      "frases_patron_velero": [
+        "Un velero se cruza por {lado}. Toca la bocina con la H para avisarle, o reduce."
+      ],
+      "frases_patron_velero_bien": [
+        "El velero te ha oído y se aparta. Paso libre."
+      ],
+      "frases_patron_velero_mal": [
+        "El velero pasa rozándote la proa. El patrón te grita algo por la radio y el pasaje se asusta."
+      ],
+      "frases_patron_sin_megafonia": [
+        "El pasaje se agolpa en la rampa preguntando si ya hemos llegado: no has anunciado la llegada con la A."
+      ]
+    }
+  ],
+  "minas": [
+    {
+      "id": "esperanza",
+      "nombre": "Mina La Esperanza",
+      "lugar": "mf_mina",
+      "compania": "la Compañía Minera de Belmonte",
+      "cooperativa": "la Cooperativa Minera La Esperanza",
+      "mision_huelga": "t01",
+      "mision_coop": "t06",
+      "empleo": "mineria",
+      "hospital": "mf_hospital",
+      "capataz": "Ramiro, el capataz",
+      "plantas": 3,
+      "paga_turno": 420,
+      "paga_vagoneta": 60
+    }
+  ],
+  "campos": [
+    {
+      "id": "villaseca",
+      "nombre": "Cooperativa agrícola de Villaseca",
+      "lugar": "vs_cooperativa",
+      "jefe": "El tío Anselmo",
+      "mision_confianza": "v01",
+      "empleo": "campo",
+      "parcela_precio": 90
+    }
+  ],
+  "faenas_campo": [
+    {
+      "id": "arar",
+      "nombre": "Arar con el tractor",
+      "tipo": "tractor",
+      "estaciones": [
+        "otoño",
+        "primavera"
+      ],
+      "lluvia": false,
+      "confianza": true,
+      "surcos": 4,
+      "largo": 90,
+      "paga_surco": 30,
+      "jornal": 60,
+      "desc": "Abrir los surcos para la siembra. El tractor va solo y tú lo llevas por el surco de oído."
+    },
+    {
+      "id": "cosechar",
+      "nombre": "Cosechar el trigo y el girasol",
+      "tipo": "tractor",
+      "estaciones": [
+        "verano"
+      ],
+      "lluvia": false,
+      "confianza": true,
+      "surcos": 5,
+      "largo": 100,
+      "paga_surco": 32,
+      "jornal": 60,
+      "desc": "La cosechadora detrás del tractor, surco a surco, con el polvo del verano."
+    },
+    {
+      "id": "aceituna",
+      "nombre": "Varear la aceituna",
+      "tipo": "recoleccion",
+      "estaciones": [
+        "invierno"
+      ],
+      "lluvia": false,
+      "confianza": true,
+      "arboles": 4,
+      "euros_kg": 1.3,
+      "jornal": 50,
+      "sonido": "varear",
+      "accion": "varear la rama",
+      "planta": "el olivo",
+      "plantas": "olivos en la finca",
+      "desc": "Con la vara larga, rama a rama, y las mantas debajo. La aceituna mojada se pudre: con lluvia no se varea."
+    },
+    {
+      "id": "vendimia",
+      "nombre": "Vendimiar",
+      "tipo": "recoleccion",
+      "estaciones": [
+        "otoño"
+      ],
+      "lluvia": true,
+      "confianza": true,
+      "arboles": 5,
+      "euros_kg": 1.1,
+      "jornal": 50,
+      "sonido": "tijera_vendimia",
+      "accion": "cortar el racimo",
+      "planta": "la cepa",
+      "plantas": "cepas en la viña",
+      "cubo": true,
+      "desc": "Tijera en mano, racimo a racimo, y el cubo al remolque cuando se llena."
+    },
+    {
+      "id": "sacos",
+      "nombre": "Cargar sacos en el almacén",
+      "tipo": "sacos",
+      "estaciones": [],
+      "lluvia": true,
+      "confianza": false,
+      "sacos": 8,
+      "euros_saco": 9,
+      "jornal": 40,
+      "desc": "Sacos de pienso, de grano o de abono, del almacén al remolque. Todo el año, llueva o no."
+    }
+  ],
+  "cultivos": [
+    {
+      "id": "tomate",
+      "nombre": "tomates",
+      "siembra": [
+        "primavera"
+      ],
+      "crece": [
+        "primavera",
+        "verano"
+      ],
+      "dias": 6,
+      "kg": 120,
+      "precio_kg": 1.4,
+      "semilla": 35
+    },
+    {
+      "id": "melon",
+      "nombre": "melones",
+      "siembra": [
+        "primavera",
+        "verano"
+      ],
+      "crece": [
+        "primavera",
+        "verano"
+      ],
+      "dias": 7,
+      "kg": 160,
+      "precio_kg": 1.0,
+      "semilla": 40
+    },
+    {
+      "id": "girasol",
+      "nombre": "girasol",
+      "siembra": [
+        "primavera"
+      ],
+      "crece": [
+        "primavera",
+        "verano"
+      ],
+      "dias": 8,
+      "kg": 180,
+      "precio_kg": 0.8,
+      "semilla": 30
+    },
+    {
+      "id": "trigo",
+      "nombre": "trigo",
+      "siembra": [
+        "otoño"
+      ],
+      "crece": [
+        "otoño",
+        "invierno",
+        "primavera"
+      ],
+      "dias": 10,
+      "kg": 320,
+      "precio_kg": 0.45,
+      "semilla": 30
+    },
+    {
+      "id": "habas",
+      "nombre": "habas",
+      "siembra": [
+        "otoño",
+        "invierno"
+      ],
+      "crece": [
+        "otoño",
+        "invierno",
+        "primavera"
+      ],
+      "dias": 7,
+      "kg": 90,
+      "precio_kg": 1.8,
+      "semilla": 25
+    },
+    {
+      "id": "ajos",
+      "nombre": "ajos",
+      "siembra": [
+        "invierno"
+      ],
+      "crece": [
+        "invierno",
+        "primavera"
+      ],
+      "dias": 8,
+      "kg": 70,
+      "precio_kg": 2.6,
+      "semilla": 35
+    }
+  ],
+  "lineas_ferry": [
+    {
+      "id": "tortuga",
+      "nombre": "la línea de Isla Tortuga",
+      "barco": "Ciudad de Poniente",
+      "origen": "ferry",
+      "destino": "it_muelle",
+      "salidas": [
+        "08:00",
+        "12:00",
+        "16:00",
+        "20:00",
+        "00:00"
+      ],
+      "vueltas": [
+        "06:30",
+        "10:00",
+        "14:00",
+        "18:00",
+        "22:00"
+      ],
+      "minutos": 50,
+      "precio": 18,
+      "paga_marinero": 140,
+      "paga_patron": 320,
+      "metros": 2400,
+      "empleo": "naviera",
+      "titulo": "patron"
+    }
+  ]
+}

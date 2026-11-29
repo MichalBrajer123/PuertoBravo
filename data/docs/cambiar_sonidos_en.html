@@ -19,7 +19,7 @@ li { margin-bottom: .3em; }
 <h2>1. Where everything is</h2>
 <ul>
 <li><code>data\sonidos</code>: all the sound effects, spread over subfolders.</li>
-<li><code>data\sonidos\por_defecto</code>: the standard sounds, one file per sound. There are 413 files. If one is missing or you delete it, the game creates it again.</li>
+<li><code>data\sonidos\por_defecto</code>: the standard sounds, one file per sound. There are 436 files. If one is missing or you delete it, the game creates it again.</li>
 <li><code>data\radio</code>: the music of the radio stations, one file per station.</li>
 <li><code>data\radio\mi_musica</code>: your own station. Copy here the songs you want.</li>
 <li><code>data\musica</code>: the ambient music, with one folder per situation and several pieces in each.</li>
@@ -55,7 +55,7 @@ li { margin-bottom: .3em; }
 <p>Every recording comes at a different volume. So that this doesn't spoil the game's balance, when it loads a sound you have changed the game brings it to the same level the original had: it measures the loudest stretch of your file, compares it with the original sound's and raises or lowers it as needed, without letting it clip. That way some footsteps can't end up louder than a gunshot, or a beacon inaudible. You can turn this off in Options, Sound and music, Even out the volume of the changed sounds.</p>
 <p>If a particular sound still seems loud or soft to you, go to Options, Sound and music, Adjust the volume of each sound. They are all there, in the same groups as the list at the end of this document: Enter plays it and the left and right arrows lower or raise it, from 30 to 200 percent. Search for a sound finds it by a word of its name, without having to know which group it is in. The menu says how many sounds you have changed, in total and in each group, and lets you return a single one, a whole group or all of them to their standard volume. The setting is saved with your options and goes by the file name, so it isn't lost when you update the game.</p>
 <h3>Listening to any sound inside the game</h3>
-<p>In the main menu and the pause menu, Learn the sounds has the game's 413 sounds: first the group The most important, then Search for a sound and then all of them, in the same groups as the list at the end of this document and in the same order. Go into a group and press Enter on a sound: the game says what it is called and what it means, and plays it on its own, with the pack you have chosen. With Search for a sound you type a word, for example siren, and you get all the ones that have it in their name or in their explanation. It is useful to check how one of your recordings turned out without having to trigger the sound while playing.</p>
+<p>In the main menu and the pause menu, Learn the sounds has the game's 436 sounds: first the group The most important, then Search for a sound and then all of them, in the same groups as the list at the end of this document and in the same order. Go into a group and press Enter on a sound: the game says what it is called and what it means, and plays it on its own, with the pack you have chosen. With Search for a sound you type a word, for example siren, and you get all the ones that have it in their name or in their explanation. It is useful to check how one of your recordings turned out without having to trigger the sound while playing.</p>
 
 <h2>3. Sound packs</h2>
 <p>A pack is a folder with files named the same as the game's sounds. Packs go inside <code>data\sonidos</code>, each in its own subfolder, next to <code>por_defecto</code>, and you choose them inside the game in Options, Sound and music, Sound pack, with the left and right arrows. The change is heard at once and doesn't touch your files in <code>data\sonidos\por_defecto</code>: to go back, choose «default».</p>
@@ -64,7 +64,7 @@ li { margin-bottom: .3em; }
 <li>The volume of each sound in the pack is evened out to the original's, as explained above.</li>
 <li>The packs that come with the game bring exactly the same files as <code>por_defecto</code>, with the same names: not one more and not one less. Their recordings are public domain (CC0 licence) and come from kenney.nl, opengameart.org, freesound.org and bigsoundbank.com.</li>
 <li>The tones of the role-play channels (<code>chat_personaje</code>, <code>chat_fuera</code> and <code>chat_accion</code>) and the one for waiting for the server (<code>espera_servidor</code>) are the standard ones in every pack, on purpose: they are a code of tones and it helps if they always sound the same.</li>
-<li>The packs installed as standard are «Alternative», with 413 sounds, «Surround», with 413 sounds, «Realistic», with 413 sounds, «Retro», with 413 sounds. Each one brings all the game's sounds: they replace with public domain recordings everything that is not orientation, and keep the original for the orientation sounds: beacons, tones, traffic lights, radar, locators and the sounds of places. Each pack's <code>CREDITOS.txt</code> file says where each sound comes from and which ones are original.</li>
+<li>The packs installed as standard are «Alternative», with 436 sounds, «Surround», with 436 sounds, «Realistic», with 436 sounds, «Retro», with 436 sounds. Each one brings all the game's sounds: they replace with public domain recordings everything that is not orientation, and keep the original for the orientation sounds: beacons, tones, traffic lights, radar, locators and the sounds of places. Each pack's <code>CREDITOS.txt</code> file says where each sound comes from and which ones are original.</li>
 </ul>
 <h3>Making your own pack</h3>
 <ol>
@@ -128,7 +128,7 @@ li { margin-bottom: .3em; }
 <p>The file name is the one at the start of each line, with the <code>.flac</code> extension for the ones the game brings. Yours can have any of the supported ones. After it comes the name the game says out loud and what hearing it means.</p>
 <p>The groups are the same, with the same names and in the same order, as in Learn the sounds and in Options, Sound and music, Adjust the volume of each sound. They follow what you do in the game. Inside each group, sounds are in alphabetical order of the name that is spoken. Each group is a heading: jump from one to the next with the H key, or search for a word with your browser's search.</p>
 
-<p>There are 23 groups:</p>
+<p>There are 24 groups:</p>
 <ol>
 <li>Orientation and GPS: 19 sounds.</li>
 <li>Sounds of places: 37 sounds.</li>
@@ -150,6 +150,7 @@ li { margin-bottom: .3em; }
 <li>Fishing, casino and games: 39 sounds.</li>
 <li>Churches, mass, feast days and weddings: 15 sounds.</li>
 <li>Stadium, university and library: 18 sounds.</li>
+<li>The mine, the fields and the ferry: 23 sounds.</li>
 <li>Ambience and weather: 26 sounds.</li>
 <li>Relationships, only with adult content: 9 sounds.</li>
 <li>Substances and dealing, only with adult content: 17 sounds.</li>
@@ -584,16 +585,43 @@ li { margin-bottom: .3em; }
 <li><code>examen_suspenso</code>: Failed. Two soft falling notes: you&#x27;ve failed an exam. You can retake it. It lasts 1.10 seconds.</li>
 <li><code>estadio_gol</code>: Goal. The whole stadium roars at once, with the bass drum and a horn: an Atlético goal. It lasts 3.60 seconds.</li>
 <li><code>graduacion</code>: Graduation. A brass fanfare and applause in the great hall: you graduate from the university. It lasts 5.00 seconds.</li>
-<li><code>aula_clase</code>: Inside a classroom. The murmur of a class: chairs, a cough and pens. You&#x27;re at the university. It plays in a loop. It lasts 7.80 seconds.</li>
-<li><code>biblioteca_sala</code>: Library reading room. Near silence: a page, a chair, distant footsteps and a muffled cough. You&#x27;re in the Municipal Library. It plays in a loop. It lasts 8.80 seconds.</li>
+<li><code>aula_clase</code>: Inside a classroom. The murmur of a class: chairs, a cough and pens. You&#x27;re at the university. It lasts 7.80 seconds.</li>
+<li><code>biblioteca_sala</code>: Library reading room. Near silence: a page, a chair, distant footsteps and a muffled cough. You&#x27;re in the Municipal Library. It lasts 8.80 seconds.</li>
 <li><code>sello_biblioteca</code>: Library stamp. The beep of the barcode scanner and the thump of the stamp: a loan, a return or an enrollment. It lasts 0.80 seconds.</li>
 <li><code>estadio_ocasion</code>: Missed chance. An &quot;oooh!&quot; from the whole stand that rises and dies out suddenly: the ball has gone just wide of the post. It lasts 1.80 seconds.</li>
 <li><code>examen_aprobado</code>: Passed. Four clean rising notes: you&#x27;ve passed an exam. It lasts 0.93 seconds.</li>
 <li><code>silbato_arbitro</code>: Referee&#x27;s whistle. Two short blasts and a long one, very high-pitched: a half starts or ends, or the referee whistles a foul. It lasts 1.20 seconds.</li>
-<li><code>estadio_publico</code>: Stadium crowd. The crowd at the Municipal Stadium while Atlético Bravo plays: thousands of voices, waves of chanting and the bass drum in the distance. Inside, in the background; from the street, it sounds from the stadium. It plays in a loop. It lasts 7.80 seconds.</li>
+<li><code>estadio_publico</code>: Stadium crowd. The crowd at the Municipal Stadium while Atlético Bravo plays: thousands of voices, waves of chanting and the bass drum in the distance. Inside, in the background; from the street, it sounds from the stadium. It lasts 7.80 seconds.</li>
 <li><code>megafonia_estadio</code>: Stadium PA. Two alert notes over the loudspeakers, with the echo of the stands: the PA is about to speak. Also at the graduation. It lasts 2.40 seconds.</li>
 <li><code>pasar_pagina</code>: Turning a page. Paper lifting and falling: you study a lesson or move on to the next part. It lasts 0.60 seconds.</li>
 <li><code>estadio_pitos</code>: Whistles from the stands. Finger whistles all over the stands and a deep booing: a rival goal or a referee&#x27;s decision nobody likes. It lasts 2.60 seconds.</li>
+</ul>
+<h3>The mine, the fields and the ferry</h3>
+<p>23 sounds. The jobs at La Esperanza Mine, the Villaseca cooperative and the ferry to the islands: what guides you, what warns of danger and what you hear while working. The tunnel, the drill, the firedamp detector, the furrow, the ferry engine and the waves loop without a break: the end must join up with the start.</p>
+<ul>
+<li><code>saco_cargar</code>: A sack. The rub of burlap and a heavy, dull thud: you load a sack, or store your crop. It lasts 1.00 seconds.</li>
+<li><code>varear</code>: Beat. The pole whistles through the branches and the olives fall. It lasts 1.40 seconds.</li>
+<li><code>hojas_rama</code>: Branch with fruit. A rustle of leaves: the branch with fruit you need to beat or cut sounds to your left, to your right or in front. Also when sowing. It lasts 0.80 seconds.</li>
+<li><code>derrumbe</code>: Cave-in. Falling stones and a deep thud: a cave-in in the mine, or the blast breaking the rock. It lasts 2.60 seconds.</li>
+<li><code>perforadora</code>: Drill. The jackhammer against the rock: you drill a blast hole. At tunnel junctions, your workmates&#x27; drilling sounds toward the face: follow it. It plays in a loop. It lasts 1.92 seconds.</li>
+<li><code>ferry_motor</code>: Ferry engine. A big, slow diesel, with the hull vibrating: you are on board the ferry. It plays in a loop. It lasts 3.88 seconds.</li>
+<li><code>ferry_bocina</code>: Ferry horn. Two long, low notes: the ferry casts off, arrives or warns a sailboat. It lasts 2.60 seconds.</li>
+<li><code>megafonia_ferry</code>: Ferry PA. Three falling notes: an announcement over the ferry PA. It lasts 1.60 seconds.</li>
+<li><code>rampa_ferry</code>: Ferry ramp. Creaking hinges and a clang of iron: the ferry ramp goes down or up. It lasts 2.20 seconds.</li>
+<li><code>alarma_grisu</code>: Firedamp detector. A fast, high beep: there is firedamp in the air. Not a single spark: pull back to the ventilated tunnel. It plays in a loop. It lasts 1.20 seconds.</li>
+<li><code>tijera_vendimia</code>: Grape shears. Two sharp snips and the bunch dropping into the bucket. It lasts 0.90 seconds.</li>
+<li><code>riego</code>: Irrigation. Water flows out of the irrigation ditch and runs along the furrows of your plot. It lasts 2.50 seconds.</li>
+<li><code>vagoneta</code>: Mine cart. Iron wheels on the rails: you push a cart of ore to the shaft. It lasts 2.20 seconds.</li>
+<li><code>galeria_mina</code>: Mine tunnel. You are underground: the dripping, the air from the ventilation and hammers far away. It plays in a loop. It lasts 7.80 seconds.</li>
+<li><code>cabo_amarre</code>: Mooring line. A rope that flies, drops and tightens with a creak: you cast off or make fast. It lasts 1.30 seconds.</li>
+<li><code>aceitunas_manta</code>: Olives on the net. Lots of small fruit falling onto the cloth: you gather the net or empty the bucket into the trailer. It lasts 1.50 seconds.</li>
+<li><code>pico_roca</code>: Pick on rock. A pick blow and falling chips: you make the roof of the face safe, or weed your plot. It lasts 0.70 seconds.</li>
+<li><code>palada_mineral</code>: Shovelful of ore. The shovel scrapes the floor and throws the ore into the iron cart. It lasts 1.10 seconds.</li>
+<li><code>surco_tierra</code>: The furrow. The earth opening up as you plow or harvest: it sounds toward where the furrow is. Keep it in front with the steering wheel. It plays in a loop. It lasts 3.85 seconds.</li>
+<li><code>jaula_mina</code>: The mine cage. You go down or up the mine shaft: the creaking cable, the gate, the rattling and the wind in the shaft. It lasts 4.00 seconds.</li>
+<li><code>crujido_entibado</code>: The timbering creaks. The wood holding up the roof groans under the weight, on one side: get away now, with the down arrow. It lasts 2.00 seconds.</li>
+<li><code>olas_casco</code>: Waves against the hull. Slow splashes of water and the hiss of foam: the sea against the ferry. It plays in a loop. It lasts 5.80 seconds.</li>
+<li><code>linde_aviso</code>: You leave the furrow. Stones and stubble under the wheel, on one side: the tractor is leaving the furrow on that side. It lasts 0.60 seconds.</li>
 </ul>
 <h3>Ambience and weather</h3>
 <p>26 sounds. Long loops that play in the background in each neighborhood, with rain and at night, and single sounds that appear now and then around you.</p>

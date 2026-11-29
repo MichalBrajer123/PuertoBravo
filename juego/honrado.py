@@ -690,11 +690,19 @@ class Honrado:
         if not c:
             return tr("Tu contrato es de una empresa que ya no existe en estos datos.")
         quedan = max(0, ct["fin"] - self.dia)
-        return (tr('{capitalize} en {empresa}. Jef[e|a]: {jefe}. Este periodo llevas {turnos} de {int} turnos y quedan {quedan} {v}. Nómina: {int2} euros por periodo. Avisos: {avisos} de {entero}').format(capitalize=(p['nombre'].capitalize()), empresa=(c['empresa']), jefe=(ct['jefe']), turnos=(ct['turnos']), int=(int(_n(p, 'cupo', 3))), quedan=(quedan), v=(tr('día') if quedan == 1 else tr('días')), int2=(int(_n(p, 'sueldo'))), avisos=(ct['avisos']), entero=(AJ.entero('avisos_despido'))))
+        return (tr('{capitalize} en {empresa}. Jef[e|a]: {jefe}. Este periodo llevas {turnos} de {int} turnos y quedan {quedan} {v}. Nómina: {int2} euros por periodo. Avisos: {avisos} de {entero}').format(capitalize=(p['nombre'].capitalize()), empresa=(c['empresa']), jefe=(ct['jefe']), turnos=(ct['turnos']), int=(int(_n(p, 'cupo', 3))), quedan=(quedan), v=(tr('día') if quedan == 1 else tr('días')), int2=(self.hon_sueldo_puesto(c, p)), avisos=(ct['avisos']), entero=(AJ.entero('avisos_despido'))))
 
     def hon_sueldo_semana(self):
         p = self.hon_puesto() if self.j.contrato else None
-        return int(_n(p, "sueldo")) if p else 0
+        return self.hon_sueldo_puesto(self.hon_empleo(), p) if p else 0
+
+    def hon_sueldo_puesto(self, c, p):
+        """La nómina de un puesto. Una empresa puede mejorarla cuando se completa una misión de la historia (mejora_mision y
+        mejora_pct de su contrato): la mina, cuando pasa a la cooperativa de los mineros (trabajos_mundo.py)."""
+        sueldo = _n(p, "sueldo")
+        if c and c.get("mejora_mision") and c["mejora_mision"] in self.completadas:
+            sueldo *= 1.0 + _n(c, "mejora_pct") / 100.0
+        return int(sueldo)
 
     def hon_ingresar(self, n, texto=None):
         """Un ingreso legal por el banco (nóminas). Si hay embargo, se queda su parte."""
@@ -801,7 +809,7 @@ class Honrado:
         nota = 60.0 * cumplimiento + 0.4 * calidad
         duro = 5 if ct["caracter"].startswith("exigente") else -5 if ct["caracter"].startswith("paciente") else 0
         from . import universidad
-        sueldo = int(_n(p, "sueldo") * (1 + universidad.plus_nomina(self, c) / 100.0))      # con un grado que sirve aquí, más
+        sueldo = int(self.hon_sueldo_puesto(c, p) * (1 + universidad.plus_nomina(self, c) / 100.0))      # con un grado que sirve aquí, más
         tope = AJ.entero("avisos_despido")
         kw = {"jefe": ct["jefe"], "tope": tope}
         ct["periodos"] += 1

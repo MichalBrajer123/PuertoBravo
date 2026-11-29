@@ -2557,9 +2557,11 @@ class EnLinea:
         que = d.get("que")
         nombre = str(m.get("nombre", tr("tu compañero")))
         if que == "paso":
+            nueva = (self.sv.get("mision_grupo") or {}).get("titulo") != str(d.get("titulo", ""))
             self.sv["mision_grupo"] = {"titulo": str(d.get("titulo", "")), "texto": str(d.get("texto", "")), "lugar": d.get("lugar")}
             self.son("notificacion", cat="interfaz", vol=0.6)
-            self.decir(tr('Misión de {nombre}, {get}: {get2}').format(nombre=(nombre), get=(d.get('titulo', '')), get2=(d.get('texto', ''))))
+            self.decir(tr('Misión de {nombre}, {get}: {get2}').format(nombre=(nombre), get=(d.get('titulo', '')), get2=(d.get('texto', '')))
+                       + (tr(" Para cobrar tu parte, ve con {nombre} o pega a los enemigos de la misión: quien se queda en otra cosa no cobra.").format(nombre=nombre) if nueva else ""))
             l = self.lugares.get(d.get("lugar") or "")
             if l is not None and not self.mision and (self.gps is None or self.gps.get("grupo")):
                 self.gps_a_lugar(l, callar=True)

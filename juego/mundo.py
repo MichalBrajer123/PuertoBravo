@@ -102,6 +102,9 @@ SECCIONES_IGLESIAS = ("vida_iglesia", "iglesias", "sermones", "pecados", "penite
 # El estadio, la universidad y la biblioteca (estadio_universidad.json, estadio.py, universidad.py y biblioteca.py, 1.8.1): los
 # números y las frases de cada uno, las ligas del Atlético Bravo, las carreras y los libros
 SECCIONES_ESTADIO = ("vida_estadio", "ligas", "vida_universidad", "carreras_universidad", "vida_biblioteca", "libros_biblioteca")
+# Los trabajos de los que el mundo ya habla (trabajos_mundo.json, trabajos_mundo.py, issue 68): los números y las frases, las
+# minas, las cooperativas del campo, sus faenas, lo que se siembra en la parcela y las líneas del ferry
+SECCIONES_TRABAJOS_MUNDO = ("trabajos_mundo", "minas", "campos", "faenas_campo", "cultivos", "lineas_ferry")
 SECCIONES_OCIO = ("ocio", "juegos_ocio", "rivales_ocio", "zonas_dardos", "palos_golf", "hoyos_golf", "mesas_poquer", "caballos", "presas_caza",
                   "licencias_ocio", "pruebas_deportivas")
 # Contenido para adultos de la noche con alguien: cada archivo y sus secciones. Los mods las suman o las sustituyen por id.
@@ -199,6 +202,13 @@ def cargar_datos(con_mods=True, traducir=True):
     for clave in SECCIONES_ESTADIO:
         v = eu.get(clave, [])
         d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
+    try:
+        tmu = _leer_json(os.path.join(rutas.DATOS, "trabajos_mundo.json"))
+    except (OSError, ValueError):
+        tmu = {}                                               # unos datos antiguos, sin el archivo: la mina, el campo y el ferry valen lo de serie
+    for clave in SECCIONES_TRABAJOS_MUNDO:
+        v = tmu.get(clave, [])
+        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
     from . import gente
     try:
         gen = _leer_json(os.path.join(rutas.DATOS, "gente.json"))
@@ -238,7 +248,7 @@ def cargar_datos(con_mods=True, traducir=True):
                 continue
             for nuevo in mod.get("gente", []) if isinstance(mod.get("gente", []), list) else []:      # las listas de la gente se suman, o se sustituyen si el mod lo pide
                 d["gente"] = [gente.fusionar_gente(d["gente"][0] if d["gente"] else {}, nuevo)]
-            for clave in ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO + SECCIONES_ACUSTICA + SECCIONES_LIMPIEZA + SECCIONES_IGLESIAS + SECCIONES_ESTADIO:
+            for clave in ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO + SECCIONES_ACUSTICA + SECCIONES_LIMPIEZA + SECCIONES_IGLESIAS + SECCIONES_ESTADIO + SECCIONES_TRABAJOS_MUNDO:
                 for nuevo in mod.get(clave, []):
                     lista = d[clave]
                     ident = nuevo.get("id")
@@ -310,6 +320,7 @@ def cargar_datos(con_mods=True, traducir=True):
     from . import limpieza                                     # noqa: F401  (apunta sus ajustes al cargarse)
     from . import iglesias                                     # noqa: F401  (apunta sus ajustes al cargarse)
     from . import biblioteca, estadio, universidad             # noqa: F401  (apuntan sus ajustes al cargarse)
+    from . import trabajos_mundo                               # noqa: F401  (apunta sus ajustes al cargarse)
     from . import agente, ajustes, alquiler, atracos, bolsa, capo, compra, contratos, convivencia, dependiente, desguace, domicilio, encuentros, escolta, honrado, locales, mochila, necesidades, ocio, pactos, persecucion, reacciones, recompensas, reconquista, vestuario      # noqa: F401  (cada uno apunta sus ajustes al cargarse)
     from . import defensa                                      # noqa: F401  (el gas pimienta: apunta sus ajustes al cargarse)
     ajustes.configurar_todos(d)
@@ -320,6 +331,7 @@ def cargar_datos(con_mods=True, traducir=True):
     estadio.configurar(d)                                      # las ligas del Atlético Bravo
     universidad.configurar(d)                                  # las carreras de la universidad
     biblioteca.configurar(d)                                   # los libros de la biblioteca
+    trabajos_mundo.configurar(d)                               # la mina, el campo y el ferry (issue 68)
     return d
 
 

@@ -198,8 +198,17 @@ def opciones_ir_a_trabajar(p, c):
             ir(donde, tr('Hay {v} aparcado junto a {nombre}. Sube con F y pulsa J para empezar a trabajar.').format(v=DONDE.get(tipo, tipo), nombre=donde.nombre))
         return f
     ops = []
-    if any(cl.startswith("jornada:") for cl in c.get("cuenta") or []):
-        nombres = ", ".join(jornadas.get(cl.partition(":")[2], cl.partition(":")[2]) for cl in c["cuenta"] if cl.startswith("jornada:"))
+    from . import trabajos_mundo as TM                           # los turnos de la mina, el campo y el ferry se hacen allí, no en la oficina (issue 68)
+    for cl in c.get("cuenta") or []:
+        tipo, _, ident = cl.partition(":")
+        if tipo == "jornada" and TM.nombre_jornada(ident) and ident not in jornadas:
+            sitio = TM.lugar_jornada(p, ident)
+            if sitio is not None:
+                ops.append(Opcion(tr('Ir a hacer un turno: {nombre}, en {sitio}').format(nombre=TM.nombre_jornada(ident), sitio=sitio.nombre),
+                                  (lambda s=sitio: ir(s, tr('Destino: {nombre}. Allí, pulsa Intro y elige el turno: cuenta para tu contrato.').format(nombre=s.nombre))),
+                                  ayuda=tr("Marca en el GPS dónde se trabaja. Cada turno entero cuenta para tu contrato.")))
+    if any(cl.startswith("jornada:") and cl.partition(":")[2] in jornadas for cl in c.get("cuenta") or []):
+        nombres = ", ".join(jornadas.get(cl.partition(":")[2], cl.partition(":")[2]) for cl in c["cuenta"] if cl.startswith("jornada:") and cl.partition(":")[2] in jornadas)
         ops.append(Opcion(tr('Ir a hacer un turno: {nombres}, en la oficina de empleo').format(nombres=nombres), oficina,
                           ayuda=tr("Marca en el GPS la oficina de empleo más cercana. Allí eliges la jornada, y cuenta como turno de tu contrato.")))
     for cl in c.get("cuenta") or []:
@@ -212,7 +221,9 @@ def opciones_ir_a_trabajar(p, c):
 
 def cuenta_txt(p, c):
     from .trabajos import NOMBRE_TRABAJO
+    from . import trabajos_mundo as TM
     jornadas = {x["id"]: x["nombre"].lower() for x in p.datos.get("jornadas", [])}
+    jornadas.update({k: TM.nombre_jornada(k) for k in TM.NOMBRE_TRABAJO if k not in jornadas})
     partes = []
     for clave in c.get("cuenta") or []:
         tipo, _, ident = clave.partition(":")

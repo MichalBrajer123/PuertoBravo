@@ -252,6 +252,10 @@ def html_teclas(nivel=3):
     if escena:
         partes.append(f"<{h}>" + tr("En un partido del estadio, una clase o un examen de la universidad y un audiolibro de la biblioteca") + f"</{h}>")
         partes.append(_lista(escena))
+    faena = getattr(ayuda, "TECLAS_FAENA", None)
+    if faena:
+        partes.append(f"<{h}>" + tr("En los trabajos de la mina, el campo y el ferry") + f"</{h}>")
+        partes.append(_lista(faena))
     extra = getattr(ayuda, "TECLAS_ADULTOS", None)
     if extra:
         partes.append(f"<{h}>" + tr("Con el contenido para adultos activado") + f"</{h}>")

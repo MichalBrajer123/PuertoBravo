@@ -530,6 +530,9 @@ def ayuda_teclas(app, contexto):
         ops += [Opcion(tr("En un partido, una clase, un examen o un audiolibro. {tecla}: {que}.").format(tecla=tecla, que=que),
                        ayuda=tr("El fútbol en el estadio o por la radio, las clases y los exámenes de la universidad y los libros de la biblioteca. Dentro, F1 dice estas teclas."))
                 for tecla, que in ayuda.TECLAS_ESCENA]
+        ops += [Opcion(tr("En la mina, el campo y el ferry. {tecla}: {que}.").format(tecla=tecla, que=que),
+                       ayuda=tr("Los turnos de la mina, las faenas del campo y los trabajos del ferry. Dentro, F1 dice las teclas de cada uno."))
+                for tecla, que in ayuda.TECLAS_FAENA]
     md = app.mando
     if md.conectado or contexto == "todo":
         lineas = [Opcion(t, ayuda=tr("Lo que hace este botón del mando. Los botones se reasignan en Opciones, Mando.")) for t in md.lineas_ayuda({"pie": ("pie", "menu"), "coche": ("coche", "menu"), "todo": ("pie", "coche", "menu")}[contexto])]
@@ -1115,6 +1118,12 @@ def opciones(app):
                      "el ánimo; y se estudian libros que se notan en el juego: mecánica, cocina, primeros auxilios, idiomas, pesca y conducción. Con el carné, gratis, te "
                      "llevas libros en préstamo y los escuchas desde el móvil; si los devuelves tarde, multa. Con no, la biblioteca es un monumento, como antes, y lo "
                      "aprendido en los libros no cuenta. En un servidor en línea no hay carné ni préstamos: se escucha y se estudia en la sala.")),
+            si_no("trabajos_mundo", tr("Trabajos de la mina, el campo y el ferry"),
+                  tr("Con sí, que es lo de serie, se trabaja donde el mundo ya lo cuenta. En la Mina La Esperanza de Monteferro, turnos de mañana, tarde y noche: la jaula, las galerías de oído, "
+                  "los barrenos, la pega, el pico y las vagonetas, con el entibado que cruje, el grisú, el cansancio y los accidentes; es el trabajo mejor pagado, y mejora cuando la mina pasa a la cooperativa de los mineros. "
+                  "En la cooperativa de Villaseca, los jornales del tío Anselmo según la estación y el tiempo (arar y cosechar con el tractor, varear la aceituna, vendimiar y cargar sacos) "
+                  "y una parcela alquilada para sembrar, cuidar y vender tu cosecha. Y el ferry a Isla Tortuga: billete y travesía de pasajero, de marinero o, con la licencia, de patrón. "
+                  "Cada sitio tiene su contrato fijo. Con no, la mina, la cooperativa y la terminal del ferry son lo que eran. En un servidor en línea solo se viaja en el ferry de pasajero.")),
         ], tr("Ser buena persona, delincuente o las dos cosas: cuánto pesan el prestigio y la fama, los impuestos, los antecedentes y las relaciones.")),
         Opcion(tr("Personas e inteligencia artificial"), lambda: __import__("juego.menus_charla", fromlist=["x"]).opciones_ia(app),
                ayuda=tr("Cómo contestan las personas de la calle cuando les escribes lo que quieres: con el motor del juego o con una inteligencia artificial.")),
@@ -1787,6 +1796,10 @@ def lugar(p, l):
     from . import ciudad_viva
     if f is None and ciudad_viva.es_suyo(p, l):                  # el estadio, la universidad o la biblioteca (ciudad_viva.py, 1.8.1)
         f = ciudad_viva.menu_lugar
+    from . import trabajos_mundo
+    if f is None and trabajos_mundo.es_suyo(p, l):               # la mina, la cooperativa del campo o la terminal del ferry (issue 68)
+        from . import menus_trabajos_mundo
+        f = menus_trabajos_mundo.menu_lugar
     from . import acrobacias
     if f is None and not en_coche and l.id in acrobacias.SALTOS_EDIFICIO:     # un sitio alto desde el que se salta en paracaídas (issue 58)
         f = acrobacias.menu_edificio

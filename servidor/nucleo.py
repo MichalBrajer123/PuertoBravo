@@ -302,6 +302,7 @@ class Servidor(Bots, Trafico, Peatones, Policia):
         self.ayudas = set(tuple(x) for x in self.alm.meta("ayudas", []))
         self.invitaciones_banda = {}                          # id de sesión -> {banda, de, hasta}
         self.invitaciones_grupo = {}
+        self.misiones_grupo = {}       # {id del líder: {"t0", "cerca": {id: segundos}, "golpes": {id: daño}}}: quién ayuda de verdad
         self.propuestas_alianza = {}                          # banda destino -> banda que propone
         self.cifrado = False
         self.huella_cert = ""
@@ -2016,6 +2017,7 @@ class Servidor(Bots, Trafico, Peatones, Policia):
         self.policia_pensar()
         self._guerras_paso(dt)
         self._robos_paso()
+        self._misiones_grupo_paso(dt)
         if k % 60 == 0:
             tope = self.ahora() - 3600.0 * int(self.cfg["vehiculos_horas"])
             for v in [v for v in self.vehiculos.values() if v["por"] is None and v.get("t", 0) < tope]:
@@ -3087,22 +3089,67 @@ class Servidor(Bots, Trafico, Peatones, Policia):
         self._grupo_salir(j)
 
     def _m_grupo_msg(self, j, m):
-        """Lo que se cuentan entre sí los juegos de un grupo: los enemigos de la misión, los golpes y los pasos."""
+        """Lo que se cuentan entre sí los juegos de un grupo: los enemigos de la misión, los golpes y los pasos. El servidor
+        apunta de paso quién ayuda de verdad en la misión de quien lleva el grupo (desde la 1.8.1)."""
         d = m.get("d")
         if j.grupo is None or not isinstance(d, dict) or len(json.dumps(d)) > 12000:
             return
+        que = d.get("que")
+        if que == "paso" and j.grupo == j.id:
+            self.misiones_grupo.setdefault(j.id, {"t0": time.monotonic(), "cerca": {}, "golpes": {}})
+        elif que == "fin" and j.grupo == j.id and not d.get("hecha"):
+            self.misiones_grupo.pop(j.id, None)
+        elif que == "golpe" and j.grupo in self.misiones_grupo:
+            try:
+                dano = max(0.0, float(d.get("dano", 0)))
+            except (TypeError, ValueError):
+                dano = 0.0
+            g = self.misiones_grupo[j.grupo]["golpes"]
+            g[j.id] = g.get(j.id, 0.0) + dano
         for o in self._grupo(j):
             if o is not j:
                 self._enviar(o, {"t": "grupo_msg", "de": j.id, "nombre": j.nombre, "d": d})
 
+    # Cuánto hay que ayudar para cobrar la parte de una misión del grupo: haber pegado a sus enemigos, o haber ido con quien
+    # la lleva (a menos de estos metros) al menos esta parte del tiempo que ha durado, y nunca menos de estos segundos.
+    AYUDA_GRUPO = {"metros": 80.0, "parte": 0.3, "segundos": 20.0}
+
+    def _misiones_grupo_paso(self, dt):
+        """Cada momento que un compañero va con quien lleva la misión del grupo cuenta como ayuda."""
+        for lider_id, g in list(self.misiones_grupo.items()):
+            lider = self.jugadores.get(lider_id)
+            if lider is None or not lider.dentro or lider.grupo != lider_id:
+                self.misiones_grupo.pop(lider_id, None)
+                continue
+            for o in self._grupo(lider):
+                if o is not lider and o.mapa == lider.mapa and math.hypot(o.x - lider.x, o.y - lider.y) <= self.AYUDA_GRUPO["metros"]:
+                    g["cerca"][o.id] = g["cerca"].get(o.id, 0.0) + dt
+
+    def ha_ayudado(self, lider, o):
+        """¿Ha ayudado de verdad este compañero en la misión del grupo? Sin datos de la misión (un juego anterior a la 1.8.1
+        que no manda los pasos), como antes: sí."""
+        g = self.misiones_grupo.get(lider.id)
+        if g is None:
+            return True
+        if g["golpes"].get(o.id, 0.0) > 0:
+            return True
+        dura = max(0.0, time.monotonic() - g["t0"])
+        return g["cerca"].get(o.id, 0.0) >= max(self.AYUDA_GRUPO["segundos"], self.AYUDA_GRUPO["parte"] * dura)
+
     def _m_mision_hecha(self, j, m):
-        """Quien lleva el grupo ha completado una misión: los que le ayudaban cobran su parte, una vez por misión."""
+        """Quien lleva el grupo ha completado una misión: los que le han ayudado de verdad cobran su parte, una vez por
+        misión. Quien se ha quedado en otra cosa no cobra (lo pidieron en el foro tras la 1.8.0)."""
         mi = self.mundo["misiones"].get(m.get("id"))
         if mi is None or j.grupo != j.id:
             return
         parte = mi["dinero"] // 2
         for o in self._grupo(j):
             if o is j or o.mapa != j.mapa:
+                if o is not j:
+                    self._aviso(o, es("%s ha completado la misión %s. No cobras tu parte: estabas en otra localidad.") % (j.nombre, mi["titulo"]))
+                continue
+            if not self.ha_ayudado(j, o):
+                self._aviso(o, es("%s ha completado la misión %s. No cobras tu parte: no has ido con el grupo ni has ayudado.") % (j.nombre, mi["titulo"]))
                 continue
             clave = (j.cuenta, o.cuenta, m.get("id"))
             if clave in self.ayudas and not mi["repetible"]:
@@ -3110,6 +3157,7 @@ class Servidor(Bots, Trafico, Peatones, Policia):
                 continue
             self.ayudas.add(clave)
             self._enviar(o, {"t": "paga_mision", "titulo": mi["titulo"], "n": parte, "de": j.nombre})
+        self.misiones_grupo.pop(j.id, None)
 
     # ============================================================ administrar
     AYUDA_ORDENES = (

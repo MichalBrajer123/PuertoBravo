@@ -870,3 +870,45 @@ def test_un_servidor_sin_mundo_y_un_servidor_con_mods(tmp_path):
         assert tercero.rechazo and banco.srv.mundo["huella"] == huella_mod
     finally:
         banco.parar()
+
+
+def test_en_grupo_solo_cobra_quien_ayuda_de_verdad(banco):
+    """Desde la 1.8.1: si quien lleva el grupo cuenta los pasos de su misión, solo cobra su parte quien ha pegado a los
+    enemigos o ha ido con él buena parte del tiempo. Quien se queda en otra cosa no cobra, y se le dice por qué."""
+    a, b, c = Cli(banco, "Eva"), Cli(banco, "Fede"), Cli(banco, "Gema")
+    for cli in (a, b, c):
+        cli.estado()
+    for o in (b, c):
+        a.enviar({"t": "grupo_invitar", "a": o.id, "mision": "Morosos"})
+        o.leer("grupo_invita")
+        o.enviar({"t": "grupo_resp", "si": True})
+        o.leer("grupo", filtro=lambda m: len(m["miembros"]) >= 2)
+    a.enviar({"t": "grupo_msg", "d": {"que": "paso", "titulo": "Morosos", "texto": "Ve al bar", "tipo": "ir", "lugar": None}})
+    b.leer("grupo_msg")
+    c.enviar({"t": "grupo_msg", "d": {"que": "golpe", "k": 0, "dano": 15}})       # Gema pega a un enemigo de la misión
+    a.leer("grupo_msg", filtro=lambda m: m["d"]["que"] == "golpe")
+    dinero = mundo()["misiones"]["m04"]["dinero"]
+    a.enviar({"t": "mision_hecha", "id": "m04"})
+    assert c.leer("paga_mision")["n"] == dinero // 2
+    assert "no has ido con el grupo ni has ayudado" in b.leer("aviso", filtro=lambda m: "No cobras" in m["texto"])["texto"]
+    assert b.nada("paga_mision", 0.3)
+
+
+def test_ir_con_quien_lleva_la_mision_cuenta_como_ayuda():
+    from servidor.nucleo import Servidor as Nucleo
+
+    class J:
+        def __init__(self, i, x):
+            self.id, self.x, self.y, self.mapa, self.dentro, self.grupo = i, x, 0.0, "puerto_bravo", True, "l"
+
+    lider, cerca, lejos = J("l", 0.0), J("c", 30.0), J("f", 500.0)
+    sv = type("S", (), {})()
+    sv.AYUDA_GRUPO = Nucleo.AYUDA_GRUPO
+    sv.jugadores = {j.id: j for j in (lider, cerca, lejos)}
+    sv.misiones_grupo = {"l": {"t0": __import__("time").monotonic(), "cerca": {}, "golpes": {}}}
+    sv._grupo = lambda j: [o for o in sv.jugadores.values() if o.grupo == j.grupo]
+    for _ in range(25):
+        Nucleo._misiones_grupo_paso(sv, 1.0)
+    assert Nucleo.ha_ayudado(sv, lider, cerca) and not Nucleo.ha_ayudado(sv, lider, lejos)
+    sv.misiones_grupo = {}                                       # sin los pasos (un juego anterior): como antes, cobra
+    assert Nucleo.ha_ayudado(sv, lider, lejos)

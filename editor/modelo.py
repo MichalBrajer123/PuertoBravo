@@ -207,6 +207,9 @@ class Catalogo:
         if ref == "donde_basura":                                # dónde sale la basura de las rondas de limpieza (issue 67)
             from .esquema_limpieza import DONDE
             return list(DONDE)
+        if ref == "estacion_campo":                              # las estaciones del campo: faenas y cultivos (issue 68)
+            from .esquema_trabajos_mundo import ESTACIONES
+            return list(ESTACIONES)
         if ref == "donde_arma":                                  # en qué más locales se vende un arma, como el espray de defensa
             from .esquema_defensa import DONDE_ARMA
             return list(DONDE_ARMA)
@@ -255,7 +258,8 @@ class Catalogo:
                  "fantasia": ("fantasias", b.get("fantasias", [])),
                  "arquetipo_sustancia": ("arquetipos_sustancias", b.get("arquetipos_sustancias", [])),
                  "juego_ocio": ("juegos_ocio", b.get("juegos_ocio", [])), "presa_caza": ("presas_caza", b.get("presas_caza", [])),
-                 "licencia_ocio": ("licencias_ocio", b.get("licencias_ocio", [])), "iglesia": ("iglesias", b.get("iglesias", []))}
+                 "licencia_ocio": ("licencias_ocio", b.get("licencias_ocio", [])), "iglesia": ("iglesias", b.get("iglesias", [])),
+                 "empleo_fijo": ("empleos_fijos", b.get("empleos_fijos", []))}
         if ref in tabla:
             clave, lista = tabla[ref]
             campo = "titulo" if ref == "mision" else "cura" if ref == "iglesia" else "nombre"
