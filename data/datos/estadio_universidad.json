@@ -33,6 +33,8 @@
       "afinidad_partido": 6,
       "amistad_partido": 8,
       "viene_pct": 80,
+      "cita_antes": 30,
+      "plan_dias": 7,
       "bocadillo_precio": 6,
       "bocadillo_hambre": 35,
       "bocadillo_sed": 35,
@@ -163,6 +165,24 @@
       ],
       "frases_comp_no": [
         "{n} no puede venir hoy. Otra vez será."
+      ],
+      "frases_cita_propone": [
+        "«Juega el Atlético en casa contra el {rival}. ¿Te vienes al Municipal conmigo?»",
+        "«Tengo ganas de grada. El Atlético recibe al {rival}: ¿vamos juntos?»"
+      ],
+      "frases_cita_puerta": [
+        "{n} te espera en la puerta del Estadio Municipal con dos bufandas del Atlético: «Toma, que hoy ganamos». {partido}, a las {hora}.",
+        "Ahí está {n}, junto a la taquilla, mirando el reloj: «Venga, que no quiero perderme la salida de los equipos». {partido}, a las {hora}."
+      ],
+      "frases_cita_grada": [
+        "Os sentáis juntos en la grada. {n} se arrima para hacerse oír entre los cánticos: «Me encanta este ambiente».",
+        "{n} se sabe todos los cánticos y te los va enseñando antes de que empiece el partido."
+      ],
+      "frases_cita_sin_partido": [
+        "El Atlético no juega en casa estos días. El próximo partido en el Municipal es {cuando}: quedad para ese día."
+      ],
+      "frases_cita_sin_temporada": [
+        "Esta temporada ya no le quedan partidos en casa al Atlético. Cuando empiece la siguiente, podréis ir juntos."
       ],
       "frases_radio_gana": [
         "El Atlético Bravo gana {goles} al {rival} y es {puesto} en {liga}.",

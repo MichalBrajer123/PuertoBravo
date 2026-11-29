@@ -31,6 +31,8 @@ AJ = Ajustes("vida_estadio", {
     "entrada": 12, "abre_antes": 90, "tarde": 30, "partido_horas": 2, "seg_corto": 4, "seg_medio": 6, "seg_largo": 8,
     "ocasiones_min": 3, "ocasiones_max": 6, "tarjetas_max": 3, "relleno": 3,
     "animo_gana": 8, "animo_empata": 2, "animo_pierde": 3, "animo_ascenso": 15, "afinidad_partido": 6, "amistad_partido": 8, "viene_pct": 80,
+    # ir al fútbol como plan de Vida social (1.8.1): cuántos minutos antes del pitido se queda en la puerta y cuántos días por delante se puede quedar
+    "cita_antes": 30, "plan_dias": 7,
     "bocadillo_precio": 6, "bocadillo_hambre": 35, "bocadillo_sed": 35, "oir_estadio": 260,
     # las apuestas
     "apuesta_margen": 12, "simulaciones": 300,
@@ -82,6 +84,15 @@ AJ = Ajustes("vida_estadio", {
     "frases_comp_final": [tr("{n}, de camino a la salida: «La próxima, otra vez juntos»."), tr("{n} te da las gracias por la entrada. Ha sido una buena tarde.")],
     "frases_comp_viene": [tr("{n} se apunta: «¡Voy para allá!». Llega a la puerta del estadio en un rato.")],
     "frases_comp_no": [tr("{n} no puede venir hoy. Otra vez será.")],
+    # ir al fútbol como plan de Vida social (1.8.1): lo que dice quien has quedado contigo
+    "frases_cita_propone": [tr("«Juega el Atlético en casa contra el {rival}. ¿Te vienes al Municipal conmigo?»"),
+                            tr("«Tengo ganas de grada. El Atlético recibe al {rival}: ¿vamos juntos?»")],
+    "frases_cita_puerta": [tr("{n} te espera en la puerta del Estadio Municipal con dos bufandas del Atlético: «Toma, que hoy ganamos». {partido}, a las {hora}."),
+                           tr("Ahí está {n}, junto a la taquilla, mirando el reloj: «Venga, que no quiero perderme la salida de los equipos». {partido}, a las {hora}.")],
+    "frases_cita_grada": [tr("Os sentáis juntos en la grada. {n} se arrima para hacerse oír entre los cánticos: «Me encanta este ambiente»."),
+                          tr("{n} se sabe todos los cánticos y te los va enseñando antes de que empiece el partido.")],
+    "frases_cita_sin_partido": [tr("El Atlético no juega en casa estos días. El próximo partido en el Municipal es {cuando}: quedad para ese día.")],
+    "frases_cita_sin_temporada": [tr("Esta temporada ya no le quedan partidos en casa al Atlético. Cuando empiece la siguiente, podréis ir juntos.")],
     # la temporada
     "frases_radio_gana": [tr("El Atlético Bravo gana {goles} al {rival} y es {puesto} en {liga}."), tr("Victoria del Atlético Bravo ante el {rival}, {goles}. La afición ya se ve en la categoría de arriba.")],
     "frases_radio_empata": [tr("El Atlético Bravo empata {goles} con el {rival}. Sigue {puesto} en {liga}, soñando con el ascenso.")],
@@ -101,7 +112,7 @@ AJ = Ajustes("vida_estadio", {
                        tr("El de la taquilla, sin levantar la vista: «Si el Atlético sube, invito a churros a todo el barrio». Lleva veinte años diciéndolo.")],
 }, cero=("ventaja_local", "fuerza_ascenso", "fuerza_descenso", "fuerza_apoyo", "apoyo_max", "entrada", "abre_antes", "tarde", "relleno", "tarjetas_max",
          "animo_gana", "animo_empata", "animo_pierde", "animo_ascenso", "afinidad_partido", "amistad_partido", "bocadillo_precio", "bocadillo_hambre",
-         "bocadillo_sed", "apuesta_margen", "descanso_dias", "primer_partido"))
+         "bocadillo_sed", "apuesta_margen", "descanso_dias", "primer_partido", "cita_antes"))
 
 LIGAS = []              # de la categoría más baja a la más alta: {"id", "nombre", "ascienden", "descienden", "precio", "equipos": [{"nombre", "fuerza"}]}
 SELECCIONES = ("1", "X", "2")
@@ -140,6 +151,12 @@ def lugares():
 
 def es_estadio(p, l):
     return l is not None and activo(p) and getattr(l, "id", l) in lugares()
+
+
+def es_plan(act):
+    """¿Es este plan de Vida social ir al fútbol? Lo es el que se hace en el estadio (adultos.json, actividades: futbol)."""
+    sitios = (act or {}).get("lugares") or []
+    return isinstance(sitios, list) and bool({str(x) for x in sitios} & set(lugares()))
 
 
 def es_apuestas(p, l):
@@ -380,6 +397,38 @@ class Estadio:
         if m - AJ("abre_antes") <= self.reloj <= m + AJ("tarde"):
             return hoy
         return None
+
+    def est_casa_proximos(self, desde=None):
+        """Los partidos de casa del Atlético que aún no se han jugado, de esta temporada, con el pitido después de `desde`
+        (minuto absoluto; de serie, ahora): [(jornada, local, visitante, minuto absoluto del pitido)]."""
+        desde = self.dia * 1440 + self.reloj if desde is None else desde
+        out = []
+        for k in range(self.est_jornadas()):
+            par = self.est_partido_propio(k)
+            if not par or par[0] != 0 or self.est_jugada(k):
+                continue
+            m = self.est_dia(k) * 1440 + self.est_minuto()
+            if m >= desde:
+                out.append((k, par[0], par[1], m))
+        return out
+
+    def est_cita_partido(self):
+        """El partido de casa de hoy al que todavía se puede ir con una cita (aún no ha empezado del todo y no lo has
+        visto): (jornada, local, visitante), o None."""
+        hoy = self.est_hoy()
+        if not hoy or hoy[1] != 0 or self.reloj > self.est_minuto() + AJ("tarde"):
+            return None
+        if f"{self.est()['temporada']}:{hoy[0]}" in self.est()["vistos"]:
+            return None
+        return hoy
+
+    def est_sin_partido_txt(self):
+        """Por qué no hay fútbol hoy con una cita: cuándo es el próximo partido en casa, o que ya no quedan."""
+        st = self.est()
+        prox = [x for x in self.est_casa_proximos(self.dia * 1440 + self.reloj - AJ("tarde")) if f"{st['temporada']}:{x[0]}" not in st["vistos"]]
+        if not prox:
+            return AJ.frase("frases_cita_sin_temporada")
+        return AJ.frase("frases_cita_sin_partido", cuando=self.est_cuando(prox[0][0]))
 
     def est_fuera_ahora(self):
         """El partido de fuera que se puede oír por la radio ahora mismo: (jornada, local, visitante), o None."""

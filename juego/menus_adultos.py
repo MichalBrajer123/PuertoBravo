@@ -104,6 +104,11 @@ def vida_social(p, directo=None):
                     app.son("error")
                     app.decir(p.frase_hielo("cita", pers), True)
                     return
+                from . import estadio
+                if estadio.es_plan(act) and p.est_cita_partido() is None:     # ir al fútbol: solo un día con partido en casa (estadio.py)
+                    app.son("error")
+                    app.decir(p.est_sin_partido_txt(), True)
+                    return
                 if encuentros.en_persona_activo(p):              # cara a cara: se viene contigo y el plan pasa al llegar al sitio
                     if not en_persona():
                         app.son("error")
@@ -156,9 +161,9 @@ def vida_social(p, directo=None):
 
         def menu_cita():
             app.abrir(Menu(app, tr('Cita con {nombre}. Tienes {dinero} euros').format(nombre=(pers['nombre']), dinero=(j.dinero)),
-                           [Opcion(tr('{nombre}: {precio} euros').format(nombre=(a['nombre']), precio=(a['precio'])), cita(a),
+                           [Opcion(tr('{nombre}: {precio} euros').format(nombre=(a['nombre']), precio=(encuentros.precio_plan(p, a))), cita(a),
                                    ayuda=tr('Dura {horas} horas. Si es uno de sus planes favoritos, os acerca mucho más y te sube más el ánimo. Una cita al día, y hace falta que ya os conozcáis un poco.').format(horas=(a['horas'])))
-                            for a in p.dato_adulto("actividades")] + [Opcion(tr("Volver"), lambda: app.cerrar())],
+                            for a in encuentros.planes(p)] + [Opcion(tr("Volver"), lambda: app.cerrar())],
                            intro=tr("Cada persona tiene sus planes favoritos. Descúbrelos") + (tr(". Se viene contigo y el plan pasa al llegar al sitio") if encuentros.en_persona_activo(p) else "")))
 
         def regalo(g):

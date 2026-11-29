@@ -1215,6 +1215,16 @@ def visita_con_acompanante(p, lugar):
         act = next((x for x in p.dato_adulto("actividades") if x["id"] == a["plan"]), None)
         pers = p.persona_social(a["pid"])
         if act is not None and pers is not None and encuentros.sirve(lugar, act):
+            from . import estadio
+            if estadio.es_plan(act) and estadio.activo(p):     # ir al fútbol: el partido de casa juntos (menus_estadio.py)
+                def confirmar_futbol():
+                    a["plan"] = None
+                    a["sitios"].append(lugar.id)
+                    a["hasta"] += int(act.get("horas", 0)) * 60
+                    a["puntos"] += 2
+                from . import menus_estadio
+                if menus_estadio.cita(p, pers, act, lugar, al_confirmar=confirmar_futbol):
+                    return
             from . import museos
             if museos.es_museo(p, lugar):                       # en un museo, la cita es la visita juntos (menus_museo.py)
                 def confirmar_museo():

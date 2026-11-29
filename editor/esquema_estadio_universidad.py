@@ -47,6 +47,10 @@ _NUM_ESTADIO = {
     "afinidad_partido": (tr("Afinidad que da ir con tu pareja o con quien va contigo"), _G_IR, "", 0, 100),
     "amistad_partido": (tr("Amistad que da ir con un amigo"), _G_IR, "", 0, 100),
     "viene_pct": (tr("Probabilidad de que un amigo pueda venir, por ciento"), _G_IR, "", 0, 100),
+    "cita_antes": (tr("Ir al fútbol como plan de Vida social: minutos antes del partido en que quedáis en la puerta"), _G_IR,
+                   tr("Al quedar para el plan Ir al fútbol, la hora es la del partido menos estos minutos."), 0, 120),
+    "plan_dias": (tr("Ir al fútbol como plan de Vida social: días por delante en que se puede quedar"), _G_IR,
+                  tr("Solo salen los partidos de casa de estos días; si no hay ninguno, se dice cuándo es el próximo."), 0, 60),
     "bocadillo_precio": (tr("Precio del bocadillo y el refresco del descanso"), _G_IR, "", 0, 1000),
     "bocadillo_hambre": (tr("Hambre que quita"), _G_IR, "", 0, 100),
     "bocadillo_sed": (tr("Sed que quita"), _G_IR, "", 0, 100),
@@ -55,7 +59,7 @@ _NUM_ESTADIO = {
     "simulaciones": (tr("Partidos simulados para calcular las cuotas"), _G_AP, "", 50, 5000),
 }
 _ENT_ESTADIO = ("cada_dias", "hora", "primer_partido", "descanso_dias", "duracion_minutos", "entrada", "abre_antes", "tarde", "ocasiones_min", "ocasiones_max",
-                "tarjetas_max", "relleno", "bocadillo_precio", "simulaciones", "viene_pct")
+                "tarjetas_max", "relleno", "bocadillo_precio", "simulaciones", "viene_pct", "cita_antes", "plan_dias")
 _FR_ESTADIO = {
     "nombre_equipo": (tr("Nombre del equipo de la ciudad"), ""), "lugares": (tr("Lugares que son su estadio"), tr("identificadores de lugar")),
     "apuestas": (tr("Cantidades que se pueden apostar"), tr("una por línea, en euros")),
@@ -72,6 +76,11 @@ _FR_ESTADIO = {
     "frases_comp_gol": (tr("Quien va contigo, en un gol"), "{n}"), "frases_comp_rival": (tr("Quien va contigo, en un gol del rival"), "{n}"),
     "frases_comp_descanso": (tr("Quien va contigo, en el descanso"), "{n}"), "frases_comp_final": (tr("Quien va contigo, al acabar"), "{n}"),
     "frases_comp_viene": (tr("Un amigo o tu pareja viene"), "{n}"), "frases_comp_no": (tr("Un amigo no puede venir"), "{n}"),
+    "frases_cita_propone": (tr("Ir al fútbol como plan: lo que te dice quien te invita"), "{rival}"),
+    "frases_cita_puerta": (tr("Ir al fútbol como plan: te espera en la puerta del estadio"), "{n}, {partido} y {hora}"),
+    "frases_cita_grada": (tr("Ir al fútbol como plan: os sentáis juntos en la grada"), "{n}"),
+    "frases_cita_sin_partido": (tr("Ir al fútbol como plan: no hay partido en casa estos días"), "{cuando}"),
+    "frases_cita_sin_temporada": (tr("Ir al fútbol como plan: no quedan partidos en casa esta temporada"), ""),
     "frases_radio_gana": (tr("Radio: ganó el Atlético"), "{goles}, {rival}, {puesto} y {liga}"), "frases_radio_empata": (tr("Radio: empató"), "{goles}, {rival}, {puesto} y {liga}"),
     "frases_radio_pierde": (tr("Radio: perdió"), "{goles}, {rival}, {puesto} y {liga}"), "frases_radio_ascenso": (tr("Radio: va en puesto de ascenso"), ""),
     "frases_radio_proximo": (tr("Radio: el próximo partido"), "{dia}, {hora} y {rival}"), "frases_ascenso": (tr("Sube de categoría"), "{puesto} y {liga}"),

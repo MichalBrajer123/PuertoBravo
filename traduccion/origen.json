@@ -4271,6 +4271,7 @@
 "juego/menus.py",
 "juego/menus_actualizar.py",
 "juego/menus_actualizar.py",
+"juego/menus_estadio.py",
 "juego/reconexion.py"
 ],
 "Ahora no hace falta: el dinero negro solo pesa con el nivel de consecuencias y los impuestos activados, en Opciones.": [
@@ -4364,6 +4365,10 @@
 "Ahí está {n}, en la puerta de {lugar}. Llegas a tiempo.": [
 "juego/encuentros.py",
 "data/datos/vida.json"
+],
+"Ahí está {n}, junto a la taquilla, mirando el reloj: «Venga, que no quiero perderme la salida de los equipos». {partido}, a las {hora}.": [
+"juego/estadio.py",
+"data/datos/estadio_universidad.json"
 ],
 "Ahí está.": [
 "juego/respuestas_datos1.py"
@@ -4629,6 +4634,9 @@
 ],
 "Al probarlas, a veces le encantan y otras pide parar.": [
 "editor/esquema_noches.py"
+],
+"Al quedar para el plan Ir al fútbol, la hora es la del partido menos estos minutos.": [
+"editor/esquema_estadio_universidad.py"
 ],
 "Al quedar, que puede pasar a buscarte": [
 "editor/esquema.py"
@@ -5484,6 +5492,9 @@
 ],
 "Animales": [
 "editor/esquema_tren.py"
+],
+"Animar juntos desde la grada": [
+"data/datos/adultos.json"
 ],
 "Anochece": [
 "juego/catalogo_sonidos.py"
@@ -20149,6 +20160,10 @@
 "juego/estadio.py",
 "data/datos/estadio_universidad.json"
 ],
+"El Atlético no juega en casa estos días. El próximo partido en el Municipal es {cuando}: quedad para ese día.": [
+"juego/estadio.py",
+"data/datos/estadio_universidad.json"
+],
 "El Ayuntamiento de Puerto Bravo promete arreglar el reloj de la plaza. Otra vez.": [
 "juego/extras2.py"
 ],
@@ -25543,6 +25558,7 @@
 "juego/limpieza.py"
 ],
 "En un servidor en línea la entrada es gratis.": [
+"juego/menus_estadio.py",
 "juego/menus_estadio.py"
 ],
 "En un servidor en línea la limpieza no se paga: el dinero lo lleva el servidor. Puedes hacerla de voluntario.": [
@@ -26269,6 +26285,12 @@
 ],
 "Entrar en {nombre} sin empezar ninguna": [
 "juego/partida.py"
+],
+"Entrar juntos al partido": [
+"juego/menus_estadio.py"
+],
+"Entrar juntos: dos entradas, {euros}": [
+"juego/menus_estadio.py"
 ],
 "Entrar volando bajo": [
 "editor/esquema_vuelo.py"
@@ -27801,6 +27823,10 @@
 "Esta semana lo que se lleva es {musica}.": [
 "juego/imperio.py",
 "data/datos/vida.json"
+],
+"Esta temporada ya no le quedan partidos en casa al Atlético. Cuando empiece la siguiente, podréis ir juntos.": [
+"juego/estadio.py",
+"data/datos/estadio_universidad.json"
 ],
 "Esta versión no trae notas.": [
 "juego/menus_actualizar.py"
@@ -35116,6 +35142,30 @@
 "data/datos/vida.json"
 ],
 "Ir al estadio": [
+"editor/esquema_estadio_universidad.py"
+],
+"Ir al fútbol": [
+"data/datos/adultos.json"
+],
+"Ir al fútbol como plan de Vida social: días por delante en que se puede quedar": [
+"editor/esquema_estadio_universidad.py"
+],
+"Ir al fútbol como plan de Vida social: minutos antes del partido en que quedáis en la puerta": [
+"editor/esquema_estadio_universidad.py"
+],
+"Ir al fútbol como plan: lo que te dice quien te invita": [
+"editor/esquema_estadio_universidad.py"
+],
+"Ir al fútbol como plan: no hay partido en casa estos días": [
+"editor/esquema_estadio_universidad.py"
+],
+"Ir al fútbol como plan: no quedan partidos en casa esta temporada": [
+"editor/esquema_estadio_universidad.py"
+],
+"Ir al fútbol como plan: os sentáis juntos en la grada": [
+"editor/esquema_estadio_universidad.py"
+],
+"Ir al fútbol como plan: te espera en la puerta del estadio": [
 "editor/esquema_estadio_universidad.py"
 ],
 "Ir al primer mensaje del historial": [
@@ -46840,6 +46890,7 @@
 "juego/encuentros.py",
 "juego/encuentros.py",
 "juego/encuentros.py",
+"juego/encuentros.py",
 "juego/intimidad.py",
 "juego/intimidad.py",
 "juego/laboratorio.py",
@@ -50334,11 +50385,21 @@
 "juego/encuentros.py",
 "data/datos/vida.json"
 ],
+"Os sentáis juntos en la grada del Municipal y cantáis con la peña.": [
+"data/datos/adultos.json"
+],
+"Os sentáis juntos en la grada. {n} se arrima para hacerse oír entre los cánticos: «Me encanta este ambiente».": [
+"juego/estadio.py",
+"data/datos/estadio_universidad.json"
+],
 "Os toca. ¿Cómo cantas?": [
 "juego/menus_iglesia.py"
 ],
 "Os vais a vivir allí los dos. A partir de ahora es en esa casa donde está.": [
 "juego/convivencia.py"
+],
+"Os vais sin entrar y sin gastar nada. Como Escape.": [
+"juego/menus_estadio.py"
 ],
 "Otoño": [
 "editor/esquema_trabajos_mundo.py"
@@ -62272,6 +62333,9 @@
 "Sole se aparta el pelo de la nuca para que quepa tu brazo. «Ven, que al taller ya voy yo sola.» Acomoda la cabeza en el hueco y por fin deja descansar los hombros.": [
 "data/datos/adultos.json"
 ],
+"Solo a la hora de un partido del Atlético Bravo en casa: quedáis en la puerta del Estadio Municipal un rato antes y veis el partido juntos, desde la grada. Las dos entradas se pagan allí. Cuenta como una cita.": [
+"juego/encuentros.py"
+],
 "Solo a pie.": [
 "editor/esquema_policia.py"
 ],
@@ -62497,6 +62561,9 @@
 ],
 "Solo sale en algunas localidades.": [
 "juego/menus_juego.py"
+],
+"Solo salen los partidos de casa de estos días; si no hay ninguno, se dice cuándo es el próximo.": [
+"editor/esquema_estadio_universidad.py"
 ],
 "Solo se alquilan las viviendas tuyas.": [
 "juego/alquiler.py"
@@ -69662,7 +69729,7 @@
 "Un timbre metálico que suena, se corta y vuelve: ha saltado la alarma del museo.": [
 "juego/catalogo_sonidos.py"
 ],
-"Un tipo de lugar por línea, por ejemplo cine, o bar, taberna y club. Una cita en persona se viene contigo y el plan pasa al llegar a un sitio de esos; al quedar, el juego elige uno cerca de donde suele estar esa persona. Vacío, un paseo: se hace caminando, sin sitio fijo.": [
+"Un tipo de lugar por línea, por ejemplo cine, o bar, taberna y club. Una cita en persona se viene contigo y el plan pasa al llegar a un sitio de esos; al quedar, el juego elige uno cerca de donde suele estar esa persona. Vacío, un paseo: se hace caminando, sin sitio fijo. También vale el identificador de un lugar concreto, como museo o estadio: un plan en el estadio es ir al fútbol, que solo se queda a la hora de un partido del Atlético Bravo en casa y se vive en la grada.": [
 "editor/esquema.py"
 ],
 "Un tipo de lugar por línea: casino, club...": [
@@ -72725,6 +72792,9 @@
 ],
 "Veinte metros de lujo flotante. Solo para quien ya lo tiene todo.": [
 "data/datos/vehiculos.json"
+],
+"Veis el partido juntos desde la grada: los goles, el descanso y la vuelta. Al acabar cuenta como una cita y os acerca. Si os vais antes, no cuenta.": [
+"juego/menus_estadio.py"
 ],
 "Velada de artes marciales mixtas": [
 "juego/extras2.py",
@@ -77789,6 +77859,7 @@
 "data/mods/penas_altas.json"
 ],
 "el {dia}": [
+"juego/encuentros.py",
 "juego/estadio.py",
 "juego/iglesias.py"
 ],
@@ -77933,6 +78004,9 @@
 ],
 "en la calle": [
 "juego/partida.py"
+],
+"en la grada con {n}": [
+"juego/menus_estadio.py"
 ],
 "en la mina, apartarte de un entibado que cruje, correr al refugio antes de la pega y retirarte del grisú": [
 "juego/ayuda.py"
@@ -83523,6 +83597,9 @@
 "juego/estadio.py",
 "juego/iglesias.py"
 ],
+"{cuando}, {partido}: quedáis a las {hora} en la puerta": [
+"juego/encuentros.py"
+],
 "{cura} abre los brazos: «El Señor esté con vosotros».": [
 "juego/iglesias.py",
 "data/datos/iglesias.json"
@@ -86523,6 +86600,10 @@
 "{n} se ríe: «Vale, vale. Pero la próxima la eliges tú.»": [
 "data/datos/vida.json"
 ],
+"{n} se sabe todos los cánticos y te los va enseñando antes de que empiece el partido.": [
+"juego/estadio.py",
+"data/datos/estadio_universidad.json"
+],
 "{n} se sienta contigo a la mesa y no deja ni las migas.": [
 "juego/compra.py",
 "data/datos/vida.json"
@@ -86696,11 +86777,18 @@
 "juego/recogida.py",
 "data/datos/vida.json"
 ],
+"{n} te espera en la puerta del Estadio Municipal con dos bufandas del Atlético: «Toma, que hoy ganamos». {partido}, a las {hora}.": [
+"juego/estadio.py",
+"data/datos/estadio_universidad.json"
+],
 "{n} te esperaba con un discurso preparado. Al verte, se salta el discurso y te pregunta qué quieres.": [
 "data/datos/escenas_privadas.json"
 ],
 "{n} te está contando cómo un loro acabó aprendiendo el anuncio entero del supermercado cuando de pronto se queda en blanco. «Tenía un final buenísimo. El problema es que me has mirado así y ahora solo me acuerdo de cuánto costaban los puerros.» Preguntas cuánto. Te lo dice al céntimo. Por primera vez en la noche os quedáis sin conversación y a gusto.": [
 "data/datos/relatos_privados.json"
+],
+"{n} te explica el fuera de juego con dos sobres de azúcar y acabáis riéndoos.": [
+"data/datos/adultos.json"
 ],
 "{n} te gana en la caseta de tiro y no deja de recordártelo.": [
 "juego/convivencia.py",
@@ -89026,6 +89114,10 @@
 "«Hoy», contesta al cabo de un rato. Gira el papel hacia ti. Debajo del título ha dibujado cómo os cogíais de la mano al llegar. Tiene una mancha de tomate en lugar de firma.": [
 "data/datos/relatos_privados.json"
 ],
+"«Juega el Atlético en casa contra el {rival}. ¿Te vienes al Municipal conmigo?»": [
+"juego/estadio.py",
+"data/datos/estadio_universidad.json"
+],
 "«Justo», dice al contar las monedas.": [
 "data/datos/vida.json"
 ],
@@ -89300,6 +89392,10 @@
 ],
 "«Tened paciencia con los demás. Y tened paciencia con vosotros mismos, que también estáis creciendo».": [
 "data/datos/iglesias.json"
+],
+"«Tengo ganas de grada. El Atlético recibe al {rival}: ¿vamos juntos?»": [
+"juego/estadio.py",
+"data/datos/estadio_universidad.json"
 ],
 "«Tengo una idea para esta noche», dice {n}. «{f}. ¿Te apetece?»": [
 "data/datos/noches.json"
