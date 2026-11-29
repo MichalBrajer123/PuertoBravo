@@ -31,6 +31,7 @@ SECCIONES = (
     ("bandas", tr("Bandas y territorios"), tr("Lo que cuesta fundar una banda, reclamar un barrio y declarar una guerra.")),
     ("rol", tr("Rol y convivencia"), tr("Los canales de chat para interpretar a tu personaje y lo que se oye de los demás jugadores.")),
     ("vida", tr("Vida honrada"), tr("Los contratos fijos con su nómina y el trato de las tiendas según el prestigio de cada jugador.")),
+    ("ciudad", tr("La ciudad"), tr("La liga del Atlético Bravo con sus apuestas, y quedar a salvo en las escenas por partes.")),
 )
 
 SI_NO = (("si", "sí"), ("no", "no"))
@@ -305,6 +306,22 @@ OPCIONES = (
        tr("Con si, a quien tiene buen nombre entre los vecinos las tiendas le rebajan un poco, y a quien lo tiene muy malo le "
        "recargan, como al jugar sin conexión con el nivel suave. Solo lo nota quien juega con la versión 1.7.1 o posterior. "
        "Con no, todos pagan lo mismo."), SINO, "si"),
+    # ------------------------------------------------------------------- ciudad
+    _o("liga_futbol", "ciudad", tr("Liga del Atlético Bravo y sus apuestas"),
+       tr("Con si, la temporada del Atlético Bravo la lleva el servidor y es la misma para todos: los mismos partidos, los mismos "
+       "resultados y la misma clasificación. Los resultados no se saben hasta que empieza cada partido. Se puede apostar en el "
+       "estadio y en las casas de apuestas: el servidor cobra la apuesta, la apunta y paga lo que salga al acabar el partido, sin "
+       "gastar la ganancia por hora. Hace falta la versión 1.8.1 del juego o una posterior. Con no, la entrada al estadio es "
+       "gratis y no se apuesta."), SINO, "si"),
+    _o("apuesta_max", "ciudad", tr("Apuesta máxima al fútbol"), tr("Lo más que se puede apostar de una vez a un partido, en euros."),
+       ENTERO, 500, 1, 1000000),
+    _o("apuestas_a_la_vez", "ciudad", tr("Apuestas al fútbol a la vez"),
+       tr("Cuántas apuestas sin resolver puede tener un jugador al mismo tiempo."), ENTERO, 5, 1, 50),
+    _o("escenas_a_salvo", "ciudad", tr("A salvo en las escenas"),
+       tr("Con si, quien está en mitad de una escena por partes dentro de un edificio (una clase, un examen, un turno del museo, "
+       "un partido desde la grada, una misa) no puede ser herido ni atracado, ni herir a nadie, hasta que sale de ella. Quien "
+       "viene de una pelea no se libra metiéndose en una escena. Con no, se le puede atacar como a cualquiera. Lo nota quien "
+       "juega con la versión 1.8.1 o posterior."), SINO, "si"),
 )
 
 POR_CLAVE = {o.clave: o for o in OPCIONES}

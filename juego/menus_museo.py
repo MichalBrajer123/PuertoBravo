@@ -172,7 +172,7 @@ def visita_guiada(p, m, l):
         p.j.stats["visitas_guiadas"] = p.j.stats.get("visitas_guiadas", 0) + 1
         p.mus_cambiar_fama(m["id"], AJ("fama_visita") * (nota - 50) / 50.0)
         t = AJ.frase("frases_grupo_fin", nota=nota)
-        if grupo["propina"] and not p.en_servidor and nota >= 50:
+        if grupo["propina"] and not p.mus_motivo() and nota >= 50:            # en un servidor, como lo que ganas por tu cuenta
             euros = int(sum(random.uniform(0, min(grupo["propina"], AJ("propina_max"))) for _ in range(n)) * nota / 100.0)
             if euros > 0:
                 p.dar_dinero(euros)
@@ -465,6 +465,7 @@ def donar(p, m, refrescar):
             s = MU.sala(h["sala"])
             if vender:
                 p.dar_dinero(h["compra"])
+                p.sv_encargo("museo_venta", h["compra"])          # en un servidor: un encargo que reconoce, con su tope
                 app.decir(AJ.frase("frases_vendes", objeto=nombre, euros=h["compra"], sala=s["nombre"] if s else ""), True)
             else:
                 p.cambiar_ciudadania(h["prestigio"])
@@ -572,7 +573,7 @@ def resultado_expo(p, e, presente):
         prima = int(AJ("expo_prima") * (1 + 0.5 * max(0, p.mus_puesto())))
         if p.j.contrato and p.j.contrato.get("empleo") == MU.EMPLEO:
             p.j.contrato["meritos"] = int(p.j.contrato.get("meritos", 0)) + 1
-            p.hon_ingresar(prima)
+            p.sv_encargo("museo_expo", p.hon_ingresar(prima))      # en un servidor: un encargo que reconoce, con su tope
         else:
             prima = 0
         t += " " + AJ.frase("frases_expo_buena", titulo=e["titulo"], euros=prima)
@@ -602,10 +603,15 @@ def inaugurar(p, m, l):
 
 
 # ====================================================================== el golpe desde dentro
-def golpe_posible(p, m):
-    return (not p.en_servidor and p.mus_puesto() >= 1 and p.j.reputacion >= AJ("golpe_fama") and m["golpe_pieza"]
+def golpe_cumple(p, m):
+    """¿Se dan las condiciones del golpe (el puesto, la fama en la calle, la joya en su sitio)? Sin mirar si es un servidor."""
+    return (p.mus_puesto() >= 1 and p.j.reputacion >= AJ("golpe_fama") and m["golpe_pieza"]
             and m["id"] not in p.mus().get("golpes", []) and MU.pieza(m["golpe_pieza"]) is not None
             and p.mus_pieza_visible(MU.pieza(m["golpe_pieza"])))
+
+
+def golpe_posible(p, m):
+    return not p.mus_golpe_motivo() and golpe_cumple(p, m)
 
 
 def golpe(p, m, l):
@@ -767,8 +773,10 @@ def _ops_trabajo(p, m, l, abierto, refrescar):
         return ops
     servidor = p.mus_motivo()
     if servidor:
-        return [Opcion(tr("Trabajar en el museo: ") + servidor, ayuda=tr("En un servidor en línea no hay trabajo en el museo."))]
-    if abierto:
+        return [Opcion(tr("Trabajar en el museo: ") + servidor, ayuda=tr("En un servidor en línea anterior a la 1.8.1 no hay trabajo en el museo."))]
+    # En un servidor el museo no cierra (allí no se puede esperar a que abra): de noche toca la guardia, como sin conexión.
+    de_noche = p.en_servidor and p.mus_de_noche()
+    if abierto and not de_noche:
         ops.append(Opcion(tr("Hacer una visita guiada"), lambda: visita_guiada(p, m, l), callado=True,
                           ayuda=tr("Un grupo te sigue de sala en sala: eliges qué les explicas y contestas a sus preguntas. Cuenta como turno, y su nota, en tu evaluación.")))
         ops.append(Opcion(tr("Hacer un turno de conservación"), lambda: conservacion(p, m, l), callado=True,
@@ -793,6 +801,9 @@ def _ops_trabajo(p, m, l, abierto, refrescar):
     if golpe_posible(p, m):
         ops.append(Opcion(tr("Escuchar al Tasador"), lambda: golpe(p, m, l), callado=True,
                           ayuda=tr("Un perista quiere la joya del museo, y tú sabes las alarmas. Es un delito grave: dinero que no puedes justificar, y si la policía tira del hilo, despido y antecedentes.")))
+    elif p.mus_golpe_motivo() and golpe_cumple(p, m):
+        ops.append(Opcion(tr("El Tasador: ") + p.mus_golpe_motivo(),
+                          ayuda=tr("El golpe al museo con ayuda de dentro solo se puede jugar sin conexión.")))
     ops.append(Opcion(lambda: p.hon_contrato_txt(), ayuda=tr("Tu contrato en los museos: ayudante, conservador, conservador jefe y director.")))
     return ops
 

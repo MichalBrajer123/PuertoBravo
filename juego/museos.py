@@ -15,8 +15,12 @@ visitan; se trabaja en ellos de conservador; y en el Cementerio de la Alameda es
   avanza la historia principal. Se leen por el lector; cada uno puede llevar su voz grabada (campo «voz»), y sin ella va igual.
 
 Todo se apaga con la opción «Los museos y el cementerio»; entonces son monumentos, como antes. En un servidor en línea
-se visitan los museos y el cementerio sin pagar, pero no hay trabajo de conservador, ni compras, ni golpe: el dinero lo
-arbitra el servidor. Los datos están en museos.json; las pantallas, en menus_museo.py.
+se visitan los museos y el cementerio sin pagar, y abren a cualquier hora. En uno que lleva la ciudad (1.8.1 o
+posterior) se trabaja de conservador como sin conexión: el contrato lo apunta el servidor, que cuenta los turnos y paga
+la nómina; lo que se vende al museo y la prima de una exposición son encargos que el servidor reconoce con su tope, y
+las propinas cuentan como lo que ganas por tu cuenta. De noche, la guardia. Lo que no hay en ningún servidor es el golpe
+con ayuda de dentro: su botín no se puede justificar. En un servidor anterior no hay trabajo, ni compras, ni golpe.
+Los datos están en museos.json; las pantallas, en menus_museo.py.
 """
 from .i18n import tr
 import random
@@ -306,8 +310,12 @@ class Museos:
         return True
 
     def mus_motivo(self):
-        """Lo que no se puede en un servidor en línea: cadena vacía si se puede."""
-        return tr("no se puede en un servidor, donde el dinero lo arbitra él") if self.en_servidor else ""
+        """Lo que no se puede en un servidor en línea anterior a la 1.8.1: cadena vacía si se puede."""
+        return tr("no se puede en un servidor, donde el dinero lo arbitra él") if self.en_servidor and not self.sv_ciudad() else ""
+
+    def mus_golpe_motivo(self):
+        """El golpe con ayuda de dentro no se da en ningún servidor."""
+        return tr("en un servidor en línea no hay golpe: su botín no se puede justificar y la investigación es solo de tu partida") if self.en_servidor else ""
 
     # ------------------------------------------------------------------ horario
     def mus_abierto(self, m):
@@ -416,7 +424,7 @@ class Museos:
     # ------------------------------------------------------------------ cada día
     def dia_museos(self):
         """Cada medianoche: la exposición que se inauguró sin ti, la investigación del golpe y la fama que vuelve poco a poco."""
-        if self.en_servidor or not activo(self):
+        if self.mus_motivo() or not activo(self):
             return
         d = self.mus()
         for mid, f in list(d["fama"].items()):

@@ -13,8 +13,11 @@ su plazo y su multa.
   una multa sin pagar no se presta nada más.
 - Si estudias en la universidad (universidad.py), en la sala también se estudia la asignatura que llevas.
 
-Todo se apaga con la opción «La biblioteca». En un servidor en línea se escucha y se estudia en la sala, pero no hay
-carné, ni préstamos, ni multas.
+Todo se apaga con la opción «La biblioteca». En un servidor en línea que lleva la ciudad (1.8.1 o posterior) va todo
+igual: el carné, los préstamos con su plazo, que corre con los días del servidor, y las multas, que salen de tu
+bolsillo. Todo eso va con tu personaje, que se guarda en el servidor. La biblioteca abre a cualquier hora, porque allí
+no se puede esperar a que abra. En un servidor anterior se escucha y se estudia en la sala, pero no hay carné, ni
+préstamos, ni multas.
 """
 from .i18n import tr
 
@@ -140,7 +143,7 @@ class Biblioteca:
         return True
 
     def bib_motivo(self):
-        if self.en_servidor:
+        if self.en_servidor and not self.sv_ciudad():
             return tr("En un servidor en línea no hay carné ni préstamos: se escucha y se estudia en la sala.")
         return ""
 
@@ -318,7 +321,7 @@ class Biblioteca:
 
     # ------------------------------------------------------------------ cada día
     def dia_biblioteca(self):
-        if not activo(self) or self.en_servidor:
+        if not activo(self) or (self.en_servidor and not self.sv_ciudad()):
             return
         for x in self.bib()["prestados"]:
             b = libro(x.get("libro"))

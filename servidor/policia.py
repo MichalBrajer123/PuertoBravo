@@ -345,7 +345,7 @@ class Policia:
                 if a["obj"] is not None:
                     a["obj"], a["t_fuera"] = None, ahora
                 continue
-            if o.detenido or o.interior:                         # ya le tienen, o se ha metido en un local: esperan
+            if o.detenido or o.interior or o.escena:             # ya le tienen, o se ha metido en un local: esperan
                 continue
             d = math.hypot(o.x - a["x"], o.y - a["y"])
             arma = self.mundo["armas"].get(a["arma"]) or {"dano": 18, "alcance": 30, "cadencia": 0.5}

@@ -13,10 +13,15 @@ descenso, y lo que cuentan la radio y el periódico.
 - Las apuestas, a ganador, empate o derrota, con su cuota, en la taquilla del estadio o en una casa de apuestas.
 
 Los números, las frases y las ligas están en los datos (estadio_universidad.json: vida_estadio y ligas). Las pantallas,
-en menus_estadio.py. Todo se apaga con la opción «El estadio y el Atlético Bravo». En un servidor en línea no se venden
-entradas (el partido se oye gratis) ni se apuesta: el dinero lo arbitra él.
+en menus_estadio.py. Todo se apaga con la opción «El estadio y el Atlético Bravo».
+
+En un servidor en línea que lleva la ciudad (1.8.1 o posterior, servidor/ciudad.py), la temporada es la del servidor,
+la misma para todos: él manda las categorías, el calendario y los resultados de cada partido cuando empieza, y las
+apuestas se le piden a él, que las cobra, las apunta y las paga. Las taquillas abren a la hora del partido, porque el
+resultado no se sabe antes. En un servidor anterior, o en uno que ha quitado la liga, se ve la temporada propia, la
+entrada es gratis y no se apuesta: el dinero lo arbitra él.
 """
-from .i18n import tr
+from .i18n import tr, tr_servidor
 import math
 import random
 
@@ -220,7 +225,23 @@ class Estadio:
         from . import ciudad_viva
         return ciudad_viva.es_suyo(self, l)
 
+    def est_sv(self):
+        """La temporada del servidor, si estás en uno que lleva la liga y ya la ha contado; None si no."""
+        if not self.en_servidor:
+            return None
+        return (getattr(self, "sv", None) or {}).get("liga")
+
+    def est_gratis(self):
+        """En un servidor sin liga (uno anterior, o con la liga quitada) no se paga la entrada ni se apuesta."""
+        return self.en_servidor and self.est_sv() is None
+
     def est(self):
+        sv = self.est_sv()
+        if sv is not None:
+            return sv["est"]
+        return self._est_propio()
+
+    def _est_propio(self):
         d = self.j.estadio
         if not isinstance(d, dict):
             d = self.j.estadio = {}
@@ -238,18 +259,23 @@ class Estadio:
 
     def est_una_vez(self, que):
         """True la primera vez de hoy (para que el ánimo no se infle repitiendo)."""
-        hoy = self.est()["hoy"]
+        hoy = self._est_propio()["hoy"]
         if hoy.get(que) == self.dia:
             return False
         hoy[que] = self.dia
         return True
 
     # ------------------------------------------------------------------ la liga y el calendario
+    def est_ligas(self):
+        sv = self.est_sv()
+        return sv["ligas"] if sv is not None else LIGAS
+
     def est_liga(self, idx=None):
-        if not LIGAS:
+        ligas = self.est_ligas()
+        if not ligas:
             return None
         idx = self.est()["liga"] if idx is None else idx
-        return LIGAS[max(0, min(len(LIGAS) - 1, int(idx)))]
+        return ligas[max(0, min(len(ligas) - 1, int(idx)))]
 
     def est_equipos(self, liga=None, fuerza=None):
         st = self.est()
@@ -262,6 +288,9 @@ class Estadio:
         st = self.est()
         t = st["temporada"] if temporada is None else temporada
         lg = st["liga"] if liga is None else liga
+        sv = self.est_sv()
+        if sv is not None:                                        # el del servidor: el mismo para todos
+            return sv["cal"] if (t, lg) == (st["temporada"], st["liga"]) else []
         clave = (t, lg, len(self.est_equipos(lg)))
         cache = self.__dict__.setdefault("_est_cache", {})
         if clave not in cache:
@@ -272,17 +301,33 @@ class Estadio:
     def est_dia(self, k, inicio=None):
         """El día de la jornada k (desde 0)."""
         inicio = self.est()["inicio"] if inicio is None else inicio
+        sv = self.est_sv()
+        if sv is not None:
+            return int(inicio) + sv["primer_partido"] + int(k) * max(1, sv["cada_dias"])
         return int(inicio) + AJ.entero("primer_partido") + int(k) * max(1, AJ.entero("cada_dias"))
 
     def est_minuto(self):
-        return AJ.entero("hora") * 60
+        sv = self.est_sv()
+        return (sv["hora"] if sv is not None else AJ.entero("hora")) * 60
+
+    def est_abre(self):
+        """El minuto del día en que abre la taquilla. En un servidor con liga, a la hora del partido: antes no se sabe cómo acaba."""
+        return self.est_minuto() if self.est_sv() is not None else self.est_minuto() - AJ("abre_antes")
 
     def est_jugada(self, k, inicio=None):
         d = self.est_dia(k, inicio)
+        sv = self.est_sv()
+        if sv is not None:                                        # y que el servidor ya haya dicho cómo acabó
+            hecho = self.dia > d or (self.dia == d and self.reloj >= self.est_minuto() + sv["duracion"])
+            return hecho and k in sv["sabidas"]
         return self.dia > d or (self.dia == d and self.reloj >= self.est_minuto() + AJ("duracion_minutos"))
 
     def est_resultado(self, k, a, b, temporada=None, liga=None, fuerza=None):
-        """Los goles de un partido: siempre los mismos para la misma partida. a es el de casa."""
+        """Los goles de un partido: siempre los mismos para la misma partida. a es el de casa. En un servidor, los que él
+        ha dicho (solo de los partidos que ya han empezado)."""
+        sv = self.est_sv()
+        if sv is not None:
+            return sv["res"].get((int(k), int(a), int(b)), (0, 0))
         st = self.est()
         t = st["temporada"] if temporada is None else temporada
         lg = st["liga"] if liga is None else liga
@@ -377,7 +422,7 @@ class Estadio:
         if not hoy or hoy[1] != 0:
             return None
         m = self.est_minuto()
-        if m - AJ("abre_antes") <= self.reloj <= m + AJ("tarde"):
+        if self.est_abre() <= self.reloj <= m + AJ("tarde") and self._est_sabido(hoy[0]):
             return hoy
         return None
 
@@ -387,9 +432,19 @@ class Estadio:
         if not hoy or hoy[2] != 0:
             return None
         m = self.est_minuto()
-        if m - 30 <= self.reloj <= m + AJ("tarde"):
+        if (m if self.est_sv() is not None else m - 30) <= self.reloj <= m + AJ("tarde") and self._est_sabido(hoy[0]):
             return hoy
         return None
+
+    def _est_sabido(self, k):
+        """En un servidor: ¿ha dicho ya cómo va ese partido? Si no, se le pide (lo cuenta en cuanto empieza)."""
+        sv = self.est_sv()
+        if sv is None or k in sv["sabidas"]:
+            return True
+        if self.t - sv.get("t_pedida", -99.0) > 5 and self.red is not None and self.red.conectado:
+            sv["t_pedida"] = self.t
+            self.red.enviar({"t": "liga"})
+        return False
 
     def est_cuando(self, k):
         from .iglesias import hora_dicha
@@ -427,12 +482,20 @@ class Estadio:
 
     # ------------------------------------------------------------------ las apuestas
     def est_motivo(self):
-        if self.en_servidor:
+        if not self.en_servidor:
+            return ""
+        if not self.sv_sabe("ciudad"):
             return tr("en un servidor en línea no se apuesta: el dinero lo arbitra él")
+        if self.est_sv() is None:
+            return tr("este servidor no lleva la liga del Atlético, y aquí no se apuesta")
         return ""
 
     def est_cuotas(self, k, a, b):
-        """Las cuotas de un partido: {"1": local, "X": empate, "2": visitante}."""
+        """Las cuotas de un partido: {"1": local, "X": empate, "2": visitante}. En un servidor, las que da él."""
+        sv = self.est_sv()
+        if sv is not None:
+            ok = sv.get("cuotas") and sv.get("proximo") and sv["proximo"][0] == k
+            return {s: float(sv["cuotas"][s]) for s in SELECCIONES} if ok else {s: 1.1 for s in SELECCIONES}
         eq = self.est_equipos()
         la, lb = _lambdas(eq[a]["fuerza"], eq[b]["fuerza"])
         rng = random.Random(f"cuotas:{self.j.semilla}:{self.est()['temporada']}:{k}")
@@ -459,6 +522,23 @@ class Estadio:
             self.app.son("error")
             self.decir(tr("Ese partido ya ha empezado: no se admiten más apuestas."), True)
             return False
+        sv = self.est_sv()
+        if sv is not None:                                         # en un servidor la apuesta la cobra, la apunta y la paga él
+            if int(cantidad) > int(sv.get("max") or 0):
+                self.app.son("error")
+                self.decir(tr("En este servidor se apuesta hasta {euros} de una vez.").format(euros=euros(sv.get("max") or 0)), True)
+                return False
+            if len(sv["est"]["apuestas"]) >= int(sv.get("pendientes_max") or 1):
+                self.app.son("error")
+                self.decir(tr("Ya tienes {n} apuestas sin resolver, lo más que admite este servidor. Espera a que se jueguen.").format(n=len(sv["est"]["apuestas"])), True)
+                return False
+            if self.j.dinero < int(cantidad):
+                self.app.son("error")
+                self.decir(tr("No llevas {euros} encima.").format(euros=euros(cantidad)), True)
+                return False
+            self.red.enviar({"t": "apuesta", "k": int(k), "sel": sel, "n": int(cantidad)})
+            self.decir(tr("Le das la apuesta al de la ventanilla, que la apunta en el servidor..."), True)
+            return True
         if not self.pagar(int(cantidad)):
             return False
         st = self.est()
@@ -472,7 +552,10 @@ class Estadio:
         return True
 
     def est_resolver(self, decir=True):
-        """Cobra las apuestas de los partidos ya jugados y, si la temporada ha terminado, la cierra. Devuelve lo dicho."""
+        """Cobra las apuestas de los partidos ya jugados y, si la temporada ha terminado, la cierra. Devuelve lo dicho. En un
+        servidor con liga no hace nada: las apuestas las paga él y la temporada la cierra él."""
+        if self.est_sv() is not None:
+            return []
         st = self.est()
         dicho = []
         for ap in list(st["apuestas"]):
@@ -599,6 +682,94 @@ class Estadio:
         if self._est_dicho != clave and math.hypot(l.x - x, l.y - y) < AJ("oir_estadio"):
             self._est_dicho = clave
             self.decir(AJ.frase("frases_publico_calle"))
+
+    # ------------------------------------------------------------------ en un servidor que lleva la liga
+    def _svm_liga(self, m):
+        """El servidor cuenta cómo va la temporada: es la misma para todos. Los nombres, los de tu juego si son las mismas
+        categorías (así salen en tu idioma); las cifras, las suyas."""
+        e = m.get("e")
+        if not isinstance(e, dict):
+            self.sv["liga"] = None
+            return
+        locales = {lg["id"]: lg for lg in LIGAS}
+        ligas = []
+        for n, x in enumerate(e.get("ligas") or []):
+            loc = locales.get(x.get("id"))
+            mismos = loc is not None and len(loc["equipos"]) == len(x.get("equipos") or [])
+            eq = [{"nombre": loc["equipos"][i]["nombre"] if mismos else str(q.get("nombre", "")), "fuerza": _num(q.get("fuerza"), 50.0)}
+                  for i, q in enumerate(x.get("equipos") or [])]
+            ligas.append({"id": str(x.get("id")), "nombre": loc["nombre"] if loc else str(x.get("nombre", "")), "nivel": n + 1,
+                          "ascienden": int(x.get("ascienden", 0)), "descienden": int(x.get("descienden", 0)),
+                          "precio": loc["precio"] if loc else AJ.entero("entrada"), "equipos": eq})
+        if not ligas:
+            self.sv["liga"] = None
+            return
+        antes = self.sv.get("liga") or {}
+        t = int(e["temporada"])
+        vistos = [f"{t}:{int(k)}" for k in e.get("vistos") or []]
+        vistos += [v for v in (antes.get("est") or {}).get("vistos", []) if v.startswith(f"{t}:") and v not in vistos]
+        res = {(int(r[0]), int(r[1]), int(r[2])): (int(r[3]), int(r[4])) for r in e.get("res") or [] if len(r) >= 5}
+        est = {"temporada": t, "liga": max(0, min(len(ligas) - 1, int(e["liga"]))), "fuerza": _num(e.get("fuerza"), AJ("fuerza_inicial")),
+               "inicio": int(e["inicio"]), "apoyo": 0.0, "apuestas": [a for a in e.get("apuestas") or [] if isinstance(a, dict)],
+               "historial": [h for h in e.get("historial") or [] if isinstance(h, dict)], "vistos": vistos, "hoy": self._est_propio()["hoy"]}
+        self.sv["liga"] = {"ligas": ligas, "est": est, "cal": [[(int(a), int(b)) for a, b in j] for j in e.get("cal") or []], "res": res,
+                           "sabidas": {k for k, _, _ in res}, "cada_dias": max(1, int(e.get("cada_dias", 3))), "primer_partido": int(e.get("primer_partido", 1)),
+                           "hora": int(e.get("hora", 18)), "duracion": int(e.get("duracion", 110)), "proximo": e.get("proximo"),
+                           "cuotas": e.get("cuotas") if isinstance(e.get("cuotas"), dict) else None, "max": int(e.get("max") or 0),
+                           "pendientes_max": int(e.get("pendientes_max") or 5), "t_pedida": antes.get("t_pedida", -99.0)}
+        menu = getattr(self, "_est_menu", None)                    # el menú del estadio abierto: con lo nuevo (un partido que empieza)
+        if menu is not None and self.app.pila and self.app.pila[-1] is menu:
+            menu.refrescar(False)
+
+    def est_sv_visto(self, k):
+        """Has visto un partido de casa desde la grada: en un servidor, la grada de todos cuenta para la temporada siguiente."""
+        if self.est_sv() is not None and self.red is not None and self.red.conectado:
+            self.red.enviar({"t": "liga", "que": "visto", "k": int(k)})
+
+    def _svm_apuesta(self, m):
+        """El servidor contesta a tu apuesta: la ha cobrado y apuntado, o te dice por qué no."""
+        if m.get("que") != "hecha":
+            self.app.son("error")
+            self.decir(tr_servidor(str(m.get("motivo", "")))[:300] or tr("El servidor no admite esa apuesta."), True)
+            return
+        n = min(self.j.dinero, max(0, int(m.get("n", 0))))
+        self.j.dinero -= n
+        ap = m.get("ap") or {}
+        sv = self.est_sv()
+        if sv is not None and isinstance(m.get("apuestas"), list):
+            sv["est"]["apuestas"] = [a for a in m["apuestas"] if isinstance(a, dict)]
+        self.j.stats["apuestas_futbol"] = self.j.stats.get("apuestas_futbol", 0) + 1
+        self.son("caja", cat="interfaz", vol=0.6)
+        try:
+            a, b, sel, cuota = int(ap["a"]), int(ap["b"]), str(ap["sel"]), float(ap["cuota"])
+            self.decir(tr("Apuesta hecha: {euros} a que {sel}, a {cuota}. Si sale, cobras {cobro}.").format(
+                euros=euros(n), sel=self.est_seleccion_txt(sel, a, b), cuota=cuota_txt(cuota), cobro=euros(int(n * cuota))) + " " +
+                tr("La lleva el servidor: te la paga al acabar el partido, aunque no estés."), True)
+        except (KeyError, TypeError, ValueError, IndexError):
+            self.decir(tr("Apuesta hecha: {euros}.").format(euros=euros(n)), True)
+
+    def _svm_apuesta_cobro(self, m):
+        """El servidor resuelve tus apuestas de los partidos que han acabado: paga lo que ha salido."""
+        n = max(0, int(m.get("n", 0)))
+        dicho = []
+        for x in m.get("lista") or []:
+            try:
+                eq = self.est_equipos(int(x["liga"]), None)
+                a, b = int(x["a"]), int(x["b"])
+                rival = eq[b if a == 0 else a]["nombre"] if 0 <= max(a, b) < len(eq) else str(x.get("rival", ""))
+            except (KeyError, TypeError, ValueError, IndexError):
+                rival = str(x.get("rival", ""))
+            if int(x.get("cobro", 0) or 0) > 0:
+                dicho.append(AJ.frase("frases_apuesta_gana", rival=rival, euros=int(x["cobro"])))
+            else:
+                dicho.append(AJ.frase("frases_apuesta_pierde", rival=rival, goles=goles_txt(int(x.get("ga", 0)), int(x.get("gb", 0)))))
+        if n:
+            self.j.dinero += n
+            self.j.stats["dinero_ganado"] = self.j.stats.get("dinero_ganado", 0) + n
+            self.j.stats["apuestas_futbol_ganadas"] = self.j.stats.get("apuestas_futbol_ganadas", 0) + sum(1 for x in m.get("lista") or [] if int(x.get("cobro", 0) or 0) > 0)
+            self.son("dinero", cat="interfaz")
+        if dicho:
+            self.decir(" ".join(dicho))
 
     def _est_parar(self):
         c = getattr(self, "_est_publico", None)

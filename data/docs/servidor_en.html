@@ -493,6 +493,18 @@ a { color: #9fd0ff; }
 <h3>If the connection drops right after buying</h3>
 <p>The character is saved on the server every three quarters of a minute and, since 1.7.1, a few seconds after a purchase: two or three seconds after the first one and, if the player keeps spending, at most every twelve. If even so someone's connection drops before their game saves, the server puts back into their balance what they spent since the last save: what they bought isn't on their character, but the money isn't lost either. A line appears in the log. It can't be used to make money: what was given to another player, what the server charged and houses bought don't come back.</p>
 
+<h3>The 1.8.1 city: the Atlético Bravo league, its bets, the museum and the scenes</h3>
+<p>From version 1.8.1, the server also runs what goes on in the city and involves money:</p>
+<ul>
+<li>The Atlético Bravo league is run by the server and is the same for everyone: the divisions, the teams and the figures come from the game's world, and the results from a seed only the server knows. Each result is revealed when the match starts: nobody knows it beforehand, not even with a tampered game. At the end of the season the server decides promotion or relegation. Everyone's support counts: each player who watches a match at the stadium makes the team a little stronger next season.</li>
+<li>Bets are placed with the server, which checks that the match hasn't started, that the amount doesn't exceed <code>apuesta_max</code> (500 euros by default), that the player carries it, and that they don't have more than <code>apuestas_a_la_vez</code> unresolved bets (5 by default). It charges the bet, records it on the account and, when the match ends, pays out with the odds it gave. That prize doesn't use up the hourly earnings. Whoever isn't connected when the match ends collects on their next login.</li>
+<li><code>liga_futbol</code>: with <code>no</code>, there is no server league; the stadium ticket is free and there is no betting. On by default.</li>
+<li>The museum curator's job is one more permanent contract: the server records it, counts its shifts and pays its wage, like the others. What is sold to the museum and an exhibition bonus are repeatable jobs, with their limit; tips from groups count against the hourly earnings. The inside-job heist at the museum doesn't exist on any server.</li>
+<li>The university and the library move no money other than what is spent (enrolment and fines): they go with each player's character, which is saved on the server.</li>
+<li><code>escenas_a_salvo</code>: with <code>si</code>, the default, whoever is in the middle of a step-by-step scene inside a building (a class, an exam, a museum shift, a match, a mass) can't be hurt or robbed, nor hurt anyone: on a server the world doesn't stop for them, so they are kept safe. Coming straight from a fight doesn't let anyone hide in a scene: they aren't safe until half a minute has passed.</li>
+<li>It needs the 1.8.1 world or later. An older game plays the same, without any of this; and a 1.8.1 game on an older server works as before: free ticket, no bets, no university or loans and no museum work, and the game says so.</li>
+</ul>
+
 <h2 id="rol">19. Text roleplay, voice and vehicle radio</h2>
 <h3>Role-play channels</h3>
 <p>With the <code>rol</code> option set to <code>si</code>, which is how it comes, players have, besides the usual chat:</p>
@@ -1238,6 +1250,36 @@ a { color: #9fd0ff; }
 </ul>
 <h4>Standing discounts in shops: <code>trato_prestigio</code></h4>
 <p>With si, shops give a small discount to those with a good name among the neighbors, and charge extra to those with a very bad one, as when playing offline on the soft level. Only players with version 1.7.1 or later notice it. With no, everyone pays the same.</p>
+<ul>
+<li>Values: si or no.</li>
+<li>Default: <code>si</code>.</li>
+<li>It applies without restarting the server.</li>
+</ul>
+<h3>The city</h3>
+<p>The Atlético Bravo league with its bets, and staying safe during step-by-step scenes.</p>
+<h4>Atlético Bravo league and its bets: <code>liga_futbol</code></h4>
+<p>With si, the Atlético Bravo season is run by the server and is the same for everyone: the same matches, the same results and the same table. Results aren&#x27;t known until each match starts. Bets can be placed at the stadium and at betting shops: the server charges the bet, records it and pays out whatever wins when the match ends, without using up the hourly earnings. It needs version 1.8.1 of the game or later. With no, the stadium ticket is free and there is no betting.</p>
+<ul>
+<li>Values: si or no.</li>
+<li>Default: <code>si</code>.</li>
+<li>It applies without restarting the server.</li>
+</ul>
+<h4>Maximum football bet: <code>apuesta_max</code></h4>
+<p>The most that can be bet at once on a match, in euros.</p>
+<ul>
+<li>A whole number between 1 and 1000000.</li>
+<li>Default: <code>500</code>.</li>
+<li>It applies without restarting the server.</li>
+</ul>
+<h4>Football bets at a time: <code>apuestas_a_la_vez</code></h4>
+<p>How many unresolved bets a player can have at the same time.</p>
+<ul>
+<li>A whole number between 1 and 50.</li>
+<li>Default: <code>5</code>.</li>
+<li>It applies without restarting the server.</li>
+</ul>
+<h4>Safe during scenes: <code>escenas_a_salvo</code></h4>
+<p>With si, whoever is in the middle of a step-by-step scene inside a building (a class, an exam, a museum shift, a match from the stands, a mass) can&#x27;t be hurt or robbed, nor hurt anyone, until they leave it. Coming from a fight doesn&#x27;t let anyone escape by entering a scene. With no, they can be attacked like anyone else. Players on version 1.8.1 or later notice it.</p>
 <ul>
 <li>Values: si or no.</li>
 <li>Default: <code>si</code>.</li>

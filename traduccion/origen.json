@@ -1445,6 +1445,9 @@
 "%s cambió de dueño hace menos de %d días: aún no se le puede quitar.": [
 "servidor/nucleo.py"
 ],
+"%s cobra %d euros de sus apuestas al fútbol.": [
+"servidor/ciudad.py"
+],
 "%s compra %s, en %s.": [
 "servidor/nucleo.py"
 ],
@@ -1473,6 +1476,9 @@
 "servidor/nucleo.py"
 ],
 "%s es jefe de una banda con más gente. Antes tiene que ceder el mando o disolverla.": [
+"servidor/nucleo.py"
+],
+"%s está dentro de un edificio, en mitad de una escena: no se le puede herir.": [
 "servidor/nucleo.py"
 ],
 "%s está en modo pasivo: no se le puede herir.": [
@@ -1908,6 +1914,9 @@
 ", añadidos a los del juego": [
 "editor/esquema.py"
 ],
+", baja": [
+"servidor/ciudad.py"
+],
 ", barra, releases.": [
 "juego/menus_actualizar.py"
 ],
@@ -2221,6 +2230,9 @@
 "juego/menus_juego.py",
 "juego/menus_juego.py",
 "juego/pantallas.py"
+],
+", sube": [
+"servidor/ciudad.py"
 ],
 ", te lo pidió": [
 "juego/noches.py"
@@ -3209,6 +3221,9 @@
 "A saber.": [
 "juego/respuestas.py"
 ],
+"A salvo en las escenas": [
+"servidor/opciones.py"
+],
 "A ti no te ayudo ni a cruzar la calle.": [
 "juego/respuestas_datos2.py"
 ],
@@ -3511,6 +3526,9 @@
 "Abriendo el manual en tu navegador.": [
 "juego/menus_juego.py"
 ],
+"Abriendo la taquilla: {partido}. Un momento": [
+"juego/menus_estadio.py"
+],
 "Abriendo {que} en tu navegador.": [
 "juego/comunidad.py",
 "juego/menus_juego.py"
@@ -3598,6 +3616,9 @@
 ],
 "Acaba la procesión": [
 "editor/esquema_iglesias.py"
+],
+"Acaba la temporada del Atlético Bravo: puesto %d%s.": [
+"servidor/ciudad.py"
 ],
 "Acaba la temporada sin subir ni bajar": [
 "editor/esquema_estadio_universidad.py"
@@ -5893,7 +5914,14 @@
 "juego/ocio.py"
 ],
 "Apuesta hecha: {euros} a que {sel}, a {cuota}. Si sale, cobras {cobro}.": [
+"juego/estadio.py",
 "juego/estadio.py"
+],
+"Apuesta hecha: {euros}.": [
+"juego/estadio.py"
+],
+"Apuesta máxima al fútbol": [
+"servidor/opciones.py"
 ],
 "Apuesta: {partido}, {cuando}": [
 "juego/menus_estadio.py"
@@ -5912,6 +5940,9 @@
 ],
 "Apuestas a que {empresa} va a bajar: si baja, ganas la diferencia; si sube, la pierdes. Cada día cuesta un {interes:g} por ciento, y si pierdes casi toda la garantía, el banco la cierra.": [
 "juego/menus_extra.py"
+],
+"Apuestas al fútbol a la vez": [
+"servidor/opciones.py"
 ],
 "Apuestas al rojo o al negro, a par o impar, a una docena o a un solo número. Con el cero pierdes.": [
 "juego/menus_juego.py"
@@ -13748,6 +13779,9 @@
 "Con si, la primera cuenta que se crea en el servidor es administradora: lo normal es que seas tú.": [
 "servidor/opciones.py"
 ],
+"Con si, la temporada del Atlético Bravo la lleva el servidor y es la misma para todos: los mismos partidos, los mismos resultados y la misma clasificación. Los resultados no se saben hasta que empieza cada partido. Se puede apostar en el estadio y en las casas de apuestas: el servidor cobra la apuesta, la apunta y paga lo que salga al acabar el partido, sin gastar la ganancia por hora. Hace falta la versión 1.8.1 del juego o una posterior. Con no, la entrada al estadio es gratis y no se apuesta.": [
+"servidor/opciones.py"
+],
 "Con si, lo que va diciendo el servidor se escribe también en registro.txt, dentro de la carpeta de datos.": [
 "servidor/opciones.py"
 ],
@@ -13761,6 +13795,9 @@
 "servidor/opciones.py"
 ],
 "Con si, quien está cerca del vehículo de otro jugador oye, floja, la emisora del juego que lleva puesta. Solo se cuenta qué emisora del juego es: nunca viaja música ni nada personal. Con no, no se oye la radio de nadie.": [
+"servidor/opciones.py"
+],
+"Con si, quien está en mitad de una escena por partes dentro de un edificio (una clase, un examen, un turno del museo, un partido desde la grada, una misa) no puede ser herido ni atracado, ni herir a nadie, hasta que sale de ella. Quien viene de una pelea no se libra metiéndose en una escena. Con no, se le puede atacar como a cualquiera. Lo nota quien juega con la versión 1.8.1 o posterior.": [
 "servidor/opciones.py"
 ],
 "Con si, quien firma un contrato fijo en la oficina de empleo cobra su nómina al acabar cada periodo. La paga el servidor: él cuenta los turnos y pone la cifra, que sale de los datos del juego y no gasta la ganancia por hora. Con no, en este servidor no hay contratos fijos. Hace falta que el mundo del servidor sea el de la versión 1.7.1 o posterior.": [
@@ -13877,9 +13914,6 @@
 "Con sí, en persona se venden coches de la exposición.": [
 "editor/esquema_locales.py"
 ],
-"Con sí, en un servidor en línea no se puede firmar, como el de los museos.": [
-"editor/esquema_museos.py"
-],
 "Con sí, es la pista pequeña de un pueblo: llegan y salen avionetas de línea, no aviones grandes, y solo se alquilan avionetas. Con no, es un aeropuerto de ciudad.": [
 "editor/esquema.py"
 ],
@@ -13934,16 +13968,16 @@
 "Con sí, que es lo de serie, cuando te buscan mucho y vas en un vehículo la policía se adelanta mirando hacia dónde vas: corta la calle por delante con patrullas cruzadas, y lo avisa el juego con los metros y el nombre de la calle; el control suena desde donde está. Puedes desviarte antes de llegar o romperlo a toda velocidad, pero te hace daño y sube la búsqueda. Otras veces una patrulla tira una banda de pinchos en tu carril: cámbiate de carril o gira; si la pisas, revienta una rueda, el coche frena peor y no pasa de media velocidad. Los neumáticos reforzados del taller aguantan mejor. Con no, nada de esto. En un servidor con policía común no sale.": [
 "juego/menus_juego.py"
 ],
-"Con sí, que es lo de serie, el Atlético Bravo juega su liga: una jornada cada pocos días, con su clasificación, y al final de la temporada los primeros suben de categoría y los últimos bajan. Los partidos de casa se viven en el Estadio Municipal, por partes y con su sonido (el público, los cánticos, el silbato y los goles), solo o con tu pareja o un amigo; los de fuera se oyen por la radio en una casa de apuestas. Se apuesta al resultado en la taquilla o en una casa de apuestas, y la radio y el periódico cuentan cómo va el equipo. Con no, el estadio es un monumento, como antes. En un servidor en línea la entrada es gratis y no se apuesta.": [
+"Con sí, que es lo de serie, el Atlético Bravo juega su liga: una jornada cada pocos días, con su clasificación, y al final de la temporada los primeros suben de categoría y los últimos bajan. Los partidos de casa se viven en el Estadio Municipal, por partes y con su sonido (el público, los cánticos, el silbato y los goles), solo o con tu pareja o un amigo; los de fuera se oyen por la radio en una casa de apuestas. Se apuesta al resultado en la taquilla o en una casa de apuestas, y la radio y el periódico cuentan cómo va el equipo. Con no, el estadio es un monumento, como antes. En un servidor en línea de la versión 1.8.1 o posterior la temporada la lleva el servidor, la misma para todos, y las apuestas las cobra y las paga él; en uno anterior la entrada es gratis y no se apuesta.": [
 "juego/menus_juego.py"
 ],
-"Con sí, que es lo de serie, el Museo del Mar y el Museo de la Ciencia se visitan sala por sala con su audioguía, con el planetario y con quien vaya contigo, como una cita; en la sala del pirata Tuerto hay pistas de su tesoro; se puede trabajar de conservador, con visitas guiadas, conservación, guardias de noche, exposiciones, tasaciones y ascensos; lo que encuentras buceando se dona o se vende al museo; y en el Cementerio de la Alameda está la tumba de tu padre, con sus flores y sus recuerdos, que llegan según avanza la historia. Para quien va por el lado oscuro, un golpe al museo con ayuda desde dentro. Con no, son monumentos, como antes. En un servidor en línea se visitan sin pagar, pero no hay trabajo ni compras.": [
+"Con sí, que es lo de serie, el Museo del Mar y el Museo de la Ciencia se visitan sala por sala con su audioguía, con el planetario y con quien vaya contigo, como una cita; en la sala del pirata Tuerto hay pistas de su tesoro; se puede trabajar de conservador, con visitas guiadas, conservación, guardias de noche, exposiciones, tasaciones y ascensos; lo que encuentras buceando se dona o se vende al museo; y en el Cementerio de la Alameda está la tumba de tu padre, con sus flores y sus recuerdos, que llegan según avanza la historia. Para quien va por el lado oscuro, un golpe al museo con ayuda desde dentro. Con no, son monumentos, como antes. En un servidor en línea se visitan sin pagar; en uno de la versión 1.8.1 o posterior se trabaja de conservador y se vende al museo, pero el golpe es solo sin conexión.": [
 "juego/menus_juego.py"
 ],
-"Con sí, que es lo de serie, en la Biblioteca Municipal se escuchan audiolibros por capítulos, leídos por el lector de pantalla, que pasan el rato y suben el ánimo; y se estudian libros que se notan en el juego: mecánica, cocina, primeros auxilios, idiomas, pesca y conducción. Con el carné, gratis, te llevas libros en préstamo y los escuchas desde el móvil; si los devuelves tarde, multa. Con no, la biblioteca es un monumento, como antes, y lo aprendido en los libros no cuenta. En un servidor en línea no hay carné ni préstamos: se escucha y se estudia en la sala.": [
+"Con sí, que es lo de serie, en la Biblioteca Municipal se escuchan audiolibros por capítulos, leídos por el lector de pantalla, que pasan el rato y suben el ánimo; y se estudian libros que se notan en el juego: mecánica, cocina, primeros auxilios, idiomas, pesca y conducción. Con el carné, gratis, te llevas libros en préstamo y los escuchas desde el móvil; si los devuelves tarde, multa. Con no, la biblioteca es un monumento, como antes, y lo aprendido en los libros no cuenta. En un servidor en línea de la versión 1.8.1 o posterior hay carné, préstamos y multas como sin conexión; en uno anterior solo se escucha y se estudia en la sala.": [
 "juego/menus_juego.py"
 ],
-"Con sí, que es lo de serie, en la Universidad de San Lucero te matriculas en una carrera (empresa, ingeniería, enfermería, derecho o turismo), vas a clase, estudias y te examinas, con compañeros, becas y alguna fiesta. El grado cuenta como los títulos de academia a los que equivale, paga más en su contrato fijo, acerca los ascensos y abre trabajos de titulado en la Oficina de empleo. Con no, la universidad es un monumento, como antes, y los grados que tengas no cuentan. En un servidor en línea no hay matrícula ni clases.": [
+"Con sí, que es lo de serie, en la Universidad de San Lucero te matriculas en una carrera (empresa, ingeniería, enfermería, derecho o turismo), vas a clase, estudias y te examinas, con compañeros, becas y alguna fiesta. El grado cuenta como los títulos de academia a los que equivale, paga más en su contrato fijo, acerca los ascensos y abre trabajos de titulado en la Oficina de empleo. Con no, la universidad es un monumento, como antes, y los grados que tengas no cuentan. En un servidor en línea de la versión 1.8.1 o posterior se estudia igual y tu progreso va con tu personaje; en uno anterior no hay matrícula ni clases.": [
 "juego/menus_juego.py"
 ],
 "Con sí, que es lo de serie, en las iglesias se entra: la misa a sus horas, más los domingos, vivida por partes y con su sonido (las campanas, el órgano, las lecturas, la homilía, la colecta, la paz, la comunión y la bendición); la confesión, que cuenta lo que de verdad has hecho y nunca te denuncia; velas, rezos y donativos; las fiestas del patrón con su procesión por las calles; el coro; los bautizos y funerales de los vecinos; y la boda por la iglesia si estáis prometidos. Para quien va por el lado oscuro, forzar el cepillo y una congregación de puerta abierta que blanquea donativos. Con no, las iglesias son monumentos con su campana, como antes. En un servidor en línea no hay colecta, donativos, boda, cepillo ni congregación.": [
@@ -13981,6 +14015,9 @@
 ],
 "Con sí, solo aterriza bien en un aeropuerto o un aeródromo; en otro sitio es un aterrizaje forzoso. Con no, se posa en cualquier espacio abierto, como un helicóptero.": [
 "editor/esquema_vuelo.py"
+],
+"Con sí, solo se puede firmar sin conexión o en un servidor en línea de la versión 1.8.1 o posterior, como el de los museos.": [
+"editor/esquema_museos.py"
 ],
 "Con sí, un enemigo caído deja a veces en el suelo el arma que llevaba, si tú no la tienes: te la quedas al pasar por encima. Hace el juego más fácil y la armería menos necesaria, por eso viene apagada. En un servidor en línea no cuenta.": [
 "juego/menus_juego.py"
@@ -15696,6 +15733,9 @@
 ],
 "Cuánta gente viene depende de su fama. Cada noche baja un poco si no la cuidas: un buen DJ, la música de moda y las promociones la suben, y las peleas la hunden.": [
 "juego/menus_imperio.py"
+],
+"Cuántas apuestas sin resolver puede tener un jugador al mismo tiempo.": [
+"servidor/opciones.py"
 ],
 "Cuántas balas de reserva le das. Tienes {reserva}": [
 "juego/menus_enlinea.py"
@@ -20455,6 +20495,9 @@
 "El Tabulador recorre lo que tienes alrededor, de lo más cercano a lo más lejano, y cada cosa suena desde donde está. Mayúsculas Tabulador va hacia atrás. Con F6 eliges si quieres oír todo, solo lugares, vehículos, personas u objetos.": [
 "data/datos/misiones.json"
 ],
+"El Tasador: ": [
+"juego/menus_museo.py"
+],
 "El Tiburón": [
 "juego/misvehiculos.py",
 "data/datos/vida.json"
@@ -21895,6 +21938,9 @@
 "El golpe a {museo}": [
 "juego/menus_museo.py"
 ],
+"El golpe al museo con ayuda de dentro solo se puede jugar sin conexión.": [
+"juego/menus_museo.py"
+],
 "El golpe del bingo": [
 "data/datos/misiones_extra.json"
 ],
@@ -23163,6 +23209,9 @@
 "El servidor en línea avisa a los jugadores y se cierra. ": [
 "juego/menus_actualizar.py"
 ],
+"El servidor está a punto de dar el partido. En unos segundos se puede entrar.": [
+"juego/menus_estadio.py"
+],
 "El servidor está arrancando.": [
 "juego/reconexion.py"
 ],
@@ -23202,6 +23251,9 @@
 ],
 "El servidor lleva la cuenta del dinero": [
 "servidor/opciones.py"
+],
+"El servidor no admite esa apuesta.": [
+"juego/estadio.py"
 ],
 "El servidor no ha aceptado los datos de tu versión del juego, o ha cortado la conexión al recibirlos. Prueba otra vez dentro de un momento.": [
 "juego/enlinea.py"
@@ -23283,6 +23335,9 @@
 ],
 "El servidor todavía no paga esta nómina: según su calendario faltan {int} días.": [
 "juego/honrado.py"
+],
+"El servidor todavía no sabe cuánto llevas. Prueba otra vez dentro de un momento.": [
+"servidor/ciudad.py"
 ],
 "El servidor trabaja con el mundo de la versión más nueva que ha visto, y a cada juego le habla de lo que su versión conoce: un arma o un vehículo que no tiene le llegan como el más parecido de los suyos.": [
 "servidor/opciones.py"
@@ -24707,6 +24762,9 @@
 "En el ring no me dura nadie dos asaltos.": [
 "juego/respuestas_datos1.py"
 ],
+"En el servidor el mundo sigue, pero mientras dura la escena estás a salvo: nadie puede hacerte daño.": [
+"juego/menus_iglesia.py"
+],
 "En el taller, el torno no ha parado: {n} armas más, sin número de serie. Tienes {total}.": [
 "juego/imperio.py",
 "data/datos/vida.json"
@@ -24772,8 +24830,14 @@
 "En este grupo no hay nada ahora mismo. Prueba con otro grupo o con Todos los lugares.": [
 "juego/menus_juego.py"
 ],
+"En este servidor el partido es el mismo para todos, y mientras lo ves desde la grada estás a salvo.": [
+"juego/menus_estadio.py"
+],
 "En este servidor hay cosas que tu versión del juego no tiene. %s. Las oirás y las verás como lo más parecido de lo que tu juego conoce; hacen el daño que marca el servidor, el mismo para todos.": [
 "servidor/compat.py"
+],
+"En este servidor la apuesta la cobra, la apunta y la paga el servidor, con un máximo por apuesta.": [
+"juego/menus_estadio.py"
 ],
 "En este servidor la policía la lleva el servidor, y con ella no hay rendición con las manos arriba.": [
 "juego/calle.py"
@@ -24781,6 +24845,12 @@
 "En este servidor la policía la lleva el servidor: aquí no hay controles de carretera, pinchos, perros policía ni unidades especiales. La radio de la policía sí funciona.": [
 "juego/persecucion.py",
 "data/datos/vida.json"
+],
+"En este servidor la taquilla abre a la hora del partido: hasta que empieza, nadie sabe cómo acabará.": [
+"juego/menus_estadio.py"
+],
+"En este servidor la universidad abre a cualquier hora; las clases, en su horario. Tu progreso va con tu personaje.": [
+"juego/universidad.py"
 ],
 "En este servidor los canales de rol están apagados: no hay fichas.": [
 "servidor/nucleo.py"
@@ -24809,11 +24879,20 @@
 "En este servidor no hay tope de ganancias: el dinero lo lleva tu juego": [
 "juego/enlinea.py"
 ],
+"En este servidor no se apuesta al fútbol.": [
+"servidor/ciudad.py"
+],
 "En este servidor no se puede comprar un negocio a la fuerza.": [
 "servidor/nucleo.py"
 ],
 "En este servidor no se roba a otros jugadores.": [
 "servidor/nucleo.py"
+],
+"En este servidor se apuesta de 1 a %d euros por apuesta.": [
+"servidor/ciudad.py"
+],
+"En este servidor se apuesta hasta {euros} de una vez.": [
+"juego/estadio.py"
 ],
 "En estos datos no hay dianas.": [
 "juego/menus_juego.py"
@@ -25518,6 +25597,12 @@
 "En un servidor con policía común": [
 "editor/esquema_policia.py"
 ],
+"En un servidor en línea anterior a la 1.8.1 no hay trabajo en el museo.": [
+"juego/menus_museo.py"
+],
+"En un servidor en línea anterior a la 1.8.1, o en uno que no lleva la liga, no se apuesta.": [
+"juego/menus_estadio.py"
+],
 "En un servidor en línea el dinero del fondo no cuenta: el dinero lo lleva el servidor.": [
 "juego/pecios.py"
 ],
@@ -25606,9 +25691,6 @@
 "En un servidor en línea no hay negocios del crimen: el dinero lo arbitra el servidor.": [
 "juego/imperio.py"
 ],
-"En un servidor en línea no hay trabajo en el museo.": [
-"juego/menus_museo.py"
-],
 "En un servidor en línea no puedes quedarte con locales sin comprarlos: los negocios son de los jugadores y los barrios, de sus bandas. Juega sin conexión para tomarlos.": [
 "juego/locales.py"
 ],
@@ -25617,9 +25699,6 @@
 ],
 "En un servidor en línea no se alquilan parcelas: el dinero lo arbitra él.": [
 "juego/trabajos_mundo.py"
-],
-"En un servidor en línea no se apuesta.": [
-"juego/menus_estadio.py"
 ],
 "En un servidor en línea no se asalta a los proveedores.": [
 "juego/atracos.py"
@@ -25659,6 +25738,9 @@
 ],
 "En un servidor en línea y jugando con amigos no se trabaja en la mina, en el campo ni en el ferry: mientras trabajas el mundo se para, y eso no se puede hacer con más gente.": [
 "juego/trabajos_mundo.py"
+],
+"En un servidor la nómina la paga él, con sus cifras: allí el plus no cuenta, pero asciendes antes igual.": [
+"juego/universidad.py"
 ],
 "En un servidor que lleva la cuenta del dinero, lo que ganas por tu cuenta tiene un tope por hora. No cuentan contra él las misiones de la historia, lo que te da el servidor o te dan otros jugadores, ni los encargos repetibles que el servidor reconoce. Lo que pase del tope se retira, y el juego te dice cuánto.": [
 "juego/menus_enlinea.py"
@@ -26878,6 +26960,10 @@
 "Esa agua sale de nuestro mar. Tráela al cauce. Y que no te sigan hasta aquí.": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"Esa apuesta no se entiende.": [
+"servidor/ciudad.py",
+"servidor/ciudad.py"
+],
 "Esa cantidad no vale.": [
 "juego/menus_enlinea.py"
 ],
@@ -27397,7 +27483,8 @@
 "juego/loteria.py"
 ],
 "Ese partido ya ha empezado: no se admiten más apuestas.": [
-"juego/estadio.py"
+"juego/estadio.py",
+"servidor/ciudad.py"
 ],
 "Ese plan ya no está disponible.": [
 "juego/encuentros.py",
@@ -28483,6 +28570,9 @@
 ],
 "Estás en medio de las vías del tranvía o del tren: un toque metálico, del raíl, con grava debajo.": [
 "juego/catalogo_sonidos.py"
+],
+"Estás en mitad de una escena, dentro de un edificio: no puedes herir a nadie.": [
+"servidor/nucleo.py"
 ],
 "Estás en mitad de una misión. Esto, mejor cuando acabes.": [
 "juego/menus_adultos.py"
@@ -36314,6 +36404,9 @@
 "La cifra cambia con la fuerza del jugador y con cómo se lleve con la banda, y baila cada día.": [
 "editor/esquema.py"
 ],
+"La ciudad": [
+"servidor/opciones.py"
+],
 "La ciudad de hierro": [
 "data/datos/misiones_extra2.json"
 ],
@@ -37060,6 +37153,9 @@
 "La libreta tiene tres años de pagos: concejales, inspectores y un director de periódico.": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"La liga del Atlético Bravo con sus apuestas, y quedar a salvo en las escenas por partes.": [
+"servidor/opciones.py"
+],
 "La limpieza de la habitación": [
 "data/datos/estadio_universidad.json"
 ],
@@ -37095,6 +37191,9 @@
 ],
 "La llegada": [
 "editor/esquema_ocio.py"
+],
+"La lleva el servidor: te la paga al acabar el partido, aunque no estés.": [
+"juego/estadio.py"
 ],
 "La lluvia": [
 "data/datos/estadio_universidad.json"
@@ -38008,6 +38107,9 @@
 "La temporada del equipo de la ciudad: la clasificación, los partidos y tus apuestas. Las entradas se compran en el Estadio Municipal.": [
 "juego/ciudad_viva.py"
 ],
+"La temporada es la del servidor, la misma para todos": [
+"juego/menus_estadio.py"
+],
 "La tendera": [
 "data/mods/bahia_del_ocaso.json",
 "data/mods/bahia_del_ocaso.json"
@@ -38898,6 +39000,9 @@
 "Le das esquinazo": [
 "editor/esquema_defensa.py"
 ],
+"Le das la apuesta al de la ventanilla, que la apunta en el servidor...": [
+"juego/estadio.py"
+],
 "Le das la mano a la señora de al lado: «La paz». Te sonríe: «La paz, hij[o|a]».": [
 "juego/iglesias.py",
 "data/datos/iglesias.json"
@@ -39512,6 +39617,9 @@
 ],
 "Liga del Atlético Bravo": [
 "editor/esquema_estadio_universidad.py"
+],
+"Liga del Atlético Bravo y sus apuestas": [
+"servidor/opciones.py"
 ],
 "Ligas del Atlético Bravo": [
 "editor/esquema_estadio_universidad.py"
@@ -40834,6 +40942,9 @@
 ],
 "Lo más que se lleva tu gente entre todos, por ciento del botín": [
 "editor/esquema_golpes.py"
+],
+"Lo más que se puede apostar de una vez a un partido, en euros.": [
+"servidor/opciones.py"
 ],
 "Lo más que se puede ganar en una hora de reloj con trabajos, ventas, juego y botín de la calle, en euros. Lo que da el propio servidor no cuenta.": [
 "servidor/opciones.py"
@@ -48222,6 +48333,9 @@
 "No llevas viajeros: no hace falta anunciar nada.": [
 "juego/ferrocarril.py"
 ],
+"No llevas {euros} encima.": [
+"juego/estadio.py"
+],
 "No llevo nada encima, pero te deseo suerte.": [
 "juego/respuestas_datos1.py"
 ],
@@ -48856,6 +48970,7 @@
 "data/datos/vida.json"
 ],
 "No te llega: hacen falta %d euros y llevas %d.": [
+"servidor/ciudad.py",
 "servidor/nucleo.py"
 ],
 "No te llega: la cesta sube a {total} y tienes {dinero}. Quita algo, que te faltan {falta}.": [
@@ -73238,6 +73353,9 @@
 "Vienen por la calle hacia el jugador, paran cerca y se bajan. Vacío, lo que diga su tipo de enemigo, que puede ser ir a pie.": [
 "editor/esquema.py"
 ],
+"Vienes de una pelea: hasta que pase medio minuto, en esta escena no estás a salvo.": [
+"servidor/ciudad.py"
+],
 "Viento": [
 "juego/catalogo_sonidos.py"
 ],
@@ -74748,6 +74866,9 @@
 "Ya te lo he dicho antes, pero bueno. ": [
 "juego/respuestas.py"
 ],
+"Ya tienes %d apuestas sin resolver, lo más que admite este servidor. Espera a que se jueguen.": [
+"servidor/ciudad.py"
+],
 "Ya tienes carné: el número {n}.": [
 "juego/biblioteca.py"
 ],
@@ -74825,6 +74946,9 @@
 ],
 "Ya tienes {nombre}.": [
 "juego/menus_juego.py"
+],
+"Ya tienes {n} apuestas sin resolver, lo más que admite este servidor. Espera a que se jueguen.": [
+"juego/estadio.py"
 ],
 "Ya tienes {n} libros en préstamo, el máximo. Devuelve alguno.": [
 "juego/biblioteca.py"
@@ -77996,6 +78120,9 @@
 "en un servidor con canales de rol, hablar en personaje: lo oye solo quien está cerca de ti": [
 "juego/ayuda.py"
 ],
+"en un servidor en línea no hay golpe: su botín no se puede justificar y la investigación es solo de tu partida": [
+"juego/museos.py"
+],
 "en un servidor en línea no se apuesta: el dinero lo arbitra él": [
 "juego/estadio.py"
 ],
@@ -78166,6 +78293,9 @@
 ],
 "este punto": [
 "juego/pantallas.py"
+],
+"este servidor no lleva la liga del Atlético, y aquí no se apuesta": [
+"juego/estadio.py"
 ],
 "este sitio": [
 "juego/charla.py"

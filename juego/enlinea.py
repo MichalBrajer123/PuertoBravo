@@ -33,7 +33,9 @@ MAX_LINEA = 700 * 1024
 # según lo que sabe. Lo que sabe hacer el servidor viene de vuelta en «funciones».
 SABE = ("rol", "radio", "pasajeros", "mis_vehiculos", "topes", "encargos",
         # sabe esperar a un servidor que se reinicia y volver a entrar solo: el servidor le avisa con cifras, no con un texto
-        "reconexion")
+        "reconexion",
+        # 1.8.1: la liga del Atlético que lleva el servidor y sus apuestas, y quedar a salvo en las escenas por partes
+        "ciudad")
 CANALES_ROL = {"ic": (tr("en personaje"), "chat_personaje"), "ooc": (tr("fuera de personaje"), "chat_fuera"), "yo": (tr("acción"), "chat_accion")}
 ORDENES_ROL = {"yo": "yo", "me": "yo", "ep": "ic", "ic": "ic", "fp": "ooc", "ooc": "ooc"}
 MAX_FICHA = 200
@@ -173,7 +175,28 @@ def mundo_servidor():
     empleos = empleos_para_servidor(datos)
     if empleos:
         out["empleos"] = empleos
+    ciudad = ciudad_para_servidor(datos)
+    if ciudad:
+        out["ciudad"] = ciudad
     return out
+
+
+def ciudad_para_servidor(datos):
+    """Lo de la ciudad que lleva un servidor desde la 1.8.1: la liga del Atlético Bravo (sus categorías, los equipos con su
+    fuerza y las cifras del calendario y de los goles), para que la temporada sea la misma para todos y el servidor pueda
+    pagar las apuestas con sus propios resultados. No entra en la huella: un servidor anterior no lo mira, y uno nuevo,
+    si no viene, no lleva la liga."""
+    from . import estadio
+    try:
+        if not estadio.LIGAS:
+            return {}
+        claves = ("cada_dias", "hora", "primer_partido", "descanso_dias", "duracion_minutos", "goles_media", "ventaja_local", "fuerza_inicial",
+                  "fuerza_ascenso", "fuerza_descenso", "fuerza_apoyo", "apoyo_max", "apuesta_margen", "simulaciones")
+        ligas = [{"id": lg["id"], "nombre": lg["nombre"], "ascienden": lg["ascienden"], "descienden": lg["descienden"],
+                  "equipos": [{"nombre": e["nombre"], "fuerza": e["fuerza"]} for e in lg["equipos"]]} for lg in estadio.LIGAS]
+        return {"liga": {"nombre": estadio.nombre_propio(), "ajustes": {k: estadio.AJ(k) for k in claves}, "ligas": ligas}}
+    except (KeyError, TypeError, ValueError, AttributeError):
+        return {}
 
 
 def empleos_para_servidor(datos):
@@ -185,7 +208,9 @@ def empleos_para_servidor(datos):
     try:
         for c in datos.get("empleos_fijos") or []:
             lista = [[max(1, int(p.get("cupo", 3))), max(0, int(p.get("sueldo", 0)))] for p in c.get("puestos") or []]
-            if lista and isinstance(c.get("id"), str) and not c.get("sin_servidor"):      # los museos, solo sin conexión
+            # También los de «sin_servidor» (los museos): un juego solo los pide a un servidor que lleva la ciudad (1.8.1 o
+            # posterior); uno anterior nunca los pide.
+            if lista and isinstance(c.get("id"), str):
                 puestos[c["id"][:40]] = lista
         return {"periodo": AJ.entero("periodo_dias"), "prima": AJ.entero("prima_buena"), "puestos": puestos} if puestos else {}
     except (KeyError, TypeError, ValueError, AttributeError):
@@ -216,6 +241,14 @@ def encargos_para_servidor(datos):
         valores = [int(v.get("valor", 0) or 0) for v in datos.get("vehiculos") or [] if v.get("id") in modelos]
         if valores:
             out["encargo_coche"] = int(max(valores) * 1.5) + 350
+    except (KeyError, TypeError, ValueError, AttributeError):
+        pass
+    try:                                                         # los museos (1.8.1): vender lo encontrado y la prima de una exposición
+        from . import museos
+        compras = [int(h.get("compra", 0) or 0) for h in museos.HALLAZGOS]
+        if compras:
+            out["museo_venta"] = max(compras)
+        out["museo_expo"] = int(museos.AJ("expo_prima") * 2.5)    # la prima del director: la de serie y la mitad más por cada puesto
     except (KeyError, TypeError, ValueError, AttributeError):
         pass
     return {k: int(v) for k, v in out.items() if isinstance(v, (int, float)) and v > 0}
@@ -876,7 +909,18 @@ class EnLinea:
         emisora = self.sv_emisora()
         if emisora:
             e["ra"] = emisora
+        if self.sv_a_salvo() and any(getattr(x, "a_salvo", False) for x in self.app.pila):
+            e["ec"] = 1                                          # en mitad de una escena por partes, dentro de un edificio
         return e
+
+    def sv_ciudad(self):
+        """¿Lleva este servidor lo de la ciudad de la 1.8.1: la liga del Atlético con sus apuestas, la universidad, la
+        biblioteca con sus préstamos y el oficio de conservador de museo? Uno anterior, no: allí sigue todo como antes."""
+        return self.sv_sabe("ciudad")
+
+    def sv_a_salvo(self):
+        """¿Quedas a salvo en este servidor mientras estás en una escena por partes?"""
+        return self.sv_ciudad() and bool(self.sv["info"].get("escenas", True))
 
     def sv_emisora(self):
         """La emisora del juego que llevas puesta al volante, para que la oiga quien esté cerca. Solo sale su nombre corto,

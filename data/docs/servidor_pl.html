@@ -493,6 +493,18 @@ a { color: #9fd0ff; }
 <h3>Jeśli połączenie zerwie się zaraz po zakupie</h3>
 <p>Postać jest zapisywana na serwerze co trzy kwadranse minuty, a od wersji 1.7.1 także kilka sekund po zakupie: dwie, trzy sekundy po pierwszym, a jeśli gracz dalej wydaje, najwyżej co dwanaście. Jeśli mimo to komuś zerwie się połączenie, zanim jego gra zapisze, serwer zwraca na saldo to, co wydał od ostatniego zapisu: kupionych rzeczy nie ma w postaci, ale pieniądze też nie przepadły. W dzienniku pojawia się wiersz. Nie da się w ten sposób wytwarzać pieniędzy: to, co dano innemu graczowi, co pobrał serwer, i kupione domy nie wracają.</p>
 
+<h3>Miasto z wersji 1.8.1: liga Atlético Bravo, zakłady, muzeum i sceny</h3>
+<p>Od wersji 1.8.1 serwer prowadzi też to, co dzieje się w mieście i dotyczy pieniędzy:</p>
+<ul>
+<li>Ligę Atlético Bravo prowadzi serwer i jest taka sama dla wszystkich: klasy rozgrywkowe, drużyny i liczby pochodzą ze świata gry, a wyniki z ziarna, które zna tylko serwer. Każdy wynik ujawnia się, gdy mecz się zaczyna: nikt nie zna go wcześniej, nawet ze zmodyfikowaną grą. Na koniec sezonu serwer decyduje o awansie albo spadku. Liczy się doping wszystkich: każdy gracz, który ogląda mecz na stadionie, sprawia, że drużyna jest trochę silniejsza w następnym sezonie.</li>
+<li>Zakłady składa się u serwera, który sprawdza, że mecz się nie zaczął, że kwota nie przekracza <code>apuesta_max</code> (domyślnie 500 euro), że gracz ma ją przy sobie i że nie ma więcej niż <code>apuestas_a_la_vez</code> nierozstrzygniętych zakładów (domyślnie 5). Pobiera stawkę, zapisuje ją na koncie, a po meczu wypłaca wygraną według kursu, który sam podał. Ta wygrana nie zużywa limitu zarobków na godzinę. Kto nie jest połączony, gdy mecz się kończy, odbiera ją przy następnym wejściu.</li>
+<li><code>liga_futbol</code>: z <code>no</code> nie ma ligi serwera; wstęp na stadion jest darmowy i nie ma zakładów. Domyślnie tak.</li>
+<li>Praca kustosza w muzeum to kolejna stała umowa: serwer ją zapisuje, liczy zmiany i wypłaca pensję, jak przy innych. To, co sprzedaje się muzeum, i premia za wystawę to powtarzalne zlecenia z limitem; napiwki od grup liczą się do limitu zarobków na godzinę. Skoku na muzeum z pomocą od środka nie ma na żadnym serwerze.</li>
+<li>Uniwersytet i biblioteka nie ruszają innych pieniędzy niż te wydane (czesne i kary): idą z postacią każdego gracza, zapisaną na serwerze.</li>
+<li><code>escenas_a_salvo</code>: z <code>si</code>, jak domyślnie, kto jest w środku sceny rozgrywanej krok po kroku w budynku (zajęcia, egzamin, zmiana w muzeum, mecz, msza), nie może zostać zraniony ani obrabowany ani nikogo zranić: na serwerze świat się dla niego nie zatrzymuje, więc jest bezpieczny. Kto przychodzi prosto z bójki, nie schowa się w scenie: bezpieczny jest dopiero po pół minucie.</li>
+<li>Potrzebny jest świat z wersji 1.8.1 lub nowszej. Starsza gra działa tak samo, bez tego wszystkiego; a gra 1.8.1 na starszym serwerze działa jak dawniej: darmowy wstęp, bez zakładów, bez uniwersytetu i wypożyczeń i bez pracy w muzeum, i gra to mówi.</li>
+</ul>
+
 <h2 id="rol">19. Gra fabularna przez tekst, głos i radio w pojazdach</h2>
 <h3>Kanały fabularne</h3>
 <p>Przy opcji <code>rol</code> ustawionej na <code>si</code>, czyli domyślnie, gracze mają oprócz zwykłego czatu:</p>
@@ -1238,6 +1250,36 @@ a { color: #9fd0ff; }
 </ul>
 <h4>Obniżki w sklepach za prestiż: <code>trato_prestigio</code></h4>
 <p>Przy tak temu, kto ma dobrą opinię wśród sąsiadów, sklepy trochę obniżają ceny, a temu, kto ma bardzo złą, je podnoszą, jak przy grze bez połączenia na łagodnym poziomie. Odczuje to tylko ten, kto gra w wersji 1.7.1 lub nowszej. Przy nie wszyscy płacą tyle samo.</p>
+<ul>
+<li>Wartości: si albo no.</li>
+<li>Domyślnie: <code>si</code>.</li>
+<li>Działa bez ponownego uruchomienia serwera.</li>
+</ul>
+<h3>Miasto</h3>
+<p>Liga Atlético Bravo z zakładami oraz bezpieczeństwo w scenach rozgrywanych krok po kroku.</p>
+<h4>Liga Atlético Bravo i zakłady: <code>liga_futbol</code></h4>
+<p>Przy si sezon Atlético Bravo prowadzi serwer i jest taki sam dla wszystkich: te same mecze, te same wyniki i ta sama tabela. Wyników nie zna nikt, dopóki mecz się nie zacznie. Obstawiać można na stadionie i w zakładach bukmacherskich: serwer pobiera stawkę, zapisuje ją i po meczu wypłaca wygraną, nie zużywając limitu zarobków na godzinę. Potrzebna jest wersja gry 1.8.1 lub nowsza. Przy no wstęp na stadion jest darmowy i nie ma zakładów.</p>
+<ul>
+<li>Wartości: si albo no.</li>
+<li>Domyślnie: <code>si</code>.</li>
+<li>Działa bez ponownego uruchomienia serwera.</li>
+</ul>
+<h4>Maksymalny zakład piłkarski: <code>apuesta_max</code></h4>
+<p>Najwięcej, ile można postawić naraz na jeden mecz, w euro.</p>
+<ul>
+<li>Liczba całkowita od 1 do 1000000.</li>
+<li>Domyślnie: <code>500</code>.</li>
+<li>Działa bez ponownego uruchomienia serwera.</li>
+</ul>
+<h4>Zakłady piłkarskie naraz: <code>apuestas_a_la_vez</code></h4>
+<p>Ile nierozstrzygniętych zakładów może mieć gracz jednocześnie.</p>
+<ul>
+<li>Liczba całkowita od 1 do 50.</li>
+<li>Domyślnie: <code>5</code>.</li>
+<li>Działa bez ponownego uruchomienia serwera.</li>
+</ul>
+<h4>Bezpieczeństwo w scenach: <code>escenas_a_salvo</code></h4>
+<p>Przy si ten, kto jest w środku sceny rozgrywanej krok po kroku w budynku (zajęcia, egzamin, zmiana w muzeum, mecz z trybun, msza), nie może zostać zraniony ani obrabowany ani nikogo zranić, dopóki z niej nie wyjdzie. Kto przychodzi z bójki, nie ucieknie, wchodząc w scenę. Przy no można go zaatakować jak każdego. Zauważają to gracze z wersją 1.8.1 lub nowszą.</p>
 <ul>
 <li>Wartości: si albo no.</li>
 <li>Domyślnie: <code>si</code>.</li>
