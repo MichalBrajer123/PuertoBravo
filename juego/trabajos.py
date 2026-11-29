@@ -68,6 +68,9 @@ class Trabajos:
         if self.trabajo and self.trabajo.get("veh") is v:
             self.terminar_trabajo(tr("Fin del servicio."))
             return
+        if self.trabajo and self.trabajo.get("tipo") == "limpieza":    # la limpieza del agua (limpieza.py): la J la deja, también desde el barco
+            self.terminar_trabajo(self.limpieza_resumen(self.trabajo, tr("Dejas la limpieza.")))
+            return
         tipo = v.modelo.get("trabajo") if v else None
         if not tipo:
             self.decir(tr("Este vehículo no sirve para trabajar. Prueba con un taxi, una ambulancia, un autobús, un coche patrulla o un camión."), True)
@@ -415,6 +418,8 @@ class Trabajos:
                     self._carrera_punto()
             elif _agotado(t):
                 self.terminar_trabajo(tr("Se acabó el tiempo. Has perdido la carrera."))
+        elif tipo == "limpieza":
+            self.limpieza_paso(dt)                               # la basura del agua, pieza a pieza (limpieza.py)
 
 
 def _pl():

@@ -1584,6 +1584,8 @@ from . import esquema_vehiculos    # noqa: E402  (más para los vehículos, issu
 esquema_vehiculos.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_locales      # noqa: E402  (trabajar detrás del mostrador y los locales que tomas, issue 55)
 esquema_locales.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_limpieza     # noqa: E402  (el agua limpia, issue 67: números y frases, zonas de agua, basura de las rondas y la basura que se pesca)
+esquema_limpieza.aplicar(ESQUEMAS, SECCIONES)
 
 # Pestañas del formulario de lugar: así cada página tiene pocas letras de acceso y ninguna se repite.
 for _cp in ESQUEMAS["lugar"]["campos"]:

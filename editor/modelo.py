@@ -204,6 +204,9 @@ class Catalogo:
         if ref == "agua":
             from juego.extras import AGUAS
             return list(AGUAS)
+        if ref == "donde_basura":                                # dónde sale la basura de las rondas de limpieza (issue 67)
+            from .esquema_limpieza import DONDE
+            return list(DONDE)
         if ref == "sitio_noche":
             from .esquema_noches import SITIOS
             return list(SITIOS)

@@ -10,7 +10,7 @@ import os
 import numpy as np
 
 SR = 44100
-VERSION_CACHE = 31
+VERSION_CACHE = 32
 PI2 = 2 * np.pi
 
 
@@ -1450,7 +1450,79 @@ def _ocio():
     _poner(cq, _filtro(rq.standard_normal(len(tr3)), 700, 4000) * np.exp(-tr3 / 0.22) * np.minimum(1.0, tr3 / 0.03) * 0.3, 0.14)
     _poner(cq, _filtro(rq.standard_normal(int(SR * 0.04)), 300, 2500) * _decae(0.04, 0.01), 0.7, 0.35)
     S["cinturon_quitar"] = _norm(cq, 0.5)
+    _sonidos_limpieza(S)
     return S
+
+
+def _sonidos_limpieza(S):
+    """El agua limpia (issue 67, 1.8.1): la bolsa de basura, el contenedor, el aviso de una pieza que flota, sacarla del
+    agua, subir chatarra del fondo, alguien que tira basura y el agua que mejora. Cada uno con su propia semilla, para no
+    cambiar ningún otro, y sin parecerse a las señales de orientación (la baliza, el sonar, el cruce)."""
+    r = np.random.default_rng(6701)                              # la bolsa de basura: el plástico que cruje al meter algo y un golpe blando
+    bo = np.zeros(int(SR * 0.6))
+    t0 = 0.0
+    while t0 < 0.42:
+        _poner(bo, _filtro(r.standard_normal(int(SR * 0.012)), 2500, 9000) * _decae(0.012, 0.003, 0.0005), t0, r.uniform(0.3, 1.0))
+        t0 += r.uniform(0.006, 0.03)
+    _poner(bo, _filtro(r.standard_normal(int(SR * 0.4)), 1500, 6000) * np.sin(np.pi * _t(0.4) / 0.4) ** 2, 0.02, 0.15)
+    _poner(bo, _filtro(r.standard_normal(int(SR * 0.12)), 60, 400) * _decae(0.12, 0.03), 0.44, 0.8)
+    S["basura_bolsa"] = _norm(bo, 0.45)
+    r = np.random.default_rng(6702)                              # el contenedor: la tapa que se levanta, la basura que cae dentro y la tapa que se cierra
+    co = np.zeros(int(SR * 1.3))
+    _poner(co, _filtro(_barrido(180, 240, 0.25, "sierra"), 150, 1600) * np.sin(np.pi * _t(0.25) / 0.25), 0.0, 0.25)
+    for k in range(6):
+        tk = 0.3 + 0.07 * k + r.uniform(0, 0.03)
+        _poner(co, _filtro(r.standard_normal(int(SR * 0.1)), 80, 900) * _decae(0.1, 0.025), tk, r.uniform(0.4, 0.8))
+        if k % 2:
+            f = r.uniform(1800, 2600)
+            _poner(co, (_seno(f, 0.15) + 0.4 * _seno(f * 2.3, 0.15)) * _decae(0.15, 0.03), tk + 0.01, 0.25)
+    _poner(co, _filtro(r.standard_normal(int(SR * 0.25)), 40, 700) * _decae(0.25, 0.06) + 0.5 * _seno(110, 0.25) * _decae(0.25, 0.07), 0.95, 1.0)
+    S["basura_contenedor"] = _norm(co, 0.55)
+    r = np.random.default_rng(6703)                              # una pieza que flota: el toque hueco de un bidón de plástico que cabecea, con un chapoteo pequeño
+    fl = np.zeros(int(SR * 0.5))
+    for t0, f, g in ((0.0, 340.0, 1.0), (0.13, 285.0, 0.7)):
+        golpe = (_seno(f, 0.18) + 0.5 * _seno(f * 2.71, 0.18) + 0.25 * _seno(f * 4.1, 0.18)) * _decae(0.18, 0.045, 0.001)
+        _poner(fl, _filtro(golpe, hi=2500), t0, g)
+    agua = _filtro(r.standard_normal(int(SR * 0.22)), 400, 3000) * _decae(0.22, 0.06, 0.01)
+    _poner(fl, agua, 0.05, 0.35)
+    for t0 in (0.08, 0.2, 0.3):
+        f0 = r.uniform(700, 1200)
+        _poner(fl, _barrido(f0, f0 * 1.5, 0.03) * _decae(0.03, 0.01, 0.001), t0, 0.2)
+    S["basura_flota"] = _norm(_bordes(fl, 5), 0.5)
+    r = np.random.default_rng(6704)                              # sacar algo del agua: el chapoteo al tirar de ello y el agua que escurre a gotas
+    sa = np.zeros(int(SR * 1.0))
+    _poner(sa, _filtro(r.standard_normal(int(SR * 0.35)), 300, 4500) * _decae(0.35, 0.09, 0.02), 0.0, 1.0)
+    _poner(sa, _filtro(r.standard_normal(int(SR * 0.2)), 80, 500) * _decae(0.2, 0.05), 0.02, 0.6)
+    for k in range(9):
+        f0 = r.uniform(900, 1800)
+        _poner(sa, _barrido(f0, f0 * 1.7, 0.025) * _decae(0.025, 0.008, 0.001), 0.35 + k * r.uniform(0.04, 0.08), r.uniform(0.15, 0.35))
+    S["basura_sacar"] = _norm(sa, 0.5)
+    r = np.random.default_rng(6705)                              # subir chatarra del fondo: el metal que rasca la roca y un golpe sordo, apagados por el agua, con burbujas
+    ch = np.zeros(int(SR * 1.4))
+    tv = _t(0.8)
+    rasca = _filtro(_barrido(95, 70, 0.8, "sierra") + 0.6 * r.standard_normal(len(tv)), 200, 1800) * (0.6 + 0.4 * np.sin(PI2 * 9 * tv)) * np.sin(np.pi * tv / 0.8)
+    _poner(ch, rasca, 0.0, 0.6)
+    _poner(ch, _filtro(r.standard_normal(int(SR * 0.3)), 30, 300) * _decae(0.3, 0.08) + 0.6 * _seno(70, 0.3) * _decae(0.3, 0.09), 0.78, 1.0)
+    for _ in range(10):
+        db = r.uniform(0.02, 0.05)
+        f0 = r.uniform(400, 1000)
+        _poner(ch, _barrido(f0, f0 * 1.6, db) * _decae(db, db / 3, 0.002), r.uniform(0.85, 1.3), r.uniform(0.1, 0.25))
+    S["basura_chatarra"] = _norm(_filtro(ch, hi=2400), 0.55)
+    r = np.random.default_rng(6706)                              # alguien tira basura: un motor grave al ralentí y bolsas y bidones que caen al agua uno tras otro
+    ve = np.zeros(int(SR * 2.2))
+    tv = _t(2.2)
+    motor = _filtro(r.standard_normal(len(tv)), 40, 220) * (0.7 + 0.3 * np.sin(PI2 * 7 * tv)) + 0.4 * _filtro(_sierra(46, 2.2), hi=300)
+    ve += 0.35 * motor * np.minimum(1.0, tv / 0.2) * np.minimum(1.0, (2.2 - tv) / 0.3) / (np.max(np.abs(motor)) or 1.0)
+    for k, t0 in enumerate((0.35, 0.75, 1.05, 1.5)):
+        _poner(ve, _filtro(r.standard_normal(int(SR * 0.3)), 200, 3500) * _decae(0.3, 0.07, 0.008), t0, 0.9)
+        _poner(ve, _filtro(r.standard_normal(int(SR * 0.15)), 50, 350) * _decae(0.15, 0.04), t0, 0.7 if k % 2 else 0.4)
+    S["vertido"] = _norm(ve, 0.55)
+    r = np.random.default_rng(6707)                              # el agua mejora: un chapoteo limpio y tres notas de marimba que suben
+    al = np.zeros(int(SR * 0.9))
+    _poner(al, _filtro(r.standard_normal(int(SR * 0.15)), 800, 5000) * _decae(0.15, 0.04, 0.005), 0.0, 0.3)
+    for k, f in enumerate((659.3, 830.6, 987.8)):
+        _poner(al, _nota(f, 0.4, 0.12, (1, 0.3, 0.08)), 0.06 + 0.12 * k, 0.8)
+    S["agua_limpia"] = _norm(al, 0.45)
 
 
 def _sonidos_acustica(S):

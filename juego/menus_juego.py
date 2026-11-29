@@ -1053,6 +1053,14 @@ def opciones(app):
                   tr("Con sí, en las comisarías puedes ingresar en la policía y, ya de agente, empezar un turno: te dan un coche patrulla y la emisora te pasa avisos de robos, peleas, "
                   "conductores temerarios y persecuciones. Los resuelves dando el alto, reduciendo, deteniendo o multando, cobras por cada uno y asciendes. De servicio, la fuerza contra los sospechosos no es delito; "
                   "cualquier otro delito te cuesta un apercibimiento o la placa. Con no, que es lo de siempre, nada de esto aparece. Solo jugando en solitario.")),
+            si_no("limpieza_agua", tr("El agua limpia: la basura que pescas, la limpieza y el agua que mejora o empeora"),
+                  tr("Con sí, que es lo de serie, lo que sacas con la caña y no es un pez, como una bota vieja o un neumático, va a una bolsa de basura que se deja en un contenedor del puerto o de la lonja: "
+                  "la cooperativa paga un poco o, si no cobras, sube tu prestigio. En el puerto, en la lonja, en los muelles y en los puntos de pesca hay trabajo de limpieza, pagado o de voluntario. "
+                  "Cada zona de agua tiene lo limpia que está: cuanto más limpia, menos basura y más peces buenos; si nadie limpia, empeora un poco cada día. La radio lo cuenta. "
+                  "Con no, todo es como antes: la basura no vale nada y desaparece. En un servidor en línea la basura y la limpieza no se pagan: se hacen de voluntario.")),
+            si_no("contaminadores", tr("Gente que tira basura al agua"),
+                  tr("Con sí, que es lo de serie, a veces un barco o un camión tira basura cerca del agua donde estás: lo puedes denunciar a la policía, por una recompensa, o encargarte tú. "
+                  "Va con los sucesos callejeros y con el agua limpia: si quitas uno de los dos, no sale. Solo jugando en solitario: en un servidor en línea y con amigos no ocurre.")),
         ], tr("Cómo reacciona la gente, qué hace la policía cuando no te busca, cómo se pelea por los barrios y el oficio de policía.")),
         seccion(tr("Vida, reputación y consecuencias"), [
             lista_c("consecuencias", tr("Nivel de consecuencias"),
@@ -1613,6 +1621,8 @@ def movil(p):
                   Opcion(tr("Acrobacias, medallas y buceo"), lambda: menu_acrobacias(p),
                          ayuda=tr("Los saltos con rampa que llevas hechos y los que te faltan, con una pista de dónde están; tus medallas de las escuelas, tus marcas con el paracaídas, "
                                "las carreras aéreas y lo que has sacado de los pecios.")),
+                  ] + ([Opcion(lambda: p.limpieza_txt(), lambda: menu_agua(p),
+                               ayuda=tr("Cómo está el agua de cada zona, lo que has sacado de cada una y lo que llevas en la bolsa de basura."))] if p.cfg["limpieza_agua"] else []) + [
                   Opcion(tr("Estadísticas"), estadisticas, ayuda=tr("Las cifras de tu partida: misiones, dinero, tiempo jugado, lugares visitados, distancias y más."))]
         return lista
     def ops_y_llamada():
@@ -1816,6 +1826,21 @@ def menu_acrobacias(p):
         Opcion(lambda: tr("Carreras aéreas ganadas: {n} de {t}").format(n=sum(1 for c in aire if c["id"] in j.stats["carreras"]), t=len(aire)), ayuda=tr("Se corren desde los aeropuertos y los helipuertos.")),
         Opcion(lambda: p.pecios_txt() + (tr(". Tienes el equipo de buceo con propulsor") if j.equipo_buceo else tr(". El equipo de buceo con propulsor se compra en las tiendas náuticas")), hallazgos,
                ayuda=tr("Lo que has sacado de cada pecio del fondo del mar."))]))
+
+
+def menu_agua(p):
+    """El móvil: cómo está el agua de cada zona, lo que has sacado de ella y la bolsa de basura (issue 67)."""
+    from . import limpieza as L
+    app = p.app
+    d = p.limpieza_estado()
+    zonas = list(L.ZONAS) + [p.limpieza_zona_id(i) for i in d["zonas"] if ":" in i]
+    ops = [Opcion(tr("Bolsa de basura: ") + (", ".join(x.get("n", "") for x in d["bolsa"]) if d["bolsa"] else tr("vacía")),
+                  ayuda=tr("Lo que has sacado con la caña y no es un pez. Se deja en un contenedor del puerto o de la lonja: la cooperativa paga un poco o, si no cobras, sube tu prestigio."))]
+    for z in [z for z in zonas if z]:
+        kg = L._num(d["kilos"].get(z["id"]), 0.0)
+        ops.append(Opcion(tr("{zona}: {estado}. Has sacado {kilos}").format(zona=z["nombre"][:1].upper() + z["nombre"][1:], estado=L.estado_txt(p.limpieza_valor(z)), kilos=L.kilos_txt(kg)),
+                          ayuda=tr("Cuanto más limpia está, menos basura sacas pescando y más peces buenos pican. Si nadie limpia, empeora un poco cada día.")))
+    app.abrir(Menu(app, p.limpieza_txt(), ops))
 
 
 def _menu_lugar(p, l, ops, intro=None):

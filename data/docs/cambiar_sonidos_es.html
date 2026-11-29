@@ -19,7 +19,7 @@ li { margin-bottom: .3em; }
 <h2>1. Dónde está cada cosa</h2>
 <ul>
 <li><code>data\sonidos</code>: todos los efectos de sonido, repartidos en subcarpetas.</li>
-<li><code>data\sonidos\por_defecto</code>: los sonidos de serie, un archivo por sonido. Son 368 archivos. Si falta alguno o lo borras, el juego lo vuelve a crear.</li>
+<li><code>data\sonidos\por_defecto</code>: los sonidos de serie, un archivo por sonido. Son 375 archivos. Si falta alguno o lo borras, el juego lo vuelve a crear.</li>
 <li><code>data\radio</code>: la música de las emisoras, un archivo por emisora.</li>
 <li><code>data\radio\mi_musica</code>: tu propia emisora. Copia aquí las canciones que quieras.</li>
 <li><code>data\musica</code>: la música de ambiente, con una carpeta por situación y varias piezas en cada una.</li>
@@ -55,7 +55,7 @@ li { margin-bottom: .3em; }
 <p>Cada grabación viene a un volumen distinto. Para que eso no estropee el equilibrio del juego, al cargar un sonido que has cambiado el juego lo lleva al mismo nivel que tenía el original: mide el tramo más fuerte de tu archivo, lo compara con el del sonido original y lo sube o lo baja lo que haga falta, sin dejar que sature. Así unos pasos no pueden quedar más fuertes que un disparo, ni una baliza inaudible. Se puede desactivar en Opciones, Sonido y música, Igualar el volumen de los sonidos cambiados.</p>
 <p>Si aun así un sonido concreto te parece fuerte o flojo, ve a Opciones, Sonido y música, Ajustar el volumen de cada sonido. Están todos, por los mismos grupos que la lista del final de este documento: Intro lo hace sonar y las flechas izquierda y derecha lo bajan o lo suben, del 30 al 200 por ciento. Buscar un sonido lo encuentra por una palabra de su nombre, sin tener que saber en qué grupo está. El menú dice cuántos sonidos tienes cambiados, en total y en cada grupo, y deja devolver a su volumen de serie uno solo, un grupo entero o todos. El ajuste se guarda con tus opciones y va por el nombre del archivo, así que no se pierde al actualizar el juego.</p>
 <h3>Escuchar cualquier sonido dentro del juego</h3>
-<p>En el menú principal y en el de pausa, Aprender los sonidos tiene los 368 sonidos del juego: primero el grupo Los más importantes, después Buscar un sonido y después todos, por los mismos grupos que la lista del final de este documento y en el mismo orden. Entra en un grupo y pulsa Intro sobre un sonido: el juego dice cómo se llama y qué significa, y lo hace sonar a él solo, con el pack que tengas puesto. Con Buscar un sonido escribes una palabra, por ejemplo sirena, y salen todos los que la tienen en el nombre o en la explicación, con tildes o sin ellas. Sirve para comprobar cómo ha quedado una grabación tuya sin tener que provocar el sonido jugando.</p>
+<p>En el menú principal y en el de pausa, Aprender los sonidos tiene los 375 sonidos del juego: primero el grupo Los más importantes, después Buscar un sonido y después todos, por los mismos grupos que la lista del final de este documento y en el mismo orden. Entra en un grupo y pulsa Intro sobre un sonido: el juego dice cómo se llama y qué significa, y lo hace sonar a él solo, con el pack que tengas puesto. Con Buscar un sonido escribes una palabra, por ejemplo sirena, y salen todos los que la tienen en el nombre o en la explicación, con tildes o sin ellas. Sirve para comprobar cómo ha quedado una grabación tuya sin tener que provocar el sonido jugando.</p>
 
 <h2>3. Packs de sonidos</h2>
 <p>Un pack es una carpeta con archivos que se llaman igual que los sonidos del juego. Los packs van dentro de <code>data\sonidos</code>, cada uno en su subcarpeta, al lado de <code>por_defecto</code>, y se eligen dentro del juego en Opciones, Sonido y música, Pack de sonidos, con las flechas izquierda y derecha. El cambio se oye al momento y no toca tus archivos de <code>data\sonidos\por_defecto</code>: para volver atrás, elige «por defecto».</p>
@@ -64,7 +64,7 @@ li { margin-bottom: .3em; }
 <li>El volumen de cada sonido del pack se iguala al del original, como se explica arriba.</li>
 <li>Los packs que vienen con el juego traen exactamente los mismos archivos que <code>por_defecto</code>, con los mismos nombres: ni uno más ni uno menos. Sus grabaciones son de dominio público (licencia CC0) y salen de kenney.nl, opengameart.org, freesound.org y bigsoundbank.com.</li>
 <li>Los tonos de los canales de rol (<code>chat_personaje</code>, <code>chat_fuera</code> y <code>chat_accion</code>) y el de la espera al servidor (<code>espera_servidor</code>) son en todos los packs los de serie, a propósito: son un código de tonos y conviene que suenen siempre igual.</li>
-<li>De serie vienen instalados los packs «Alternativo», con 368 sonidos, «Envolvente», con 368 sonidos, «Realista», con 368 sonidos, «Retro», con 368 sonidos. Cada uno trae todos los sonidos del juego: sustituyen por grabaciones de dominio público todo lo que no es orientación, y conservan el original en los sonidos de orientación: balizas, tonos, semáforos, radar, localizadores y sonidos de los lugares. El archivo <code>CREDITOS.txt</code> de cada pack dice de dónde sale cada sonido y cuáles son originales.</li>
+<li>De serie vienen instalados los packs «Alternativo», con 375 sonidos, «Envolvente», con 375 sonidos, «Realista», con 375 sonidos, «Retro», con 375 sonidos. Cada uno trae todos los sonidos del juego: sustituyen por grabaciones de dominio público todo lo que no es orientación, y conservan el original en los sonidos de orientación: balizas, tonos, semáforos, radar, localizadores y sonidos de los lugares. El archivo <code>CREDITOS.txt</code> de cada pack dice de dónde sale cada sonido y cuáles son originales.</li>
 </ul>
 <h3>Hacer tu propio pack</h3>
 <ol>
@@ -140,14 +140,14 @@ li { margin-bottom: .3em; }
 <li>Armas, el disparo de cada una: 14 sonidos.</li>
 <li>Combate, puntería y heridas: 20 sonidos.</li>
 <li>Policía y emergencias: 16 sonidos.</li>
-<li>Gente de la calle y animales: 11 sonidos.</li>
+<li>Gente de la calle y animales: 12 sonidos.</li>
 <li>Casa, cocina y comida: 8 sonidos.</li>
 <li>Tiendas, dinero y objetos: 10 sonidos.</li>
 <li>Menús, móvil y avisos del juego: 17 sonidos.</li>
-<li>Misiones, trabajo, reputación y ánimo: 16 sonidos.</li>
+<li>Misiones, trabajo, reputación y ánimo: 17 sonidos.</li>
 <li>Territorios y bandas: 5 sonidos.</li>
 <li>Jugar en línea y rol: 7 sonidos.</li>
-<li>Pesca, casino y juegos: 34 sonidos.</li>
+<li>Pesca, casino y juegos: 39 sonidos.</li>
 <li>Ambientes y clima: 26 sonidos.</li>
 <li>Relaciones, solo con el contenido para adultos: 9 sonidos.</li>
 <li>Sustancias y trapicheo, solo con el contenido para adultos: 17 sonidos.</li>
@@ -401,8 +401,9 @@ li { margin-bottom: .3em; }
 <li><code>buscando</code>: Te están buscando. Te buscan pero no te ven: sigue así unos segundos y los despistarás. Más agudo, es el helicóptero el que no te ve. Dura 0,12 segundos.</li>
 </ul>
 <h3>Gente de la calle y animales</h3>
-<p>11 sonidos. Voces sin palabras, pasos de otros y el perro.</p>
+<p>12 sonidos. Voces sin palabras, pasos de otros y el perro.</p>
 <ul>
+<li><code>vertido</code>: Alguien tira basura. Un barco o un camión tira basura cerca del agua donde estás: el motor y las bolsas que caen. Suena desde donde ocurre. Dura 2,20 segundos.</li>
 <li><code>perro_olfatea</code>: El perro olfatea. Tu perro busca por el olfato el objeto más cercano. Dura 0,36 segundos.</li>
 <li><code>grito</code>: Grito. Un grito: el tuyo para espantar a la gente, o el de un enemigo que te ha visto y avisa a los suyos. Dura 0,75 segundos.</li>
 <li><code>grito_hombre</code>: Grito de un hombre asustado. Un hombre grita de susto y sale corriendo. Dura 0,63 segundos.</li>
@@ -463,7 +464,7 @@ li { margin-bottom: .3em; }
 <li><code>nivel</code>: Sube una habilidad. Has mejorado en conducción, puntería, resistencia o pesca. Dura 0,80 segundos.</li>
 </ul>
 <h3>Misiones, trabajo, reputación y ánimo</h3>
-<p>16 sonidos. Lo que suena al acabar una misión, en el trabajo honrado y cuando cambia cómo te ven o cómo estás.</p>
+<p>17 sonidos. Lo que suena al acabar una misión, en el trabajo honrado y cuando cambia cómo te ven o cómo estás.</p>
 <ul>
 <li><code>ascenso</code>: Ascenso. Subes de rango en un oficio y cobras más, o te ascienden de puesto en tu contrato fijo. Dura 1,40 segundos.</li>
 <li><code>fama</code>: Cambia tu fama. Cambia cómo te ven en la calle. Dura 0,68 segundos.</li>
@@ -472,6 +473,7 @@ li { margin-bottom: .3em; }
 <li><code>diploma</code>: Curso terminado. Has terminado un curso en una academia y sube una habilidad. Dura 1,38 segundos.</li>
 <li><code>despido</code>: Despido. Te han despedido de tu empleo fijo: un portazo y tres notas que bajan. Dura 1,20 segundos.</li>
 <li><code>donativo</code>: Donativo. Haces un donativo: monedas que caen. Dura 0,90 segundos.</li>
+<li><code>agua_limpia</code>: El agua mejora. La zona de agua que estás limpiando pasa a estar más limpia: un chapoteo claro y tres notas que suben. Dura 0,90 segundos.</li>
 <li><code>animo_baja</code>: Empeora tu ánimo. Tu ánimo baja de nivel: con el ánimo muy bajo apuntas peor y corres menos. Dura 0,57 segundos.</li>
 <li><code>factura</code>: Factura, impuesto o cuota. Te han cobrado las facturas, los impuestos o la cuota de un crédito: una impresora de tiques y una nota grave. Dura 0,95 segundos.</li>
 <li><code>inspeccion</code>: Inspección. Ha pasado una inspección por uno de tus negocios: golpes de nudillos en la puerta, papeles y un sello. Si ha encontrado algo, lo tienes en el móvil, en Vida, reputación y consecuencias. Dura 1,15 segundos.</li>
@@ -503,8 +505,10 @@ li { margin-bottom: .3em; }
 <li><code>chat_fuera</code>: Mensaje fuera de personaje. En un servidor, alguien habla como jugador y no como su personaje: dos toques secos de madera. Lo oye todo el servidor. Dura 0,30 segundos.</li>
 </ul>
 <h3>Pesca, casino y juegos</h3>
-<p>34 sonidos. La pesca y los juegos del casino, de la feria y del gimnasio.</p>
+<p>39 sonidos. La pesca y los juegos del casino, de la feria y del gimnasio.</p>
 <ul>
+<li><code>basura_bolsa</code>: Basura a la bolsa. Has sacado con la caña algo que no es un pez, como una bota vieja: va a tu bolsa de basura, que cruje. Dura 0,60 segundos.</li>
+<li><code>basura_flota</code>: Basura que flota. En una ronda de limpieza, la pieza más cercana suena desde donde está, más a menudo cuanto más cerca; la del fondo, más grave. Dura 0,50 segundos.</li>
 <li><code>billar_tronera</code>: Billar, bola dentro. La bola rueda y cae en la tronera. Dura 0,75 segundos.</li>
 <li><code>billar_tacada</code>: Billar, tacada. El taco golpea la blanca y la blanca choca con la bola. Dura 0,30 segundos.</li>
 <li><code>bolos_pleno</code>: Bolos, caen. Los bolos caen: cuantos más, más fuerte. Dura 0,90 segundos.</li>
@@ -516,6 +520,8 @@ li { margin-bottom: .3em; }
 <li><code>caza_huye</code>: Caza, el animal huye. El animal sale corriendo: te ha oído o has fallado. Dura 1,10 segundos.</li>
 <li><code>caza_pasos</code>: Caza, pasos de un animal. Un animal grande camina entre los matorrales, desde donde está. Dura 0,90 segundos.</li>
 <li><code>caza_reclamo</code>: Caza, reclamo. Usas el reclamo para atraer a los animales que acuden a él. Dura 0,70 segundos.</li>
+<li><code>basura_chatarra</code>: Chatarra del fondo. Buceando, subes una pieza pesada del fondo, como una moto hundida o un carro del súper: el metal que rasca y las burbujas. Dura 1,40 segundos.</li>
+<li><code>basura_contenedor</code>: Contenedor de la cooperativa. Echas tu bolsa de basura al contenedor del puerto o de la lonja: la tapa, lo que cae dentro y el golpe al cerrarla. Dura 1,30 segundos.</li>
 <li><code>dados</code>: Dados. Ruedan los dados. Dura 0,80 segundos.</li>
 <li><code>dardo</code>: Dardo. El dardo silba en el aire y se clava en la diana. Dura 0,32 segundos.</li>
 <li><code>diana_ok</code>: Diana acertada. Has acertado una diana de la galería de tiro. Dura 0,20 segundos.</li>
@@ -536,6 +542,7 @@ li { margin-bottom: .3em; }
 <li><code>punteria_tono</code>: Puntería por tono. En el billar, los dardos, los bolos, el golf y la caza: suena del lado hacia el que tienes que girar, más agudo cuanto más cerca. En el barrido de la fuerza, sube y baja. Dura 0,07 segundos.</li>
 <li><code>punteria_centro</code>: Puntería, bien apuntado. El toque doble: estás apuntando bien, o el barrido de la fuerza pasa por el punto justo. Pulsa Intro. Dura 0,14 segundos.</li>
 <li><code>ruleta</code>: Ruleta. Gira la ruleta del casino. Dura 2,40 segundos.</li>
+<li><code>basura_sacar</code>: Sacar basura del agua. Recoges una pieza de basura del agua: el chapoteo y el agua que escurre. Dura 1,00 segundos.</li>
 <li><code>silbato</code>: Silbato de salida. Empieza una carrera deportiva. Dura 0,60 segundos.</li>
 <li><code>tenis_bote</code>: Tenis, bote. La pelota bota en tu campo, por el lado por el que llega: golpea justo después. Dura 0,12 segundos.</li>
 <li><code>tenis_golpe</code>: Tenis, golpe de raqueta. Un golpe a la pelota: del rival, más flojo y de su lado; el tuyo, más fuerte. Dura 0,12 segundos.</li>

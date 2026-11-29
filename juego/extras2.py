@@ -70,6 +70,7 @@ LOGROS = [
      and all(c["id"] in p.j.stats["carreras"] for c in p.datos["carreras"] if c.get("tipo") == "aire")),
     ("pecios", tr("Buzo de los pecios"), tr("Saca todo lo que guardan los pecios del fondo del mar."),
      lambda p: bool(__import__("juego.pecios", fromlist=["x"]).PECIOS) and all(pe["id"] + ":" + c["id"] in p.j.pecios for pe in __import__("juego.pecios", fromlist=["x"]).PECIOS for c in pe["cosas"])),
+    ("agua_limpia", tr("[Guardián|Guardiana] del agua"), tr("Saca cien kilos de basura del mar, de los ríos y de los lagos."), lambda p: p.j.stats.get("basura_kilos", 0) >= 100),
 ]
 
 
@@ -173,6 +174,10 @@ class Extras2:
             ops.append(tr("San Lucero respira tranquila tras la caída de la banda de Los Lagartos."))
         if s.get("peces", 0) > 10:
             ops.append(tr("La lonja registra capturas récord esta semana."))
+        agua = self.limpieza_noticias()                          # el agua: quien limpia y lo que está sucio (limpieza.py)
+        if agua:
+            botas = tr("Los pescadores de Cala Brava denuncian que cada vez hay más botas viejas en el mar.")
+            ops = [o for o in ops if o != botas] + agua          # la queja de siempre la dice ya la zona, si está sucia
         return random.choice(ops)
 
     # --------------------------------------------------------- sucesos callejeros
