@@ -248,6 +248,10 @@ def html_teclas(nivel=3):
     if ceremonia:
         partes.append(f"<{h}>" + tr("En una ceremonia de la iglesia: la misa, la confesión, la boda y las demás") + f"</{h}>")
         partes.append(_lista(ceremonia))
+    escena = getattr(ayuda, "TECLAS_ESCENA", None)
+    if escena:
+        partes.append(f"<{h}>" + tr("En un partido del estadio, una clase o un examen de la universidad y un audiolibro de la biblioteca") + f"</{h}>")
+        partes.append(_lista(escena))
     extra = getattr(ayuda, "TECLAS_ADULTOS", None)
     if extra:
         partes.append(f"<{h}>" + tr("Con el contenido para adultos activado") + f"</{h}>")

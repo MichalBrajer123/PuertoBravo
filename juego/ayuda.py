@@ -215,6 +215,15 @@ TECLAS_CEREMONIA = [
     ("F1", tr("estas teclas")),
     (tr("Escape"), tr("salir antes de que acabe. En un momento de elegir, Escape es no hacer nada y la ceremonia sigue")),
 ]
+# Las teclas de las escenas por partes del estadio, la universidad y la biblioteca (1.8.1): un partido, una clase, un examen,
+# la graduación, la fiesta de la facultad o un capítulo de un audiolibro (ciudad_viva.py).
+TECLAS_ESCENA = [
+    (tr("Intro"), tr("pasar al momento siguiente sin esperar, o a la parte siguiente del libro")),
+    ("N", tr("repetir lo último que se ha dicho")),
+    (tr("Tabulador"), tr("en qué momento estás y cuántos quedan")),
+    ("F1", tr("estas teclas")),
+    (tr("Escape"), tr("salir antes de que acabe. En un momento de elegir, Escape es no hacer nada y todo sigue")),
+]
 # Cómo se llama cada juego en la ayuda y en la lista de teclas.
 TITULOS_OCIO = {"comunes": tr("En todos los juegos del tiempo libre"), "billar": tr("Billar"), "dardos": tr("Dardos"), "bolos": tr("Bolos"), "golf": tr("Golf"),
                 "tenis": tr("Tenis"), "pulsos": tr("Pulsos"), "caballos": tr("Carreras de caballos"), "caza": tr("Caza"), "pruebas": tr("Carreras deportivas")}

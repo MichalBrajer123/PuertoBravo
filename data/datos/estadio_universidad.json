@@ -1,0 +1,1344 @@
+{
+  "nota": "El estadio, la universidad y la biblioteca (1.8.1): el Atlético Bravo y su liga, las carreras de la Universidad de San Lucero y los libros de la Biblioteca Municipal. Los lugares ya están en los mapas. Los mods suman o sustituyen por id. Los textos de los libros son originales, escritos para el juego.",
+  "vida_estadio": [
+    {
+      "id": "general",
+      "cada_dias": 3,
+      "hora": 18,
+      "primer_partido": 1,
+      "descanso_dias": 6,
+      "duracion_minutos": 110,
+      "goles_media": 1.3,
+      "ventaja_local": 15,
+      "fuerza_inicial": 58,
+      "fuerza_ascenso": 7,
+      "fuerza_descenso": 5,
+      "fuerza_apoyo": 0.4,
+      "apoyo_max": 6,
+      "entrada": 12,
+      "abre_antes": 90,
+      "tarde": 30,
+      "partido_horas": 2,
+      "seg_corto": 4,
+      "seg_medio": 6,
+      "seg_largo": 8,
+      "ocasiones_min": 3,
+      "ocasiones_max": 6,
+      "tarjetas_max": 3,
+      "relleno": 3,
+      "animo_gana": 8,
+      "animo_empata": 2,
+      "animo_pierde": 3,
+      "animo_ascenso": 15,
+      "afinidad_partido": 6,
+      "amistad_partido": 8,
+      "viene_pct": 80,
+      "bocadillo_precio": 6,
+      "bocadillo_hambre": 35,
+      "bocadillo_sed": 35,
+      "oir_estadio": 260,
+      "apuesta_margen": 12,
+      "simulaciones": 300,
+      "nombre_equipo": [
+        "Atlético Bravo"
+      ],
+      "lugares": [
+        "estadio"
+      ],
+      "apuestas": [
+        "5",
+        "20",
+        "50",
+        "100",
+        "500"
+      ],
+      "jugadores": [
+        "Toni Bermejo",
+        "el Chino Ruiz",
+        "Rafa Lozano",
+        "Iker Salmerón",
+        "el veterano Paco Arenas",
+        "Dani Quintero",
+        "Moha Benali",
+        "Sergio Ferrer"
+      ],
+      "arbitros": [
+        "Gómez Requena",
+        "Martín Alcaide",
+        "Ortega Villar",
+        "Sanz Peñalver"
+      ],
+      "frases_megafonia": [
+        "Por la megafonía: «Bienvenidos al Estadio Municipal. Hoy, {local} contra {visitante}. Les deseamos un buen partido».",
+        "La megafonía lee las alineaciones. Cada nombre del Atlético Bravo se lleva un aplauso; cada uno del {rival}, unos pitos de broma."
+      ],
+      "frases_salida": [
+        "Los equipos saltan al campo. La grada se pone en pie y empieza el cántico: «¡Atlético, Atlético!».",
+        "Salen los jugadores por el túnel. Las bufandas al aire y el bombo de la peña marcando el paso."
+      ],
+      "frases_inicio": [
+        "El árbitro, {arbitro}, mira su reloj y pita. Empieza el partido.",
+        "Pitido inicial de {arbitro}. Rueda el balón en el Municipal."
+      ],
+      "frases_gol_propio": [
+        "Minuto {minuto}. {jugador} se queda solo delante del portero... ¡y gol! ¡Gol del Atlético Bravo! El estadio se viene abajo.",
+        "Minuto {minuto}. Centro desde la derecha, {jugador} remata de cabeza... ¡dentro! ¡Goool del Atlético!",
+        "Minuto {minuto}. {jugador} prueba desde lejos, el balón bota delante del portero y se cuela. ¡Gol! La grada no se lo cree."
+      ],
+      "frases_gol_rival": [
+        "Minuto {minuto}. Contra del {rival}, nadie llega a tiempo y el balón entra pegado al palo. Gol del {rival}. El Municipal se queda callado.",
+        "Minuto {minuto}. Córner a favor del {rival}, un rebote en el área... y gol. Silencio en la grada, salvo un puñado de visitantes que saltan al fondo."
+      ],
+      "frases_ocasion_propia": [
+        "Minuto {minuto}. {jugador} dispara cruzado... ¡uy! Se va rozando el palo.",
+        "Minuto {minuto}. Remate de {jugador} que saca el portero con una mano. ¡Qué paradón!",
+        "Minuto {minuto}. ¡Al larguero! El disparo de {jugador} hace temblar la portería."
+      ],
+      "frases_ocasion_rival": [
+        "Minuto {minuto}. El {rival} llega con peligro, pero el disparo se marcha alto. Suspiro en la grada.",
+        "Minuto {minuto}. Mano a mano del {rival}... ¡y para nuestro portero! La grada lo corea."
+      ],
+      "frases_tarjeta": [
+        "Minuto {minuto}. Entrada dura en el centro del campo. Silbato y tarjeta amarilla. La grada pita al árbitro.",
+        "Minuto {minuto}. {arbitro} saca la amarilla tras una protesta. Desde la grada le dicen de todo, con cariño."
+      ],
+      "frases_relleno": [
+        "El balón no sale del centro del campo. Un vendedor sube por las gradas: «¡Pipas, agua, cervezas!».",
+        "El Atlético mueve el balón con paciencia. Detrás de ti, un señor da instrucciones al entrenador como si le oyera.",
+        "La peña del fondo canta sin parar, con el bombo y una trompeta desafinada.",
+        "Saque de banda, saque de banda y otra vez saque de banda. Alguien bosteza a tu lado."
+      ],
+      "frases_descanso": [
+        "El árbitro pita el descanso. {marcador}. La gente baja a por bocadillos y se forma cola en el bar."
+      ],
+      "frases_segunda": [
+        "Vuelven los equipos. Empieza la segunda parte."
+      ],
+      "frases_final_gana": [
+        "¡Final del partido! {marcador}. El Atlético gana y la grada canta hasta que se van los jugadores.",
+        "Pitido final. {marcador}. Victoria del Atlético Bravo: los jugadores se acercan a aplaudir a la grada."
+      ],
+      "frases_final_empata": [
+        "Final del partido. {marcador}. Un empate que deja a la grada con ganas de más."
+      ],
+      "frases_final_pierde": [
+        "Final del partido. {marcador}. El Atlético pierde y la gente sale en silencio, pensando ya en el próximo.",
+        "Pitido final. {marcador}. Pitos al árbitro, un aplauso a los jugadores por el esfuerzo y a casa."
+      ],
+      "frases_clasificacion": [
+        "Con este resultado, el Atlético Bravo va {puesto} de {total}, con {puntos} puntos."
+      ],
+      "frases_bocadillo": [
+        "Te comes un bocadillo de tortilla y te bebes un refresco de pie, en la cola del bar, comentando el partido con desconocidos."
+      ],
+      "frases_cantar": [
+        "Cantas con la grada a pleno pulmón. Te quedas sin voz, pero lo vale."
+      ],
+      "frases_radio_inicio": [
+        "Pones la radio de la casa de apuestas. El narrador de El Faro: «Buenas tardes desde el campo del {local}, donde hoy juega el Atlético Bravo».",
+        "La radio del mostrador, a todo volumen: «Arranca el partido entre el {local} y el {visitante}. Les cuenta El Faro»."
+      ],
+      "frases_publico_calle": [
+        "Desde el Estadio Municipal llega el ruido del público: hoy juega en casa el Atlético Bravo."
+      ],
+      "frases_comp_gol": [
+        "{n} te abraza tan fuerte que casi te tira por la grada.",
+        "{n} salta y grita a tu lado: «¡Te lo dije!».",
+        "{n} se queda sin voz celebrándolo contigo."
+      ],
+      "frases_comp_rival": [
+        "{n} resopla: «Esto lo remontamos, ya verás».",
+        "{n} se tapa la cara con la bufanda."
+      ],
+      "frases_comp_descanso": [
+        "{n} te comenta el partido como si fuera el entrenador. Os reís con ganas.",
+        "En el descanso, {n} te cuenta la vez que vio al Atlético ganar al líder."
+      ],
+      "frases_comp_final": [
+        "{n}, de camino a la salida: «La próxima, otra vez juntos».",
+        "{n} te da las gracias por la entrada. Ha sido una buena tarde."
+      ],
+      "frases_comp_viene": [
+        "{n} se apunta: «¡Voy para allá!». Llega a la puerta del estadio en un rato."
+      ],
+      "frases_comp_no": [
+        "{n} no puede venir hoy. Otra vez será."
+      ],
+      "frases_radio_gana": [
+        "El Atlético Bravo gana {goles} al {rival} y es {puesto} en {liga}.",
+        "Victoria del Atlético Bravo ante el {rival}, {goles}. La afición ya se ve en la categoría de arriba."
+      ],
+      "frases_radio_empata": [
+        "El Atlético Bravo empata {goles} con el {rival}. Sigue {puesto} en {liga}, soñando con el ascenso."
+      ],
+      "frases_radio_pierde": [
+        "El Atlético Bravo pierde {goles} contra el {rival} y cae al puesto {puesto} de {liga}. Paciencia en la grada.",
+        "Derrota del Atlético Bravo, {goles} ante el {rival}. En el bar de Encarna ya se pide la cabeza del entrenador."
+      ],
+      "frases_radio_ascenso": [
+        "Puesto de ascenso: el Atlético Bravo está entre los de arriba. ¿Será este el año?",
+        "En Puerto Bravo nadie habla de otra cosa: el Atlético va en puesto de ascenso."
+      ],
+      "frases_radio_proximo": [
+        "El próximo partido del Atlético Bravo, el {dia} a las {hora}, contra el {rival}."
+      ],
+      "frases_ascenso": [
+        "¡El Atlético Bravo sube de categoría! Acaba {puesto} y jugará en {liga} la temporada que viene. La ciudad entera sale a la calle a celebrarlo."
+      ],
+      "frases_descenso": [
+        "Mala noticia: el Atlético Bravo acaba {puesto} y baja a {liga}. La afición promete volver a subir."
+      ],
+      "frases_sigue": [
+        "Se acaba la temporada: el Atlético Bravo termina {puesto} en {liga}. El año que viene, otra vez a por el ascenso."
+      ],
+      "frases_nueva_temporada": [
+        "Empieza la temporada {n} del Atlético Bravo en {liga}: el primer partido, el {dia}."
+      ],
+      "frases_apuesta_gana": [
+        "Tu apuesta al partido del Atlético Bravo contra el {rival} ha salido: cobras {euros} euros."
+      ],
+      "frases_apuesta_pierde": [
+        "Tu apuesta al partido del Atlético Bravo contra el {rival} no ha salido: {goles}."
+      ],
+      "frases_aficion": [
+        "Un señor de la peña, con la bufanda al cuello aunque haga calor: «Este año subimos. Lo digo todos los años, pero este, sí».",
+        "Una aficionada te enseña el carné de socia número 12: «Mi padre ya venía al viejo campo de tierra. Esto se lleva en la sangre».",
+        "Dos chavales discuten si el Chino Ruiz es el mejor delantero de la historia del club o solo de esta temporada.",
+        "El de la taquilla, sin levantar la vista: «Si el Atlético sube, invito a churros a todo el barrio». Lleva veinte años diciéndolo."
+      ]
+    }
+  ],
+  "ligas": [
+    {
+      "id": "preferente",
+      "nombre": "Regional Preferente",
+      "nivel": 1,
+      "ascienden": 2,
+      "descienden": 0,
+      "precio": 10,
+      "equipos": [
+        {
+          "nombre": "CD Cala Brava",
+          "fuerza": 52
+        },
+        {
+          "nombre": "Monteferro CF",
+          "fuerza": 61
+        },
+        {
+          "nombre": "UD San Lucero",
+          "fuerza": 64
+        },
+        {
+          "nombre": "Fuentefría Atlético",
+          "fuerza": 49
+        },
+        {
+          "nombre": "Villaseca CF",
+          "fuerza": 55
+        },
+        {
+          "nombre": "Racing de la Lonja",
+          "fuerza": 58
+        },
+        {
+          "nombre": "CD Almadraba",
+          "fuerza": 50
+        },
+        {
+          "nombre": "Sporting Poniente",
+          "fuerza": 56
+        },
+        {
+          "nombre": "Club Deportivo La Colina",
+          "fuerza": 47
+        }
+      ]
+    },
+    {
+      "id": "tercera",
+      "nombre": "Tercera Federación",
+      "nivel": 2,
+      "ascienden": 2,
+      "descienden": 3,
+      "precio": 15,
+      "equipos": [
+        {
+          "nombre": "Real Club Marítimo",
+          "fuerza": 70
+        },
+        {
+          "nombre": "UD Salinas",
+          "fuerza": 63
+        },
+        {
+          "nombre": "CF Las Dunas",
+          "fuerza": 60
+        },
+        {
+          "nombre": "Atlético Faro Norte",
+          "fuerza": 66
+        },
+        {
+          "nombre": "CD Robledal",
+          "fuerza": 58
+        },
+        {
+          "nombre": "SD Altamar",
+          "fuerza": 68
+        },
+        {
+          "nombre": "Club Atlético Barrancas",
+          "fuerza": 62
+        },
+        {
+          "nombre": "CF Puerto Viejo",
+          "fuerza": 65
+        },
+        {
+          "nombre": "Deportivo Mareas",
+          "fuerza": 57
+        }
+      ]
+    },
+    {
+      "id": "segunda_federacion",
+      "nombre": "Segunda Federación",
+      "nivel": 3,
+      "ascienden": 2,
+      "descienden": 3,
+      "precio": 20,
+      "equipos": [
+        {
+          "nombre": "CD Arenales",
+          "fuerza": 72
+        },
+        {
+          "nombre": "Unión Bahía Azul",
+          "fuerza": 76
+        },
+        {
+          "nombre": "Real Peñascal",
+          "fuerza": 70
+        },
+        {
+          "nombre": "CF Olivares",
+          "fuerza": 68
+        },
+        {
+          "nombre": "SD Cabo Viento",
+          "fuerza": 74
+        },
+        {
+          "nombre": "Atlético Ribera",
+          "fuerza": 71
+        },
+        {
+          "nombre": "UD Montesol",
+          "fuerza": 69
+        },
+        {
+          "nombre": "CD Torre Blanca",
+          "fuerza": 77
+        },
+        {
+          "nombre": "Club Náutico Deportivo",
+          "fuerza": 67
+        }
+      ]
+    },
+    {
+      "id": "primera_federacion",
+      "nombre": "Primera Federación",
+      "nivel": 4,
+      "ascienden": 0,
+      "descienden": 3,
+      "precio": 30,
+      "equipos": [
+        {
+          "nombre": "Real Sociedad Costera",
+          "fuerza": 82
+        },
+        {
+          "nombre": "CF Ciudad del Valle",
+          "fuerza": 79
+        },
+        {
+          "nombre": "UD Alcantarilla",
+          "fuerza": 76
+        },
+        {
+          "nombre": "Deportivo Galerna",
+          "fuerza": 84
+        },
+        {
+          "nombre": "CD Brisamar",
+          "fuerza": 78
+        },
+        {
+          "nombre": "Atlético Lagunas",
+          "fuerza": 75
+        },
+        {
+          "nombre": "SD Rocafuerte",
+          "fuerza": 80
+        },
+        {
+          "nombre": "Racing Peñamar",
+          "fuerza": 77
+        },
+        {
+          "nombre": "CF Navegantes",
+          "fuerza": 81
+        }
+      ]
+    }
+  ],
+  "vida_universidad": [
+    {
+      "id": "general",
+      "abre": 8,
+      "cierra": 21,
+      "clase_desde": 9,
+      "clase_hasta": 19,
+      "clase_horas": 2,
+      "seg_corto": 4,
+      "seg_medio": 7,
+      "seg_largo": 9,
+      "prep_apuntes": 2,
+      "prep_preguntar": 3,
+      "prep_charlar": 1,
+      "prep_dormir": 0,
+      "prep_estudio": 2,
+      "prep_nota": 0.5,
+      "prep_max_nota": 3,
+      "nota_aprobado": 5,
+      "preguntas_examen": 3,
+      "recuperar_dias": 2,
+      "examen_horas": 1.5,
+      "beca_media": 7,
+      "beca_prestigio": 60,
+      "beca_renta": 3000,
+      "fiesta_dia": 4,
+      "fiesta_hora": 21,
+      "fiesta_horas": 3,
+      "fiesta_animo": 8,
+      "fiesta_sueno": 20,
+      "clase_sueno": 6,
+      "amistad_charla": 9,
+      "amistad_fiesta": 6,
+      "amistad_numero": 30,
+      "titulo_prestigio": 8,
+      "titulo_animo": 15,
+      "graduacion_horas": 2,
+      "plus_nomina": 15,
+      "atajo_ascenso": 1,
+      "abogado_descuento": 40,
+      "lugares": [
+        "sl_universidad"
+      ],
+      "frases_entrar": [
+        "Cruzas el patio de la Universidad de San Lucero entre estudiantes con carpetas, bicicletas y prisas. En el tablón, horarios, pisos compartidos y una fiesta el viernes."
+      ],
+      "frases_cerrada": [
+        "La universidad está cerrada a estas horas. Abre a las {abre}."
+      ],
+      "frases_clase_entra": [
+        "Suena el timbre. Entras en el aula y te sientas. {profesor} deja sus papeles en la mesa: «Seguimos con {asignatura}».",
+        "El aula se va llenando. {profesor} llega puntual, borra la pizarra y empieza sin preámbulos: hoy, {asignatura}."
+      ],
+      "frases_clase_fin": [
+        "Suena el timbre. {profesor}: «Para el próximo día, repasad lo de hoy». Recogéis entre ruido de sillas."
+      ],
+      "frases_apuntes": [
+        "Tomas apuntes sin parar. Se te cansa la mano, pero lo tienes todo."
+      ],
+      "frases_preguntar": [
+        "Levantas la mano y preguntas. {profesor} sonríe: «Buena pregunta» y lo explica otra vez, más despacio.",
+        "Preguntas lo que no has entendido. {profesor} lo explica con un ejemplo y medio aula respira aliviada."
+      ],
+      "frases_charlar": [
+        "Cuchicheas con {companero}, que se sienta a tu lado. Os reís bajito de un chiste del profesor.",
+        "{companero} te pasa una nota: «¿Vienes luego a la cafetería?». Os entendéis con la mirada."
+      ],
+      "frases_numero": [
+        "Al salir, {companero} te da su número: «Para pasarnos apuntes... y lo que surja». Ya está entre tus conocidos."
+      ],
+      "frases_dormir": [
+        "Los ojos se te cierran. Das una cabezada y te despierta el ruido de una carpeta al caer. No te has enterado de nada."
+      ],
+      "frases_examen_entra": [
+        "Examen de {asignatura}. {profesor} reparte los folios boca abajo: «Podéis empezar». Solo se oyen los bolígrafos."
+      ],
+      "frases_examen_fin": [
+        "Entregas el examen. {profesor} lo corrige allí mismo, con el bolígrafo rojo, mientras esperas."
+      ],
+      "frases_aprobado": [
+        "Nota: {nota}. ¡Aprobado! {asignatura} es historia.",
+        "Un {nota}. Aprobado. {profesor} te devuelve el folio con un gesto de aprobación."
+      ],
+      "frases_suspenso": [
+        "Nota: {nota}. Suspenso. {profesor}: «Estudia un poco más y vuelve a presentarte dentro de {dias} días»."
+      ],
+      "frases_beca_si": [
+        "En secretaría revisan tus papeles y te conceden la beca: la matrícula te sale gratis mientras no suspendas."
+      ],
+      "frases_beca_no": [
+        "En secretaría niegan con la cabeza: la beca es para notas de {media} o más, o para quien tiene mucho prestigio y poco dinero."
+      ],
+      "frases_beca_pierdes": [
+        "Con el suspenso pierdes la beca. Podrás volver a pedirla."
+      ],
+      "frases_fiesta": [
+        "La fiesta de la facultad, en el patio: música alta, vasos de plástico y gente de todas las carreras.",
+        "Alguien sube el volumen y medio patio se pone a bailar. Otros discuten de política sentados en el césped.",
+        "De madrugada, la música para y alguien saca una guitarra. Se canta mal y con ganas."
+      ],
+      "frases_fiesta_bailar": [
+        "Bailas hasta que te duelen los pies."
+      ],
+      "frases_fiesta_charlar": [
+        "Te pasas la noche charlando con tus compañeros de clase. Os conocéis un poco más."
+      ],
+      "frases_graduacion": [
+        "El paraninfo está lleno de familias. Sonando la música, los graduados entráis con la toga y el birrete.",
+        "El decano lee los nombres uno a uno. Cuando dice el tuyo, subes al estrado y te ponen la beca de tu facultad.",
+        "Lanzáis los birretes al aire. Fuera, fotos, abrazos y alguna lágrima."
+      ],
+      "frases_titulo": [
+        "¡Te has graduado! {nombre}. {abre}"
+      ],
+      "frases_estudio": [
+        "Estudias {asignatura} en una mesa de la sala, con tus apuntes y un par de libros de consulta. Se te pasan las horas sin darte cuenta."
+      ],
+      "nombres_companeros": [
+        "Lucía",
+        "Marcos",
+        "Irene",
+        "Hugo",
+        "Nerea",
+        "Álvaro",
+        "Carla",
+        "Samuel",
+        "Paula",
+        "Iván"
+      ]
+    }
+  ],
+  "carreras_universidad": [
+    {
+      "id": "grado_empresa",
+      "nombre": "Grado en Administración y Dirección de Empresas",
+      "facultad": "Facultad de Ciencias Económicas",
+      "desc": "Contabilidad, finanzas, marketing y dirección de personas, para llevar un negocio o dirigir uno ajeno.",
+      "abre": "Cuenta como los títulos de administración y de dirección de las academias: llegas a los puestos de mando del comercio y la hostelería, y tus negocios suben al nivel más alto.",
+      "precio": 300,
+      "clases": 3,
+      "prestigio": 20,
+      "equivale": [
+        "administracion",
+        "direccion"
+      ],
+      "empleos": [
+        "comercio",
+        "hosteleria"
+      ],
+      "jornada_nombre": "Jornada de analista en una gestoría",
+      "jornada_paga": 180,
+      "asignaturas": [
+        "Contabilidad",
+        "Marketing",
+        "Finanzas",
+        "Dirección de personas"
+      ],
+      "profesores": [
+        "la profesora Ibáñez",
+        "el profesor Salvatierra",
+        "la profesora Quesada"
+      ],
+      "lecciones": [
+        "{profesor} dibuja en la pizarra dos columnas, el debe y el haber: «Todo lo que entra tiene que salir por algún sitio. Si no cuadra, alguien se ha equivocado o alguien miente».",
+        "{profesor} pone el ejemplo de una pescadería del puerto: «Si vendéis más barato que nadie y perdéis dinero en cada kilo, no tenéis un negocio: tenéis una afición cara».",
+        "{profesor} explica el flujo de caja: «Se puede tener beneficio en el papel y quebrar por no tener con qué pagar las nóminas del viernes».",
+        "{profesor} habla de los equipos: «Un buen jefe no es el que más manda, sino el que consigue que la gente quiera volver el lunes»."
+      ],
+      "preguntas": [
+        {
+          "pregunta": "¿Qué refleja el balance de una empresa?",
+          "opciones": [
+            "Lo que tiene y lo que debe en un momento dado",
+            "Las ventas del último mes",
+            "El sueldo del director"
+          ],
+          "correcta": 0
+        },
+        {
+          "pregunta": "¿Qué es el margen de un producto?",
+          "opciones": [
+            "La diferencia entre lo que cuesta y lo que se vende",
+            "El espacio en blanco de la factura",
+            "Lo que paga de impuestos"
+          ],
+          "correcta": 0
+        },
+        {
+          "pregunta": "Si una empresa tiene beneficios pero no tiene dinero en caja, ¿qué le falta?",
+          "opciones": [
+            "Liquidez",
+            "Clientes",
+            "Publicidad"
+          ],
+          "correcta": 0
+        },
+        {
+          "pregunta": "¿Para qué sirve un estudio de mercado?",
+          "opciones": [
+            "Para saber qué quiere y cuánto pagaría la clientela",
+            "Para pagar menos impuestos",
+            "Para elegir el color de la tienda"
+          ],
+          "correcta": 0
+        },
+        {
+          "pregunta": "¿Qué es un activo?",
+          "opciones": [
+            "Un bien o derecho que tiene la empresa",
+            "Una deuda con el banco",
+            "Un trabajador en plantilla"
+          ],
+          "correcta": 0
+        }
+      ]
+    },
+    {
+      "id": "grado_ingenieria",
+      "nombre": "Grado en Ingeniería Industrial",
+      "facultad": "Escuela de Ingenierías",
+      "desc": "Mecánica, electricidad, materiales y procesos: cómo se diseña y se hace funcionar una fábrica, un astillero o una flota.",
+      "abre": "Cuenta como los certificados de oficios industriales y de transporte profesional: subes a los puestos de mando en los astilleros, los talleres y el transporte.",
+      "precio": 350,
+      "clases": 4,
+      "prestigio": 20,
+      "equivale": [
+        "oficios",
+        "transporte"
+      ],
+      "empleos": [
+        "industria",
+        "transporte"
+      ],
+      "jornada_nombre": "Jornada de ingeniería en el astillero",
+      "jornada_paga": 200,
+      "asignaturas": [
+        "Cálculo",
+        "Mecánica",
+        "Electrotecnia",
+        "Organización industrial"
+      ],
+      "profesores": [
+        "el profesor Arrieta",
+        "la profesora Valcárcel"
+      ],
+      "lecciones": [
+        "{profesor} suelta una tiza desde la mesa: «Cae con la misma aceleración que caería un yunque. Lo que la frena es el aire, no su peso».",
+        "{profesor} explica la ley de Ohm con una manguera: «El voltaje es la presión, la intensidad es el caudal y la resistencia es lo estrecha que es la manguera».",
+        "{profesor} enseña la foto de una grúa del puerto: «Cada tornillo de ahí arriba lo ha calculado alguien. Si se equivoca, se nota».",
+        "{profesor} habla de la cadena de montaje: «La fábrica va tan rápido como su puesto más lento. Encontrad el cuello de botella y lo habréis arreglado todo»."
+      ],
+      "preguntas": [
+        {
+          "pregunta": "Según la ley de Ohm, ¿qué es la intensidad?",
+          "opciones": [
+            "El voltaje dividido entre la resistencia",
+            "El voltaje por la resistencia",
+            "La resistencia menos el voltaje"
+          ],
+          "correcta": 0
+        },
+        {
+          "pregunta": "¿En qué unidad se mide la fuerza?",
+          "opciones": [
+            "En newtons",
+            "En vatios",
+            "En julios por hora"
+          ],
+          "correcta": 0
+        },
+        {
+          "pregunta": "En una cadena de producción, ¿qué marca el ritmo de todo?",
+          "opciones": [
+            "El puesto más lento",
+            "El puesto más rápido",
+            "La hora de entrada"
+          ],
+          "correcta": 0
+        },
+        {
+          "pregunta": "¿Qué le pasa a un metal al calentarlo?",
+          "opciones": [
+            "Se dilata",
+            "Se encoge",
+            "Pierde peso"
+          ],
+          "correcta": 0
+        },
+        {
+          "pregunta": "Un motor eléctrico convierte la energía eléctrica en...",
+          "opciones": [
+            "Energía mecánica",
+            "Energía química",
+            "Luz"
+          ],
+          "correcta": 0
+        }
+      ]
+    },
+    {
+      "id": "grado_enfermeria",
+      "nombre": "Grado en Enfermería",
+      "facultad": "Facultad de Ciencias de la Salud",
+      "desc": "Cuidar a las personas enfermas y heridas: anatomía, farmacología, urgencias y mucho trato humano, con prácticas en el hospital.",
+      "abre": "Cuenta como el título de socorrismo y primeros auxilios: subes a técnico y a jefe de guardia en emergencias.",
+      "precio": 320,
+      "clases": 3,
+      "prestigio": 25,
+      "equivale": [
+        "sanitario"
+      ],
+      "empleos": [
+        "emergencias"
+      ],
+      "jornada_nombre": "Jornada de enfermería en el hospital",
+      "jornada_paga": 190,
+      "asignaturas": [
+        "Anatomía",
+        "Farmacología",
+        "Cuidados básicos",
+        "Urgencias"
+      ],
+      "profesores": [
+        "la profesora Lafuente",
+        "el profesor Montoya"
+      ],
+      "lecciones": [
+        "{profesor} señala un esqueleto de plástico al que alguien ha puesto gafas de sol: «Doscientos seis huesos. Os los vais a saber todos, y en orden».",
+        "{profesor} insiste: «Antes de dar cualquier medicamento, cinco comprobaciones: el paciente, el fármaco, la dosis, la vía y la hora. Siempre las cinco».",
+        "{profesor} explica cómo hablar a un paciente asustado: «Agacharos a su altura, decidle vuestro nombre y contadle lo que vais a hacer antes de hacerlo».",
+        "{profesor} repasa la reanimación: «Treinta compresiones fuertes en el centro del pecho y dos insuflaciones. Y que alguien llame al 112»."
+      ],
+      "preguntas": [
+        {
+          "pregunta": "¿Cuántas compresiones torácicas se hacen antes de cada dos insuflaciones en la reanimación de un adulto?",
+          "opciones": [
+            "30",
+            "10",
+            "50"
+          ],
+          "correcta": 0
+        },
+        {
+          "pregunta": "¿Qué hay que comprobar siempre antes de dar un medicamento?",
+          "opciones": [
+            "Paciente, fármaco, dosis, vía y hora",
+            "Solo el nombre del fármaco",
+            "Que el paciente lo pida"
+          ],
+          "correcta": 0
+        },
+        {
+          "pregunta": "¿Cuál es el hueso más largo del cuerpo humano?",
+          "opciones": [
+            "El fémur",
+            "El húmero",
+            "La tibia"
+          ],
+          "correcta": 0
+        },
+        {
+          "pregunta": "Ante una hemorragia en un brazo, ¿qué se hace primero?",
+          "opciones": [
+            "Presionar la herida con un paño limpio",
+            "Dar agua al herido",
+            "Ponerle hielo en la frente"
+          ],
+          "correcta": 0
+        },
+        {
+          "pregunta": "¿Qué número de teléfono se llama ante una emergencia en Europa?",
+          "opciones": [
+            "112",
+            "911",
+            "010"
+          ],
+          "correcta": 0
+        }
+      ]
+    },
+    {
+      "id": "grado_derecho",
+      "nombre": "Grado en Derecho",
+      "facultad": "Facultad de Derecho",
+      "desc": "Las leyes, los contratos, los derechos de cada uno y cómo funcionan los juzgados. De aquí salen abogados, jueces y alguna que otra política.",
+      "abre": "Sabes moverte en los juzgados: los abogados te cuestan bastante menos, porque te defiende un compañero de la facultad.",
+      "precio": 300,
+      "clases": 3,
+      "prestigio": 25,
+      "equivale": [],
+      "empleos": [],
+      "abogado": true,
+      "jornada_nombre": "Jornada de pasante en un despacho de abogados",
+      "jornada_paga": 170,
+      "asignaturas": [
+        "Derecho civil",
+        "Derecho penal",
+        "Derecho del trabajo",
+        "Derecho procesal"
+      ],
+      "profesores": [
+        "el profesor Escribano",
+        "la profesora Belmonte Ruiz",
+        "el profesor Coloma"
+      ],
+      "lecciones": [
+        "{profesor} empieza con una pregunta: «Si os encontráis una cartera en la calle, ¿de quién es?». Media hora después, nadie está seguro de nada.",
+        "{profesor} explica la presunción de inocencia: «Nadie tiene que demostrar que es inocente. Es la acusación la que tiene que probar que no lo es».",
+        "{profesor} lee un contrato de alquiler en voz alta y para en cada coma: «Aquí, en esta letra pequeña, es donde os la juegan».",
+        "{profesor} habla de los plazos: «En los juzgados, un día tarde es lo mismo que no haber llegado. Apuntad las fechas en todas partes»."
+      ],
+      "preguntas": [
+        {
+          "pregunta": "¿Qué significa la presunción de inocencia?",
+          "opciones": [
+            "Que hay que probar la culpa, no la inocencia",
+            "Que el acusado debe demostrar que es inocente",
+            "Que nadie va a juicio"
+          ],
+          "correcta": 0
+        },
+        {
+          "pregunta": "¿Qué es un contrato?",
+          "opciones": [
+            "Un acuerdo entre partes que las obliga",
+            "Un documento que solo firma el banco",
+            "Una multa por escrito"
+          ],
+          "correcta": 0
+        },
+        {
+          "pregunta": "¿Qué pasa si se presenta un recurso fuera de plazo?",
+          "opciones": [
+            "No se admite",
+            "Se admite con recargo",
+            "Se admite si el juez está de buenas"
+          ],
+          "correcta": 0
+        },
+        {
+          "pregunta": "¿Quién juzga en un juicio penal?",
+          "opciones": [
+            "Un juez o un tribunal",
+            "La policía",
+            "El abogado de la acusación"
+          ],
+          "correcta": 0
+        },
+        {
+          "pregunta": "¿Qué es un testigo?",
+          "opciones": [
+            "Alguien que cuenta lo que vio u oyó",
+            "El abogado del acusado",
+            "Un funcionario del juzgado"
+          ],
+          "correcta": 0
+        }
+      ]
+    },
+    {
+      "id": "grado_turismo",
+      "nombre": "Grado en Turismo",
+      "facultad": "Facultad de Turismo y Hostelería",
+      "desc": "Hoteles, restaurantes, viajes, idiomas y cómo hacer que un visitante quiera volver. En una costa como esta, de lo que más trabajo da.",
+      "abre": "Cuenta como los títulos de hostelería y de comercio: subes antes en la hostelería, y te abre trabajos de guía.",
+      "precio": 250,
+      "clases": 3,
+      "prestigio": 10,
+      "equivale": [
+        "hosteleria",
+        "comercio"
+      ],
+      "empleos": [
+        "hosteleria"
+      ],
+      "jornada_nombre": "Jornada de guía turístico por la costa",
+      "jornada_paga": 150,
+      "asignaturas": [
+        "Gestión hotelera",
+        "Patrimonio y rutas",
+        "Idiomas para el turismo",
+        "Organización de eventos"
+      ],
+      "profesores": [
+        "la profesora Marín",
+        "el profesor Echeverría"
+      ],
+      "lecciones": [
+        "{profesor} cuenta cómo funciona la recepción de un hotel: «La primera impresión la da quien abre la puerta. Y la última, quien cobra la factura».",
+        "{profesor} propone diseñar una ruta por la costa: «No enseñéis solo monumentos. Enseñad dónde comen los pescadores».",
+        "{profesor} os hace saludar a un cliente en tres idiomas: «Aunque solo sepáis decir buenos días, decidlo bien».",
+        "{profesor} repasa una boda que salió mal por un detalle: «Un evento es una lista de mil cosas pequeñas. Si falla una, se acuerdan de esa»."
+      ],
+      "preguntas": [
+        {
+          "pregunta": "¿Qué es la temporada alta en turismo?",
+          "opciones": [
+            "La época del año con más visitantes",
+            "Los pisos altos de un hotel",
+            "Los precios más bajos"
+          ],
+          "correcta": 0
+        },
+        {
+          "pregunta": "¿Qué es el check-in de un hotel?",
+          "opciones": [
+            "El registro de entrada del cliente",
+            "La factura final",
+            "La limpieza de la habitación"
+          ],
+          "correcta": 0
+        },
+        {
+          "pregunta": "¿Qué hace que un cliente quiera volver?",
+          "opciones": [
+            "Que se sienta bien atendido",
+            "Que el hotel sea el más grande",
+            "Que le cobren el desayuno aparte"
+          ],
+          "correcta": 0
+        },
+        {
+          "pregunta": "Para organizar un evento, ¿qué conviene tener desde el principio?",
+          "opciones": [
+            "Un presupuesto y una lista de tareas",
+            "Solo el menú",
+            "Muchos invitados sin confirmar"
+          ],
+          "correcta": 0
+        },
+        {
+          "pregunta": "¿Qué es una ruta turística?",
+          "opciones": [
+            "Un recorrido pensado por lugares de interés",
+            "Una carretera sin peajes",
+            "Un billete de avión"
+          ],
+          "correcta": 0
+        }
+      ]
+    }
+  ],
+  "vida_biblioteca": [
+    {
+      "id": "general",
+      "abre": 9,
+      "cierra": 21,
+      "cierra_domingo": 1,
+      "prestamo_dias": 14,
+      "prestamo_max": 3,
+      "multa_dia": 1,
+      "multa_max": 30,
+      "recordar_cada": 3,
+      "capitulo_horas": 0.5,
+      "capitulo_animo": 3,
+      "animo_dia_max": 9,
+      "estudio_horas": 1.5,
+      "lecciones_dia": 2,
+      "repaso_pct": 50,
+      "letras_segundo": 15,
+      "seg_min": 4,
+      "seg_max": 20,
+      "mecanica_descuento": 30,
+      "auxilios_extra": 30,
+      "idiomas_plus": 8,
+      "xp_por_punto": 12,
+      "lugares": [
+        "biblioteca"
+      ],
+      "frases_entrar": [
+        "Empujas la puerta de cristal de la Biblioteca Municipal. Dentro, silencio, olor a papel viejo y alguien que pasa páginas muy despacio."
+      ],
+      "frases_cerrada": [
+        "La biblioteca está cerrada. Abre de {abre} a {cierra}, y los domingos cierra."
+      ],
+      "frases_carne": [
+        "La bibliotecaria te hace una foto con una cámara que ha visto tiempos mejores, sella una cartulina y te la da plastificada: «Tu carné, el número {numero}. Puedes llevarte hasta {max} libros, {dias} días cada uno»."
+      ],
+      "frases_prestamo": [
+        "La bibliotecaria pasa el lector por el código del libro, que pita, y lo sella: «{titulo}. Hasta el {dia}. Que lo disfrutes»."
+      ],
+      "frases_devolver": [
+        "Devuelves {titulo}. La bibliotecaria lo comprueba y lo deja en el carro de devoluciones: «Gracias, a tiempo»."
+      ],
+      "frases_devolver_tarde": [
+        "Devuelves {titulo} con {dias} días de retraso. La bibliotecaria te mira por encima de las gafas: «Son {euros} de multa»."
+      ],
+      "frases_vence": [
+        "Mañana vence el préstamo de {titulo}. Devuélvelo en la Biblioteca Municipal."
+      ],
+      "frases_retraso": [
+        "La biblioteca te recuerda que llevas {dias} días de retraso con {titulo}. La multa sube cada día."
+      ],
+      "frases_capitulo": [
+        "{titulo}. Capítulo {n} de {total}: {capitulo}. Lo lee {lector}."
+      ],
+      "frases_leccion": [
+        "{titulo}. Lección {n} de {total}: {capitulo}."
+      ],
+      "frases_fin_capitulo": [
+        "Fin del capítulo {n} de {titulo}.",
+        "Aquí acaba el capítulo {n}. Cierras los ojos un momento: qué bien sienta una buena historia."
+      ],
+      "frases_fin_libro": [
+        "Fin de {titulo}. Te quedas un rato en silencio, con la historia todavía dentro."
+      ],
+      "frases_aprendes": [
+        "Lección aprendida. Tu saber de {saber}: {nivel} de 100."
+      ]
+    }
+  ],
+  "libros_biblioteca": [
+    {
+      "id": "farera",
+      "tipo": "audiolibro",
+      "titulo": "La farera de Punta Gris",
+      "autor": "Celia Montañés",
+      "lector": "Marisa Cano",
+      "desc": "Una novela corta de mar: la última farera de la costa y la noche de la gran galerna.",
+      "capitulos": [
+        {
+          "titulo": "El faro",
+          "partes": [
+            "Rosario llevaba treinta años subiendo los ciento doce escalones del faro de Punta Gris. Los contaba sin querer, como quien reza, y en el ciento doce siempre se paraba a mirar el mar antes de encender la luz.",
+            "Desde allí arriba se veía todo: las barcas que volvían a la lonja, las gaviotas peleándose por las tripas del pescado y, al fondo, la línea gris donde el cielo y el agua se confundían en los días malos.",
+            "Aquella tarde de noviembre la línea no estaba gris, sino negra. Rosario se mojó un dedo, lo levantó al viento y apretó los labios. Venía galerna, y venía deprisa."
+          ]
+        },
+        {
+          "titulo": "La galerna",
+          "partes": [
+            "A las nueve, el viento ya arrancaba tejas en el pueblo. La radio del faro escupía voces entrecortadas: patrones que avisaban de su posición, otros que pedían rumbo, uno que no contestaba.",
+            "Era el Lucero, la barca de los Ferrán, con el padre y el hijo pequeño a bordo. Rosario conocía a ese chico desde que le cabía en los brazos. Le había enseñado a atar un as de guía en la escalera del faro.",
+            "Encendió la luz grande, la de las noches de verdad, y se puso a hacer lo único que podía hacer desde tierra: hablar por la radio sin parar, por si alguien, al otro lado, la estaba escuchando."
+          ]
+        },
+        {
+          "titulo": "La luz",
+          "partes": [
+            "Pasada la medianoche, entre dos golpes de mar, se oyó una voz débil: «Punta Gris, Punta Gris, vemos la luz». Rosario se agarró a la mesa. Les fue cantando las rocas una a una, como quien guía a un ciego por su propia casa.",
+            "El Lucero entró en el puerto a las dos de la madrugada, con la proa rota y el motor tosiendo. Medio pueblo estaba en el muelle, con mantas y linternas. Nadie dijo nada; se abrazaron sin más.",
+            "Al año siguiente automatizaron el faro y Rosario bajó los ciento doce escalones por última vez. El chico de los Ferrán, ya mayor, la esperaba abajo. Le dio la mano para el último peldaño, como ella se la había dado a él."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reloj",
+      "tipo": "audiolibro",
+      "titulo": "El reloj de la plaza",
+      "autor": "Julián Ortega",
+      "lector": "Andrés Villalba",
+      "desc": "Una historia con humor sobre el reloj de la plaza, que nunca da la hora, y la niña que se empeñó en arreglarlo.",
+      "capitulos": [
+        {
+          "titulo": "Las doce y cuarto",
+          "partes": [
+            "En Puerto Bravo el reloj de la plaza marcaba las doce y cuarto desde que nadie recordaba. Los turistas lo fotografiaban creyendo que era una obra de arte. Los vecinos quedaban «a las doce y cuarto» y cada uno llegaba cuando le parecía.",
+            "El Ayuntamiento prometía arreglarlo en cada elección. Una vez llegaron a subir un técnico en una grúa; bajó a los diez minutos, se santiguó y no volvió a hablar del asunto.",
+            "Lola tenía once años, una caja de herramientas de su abuelo y ninguna paciencia. Un sábado por la mañana decidió que aquello ya había durado bastante."
+          ]
+        },
+        {
+          "titulo": "La escalera de caracol",
+          "partes": [
+            "La puerta de la torre estaba cerrada con un candado oxidado que se abrió con mirarlo. Dentro olía a polvo y a palomas. La escalera de caracol subía y subía, y en cada vuelta había una fecha escrita a lápiz en la pared.",
+            "Arriba, la maquinaria parecía un estómago de hierro: ruedas dentadas, un péndulo enorme y una nota pegada con cinta adhesiva amarillenta: «No tocar. Funciona así. Firmado, el relojero».",
+            "Lola la leyó dos veces, la dobló con cuidado, se la guardó en el bolsillo y abrió la caja de herramientas."
+          ]
+        },
+        {
+          "titulo": "La hora de verdad",
+          "partes": [
+            "Tardó toda la tarde. Engrasó, apretó, limpió, y encontró la causa de todo: una piedra de playa, redonda y pulida, atascada entre dos ruedas. Alguien la había puesto allí a propósito.",
+            "Al quitarla, el péndulo arrancó con un suspiro y el reloj, después de cuarenta años, dio las siete en punto. Abajo, en la plaza, la gente se quedó quieta mirando hacia arriba, como si hubiera nevado.",
+            "Esa noche, su abuela le contó la verdad: el relojero había parado el reloj el día en que su mujer se fue en un barco. Lola subió al día siguiente, dejó la piedra en el alféizar, al lado de la maquinaria, y el reloj siguió andando."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cartas",
+      "tipo": "audiolibro",
+      "titulo": "Cartas desde Monteferro",
+      "autor": "Elena Robles",
+      "lector": "Pilar Sáez",
+      "desc": "Las cartas que un minero de Monteferro escribió a su nieta durante un invierno. Tiernas y divertidas.",
+      "capitulos": [
+        {
+          "titulo": "Primera carta",
+          "partes": [
+            "Querida Alba: aquí arriba ha nevado tanto que el perro sale de casa y tenemos que buscarlo por el rabo. Tu abuela dice que exagero. Tu abuela dice eso desde 1971.",
+            "Hoy he bajado a la mina por última vez antes de jubilarme. Los compañeros me han regalado un casco pintado de dorado. Es horrible. Lo he colgado en la cocina, donde se vea bien.",
+            "Me preguntas si me dio miedo alguna vez allí abajo. Todos los días, cariño. El miedo no se quita: se aprende a bajar con él, como quien baja con un compañero pesado."
+          ]
+        },
+        {
+          "titulo": "Segunda carta",
+          "partes": [
+            "Querida Alba: tu abuela me ha apuntado a clases de baile en el centro social. Dice que es para que me mueva. Yo creo que es para reírse. Hay una señora de Villaseca que me pisa con mucho entusiasmo.",
+            "En la mina aprendí que nadie sale solo de un derrumbe. En el baile estoy aprendiendo lo mismo: si tu pareja tropieza, tropezáis los dos, y luego os reís.",
+            "Te mando una piedra con un helecho fosilizado dentro. Tiene millones de años. Es más vieja que tu abuela, pero no se lo digas."
+          ]
+        },
+        {
+          "titulo": "Última carta",
+          "partes": [
+            "Querida Alba: ya es primavera y el perro ha vuelto a aparecer entero. Las cerezas van a salir pronto. Si vienes en verano, te enseño el camino de la mina vieja, donde se oyen los ecos de cien años.",
+            "Tu abuela y yo hemos ganado un concurso de pasodoble. Bueno, quedamos terceros de tres. Pero el tercer puesto también tiene trofeo, y lo hemos puesto al lado del casco dorado. La cocina ya parece un museo.",
+            "Estudia mucho, pero no solo en los libros. Mira a la gente, escucha a los viejos y no tengas prisa. Lo importante, como el carbón, está siempre un poco más abajo de lo que parece. Te quiere, tu abuelo Ramón."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "relampago",
+      "tipo": "audiolibro",
+      "titulo": "La última carrera de Relámpago",
+      "autor": "Tomás Ferrer",
+      "lector": "Raúl Pastor",
+      "desc": "Un caballo viejo del hipódromo de La Colina, una mozo de cuadra y una carrera que nadie esperaba ganar.",
+      "capitulos": [
+        {
+          "titulo": "La cuadra del fondo",
+          "partes": [
+            "Relámpago tenía doce años, una mancha blanca en la frente y fama de vago. En el hipódromo de La Colina ya solo corría para rellenar, y los apostantes le ponían una cuota tan alta que daba risa.",
+            "Nadia, la mozo de cuadra, era la única que le hablaba. Le contaba sus cosas mientras lo cepillaba: que quería ser jockey, que todos le decían que era demasiado alta, que algún día les cerraría la boca.",
+            "Relámpago la escuchaba con una oreja hacia delante y otra hacia atrás, que en un caballo quiere decir: «Sigue, que te estoy atendiendo»."
+          ]
+        },
+        {
+          "titulo": "La lluvia",
+          "partes": [
+            "El día del gran premio llovió como no llovía desde hacía años. La pista se convirtió en barro y el jockey de Relámpago se puso enfermo esa misma mañana. No había nadie para montarlo.",
+            "Nadia se presentó en la oficina con la licencia que se había sacado en secreto. El director la miró de arriba abajo, miró al caballo, miró el cielo y se encogió de hombros: «Total, no va a ganar».",
+            "En el paddock, los otros caballos resbalaban nerviosos. Relámpago, en cambio, hundía las patas en el barro despacio, como quien se pone unas zapatillas viejas."
+          ]
+        },
+        {
+          "titulo": "La recta final",
+          "partes": [
+            "Salieron. Los favoritos se lanzaron a por la cabeza y patinaron en la primera curva. Relámpago iba último, tranquilo, pisando donde nadie había pisado, por la parte de la pista que mejor aguantaba.",
+            "A falta de doscientos metros, Nadia se agachó sobre su cuello y le dijo solo una palabra al oído. Nadie sabe cuál. El viejo caballo bajó las orejas y apretó como si tuviera cuatro años.",
+            "Ganó por una cabeza. La cuota pagaba cincuenta a uno y en las gradas solo había cobrado una persona: el padre de Nadia, que había apostado cinco euros por cariño. Relámpago se retiró esa misma tarde, con una manta nueva y una zanahoria de propina."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mecanica",
+      "tipo": "estudio",
+      "titulo": "Mecánica básica del automóvil",
+      "autor": "Taller Escuela del Puerto",
+      "lector": "Jorge Molina",
+      "desc": "Lo que todo conductor debería saber de su coche. Con lo que aprendes, en el taller sabes lo que pides y te cobran menos.",
+      "saber": "mecanica",
+      "puntos": 12,
+      "capitulos": [
+        {
+          "titulo": "El aceite y los líquidos",
+          "partes": [
+            "El aceite lubrica las piezas del motor para que no se desgasten rozando. Se comprueba con el motor frío y el coche en llano: se saca la varilla, se limpia, se vuelve a meter y el nivel debe quedar entre las dos marcas.",
+            "Además del aceite, conviene vigilar el líquido refrigerante, que evita que el motor se caliente, y el de frenos. Si alguno baja sin motivo, hay una fuga, y una fuga pequeña hoy es una avería grande mañana."
+          ]
+        },
+        {
+          "titulo": "Neumáticos y frenos",
+          "partes": [
+            "Los neumáticos deben llevar la presión que indica el fabricante, normalmente en una pegatina en la puerta del conductor. Con poca presión se gasta más combustible y el coche frena peor. El dibujo debe tener al menos un milímetro y seis décimas de profundidad.",
+            "Si al frenar oyes un chirrido metálico, las pastillas están gastadas. Si el pedal se va al fondo o el coche se va hacia un lado, no esperes: los frenos no avisan dos veces."
+          ]
+        },
+        {
+          "titulo": "La batería y las averías comunes",
+          "partes": [
+            "Una batería dura entre cuatro y cinco años. Si el motor de arranque gira despacio por las mañanas frías, está pidiendo el relevo. Para arrancar con pinzas: rojo con rojo, y el negro a una parte metálica del motor del coche parado.",
+            "Un testigo rojo en el cuadro significa parar en cuanto sea seguro; uno naranja, ir al taller pronto. Y antes de dejar el coche, pide siempre el presupuesto por escrito: quien sabe lo que pide, paga lo justo."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cocina",
+      "tipo": "estudio",
+      "titulo": "La cocina de la abuela Remedios",
+      "autor": "Remedios Galán",
+      "lector": "Carmen Rivas",
+      "desc": "Trucos de cocina de toda la vida. Tu mano en la cocina mejora: los platos se queman menos y salen de categoría más a menudo.",
+      "saber": "cocina",
+      "puntos": 8,
+      "capitulos": [
+        {
+          "titulo": "El fuego y la sartén",
+          "partes": [
+            "Lo primero, la sartén bien caliente antes de echar nada: si el aceite no chisporrotea al meter la comida, la comida se queda pegada y suelta el agua. Una gota de agua que baila sobre la sartén te dice que ya está.",
+            "No llenes la sartén hasta arriba. Si amontonas, la carne se cuece en lugar de dorarse. Mejor en dos tandas, con paciencia, que todo de golpe y mal."
+          ]
+        },
+        {
+          "titulo": "La sal y los tiempos",
+          "partes": [
+            "La sal, poco a poco y probando. Siempre se puede añadir, nunca quitar. A las legumbres, al final, para que no se endurezcan; a la carne, justo antes de cocinarla.",
+            "Cada cosa tiene su tiempo: el ajo se quema en un suspiro y amarga todo el guiso, así que va después de la cebolla, que pide fuego lento y tiempo. Cocinar es, sobre todo, no tener prisa."
+          ]
+        },
+        {
+          "titulo": "Aprovechar y presentar",
+          "partes": [
+            "En la cocina de casa no se tira nada: el pan duro, para migas o torrijas; el caldo del cocido, para una sopa; las verduras tristes, para una crema.",
+            "Y lo último, servir bien: el plato caliente, los bordes limpios y algo verde por encima. Se come primero con los ojos, decía la abuela, y luego con las ganas."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "auxilios",
+      "tipo": "estudio",
+      "titulo": "Primeros auxilios para todos",
+      "autor": "Cruz del Puerto",
+      "lector": "Lucía Ferrer",
+      "desc": "Qué hacer en los primeros minutos de un accidente. Con lo que aprendes, los botiquines te curan bastante más.",
+      "saber": "auxilios",
+      "puntos": 12,
+      "capitulos": [
+        {
+          "titulo": "Proteger, avisar y socorrer",
+          "partes": [
+            "Ante cualquier accidente, tres pasos en orden: proteger, avisar y socorrer. Proteger es asegurarte de que ni tú ni el herido corréis más peligro: apagar el motor, señalizar, alejaros del tráfico.",
+            "Avisar es llamar al 112 y decir dónde estás, qué ha pasado y cuántos heridos hay. Y solo después, socorrer: hablarle al herido, comprobar si responde y si respira, sin moverlo si no hace falta."
+          ]
+        },
+        {
+          "titulo": "Hemorragias, quemaduras y la posición lateral",
+          "partes": [
+            "Ante una herida que sangra mucho, presiona con fuerza con un paño limpio y no lo quites aunque se empape: pon otro encima. Si es un brazo o una pierna, levántalo por encima del corazón.",
+            "Las quemaduras, bajo agua fresca, no helada, durante unos minutos, y nunca con pomadas caseras. Si alguien está inconsciente pero respira, se le pone de lado, en la posición lateral de seguridad, para que no se ahogue."
+          ]
+        },
+        {
+          "titulo": "La reanimación",
+          "partes": [
+            "Si alguien no responde y no respira con normalidad, se llama al 112 y se empieza la reanimación: las manos entrelazadas en el centro del pecho, los brazos rectos, y compresiones fuertes y rápidas, unas cien por minuto.",
+            "Treinta compresiones y dos insuflaciones, o solo compresiones si no sabes o no puedes. No pares hasta que llegue la ayuda o la persona respire. Lo peor que se puede hacer es no hacer nada."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ingles",
+      "tipo": "estudio",
+      "titulo": "Inglés para el puerto y el turismo",
+      "autor": "Academia Rosa de los Vientos",
+      "lector": "Helen Baker y Marta Gil",
+      "desc": "Frases útiles para atender a turistas en el bar, en la tienda o en el taxi. Con idiomas, los trabajos pagan algo más.",
+      "saber": "idiomas",
+      "puntos": 12,
+      "capitulos": [
+        {
+          "titulo": "Saludar y atender",
+          "partes": [
+            "Para saludar: «Good morning», buenos días; «Good afternoon», buenas tardes. Para ofrecer ayuda: «Can I help you?», ¿puedo ayudarle? Y para agradecer: «Thank you», y responder «You're welcome», de nada.",
+            "En un bar: «What would you like?», ¿qué desea tomar?, y «Anything else?», ¿algo más? Para cobrar: «That's eight euros, please», son ocho euros, por favor. Una sonrisa se entiende en todos los idiomas."
+          ]
+        },
+        {
+          "titulo": "Indicar el camino",
+          "partes": [
+            "Si te preguntan «Where is the beach?», dónde está la playa, se responde con «Go straight on», todo recto; «Turn left» o «Turn right», gire a la izquierda o a la derecha; y «It's near» o «It's far», está cerca o lejos.",
+            "Para las distancias se usan los minutos: «Five minutes walking», cinco minutos andando. Y si no sabes la respuesta, lo honrado es decirlo: «Sorry, I don't know», lo siento, no lo sé."
+          ]
+        },
+        {
+          "titulo": "En el taxi y en la tienda",
+          "partes": [
+            "En el taxi: «Where to?», ¿adónde?, y «Fasten your seat belt, please», abróchese el cinturón, por favor. Para el precio: «It's about twenty euros», son unos veinte euros.",
+            "En la tienda: «Do you have this in another size?», ¿lo tiene en otra talla?; «It's on sale», está rebajado; y para despedirse, «Have a nice day», que tenga un buen día. Los turistas que se sienten bien atendidos dejan mejores propinas."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pesca_costa",
+      "tipo": "estudio",
+      "titulo": "El arte de pescar en la costa",
+      "autor": "Cofradía de Cala Brava",
+      "lector": "Paco Ferrán",
+      "desc": "Lo que saben los viejos de la cofradía. Sube tu habilidad de pesca, como si echaras horas en el muelle.",
+      "saber": "pesca",
+      "puntos": 10,
+      "capitulos": [
+        {
+          "titulo": "Leer el mar",
+          "partes": [
+            "El pez come cuando cambia algo: al amanecer, al anochecer y cuando la marea empieza a moverse. Con el mar como un plato y a pleno sol, mejor quedarse a la sombra arreglando los aparejos.",
+            "Donde el agua cambia de color hay fondo distinto, y donde hay fondo distinto hay comida. Las gaviotas que se tiran en picado señalan los bancos de peces pequeños, y detrás de los pequeños, siempre van los grandes."
+          ]
+        },
+        {
+          "titulo": "El cebo y la paciencia",
+          "partes": [
+            "Cada pez tiene su gusto: la lombriz y la gamba para casi todo, el calamar para los de dientes, el pan para los de puerto. El cebo se cambia en cuanto deja de estar fresco: un pez listo no muerde lo que huele a viejo.",
+            "La paciencia no es quedarse quieto, es estar atento. Al primer toque no se tira: se espera al segundo, cuando el pez ya se ha llevado el anzuelo a la boca."
+          ]
+        },
+        {
+          "titulo": "Respetar el mar",
+          "partes": [
+            "Las tallas mínimas existen para que los peces jóvenes lleguen a criar. Si es pequeño, se devuelve al agua con las manos mojadas, sin apretar, y se le da las gracias en voz baja, como hacían los antiguos.",
+            "Y lo que se lleva al mar, vuelve a casa: el sedal, los plomos y las bolsas. El mar da de comer a quien lo cuida, y se lo cobra caro a quien lo ensucia."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conducir",
+      "tipo": "estudio",
+      "titulo": "Conducir con cabeza",
+      "autor": "Autoescuela Faro",
+      "lector": "Ernesto Lagos",
+      "desc": "Lo que no se aprende en el examen del carné. Sube tu habilidad de conducción.",
+      "saber": "conduccion",
+      "puntos": 10,
+      "capitulos": [
+        {
+          "titulo": "Mirar lejos",
+          "partes": [
+            "El mal conductor mira el parachoques del coche de delante; el bueno mira tres o cuatro coches más allá. Así ve venir los frenazos antes de que lleguen y frena suave, sin sustos.",
+            "La distancia de seguridad se mide en segundos: cuando el de delante pase por una farola, cuenta dos segundos hasta que pases tú. Con lluvia, el doble."
+          ]
+        },
+        {
+          "titulo": "Las curvas",
+          "partes": [
+            "En las curvas, se frena antes de entrar, en recto, y se acelera suave al salir. Frenar en mitad de la curva desequilibra el coche, y en mojado puede hacerlo girar.",
+            "Mira hacia donde quieres ir, no hacia lo que temes: las manos siguen a los ojos. Si miras el árbol, acabarás en el árbol."
+          ]
+        },
+        {
+          "titulo": "La calma",
+          "partes": [
+            "Las prisas no hacen llegar antes: en un trayecto por ciudad, correr ahorra un par de minutos y multiplica el riesgo. Sal con tiempo y deja que el que tiene prisa adelante.",
+            "Y si alguien te provoca en la carretera, no entres al juego. Respira, deja que se vaya y piensa que tu trabajo es llegar a casa. El suyo, ya verá él."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -10,7 +10,7 @@ import os
 import numpy as np
 
 SR = 44100
-VERSION_CACHE = 34
+VERSION_CACHE = 35
 PI2 = 2 * np.pi
 
 
@@ -1453,6 +1453,7 @@ def _ocio():
     _sonidos_limpieza(S)
     _sonidos_defensa(S)
     _sonidos_iglesia(S)
+    _sonidos_ciudad(S)
     return S
 
 
@@ -1741,6 +1742,167 @@ def _sonidos_iglesia(S):
     S["anillos"] = _norm(_eco_nave(an, r, 1.4, 0.35)[: int(SR * 2.6)], 0.45)
 
 
+def _gentio(r, d, n=22, f_lo=110, f_hi=260, brillo=1.0):
+    """Mucha gente hablando y gritando a la vez, sin palabras: voces de ruido con su ritmo de sílabas."""
+    t = _t(d)
+    out = np.zeros(len(t))
+    for _ in range(n):
+        f0 = r.uniform(f_lo, f_hi)
+        silabas = 0.5 + 0.5 * np.sin(PI2 * r.uniform(2.5, 5.5) * t + r.uniform(0, 6))
+        out += _filtro(_sierra(f0, d) + 0.6 * r.standard_normal(len(t)), 250, 1800 * brillo) * silabas ** 2
+    return out
+
+
+def _sonidos_ciudad(S):
+    """El estadio, la universidad y la biblioteca (1.8.1): el público del Municipal, los cánticos, el silbato del árbitro, el
+    gol, la ocasión, los pitos, el balón al larguero y la megafonía; el aula, la tiza, el timbre, el aprobado, el suspenso y la
+    graduación; la sala de la biblioteca, la página, el sello y el aviso del audiolibro. Cada uno con su propia semilla (8301 a
+    8318), para no cambiar ningún otro, y sin parecerse a las señales de orientación."""
+    r = np.random.default_rng(8301)                              # el público del estadio: un gentío grande y lejano, con olas de cántico y algún grito
+    d = 8.0
+    ge = _gentio(r, d, 26, 120, 300) / 26.0
+    ola = 0.6 + 0.4 * np.sin(PI2 * 0.25 * _t(d)) ** 2
+    pu = ge * ola + 0.25 * _filtro(r.standard_normal(int(SR * d)), 200, 2500)
+    for t0 in (1.3, 4.1, 6.6):
+        _poner(pu, _filtro(_barrido(320, 420, 0.4, "sierra"), 400, 2200) * np.sin(np.pi * _t(0.4) / 0.4), t0, 0.15)
+    for t0 in (0.5, 2.5, 4.5, 6.5):
+        _poner(pu, _filtro(r.standard_normal(int(SR * 0.2)), 30, 150) * _decae(0.2, 0.06) + 0.6 * _seno(60, 0.2) * _decae(0.2, 0.07), t0, 0.12)
+    S["estadio_publico"] = _norm(_bucle(_filtro(pu, 80, 5000), 200), 0.45)
+    r = np.random.default_rng(8302)                              # los cánticos: «¡A-tlé-ti-co!» dos veces, con el bombo en cada golpe
+    ca = np.zeros(int(SR * 4.2))
+    silabas = ((0.0, 0.28, 330.0), (0.3, 0.28, 392.0), (0.6, 0.28, 392.0), (0.9, 0.55, 330.0))
+    for rep in (0.0, 1.9):
+        for t0, dd, f in silabas:
+            _poner(ca, _voces((f, f * 1.5), dd, r, vib=4.0, aire=0.5), rep + t0, 0.5)
+            _poner(ca, _filtro(r.standard_normal(int(SR * 0.25)), 30, 160) * _decae(0.25, 0.07) + 0.8 * _seno(58, 0.25) * _decae(0.25, 0.08), rep + t0, 0.9)
+    ca += 0.15 * _gentio(r, 4.2, 12, 140, 300) / 12.0
+    S["estadio_canticos"] = _norm(ca, 0.55)
+    r = np.random.default_rng(8303)                              # el silbato del árbitro: dos toques cortos y uno largo, agudo y con el trino de la bolita
+    sb = np.zeros(int(SR * 1.2))
+    for t0, dd in ((0.0, 0.12), (0.2, 0.12), (0.42, 0.5)):
+        tv = _t(dd)
+        trino = np.sin(PI2 * 3500.0 * tv + 1.1 * np.sin(PI2 * 45.0 * tv)) * (0.6 + 0.4 * np.sin(PI2 * 45.0 * tv))
+        _poner(sb, (trino + 0.3 * _filtro(r.standard_normal(len(tv)), 2500, 8000)) * np.minimum(1.0, tv / 0.01) * np.minimum(1.0, (dd - tv) / 0.03), t0)
+    S["silbato_arbitro"] = _norm(sb, 0.5)
+    r = np.random.default_rng(8304)                              # el gol: el estadio entero que ruge de golpe, el bombo y una bocina
+    d = 3.6
+    t = _t(d)
+    rugido = _filtro(r.standard_normal(len(t)), 300, 3200) * (0.7 + 0.3 * np.sin(PI2 * 3 * t)) + 0.8 * _gentio(r, d, 18, 180, 380, 1.4) / 18.0
+    env = np.minimum(1.0, t / 0.15) * np.minimum(1.0, (d - t) / 1.2)
+    go = rugido * env
+    for k in range(5):
+        _poner(go, _filtro(r.standard_normal(int(SR * 0.25)), 30, 160) * _decae(0.25, 0.07) + _seno(58, 0.25) * _decae(0.25, 0.08), 0.4 + k * 0.42, 0.7)
+    _poner(go, _filtro(_sierra(233.1, 1.0) + _sierra(277.2, 1.0), hi=2500) * np.minimum(1.0, _t(1.0) / 0.05) * np.minimum(1.0, (1.0 - _t(1.0)) / 0.2), 0.6, 0.2)
+    S["estadio_gol"] = _norm(go, 0.6)
+    r = np.random.default_rng(8305)                              # la ocasión: el «¡uyyy!» de la grada que sube y se apaga de golpe
+    d = 1.8
+    t = _t(d)
+    voz = 0.0
+    for _ in range(16):
+        f0 = r.uniform(150, 320)
+        fv = f0 * (1 + 0.35 * np.minimum(1.0, t / 0.6)) * (1 - 0.25 * np.maximum(0.0, t - 0.9))
+        fase = PI2 * np.cumsum(fv) / SR
+        voz = voz + _filtro(2 * ((fase / PI2) % 1.0) - 1, 250, 900)
+    env = np.minimum(1.0, t / 0.5) * np.exp(-np.maximum(0.0, t - 0.8) / 0.25)
+    oc = (voz / 16.0 + 0.2 * _filtro(r.standard_normal(len(t)), 300, 1200)) * env
+    S["estadio_ocasion"] = _norm(_bordes(oc, 10), 0.5)
+    r = np.random.default_rng(8306)                              # los pitos: silbidos de dedos por toda la grada y un abucheo grave
+    d = 2.6
+    pi = np.zeros(int(SR * d))
+    for _ in range(24):
+        dd = r.uniform(0.3, 0.9)
+        f0 = r.uniform(2200, 3600)
+        _poner(pi, _barrido(f0, f0 * r.uniform(0.85, 1.1), dd) * np.sin(np.pi * _t(dd) / dd) ** 0.5, r.uniform(0.0, d - dd), r.uniform(0.05, 0.15))
+    t = _t(d)
+    bu = 0.0
+    for _ in range(12):
+        f0 = r.uniform(110, 190)
+        fase = PI2 * np.cumsum(f0 * (1 - 0.12 * t / d)) / SR
+        bu = bu + _filtro(2 * ((fase / PI2) % 1.0) - 1, 200, 700)
+    pi += 0.5 * bu / 12.0 * np.minimum(1.0, t / 0.3) * np.minimum(1.0, (d - t) / 0.6)
+    S["estadio_pitos"] = _norm(pi, 0.5)
+    r = np.random.default_rng(8307)                              # el balón al larguero: el golpe seco y el metal del poste que vibra
+    po = np.zeros(int(SR * 1.3))
+    _poner(po, _filtro(r.standard_normal(int(SR * 0.05)), 80, 900) * _decae(0.05, 0.012) + _seno(110, 0.05) * _decae(0.05, 0.015), 0.0, 0.8)
+    metal = sum(g * _seno(f, 1.2) * _decae(1.2, tau, 0.001) for f, g, tau in ((612.0, 1.0, 0.35), (1689.0, 0.5, 0.22), (3310.0, 0.3, 0.12), (5470.0, 0.15, 0.08)))
+    _poner(po, metal, 0.01, 0.7)
+    S["balon_poste"] = _norm(po, 0.55)
+    r = np.random.default_rng(8308)                              # la megafonía del estadio: dos notas de aviso por altavoces, con el eco de la grada
+    me = np.zeros(int(SR * 1.6))
+    for t0, f in ((0.0, 784.0), (0.45, 659.3)):
+        _poner(me, _nota(f, 0.9, 0.35, (1, 0.6, 0.35, 0.2)), t0, 0.8)
+    me = _filtro(me, 350, 3500)
+    S["megafonia_estadio"] = _norm(_eco_nave(me, r, 1.0, 0.35)[: int(SR * 2.4)], 0.4)
+    r = np.random.default_rng(8309)                              # el aula: el murmullo de una clase, sillas, una tos y bolígrafos
+    d = 8.0
+    au = _gentio(r, d, 8, 110, 240, 0.8) / 8.0 * 0.35 + 0.15 * _filtro(r.standard_normal(int(SR * d)), 60, 600)
+    for t0 in (1.1, 3.7, 6.2):
+        _poner(au, _filtro(_barrido(180, 140, 0.3, "sierra"), 200, 1200) * np.sin(np.pi * _t(0.3) / 0.3), t0, 0.12)
+    for t0 in (2.4, 5.3):
+        _poner(au, _filtro(r.standard_normal(int(SR * 0.2)), 300, 2500) * _decae(0.2, 0.05), t0, 0.15)
+    for t0 in (0.6, 4.6, 7.0):
+        _poner(au, _filtro(r.standard_normal(int(SR * 0.03)), 1500, 6000) * _decae(0.03, 0.006), t0, 0.1)
+    S["aula_clase"] = _norm(_bucle(au, 200), 0.35)
+    r = np.random.default_rng(8310)                              # la tiza en la pizarra: trazos ásperos, cortos, y el golpe del punto final
+    ti = np.zeros(int(SR * 1.5))
+    t0 = 0.0
+    for k in range(5):
+        dd = r.uniform(0.12, 0.24)
+        tv = _t(dd)
+        _poner(ti, _filtro(r.standard_normal(len(tv)), 2000, 8000) * (0.6 + 0.4 * np.sin(PI2 * r.uniform(40, 70) * tv)) * np.sin(np.pi * tv / dd), t0, 0.6)
+        t0 += dd + r.uniform(0.04, 0.1)
+    _poner(ti, _filtro(r.standard_normal(int(SR * 0.03)), 600, 4000) * _decae(0.03, 0.006), t0 + 0.05, 0.8)
+    S["tiza_pizarra"] = _norm(ti, 0.4)
+    r = np.random.default_rng(8311)                              # el timbre de clase: una campana eléctrica que repica un segundo
+    tb = np.zeros(int(SR * 1.6))
+    for k in range(int(1.2 * 22)):
+        _poner(tb, _campana(1850.0, 0.25, 0.08), k / 22.0, 0.35)
+    S["timbre_clase"] = _norm(_filtro(tb, 300, 9000), 0.4)
+    r = np.random.default_rng(8312)                              # el aprobado: tres notas que suben, limpias, y un brillo al final
+    ap = _sec([523.3, 659.3, 784.0, 1046.5], 0.12, 0.45, 0.2, (1, 0.35, 0.12))
+    S["examen_aprobado"] = _norm(ap, 0.5)
+    r = np.random.default_rng(8313)                              # el suspenso: dos notas que bajan, suaves, sin drama
+    su = _sec([392.0, 311.1], 0.25, 0.6, 0.3, (1, 0.25, 0.08))
+    S["examen_suspenso"] = _norm(su, 0.45)
+    r = np.random.default_rng(8314)                              # la graduación: una fanfarria de metales y los aplausos del paraninfo
+    gr = np.zeros(int(SR * 4.5))
+    for k, ac in enumerate(((261.6, 329.6, 392.0), (349.2, 440.0, 523.3), (392.0, 493.9, 587.3), (523.3, 659.3, 784.0))):
+        dd = 0.55 if k < 3 else 1.4
+        tv = _t(dd)
+        x = sum(sum((0.65 ** h) * _seno(f * (h + 1), dd) for h in range(6)) for f in ac) * np.minimum(1.0, tv / 0.03) * np.minimum(1.0, (dd - tv) / 0.1)
+        _poner(gr, _filtro(x, hi=4500), k * 0.5, 0.4)
+    for _ in range(260):
+        _poner(gr, _filtro(r.standard_normal(int(SR * 0.025)), 600, 5000) * _decae(0.025, 0.006), r.uniform(1.6, 4.4), r.uniform(0.1, 0.35))
+    S["graduacion"] = _norm(_eco_nave(gr, r, 1.2, 0.25)[: int(SR * 5.0)], 0.55)
+    r = np.random.default_rng(8315)                              # la sala de la biblioteca: casi silencio, una página, una silla, pasos lejanos y una tos tapada
+    d = 9.0
+    bi = 0.06 * _filtro(r.standard_normal(int(SR * d)), 50, 400)
+    for t0 in (1.5, 5.8):
+        tv = _t(0.35)
+        _poner(bi, _filtro(r.standard_normal(len(tv)), 1200, 6000) * np.sin(np.pi * tv / 0.35) * (0.6 + 0.4 * np.sin(PI2 * 25 * tv)), t0, 0.12)
+    for k in range(4):
+        _poner(bi, _filtro(r.standard_normal(int(SR * 0.04)), 300, 3000) * _decae(0.04, 0.01), 3.0 + k * 0.55, 0.05)
+    _poner(bi, _filtro(r.standard_normal(int(SR * 0.18)), 250, 1500) * _decae(0.18, 0.05), 7.6, 0.08)
+    S["biblioteca_sala"] = _norm(_bucle(_eco_nave(bi, r, 0.8, 0.3)[: int(SR * d)], 200), 0.25)
+    r = np.random.default_rng(8316)                              # pasar una página: el papel que se levanta, vuela y cae
+    pg = np.zeros(int(SR * 0.6))
+    tv = _t(0.45)
+    _poner(pg, _filtro(r.standard_normal(len(tv)), 900, 7000) * np.sin(np.pi * tv / 0.45) ** 1.5 * (0.5 + 0.5 * np.abs(np.sin(PI2 * 18 * tv))), 0.0, 0.8)
+    _poner(pg, _filtro(r.standard_normal(int(SR * 0.05)), 500, 3000) * _decae(0.05, 0.012), 0.42, 0.4)
+    S["pasar_pagina"] = _norm(pg, 0.4)
+    r = np.random.default_rng(8317)                              # el sello de la biblioteca: el pitido del lector de códigos y el golpe del sello
+    se = np.zeros(int(SR * 0.8))
+    _poner(se, _seno(1900.0, 0.09) * np.minimum(1.0, _t(0.09) / 0.005) * np.minimum(1.0, (0.09 - _t(0.09)) / 0.01), 0.0, 0.35)
+    _poner(se, _filtro(r.standard_normal(int(SR * 0.12)), 60, 900) * _decae(0.12, 0.03) + 0.6 * _seno(95, 0.12) * _decae(0.12, 0.035), 0.32, 1.0)
+    S["sello_biblioteca"] = _norm(se, 0.5)
+    r = np.random.default_rng(8318)                              # el audiolibro: el clic de los cascos y dos notas suaves de campanita
+    al = np.zeros(int(SR * 1.3))
+    _poner(al, _filtro(r.standard_normal(int(SR * 0.01)), 1000, 6000) * _decae(0.01, 0.002, 0.0003), 0.0, 0.4)
+    for t0, f in ((0.08, 1318.5), (0.3, 1760.0)):
+        _poner(al, _seno(f, 0.9) * _decae(0.9, 0.3, 0.003) + 0.2 * _seno(f * 2.01, 0.9) * _decae(0.9, 0.12, 0.003), t0, 0.45)
+    S["audiolibro"] = _norm(al, 0.35)
+
+
 def _sonidos_acustica(S):
     """Las capas del sonido del mundo (1.7.8): cambio de marcha, suspensión, suelas, lluvia según dónde caiga,
     la música y la charla que salen por la puerta de un local y una risa. Con su propia semilla, para no cambiar
@@ -1830,7 +1992,7 @@ def _sonidos_acustica(S):
 
 # Sonidos que el juego reproduce en bucle: si los sustituyes, el final debe empalmar con el principio.
 PREFIJOS_BUCLE = ("amb_", "motor_", "lugar_", "loc_")
-BUCLES = {"amb_pabellon", "control_policia", "avion", "tren", "tranvia", "bajo_agua", "rodadura", "alarma", "sirena", "sirena_ambulancia", "fuego", "ganzua", "intermitente", "lluvia", "latido", "multitud", "helicoptero_policia", "guardacostas", "freno_tren", "paso_nivel", "caballos_galope", "viento_caida", "paracaidas_planeo", "propulsor", "lluvia_suelo", "lluvia_charco", "lluvia_cabina", "lluvia_chapa", "musica_local", "charla", "nave_iglesia", "procesion_banda"}
+BUCLES = {"amb_pabellon", "control_policia", "avion", "tren", "tranvia", "bajo_agua", "rodadura", "alarma", "sirena", "sirena_ambulancia", "fuego", "ganzua", "intermitente", "lluvia", "latido", "multitud", "helicoptero_policia", "guardacostas", "freno_tren", "paso_nivel", "caballos_galope", "viento_caida", "paracaidas_planeo", "propulsor", "lluvia_suelo", "lluvia_charco", "lluvia_cabina", "lluvia_chapa", "musica_local", "charla", "nave_iglesia", "procesion_banda", "estadio_publico", "aula_clase", "biblioteca_sala"}
 
 
 def es_bucle(nombre):

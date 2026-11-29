@@ -71,6 +71,9 @@ LOGROS = [
     ("pecios", tr("Buzo de los pecios"), tr("Saca todo lo que guardan los pecios del fondo del mar."),
      lambda p: bool(__import__("juego.pecios", fromlist=["x"]).PECIOS) and all(pe["id"] + ":" + c["id"] in p.j.pecios for pe in __import__("juego.pecios", fromlist=["x"]).PECIOS for c in pe["cosas"])),
     ("agua_limpia", tr("[Guardián|Guardiana] del agua"), tr("Saca cien kilos de basura del mar, de los ríos y de los lagos."), lambda p: p.j.stats.get("basura_kilos", 0) >= 100),
+    ("aficion", tr("De la grada de toda la vida"), tr("Ve diez partidos del Atlético Bravo en el Estadio Municipal."), lambda p: p.j.stats.get("partidos_vistos", 0) >= 10),
+    ("graduado", tr("[Graduado|Graduada] en San Lucero"), tr("Gradúate en una carrera de la universidad."), lambda p: p.j.stats.get("grados", 0) >= 1),
+    ("lector", tr("Ratón de biblioteca"), tr("Termina tres libros de la biblioteca."), lambda p: p.j.stats.get("libros_terminados", 0) >= 3),
     ("parroquia", tr("Parroquian[o|a]"), tr("Oye diez misas enteras y acompaña una procesión."), lambda p: p.j.stats.get("misas", 0) >= 10 and p.j.stats.get("procesiones", 0) >= 1),
 ]
 
@@ -175,6 +178,9 @@ class Extras2:
             ops.append(tr("San Lucero respira tranquila tras la caída de la banda de Los Lagartos."))
         if s.get("peces", 0) > 10:
             ops.append(tr("La lonja registra capturas récord esta semana."))
+        futbol = self.est_noticias()                             # el Atlético Bravo, con su temporada de verdad (estadio.py)
+        if futbol:
+            ops = [o for o in ops if o != tr("El Atlético Bravo empata a cero y sigue soñando con el ascenso.")] + futbol
         agua = self.limpieza_noticias()                          # el agua: quien limpia y lo que está sucio (limpieza.py)
         if agua:
             botas = tr("Los pescadores de Cala Brava denuncian que cada vez hay más botas viejas en el mar.")

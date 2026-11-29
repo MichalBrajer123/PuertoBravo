@@ -174,6 +174,11 @@ def empleo(p, l):
         return f
     ops = [Opcion(tr('{nombre}: ocho horas, unos {int} euros').format(nombre=(nombre), int=(int(paga * p.mult_trabajo('jornada')))), (lambda c=clave, n=nombre, pg=paga, s=salud: p.jornada(c, n, pg, s)),
                   ayuda=tr("Trabajo sin vehículo: pasan ocho horas y cobras. Una jornada al día. Sube tu prestigio entre los vecinos.")) for clave, nombre, paga, salud in ((x["id"], x["nombre"], int(x.get("paga", 0)), float(x.get("salud", 0))) for x in p.datos.get("jornadas", []))]
+    from . import universidad
+    ops += [Opcion(tr('{nombre}: ocho horas, unos {int} euros. Para titulados').format(nombre=nombre, int=int(paga * p.mult_trabajo('jornada'))),
+                   (lambda c=clave, n=nombre, pg=paga: p.jornada(c, n, pg, 0)),
+                   ayuda=tr("Un trabajo que te abre tu título de la universidad. Una jornada al día, como las demás; cuenta como turno en el contrato fijo de tu grado."))
+            for clave, nombre, paga in universidad.jornadas_titulado(p)]
     for tipo, nombre in NOMBRE_TRABAJO.items():
         ops.append(Opcion(tr('Oficio de {nombre}: eres {v}, con {servicios_de} servicios. Se hace con {get}').format(nombre=(nombre), v=(RANGOS[p.rango(tipo)]), servicios_de=(p.servicios_de(tipo)), get=(DONDE.get(tipo, tr('su vehículo')))), buscar(tipo),
                           ayuda=tr("Intro marca en el GPS dónde hay un vehículo de ese oficio. Cada ocho servicios asciendes y cobras un doce por ciento más.")))

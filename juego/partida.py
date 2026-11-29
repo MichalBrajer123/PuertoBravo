@@ -58,6 +58,9 @@ from .pecios import Pecios
 from .limpieza import Limpieza
 from .defensa import Defensa
 from .iglesias import Iglesias
+from .estadio import Estadio
+from .universidad import Universidad
+from .biblioteca import Biblioteca
 
 UMBRAL_ESTRELLAS = [1, 4, 8, 13, 20]
 
@@ -102,7 +105,7 @@ def migrar(d):
 
 class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3, Adultos, Vida, Online, EnLinea, Charla, Intimidad, Necesidades, Azar, Combustible, Realismo, MisVehiculos, Calle, Guerra,
               Domicilio, Atracos, Golpes, Vuelo, Pactos, Contratos, Reacciones, Convivencia, Agente, Compra, Reconquista, Escolta, Destinos, Honrado,
-              Alquiler, Mochila, Bolsa, Capo, Imperio, Persecucion, Recompensas, Tuneo, Acrobacias, Escuelas, Pecios, Limpieza, Defensa, Iglesias):
+              Alquiler, Mochila, Bolsa, Capo, Imperio, Persecucion, Recompensas, Tuneo, Acrobacias, Escuelas, Pecios, Limpieza, Defensa, Iglesias, Estadio, Universidad, Biblioteca):
     pausa_mundo = False
 
     def __init__(self, app, guardado=None, personaje=None):
@@ -223,6 +226,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.pecios_iniciar()            # buceo con propulsor y pecios (pecios.py)
         self.limpieza_iniciar()          # el agua limpia: la basura, la limpieza y quien tira basura (limpieza.py)
         self.iglesias_iniciar()          # la vida en las iglesias: la procesión que suena y las campanas que llaman a misa (iglesias.py)
+        self.estadio_iniciar()           # el Atlético Bravo: el público del estadio que se oye desde la calle (estadio.py)
         if guardado:
             self.cargar_dict(guardado)
         else:
@@ -2059,7 +2063,8 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
             self.decir(tr("No te quedan botiquines."), True)
         elif herido is not None:
             j.objetos["botiquin"] -= 1
-            herido.salud = min(self.salud_max_aliado(herido), herido.salud + 50)
+            from .biblioteca import extra_botiquin               # con primeros auxilios, el botiquín cura más (biblioteca.py)
+            herido.salud = min(self.salud_max_aliado(herido), herido.salud + 50 + extra_botiquin(self))
             self.son("curar", cat="interfaz")
             self.decir(tr('Curas a {nombre} con un botiquín. {salud} Te quedan {botiquin}.').format(nombre=herido.nombre, salud=self.salud_aliado_txt(herido), botiquin=j.objetos['botiquin']), True)
         elif lleno:
@@ -2067,7 +2072,8 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
             self.decir(tr("Tu salud ya está al máximo: guardas el botiquín."), True)
         else:
             j.objetos["botiquin"] -= 1
-            j.salud = min(j.salud_max, j.salud + 50)
+            from .biblioteca import extra_botiquin
+            j.salud = min(j.salud_max, j.salud + 50 + extra_botiquin(self))
             self.son("curar", cat="interfaz")
             self.decir(tr('Usas un botiquín. Salud {int}. Te quedan {botiquin}.').format(int=(int(j.salud)), botiquin=(j.objetos['botiquin'])), True)
 
@@ -2146,6 +2152,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.actualizar_limpieza(dt)                             # quien tira basura cerca del agua (limpieza.py)
         self.actualizar_defensa(dt)                              # el gas pimienta: quien lo ha recibido tose hasta que se le pasa (defensa.py)
         self.actualizar_iglesias(dt)                             # las campanas de misa y la banda de la procesión (iglesias.py)
+        self.actualizar_estadio(dt)                              # el público del Municipal cuando juega en casa el Atlético (estadio.py)
         self.actualizar_adultos(dt)
         self.actualizar_calle(dt)
         self.actualizar_reconquista(dt)
@@ -2250,6 +2257,8 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         locales.dia(self)                                        # los locales que has tomado: lo que dan y lo que trama su dueño de antes (issue 55)
         self.dia_limpieza()                                      # el agua que nadie limpia se ensucia un poco (limpieza.py)
         self.dia_iglesias()                                      # los cepillos y la boda a la que no fuiste (iglesias.py)
+        self.dia_estadio()                                       # las apuestas al fútbol y el final de la temporada (estadio.py)
+        self.dia_biblioteca()                                    # los préstamos que vencen y los que van con retraso (biblioteca.py)
         from . import sistemas
         sistemas.paga(self)
         sistemas.sucesos_territorio(self)
@@ -2399,7 +2408,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
                         extra = " " + self.pista_de_llegada(nuevo)
                     elif nuevo.tipo in ("muelle", "embarcadero", "estacion", "pesca"):
                         extra = tr(" Pulsa Intro.")
-                    elif nuevo.tipo != "monumento" or self.es_iglesia_activa(nuevo):
+                    elif nuevo.tipo != "monumento" or self.es_iglesia_activa(nuevo) or self.es_ciudad_activa(nuevo):
                         extra = tr(" Pulsa Intro para entrar.")
                     self.decir(nuevo.nombre + "." + extra)
         # objetos: bucle localizador y recogida automática del dinero
