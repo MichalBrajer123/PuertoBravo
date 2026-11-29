@@ -666,6 +666,7 @@ class Combate:
             self._ultimo_delito = (texto, self.t)                # si con esto sube el nivel, se dice por qué (actualizar_policia)
         j.puntos_busqueda += puntos
         self.sv_delito(puntos)                                   # en un servidor, la cuenta la lleva él
+        self.jus_apuntar(texto, puntos)                          # por si te detienen estos días, va a la causa (justicia.py)
 
     def poner_busqueda(self, nivel):
         if self.cfg["sin_policia"]:
@@ -1124,7 +1125,7 @@ class Combate:
         j = self.j
         self.rendido = None
         nivel = j.estrellas
-        if not sin_trato and self.cfg["multas"] and 1 <= j.estrellas <= 2 and j.dinero >= self.coste_multa() and not self.mision:
+        if not sin_trato and self.cfg["multas"] and 1 <= j.estrellas <= 2 and j.dinero >= self.coste_multa() and not self.mision and not self.jus_buscado():
             self._trato_policia()                                # con poca búsqueda y dinero en el bolsillo, se puede arreglar
             return
         self.transicion = True
@@ -1142,8 +1143,12 @@ class Combate:
         if dura:                                                 # rendirse con mucha búsqueda: más caro cuanto más nivel
             multa, horas, todas = self._pena_rendicion(nivel)
             j.stats["rendiciones"] = j.stats.get("rendiciones", 0) + 1
+        juez = self.jus_aplica(nivel)                            # con El juicio y la cárcel, una detención grave va al juez (justicia.py)
+        if juez:
+            multa = 0                                            # no hay multa en comisaría: lo que toque, lo dirá la sentencia
         j.dinero -= multa
-        for ident in [a for a in j.armas if a in self.armas_d and (self.armas_d[a]["tipo"] in ("fuego", "explosivo") or (todas and a != "punos" and self.armas_d[a]["tipo"] != "defensa"))]:
+        quitadas = [a for a in j.armas if a in self.armas_d and (self.armas_d[a]["tipo"] in ("fuego", "explosivo") or (todas and a != "punos" and self.armas_d[a]["tipo"] != "defensa"))]
+        for ident in quitadas:
             del j.armas[ident]
         if todas:
             j.blindaje = 0.0
@@ -1153,7 +1158,7 @@ class Combate:
         j.efectos = []
         a_salvo = self.oculto_esconde()                          # escondido en el compartimento oculto de tu vehículo, no te lo quitan (tuneo.py)
         requisado = 0 if a_salvo else self.perder_mercancia()
-        if requisado:
+        if requisado and not juez:
             multa_extra = min(j.dinero, requisado * self.precio("multa_mercancia", 20))
             j.dinero -= multa_extra
             multa += multa_extra
@@ -1164,7 +1169,9 @@ class Combate:
         if robados:
             quitado.append(tr("el objeto robado de la mochila") if robados == 1 else tr('los {robados} objetos robados de la mochila').format(robados=(robados)))
         cargos = int(getattr(j, "cargos_helicoptero", 0) or 0)
-        if cargos:                                               # los helicópteros derribados se pagan al caer
+        if cargos and juez:                                      # con juicio, los helicópteros van a la causa
+            j.cargos_helicoptero = 0
+        elif cargos:                                             # los helicópteros derribados se pagan al caer
             from . import calle
             extra = min(j.dinero, int(cargos * calle.aj("helicoptero_multa")))
             j.dinero -= extra
@@ -1181,6 +1188,8 @@ class Combate:
                 self.fallar_mision(tr("Te han detenido."))
         self.son("celda", cat="interfaz")
         j.ciudadania = max(0.0, j.ciudadania - 5)
+        if juez:                                                 # el calabozo, el juez de guardia, la fianza o la cárcel (justicia.py)
+            return self.jus_tras_detencion(c, nivel, quitadas, requisado, robados, cargos, fin)
         self.hon_antecedente(1 if nivel <= 2 else 2 if nivel == 3 else 3, tr('Detención con búsqueda de nivel {max}').format(max=(max(1, nivel))) + (tr(", con ingreso en prisión") if nivel >= 4 else ""))
         if dura:
             texto = (tr('Te entregas con las manos arriba y nadie dispara. Te esposan y te llevan a {nombre}. Con nivel de búsqueda {nivel} no hay trato que valga: sales {horas} horas después, con {multa} euros menos y sin tus armas de fuego').format(nombre=(c.nombre), nivel=(nivel), horas=(horas), multa=(multa)) + (tr(", ni las demás armas, ni el chaleco") if todas else "") + tr('. Son las {hora_txt}.').format(hora_txt=(self.hora_txt())))
