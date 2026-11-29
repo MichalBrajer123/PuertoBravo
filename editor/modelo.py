@@ -207,6 +207,9 @@ class Catalogo:
         if ref == "donde_basura":                                # dónde sale la basura de las rondas de limpieza (issue 67)
             from .esquema_limpieza import DONDE
             return list(DONDE)
+        if ref == "donde_arma":                                  # en qué más locales se vende un arma, como el espray de defensa
+            from .esquema_defensa import DONDE_ARMA
+            return list(DONDE_ARMA)
         if ref == "sitio_noche":
             from .esquema_noches import SITIOS
             return list(SITIOS)

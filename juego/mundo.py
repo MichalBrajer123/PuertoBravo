@@ -88,7 +88,9 @@ SECCIONES_VIDA = ("recogida_pareja", "sucesos", "prendas", "complementos", "prot
                   # más para los vehículos (issue 58, 1.8.0): tuneo, saltos, paracaídas, escuelas y buceo
                   "tuneo", "claxones", "saltos", "rampas", "paracaidas", "paracaidas_saltos", "dianas", "escuelas", "retos", "buceo", "pecios",
                   # trabajar detrás del mostrador y los locales tuyos (issue 55, 1.8.0)
-                  "dependiente", "clientes_tienda", "mostradores", "locales_propios", "tomar_locales", "concesionario_propio", "compradores_coches")
+                  "dependiente", "clientes_tienda", "mostradores", "locales_propios", "tomar_locales", "concesionario_propio", "compradores_coches",
+                  # el gas pimienta y el suceso de noche en que alguien te sigue (1.8.1, defensa.py)
+                  "defensa")
 # El tiempo libre (1.8.0, ocio.json): billar, dardos, bolos, golf, tenis, pulsos, póquer, caballos, caza y carreras deportivas.
 # Cómo suena el mundo (acustica.json, acustica.py): los ajustes, los grupos de la mezcla, el eco de cada sitio y las suelas
 SECCIONES_ACUSTICA = ("ajustes_acustica", "grupos_sonido", "ecos_lugares", "suelas_sonido")
@@ -287,6 +289,7 @@ def cargar_datos(con_mods=True, traducir=True):
     pecios.configurar(d)
     from . import limpieza                                     # noqa: F401  (apunta sus ajustes al cargarse)
     from . import agente, ajustes, alquiler, atracos, bolsa, capo, compra, contratos, convivencia, dependiente, desguace, domicilio, encuentros, escolta, honrado, locales, mochila, necesidades, ocio, pactos, persecucion, reacciones, recompensas, reconquista, vestuario      # noqa: F401  (cada uno apunta sus ajustes al cargarse)
+    from . import defensa                                      # noqa: F401  (el gas pimienta: apunta sus ajustes al cargarse)
     ajustes.configurar_todos(d)
     from . import acustica                                       # cómo suena el mundo: grupos, ecos, suelas, lluvia y locales
     acustica.configurar(d)

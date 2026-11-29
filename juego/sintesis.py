@@ -10,7 +10,7 @@ import os
 import numpy as np
 
 SR = 44100
-VERSION_CACHE = 32
+VERSION_CACHE = 33
 PI2 = 2 * np.pi
 
 
@@ -1451,6 +1451,7 @@ def _ocio():
     _poner(cq, _filtro(rq.standard_normal(int(SR * 0.04)), 300, 2500) * _decae(0.04, 0.01), 0.7, 0.35)
     S["cinturon_quitar"] = _norm(cq, 0.5)
     _sonidos_limpieza(S)
+    _sonidos_defensa(S)
     return S
 
 
@@ -1523,6 +1524,61 @@ def _sonidos_limpieza(S):
     for k, f in enumerate((659.3, 830.6, 987.8)):
         _poner(al, _nota(f, 0.4, 0.12, (1, 0.3, 0.08)), 0.06 + 0.12 * k, 0.8)
     S["agua_limpia"] = _norm(al, 0.45)
+
+
+def _sonidos_defensa(S):
+    """El gas pimienta (1.8.1): la pulverización, el espray vacío, la tos, el quejido de escozor y el aviso de que alguien
+    te sigue. Cada uno con su propia semilla, para no cambiar ningún otro; la tos y el quejido son voces sin palabras,
+    a las que el juego cambia el tono según quien tose."""
+    r = np.random.default_rng(8101)                              # la pulverización: el clic del pulsador y el siseo a presión que sale
+    es = np.zeros(int(SR * 0.7))
+    _poner(es, _filtro(r.standard_normal(int(SR * 0.012)), 1500, 7000) * _decae(0.012, 0.003, 0.0003), 0.0, 0.7)
+    tv = _t(0.55)
+    sis = _filtro(r.standard_normal(len(tv)), 3500, 11000) * np.minimum(1.0, tv / 0.015) * np.exp(-tv / 0.32) * (0.85 + 0.15 * np.sin(PI2 * 23 * tv))
+    _poner(es, sis, 0.02, 1.0)
+    _poner(es, _filtro(r.standard_normal(len(tv)), 900, 3000) * np.minimum(1.0, tv / 0.02) * np.exp(-tv / 0.12), 0.02, 0.25)
+    S["espray"] = _norm(_bordes(es, 6), 0.55)
+    r = np.random.default_rng(8102)                              # el espray vacío: el clic del pulsador y dos escupitajos flojos de aire, sin gas
+    va = np.zeros(int(SR * 0.45))
+    _poner(va, _filtro(r.standard_normal(int(SR * 0.012)), 1500, 7000) * _decae(0.012, 0.003, 0.0003), 0.0, 0.8)
+    for t0, g in ((0.03, 0.5), (0.17, 0.3)):
+        _poner(va, _filtro(r.standard_normal(int(SR * 0.06)), 2000, 6000) * _decae(0.06, 0.012, 0.002), t0, g)
+    _poner(va, _filtro(r.standard_normal(int(SR * 0.012)), 1200, 5000) * _decae(0.012, 0.003, 0.0003), 0.3, 0.5)
+    S["espray_vacio"] = _norm(va, 0.45)
+    r = np.random.default_rng(8103)                              # la tos: dos golpes de tos ronca, con la voz cerrada y el aire que raspa
+    to = np.zeros(int(SR * 0.85))
+    for t0, f0, g in ((0.0, 150.0, 1.0), (0.36, 135.0, 0.8)):
+        d = 0.26
+        tv = _t(d)
+        env = np.minimum(1.0, tv / 0.006) * np.exp(-tv / 0.07)
+        voz = _filtro(_barrido(f0, f0 * 0.8, d, "sierra"), 250, 2200) * 0.6
+        aire = _filtro(r.standard_normal(len(tv)), 400, 3500)
+        golpe = (voz + aire) * env
+        _poner(to, golpe, t0, g)
+        _poner(to, _filtro(r.standard_normal(int(SR * 0.12)), 600, 2500) * _decae(0.12, 0.05, 0.02), t0 + 0.12, 0.15 * g)
+    S["tos"] = _norm(_bordes(to, 5), 0.55)
+    r = np.random.default_rng(8104)                              # el quejido de escozor: un «ah» ahogado que baja, con la respiración entrecortada
+    qu = np.zeros(int(SR * 1.0))
+    tv = _t(0.75)
+    fv = 230 - 70 * (tv / 0.75) + 6 * np.sin(PI2 * 6 * tv)
+    fase = PI2 * np.cumsum(fv) / SR
+    glot = 2 * ((fase / PI2) % 1.0) - 1
+    voz = _filtro(glot, 500, 1300) + 0.5 * _filtro(glot, 1800, 2600)
+    voz = voz * np.minimum(1.0, tv / 0.04) * np.minimum(1.0, (0.75 - tv) / 0.25)
+    _poner(qu, voz, 0.0, 0.7)
+    _poner(qu, _filtro(r.standard_normal(len(tv)), 800, 4000) * np.minimum(1.0, tv / 0.04) * np.exp(-tv / 0.5), 0.0, 0.2)
+    for t0 in (0.8, 0.9):
+        _poner(qu, _filtro(r.standard_normal(int(SR * 0.07)), 1500, 5000) * _decae(0.07, 0.02, 0.01), t0, 0.25)
+    S["escozor"] = _norm(_bordes(qu, 5), 0.5)
+    r = np.random.default_rng(8105)                              # alguien te sigue: un zumbido grave que crece, con un batido inquieto y una nota aguda disonante
+    ac = np.zeros(int(SR * 1.8))
+    tv = _t(1.6)
+    sube = np.minimum(1.0, tv / 1.1) * np.minimum(1.0, (1.6 - tv) / 0.3)
+    dron = _seno(55, 1.6) + 0.8 * _seno(58.3, 1.6) + 0.3 * _filtro(_sierra(110, 1.6), hi=400)
+    _poner(ac, dron * sube, 0.0, 0.8)
+    _poner(ac, (_seno(1244.5, 1.6) + 0.6 * _seno(1318.5, 1.6)) * sube ** 2 * 0.12, 0.0, 1.0)
+    _poner(ac, _filtro(r.standard_normal(len(tv)), 60, 300) * sube * 0.3, 0.0, 1.0)
+    S["acecho"] = _norm(_bordes(ac, 8), 0.5)
 
 
 def _sonidos_acustica(S):

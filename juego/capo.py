@@ -460,6 +460,15 @@ class Capo:
             self.personas.append(q)
             self.decir(tr("Le plantas cara. Saca la navaja."), True)
 
+        def rociar():
+            app.cerrar(m)
+            x, y = self.pos()
+            q = Persona("enemigo", *self.mundo.punto_libre(x + 1.5, y))
+            q.nombre, q.arma, q.hostil, q.estado, q.salud = tr("Atracador"), "navaja", True, "ataca", 60.0
+            q.agresor = q.huye_gas = True                        # te estaba atracando: defenderte no es delito
+            self.personas.append(q)
+            self.rociar_a(q, self.armas_d.get(self.espray()))
+
         def correr():
             app.cerrar(m)
             if random.random() < 0.5:
@@ -469,6 +478,9 @@ class Capo:
                 self.decir(tr('Te alcanza y te quita {quita} euros.').format(quita=(quita)), True)
         m = Menu(app, AJ.frase("frases_atraco_calle"), [Opcion(tr('Darle lo que llevas: pierdes {quita} euros').format(quita=(quita)), dar,
                                                                 ayuda=tr("Se va sin hacerte daño. Solo pierdes una parte de lo que llevas encima, y te baja el ánimo. Lo del banco y lo de casa no lo toca.")),
+                                                         ] + ([Opcion(tr("Rociarle con el gas pimienta"), rociar,
+                                                                      ayuda=tr("Le das en la cara: tose, no ve y durante unos segundos no puede hacerte nada. Casi siempre se va. Defenderte así no es delito."))]
+                                                              if self.espray() and self.cargas_espray() > 0 else []) + [
                                                          Opcion(tr("Plantarle cara"), plantar, ayuda=tr("Saca la navaja y te ataca: tienes que pelear con él. No pierdes nada si le ganas.")),
                                                          Opcion(tr("Echar a correr"), correr, ayuda=tr("La mitad de las veces le dejas atrás; si te alcanza, te quita lo mismo que si se lo hubieras dado."))], escapable=False)
         app.abrir(m)

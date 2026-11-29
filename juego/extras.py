@@ -109,6 +109,9 @@ class Extras:
         if self.arma()["id"] == "punos":
             self.decir(tr("Para atracar a alguien tienes que empuñar un arma."), True)
             return
+        if self.arma().get("tipo") == "defensa":                 # el gas pimienta es para defenderse (defensa.py)
+            self.decir(tr("El espray de defensa es para defenderte, no para atracar a nadie."), True)
+            return
         p = min(cerca, key=lambda p: p.dist(j.x, j.y))
         if getattr(p, "atracado", False):
             self.decir(tr("A ese ya le has quitado todo."), True)

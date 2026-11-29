@@ -30,6 +30,8 @@ def _grado(valor, tramos, ultimo):
 def ficha_corta(a):
     """Lo justo para comparar armas de un vistazo, en la propia opción del menú."""
     cuerpo = a.get("tipo") == "cuerpo"
+    if a.get("tipo") == "defensa":
+        return tr('sin daño, alcance {_num} metros').format(_num=(_num(a.get('alcance', 0))))
     return tr('daño {_num}, ').format(_num=(_num(a.get('dano', 0)))) + (tr("cuerpo a cuerpo") if cuerpo else tr('alcance {_num} metros').format(_num=(_num(a.get('alcance', 0)))))
 
 
@@ -37,6 +39,13 @@ def ficha_arma(a):
     """Daño, alcance, cadencia y precisión de un arma, con palabras y con cifras. Sale de los datos del arma, así que vale para las de los mods."""
     dano, alcance, cad, prec = float(a.get("dano", 0)), float(a.get("alcance", 0)), float(a.get("cadencia", 1) or 1), float(a.get("precision", 1))
     tipo = a.get("tipo")
+    if tipo == "defensa":
+        from .defensa import aturde, cargas
+        return " ".join((tr('Daño: ninguno, es un espray de defensa. A quien le da en la cara le deja tosiendo, sin ver y sin poder atacar unos {n} segundos.').format(n=_num(aturde(a))),
+                         tr('Alcance: {_num} metros.').format(_num=_num(alcance)),
+                         tr('Cadencia: una pulverización cada {v} segundos.').format(v=_num(cad)),
+                         tr('Trae {n} pulverizaciones; cuando se acaba, se compra otro.').format(n=cargas(a)),
+                         tr('Llevarlo es legal. Usarlo para defenderte no es delito; usarlo contra quien no te ha hecho nada, sí.')))
     golpe = tr("por golpe") if tipo == "cuerpo" else tr("por explosión, en el centro") if tipo == "explosivo" else tr("por bala")
     partes = [tr('Daño {_grado}: {_num} puntos {golpe}; un peatón aguanta 50 y tú, 100').format(_grado=(_grado(dano, ((20, 'bajo'), (40, 'medio'), (70, 'alto')), tr('muy alto'))), _num=(_num(dano)), golpe=(golpe))]
     if tipo == "cuerpo":
@@ -68,12 +77,15 @@ def ayuda_arma(a):
 
 def unidad(a, n):
     """«bala», «granada», «cóctel»...: lo dicen los datos de cada arma («unidad»: singular|plural)."""
-    sing, _, plur = str(a.get("unidad") or "bala|balas").partition("|")
+    sing, _, plur = str(a.get("unidad") or (tr("pulverización|pulverizaciones") if a.get("tipo") == "defensa" else "bala|balas")).partition("|")
     return sing if n == 1 else (plur or sing + "s")
 
 
 def municion_txt(a, m):
-    """La munición de un arma tuya, con su unidad: «12 balas y 30 de reserva», «1 granada y 2 de reserva»."""
+    """La munición de un arma tuya, con su unidad: «12 balas y 30 de reserva», «1 granada y 2 de reserva». Un espray, sus pulverizaciones."""
+    if a.get("tipo") == "defensa":
+        from .defensa import carga_txt
+        return tr('quedan {v}').format(v=carga_txt(m['cargador'])) if m['cargador'] > 0 else tr("vacío")
     return tr('{cargador} {unidad} y {reserva} de reserva').format(cargador=(m['cargador']), unidad=(unidad(a, m['cargador'])), reserva=(m['reserva']))
 
 # A esta distancia de ti, quien huye se ha puesto a salvo y deja la calle (sale otro en su lugar más tarde).
@@ -119,7 +131,7 @@ class Combate:
         a = self.arma()
         self.son("amartillar", vol=0.4, cat="interfaz")
         t = a["nombre"]
-        if a["tipo"] in ("fuego", "explosivo"):
+        if a["tipo"] in ("fuego", "explosivo", "defensa"):
             m = j.armas[j.arma]
             t += ", " + municion_txt(a, m)
         self.decir(t, True)
@@ -222,6 +234,9 @@ class Combate:
         fuego = a["tipo"] == "fuego"
         if a["tipo"] == "explosivo":
             self._lanzar_explosivo(a, x, y)
+            return
+        if a["tipo"] == "defensa":                               # el espray de gas pimienta (defensa.py)
+            self.rociar(a)
             return
         if j.veh and not fuego:
             self.decir(tr("Desde el vehículo solo puedes usar armas de fuego: pulsa I para elegir una, Q para fijar a quien tengas cerca y Control para disparar."), True)
@@ -830,6 +845,8 @@ class Combate:
                 continue
             if p.tipo == "perro_policia":                        # lo mueve persecucion.py
                 continue
+            if getattr(p, "acecha", False) or getattr(p, "t_gas", 0) > 0:     # quien te sigue lo mueve el suceso; con el gas en la cara, nadie ataca ni persigue (defensa.py)
+                continue
             if p.estado == "sigue" and p.tipo == "civil":            # alguien que se ha venido contigo un rato
                 self.paso_seguidor(p, dt)
                 continue
@@ -1126,7 +1143,7 @@ class Combate:
             multa, horas, todas = self._pena_rendicion(nivel)
             j.stats["rendiciones"] = j.stats.get("rendiciones", 0) + 1
         j.dinero -= multa
-        for ident in [a for a in j.armas if a in self.armas_d and (self.armas_d[a]["tipo"] in ("fuego", "explosivo") or (todas and a != "punos"))]:
+        for ident in [a for a in j.armas if a in self.armas_d and (self.armas_d[a]["tipo"] in ("fuego", "explosivo") or (todas and a != "punos" and self.armas_d[a]["tipo"] != "defensa"))]:
             del j.armas[ident]
         if todas:
             j.blindaje = 0.0

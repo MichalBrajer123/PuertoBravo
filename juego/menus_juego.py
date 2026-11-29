@@ -674,7 +674,7 @@ def menu_sucesos(app):
             if s["id"] not in cfg["sucesos_apagados"]:
                 apagados.append(s["id"])
             cfg["sucesos_apagados"] = apagados
-        ayuda_ = (tr("Con enemigos: hay que pelear.") if s.get("violento") else tr("Sin enemigos."))
+        ayuda_ = str(s.get("ayuda") or "") or (tr("Con enemigos: hay que pelear.") if s.get("violento") else tr("Sin enemigos."))
         if s.get("mapas"):
             ayuda_ += " " + tr("Solo sale en algunas localidades.")
         return Opcion(lambda: f"{s.get('nombre', s['id'])}: {tr('no') if s['id'] in cfg['sucesos_apagados'] else tr('sí')}", ajuste=aj, ayuda=ayuda_)
@@ -1506,7 +1506,7 @@ def movil(p):
             if ident in j.armas:
                 a = p.armas_d[ident]
                 t = f"{p.orden_armas.index(ident) + 1}: {a['nombre']}"
-                if a["tipo"] in ("fuego", "explosivo"):
+                if a["tipo"] in ("fuego", "explosivo", "defensa"):
                     from .combate import municion_txt
                     t += ", " + municion_txt(a, j.armas[ident])
                 ops.append(Opcion(t + ", " + ficha_corta(a), ayuda=ayuda_arma(a)))
@@ -1566,6 +1566,9 @@ def movil(p):
 
     def ops():
         lista = [Opcion(tr("Objetivo actual"), lambda: app.decir(p.objetivo_txt(), True), ayuda=tr("Dice qué tienes que hacer ahora en la misión o el trabajo en curso, o qué misión te espera si no tienes ninguna.")),
+                 Opcion(tr("Llamar al 112, emergencias"), lambda: (app.cerrar(menu), p.llamar_112()),
+                        ayuda=tr("Si alguien te sigue o te está atacando, viene una patrulla o avisan a la más cercana. Si ya ha pasado, lo cuentas y toman nota. "
+                              "Para que te curen, la ambulancia está en Servicios.")),
                  Opcion(tr("Misiones disponibles"), misiones, ayuda=tr("Las misiones que puedes hacer ahora, con dónde empieza cada una. Intro marca el sitio en el GPS.")),
                  Opcion(tr("Diario: lo que ha pasado y repetir misiones"), diario,
                         ayuda=tr("Un resumen de por dónde vas en la historia y la lista de las misiones que has hecho. Desde ahí puedes repetir cualquiera."))]
@@ -1682,6 +1685,9 @@ def menu_armas(p):
             t = a["nombre"]
             if a["tipo"] in ("fuego", "explosivo"):
                 t += tr(', {v} disparos').format(v=(j.armas[ident]['cargador'] + j.armas[ident]['reserva']))
+            elif a["tipo"] == "defensa":
+                from .combate import municion_txt
+                t += ", " + municion_txt(a, j.armas[ident])
             ops.append(Opcion(t + ", " + ficha_corta(a) + (tr(", en la mano") if ident == j.arma else ""), elegir(ident), ayuda=ayuda_arma(a)))
     m = Menu(app, tr("Tus armas"), ops, intro=tr("Intro para empuñar. F1 describe el arma: daño, alcance, cadencia y precisión"))
     m.i = next((k for k, i in enumerate([i for i in p.orden_armas if i in j.armas]) if i == j.arma), 0)
@@ -2173,6 +2179,13 @@ def donde_se_vende(a):
     return a.get("donde") or "armeria"
 
 
+def se_vende_en(a, tipo):
+    """¿Se vende esa arma en ese tipo de local? En el suyo («donde») y en los de «tambien_en», como el espray de defensa,
+    que está en las farmacias y en algunas tiendas."""
+    otros = a.get("tambien_en") if isinstance(a.get("tambien_en"), list) else []
+    return tipo == donde_se_vende(a) or tipo in otros
+
+
 def armas_en_venta(p, l, factor=1.0, con_arma=False):
     """Las armas que se venden en un local que no es una armería (una tienda, una casa de empeños), y su munición."""
     j = p.j
@@ -2183,6 +2196,14 @@ def armas_en_venta(p, l, factor=1.0, con_arma=False):
                 if p.pagar(int(a["precio"] * factor)):
                     p.dar_arma(a["id"], a.get("balas", 0))
                     p.son("dinero", cat="interfaz")
+            elif a["tipo"] == "defensa":                         # un espray nuevo: el viejo, a la basura, y otra vez todas las pulverizaciones
+                from .defensa import cargas, carga_txt
+                if j.armas[a["id"]]["cargador"] >= cargas(a):
+                    p.app.decir(tr('Tu {nombre} está lleno: {v}.').format(nombre=(a['nombre'].lower()), v=(carga_txt(cargas(a)))), True)
+                elif p.pagar(int(a["precio"] * factor)):
+                    j.armas[a["id"]]["cargador"] = cargas(a)
+                    p.son("dinero", cat="interfaz")
+                    p.app.decir(tr('Compras otro espray: {v}.').format(v=(carga_txt(cargas(a)))), True)
             elif a["tipo"] == "cuerpo":
                 p.app.decir(tr('Ya tienes {nombre}.').format(nombre=(a['nombre'])), True)
             elif p.pagar(int(a.get("precio_balas", 0) * factor)):
@@ -2195,11 +2216,14 @@ def armas_en_venta(p, l, factor=1.0, con_arma=False):
         def f():
             if a["id"] not in j.armas:
                 return tr('{nombre}: {int} euros. {capitalize}').format(nombre=(a['nombre']), int=(int(a['precio'] * factor)), capitalize=(ficha_corta(a).capitalize()))
+            if a["tipo"] == "defensa":
+                from .defensa import carga_txt
+                return tr('Otro {nombre}, lleno: {int} euros. Al tuyo le quedan {v}').format(nombre=(a['nombre'].lower()), int=(int(a['precio'] * factor)), v=(carga_txt(j.armas[a['id']]['cargador'])))
             if a["tipo"] == "cuerpo":
                 return tr('{nombre}: ya la tienes').format(nombre=(a['nombre']))
             return tr('Munición para {nombre}, {get} balas: {int} euros. Tienes {reserva} de reserva').format(nombre=(a['nombre']), get=(a.get('balas', 0)), int=(int(a.get('precio_balas', 0) * factor)), reserva=(j.armas[a['id']]['reserva']))
         return f
-    lista = [(a, Opcion(texto(a), comprar(a), ayuda=ayuda_arma(a))) for a in p.datos["armas"] if a.get("precio", 0) > 0 and donde_se_vende(a) == l.tipo]
+    lista = [(a, Opcion(texto(a), comprar(a), ayuda=ayuda_arma(a))) for a in p.datos["armas"] if a.get("precio", 0) > 0 and se_vende_en(a, l.tipo)]
     return lista if con_arma else [o for a, o in lista]
 
 
@@ -2237,7 +2261,7 @@ def _armeria(p, l):
             if a["precio"] <= 0:
                 continue
             if a["id"] not in j.armas:
-                if donde_se_vende(a) != "armeria":               # esa se compra en otro tipo de local; aquí, solo su munición
+                if not se_vende_en(a, "armeria"):                # esa se compra en otro tipo de local; aquí, solo su munición
                     continue
                 lista.append(Opcion(tr('{nombre}: {int} euros. {capitalize}').format(nombre=(a['nombre']), int=(int(a['precio'] * factor)), capitalize=(ficha_corta(a).capitalize())), comprar(a), ayuda=ayuda_arma(a)))
             elif a["tipo"] in ("fuego", "explosivo"):
@@ -2358,7 +2382,7 @@ def _salud_intima(p):
 
 
 def _farmacia(p, l):
-    _menu_lugar(p, l, [_comprar_objeto(p, "botiquin")] + _salud_intima(p))
+    _menu_lugar(p, l, [_comprar_objeto(p, "botiquin")] + armas_en_venta(p, l) + _salud_intima(p))      # y el espray de defensa
 
 
 def _agua(p):

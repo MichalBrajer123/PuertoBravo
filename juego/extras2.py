@@ -86,7 +86,7 @@ def _puntos_max():
 
 
 # Las clases de suceso callejero que sabe llevar el juego; cada suceso de los datos (sección sucesos) es de una.
-CLASES_SUCESO = ("objeto", "atraco", "banda")
+CLASES_SUCESO = ("objeto", "atraco", "banda", "acoso")      # acoso: de noche, alguien te sigue (defensa.py)
 
 
 def _rango(v, lo, hi):
@@ -229,6 +229,8 @@ class Extras2:
                 continue
             if s.get("mapas") and self.mundo.id not in s["mapas"]:
                 continue
+            if s.get("clase") == "acoso" and not self.acoso_posible():      # solo de noche y a pie
+                continue
             out.append(s)
         return out
 
@@ -238,6 +240,9 @@ class Extras2:
         if ev:
             ev["t"] -= dt
             s = ev.get("suceso") or {}
+            if ev.get("clase") == "acoso":                       # de noche, alguien te sigue: lo lleva defensa.py
+                self.acoso_paso(ev, dt)
+                return
             malos = [p for p in ev.get("personas", []) if p.tipo == "enemigo"]
             if ev.get("clase", ev["tipo"]) in ("atraco", "banda") and malos and all(p.muerto for p in malos):
                 self._fin_evento(s.get("gracias") or tr("Los vecinos, agradecidos, hacen una colecta para ti."), ev["premio"])
@@ -264,8 +269,11 @@ class Extras2:
             self.t_evento = 20
             return
         x, y = pos
-        self.son(s.get("sonido") or "evento", cat="interfaz")
         tipo = s["clase"]
+        if tipo == "acoso":                                      # suena y se anuncia en defensa.py
+            self.empezar_acoso(s)
+            return
+        self.son(s.get("sonido") or "evento", cat="interfaz")
         lo, hi = _rango(s.get("premio"), 150, 400)
         aviso = str(s.get("aviso") or s.get("nombre") or "")
         if tipo == "objeto":

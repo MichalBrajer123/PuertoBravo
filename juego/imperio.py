@@ -987,7 +987,7 @@ class Imperio:
             return False, self.imp_motivo()
         if self.de_servicio():
             return False, tr("Estás de servicio. Esto no es para quien lleva placa.")
-        if self.j.arma == "punos":
+        if self.j.arma == "punos" or (self.armas_d.get(self.j.arma) or {}).get("tipo") == "defensa":
             return False, tr("Con las manos no: empuña algo con lo que romper cristales.")
         if self.atracadas.get("destrozo:" + l.id) == self.dia:
             return False, tr("Hoy ya no queda nada que romper aquí.")

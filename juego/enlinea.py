@@ -107,6 +107,8 @@ def huella_datos(datos):
             continue
         partes.append(["mapa", m.get("id"), sorted(str(l.get("id")) for l in m.get("lugares", [])), sorted(str(b.get("id")) for b in m.get("barrios", []))])
     for a in sorted(datos.get("armas", []), key=lambda a: str(a.get("id"))):
+        if a.get("tipo") == "defensa":           # el espray de defensa no lo arbitra el servidor: solo vale en tu juego (defensa.py)
+            continue
         partes.append(["arma", a.get("id"), a.get("dano"), a.get("alcance"), a.get("cadencia"), a.get("precision")])
     partes.append(["vehiculos", sorted(str(v.get("id")) for v in datos.get("vehiculos", []))])
     partes.append(["misiones", sorted(str(m.get("id")) for m in datos.get("misiones", []) if not callable(m.get("al_completar")) and not m.get("generada") and not m.get("honrada"))])
@@ -141,6 +143,8 @@ def mundo_servidor():
             "abiertos": sorted([int(k[0]), int(k[1])] for k, v in getattr(m, "bloques", {}).items() if v != "pared") if m.tipo != "mar" else [],
             "barrios": [{"id": b["id"], "nombre": b.get("nombre", b["id"])} for b in c.get("barrios", [])]}
     for a in datos["armas"]:
+        if a.get("tipo") == "defensa":           # el servidor no lo conoce: el espray no afecta a otros jugadores ni a su gente
+            continue
         out["armas"][a["id"]] = {"nombre": a["nombre"], "tipo": a.get("tipo", "cuerpo"), "dano": a.get("dano", 0), "alcance": a.get("alcance", 2),
                                  "cadencia": a.get("cadencia", 0.5), "precision": a.get("precision", 0.8), "radio": a.get("radio", 0), "automatica": bool(a.get("automatica"))}
     for v in datos["vehiculos"]:
@@ -1967,6 +1971,9 @@ class EnLinea:
             return False
         if self.arma()["id"] == "punos":
             self.decir(tr("Para atracar a alguien tienes que empuñar un arma."), True)
+            return True
+        if self.arma().get("tipo") == "defensa":
+            self.decir(tr("El espray de defensa es para defenderte, no para atracar a nadie."), True)
             return True
         self.son("grito", vol=0.5)
         self.red.enviar({"t": "atraco", "a": r.id})

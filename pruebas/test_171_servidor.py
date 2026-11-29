@@ -1186,7 +1186,7 @@ def test_lo_nuevo_de_la_1_7_1_jugando_conectado_a_un_servidor(dos, tmp_path):
         srv = b_.srv
         ja = srv.jugadores[pa.red.id]
         # ---- tanda 2: el servidor conoce todas las armas y todos los vehículos de esta versión, también los nuevos
-        assert set(pa.armas_d) <= set(srv.mundo["armas"]) and set(pa.modelos) <= set(srv.mundo["modelos"])
+        assert {i for i, a in pa.armas_d.items() if a.get("tipo") != "defensa"} <= set(srv.mundo["armas"]) and set(pa.modelos) <= set(srv.mundo["modelos"])      # el espray de defensa no lo lleva el servidor
         assert {"uzi", "carabina", "ballesta", "minigun", "hacha", "pistola_rafagas", "escopeta_corredera", "rifle_palanca", "fusil_semi", "lanzagranadas"} <= set(srv.mundo["armas"])
         assert "furgon_asalto" in srv.mundo["modelos"] and srv.mundo["huella"] == a.app._huella_datos and pa.sv["mundo"]["igual"]
         # con un arma nueva en la mano, el servidor la reconoce (no «cuenta como ir con las manos») y decide el disparo

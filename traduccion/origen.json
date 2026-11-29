@@ -2847,6 +2847,10 @@
 "A la fuerza: con fama en la calle y un arma de fuego, sale mejor. Baja tu prestigio y sube el interés de la policía. Si sale mal, llama a la policía y no te deja volver en dos días.": [
 "juego/locales.py"
 ],
+"A la gente que lleva el servidor, la que ven todos los jugadores, el espray no le afecta. Sirve contra quien te ataca y lleva tu propio juego.": [
+"juego/defensa.py",
+"data/datos/vida.json"
+],
 "A la hora en {estacion}. Así da gusto.": [
 "data/datos/ferrocarril.json"
 ],
@@ -3036,6 +3040,12 @@
 ],
 "A pie, en los cruces con semáforo se oye si puedes cruzar. Al activarlo se oye una muestra.": [
 "juego/menus_juego.py"
+],
+"A quemarropa: más cerca de esto, puede rebotarte.": [
+"editor/esquema_defensa.py"
+],
+"A quien le has dado con el gas pimienta se queja y se lleva las manos a la cara: durante unos segundos no puede hacerte nada.": [
+"juego/catalogo_sonidos.py"
 ],
 "A quién hay que proteger": [
 "editor/esquema.py"
@@ -4266,6 +4276,9 @@
 "juego/persecucion.py",
 "data/datos/vida.json"
 ],
+"Al final se cansa y se va por otra calle.": [
+"data/datos/vida.json"
+],
 "Al final te enseña el discurso en una servilleta llena de tachones.": [
 "data/datos/escenas_privadas.json"
 ],
@@ -4452,6 +4465,9 @@
 "juego/combate.py"
 ],
 "Alcance: cuerpo a cuerpo, {_num} metros": [
+"juego/combate.py"
+],
+"Alcance: {_num} metros.": [
 "juego/combate.py"
 ],
 "Alcanza el Viento GT y páralo a golpes antes de cuatro minutos.": [
@@ -4693,7 +4709,13 @@
 "Alguien te ha invitado a su banda o a su grupo. Entra en esas opciones para aceptar o rechazar.": [
 "juego/menus_enlinea.py"
 ],
+"Alguien te sigue": [
+"juego/catalogo_sonidos.py"
+],
 "Alguien tira basura": [
+"juego/catalogo_sonidos.py"
+],
+"Alguien tose: quien ha recibido el gas pimienta, desde donde está, o tú, si te ha llegado a ti.": [
 "juego/catalogo_sonidos.py"
 ],
 "Alguien usa el faro de almacén. Vuelves a contárselo a Amparo.": [
@@ -5414,6 +5436,9 @@
 ],
 "Aprender los sonidos del juego": [
 "juego/menus_juego.py"
+],
+"Aprietas el espray de defensa y no sale nada: se ha acabado. En una farmacia o en una tienda venden otro.": [
+"juego/catalogo_sonidos.py"
 ],
 "Aprietas el gatillo y el arma está vacía: recarga o cambia de arma.": [
 "juego/catalogo_sonidos.py"
@@ -6241,6 +6266,7 @@
 ],
 "Atracador": [
 "juego/agente.py",
+"juego/capo.py",
 "juego/capo.py",
 "juego/extras2.py",
 "data/datos/gente.json",
@@ -8638,6 +8664,9 @@
 "juego/combate.py"
 ],
 "Cadencia {ritmo}: unos {int} {que}s por segundo": [
+"juego/combate.py"
+],
+"Cadencia: una pulverización cada {v} segundos.": [
 "juego/combate.py"
 ],
 "Cae": [
@@ -11740,6 +11769,9 @@
 "Compras las deudas de {dueno}: {local} pasa a ser tuyo.": [
 "juego/locales.py"
 ],
+"Compras otro espray: {v}.": [
+"juego/menus_juego.py"
+],
 "Compras sus deudas": [
 "editor/esquema_locales.py"
 ],
@@ -11918,6 +11950,9 @@
 "Con cero, el nivel de búsqueda cae al momento. Con más, el jugador tiene ese tiempo para alejarse antes de que empiecen a buscarle.": [
 "editor/esquema_golpes.py"
 ],
+"Con cero, el viento nunca te devuelve la nube.": [
+"editor/esquema_defensa.py"
+],
 "Con cero, eligen siempre el mismo.": [
 "editor/esquema.py"
 ],
@@ -12005,6 +12040,9 @@
 ],
 "Con el contenido para adultos activado": [
 "herramientas/generar_datos.py"
+],
+"Con el contenido para adultos y las sustancias. Con cero, no cuenta.": [
+"editor/esquema_defensa.py"
 ],
 "Con el de uno del juego (regional, tranvia o mercancias), tu mod cambia ese.": [
 "editor/esquema_tren.py"
@@ -12856,6 +12894,9 @@
 ],
 "Con un mapa y un GPS se va a cualquier parte.": [
 "juego/respuestas_datos2.py"
+],
+"Con un punto ya sale la primera estrella, si alguien lo ve.": [
+"editor/esquema_defensa.py"
 ],
 "Con un taxi o una furgoneta te sacas un jornal. Súbete y a trabajar.": [
 "juego/respuestas_datos2.py"
@@ -13927,6 +13968,9 @@
 "Cuando yo era pequeñ{o}, se podía jugar en la calle.": [
 "juego/respuestas_datos1.py"
 ],
+"Cuanta más gente haya cerca, más fácil es que se vaya. Si no te oye nadie, se pone más agresivo.": [
+"juego/defensa.py"
+],
 "Cuanto más alto, más veces pica.": [
 "editor/esquema.py"
 ],
@@ -14330,6 +14374,9 @@
 ],
 "Cuánto ingresas. Llevas {dinero}": [
 "juego/menus_enlinea.py"
+],
+"Cuánto le dura a quien va muy borracho o muy colocado, veces lo de serie": [
+"editor/esquema_defensa.py"
 ],
 "Cuánto lo evita un escolta que valga 100, por ciento": [
 "editor/esquema_golpes.py",
@@ -15005,7 +15052,8 @@
 "data/datos/vida.json"
 ],
 "Darle lo que llevas: pierdes {quita} euros": [
-"juego/capo.py"
+"juego/capo.py",
+"juego/defensa.py"
 ],
 "Darle un arma, balas o un objeto": [
 "juego/menus_enlinea.py"
@@ -15106,6 +15154,9 @@
 "editor/esquema_vuelo.py"
 ],
 "Daño {_grado}: {_num} puntos {golpe}; un peatón aguanta 50 y tú, 100": [
+"juego/combate.py"
+],
+"Daño: ninguno, es un espray de defensa. A quien le da en la cara le deja tosiendo, sin ver y sin poder atacar unos {n} segundos.": [
 "juego/combate.py"
 ],
 "De 0 a 1, antes de lo que da cada nivel.": [
@@ -15448,8 +15499,24 @@
 "De noche entran cisternas en la embotelladora que no figuran en ningún papel.": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"De noche y a pie, alguien te sigue y acaba cortándote el paso. Puedes alejarte, ir a un sitio con luz y gente, gritar pidiendo ayuda, llamar al 112 desde el móvil o usar el espray de defensa.": [
+"data/datos/vida.json"
+],
 "De noche, a pie y con dinero, de cada cien minutos reales, cuántos intentan atracarte": [
 "editor/esquema.py"
+],
+"De noche, alguien te sigue": [
+"editor/esquema_defensa.py",
+"data/datos/vida.json"
+],
+"De noche, alguien te sigue a pie: un zumbido grave que crece. Vuelve a sonar cuando aprieta el paso y cuando te corta el paso.": [
+"juego/catalogo_sonidos.py"
+],
+"De noche, alguien te sigue: se puede huir, gritar, llamar al 112 o usar el espray": [
+"editor/esquema_defensa.py"
+],
+"De noche, quién va muy borracho o muy colocado, por ciento": [
+"editor/esquema_defensa.py"
 ],
 "De noche, todos los gatos son pardos. Y algunos muerden.": [
 "juego/respuestas_datos2.py"
@@ -16009,6 +16076,10 @@
 "juego/persecucion.py",
 "data/datos/vida.json"
 ],
+"Demasiado lejos para el espray: {nombre} está a {metros}, y solo llega a {alcance}. No gastas nada.": [
+"juego/defensa.py",
+"data/datos/vida.json"
+],
 "Demasiado {motivo}. Motor y al aire: da otra vuelta y vuelve a entrar.": [
 "juego/vuelo.py",
 "data/datos/vida.json"
@@ -16329,6 +16400,10 @@
 "Desde el móvil: eliges el plan y la hora, y el juego busca un sitio que sirva. Media hora antes te lo recuerda. Si llegas a tiempo, el plan se vive allí; si no apareces, plantón, y le sienta mal.": [
 "juego/menus_adultos.py"
 ],
+"Desde el vehículo no puedes usar el espray: bájate antes.": [
+"juego/defensa.py",
+"data/datos/vida.json"
+],
 "Desde el vehículo solo puedes usar armas de fuego: pulsa I para elegir una, Q para fijar a quien tengas cerca y Control para disparar.": [
 "juego/combate.py"
 ],
@@ -16393,6 +16468,9 @@
 ],
 "Desde un pesquero vacían unos bidones al mar. {situar}.": [
 "data/datos/limpieza.json"
+],
+"Desde un vehículo": [
+"editor/esquema_defensa.py"
 ],
 "Desde {seccion} oyes algo raro: alguien se ha guardado algo.": [
 "juego/dependiente.py"
@@ -16591,6 +16669,9 @@
 ],
 "Después de lo de la otra vez, aquí no han vuelto a traer género: no hay nada que llevarse todavía.": [
 "juego/atracos.py"
+],
+"Después de rociarle": [
+"editor/esquema_defensa.py"
 ],
 "Después de tantos palos, {banda} se deshace. Tardará mucho en volver.": [
 "juego/reconquista.py",
@@ -17598,6 +17679,7 @@
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema_acustica.py",
+"editor/esquema_defensa.py",
 "editor/esquema_golpes.py",
 "editor/esquema_honrado.py",
 "editor/esquema_limpieza.py",
@@ -17942,7 +18024,8 @@
 "juego/menus_juego.py"
 ],
 "Echar a correr": [
-"juego/capo.py"
+"juego/capo.py",
+"juego/defensa.py"
 ],
 "Echar a {n} de la banda": [
 "juego/golpes.py"
@@ -17968,8 +18051,18 @@
 "Echarlos a la fuerza": [
 "data/datos/misiones_extra.json"
 ],
+"Echas a correr hacia una calle con luz y le dejas atrás.": [
+"juego/defensa.py",
+"data/datos/vida.json"
+],
+"Echas a correr y le dejas atrás": [
+"editor/esquema_defensa.py"
+],
 "Echas a correr y le dejas atrás. Por los pelos.": [
 "juego/capo.py"
+],
+"Echas a correr y te alcanza": [
+"editor/esquema_defensa.py"
 ],
 "Echas la caña: el anzuelo cae al agua.": [
 "juego/catalogo_sonidos.py"
@@ -18919,6 +19012,10 @@
 "El chivato que avisó a los Lobo es Rubén Saldaña, y se está jugando el dinero en el Casino Belmonte.": [
 "data/mods/el_diablo.json"
 ],
+"El chorro no le da en la cara: {nombre} se aparta a tiempo.": [
+"juego/defensa.py",
+"data/datos/vida.json"
+],
 "El chulo": [
 "editor/esquema.py"
 ],
@@ -19432,6 +19529,20 @@
 "El escáner son las teclas W, A, S y D: te dicen qué hay delante, a la izquierda, detrás y a la derecha, y a qué distancia está la pared. Úsalo como un bastón.": [
 "data/datos/misiones.json"
 ],
+"El espray": [
+"editor/esquema_defensa.py"
+],
+"El espray de defensa es para defenderte, no para atracar a nadie.": [
+"juego/enlinea.py",
+"juego/extras.py"
+],
+"El espray está vacío": [
+"editor/esquema_defensa.py"
+],
+"El espray está vacío. En una farmacia o en una tienda venden otro, con {n} pulverizaciones.": [
+"juego/defensa.py",
+"data/datos/vida.json"
+],
 "El estanque de los patos, en mitad del Parque de la Alameda. Bancos de madera y sombra de álamos.": [
 "data/datos/ciudad.json"
 ],
@@ -19490,6 +19601,10 @@
 ],
 "El garaje está lleno.": [
 "juego/menus_juego.py"
+],
+"El gas pimienta: números y frases": [
+"editor/esquema_defensa.py",
+"editor/esquema_defensa.py"
 ],
 "El generador de voces aún no tiene voces en este idioma.": [
 "juego/vozgen.py"
@@ -19801,6 +19916,9 @@
 ],
 "El juego original no tiene elementos en esta sección.": [
 "editor/ventana.py"
+],
+"El juego sabe llevar estas cuatro. Al cambiarla aparecen sus campos.": [
+"editor/esquema_defensa.py"
 ],
 "El juego sabe llevar estas tres. Al cambiarla aparecen sus campos.": [
 "editor/esquema.py"
@@ -22343,13 +22461,19 @@
 "data/mods/bahia_del_ocaso.json"
 ],
 "En las armerías": [
-"editor/esquema.py"
+"editor/esquema.py",
+"editor/esquema_defensa.py"
 ],
 "En las casas de empeños": [
-"editor/esquema.py"
+"editor/esquema.py",
+"editor/esquema_defensa.py"
 ],
 "En las categorías que no te interesan hay {n} más": [
 "juego/menus_componentes.py"
+],
+"En las farmacias": [
+"editor/esquema_defensa.py",
+"editor/esquema_defensa.py"
 ],
 "En las fiestas bailo hasta que me echan.": [
 "juego/respuestas_datos1.py"
@@ -22364,7 +22488,8 @@
 "editor/esquema.py"
 ],
 "En las tiendas": [
-"editor/esquema.py"
+"editor/esquema.py",
+"editor/esquema_defensa.py"
 ],
 "En las tiendas te rebajan un {entero} por ciento y te fían hasta {hon_fiado_limite} euros; los vecinos a veces miran a otro lado, y si tu ficha está limpia un agente te da el beneficio de la duda una vez al día": [
 "juego/honrado.py"
@@ -22612,6 +22737,9 @@
 "En un combate del gimnasio solo valen los puños.": [
 "juego/combate.py"
 ],
+"En un espray de defensa, las pulverizaciones que trae: se repone comprando otro.": [
+"editor/esquema_defensa.py"
+],
 "En un grupo caben cuatro.": [
 "servidor/nucleo.py"
 ],
@@ -22765,6 +22893,16 @@
 ],
 "En un servidor, cada vivienda es de un solo jugador. Si su dueño la vende, aquí sale el precio.": [
 "juego/menus_juego.py"
+],
+"En un servidor, contra la gente del servidor": [
+"editor/esquema_defensa.py"
+],
+"En un servidor, contra otro jugador": [
+"editor/esquema_defensa.py"
+],
+"En un servidor, el espray no afecta a los otros jugadores: a ellos no les hace nada. Sirve contra quien te ataca y lleva tu propio juego.": [
+"juego/defensa.py",
+"data/datos/vida.json"
 ],
 "En un servidor, esperar y volver a entrar solo si se corta o se reinicia": [
 "juego/menus_juego.py"
@@ -23505,6 +23643,10 @@
 "Era la última parada. Para y pulsa {esc} para bajarte.": [
 "juego/ferrocarril.py"
 ],
+"Era la última pulverización: el espray está vacío.": [
+"juego/defensa.py",
+"data/datos/vida.json"
+],
 "Era su dueña, llamando desde el de una amiga. Quedáis en la esquina. Te invita a un café que no aceptas... bueno, sí.": [
 "data/datos/vida.json"
 ],
@@ -23590,6 +23732,9 @@
 ],
 "Es basura: kilos que pesa": [
 "editor/esquema_limpieza.py"
+],
+"Es de noche y notas que alguien te sigue desde hace un rato. {situar}. Puedes alejarte deprisa, ir hacia un sitio con luz y gente o llamar al 112 desde el móvil. Si llevas el espray de defensa, empúñalo con la I.": [
+"data/datos/vida.json"
 ],
 "Es de noche: grillos.": [
 "juego/catalogo_sonidos.py"
@@ -24505,6 +24650,18 @@
 "juego/recompensas.py",
 "data/datos/vida.json"
 ],
+"Espray de defensa de gas pimienta": [
+"data/datos/armas.json"
+],
+"Espray de defensa: deja sin atacar unos segundos, sin hacer daño": [
+"editor/esquema_defensa.py"
+],
+"Espray de gas pimienta": [
+"juego/catalogo_sonidos.py"
+],
+"Espray vacío": [
+"juego/catalogo_sonidos.py"
+],
 "Esta calle es nuestra.": [
 "data/datos/gente.json"
 ],
@@ -24944,6 +25101,8 @@
 "juego/calle.py",
 "juego/combate.py",
 "juego/conduccion.py",
+"juego/defensa.py",
+"juego/defensa.py",
 "juego/enlinea.py",
 "juego/extras2.py",
 "juego/limpieza.py",
@@ -24956,6 +25115,7 @@
 "juego/recompensas.py",
 "juego/vuelo.py",
 "editor/esquema.py",
+"data/datos/vida.json",
 "data/datos/vida.json"
 ],
 "Está a {km_txt} kilómetros, rumbo {rumbo_txt}": [
@@ -24984,6 +25144,9 @@
 ],
 "Está contigo": [
 "juego/extras3.py"
+],
+"Está demasiado lejos": [
+"editor/esquema_defensa.py"
 ],
 "Está detrás de unas cajas de naranjas. Dentro, el carné de Casilda, una estampa de San Telmo y seiscientos euros en billetes doblados.": [
 "data/datos/misiones_honrada.json"
@@ -26468,6 +26631,7 @@
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema.py",
+"editor/esquema_defensa.py",
 "editor/esquema_imperio.py",
 "editor/esquema_imperio.py",
 "editor/esquema_limpieza.py",
@@ -27785,8 +27949,25 @@
 "Gritar para espantar a los peatones": [
 "juego/mando.py"
 ],
+"Gritar pidiendo ayuda": [
+"juego/defensa.py"
+],
 "Gritarles para espantarlos": [
 "data/datos/vida.json"
+],
+"Gritas pidiendo ayuda, pero no hay nadie que te oiga. Se pone más agresivo y se te echa encima. Defenderte no es delito.": [
+"juego/defensa.py",
+"data/datos/vida.json"
+],
+"Gritas pidiendo ayuda. Se enciende una luz, alguien se asoma y otro viene corriendo: quien te acosaba se va a toda prisa.": [
+"juego/defensa.py",
+"data/datos/vida.json"
+],
+"Gritas y no te oye nadie": [
+"editor/esquema_defensa.py"
+],
+"Gritas y se va": [
+"editor/esquema_defensa.py"
 ],
 "Grito": [
 "juego/catalogo_sonidos.py"
@@ -28787,6 +28968,10 @@
 ],
 "Has puesto la llave de un certificado pero no el certificado.": [
 "servidor/opciones.py"
+],
+"Has puesto tierra de por medio: ya no te sigue nadie.": [
+"juego/defensa.py",
+"data/datos/vida.json"
 ],
 "Has quitado tu ficha.": [
 "juego/enlinea.py",
@@ -29986,6 +30171,7 @@
 "editor/esquema.py"
 ],
 "Huecos: ": [
+"editor/esquema_defensa.py",
 "editor/esquema_golpes.py",
 "editor/esquema_honrado.py",
 "editor/esquema_imperio.py",
@@ -30167,6 +30353,7 @@
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema_acustica.py",
+"editor/esquema_defensa.py",
 "editor/esquema_golpes.py",
 "editor/esquema_golpes.py",
 "editor/esquema_honrado.py",
@@ -32507,6 +32694,9 @@
 "La letra «{upper}» se repite en el menú «{ruta}»: «{v}» y «{texto}».": [
 "editor/accesibilidad/revision_teclado.py"
 ],
+"La ley": [
+"editor/esquema_defensa.py"
+],
 "La libreta tiene tres años de pagos: concejales, inspectores y un director de periódico.": [
 "data/mods/bahia_del_ocaso.json"
 ],
@@ -32633,7 +32823,8 @@
 "editor/esquema.py"
 ],
 "La mitad de las veces le dejas atrás; si te alcanza, te quita lo mismo que si se lo hubieras dado.": [
-"juego/capo.py"
+"juego/capo.py",
+"juego/defensa.py"
 ],
 "La mitad entre su oferta y tu precio. Puede aceptar, subir un poco o irse.": [
 "juego/locales.py"
@@ -32948,6 +33139,9 @@
 ],
 "La primera vez que pisas un barrio, además de su nombre, el juego dice cómo es. Las demás veces solo dice el nombre. La tecla N lo repite cuando quieras.": [
 "juego/menus_juego.py"
+],
+"La primera vez que te defiendes": [
+"editor/esquema_defensa.py"
 ],
 "La primera, del periódico. La redactora dice que el juicio del concejal empieza el mes que viene, y que te guarda un sitio en la primera fila.": [
 "data/datos/misiones_extra2.json"
@@ -33328,6 +33522,9 @@
 ],
 "La {n}": [
 "juego/ocio_juegos.py"
+],
+"La última": [
+"editor/esquema_defensa.py"
 ],
 "La última gasolinera antes de la carretera de la costa.": [
 "data/datos/ciudad.json"
@@ -33863,8 +34060,18 @@
 "Le das cambio de más": [
 "editor/esquema_locales.py"
 ],
+"Le das con el espray": [
+"editor/esquema_defensa.py"
+],
 "Le das efectivo y te lo devuelve limpio en el banco a los pocos días, quedándose una buena parte. Alguna vez desaparece con el dinero.": [
 "juego/menus_capo.py"
+],
+"Le das en la cara: tose, no ve y durante unos segundos no puede hacerte nada. Casi siempre se va. Defenderte así no es delito.": [
+"juego/capo.py",
+"juego/defensa.py"
+],
+"Le das esquinazo": [
+"editor/esquema_defensa.py"
 ],
 "Le das la paga extra": [
 "editor/esquema_golpes.py"
@@ -33875,6 +34082,9 @@
 "Le das las llaves de {casa} a {inquilino}. La renta, unos {renta} euros al día, te llega sola cada medianoche.": [
 "juego/alquiler.py",
 "data/datos/vida.json"
+],
+"Le das lo que llevas": [
+"editor/esquema_defensa.py"
 ],
 "Le das un beso. {n} sonríe y te lo devuelve.": [
 "juego/intimidad.py"
@@ -33887,6 +34097,10 @@
 ],
 "Le das uno de tus botiquines, esté donde esté. Si no te queda ninguno, no se puede.": [
 "juego/menus_online.py"
+],
+"Le das {euros} euros y se va. Lo del banco y lo de casa sigue a salvo.": [
+"juego/defensa.py",
+"data/datos/vida.json"
 ],
 "Le das {precio} euros. {nombre}: ": [
 "juego/charla.py"
@@ -34100,6 +34314,13 @@
 "Le pides que te reserve una mesa para el día de la apertura. «La primera noche cierro temprano», dice. Dobla la carta y la deja a un lado. «Quiero poder hacer esto después.»": [
 "data/datos/relatos_privados.json"
 ],
+"Le plantas cara": [
+"editor/esquema_defensa.py"
+],
+"Le plantas cara y se te echa encima. Defenderte no es delito.": [
+"juego/defensa.py",
+"data/datos/vida.json"
+],
 "Le plantas cara. Saca la navaja.": [
 "juego/capo.py"
 ],
@@ -34133,6 +34354,10 @@
 ],
 "Le regalas {lower}. {v} Ahora {afinidad_txt}.": [
 "juego/menus_adultos.py"
+],
+"Le rocías la cara con el gas pimienta. {nombre} tose, se lleva las manos a los ojos y no ve: durante unos segundos no puede hacerte nada. Aléjate.": [
+"juego/defensa.py",
+"data/datos/vida.json"
 ],
 "Le sonríes y le dices que hoy vas con prisa. Lo entiende.": [
 "juego/dependiente.py"
@@ -34543,6 +34768,9 @@
 "Llamar a {perro} para que vuelva contigo": [
 "juego/menus_extra.py"
 ],
+"Llamar al 112, emergencias": [
+"juego/menus_juego.py"
+],
 "Llamarle por teléfono": [
 "juego/menus_adultos.py"
 ],
@@ -34569,6 +34797,34 @@
 ],
 "Llamas a {n}. Lo coge, oye tu voz y cuelga sin decir nada.": [
 "juego/encuentros.py",
+"data/datos/vida.json"
+],
+"Llamas al 112 después": [
+"editor/esquema_defensa.py"
+],
+"Llamas al 112 mientras te atacan": [
+"editor/esquema_defensa.py"
+],
+"Llamas al 112 mientras te sigue": [
+"editor/esquema_defensa.py"
+],
+"Llamas al 112 sin que pase nada": [
+"editor/esquema_defensa.py"
+],
+"Llamas al 112 y cuentas lo que te ha pasado. Toman nota y patrullarán la zona.": [
+"juego/defensa.py",
+"data/datos/vida.json"
+],
+"Llamas al 112 y cuentas que te están atacando. Avisan a la patrulla más cercana.": [
+"juego/defensa.py",
+"data/datos/vida.json"
+],
+"Llamas al 112. «Emergencias, dígame.» Como no pasa nada urgente, te dicen que vuelvas a llamar si lo necesitas. Una ambulancia se pide en el móvil, en Servicios.": [
+"juego/defensa.py",
+"data/datos/vida.json"
+],
+"Llamas al 112. «Emergencias, dígame.» Cuentas que alguien te sigue y dónde estás. «Una patrulla va para allá. Vaya hacia un sitio con luz y gente.»": [
+"juego/defensa.py",
 "data/datos/vida.json"
 ],
 "Llamas desde la esquina. La patrulla llega a tiempo. El tendero sabrá a quién se lo debe.": [
@@ -34626,6 +34882,12 @@
 "Llega la ambulancia y los sanitarios atienden a los heridos. {situar}.": [
 "juego/calle.py"
 ],
+"Llega la patrulla": [
+"editor/esquema_defensa.py"
+],
+"Llega la patrulla y aún no ve": [
+"editor/esquema_defensa.py"
+],
 "Llega por fin": [
 "editor/esquema_golpes.py"
 ],
@@ -34640,6 +34902,14 @@
 ],
 "Llega una patrulla y se bajan {ocupantes} agentes. {situar}. Van a por quien te ha atacado, no a por ti.": [
 "juego/calle.py"
+],
+"Llega una patrulla y se lleva a {nombre}, que todavía no ve bien. Toman nota de lo ocurrido.": [
+"juego/defensa.py",
+"data/datos/vida.json"
+],
+"Llega una patrulla. Quien te seguía se esfuma en cuanto ve las luces. Los agentes te acompañan un trecho y toman nota.": [
+"juego/defensa.py",
+"data/datos/vida.json"
 ],
 "Llega uno armado con pistola, te sigue y pelea a tu lado. Además cobra {precio} euros cada medianoche. Puedes llevar dos como mucho.": [
 "juego/menus_extra.py"
@@ -34694,6 +34964,9 @@
 "Llegas a su barrio": [
 "editor/esquema_policia.py"
 ],
+"Llegas a un sitio con gente": [
+"editor/esquema_defensa.py"
+],
 "Llegas a {estacion} a la hora.": [
 "juego/ferrocarril.py",
 "data/datos/ferrocarril.json"
@@ -34705,6 +34978,10 @@
 "Llegas a {estacion} con {retraso} de retraso.": [
 "juego/ferrocarril.py",
 "data/datos/ferrocarril.json"
+],
+"Llegas a {lugar}, con luz y gente: quien te seguía se da la vuelta y se va.": [
+"juego/defensa.py",
+"data/datos/vida.json"
 ],
 "Llegas a {nombre}. {desc}": [
 "juego/pecios.py",
@@ -35045,6 +35322,9 @@
 "editor/esquema_locales.py",
 "editor/esquema_locales.py"
 ],
+"Llevarlo es legal. Usarlo para defenderte no es delito; usarlo contra quien no te ha hecho nada, sí.": [
+"juego/combate.py"
+],
 "Llevarlo hoy en persona, detrás del mostrador": [
 "juego/locales.py"
 ],
@@ -35208,6 +35488,9 @@
 ],
 "Lo abates": [
 "editor/esquema_policia.py"
+],
+"Lo afectado que tienes que ir tú para notarlo menos, de 0 a 100": [
+"editor/esquema_defensa.py"
 ],
 "Lo afectado que vas, de 0 a 100, juntando todo lo que llevas encima.": [
 "editor/esquema_sustancias.py"
@@ -36058,6 +36341,9 @@
 "Lo que ofrece por recuperarlo, por ciento del valor": [
 "editor/esquema_locales.py"
 ],
+"Lo que oye el jugador con F1 en Qué sucesos callejeros salen. Sin valor, si tiene enemigos o no.": [
+"editor/esquema_defensa.py"
+],
 "Lo que paga como chatarra por los modelos sin valor": [
 "editor/esquema.py"
 ],
@@ -36445,6 +36731,9 @@
 "Lo que suma cada miembro de tu banda al enviarla": [
 "editor/esquema.py"
 ],
+"Lo que suma cada persona que te oye": [
+"editor/esquema_defensa.py"
+],
 "Lo que suma cada punto de prestigio a esa probabilidad": [
 "editor/esquema_limpieza.py"
 ],
@@ -36526,6 +36815,9 @@
 ],
 "Lo que te prestan": [
 "editor/esquema_vehiculos.py"
+],
+"Lo que te quita si se lo das, por ciento de lo que llevas": [
+"editor/esquema_defensa.py"
 ],
 "Lo que tengas que hacer, hazlo de día.": [
 "juego/respuestas_datos2.py"
@@ -37368,6 +37660,9 @@
 ],
 "Los segundos que hay que aguantar en la puerta para vaciar la caja del negocio de otro jugador. Al dueño le salta el aviso.": [
 "servidor/opciones.py"
+],
+"Los sitios están en la lista de abajo.": [
+"editor/esquema_defensa.py"
 ],
 "Los sonidos de lo que pasa a tu alrededor: motores, pasos, disparos, puertas y golpes. Al cambiarlo suena una muestra. Cámbialo con las flechas izquierda y derecha.": [
 "juego/menus_juego.py"
@@ -38717,6 +39012,9 @@
 "Menos cuanto más regatea.": [
 "editor/esquema_locales.py"
 ],
+"Menos de 1: le afecta menos. Vale también para ti si te llega.": [
+"editor/esquema_defensa.py"
+],
 "Menos gente, pero gasta más en la barra.": [
 "data/datos/vida.json"
 ],
@@ -39017,6 +39315,9 @@
 "Metros a los que cuenta uno de los tuyos": [
 "editor/esquema.py"
 ],
+"Metros a los que el gas te llega también a ti": [
+"editor/esquema_defensa.py"
+],
 "Metros a los que el sonar oye un pecio": [
 "editor/esquema_vehiculos.py"
 ],
@@ -39026,6 +39327,9 @@
 ],
 "Metros a los que hay que volar para saltar del aparato": [
 "editor/esquema_vehiculos.py"
+],
+"Metros a los que le has dado esquinazo": [
+"editor/esquema_defensa.py"
 ],
 "Metros a los que llega lo dicho en personaje": [
 "servidor/opciones.py"
@@ -39111,12 +39415,21 @@
 "Metros a los que te alcanza": [
 "editor/esquema_imperio.py"
 ],
+"Metros a los que te corta el paso": [
+"editor/esquema_defensa.py"
+],
 "Metros a los que te disparan": [
 "editor/esquema_policia.py"
+],
+"Metros a los que te oyen gritar": [
+"editor/esquema_defensa.py"
 ],
 "Metros a los que te pierde": [
 "editor/esquema_imperio.py",
 "editor/esquema_policia.py"
+],
+"Metros a los que te sigue": [
+"editor/esquema_defensa.py"
 ],
 "Metros a los que te ve y huye o se defiende": [
 "editor/esquema_policia.py"
@@ -39211,6 +39524,9 @@
 "Metros de margen para parar en la marca, en tren": [
 "editor/esquema_tren.py"
 ],
+"Metros de un sitio con gente a los que estás a salvo": [
+"editor/esquema_defensa.py"
+],
 "Metros de vía tras la última estación, hasta la topera": [
 "editor/esquema_tren.py"
 ],
@@ -39250,6 +39566,12 @@
 ],
 "Metros por segundo a los que hay que ir, como mucho, para cogerla desde el barco": [
 "editor/esquema_limpieza.py"
+],
+"Metros por segundo a los que se acerca": [
+"editor/esquema_defensa.py"
+],
+"Metros por segundo a los que te sigue": [
+"editor/esquema_defensa.py"
 ],
 "Metros por segundo a los que una lancha cuenta como parada": [
 "editor/esquema_vehiculos.py"
@@ -41689,8 +42011,15 @@
 "No hay nada que perdonar. {nombre} no sabe a qué te refieres.": [
 "juego/encuentros.py"
 ],
+"No hay nadie a tu alcance: el espray solo llega a {alcance}. No gastas nada.": [
+"juego/defensa.py",
+"data/datos/vida.json"
+],
 "No hay nadie a tu lado a quien ofrecer.": [
 "juego/adultos.py"
+],
+"No hay nadie al alcance": [
+"editor/esquema_defensa.py"
 ],
 "No hay nadie cerca.": [
 "juego/combate.py"
@@ -41864,6 +42193,9 @@
 ],
 "No le da tiempo a decir más. En la puerta del mercado hay un hombre delgado, con una calavera tatuada en el cuello y un diente de menos.": [
 "data/datos/misiones_honrada.json"
+],
+"No le das": [
+"editor/esquema_defensa.py"
 ],
 "No le interesa.": [
 "juego/adultos.py"
@@ -43925,6 +44257,9 @@
 "juego/desguace.py",
 "data/datos/vida.json"
 ],
+"Otro {nombre}, lleno: {int} euros. Al tuyo le quedan {v}": [
+"juego/menus_juego.py"
+],
 "Otros nombres": [
 "editor/esquema.py",
 "editor/esquema.py",
@@ -43935,6 +44270,9 @@
 ],
 "Otros sonidos": [
 "juego/catalogo_sonidos.py"
+],
+"Otros tipos de local. En una tienda que dice lo que vende, tiene que estar en su lista.": [
+"editor/esquema_defensa.py"
 ],
 "Otros trabajos no necesitan vehículo. En la Pizzería Vesubio se reparten pizzas. En las tabernas hay un tablón de encargos. En los gimnasios, combates de boxeo. En las armerías, galería de tiro.": [
 "data/datos/misiones.json"
@@ -44735,6 +45073,9 @@
 ],
 "Para que se noten los cambios en los mods, sal del juego y vuelve a abrirlo.": [
 "juego/gestor_mods.py"
+],
+"Para que una agresión leve no pase de una estrella: la segunda llega en 4.": [
+"editor/esquema_defensa.py"
 ],
 "Para que una moto hundida no deje la bahía limpia de golpe.": [
 "editor/esquema_limpieza.py"
@@ -46507,7 +46848,8 @@
 "editor/esquema_limpieza.py"
 ],
 "Plantarle cara": [
-"juego/capo.py"
+"juego/capo.py",
+"juego/defensa.py"
 ],
 "Plantarles cara": [
 "juego/honrado.py"
@@ -47462,6 +47804,9 @@
 "Prestigio por la ronda completa, de voluntario": [
 "editor/esquema_limpieza.py"
 ],
+"Prestigio por llamar al 112": [
+"editor/esquema_defensa.py"
+],
 "Prestigio por parar a un ladrón": [
 "editor/esquema_locales.py"
 ],
@@ -47520,6 +47865,9 @@
 ],
 "Prestigio que sube cada día con los chavales": [
 "editor/esquema_honrado.py"
+],
+"Prestigio si acaba sin poder hacerte nada": [
+"editor/esquema_defensa.py"
 ],
 "Presupuesto, como poco": [
 "editor/esquema_locales.py"
@@ -47635,6 +47983,9 @@
 "Probabilidad de cada suceso del trayecto, por ciento": [
 "editor/esquema_tren.py"
 ],
+"Probabilidad de dejarle atrás si echas a correr, por ciento": [
+"editor/esquema_defensa.py"
+],
 "Probabilidad de encontrar algo, por ciento": [
 "editor/esquema_locales.py"
 ],
@@ -47698,6 +48049,9 @@
 "Probabilidad de que hieran al escolta si hay guardia, por ciento": [
 "editor/esquema_golpes.py"
 ],
+"Probabilidad de que huya al pasársele, por ciento": [
+"editor/esquema_defensa.py"
+],
 "Probabilidad de que la amenaza salga bien, por ciento": [
 "editor/esquema_locales.py"
 ],
@@ -47737,6 +48091,18 @@
 "Probabilidad de que salga mal, por ciento": [
 "editor/esquema_honrado.py"
 ],
+"Probabilidad de que se vaya cuando se le pasa el gas, por ciento": [
+"editor/esquema_defensa.py"
+],
+"Probabilidad de que se vaya si gritas, sin nadie cerca, por ciento": [
+"editor/esquema_defensa.py"
+],
+"Probabilidad de que suelte el arma que lleva, por ciento": [
+"editor/esquema_defensa.py"
+],
+"Probabilidad de que te llegue a quemarropa, por ciento": [
+"editor/esquema_defensa.py"
+],
 "Probabilidad de que un día te inviten, en por ciento": [
 "editor/esquema.py"
 ],
@@ -47745,6 +48111,9 @@
 ],
 "Probabilidad de que uno de una banda deje pasar a la buena gente, por ciento": [
 "editor/esquema_honrado.py"
+],
+"Probabilidad de que vaya muy borracho o muy colocado, por ciento": [
+"editor/esquema_defensa.py"
 ],
 "Probabilidad de redada cada noche, por ciento": [
 "editor/esquema_imperio.py",
@@ -47774,6 +48143,9 @@
 ],
 "Probabilidad de una tarea tras cada cliente, por ciento": [
 "editor/esquema_locales.py"
+],
+"Probabilidad de viento en contra en cada pulverización, por ciento": [
+"editor/esquema_defensa.py"
 ],
 "Probabilidad diaria de que te pare un agente, por ciento": [
 "editor/esquema_honrado.py"
@@ -48426,6 +48798,15 @@
 "Puntos al azar que se suman a cada barrio": [
 "editor/esquema.py"
 ],
+"Puntos de búsqueda hasta los que llega como mucho": [
+"editor/esquema_defensa.py"
+],
+"Puntos de búsqueda por rociar a un agente": [
+"editor/esquema_defensa.py"
+],
+"Puntos de búsqueda por rociar sin motivo a alguien": [
+"editor/esquema_defensa.py"
+],
 "Puntos de búsqueda que suma herirle": [
 "editor/esquema_policia.py"
 ],
@@ -48815,6 +49196,9 @@
 "Quejarte a tu jefe de que te mandan lastre": [
 "data/datos/vida.json"
 ],
+"Quejido de escozor": [
+"juego/catalogo_sonidos.py"
+],
 "Quejido de un hombre": [
 "juego/catalogo_sonidos.py"
 ],
@@ -48860,6 +49244,15 @@
 ],
 "Quien te acompaña sube contigo a un coche y se abrocha el cinturón: la cinta y el clic del cierre, desde su asiento.": [
 "juego/catalogo_sonidos.py"
+],
+"Quien te seguía aprieta el paso: viene directo hacia ti. {situar}.": [
+"juego/defensa.py",
+"data/datos/vida.json"
+],
+"Quien te sigue": [
+"juego/defensa.py",
+"juego/defensa.py",
+"data/datos/vida.json"
 ],
 "Quien vive contigo come de lo que cocinas": [
 "editor/esquema.py"
@@ -49178,6 +49571,9 @@
 ],
 "Qué se comparte": [
 "juego/menus_online.py"
+],
+"Qué se dice de él en Opciones": [
+"editor/esquema_defensa.py"
 ],
 "Qué se envía": [
 "juego/menus_charla.py"
@@ -50796,6 +51192,12 @@
 "Rocco sonríe enseñando un diente de oro: «Hoy estoy de suerte, te lo aviso».": [
 "data/datos/ocio.json"
 ],
+"Rociarle con el gas pimienta": [
+"juego/capo.py"
+],
+"Rociarle con el gas pimienta: te quedan {n}": [
+"juego/defensa.py"
+],
 "Rodea el islote de las Gaviotas por sus cuatro lados y vuelve a atracar en la bocana.": [
 "data/datos/vida.json"
 ],
@@ -51985,6 +52387,9 @@
 "juego/agente.py",
 "data/datos/vida.json"
 ],
+"Se acerca": [
+"editor/esquema_defensa.py"
+],
 "Se alegra de oírte.": [
 "juego/menus_adultos.py"
 ],
@@ -52190,8 +52595,15 @@
 "Se ha hecho tarde.": [
 "juego/sistemas.py"
 ],
+"Se ha ido": [
+"editor/esquema_defensa.py"
+],
 "Se ha ido con el rabo entre las piernas. Gracias, de verdad. Oye, salgo a las once. Si te apetece dar un paseo por la playa, ya sabes dónde encontrarme.": [
 "data/datos/misiones_adultos.json"
+],
+"Se ha ido. Si quieres, llama al 112 desde el móvil y cuéntalo.": [
+"juego/defensa.py",
+"data/datos/vida.json"
 ],
 "Se ha parado para volver: el programa termina con el código %d.": [
 "servidor/__main__.py"
@@ -52247,6 +52659,16 @@
 ],
 "Se lanza como una granada. Arde, asusta y hace menos daño que una de verdad.": [
 "data/mods/costa_dorada.json"
+],
+"Se le cae al suelo lo que llevaba en la mano: {arma}.": [
+"juego/defensa.py",
+"data/datos/vida.json"
+],
+"Se le pasa": [
+"editor/esquema_defensa.py"
+],
+"Se le pasa y se va": [
+"editor/esquema_defensa.py"
 ],
 "Se le saca del servidor, pero puede volver a entrar. Deja el motivo vacío si no quieres decirle nada. Cancelar no le expulsa.": [
 "panel_servidor/ventana.py"
@@ -52508,6 +52930,9 @@
 "Se te despeja la cabeza": [
 "editor/esquema_sustancias.py"
 ],
+"Se te echa encima y hay que pelear. Defenderte no es delito.": [
+"juego/defensa.py"
+],
 "Se te escapa": [
 "editor/esquema_policia.py"
 ],
@@ -52531,6 +52956,10 @@
 ],
 "Se te nota: hablas y te mueves peor que hace un rato.": [
 "data/datos/sustancias.json"
+],
+"Se te pone delante, demasiado cerca: «Dame la cartera y el móvil. Sin hacer ruido.»": [
+"juego/defensa.py",
+"data/datos/vida.json"
 ],
 "Se te va de las manos y arde. Sales tosiendo, con quemaduras. El laboratorio se ha perdido, y medio barrio ha llamado a la policía.": [
 "juego/laboratorio.py"
@@ -52602,6 +53031,9 @@
 "Se va sin hacerte daño. Solo pierdes una parte de lo que llevas encima, y te baja el ánimo. Lo del banco y lo de casa no lo toca.": [
 "juego/capo.py"
 ],
+"Se va sin hacerte daño. Solo pierdes una parte de lo que llevas encima. Lo del banco y lo de casa no lo toca.": [
+"juego/defensa.py"
+],
 "Se va y no vuelve. Tu banda tiene una persona menos.": [
 "juego/golpes.py"
 ],
@@ -52619,6 +53051,9 @@
 ],
 "Se vende en las tiendas que tengan ese pasillo.": [
 "editor/esquema.py"
+],
+"Se vende también en": [
+"editor/esquema_defensa.py"
 ],
 "Se viene contigo de verdad: te sigue a pie y sube al vehículo que lleves. Pasear, llevarle a comer, a un bar, al cine o a la feria le gusta y os acerca. Si te metes en líos con la policía, no. Una vez al día; dura como mucho tres horas del juego.": [
 "juego/menus_adultos.py"
@@ -52883,6 +53318,9 @@
 "Segundos entre un nitro y el siguiente": [
 "editor/esquema_vehiculos.py"
 ],
+"Segundos entre un paso suyo y el siguiente": [
+"editor/esquema_defensa.py"
+],
 "Segundos entre una banda y la siguiente, como poco": [
 "editor/esquema_policia.py"
 ],
@@ -52891,6 +53329,12 @@
 ],
 "Segundos entre una mirada y otra de los guardacostas": [
 "editor/esquema_imperio.py"
+],
+"Segundos entre una tos de quien lo recibe y la siguiente": [
+"editor/esquema_defensa.py"
+],
+"Segundos entre una tos tuya y la siguiente": [
+"editor/esquema_defensa.py"
 ],
 "Segundos entre uno y otro": [
 "editor/esquema_policia.py"
@@ -52958,6 +53402,9 @@
 "Segundos que deja la radio entre frase y frase": [
 "editor/esquema_policia.py"
 ],
+"Segundos que deja sin poder atacar a quien lo recibe": [
+"editor/esquema_defensa.py"
+],
 "Segundos que dura cada empujón de nitro": [
 "editor/esquema_vehiculos.py"
 ],
@@ -53006,6 +53453,9 @@
 "Segundos que tarda en ponerse en verde, como poco": [
 "editor/esquema_tren.py"
 ],
+"Segundos que tarda la patrulla si llamas al 112": [
+"editor/esquema_defensa.py"
+],
 "Segundos que tarda una caja, como poco": [
 "editor/esquema_golpes.py"
 ],
@@ -53020,6 +53470,12 @@
 ],
 "Segundos que te persigue antes de rendirse": [
 "editor/esquema_imperio.py"
+],
+"Segundos que te sigue antes de acercarse": [
+"editor/esquema_defensa.py"
+],
+"Segundos que toses tú si te llega": [
+"editor/esquema_defensa.py"
 ],
 "Segundos que vale lo que decidió el compartimento oculto en un cacheo": [
 "editor/esquema_vehiculos.py"
@@ -53357,6 +53813,9 @@
 ],
 "Si alguien lo ha pedido y está en buen estado, se queda en la nave hasta que embarques la carga.": [
 "juego/menus_imperio.py"
+],
+"Si alguien te sigue o te está atacando, viene una patrulla o avisan a la más cercana. Si ya ha pasado, lo cuentas y toman nota. Para que te curen, la ambulancia está en Servicios.": [
+"juego/menus_juego.py"
 ],
 "Si atacan al jugador y no hay patrulla cerca, de cada cien veces, cuántas sale una": [
 "editor/esquema.py"
@@ -55130,6 +55589,9 @@
 "Suelos duros": [
 "editor/esquema_acustica.py"
 ],
+"Suelta lo que lleva": [
+"editor/esquema_defensa.py"
+],
 "Sueltan un perro": [
 "editor/esquema_policia.py",
 "editor/esquema_policia.py"
@@ -55581,6 +56043,10 @@
 "También se cambia durante el juego con F2.": [
 "juego/menus_juego.py"
 ],
+"Tan de cerca, el gas te llega también a ti: toses y te lloran los ojos unos segundos.": [
+"juego/defensa.py",
+"data/datos/vida.json"
+],
 "Tandas de la pelea larga": [
 "editor/esquema.py"
 ],
@@ -55825,6 +56291,10 @@
 "Te alcanza y te quita {quita} euros.": [
 "juego/capo.py"
 ],
+"Te alcanza, te quita {euros} euros y se va corriendo.": [
+"juego/defensa.py",
+"data/datos/vida.json"
+],
 "Te alejas del puesto. Vuelve: está a {int} metros, {direccion_txt}.": [
 "juego/misiones.py"
 ],
@@ -55911,6 +56381,13 @@
 "juego/convivencia.py",
 "data/datos/vida.json"
 ],
+"Te corta el paso": [
+"editor/esquema_defensa.py"
+],
+"Te corta el paso: «¿Adónde vas tan deprisa? Suelta lo que lleves.»": [
+"juego/defensa.py",
+"data/datos/vida.json"
+],
 "Te cuenta algo que no quiere": [
 "editor/esquema_noches.py"
 ],
@@ -55975,6 +56452,10 @@
 ],
 "Te dan {nombre}. Vale hasta el día {d}.": [
 "juego/ocio.py"
+],
+"Te defendías: usar el espray así no es delito. Usarlo contra quien no te ha hecho nada, sí.": [
+"juego/defensa.py",
+"data/datos/vida.json"
 ],
 "Te deja cazar en los cotos, en temporada, durante cuatro semanas.": [
 "data/datos/ocio.json"
@@ -56404,6 +56885,12 @@
 "Te llamas {nombre}": [
 "juego/menus_enlinea.py"
 ],
+"Te llega a ti, a quemarropa": [
+"editor/esquema_defensa.py"
+],
+"Te llega a ti, con el viento en contra": [
+"editor/esquema_defensa.py"
+],
 "Te llega el alquiler de {n}: {euros} euros.": [
 "juego/alquiler.py",
 "data/datos/vida.json"
@@ -56678,6 +57165,9 @@
 "Te queda poco aire. Sube con la X.": [
 "juego/partida.py"
 ],
+"Te quedan pocas": [
+"editor/esquema_defensa.py"
+],
 "Te quedan {aviso} niveles de habilidad sin repartir. Pulsa Intro otra vez para empezar así, o repártelos antes.": [
 "juego/menus_vida.py"
 ],
@@ -56689,6 +57179,10 @@
 ],
 "Te quedan {n} bolas; a {r}, {m}.": [
 "juego/ocio_juegos.py"
+],
+"Te quedan {n} pulverizaciones.": [
+"juego/defensa.py",
+"data/datos/vida.json"
 ],
 "Te quedan {n}.": [
 "juego/imperio.py"
@@ -57454,6 +57948,10 @@
 "Tienes una tregua con {nombre}. Si das el golpe, la rompes": [
 "juego/reconquista.py"
 ],
+"Tienes unos segundos: aléjate, o llama al 112 desde el móvil.": [
+"juego/defensa.py",
+"data/datos/vida.json"
+],
 "Tienes ya {n} barrios, y eso no pasa desapercibido.": [
 "juego/reconquista.py",
 "data/datos/vida.json"
@@ -57618,6 +58116,9 @@
 ],
 "Tipos de lugar": [
 "editor/esquema_locales.py"
+],
+"Tipos de lugar con luz y gente, donde estás a salvo": [
+"editor/esquema_defensa.py"
 ],
 "Tipos de lugar donde está": [
 "editor/esquema_ocio.py"
@@ -58218,6 +58719,12 @@
 "juego/compra.py",
 "data/datos/vida.json"
 ],
+"Tos": [
+"juego/catalogo_sonidos.py"
+],
+"Tose, no ve y no ataca ni persigue. A quien va muy borracho o muy colocado le dura menos.": [
+"editor/esquema_defensa.py"
+],
 "Total: {total} frases, {hechas} grabadas.": [
 "juego/voces.py"
 ],
@@ -58369,6 +58876,9 @@
 ],
 "Trae coches de los pedidos.": [
 "juego/menus_imperio.py"
+],
+"Trae {n} pulverizaciones; cuando se acaba, se compra otro.": [
+"juego/combate.py"
 ],
 "Traer lo que no es, cobrar mal o dar mal el cambio. Una tarea mal hecha resta la mitad.": [
 "editor/esquema_locales.py"
@@ -59266,6 +59776,9 @@
 "Tu voz en las escenas: {v}, {v2}": [
 "juego/menus_vida.py"
 ],
+"Tu {nombre} está lleno: {v}.": [
+"juego/menus_juego.py"
+],
 "Tu ánimo ahora es {ahora}.": [
 "juego/adultos.py"
 ],
@@ -60107,6 +60620,9 @@
 "Un enemigo prepara el arma: medio segundo después disparará. También suena cuando cambias de arma.": [
 "juego/catalogo_sonidos.py"
 ],
+"Un enemigo; quien te atraca por la calle usa la del suceso.": [
+"editor/esquema_defensa.py"
+],
 "Un equipo de rodaje": [
 "juego/vuelo.py",
 "data/datos/vida.json"
@@ -60126,6 +60642,9 @@
 "Un espray para salir del paso. No sustituye a una ducha, pero ayuda. Se usa desde lo que llevas encima.": [
 "juego/compra.py",
 "data/datos/vida.json"
+],
+"Un espray pequeño para defenderte. Es legal llevarlo y se vende en las farmacias y en algunas tiendas, como la ferretería y el bazar. Llega a unos tres metros: a quien le da en la cara le hace toser, no le deja ver y durante unos segundos no puede atacarte ni seguirte, pero no le quita vida. Trae cinco pulverizaciones; cuando se acaba, compra otro. Usarlo para defenderte no es delito; usarlo contra quien no te ha hecho nada, sí. Muy de cerca o con el viento en contra, te llega a ti un poco.": [
+"data/datos/armas.json"
 ],
 "Un estampido grave y, detrás, la corredera.": [
 "juego/catalogo_sonidos.py"
@@ -62149,6 +62668,7 @@
 "editor/esquema_policia.py"
 ],
 "Una por línea; se dice una al azar. ": [
+"editor/esquema_defensa.py",
 "editor/esquema_golpes.py",
 "editor/esquema_honrado.py",
 "editor/esquema_limpieza.py",
@@ -62172,6 +62692,10 @@
 ],
 "Una puerta cerrada. Mejor no preguntar.": [
 "juego/sistemas.py"
+],
+"Una racha de viento en contra te devuelve parte de la nube: toses y te lloran los ojos unos segundos.": [
+"juego/defensa.py",
+"data/datos/vida.json"
 ],
 "Una ración le quita el hambre de casi un día y le sube mucho la confianza. El pienso se compra en la protectora de animales y en las tiendas.": [
 "juego/menus_extra.py"
@@ -62600,6 +63124,9 @@
 "Uno por línea: comisaria, armeria...": [
 "editor/esquema_ocio.py"
 ],
+"Uno por línea: comisaria, hospital, hotel, bar, taberna...": [
+"editor/esquema_defensa.py"
+],
 "Uno por línea: el identificador del lugar, un igual y la misión tras la que se queda sin dueño. Por ejemplo, sl_bingo=s06. Sin misión, desde el principio.": [
 "editor/esquema_locales.py"
 ],
@@ -62697,6 +63224,9 @@
 "Usar un botiquín": [
 "juego/mando.py"
 ],
+"Usas el espray de defensa: el clic del pulsador y el siseo del gas a presión.": [
+"juego/catalogo_sonidos.py"
+],
 "Usas el reclamo para atraer a los animales que acuden a él.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -62780,6 +63310,13 @@
 ],
 "Va incluido en lo que le pagas: el reportaje no sale.": [
 "juego/honrado.py"
+],
+"Va muy borracho o muy colocado": [
+"editor/esquema_defensa.py"
+],
+"Va muy borracho o muy colocado: le afecta menos y se recupera antes.": [
+"juego/defensa.py",
+"data/datos/vida.json"
 ],
 "Va por la mitad": [
 "editor/esquema_golpes.py"
@@ -62920,6 +63457,9 @@
 ],
 "Vale también para los objetivos de los contratos a los que solo hay que asustar.": [
 "editor/esquema.py"
+],
+"Vale también para quien te atraca por la calle.": [
+"editor/esquema_defensa.py"
 ],
 "Vale tanto si rompes tú como si te deja. Mientras dura, corta al charlar, cuelga si llamas, no contesta a lo que escribes y dice que no a los gestos, a las citas y a volver. Luego se puede ir recuperando la confianza. Con cero, nada de rencor.": [
 "editor/esquema.py"
@@ -65163,6 +65703,9 @@
 "juego/menus_adultos.py",
 "juego/menus_adultos.py"
 ],
+"Ya habías llamado": [
+"editor/esquema_defensa.py"
+],
 "Ya han subido y bajado todos: puedes cerrar las puertas.": [
 "juego/ferrocarril.py"
 ],
@@ -65177,6 +65720,10 @@
 ],
 "Ya has ido a clase hoy. La cabeza no da para más.": [
 "juego/vida.py"
+],
+"Ya has llamado al 112: la patrulla está de camino.": [
+"juego/defensa.py",
+"data/datos/vida.json"
 ],
 "Ya has navegado bastante en línea recta. Ahora lleva el timón: gira con las flechas izquierda y derecha hasta cambiar de rumbo.": [
 "juego/misiones.py"
@@ -65266,6 +65813,9 @@
 "juego/contratos.py"
 ],
 "Ya no mandas en el barrio: {local} deja de ser tuyo.": [
+"data/datos/vida.json"
+],
+"Ya no puede hacerte nada. Te defendías: no es delito.": [
 "data/datos/vida.json"
 ],
 "Ya no pueden enseñarte nada más: tienes el nivel máximo.": [
@@ -66098,6 +66648,9 @@
 "agente en prácticas": [
 "juego/agente.py",
 "data/datos/vida.json"
+],
+"agredir a un agente con gas pimienta": [
+"juego/defensa.py"
 ],
 "agresiva": [
 "juego/ocio.py"
@@ -70789,6 +71342,9 @@
 "pulsar la palanca izquierda": [
 "juego/mando.py"
 ],
+"pulverización|pulverizaciones": [
+"juego/combate.py"
+],
 "puntería": [
 "juego/golpes.py",
 "juego/vida.py"
@@ -70864,6 +71420,9 @@
 ],
 "quedan {n}": [
 "juego/dependiente.py"
+],
+"quedan {v}": [
+"juego/combate.py"
 ],
 "quedar otro dia": [
 "juego/charla.py"
@@ -71256,6 +71815,9 @@
 "sin contraseña": [
 "juego/online.py"
 ],
+"sin daño, alcance {_num} metros": [
+"juego/combate.py"
+],
 "sin definir": [
 "editor/formulario.py"
 ],
@@ -71553,6 +72115,9 @@
 ],
 "te sientas un rato": [
 "juego/sistemas.py"
+],
+"te sigue a {get} metros; la patrulla tarda {get2} segundos": [
+"editor/esquema_defensa.py"
 ],
 "te temen": [
 "juego/adultos.py"
@@ -72422,6 +72987,9 @@
 "juego/mochila.py",
 "data/datos/vida.json"
 ],
+"una pulverización": [
+"juego/defensa.py"
+],
 "una ración de ": [
 "juego/menus_cocina.py"
 ],
@@ -72512,6 +73080,9 @@
 "usada por %s": [
 "servidor/nucleo.py"
 ],
+"usar el gas pimienta sin motivo": [
+"juego/defensa.py"
+],
 "usar el sitio donde estás. En la cocina de casa, guardar la compra, abrir la nevera o la despensa y cocinar. En un pasillo de una tienda de comida, ver sus productos: Intro o flecha derecha echa uno a la cesta y flecha izquierda lo devuelve. En la caja, pagar la cesta. Trabajando detrás del mostrador, en el mostrador atiendes al cliente y en cada sección coges lo que pide: Intro o flecha derecha coge uno y flecha izquierda lo devuelve": [
 "juego/ayuda.py"
 ],
@@ -72539,6 +73110,7 @@
 "juego/menus_juego.py"
 ],
 "vacío": [
+"juego/combate.py",
 "editor/formulario.py",
 "panel_servidor/configuracion.py",
 "servidor/opciones.py",
@@ -74425,6 +74997,14 @@
 "{nombre} se queda aparcado. {situar}.": [
 "juego/misvehiculos.py"
 ],
+"{nombre} se recupera del gas y se va corriendo.": [
+"juego/defensa.py",
+"data/datos/vida.json"
+],
+"{nombre} se recupera del gas.": [
+"juego/defensa.py",
+"data/datos/vida.json"
+],
 "{nombre} se ríe: ya no está para esos trotes.": [
 "juego/reacciones.py",
 "data/datos/vida.json"
@@ -75769,6 +76349,9 @@
 "{n} puede pasar a buscarte en su coche: díselo en Vida social, Tus quedadas.": [
 "juego/recogida.py",
 "data/datos/vida.json"
+],
+"{n} pulverizaciones": [
+"juego/defensa.py"
 ],
 "{n} puntos menos de resistencia": [
 "juego/ficha_vehiculo.py"

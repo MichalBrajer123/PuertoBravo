@@ -428,4 +428,4 @@ def test_los_sonidos_nuevos_estan_en_todos_los_packs_y_en_genny(robot):
         for pack in ("por_defecto", "realista", "alternativo", "retro", "envolvente"):
             assert os.path.exists(os.path.join(rutas.PACKS, pack, n + ".flac")), (pack, n)
         assert os.path.exists(os.path.join(genny, n + ".flac")), n
-    assert sintesis.VERSION_CACHE == 32
+    assert sintesis.VERSION_CACHE >= 32
