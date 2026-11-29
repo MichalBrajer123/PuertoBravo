@@ -10,8 +10,7 @@ import os
 import numpy as np
 
 SR = 44100
-VERSION_CACHE = 37
-VERSION_CACHE = 35
+VERSION_CACHE = 38
 PI2 = 2 * np.pi
 
 
@@ -1457,6 +1456,7 @@ def _ocio():
     _sonidos_ciudad(S)
     _sonidos_trabajos_mundo(S)
     _sonidos_museo(S)
+    _sonidos_justicia(S)
     return S
 
 
@@ -2184,6 +2184,127 @@ def _sonidos_museo(S):
         tv = _t(0.22)
         _poner(gv, _filtro(r.standard_normal(len(tv)), 700, 6000) * np.exp(-tv / 0.07) * (0.6 + 0.4 * np.abs(_filtro(r.standard_normal(len(tv)), hi=60) * 4)), 0.1 + k * 0.55, 0.8 if k % 2 else 1.0)
     S["grava_pasos"] = _norm(gv, 0.45)
+def _metal(f, d, tau, r):
+    """Un golpe de metal grueso (una reja, una puerta de celda): parciales inarmónicos y un chasquido de ruido."""
+    x = sum(g * _seno(f * k, d, r.uniform(0, 6)) * _decae(d, tau * t, 0.001) for k, g, t in ((1.0, 1.0, 1.0), (2.32, 0.7, 0.6), (3.87, 0.5, 0.4), (5.41, 0.35, 0.3),
+                                                                                             (7.13, 0.2, 0.2), (0.53, 0.6, 1.2)))
+    return x + 0.6 * _filtro(r.standard_normal(int(SR * d)), 500, 7000) * _decae(d, 0.03, 0.0005)
+
+
+def _galeria(x, r, cola=1.6, mezcla=0.5):
+    """El eco de una galería de cárcel: hormigón y metal, más brillante y más corto que una iglesia."""
+    n = int(SR * cola)
+    ir = _filtro(r.standard_normal(n), 300, 5000) * np.exp(-_t(cola) / (cola / 6.0))
+    ir[: int(SR * 0.02)] = 0.0
+    L = len(x) + n
+    y = np.fft.irfft(np.fft.rfft(x, L) * np.fft.rfft(ir, L), L)
+    y /= np.max(np.abs(y)) or 1.0
+    out = np.zeros(L)
+    out[: len(x)] += x / (np.max(np.abs(x)) or 1.0)
+    return out + mezcla * y
+
+
+def _murmullo(d, r, voces=8, lo=110, hi=260):
+    """Gente que habla a la vez, lejos, sin que se entienda nada."""
+    tt = _t(d)
+    mu = np.zeros(len(tt))
+    for _ in range(voces):
+        f0 = r.uniform(lo, hi)
+        silabas = 0.5 + 0.5 * np.sin(PI2 * r.uniform(2.5, 5.0) * tt + r.uniform(0, 6))
+        frase = (np.sin(PI2 * r.uniform(0.15, 0.35) * tt + r.uniform(0, 6)) > -0.2).astype(float)
+        mu += _filtro(_sierra(f0, d) + 0.4 * r.standard_normal(len(tt)), 250, 1800) * silabas ** 2 * frase
+    return mu
+
+
+def _sonidos_justicia(S):
+    """El juicio y la cárcel (1.8.1): el ambiente de la galería, la cancela de la prisión, el mazo del juez, la sala del juicio,
+    el timbre del recuento, el patio, el comedor, el taller, el telefonillo del locutorio, la alarma de una fuga y el roce
+    de quien se arrastra por un conducto. Cada uno con su semilla (8501 a 8511), para no cambiar ningún otro; la galería y
+    la sala se repiten sin corte."""
+    r = np.random.default_rng(8501)                              # la galería: un zumbido de ventilación, puertas de metal a lo lejos y voces
+    d = 9.0
+    ga = _filtro(r.standard_normal(int(SR * d)), 50, 300) * 0.35 + 0.15 * _seno(100, d) * (0.6 + 0.4 * _seno(0.3, d))
+    secos = np.zeros(int(SR * d))
+    for t0, f in ((1.1, 180.0), (4.3, 150.0), (7.0, 210.0)):
+        _poner(secos, _metal(f, 1.2, 0.35, r), t0, 0.5)
+    _poner(secos, _murmullo(d, r, 6) * 0.25, 0.0)
+    _poner(secos, _filtro(_barrido(420, 300, 0.5, "sierra"), 300, 2200) * np.sin(np.pi * _t(0.5) / 0.5), 5.6, 0.12)
+    lejos = _galeria(_filtro(secos, hi=3500), r, 1.6, 0.9)[: int(SR * d)]
+    S["carcel_ambiente"] = _norm(_bucle(ga / (np.max(np.abs(ga)) or 1) * 0.45 + lejos * 0.5, 250), 0.4)
+    r = np.random.default_rng(8502)                              # la cancela: los rodillos que arrastran la reja, el golpe de hierro y el cerrojo
+    ca = np.zeros(int(SR * 2.4))
+    tv = _t(1.0)
+    _poner(ca, _filtro(r.standard_normal(len(tv)), 120, 1500) * (0.6 + 0.4 * np.sin(PI2 * 17 * tv)) * np.sin(np.pi * tv / 1.0), 0.0, 0.5)
+    _poner(ca, _metal(95.0, 1.4, 0.45, r), 1.0, 1.0)
+    _poner(ca, _filtro(r.standard_normal(int(SR * 0.05)), 1500, 8000) * _decae(0.05, 0.01) + 0.5 * _seno(900, 0.05) * _decae(0.05, 0.01), 1.55, 0.6)
+    S["cancela_prision"] = _norm(_galeria(ca, r, 1.4, 0.4)[: int(SR * 3.2)], 0.65)
+    r = np.random.default_rng(8503)                              # el mazo del juez: dos golpes de madera secos sobre el estrado
+    ma = np.zeros(int(SR * 1.1))
+    for k in range(2):
+        golpe = 0.9 * _seno(190, 0.18) * _decae(0.18, 0.04)
+        _poner(golpe, _filtro(r.standard_normal(int(SR * 0.08)), 200, 3000) * _decae(0.08, 0.012), 0.0)
+        _poner(golpe, 0.4 * _seno(520, 0.1) * _decae(0.1, 0.02), 0.0)
+        _poner(ma, golpe, k * 0.32, 1.0 if k else 0.85)
+    S["mazo_juez"] = _norm(_galeria(ma, r, 0.8, 0.25)[: int(SR * 1.6)], 0.7)
+    r = np.random.default_rng(8504)                              # la sala del juicio: el aire quieto, un murmullo bajo, un papel, una tos y una silla
+    d = 8.0
+    sa = _filtro(r.standard_normal(int(SR * d)), 60, 500) * 0.12
+    _poner(sa, _murmullo(d, r, 5, 120, 230) * 0.18, 0.0)
+    tv = _t(0.4)
+    _poner(sa, _filtro(r.standard_normal(len(tv)), 2000, 8000) * np.sin(np.pi * tv / 0.4) * (0.5 + 0.5 * np.sin(PI2 * 22 * tv)), 1.8, 0.25)
+    _poner(sa, _filtro(r.standard_normal(int(SR * 0.2)), 300, 2500) * _decae(0.2, 0.05) * (0.6 + 0.4 * np.sin(PI2 * 30 * _t(0.2))), 4.4, 0.35)
+    _poner(sa, _filtro(_barrido(260, 210, 0.3, "sierra"), 200, 1400) * np.sin(np.pi * _t(0.3) / 0.3), 6.3, 0.12)
+    S["sala_juicio"] = _norm(_bucle(_galeria(sa, r, 0.9, 0.3)[: int(SR * d)], 200), 0.35)
+    r = np.random.default_rng(8505)                              # el timbre del recuento: un timbre eléctrico que retumba en la galería
+    tv = _t(1.4)
+    ti = (_cuadrada(880, 1.4) * 0.5 + _seno(1760, 1.4) * 0.3) * (0.55 + 0.45 * np.sign(np.sin(PI2 * 24 * tv))) * np.minimum(1.0, tv / 0.01) * np.minimum(1.0, (1.4 - tv) / 0.05)
+    S["timbre_carcel"] = _norm(_galeria(_filtro(ti, 300, 4000), r, 1.2, 0.45)[: int(SR * 2.4)], 0.55)
+    r = np.random.default_rng(8506)                              # el patio: un balón contra el muro, unas pesas que caen y voces al aire libre
+    pa = np.zeros(int(SR * 4.0))
+    for t0 in (0.2, 0.9, 1.6, 2.6, 3.2):
+        _poner(pa, _filtro(r.standard_normal(int(SR * 0.12)), 80, 1200) * _decae(0.12, 0.015) + 0.8 * _seno(110, 0.12) * _decae(0.12, 0.03), t0, 0.8)
+    _poner(pa, _metal(240.0, 0.8, 0.25, r) * 0.6, 2.1, 0.6)
+    _poner(pa, _murmullo(4.0, r, 7, 130, 300) * 0.3, 0.0)
+    _poner(pa, _filtro(_barrido(500, 700, 0.35, "sierra"), 400, 2500) * np.sin(np.pi * _t(0.35) / 0.35), 1.2, 0.12)
+    S["patio_carcel"] = _norm(_galeria(pa, r, 0.7, 0.2)[: int(SR * 4.4)], 0.55)
+    r = np.random.default_rng(8507)                              # el comedor: bandejas de metal, cucharas que tintinean y mucha gente hablando
+    co = np.zeros(int(SR * 3.2))
+    for _ in range(9):
+        _poner(co, _metal(r.uniform(500, 900), 0.4, 0.08, r), r.uniform(0.0, 2.8), r.uniform(0.15, 0.4))
+    for _ in range(14):
+        f = r.uniform(2800, 4600)
+        _poner(co, (_seno(f, 0.1) + 0.4 * _seno(f * 1.5, 0.1)) * _decae(0.1, 0.02), r.uniform(0.0, 3.0), r.uniform(0.1, 0.3))
+    _poner(co, _murmullo(3.2, r, 10, 120, 280) * 0.35, 0.0)
+    S["comedor_carcel"] = _norm(_galeria(co, r, 1.0, 0.35)[: int(SR * 3.8)], 0.55)
+    r = np.random.default_rng(8508)                              # el taller: el clic de las pinzas, golpes de martillo y el zumbido de una máquina
+    d = 3.6
+    ta = 0.25 * _filtro(_sierra(120, d) + 0.5 * r.standard_normal(int(SR * d)), 80, 600)
+    for k in range(18):
+        _poner(ta, _filtro(r.standard_normal(int(SR * 0.02)), 2000, 9000) * _decae(0.02, 0.004) + 0.4 * _seno(2600, 0.02) * _decae(0.02, 0.005), 0.1 + k * 0.19, 0.6)
+    for t0 in (0.5, 1.4, 2.3, 3.0):
+        _poner(ta, _filtro(r.standard_normal(int(SR * 0.1)), 300, 4000) * _decae(0.1, 0.012) + 0.6 * _seno(340, 0.1) * _decae(0.1, 0.02), t0, 0.7)
+    S["taller_carcel"] = _norm(_galeria(ta, r, 0.8, 0.25)[: int(SR * 4.0)], 0.5)
+    r = np.random.default_rng(8509)                              # el locutorio: se descuelga el telefonillo, un pitido corto y el soplido de la línea
+    lo = np.zeros(int(SR * 1.6))
+    _poner(lo, _filtro(r.standard_normal(int(SR * 0.04)), 800, 5000) * _decae(0.04, 0.008) + 0.4 * _seno(700, 0.04) * _decae(0.04, 0.01), 0.0, 0.9)
+    _poner(lo, _seno(1020, 0.18) * np.minimum(1.0, _t(0.18) / 0.005) * np.minimum(1.0, (0.18 - _t(0.18)) / 0.01), 0.25, 0.35)
+    tv = _t(1.0)
+    _poner(lo, _filtro(r.standard_normal(len(tv)), 300, 3400) * 0.12 * np.minimum(1.0, tv / 0.1) * np.minimum(1.0, (1.0 - tv) / 0.2), 0.5)
+    S["locutorio"] = _norm(lo, 0.45)
+    r = np.random.default_rng(8510)                              # la alarma de una fuga: una sirena lenta y grave que sube y baja, con su eco en el monte
+    d = 4.2
+    tv = _t(d)
+    f = 420 + 300 * (0.5 - 0.5 * np.cos(PI2 * tv / 2.1))
+    fase = PI2 * np.cumsum(f) / SR
+    al = (np.sin(fase) + 0.5 * np.sin(2 * fase) + 0.25 * np.sin(3 * fase)) * np.minimum(1.0, tv / 0.2) * np.minimum(1.0, (d - tv) / 0.3)
+    S["alarma_fuga"] = _norm(_galeria(_filtro(al, 200, 3000), r, 2.0, 0.5)[: int(SR * 5.0)], 0.6)
+    r = np.random.default_rng(8511)                              # el conducto: alguien se arrastra rozando la chapa, despacio, con un golpe sordo
+    tu = np.zeros(int(SR * 2.4))
+    for k in range(4):
+        tv = _t(0.35)
+        _poner(tu, _filtro(r.standard_normal(len(tv)), 600, 3500) * np.sin(np.pi * tv / 0.35) ** 2 * (0.7 + 0.3 * np.sin(PI2 * 35 * tv)), 0.1 + k * 0.55, 0.5)
+    _poner(tu, _metal(70.0, 0.6, 0.2, r) * 0.4, 1.3, 0.4)
+    S["tunel_fuga"] = _norm(_filtro(tu, hi=5000), 0.45)
 
 
 def _sonidos_acustica(S):
@@ -2275,7 +2396,7 @@ def _sonidos_acustica(S):
 
 # Sonidos que el juego reproduce en bucle: si los sustituyes, el final debe empalmar con el principio.
 PREFIJOS_BUCLE = ("amb_", "motor_", "lugar_", "loc_")
-BUCLES = {"amb_pabellon", "control_policia", "avion", "tren", "tranvia", "bajo_agua", "rodadura", "alarma", "sirena", "sirena_ambulancia", "fuego", "ganzua", "intermitente", "lluvia", "latido", "multitud", "helicoptero_policia", "guardacostas", "freno_tren", "paso_nivel", "caballos_galope", "viento_caida", "paracaidas_planeo", "propulsor", "lluvia_suelo", "lluvia_charco", "lluvia_cabina", "lluvia_chapa", "musica_local", "charla", "nave_iglesia", "procesion_banda", "estadio_publico", "aula_clase", "biblioteca_sala", "galeria_mina", "perforadora", "alarma_grisu", "surco_tierra", "ferry_motor", "olas_casco", "museo_sala", "planetario", "grupo_visita", "cementerio"}
+BUCLES = {"amb_pabellon", "control_policia", "avion", "tren", "tranvia", "bajo_agua", "rodadura", "alarma", "sirena", "sirena_ambulancia", "fuego", "ganzua", "intermitente", "lluvia", "latido", "multitud", "helicoptero_policia", "guardacostas", "freno_tren", "paso_nivel", "caballos_galope", "viento_caida", "paracaidas_planeo", "propulsor", "lluvia_suelo", "lluvia_charco", "lluvia_cabina", "lluvia_chapa", "musica_local", "charla", "nave_iglesia", "procesion_banda", "estadio_publico", "aula_clase", "biblioteca_sala", "galeria_mina", "perforadora", "alarma_grisu", "surco_tierra", "ferry_motor", "olas_casco", "museo_sala", "planetario", "grupo_visita", "cementerio", "carcel_ambiente", "sala_juicio"}
 
 
 def es_bucle(nombre):

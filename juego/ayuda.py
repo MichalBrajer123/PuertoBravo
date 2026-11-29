@@ -240,6 +240,15 @@ TECLAS_FAENA = [
     ("A", tr("en el puente del ferry, la megafonía")),
     ("W", tr("en el tractor y en el puente, cómo vas de velocidad o de rumbo")),
 ]
+# Las teclas del juicio y de las escenas de la cárcel (1.8.1, menus_justicia.py): el juez de guardia, el juicio, el ingreso,
+# la salida, una pelea, el locutorio y la fuga. Son las mismas que las de las ceremonias de la iglesia.
+TECLAS_JUSTICIA = [
+    (tr("Intro"), tr("pasar al momento siguiente sin esperar")),
+    ("N", tr("repetir lo último que se ha dicho")),
+    (tr("Tabulador"), tr("en qué momento estás y cuántos quedan")),
+    ("F1", tr("estas teclas")),
+    (tr("Escape"), tr("salir de la escena. En el juicio, sigue sin ti y se dice la sentencia; en un momento de elegir, Escape es la última opción")),
+]
 # Cómo se llama cada juego en la ayuda y en la lista de teclas.
 TITULOS_OCIO = {"comunes": tr("En todos los juegos del tiempo libre"), "billar": tr("Billar"), "dardos": tr("Dardos"), "bolos": tr("Bolos"), "golf": tr("Golf"),
                 "tenis": tr("Tenis"), "pulsos": tr("Pulsos"), "caballos": tr("Carreras de caballos"), "caza": tr("Caza"), "pruebas": tr("Carreras deportivas")}

@@ -63,6 +63,7 @@ from .universidad import Universidad
 from .biblioteca import Biblioteca
 from .trabajos_mundo import TrabajosMundo
 from .museos import Museos
+from .justicia import Justicia
 
 UMBRAL_ESTRELLAS = [1, 4, 8, 13, 20]
 
@@ -107,7 +108,7 @@ def migrar(d):
 
 class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3, Adultos, Vida, Online, EnLinea, Charla, Intimidad, Necesidades, Azar, Combustible, Realismo, MisVehiculos, Calle, Guerra,
               Domicilio, Atracos, Golpes, Vuelo, Pactos, Contratos, Reacciones, Convivencia, Agente, Compra, Reconquista, Escolta, Destinos, Honrado,
-              Alquiler, Mochila, Bolsa, Capo, Imperio, Persecucion, Recompensas, Tuneo, Acrobacias, Escuelas, Pecios, Limpieza, Defensa, Iglesias, Estadio, Universidad, Biblioteca, TrabajosMundo, Museos):
+              Alquiler, Mochila, Bolsa, Capo, Imperio, Persecucion, Recompensas, Tuneo, Acrobacias, Escuelas, Pecios, Limpieza, Defensa, Iglesias, Estadio, Universidad, Biblioteca, TrabajosMundo, Museos, Justicia):
     pausa_mundo = False
 
     def __init__(self, app, guardado=None, personaje=None):
@@ -230,6 +231,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.iglesias_iniciar()          # la vida en las iglesias: la procesión que suena y las campanas que llaman a misa (iglesias.py)
         self.estadio_iniciar()           # el Atlético Bravo: el público del estadio que se oye desde la calle (estadio.py)
         self.museos_iniciar()            # los museos y el cementerio (museos.py)
+        self.justicia_iniciar()          # el juicio y la cárcel: el ambiente de la galería y el menú de la cárcel (justicia.py)
         if guardado:
             self.cargar_dict(guardado)
         else:
@@ -2102,6 +2104,8 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         dt = min(dt, 0.05)
         j = self.j
         self.t += dt
+        if self.jus_actualizar(dt):                              # en la cárcel, la cárcel es el mundo: su menú, y nada se mueve (justicia.py)
+            return
         for reflejo in self.reflejos[:]:
             cuando, sonido, pos, ganancia, maxd, ref, toma = reflejo
             if self.t >= cuando:
@@ -2264,6 +2268,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.dia_biblioteca()                                    # los préstamos que vencen y los que van con retraso (biblioteca.py)
         self.dia_trabajos_mundo()                                # la parcela del campo: el agua, las hierbas y la cosecha (trabajos_mundo.py)
         self.dia_museos()                                        # la exposición sin ti y la investigación del golpe (museos.py)
+        self.dia_justicia()                                      # la conducta y la redención dentro, y los contactos de la cárcel fuera (justicia.py)
         from . import sistemas
         sistemas.paga(self)
         sistemas.sucesos_territorio(self)
@@ -2413,7 +2418,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
                         extra = " " + self.pista_de_llegada(nuevo)
                     elif nuevo.tipo in ("muelle", "embarcadero", "estacion", "pesca"):
                         extra = tr(" Pulsa Intro.")
-                    elif nuevo.tipo != "monumento" or self.es_iglesia_activa(nuevo) or self.es_ciudad_activa(nuevo) or self.es_trabajo_mundo(nuevo) or self.es_museo_activo(nuevo):
+                    elif nuevo.tipo != "monumento" or self.es_iglesia_activa(nuevo) or self.es_ciudad_activa(nuevo) or self.es_trabajo_mundo(nuevo) or self.es_museo_activo(nuevo) or self.es_juzgado_activo(nuevo):
                         extra = tr(" Pulsa Intro para entrar.")
                     self.decir(nuevo.nombre + "." + extra)
         # objetos: bucle localizador y recogida automática del dinero

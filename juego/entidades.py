@@ -122,6 +122,7 @@ class Jugador:
         self.oficios = {}            # la mina, el campo y el ferry: {"hoy": {...}, "parcela": {...}, "huelga": ""} (trabajos_mundo.py)
         self.museo = {}              # los museos: {"oidas", "pistas", "donadas", "fama", "robadas", "expo", "golpe"...} (museos.py)
         self.cementerio = {}         # la tumba del padre: {"oidos": recuerdos oídos, "visitas", "hoy"} (museos.py)
+        self.justicia = {}           # el juicio y la cárcel: {"causa", "preso", "fugado", "contactos", "trato", "sumario", "salida", "certificado"...} (justicia.py)
         self.iglesia = {}            # la vida en las iglesias: {"base": estadísticas confesadas, "penitencia", "coro", "boda", "cepillo", "hoy"...} (iglesias.py)
         self.limpieza = {}           # el agua limpia: {"zonas": {zona: 0-100}, "bolsa": [basura pescada], "kilos": {zona: kg}, "balneario", "dia"} (limpieza.py)
         self.hangares = {}           # tus plazas de hangar: {campo: {"propia", "naves": [fichas], "pagado": día, "debe": euros}} (vuelo.py)

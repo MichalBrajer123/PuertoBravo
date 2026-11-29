@@ -45,6 +45,8 @@ def menu_vida(p):
                  Opcion(p.hon_calle_txt, ayuda=tr("La fama en la calle sube con las misiones, los contratos y los barrios que conquistas. Es independiente del prestigio: puedes tener las dos cosas, una o ninguna.")),
                  Opcion(lambda: tr("Antecedentes penales. ") + p.hon_antecedentes_txt(), lambda: menu_antecedentes(p),
                         ayuda=tr("Las condenas que constan en tu ficha, cuándo caducan y cómo atenuarlas. Cierran empleos de confianza, créditos y el ingreso en la policía.")),
+                 Opcion(lambda: tr("El juicio y la cárcel. ") + p.jus_estado_txt(), lambda: __import__("juego.menus_justicia", fromlist=["x"]).menu_causa(p),
+                        ayuda=tr("Tu causa pendiente, tu abogado, los testigos, lo que pide la fiscal, la fuga si estás fugado y tus contactos de la cárcel. Se activa en Opciones.")),
                  Opcion(lambda: tr("Trabajo. ") + p.hon_contrato_txt(), lambda: menu_contrato(p),
                         ayuda=tr("Tu contrato fijo, si lo tienes: jefe, turnos del periodo, nómina y avisos. Los contratos se firman en las oficinas de empleo.")),
                  Opcion(lambda: tr("Estudios. ") + estudios_txt(p), lambda: menu_estudios(p, None),

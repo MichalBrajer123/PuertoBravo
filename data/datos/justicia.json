@@ -1,0 +1,817 @@
+{
+  "nota": "El juicio y la cárcel (1.8.1): la detención grave, la fianza, el abogado, el juicio por partes, la vida en la Prisión de Monteferro, la fuga y los contactos. Los juzgados y la cárcel son lugares que ya están en los mapas. Los mods suman o sustituyen por id.",
+  "justicia": [
+    {
+      "id": "general",
+      "nivel_juicio": 3,
+      "fianza_base": 400,
+      "fianza_nivel": 500,
+      "fianza_pct": 10,
+      "testigos_max": 3,
+      "sumario_dias": 2,
+      "juicio_dias": 3,
+      "juicio_hora": 10,
+      "juicio_margen": 2,
+      "juicio_abre": 8,
+      "rebeldia_estrellas": 3,
+      "rebelde_juicio_dias": 1,
+      "pena_minima": 1,
+      "pena_max": 60,
+      "multa_dia": 300,
+      "conformidad_pct": 60,
+      "inocente_pct": 115,
+      "perdon_pct": 90,
+      "absolucion_base": 10,
+      "absolucion_testigo": 15,
+      "absolucion_prueba": 4,
+      "absolucion_max": 85,
+      "grave_dias": 5,
+      "caduca_carcel": 40,
+      "confianza_rebaja": 25,
+      "confianza_absolucion": 8,
+      "soborno_testigo": 400,
+      "soborno_pillado": 20,
+      "intimidar_fama": 20,
+      "intimidar_valiente": 25,
+      "intimidar_normal": 55,
+      "intimidar_miedoso": 85,
+      "obstruccion_estrellas": 2,
+      "juez_nota_pct": 25,
+      "despertar": 8,
+      "taller_desde": 9,
+      "taller_hasta": 17,
+      "patio_desde": 10,
+      "patio_hasta": 19,
+      "comedor_mediodia": 13,
+      "comedor_noche": 20,
+      "visita_desde": 11,
+      "visita_hasta": 19,
+      "visita_dia_a": 6,
+      "visita_dia_b": 7,
+      "salida_hora": 9,
+      "conducta_inicial": 50,
+      "conducta_dia": 2,
+      "conducta_redencion": 60,
+      "redencion_dia": 0.5,
+      "taller_horas": 4,
+      "taller_paga": 12,
+      "taller_conducta": 2,
+      "taller_certificado": 5,
+      "patio_horas": 2,
+      "comedor_horas": 1,
+      "comedor_animo": 2,
+      "charla_confianza": 6,
+      "favor_confianza": 15,
+      "favor_riesgo": 20,
+      "favor_conducta": 15,
+      "rechazo_confianza": 3,
+      "banda_confianza": 40,
+      "fuga_confianza": 60,
+      "contacto_confianza": 50,
+      "presos_patio": 4,
+      "pelea_pct": 15,
+      "pelea_banda_extra": 10,
+      "pelea_ayuda_banda": 20,
+      "pelea_pillado": 50,
+      "pelea_conducta": 20,
+      "pelea_dano": 20,
+      "pelea_animo": 6,
+      "aislamiento_dias": 2,
+      "aviso_conducta": 5,
+      "aviso_confianza": 5,
+      "visita_pct": 70,
+      "visita_afinidad_min": 35,
+      "visita_animo": 10,
+      "visita_afinidad": 5,
+      "visita_dinero": 20,
+      "fuga_estrellas": 4,
+      "fuga_dias_extra": 10,
+      "fugado_control_pct": 30,
+      "fugado_estrellas": 2,
+      "contacto_llamada_pct": 25,
+      "encargo_dias": 3,
+      "contacto_lealtad": 80,
+      "estigma_dias": 30,
+      "estigma_prestigio": 15,
+      "seg_corto": 4,
+      "seg_medio": 7,
+      "seg_largo": 10,
+      "frases_calabozo": [
+        "Te esposan y te llevan a {comisaria}. Te toman las huellas, te hacen la foto de frente y de perfil y pasas la noche en el calabozo, con un banco de cemento y una manta que pica."
+      ],
+      "frases_guardia_entrada": [
+        "Por la mañana, dos agentes te llevan a los juzgados de guardia. Esperas en un pasillo con otros detenidos hasta que dicen tu nombre."
+      ],
+      "frases_guardia_juez": [
+        "{juez} lee el atestado sin levantar la vista y luego te mira por encima de las gafas."
+      ],
+      "frases_guardia_cargos": [
+        "Se te acusa de {cargos}."
+      ],
+      "frases_guardia_fianza": [
+        "Fianza: {fianza}. Si la pagas, esperas el juicio en libertad: el {dia} a las {hora}, en {juzgado}. Si no, prisión provisional en Monteferro hasta el juicio."
+      ],
+      "frases_fianza_pagada": [
+        "Pagas la fianza. Un funcionario te devuelve el cinturón y los cordones de los zapatos. Estás en libertad hasta el juicio: no faltes."
+      ],
+      "frases_preventiva": [
+        "Sin fianza, te quedas en prisión provisional. Un furgón te lleva por la carretera de la sierra hacia Monteferro."
+      ],
+      "frases_abogado": [
+        "{abogado} se hace cargo de tu defensa."
+      ],
+      "frases_recordatorio": [
+        "Mañana a las {hora} tienes juicio en {juzgado}. Si no vas, el juzgado dictará orden de busca."
+      ],
+      "frases_recordatorio_hoy": [
+        "Hoy a las {hora} es tu juicio, en {juzgado}. Tienes hasta las {tope} para presentarte."
+      ],
+      "frases_rebeldia": [
+        "No te has presentado a tu juicio. El juzgado dicta orden de busca y captura, y la fianza se pierde."
+      ],
+      "frases_rebelde_detenido": [
+        "En comisaría ven la orden de busca: no hay juez de guardia ni fianza que valga. Te llevan derecho a Monteferro, y el juicio será en cuanto haya sala."
+      ],
+      "frases_revocada": [
+        "Te han detenido otra vez mientras esperabas juicio: la fianza queda revocada. Los cargos nuevos se suman a la causa y esperarás el juicio en prisión."
+      ],
+      "frases_testigo_vio": [
+        "{n} declaró en comisaría que te vio: {que}.",
+        "{n} dice que lo vio todo desde su portal: {que}."
+      ],
+      "frases_soborno_ok": [
+        "Quedas con {n} en un bar del puerto. Mira el sobre, lo mira otra vez y se lo guarda: «Yo no me acuerdo de nada».",
+        "{n} cuenta los billetes por debajo de la mesa y asiente sin decir palabra."
+      ],
+      "frases_soborno_pillado": [
+        "{n} coge el sobre y, al salir, se va derecho a la comisaría. Ahora también te acusan de intentar comprar a un testigo."
+      ],
+      "frases_intimidar_ok": [
+        "Esperas a {n} en su portal y le explicas, despacio, lo que les pasa a los que hablan demasiado. Le tiembla la voz: «No vi nada, ¿vale? Nada».",
+        "Le dejas claro a {n} que sabes dónde vive. No hace falta decir más."
+      ],
+      "frases_intimidar_no": [
+        "{n} te aguanta la mirada: «¿Me estás amenazando? Muy bien». Saca el móvil y llama a la policía delante de ti."
+      ],
+      "frases_juicio_entrada": [
+        "Un ujier abre la puerta de la sala. Bancos de madera, un ventilador que no gira y el escudo en la pared. Te sientas junto a tu abogado."
+      ],
+      "frases_juicio_juez": [
+        "«En pie». Entra {juez} y se sienta en el estrado. «Se abre la sesión»."
+      ],
+      "frases_juicio_fiscal": [
+        "La fiscal, {fiscal}, se levanta: «Señoría, el acusado está aquí por {cargos}. Pedimos {pide} de prisión»."
+      ],
+      "frases_juicio_pruebas": [
+        "La fiscal presenta lo que encontró la policía."
+      ],
+      "frases_testigo_firme": [
+        "Sube al estrado {n}. Jura decir la verdad y lo cuenta: {que}. Te señala sin dudar.",
+        "{n} declara como testigo. Habla despacio y no se contradice: {que}."
+      ],
+      "frases_testigo_sobornado": [
+        "Sube al estrado {n}. «La verdad es que no me acuerdo bien. Era de noche, y yo estaba lejos». La fiscal resopla.",
+        "{n} declara que ya no lo tiene nada claro. La fiscal le recuerda lo que dijo en comisaría; {n} se encoge de hombros."
+      ],
+      "frases_testigo_asustado": [
+        "Sube al estrado {n}, con la cara blanca y sin mirarte. «No vi nada. Me confundí».",
+        "{n} se retracta de todo con un hilo de voz. No levanta la vista del suelo."
+      ],
+      "frases_juez_nota": [
+        "{juez} mira al testigo, te mira a ti y pide que conste en acta. Manda investigar si alguien le ha presionado."
+      ],
+      "frases_juicio_declarar": [
+        "{juez} se dirige a ti: «Acusado, ¿cómo se declara?»"
+      ],
+      "frases_culpable": [
+        "«Culpable, señoría». Tu abogado asiente: con la conformidad, la fiscal rebaja lo que pide."
+      ],
+      "frases_inocente": [
+        "«Inocente, señoría». Se oye un murmullo en la sala."
+      ],
+      "frases_silencio": [
+        "No dices nada. Tu abogado habla por ti: «Mi cliente se acoge a su derecho a no declarar»."
+      ],
+      "frases_ultima": [
+        "«¿Tiene algo que decir antes de que el juicio quede visto para sentencia?»"
+      ],
+      "frases_perdon": [
+        "Pides perdón a la sala. No sabes si te creen, pero lo dices de verdad."
+      ],
+      "frases_sentencia_absuelto": [
+        "{juez} lee la sentencia: «Se absuelve al acusado por falta de pruebas». Tu abogado te da una palmada en la espalda."
+      ],
+      "frases_sentencia_condena": [
+        "{juez} lee la sentencia: «Se condena al acusado a {dias} de prisión, a cumplir en el centro penitenciario de Monteferro»."
+      ],
+      "frases_sentencia_multa": [
+        "{juez} lee la sentencia: la pena es tan corta que se cambia por una multa de {euros}."
+      ],
+      "frases_sentencia_cumplida": [
+        "Con los días que ya has pasado en prisión provisional, la condena está cumplida. Quedas en libertad."
+      ],
+      "frases_fianza_devuelta": [
+        "Te devuelven la fianza: {euros}."
+      ],
+      "frases_ingreso": [
+        "El furgón para delante de la Prisión de Monteferro. La cancela se abre, se cierra detrás de ti y el ruido se te mete en el estómago.",
+        "Cacheo, ducha fría, un chándal gris y una bolsa con una toalla, una pastilla de jabón y un rollo de papel.",
+        "Un funcionario te lleva por la galería hasta tu celda. Las puertas metálicas se cierran a lo lejos, una detrás de otra."
+      ],
+      "frases_ingreso_dani": [
+        "El funcionario de la puerta te reconoce: «Roca. Pensé que no te volvería a ver por aquí». Tres años aquí dentro, y has vuelto."
+      ],
+      "frases_ingreso_otra": [
+        "El funcionario de la puerta te mira la ficha: «Otra vez aquí. Ya conoces el camino»."
+      ],
+      "frases_celda": [
+        "Compartes celda con {n}, a quien llaman {apodo}. {desc}"
+      ],
+      "frases_despertar": [
+        "A las ocho, el timbre y el recuento: cada uno de pie junto a su puerta mientras el funcionario pasa con la lista."
+      ],
+      "frases_dormir": [
+        "Se apagan las luces de la galería. Alguien tose dos celdas más allá; alguien llora bajito. Al final te duermes."
+      ],
+      "frases_esperar": [
+        "Esperas en la celda hasta las {hora}, mirando el techo."
+      ],
+      "frases_patio": [
+        "Sales al patio. Un balón que bota contra el muro, unas pesas que caen sobre el cemento y los corrillos de siempre, cada uno en su esquina."
+      ],
+      "frases_comedor": [
+        "Haces la fila con la bandeja. Lentejas, un trozo de pan y una pieza de fruta. Te sientas donde puedes.",
+        "En el comedor, el ruido de las bandejas y las cucharas. Hoy hay arroz con algo que dicen que es pollo."
+      ],
+      "frases_comedor_postre": [
+        "{n} te mira la bandeja: «¿Te vas a comer ese flan?»"
+      ],
+      "frases_taller": [
+        "En el taller montáis pinzas de la ropa para una empresa de fuera. Cuatro horas de clic, clic, clic.",
+        "Hoy toca el taller de carpintería: lijas tablas para unos bancos del ayuntamiento.",
+        "En el taller de costura se cosen bolsas de tela. El encargado pasa y te corrige la puntada sin enfadarse."
+      ],
+      "frases_taller_paga": [
+        "Al acabar, el encargado apunta tus horas: {euros} más en tu peculio."
+      ],
+      "frases_certificado": [
+        "El encargado del taller te firma un certificado: buena conducta y horas de trabajo en el taller. Fuera, en una entrevista de trabajo, te abrirá alguna puerta."
+      ],
+      "frases_favor_pillado": [
+        "Un funcionario te pilla en mitad del favor. Parte de conducta y una mirada que dice que te tiene fichad[o|a]."
+      ],
+      "frases_pelea_provoca": [
+        "{n} se te planta delante y te empuja contra la valla: «Esta esquina es nuestra».",
+        "{n} te tira la bandeja de un manotazo y espera a ver qué haces. Todo el patio se calla."
+      ],
+      "frases_pelea_gana": [
+        "{n} acaba en el suelo. Nadie te dice nada, pero desde hoy en el patio te miran de otra manera."
+      ],
+      "frases_pelea_pierde": [
+        "Acabas en el suelo con la boca sangrando. {n} se aleja riéndose con los suyos."
+      ],
+      "frases_pelea_funcionarios": [
+        "Suena el silbato y llegan los funcionarios corriendo. Os separan a empujones."
+      ],
+      "frases_aislamiento": [
+        "Parte disciplinario: {dias} en aislamiento. Una celda sola, una hora de patio sola y nada que hacer."
+      ],
+      "frases_aviso_funcionario": [
+        "Levantas la mano y llamas al funcionario. {n} se aparta, pero los del patio han visto quién ha avisado."
+      ],
+      "frases_apartarte": [
+        "Te apartas sin decir nada. {n} se ríe, y otros también."
+      ],
+      "frases_banda": [
+        "{n} habla con los suyos. Desde hoy eres de {banda}: te cubren las espaldas y esperan que tú cubras las suyas."
+      ],
+      "frases_visita_nadie": [
+        "Esperas en el locutorio toda la hora de visitas. Nadie ha venido a verte."
+      ],
+      "frases_visita_entrada": [
+        "Te sientas al otro lado del cristal y descuelgas el telefonillo."
+      ],
+      "frases_visita_pareja": [
+        "{n} se sienta al otro lado del cristal y pone la mano contra él. «Te echo de menos. Aguanta, que esto se acaba».",
+        "{n} ha venido. Te cuenta cosas de fuera, pequeñas, para que no se te olvide cómo es."
+      ],
+      "frases_visita_amigo": [
+        "{n} ha venido a verte. «Menuda pinta. ¿Te tratan bien?» Os reís, aunque no tenga gracia.",
+        "{n} te trae noticias del barrio y te promete que a la salida te invita a algo."
+      ],
+      "frases_visita_familia": [
+        "{n} ha venido a verte. Habláis de cosas de casa, y al despedirse te dice que se cuida."
+      ],
+      "frases_visita_dinero": [
+        "Te han dejado {euros} en el peculio para el economato."
+      ],
+      "frases_redencion": [
+        "Con el taller y tu buena conducta, la junta te descuenta días: ya llevas {dias} redimidos."
+      ],
+      "frases_salida": [
+        "Te devuelven tu ropa en una bolsa de plástico y el dinero del peculio. La cancela se abre y te deja fuera, con el viento de la sierra en la cara."
+      ],
+      "frases_salida_dani": [
+        "Otra vez esta puerta. La primera vez te prometiste que no volverías. Esta vez, quizá, lo cumplas."
+      ],
+      "frases_fuga_alarma": [
+        "Suena la alarma de la prisión. Los focos barren el muro y los perros ladran en la galería."
+      ],
+      "frases_fuga_exito": [
+        "Estás fuera. Corres monte abajo sin mirar atrás. En unos minutos, toda la policía de la sierra te buscará."
+      ],
+      "frases_fuga_fracaso": [
+        "Te cogen. Esposas, gritos, una celda de aislamiento y un parte que te añade {dias} a la condena."
+      ],
+      "frases_fugado_control": [
+        "Una patrulla te mira dos veces: tu cara está en la lista de fugados. Te buscan."
+      ],
+      "frases_entrega": [
+        "Te entregas. Te esposan sin violencia y te devuelven a Monteferro a cumplir lo que te quedaba."
+      ],
+      "frases_contacto_llama": [
+        "Te llama {n}, de la cárcel: «Tengo algo para ti. Ya sabes dónde encontrarme». Lo tienes en el móvil, en Vida, en El juicio y la cárcel."
+      ],
+      "frases_contacto_banda": [
+        "{n} entra en {banda}: «Dentro me cubriste. Ahora te cubro yo»."
+      ],
+      "frases_contacto_encargo": [
+        "{n} te pasa un encargo: lo ha oído en el patio, de boca de alguien que ya ha salido."
+      ],
+      "frases_estigma": [
+        "En la entrevista te preguntan qué has hecho este último tiempo. Cuando dices que vienes de la cárcel, se hace un silencio."
+      ]
+    }
+  ],
+  "cargos_justicia": [
+    {
+      "id": "resistencia",
+      "nombre": "resistencia y desobediencia a los agentes, con búsqueda de nivel {n}",
+      "dias": 1.0,
+      "prueba": "El atestado: te persiguieron con búsqueda de nivel {n} hasta que te cogieron."
+    },
+    {
+      "id": "delitos",
+      "nombre": "{n}",
+      "dias": 0.15,
+      "prueba": ""
+    },
+    {
+      "id": "armas",
+      "nombre": "tenencia ilícita de armas: {n}",
+      "dias": 1.0,
+      "prueba": "Las armas que te requisaron: {n}."
+    },
+    {
+      "id": "mercancia",
+      "nombre": "tráfico, con {n} unidades de mercancía",
+      "dias": 0.1,
+      "prueba": "La mercancía que llevabas encima: {n} unidades, en una bolsa precintada."
+    },
+    {
+      "id": "robados",
+      "nombre": "receptación de {n} objetos robados",
+      "dias": 0.5,
+      "prueba": "Lo robado que llevabas en la mochila: {n} objetos, con sus denuncias."
+    },
+    {
+      "id": "helicoptero",
+      "nombre": "daños a {n} helicópteros de la policía",
+      "dias": 4.0,
+      "prueba": "Las fotos de los restos de {n} helicópteros de la policía."
+    },
+    {
+      "id": "obstruccion",
+      "nombre": "intento de comprar a un testigo",
+      "dias": 3.0,
+      "prueba": "El sobre con el dinero que le diste a un testigo, con tus huellas."
+    },
+    {
+      "id": "amenazas",
+      "nombre": "amenazas a un testigo",
+      "dias": 3.0,
+      "prueba": "La denuncia del testigo al que amenazaste."
+    },
+    {
+      "id": "rebeldia",
+      "nombre": "no presentarte a tu juicio",
+      "dias": 2.0,
+      "prueba": "La orden de busca y captura por no presentarte al juicio."
+    },
+    {
+      "id": "fuga",
+      "nombre": "quebrantamiento de condena: la fuga",
+      "dias": 10.0,
+      "prueba": "El informe de la prisión sobre tu fuga."
+    }
+  ],
+  "abogados": [
+    {
+      "id": "oficio",
+      "nombre": "la abogada de oficio, Marta Gil",
+      "precio": 0,
+      "rebaja": 0,
+      "absolucion": 0,
+      "desc": "Lleva cuarenta casos a la vez y se lee el tuyo en el pasillo, pero se lo lee.",
+      "defensa": [
+        "Marta Gil pide que se tenga en cuenta que no hubo heridos y que su cliente se dejó detener sin resistirse al final.",
+        "Marta Gil repasa el atestado en voz alta y encuentra un par de horas que no cuadran. No es mucho, pero es algo."
+      ]
+    },
+    {
+      "id": "bufete",
+      "nombre": "el bufete Salgado y Asociados",
+      "precio": 1500,
+      "rebaja": 20,
+      "absolucion": 10,
+      "desc": "Un despacho serio de la Calle Mayor: trajes grises, expedientes ordenados y un café que no está mal.",
+      "defensa": [
+        "La abogada del bufete Salgado desmonta con calma a uno de los agentes: no recuerda bien desde dónde lo vio todo.",
+        "El letrado de Salgado y Asociados presenta tres cartas de vecinos que hablan bien de ti. La fiscal frunce el ceño."
+      ]
+    },
+    {
+      "id": "estrella",
+      "nombre": "Ignacio Ferrer, el mejor penalista de la costa",
+      "precio": 6000,
+      "rebaja": 40,
+      "absolucion": 25,
+      "desc": "Caro, elegante y temido por los fiscales. Dicen que ha sacado de líos a medio Puerto Bravo, y a algún concejal.",
+      "defensa": [
+        "Ignacio Ferrer se levanta despacio, se abrocha la chaqueta y convierte cada prueba en una duda. Hasta el ujier le escucha.",
+        "Ignacio Ferrer pide la nulidad de un registro por un defecto de forma. {juez} se toma un minuto largo antes de contestar."
+      ]
+    }
+  ],
+  "jueces": [
+    {
+      "id": "castro",
+      "nombre": "doña Elena Castro",
+      "genero": "m",
+      "factor": 115,
+      "desc": "Seca y puntual. No soporta que le hagan perder el tiempo."
+    },
+    {
+      "id": "ortega",
+      "nombre": "don Julián Ortega",
+      "genero": "h",
+      "factor": 100,
+      "desc": "Escucha a todo el mundo y luego aplica la ley, ni más ni menos."
+    },
+    {
+      "id": "vidal",
+      "nombre": "doña Pilar Vidal",
+      "genero": "m",
+      "factor": 90,
+      "desc": "Cree en las segundas oportunidades, y se le nota."
+    }
+  ],
+  "juzgados": [
+    {
+      "id": "puerto_bravo",
+      "lugar": "ayuntamiento",
+      "nombre": "los Juzgados de Puerto Bravo, en el Ayuntamiento"
+    }
+  ],
+  "presos": [
+    {
+      "id": "abuelo",
+      "nombre": "Tomás Ferrán",
+      "apodo": "el Abuelo",
+      "genero": "h",
+      "caracter": "tranquilo",
+      "banda": "",
+      "oficio": "encargos",
+      "conoce": "dani",
+      "desc": "Lleva aquí desde antes de que tú nacieras, por algo que nunca cuenta. Lee mucho, habla poco y todo el módulo le respeta.",
+      "reencuentro": [
+        "El Abuelo levanta la vista de su libro y se le arruga toda la cara: «Dani. Te dije que no volvieras. Anda, siéntate, que te pongo al día». Fue tu compañero de celda los tres años que pasaste dentro."
+      ],
+      "charla": [
+        "«Aquí dentro hay dos relojes: el de la pared y el tuyo. Que no se te pare el tuyo».",
+        "{apodo} te cuenta que el economato ha subido el tabaco otra vez, y que el director se jubila en primavera.",
+        "«Cuando salgas, no vuelvas al mismo bar ni a la misma gente. Eso me lo dijeron a mí y no hice caso»."
+      ],
+      "favores": [
+        "«Llévale este libro al Profe, a la biblioteca. Dentro va una carta para mi hermana, y no quiero que la lea nadie»."
+      ]
+    },
+    {
+      "id": "gallego",
+      "nombre": "Ramiro Souto",
+      "apodo": "el Gallego",
+      "genero": "h",
+      "caracter": "desconfiado",
+      "banda": "serranos",
+      "oficio": "fuga",
+      "desc": "Conoce cada pasillo y cada horario de los funcionarios. Dicen que ya se escapó una vez de otra cárcel, en el norte.",
+      "charla": [
+        "{apodo} no habla de sí mismo. Te pregunta a ti, mucho, y te mira mientras contestas.",
+        "«¿Sabes cuántos pasos hay de la lavandería al muelle de carga? Yo sí»."
+      ],
+      "favores": [
+        "«Esta noche, cuando pase la ronda, cuenta cuánto tarda el funcionario en volver. Y me lo dices mañana»."
+      ]
+    },
+    {
+      "id": "rubio",
+      "nombre": "Iván Moreno",
+      "apodo": "el Rubio",
+      "genero": "h",
+      "caracter": "chulo",
+      "banda": "puerto",
+      "oficio": "banda",
+      "desc": "Joven, rápido con los puños y leal con los suyos. Fuera trabajaba para una banda de los muelles.",
+      "charla": [
+        "{apodo} te enseña una foto arrugada de su moto: «Cuando salga, lo primero».",
+        "«Fuera estaba con gente del puerto. Si algún día necesitas a alguien que no se raje, acuérdate de mí»."
+      ],
+      "favores": [
+        "«Guárdame esto en tu colchón un par de días. No preguntes»."
+      ]
+    },
+    {
+      "id": "profe",
+      "nombre": "Andrés Lillo",
+      "apodo": "el Profe",
+      "genero": "h",
+      "caracter": "culto",
+      "banda": "",
+      "oficio": "",
+      "desc": "Era profesor de instituto. Da clases de lectura en la biblioteca y escribe cartas para los que no saben.",
+      "charla": [
+        "{apodo} te recomienda un libro de la biblioteca: «Es de un preso que escribió aquí dentro. Se nota».",
+        "«Aquí hay quien aprende a leer con cincuenta años. Eso también es la cárcel»."
+      ],
+      "favores": [
+        "«Ayúdame a ordenar la biblioteca esta tarde. El funcionario dice que no, pero lo dice sin ganas»."
+      ]
+    },
+    {
+      "id": "toro",
+      "nombre": "Saúl Prieto",
+      "apodo": "el Toro",
+      "genero": "h",
+      "caracter": "violento",
+      "banda": "serranos",
+      "oficio": "",
+      "desc": "Grande como un armario. Manda en la esquina del patio de los de la sierra y no le gusta que nadie la pise.",
+      "charla": [
+        "{apodo} te mira de arriba abajo y escupe al suelo. Es lo más parecido a una conversación que vas a tener con él."
+      ],
+      "favores": [
+        "«Tráeme dos cartones de tabaco del economato. Ya te los pagaré». No te los va a pagar."
+      ]
+    },
+    {
+      "id": "chispas",
+      "nombre": "Kevin Ruiz",
+      "apodo": "el Chispas",
+      "genero": "h",
+      "caracter": "nervioso",
+      "banda": "puerto",
+      "oficio": "encargos",
+      "desc": "Habla rápido, se mueve rápido y siempre tiene algo que vender: tabaco, sellos, tarjetas de teléfono o información.",
+      "charla": [
+        "{apodo} te cuenta tres chismes del módulo en un minuto. Uno es verdad, seguro.",
+        "«Fuera tengo un primo que mueve cosas por el puerto. Cuando salgas, hablamos»."
+      ],
+      "favores": [
+        "«Pásale este papel doblado a uno del comedor, el de la gorra. Sin que te vea nadie»."
+      ]
+    },
+    {
+      "id": "jefa",
+      "nombre": "Rosa Dueñas",
+      "apodo": "la Jefa",
+      "genero": "m",
+      "caracter": "seria",
+      "banda": "serranos",
+      "oficio": "banda",
+      "desc": "Lleva el módulo de mujeres con la mirada. Fuera, dicen, llevaba otras cosas.",
+      "charla": [
+        "{apodo} te escucha sin interrumpir y al final te dice: «Aquí, la que no se mete en nada, dura»."
+      ],
+      "favores": [
+        "«Hazme de recadera esta semana: llevas, traes y no preguntas»."
+      ]
+    },
+    {
+      "id": "rata",
+      "nombre": "Lidia Campos",
+      "apodo": "la Rata",
+      "genero": "m",
+      "caracter": "lista",
+      "banda": "",
+      "oficio": "fuga",
+      "desc": "Menuda y callada. Trabaja en la cocina y sabe dónde da cada rejilla de este edificio.",
+      "charla": [
+        "{apodo} te habla de los fogones, de las rejillas y del viento que entra por ellas. Lo dice como quien no dice nada."
+      ],
+      "favores": [
+        "«Mañana en la cocina, entretén a la encargada cinco minutos. Solo cinco»."
+      ]
+    },
+    {
+      "id": "nena",
+      "nombre": "Nuria Bello",
+      "apodo": "la Nena",
+      "genero": "m",
+      "caracter": "alegre",
+      "banda": "puerto",
+      "oficio": "encargos",
+      "desc": "Se ríe de todo, hasta de su condena. Conoce a medio puerto y al otro medio le debe dinero.",
+      "charla": [
+        "{apodo} te hace reír con una historia de una boda en el puerto que acabó con la guardia civil.",
+        "«Cuando salgamos, te presento a gente. Gente que paga»."
+      ],
+      "favores": [
+        "«Guárdame esta tarjeta de teléfono. Si la encuentran en mi celda, me la cargo»."
+      ]
+    },
+    {
+      "id": "maestra",
+      "nombre": "Carmen Ríos",
+      "apodo": "la Maestra",
+      "genero": "m",
+      "caracter": "maternal",
+      "banda": "",
+      "oficio": "",
+      "desc": "La mayor del módulo. Cuida de las nuevas y les explica cómo funciona todo sin que nadie se lo pida.",
+      "charla": [
+        "«Come aunque no tengas hambre y duerme aunque no tengas sueño. Lo demás, poco a poco»."
+      ],
+      "favores": [
+        "«Ayúdame a coser estas sábanas para la enfermería. Así nos ven trabajar»."
+      ]
+    },
+    {
+      "id": "yoli",
+      "nombre": "Yolanda Pérez",
+      "apodo": "la Yoli",
+      "genero": "m",
+      "caracter": "bronca",
+      "banda": "puerto",
+      "oficio": "",
+      "desc": "Tiene la mecha corta y una cicatriz en la ceja. Con ella, mejor no tropezar en la fila del comedor.",
+      "charla": [
+        "{apodo} te suelta: «¿Y tú qué miras?». Luego, sin venir a cuento, te ofrece un chicle."
+      ],
+      "favores": [
+        "«Vigila la puerta de las duchas mientras arreglo un asunto»."
+      ]
+    }
+  ],
+  "bandas_carcel": [
+    {
+      "id": "serranos",
+      "nombre": "Los de la Sierra",
+      "rival": "puerto",
+      "desc": "Los de Monteferro y los pueblos de alrededor. Mandan en el economato y en la lavandería."
+    },
+    {
+      "id": "puerto",
+      "nombre": "La Gente del Puerto",
+      "rival": "serranos",
+      "desc": "Los que vienen de los muelles de Puerto Bravo. Controlan el tabaco y la esquina de abajo del patio."
+    }
+  ],
+  "planes_fuga": [
+    {
+      "id": "lavanderia",
+      "nombre": "el furgón de la lavandería",
+      "preso": "gallego",
+      "desc": "Los jueves sale un furgón con la ropa sucia hacia una lavandería del pueblo. Los cestos son grandes, y el conductor no mira.",
+      "pasos": [
+        {
+          "texto": "Primero, el mono azul de la lavandería: hay que sacarlo del taller sin que nadie lo vea.",
+          "opciones": [
+            {
+              "texto": "Esconderlo debajo del chándal",
+              "riesgo": 15,
+              "bien": "Sales del taller con el mono pegado a la piel. Nadie te para.",
+              "mal": "En el cacheo de la salida del taller, el funcionario palpa algo raro debajo del chándal. Se acabó."
+            },
+            {
+              "texto": "Que lo saque {apodo} en un carro de toallas",
+              "riesgo": 10,
+              "bien": "{apodo} te lo pasa en el pasillo, doblado entre las toallas.",
+              "mal": "Un funcionario para el carro de toallas y empieza a sacarlas una a una."
+            }
+          ]
+        },
+        {
+          "texto": "A las seis, el furgón espera en el muelle de carga con el motor en marcha. El guarda de la puerta fuma mirando al monte.",
+          "opciones": [
+            {
+              "texto": "Meterte en un cesto, bajo las sábanas sucias",
+              "riesgo": 20,
+              "bien": "El cesto huele a lejía y a sudor. Alguien lo sube al furgón sin mirar dentro.",
+              "mal": "Al levantar el cesto, el mozo nota que pesa demasiado y llama al guarda."
+            },
+            {
+              "texto": "Esperar al cambio de turno del guarda",
+              "riesgo": 15,
+              "bien": "El guarda se va a fichar. Tienes medio minuto, y te sobra.",
+              "mal": "El guarda nuevo llega antes de tiempo y te ve agachado entre los cestos."
+            }
+          ]
+        },
+        {
+          "texto": "El furgón para en la cancela. Un funcionario abre las puertas de atrás y pasa una linterna por encima de los cestos.",
+          "opciones": [
+            {
+              "texto": "Aguantar la respiración sin moverte",
+              "riesgo": 20,
+              "bien": "La luz pasa por encima de ti y se va. Las puertas se cierran. El furgón arranca.",
+              "mal": "Te pica la nariz, y estornudas. La linterna se para justo encima de tu cesto."
+            },
+            {
+              "texto": "Salir corriendo en cuanto se abra la cancela",
+              "riesgo": 35,
+              "bien": "Saltas del furgón y corres monte abajo entre las encinas. Nadie te alcanza.",
+              "mal": "Saltas, tropiezas en la cuneta y los perros te alcanzan antes de que llegues al pinar."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conducto",
+      "nombre": "el conducto de la cocina",
+      "preso": "rata",
+      "desc": "Detrás de los fogones hay una rejilla vieja que da a un conducto de ventilación, y el conducto da a la calle de atrás.",
+      "pasos": [
+        {
+          "texto": "Hay que aflojar los tornillos de la rejilla. {apodo} te ha conseguido un destornillador del taller.",
+          "opciones": [
+            {
+              "texto": "Aflojarlos durante la cena, con el ruido de las bandejas",
+              "riesgo": 15,
+              "bien": "Cuatro tornillos, cuatro vueltas cada uno. Nadie oye nada.",
+              "mal": "Se te cae el destornillador al suelo de la cocina. La encargada se gira."
+            },
+            {
+              "texto": "Aflojarlos de madrugada, a oscuras",
+              "riesgo": 20,
+              "bien": "A tientas, despacio. La rejilla cede.",
+              "mal": "Una funcionaria de guardia ve luz en la cocina y baja a mirar."
+            }
+          ]
+        },
+        {
+          "texto": "El conducto es estrecho y huele a grasa. Al fondo se oye el viento de la calle.",
+          "opciones": [
+            {
+              "texto": "Avanzar despacio, sin hacer ruido",
+              "riesgo": 15,
+              "bien": "Avanzas codo a codo. La chapa cruje, pero aguanta.",
+              "mal": "La chapa del conducto cede con un estruendo que se oye en toda la galería."
+            },
+            {
+              "texto": "Ir deprisa antes de que pase la ronda",
+              "riesgo": 25,
+              "bien": "Llegas al final del conducto sin aliento.",
+              "mal": "Te quedas atascad[o|a] a mitad del conducto y no hay forma de salir."
+            }
+          ]
+        },
+        {
+          "texto": "La rejilla de fuera da a la calle de atrás. Al otro lado, el muro exterior y una garita con luz.",
+          "opciones": [
+            {
+              "texto": "Esperar a que se apague la luz de la garita",
+              "riesgo": 20,
+              "bien": "La luz se apaga. Saltas el murete y te pierdes entre las casas del Penal.",
+              "mal": "La luz no se apaga, y quien está dentro de la garita te ve."
+            },
+            {
+              "texto": "Saltar ya y correr",
+              "riesgo": 30,
+              "bien": "Saltas, corres y nadie grita. Estás fuera.",
+              "mal": "Suena el silbato de la garita antes de que toques el suelo."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "familias_carcel": [
+    {
+      "id": "encarna",
+      "personaje": "dani",
+      "nombre": "tu tía Encarna",
+      "frases": [
+        "Tu tía Encarna se sienta al otro lado del cristal con los ojos rojos. «Te traía croquetas, pero me las han quitado en la puerta». Te cuenta cómo va La Gaviota, y que en el barrio preguntan por ti."
+      ]
+    },
+    {
+      "id": "familia",
+      "personaje": "",
+      "nombre": "alguien de tu familia",
+      "frases": [
+        "Viene alguien de tu familia. Habláis poco, pero se queda toda la hora, con la mano apoyada en el cristal."
+      ]
+    }
+  ]
+}

@@ -40,6 +40,8 @@ GRUPOS = [
      "La galería, la perforadora, el detector de grisú, el surco, el motor del ferry y las olas se repiten sin corte: el final debe empalmar con el principio."), "oficios"),
     (tr("Museos y cementerio"), tr("Lo que suena en los museos, en el planetario, en el trabajo de conservador y en el Cementerio de la Alameda. "
      "La sala del museo, el planetario, el grupo de visita y el cementerio se repiten sin corte: el final debe empalmar con el principio."), "museo"),
+    (tr("El juicio y la cárcel"), tr("Lo que suena en los juzgados y en la Prisión de Monteferro: la sala del juicio, el mazo, las rejas, el recuento, el patio, el comedor, el taller, el locutorio y la fuga. "
+     "La galería y la sala se repiten sin corte: el final debe empalmar con el principio."), "justicia"),
     (tr("Ambientes y clima"), tr("Bucles largos que suenan de fondo en cada barrio, con la lluvia y de noche, y sonidos sueltos que aparecen de vez en cuando alrededor."), "ambientes"),
     (tr("Relaciones, solo con el contenido para adultos"), tr("Relaciones sentimentales."), "relaciones"),
     (tr("Sustancias y trapicheo, solo con el contenido para adultos"), tr("Cada sustancia tiene su sonido al tomarla, para reconocerla sin mirar."), "sustancias"),
@@ -493,6 +495,19 @@ SONIDOS = {
         ("cementerio", tr("Cementerio"), tr("El viento entre los cipreses y un pájaro lejano: estás en el Cementerio de la Alameda.")),
         ("flores_tumba", tr("Flores en la tumba"), tr("El papel de envolver que cruje y un ramo que se deja en el jarrón.")),
         ("grava_pasos", tr("Pasos en la grava"), tr("Las piedrecitas que crujen bajo cada pisada: caminas por los paseos del cementerio.")),
+    ],
+    "justicia": [
+        ("carcel_ambiente", tr("La galería de la cárcel"), tr("Estás en la Prisión de Monteferro: el zumbido de la ventilación, puertas de metal que se cierran a lo lejos y voces que no se entienden, todo con el eco del hormigón.")),
+        ("cancela_prision", tr("La cancela de la prisión"), tr("Una reja pesada que corre sobre sus rodillos, el golpe del hierro y el cerrojo: entras en la cárcel, sales o te cambian de sitio.")),
+        ("mazo_juez", tr("El mazo del juez"), tr("Dos golpes secos de madera sobre el estrado: se abre la sesión o se lee la sentencia.")),
+        ("sala_juicio", tr("La sala del juicio"), tr("Estás en una sala de juicios: el aire quieto, un murmullo bajo, un papel que se pasa, una tos y una silla que cruje.")),
+        ("timbre_carcel", tr("El timbre de la cárcel"), tr("Un timbre eléctrico que retumba en la galería: el recuento de la mañana, o los funcionarios que llegan corriendo.")),
+        ("patio_carcel", tr("El patio de la cárcel"), tr("Un balón que bota contra el muro, unas pesas que caen sobre el cemento y voces al aire libre: sales al patio.")),
+        ("comedor_carcel", tr("El comedor de la cárcel"), tr("Bandejas de metal, cucharas que tintinean y mucha gente hablando a la vez: la hora de comer.")),
+        ("taller_carcel", tr("El taller de la cárcel"), tr("El clic de las pinzas que se montan, unos golpes de martillo y el zumbido de una máquina: trabajas en el taller.")),
+        ("locutorio", tr("El telefonillo del locutorio"), tr("Se descuelga el telefonillo, un pitido corto y el soplido de la línea: una visita al otro lado del cristal.")),
+        ("alarma_fuga", tr("La alarma de una fuga"), tr("Una sirena lenta y grave que sube y baja, con eco en el monte: alguien se ha escapado, o le han cogido intentándolo.")),
+        ("tunel_fuga", tr("Arrastrarse por un conducto"), tr("Alguien se arrastra rozando la chapa, despacio, y un golpe sordo: un paso de la fuga que ha salido bien.")),
     ],
     "ambientes": [
         ("amb_ciudad", tr("Ambiente de ciudad"), tr("Estás en el centro de la ciudad: tráfico lejano.")),

@@ -604,6 +604,9 @@ class Honrado:
             return tr("Es un empleo de confianza y piden el certificado de antecedentes penales. Con los que tienes en vigor, no te contratan.")
         if self.hon_graves() and self.hon_nivel() >= 3:
             return tr("Con antecedentes graves en vigor no te contrata nadie de fijo.")
+        carcel = self.jus_entrevista_motivo(c)                   # haber salido hace poco de la cárcel pesa en la entrevista (justicia.py)
+        if carcel:
+            return carcel
         falta = self.hon_puesto_falta(c["puestos"][0])
         return tr('Para entrar te falta {falta}.').format(falta=(falta)) if falta else ""
 
