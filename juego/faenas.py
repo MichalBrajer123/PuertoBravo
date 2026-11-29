@@ -319,7 +319,7 @@ class TurnoMina(Faena):
             return self.decir(tr("Flecha arriba para avanzar por la galería."), True)
         self.pasos -= 1
         self.cansar(AJ("mina_cansancio_paso"))
-        self.son("paso_via" + str(self.pasos % 2), vol=0.6)
+        self.son(f"paso_via{self.pasos % 2}", vol=0.6)
         if self.pasos > 0:
             return None
         if self.k >= len(self.cruces):
@@ -711,7 +711,7 @@ class FaenaRecoleccion(Faena):
                 self.son("menu_borde", vol=0.4)
                 return None
             self.pos = nuevo
-            self.son("paso_hierba" + str(nuevo % 2), vol=0.5)
+            self.son(f"paso_hierba{nuevo % 2}", vol=0.5)
             self.t_ping = 0.0
             return None
         if k == pygame.K_SPACE:
@@ -817,7 +817,7 @@ class FaenaSacos(Faena):
             return None
         if self.estado == "hombro" and k == ARR:
             self.pasos -= 1
-            self.son("paso_calzada" + str(self.pasos % 2), vol=0.6)
+            self.son(f"paso_calzada{self.pasos % 2}", vol=0.6)
             if self.pasos <= 0:
                 self.estado = "remolque"
                 self.decir(tr("En el remolque."))

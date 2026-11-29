@@ -299,7 +299,7 @@ OPCIONES = (
        "servidor no hay contratos fijos. Hace falta que el mundo del servidor sea el de la versión 1.7.1 o posterior."), SINO, "si"),
     _o("nomina_max", "vida", tr("Paga máxima por nómina"),
        tr("Lo más que paga el servidor por la nómina de un periodo, en euros, diga lo que diga el mundo del juego o un mod."),
-       ENTERO, 1500, 0, 1000000000),
+       ENTERO, 2000, 0, 1000000000),
     _o("nomina_turnos_dia", "vida", tr("Turnos de contrato que cuentan cada día"),
        tr("Cuántos turnos de un contrato fijo cuenta el servidor a un jugador en un mismo día del juego."), ENTERO, 3, 1, 50),
     _o("trato_prestigio", "vida", tr("Rebajas por prestigio en las tiendas"),

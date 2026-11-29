@@ -434,17 +434,18 @@ def menu_calendario(p):
     for k in range(p.est_jornadas()):
         par = p.est_partido_propio(k)
         if not par:
-            ops.append(Opcion(tr("Jornada {n}: el Atlético descansa").format(n=k + 1)))
+            ops.append(Opcion(tr("Jornada {n}: el Atlético descansa").format(n=k + 1), ayuda=tr("Esa jornada el Atlético no juega.")))
             continue
         a, b = par
         if p.est_jugada(k):
             ga, gb = p.est_resultado(k, a, b)
-            ops.append(Opcion(tr("Jornada {n}: {marcador}").format(n=k + 1, marcador=p.est_marcador(a, b, ga, gb))))
+            ops.append(Opcion(tr("Jornada {n}: {marcador}").format(n=k + 1, marcador=p.est_marcador(a, b, ga, gb)), ayuda=tr("Un partido ya jugado, con su resultado.")))
         else:
             if primero is None:
                 primero = len(ops)
             donde = tr("en casa") if a == 0 else tr("fuera")
-            ops.append(Opcion(tr("Jornada {n}, {cuando}: {partido}, {donde}").format(n=k + 1, cuando=p.est_cuando(k), partido=p.est_partido_txt(k, a, b), donde=donde)))
+            ops.append(Opcion(tr("Jornada {n}, {cuando}: {partido}, {donde}").format(n=k + 1, cuando=p.est_cuando(k), partido=p.est_partido_txt(k, a, b), donde=donde),
+                              ayuda=tr("Un partido por jugar: cuándo es, contra quién y si es en casa, en el Estadio Municipal, o fuera, por la radio.")))
     m = Menu(p.app, tr("Los partidos del Atlético Bravo, temporada {t}").format(t=p.est()["temporada"]), ops)
     m.i = primero if primero is not None else max(0, len(ops) - 1)
     p.app.abrir(m)
@@ -456,7 +457,8 @@ def menu_historial(p):
     for h in reversed(p.est()["historial"]):
         lg = next((x for x in p.est_ligas() if x["id"] == h.get("liga")), None)
         zona = {"ascenso": tr(": subió de categoría"), "descenso": tr(": bajó de categoría")}.get(h.get("zona"), "")
-        ops.append(Opcion(tr("Temporada {t}, en {liga}: acabó {puesto}{zona}").format(t=h["temporada"], liga=lg["nombre"] if lg else h.get("liga"), puesto=puesto_txt(h["puesto"]), zona=zona)))
+        ops.append(Opcion(tr("Temporada {t}, en {liga}: acabó {puesto}{zona}").format(t=h["temporada"], liga=lg["nombre"] if lg else h.get("liga"), puesto=puesto_txt(h["puesto"]), zona=zona),
+                          ayuda=tr("Cómo acabó el Atlético esa temporada.")))
     p.app.abrir(Menu(p.app, tr("La historia reciente del Atlético Bravo"), ops))
 
 
@@ -504,7 +506,8 @@ def menu_mis_apuestas(p):
         eq = p.est_equipos(ap["liga"], ap.get("fuerza"))
         partido_t = tr("{local} contra {visitante}").format(local=eq[ap["a"]]["nombre"], visitante=eq[ap["b"]]["nombre"])
         que = tr("empate") if ap["sel"] == "X" else tr("gana el {equipo}").format(equipo=eq[ap["a"] if ap["sel"] == "1" else ap["b"]]["nombre"])
-        ops.append(Opcion(tr("{partido}: {euros} a que {que}, a {cuota}").format(partido=partido_t, euros=euros(ap["euros"]), que=que, cuota=cuota_txt(ap["cuota"]))))
+        ops.append(Opcion(tr("{partido}: {euros} a que {que}, a {cuota}").format(partido=partido_t, euros=euros(ap["euros"]), que=que, cuota=cuota_txt(ap["cuota"])),
+                          ayuda=tr("Una apuesta que aún no se ha resuelto: se cobra sola al acabar el partido si aciertas.")))
     p.app.abrir(Menu(p.app, tr("Tus apuestas al fútbol"), ops or [Opcion(tr("No tienes ninguna"))]))
 
 

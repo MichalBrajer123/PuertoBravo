@@ -841,7 +841,7 @@ def pasar_dias(p):
         return f
     m = Menu(p.app, tr("¿Cuánto tiempo dejas pasar?"), [
         Opcion(tr("Un día"), pasar(1), ayuda=tr("Hasta mañana a las ocho.")),
-        Opcion(tr("Una semana"), pasar(7)),
+        Opcion(tr("Una semana"), pasar(7), ayuda=tr("Siete días seguidos de rutina. Se para antes si pasa algo.")),
         Opcion(limite, pasar(400), ayuda=tr("Se para antes si pasa algo.")),
         Opcion(tr("Volver"), lambda: p.app.cerrar(m))])
     p.app.abrir(m)

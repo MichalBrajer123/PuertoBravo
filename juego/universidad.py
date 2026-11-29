@@ -732,5 +732,6 @@ def menu_movil(p):
     c = p.uni_actual()
     if c is not None and p.uni_prog(c["id"])["notas"]:
         ops.append(Opcion(tr("Tus notas en {carrera}: {notas}. Media: {media}").format(carrera=c["nombre"], notas=", ".join(nota_txt(n) for n in p.uni_prog(c["id"])["notas"]),
-                                                                                       media=nota_txt(p.uni_media(c)))))
+                                                                                       media=nota_txt(p.uni_media(c))),
+                          ayuda=tr("Las notas de las asignaturas que has aprobado en esta carrera y su media.")))
     p.app.abrir(Menu(p.app, tr("Tus estudios en la universidad"), ops))

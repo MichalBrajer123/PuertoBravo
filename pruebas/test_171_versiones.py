@@ -961,7 +961,7 @@ def test_la_nomina_la_paga_el_servidor_con_sus_cifras_y_no_se_puede_fabricar_din
         emp = b.srv.empleos
         assert emp["periodo"] == 7 and emp["prima"] == 10 and emp["puestos"]["hosteleria"][0] == [3, 220]
         a = Cli(b, "Ana")
-        assert a.ok["servidor"]["nominas"] is True and a.ok["contrato"] == {"periodo": 7, "tope": 1500, "turnos_dia": 3}
+        assert a.ok["servidor"]["nominas"] is True and a.ok["contrato"] == {"periodo": 7, "tope": 2000, "turnos_dia": 3}
         a.estado(di=1000, ba=0)
         j = b.srv.jugadores[a.id]
         dia0 = b.srv.dia
@@ -1086,7 +1086,8 @@ def test_el_dueno_pone_el_tope_de_la_nomina_o_las_quita_y_un_mundo_anterior_no_l
 
 def test_el_juego_exporta_los_contratos_y_el_mundo_del_servidor_esta_al_dia():
     m = enlinea.mundo_servidor()
-    assert m["empleos"]["periodo"] == 7 and m["empleos"]["prima"] == 10 and len(m["empleos"]["puestos"]) == 5
+    fijos = [c for c in json.load(open(os.path.join(RAIZ, "data", "datos", "vida.json"), encoding="utf-8"))["empleos_fijos"]]      # todos, también los que solo van en un servidor de la 1.8.1
+    assert m["empleos"]["periodo"] == 7 and m["empleos"]["prima"] == 10 and len(m["empleos"]["puestos"]) == len(fijos) >= 5     # los cinco de siempre y los de la 1.8.1
     assert compat.empleos_validos(m) == m["empleos"]
     assert max(s for lista in m["empleos"]["puestos"].values() for _, s in lista) * 1.1 <= opciones.POR_CLAVE["nomina_max"].defecto      # el tope de serie no recorta ninguna nómina del juego
     with open(os.path.join(RAIZ, "servidor", "mundo.json"), encoding="utf-8") as f:
@@ -1231,7 +1232,7 @@ def test_con_un_servidor_que_no_lleva_nominas_el_juego_lo_dice_y_no_envia_nada(c
 
 # ============================================================================ opciones, panel y documentación
 def test_las_opciones_nuevas_estan_en_el_servidor_en_el_panel_y_en_la_guia():
-    for clave, serie in (("mundo_distinto", "admitir"), ("nominas", "si"), ("nomina_max", 1500), ("nomina_turnos_dia", 3), ("trato_prestigio", "si")):
+    for clave, serie in (("mundo_distinto", "admitir"), ("nominas", "si"), ("nomina_max", 2000), ("nomina_turnos_dia", 3), ("trato_prestigio", "si")):
         assert opciones.POR_CLAVE[clave].defecto == serie and not opciones.POR_CLAVE[clave].reinicio, clave
     assert [o.clave for o in opciones.de_seccion("vida")] == ["nominas", "nomina_max", "nomina_turnos_dia", "trato_prestigio"]
     assert [o.clave for o in opciones.de_seccion("versiones")] == ["comprobar_datos", "mundo_distinto", "versiones", "version_minima", "actualizar_mundo"]
@@ -1243,9 +1244,9 @@ def test_las_opciones_nuevas_estan_en_el_servidor_en_el_panel_y_en_la_guia():
             assert libre is not None, (ident, o.clave)
             usadas.add(libre)
     conf = opciones.texto_conf()
-    assert "mundo_distinto = admitir" in conf and "nomina_max = 1500" in conf and "VIDA HONRADA" in conf
+    assert "mundo_distinto = admitir" in conf and "nomina_max = 2000" in conf and "VIDA HONRADA" in conf
     limpio, problemas = opciones.validar({"mundo_distinto": "Rechazar", "nominas": "no", "nomina_max": "-3"})
-    assert limpio["mundo_distinto"] == "rechazar" and limpio["nominas"] == "no" and limpio["nomina_max"] == 1500 and len(problemas) == 1
+    assert limpio["mundo_distinto"] == "rechazar" and limpio["nominas"] == "no" and limpio["nomina_max"] == 2000 and len(problemas) == 1
     with open(os.path.join(RAIZ, "data", "docs", "servidor_es.html"), encoding="utf-8") as f:
         guia = f.read()
     for palabra in ("<code>mundo_distinto</code>", "<code>nominas</code>", "<code>nomina_max</code>", "<code>nomina_turnos_dia</code>", "<code>trato_prestigio</code>",

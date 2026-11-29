@@ -138,7 +138,7 @@ def test_todo_sonido_usado_existe(app):
     def recorrer(d):
         if isinstance(d, dict):
             for k, v in d.items():
-                if isinstance(v, str) and k in ("sonido", "motor", "claxon", "son", "sonido_disparo", "disparo"):
+                if isinstance(v, str) and v and k in ("sonido", "motor", "claxon", "son", "sonido_disparo", "disparo"):      # vacío: sin sonido propio
                     en_datos.add(v)
                 else:
                     recorrer(v)

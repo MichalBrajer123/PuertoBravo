@@ -496,8 +496,9 @@ def menu_movil(p):
             t = b["titulo"] + (tr(". Con {dias} días de retraso").format(dias=tarde) if tarde else tr(". Hasta el {dia}").format(dia=p.fecha_txt(x["hasta"])))
             lista.append(Opcion(t, lambda b=b: menu_libro(p, b, False, lambda: m.refrescar(False)), ayuda=b["desc"] or None))
         if p.bib()["multa"]:
-            lista.append(Opcion(tr("Multa sin pagar: {euros}. Se paga en la biblioteca").format(euros=euros(p.bib()["multa"]))))
-        lista.append(Opcion(lambda: p.bib_saber_txt()))
+            lista.append(Opcion(tr("Multa sin pagar: {euros}. Se paga en la biblioteca").format(euros=euros(p.bib()["multa"])),
+                                ayuda=tr("Por devolver libros tarde. Hasta pagarla en el mostrador de la biblioteca, no te prestan más.")))
+        lista.append(Opcion(lambda: p.bib_saber_txt(), ayuda=tr("Lo que has aprendido estudiando libros de la biblioteca, y lo que se nota en el juego.")))
         return lista
     m = Menu(p.app, tr("Biblioteca: tus libros"), ops)
     p.app.abrir(m)
