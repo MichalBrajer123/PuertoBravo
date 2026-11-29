@@ -492,7 +492,9 @@ def tesoro(p, l):
             p.atracadas[clave] = hechos
             from .pantallas import BuscaTesoro
             _volver_al_juego(p)
-            app.abrir(BuscaTesoro(app, p, buceo))
+            bt = BuscaTesoro(app, p, buceo)
+            bt.lugar = l                                          # en la Cala del Tuerto, con las pistas del museo, sale el sextante (museos.py)
+            app.abrir(bt)
     que = tr('Alquilar botellas y bucear: {precio} euros').format(precio=(p.precio('tesoro_alquiler', 25))) if buceo else tr('Alquilar un detector de metales: {precio} euros').format(precio=(p.precio('tesoro_alquiler', 25)))
     app.abrir(Menu(app, lambda: tr('{nombre}. Tienes {dinero} euros').format(nombre=(l.nombre), dinero=(j.dinero)), [
         Opcion(que, buscar, ayuda=tr("Un juego de frío o caliente con el oído. El pitido se acelera y se agudiza al acercarte al tesoro. Tres búsquedas al día en cada sitio.")),

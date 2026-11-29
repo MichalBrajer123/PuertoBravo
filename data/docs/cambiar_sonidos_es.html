@@ -19,7 +19,7 @@ li { margin-bottom: .3em; }
 <h2>1. Dónde está cada cosa</h2>
 <ul>
 <li><code>data\sonidos</code>: todos los efectos de sonido, repartidos en subcarpetas.</li>
-<li><code>data\sonidos\por_defecto</code>: los sonidos de serie, un archivo por sonido. Son 436 archivos. Si falta alguno o lo borras, el juego lo vuelve a crear.</li>
+<li><code>data\sonidos\por_defecto</code>: los sonidos de serie, un archivo por sonido. Son 449 archivos. Si falta alguno o lo borras, el juego lo vuelve a crear.</li>
 <li><code>data\radio</code>: la música de las emisoras, un archivo por emisora.</li>
 <li><code>data\radio\mi_musica</code>: tu propia emisora. Copia aquí las canciones que quieras.</li>
 <li><code>data\musica</code>: la música de ambiente, con una carpeta por situación y varias piezas en cada una.</li>
@@ -55,7 +55,7 @@ li { margin-bottom: .3em; }
 <p>Cada grabación viene a un volumen distinto. Para que eso no estropee el equilibrio del juego, al cargar un sonido que has cambiado el juego lo lleva al mismo nivel que tenía el original: mide el tramo más fuerte de tu archivo, lo compara con el del sonido original y lo sube o lo baja lo que haga falta, sin dejar que sature. Así unos pasos no pueden quedar más fuertes que un disparo, ni una baliza inaudible. Se puede desactivar en Opciones, Sonido y música, Igualar el volumen de los sonidos cambiados.</p>
 <p>Si aun así un sonido concreto te parece fuerte o flojo, ve a Opciones, Sonido y música, Ajustar el volumen de cada sonido. Están todos, por los mismos grupos que la lista del final de este documento: Intro lo hace sonar y las flechas izquierda y derecha lo bajan o lo suben, del 30 al 200 por ciento. Buscar un sonido lo encuentra por una palabra de su nombre, sin tener que saber en qué grupo está. El menú dice cuántos sonidos tienes cambiados, en total y en cada grupo, y deja devolver a su volumen de serie uno solo, un grupo entero o todos. El ajuste se guarda con tus opciones y va por el nombre del archivo, así que no se pierde al actualizar el juego.</p>
 <h3>Escuchar cualquier sonido dentro del juego</h3>
-<p>En el menú principal y en el de pausa, Aprender los sonidos tiene los 436 sonidos del juego: primero el grupo Los más importantes, después Buscar un sonido y después todos, por los mismos grupos que la lista del final de este documento y en el mismo orden. Entra en un grupo y pulsa Intro sobre un sonido: el juego dice cómo se llama y qué significa, y lo hace sonar a él solo, con el pack que tengas puesto. Con Buscar un sonido escribes una palabra, por ejemplo sirena, y salen todos los que la tienen en el nombre o en la explicación, con tildes o sin ellas. Sirve para comprobar cómo ha quedado una grabación tuya sin tener que provocar el sonido jugando.</p>
+<p>En el menú principal y en el de pausa, Aprender los sonidos tiene los 449 sonidos del juego: primero el grupo Los más importantes, después Buscar un sonido y después todos, por los mismos grupos que la lista del final de este documento y en el mismo orden. Entra en un grupo y pulsa Intro sobre un sonido: el juego dice cómo se llama y qué significa, y lo hace sonar a él solo, con el pack que tengas puesto. Con Buscar un sonido escribes una palabra, por ejemplo sirena, y salen todos los que la tienen en el nombre o en la explicación, con tildes o sin ellas. Sirve para comprobar cómo ha quedado una grabación tuya sin tener que provocar el sonido jugando.</p>
 
 <h2>3. Packs de sonidos</h2>
 <p>Un pack es una carpeta con archivos que se llaman igual que los sonidos del juego. Los packs van dentro de <code>data\sonidos</code>, cada uno en su subcarpeta, al lado de <code>por_defecto</code>, y se eligen dentro del juego en Opciones, Sonido y música, Pack de sonidos, con las flechas izquierda y derecha. El cambio se oye al momento y no toca tus archivos de <code>data\sonidos\por_defecto</code>: para volver atrás, elige «por defecto».</p>
@@ -64,7 +64,7 @@ li { margin-bottom: .3em; }
 <li>El volumen de cada sonido del pack se iguala al del original, como se explica arriba.</li>
 <li>Los packs que vienen con el juego traen exactamente los mismos archivos que <code>por_defecto</code>, con los mismos nombres: ni uno más ni uno menos. Sus grabaciones son de dominio público (licencia CC0) y salen de kenney.nl, opengameart.org, freesound.org y bigsoundbank.com.</li>
 <li>Los tonos de los canales de rol (<code>chat_personaje</code>, <code>chat_fuera</code> y <code>chat_accion</code>) y el de la espera al servidor (<code>espera_servidor</code>) son en todos los packs los de serie, a propósito: son un código de tonos y conviene que suenen siempre igual.</li>
-<li>De serie vienen instalados los packs «Alternativo», con 436 sonidos, «Envolvente», con 436 sonidos, «Realista», con 436 sonidos, «Retro», con 436 sonidos. Cada uno trae todos los sonidos del juego: sustituyen por grabaciones de dominio público todo lo que no es orientación, y conservan el original en los sonidos de orientación: balizas, tonos, semáforos, radar, localizadores y sonidos de los lugares. El archivo <code>CREDITOS.txt</code> de cada pack dice de dónde sale cada sonido y cuáles son originales.</li>
+<li>De serie vienen instalados los packs «Alternativo», con 449 sonidos, «Envolvente», con 449 sonidos, «Realista», con 449 sonidos, «Retro», con 449 sonidos. Cada uno trae todos los sonidos del juego: sustituyen por grabaciones de dominio público todo lo que no es orientación, y conservan el original en los sonidos de orientación: balizas, tonos, semáforos, radar, localizadores y sonidos de los lugares. El archivo <code>CREDITOS.txt</code> de cada pack dice de dónde sale cada sonido y cuáles son originales.</li>
 </ul>
 <h3>Hacer tu propio pack</h3>
 <ol>
@@ -128,7 +128,7 @@ li { margin-bottom: .3em; }
 <p>El nombre del archivo es el que aparece al principio de cada línea, con la extensión <code>.flac</code> en los que trae el juego. Los tuyos pueden llevar cualquiera de las admitidas. Detrás va el nombre con el que el juego lo dice en voz alta y lo que significa oírlo.</p>
 <p>Los grupos son los mismos, con los mismos nombres y en el mismo orden, que en Aprender los sonidos y en Opciones, Sonido y música, Ajustar el volumen de cada sonido. Van por lo que se hace en el juego. Dentro de cada grupo, los sonidos están por orden alfabético del nombre que se dice. Cada grupo es un encabezado: salta de uno a otro con la tecla H, o busca una palabra con la búsqueda de tu navegador.</p>
 
-<p>Son 24 grupos:</p>
+<p>Son 25 grupos:</p>
 <ol>
 <li>Orientación y GPS: 19 sonidos.</li>
 <li>Sonidos de los lugares: 37 sonidos.</li>
@@ -151,6 +151,7 @@ li { margin-bottom: .3em; }
 <li>Iglesias, misa, fiestas y bodas: 15 sonidos.</li>
 <li>Estadio, universidad y biblioteca: 18 sonidos.</li>
 <li>La mina, el campo y el ferry: 23 sonidos.</li>
+<li>Museos y cementerio: 13 sonidos.</li>
 <li>Ambientes y clima: 26 sonidos.</li>
 <li>Relaciones, solo con el contenido para adultos: 9 sonidos.</li>
 <li>Sustancias y trapicheo, solo con el contenido para adultos: 17 sonidos.</li>
@@ -581,15 +582,15 @@ li { margin-bottom: .3em; }
 <li><code>audiolibro</code>: Audiolibro. El clic de los cascos y dos notas suaves de campanita: empieza o acaba un capítulo de un audiolibro. Dura 1,30 segundos.</li>
 <li><code>balon_poste</code>: Balón al larguero. Un golpe seco y el metal de la portería que vibra: un disparo al palo. Dura 1,30 segundos.</li>
 <li><code>estadio_canticos</code>: Cánticos de la grada. La grada canta «¡A-tlé-ti-co!» dos veces, con el bombo en cada golpe: salen los equipos o la afición se viene arriba. Dura 4,20 segundos.</li>
-<li><code>aula_clase</code>: Dentro de un aula. El murmullo de una clase: sillas, una tos y bolígrafos. Estás en la universidad. Dura 7,80 segundos.</li>
+<li><code>aula_clase</code>: Dentro de un aula. El murmullo de una clase: sillas, una tos y bolígrafos. Estás en la universidad. Se reproduce en bucle. Dura 7,80 segundos.</li>
 <li><code>estadio_gol</code>: Gol. El estadio entero ruge de golpe, con el bombo y una bocina: un gol del Atlético. Dura 3,60 segundos.</li>
 <li><code>graduacion</code>: Graduación. Una fanfarria de metales y los aplausos del paraninfo: te gradúas en la universidad. Dura 5,00 segundos.</li>
 <li><code>megafonia_estadio</code>: Megafonía del estadio. Dos notas de aviso por los altavoces, con el eco de la grada: la megafonía va a hablar. También en la graduación. Dura 2,40 segundos.</li>
 <li><code>estadio_ocasion</code>: Ocasión fallada. Un «¡uyyy!» de toda la grada que sube y se apaga de golpe: el balón se ha ido rozando el palo. Dura 1,80 segundos.</li>
 <li><code>pasar_pagina</code>: Pasar una página. El papel que se levanta y cae: estudias una lección o pasas a la parte siguiente. Dura 0,60 segundos.</li>
 <li><code>estadio_pitos</code>: Pitos de la grada. Silbidos de dedos por toda la grada y un abucheo grave: un gol del rival o una decisión del árbitro que no gusta. Dura 2,60 segundos.</li>
-<li><code>estadio_publico</code>: Público del estadio. El gentío del Estadio Municipal mientras juega el Atlético Bravo: miles de voces, olas de cántico y el bombo a lo lejos. Dentro, de fondo; desde la calle, suena desde el estadio. Dura 7,80 segundos.</li>
-<li><code>biblioteca_sala</code>: Sala de la biblioteca. Casi silencio: una página, una silla, pasos lejanos y una tos tapada. Estás en la Biblioteca Municipal. Dura 8,80 segundos.</li>
+<li><code>estadio_publico</code>: Público del estadio. El gentío del Estadio Municipal mientras juega el Atlético Bravo: miles de voces, olas de cántico y el bombo a lo lejos. Dentro, de fondo; desde la calle, suena desde el estadio. Se reproduce en bucle. Dura 7,80 segundos.</li>
+<li><code>biblioteca_sala</code>: Sala de la biblioteca. Casi silencio: una página, una silla, pasos lejanos y una tos tapada. Estás en la Biblioteca Municipal. Se reproduce en bucle. Dura 8,80 segundos.</li>
 <li><code>sello_biblioteca</code>: Sello de la biblioteca. El pitido del lector de códigos y el golpe del sello: un préstamo, una devolución o una matrícula. Dura 0,80 segundos.</li>
 <li><code>silbato_arbitro</code>: Silbato del árbitro. Dos toques cortos y uno largo, muy agudos: empieza o acaba una parte, o el árbitro pita una falta. Dura 1,20 segundos.</li>
 <li><code>examen_suspenso</code>: Suspenso. Dos notas que bajan, suaves: has suspendido un examen. Se puede repetir. Dura 1,10 segundos.</li>
@@ -622,6 +623,23 @@ li { margin-bottom: .3em; }
 <li><code>saco_cargar</code>: Un saco. El roce de la arpillera y un golpe sordo y pesado: cargas un saco, o guardas tu cosecha. Dura 1,00 segundos.</li>
 <li><code>vagoneta</code>: Vagoneta. Ruedas de hierro por los raíles: empujas una vagoneta de mineral hasta el pozo. Dura 2,20 segundos.</li>
 <li><code>varear</code>: Varear. La vara silba entre las ramas y caen las aceitunas. Dura 1,40 segundos.</li>
+</ul>
+<h3>Museos y cementerio</h3>
+<p>13 sonidos. Lo que suena en los museos, en el planetario, en el trabajo de conservador y en el Cementerio de la Alameda. La sala del museo, el planetario, el grupo de visita y el cementerio se repiten sin corte: el final debe empalmar con el principio.</p>
+<ul>
+<li><code>alarma_museo</code>: Alarma del museo. Un timbre metálico que suena, se corta y vuelve: ha saltado la alarma del museo. Dura 3,00 segundos.</li>
+<li><code>audioguia</code>: Audioguía. Un clic y dos tonos suaves que suben: la audioguía empieza a explicar una pieza. Dura 0,60 segundos.</li>
+<li><code>ballena_canto</code>: Canto de ballena. Gemidos graves que suben y bajan bajo el agua: el canto de una ballena. Dura 6,00 segundos.</li>
+<li><code>cementerio</code>: Cementerio. El viento entre los cipreses y un pájaro lejano: estás en el Cementerio de la Alameda. Se reproduce en bucle. Dura 9,70 segundos.</li>
+<li><code>museo_sala</code>: Dentro de un museo. Estás dentro de un museo: el aire acondicionado, pasos lejanos con eco y alguien que habla bajito. Se reproduce en bucle. Dura 7,80 segundos.</li>
+<li><code>pendulo</code>: El péndulo. El silbido largo de la bola del péndulo al pasar y un bolo de madera que cae. Dura 3,80 segundos.</li>
+<li><code>flores_tumba</code>: Flores en la tumba. El papel de envolver que cruje y un ramo que se deja en el jarrón. Dura 1,60 segundos.</li>
+<li><code>grupo_visita</code>: Grupo de visita. Muchas voces que hablan bajito a la vez y pies que se arrastran: un grupo te sigue por el museo. Se reproduce en bucle. Dura 5,80 segundos.</li>
+<li><code>higrometro</code>: Higrómetro. Dos pitidos electrónicos cortos y un tic: mides la humedad y la temperatura de una sala. Dura 0,70 segundos.</li>
+<li><code>inauguracion</code>: Inauguración. Unas tijeras que cortan la cinta y un aplauso: se inaugura una exposición. Dura 3,00 segundos.</li>
+<li><code>grava_pasos</code>: Pasos en la grava. Las piedrecitas que crujen bajo cada pisada: caminas por los paseos del cementerio. Dura 2,40 segundos.</li>
+<li><code>planetario</code>: Planetario. Un acorde grave que respira despacio, con destellos agudos como estrellas: estás bajo la cúpula del planetario. Se reproduce en bucle. Dura 9,70 segundos.</li>
+<li><code>vitrina</code>: Vitrina. El clic de una cerradura y un cristal que vibra: se abre una vitrina o llega una pieza. Dura 1,60 segundos.</li>
 </ul>
 <h3>Ambientes y clima</h3>
 <p>26 sonidos. Bucles largos que suenan de fondo en cada barrio, con la lluvia y de noche, y sonidos sueltos que aparecen de vez en cuando alrededor.</p>

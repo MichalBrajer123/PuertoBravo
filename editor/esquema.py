@@ -1595,6 +1595,8 @@ from . import esquema_estadio_universidad     # noqa: E402  (el estadio, la univ
 esquema_estadio_universidad.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_trabajos_mundo  # noqa: E402  (la mina, el campo y el ferry, issue 68: números y frases, minas, cooperativas, faenas, cultivos y líneas del ferry)
 esquema_trabajos_mundo.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_museos       # noqa: E402  (los museos y el cementerio, 1.8.1: números y frases, museos, salas, piezas, grupos, exposiciones, compras y recuerdos del padre)
+esquema_museos.aplicar(ESQUEMAS, SECCIONES)
 
 # Pestañas del formulario de lugar: así cada página tiene pocas letras de acceso y ninguna se repite.
 for _cp in ESQUEMAS["lugar"]["campos"]:

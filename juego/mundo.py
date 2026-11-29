@@ -105,6 +105,10 @@ SECCIONES_ESTADIO = ("vida_estadio", "ligas", "vida_universidad", "carreras_univ
 # Los trabajos de los que el mundo ya habla (trabajos_mundo.json, trabajos_mundo.py, issue 68): los números y las frases, las
 # minas, las cooperativas del campo, sus faenas, lo que se siembra en la parcela y las líneas del ferry
 SECCIONES_TRABAJOS_MUNDO = ("trabajos_mundo", "minas", "campos", "faenas_campo", "cultivos", "lineas_ferry")
+# Los museos y el cementerio (museos.json, museos.py, 1.8.1): los números y las frases, los museos con sus salas y sus piezas, los grupos de
+# visitantes, las exposiciones, lo que el museo compra, los recuerdos del padre y los cementerios
+SECCIONES_MUSEOS = ("vida_museos", "cementerio", "museos", "salas_museo", "piezas_museo", "grupos_museo", "exposiciones_museo", "hallazgos_museo",
+                    "recuerdos_padre", "cementerios")
 SECCIONES_OCIO = ("ocio", "juegos_ocio", "rivales_ocio", "zonas_dardos", "palos_golf", "hoyos_golf", "mesas_poquer", "caballos", "presas_caza",
                   "licencias_ocio", "pruebas_deportivas")
 # Contenido para adultos de la noche con alguien: cada archivo y sus secciones. Los mods las suman o las sustituyen por id.
@@ -209,6 +213,13 @@ def cargar_datos(con_mods=True, traducir=True):
     for clave in SECCIONES_TRABAJOS_MUNDO:
         v = tmu.get(clave, [])
         d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
+    try:
+        mus = _leer_json(os.path.join(rutas.DATOS, "museos.json"))
+    except (OSError, ValueError):
+        mus = {}                                               # unos datos antiguos, sin el archivo: los museos valen lo de serie
+    for clave in SECCIONES_MUSEOS:
+        v = mus.get(clave, [])
+        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
     from . import gente
     try:
         gen = _leer_json(os.path.join(rutas.DATOS, "gente.json"))
@@ -248,7 +259,7 @@ def cargar_datos(con_mods=True, traducir=True):
                 continue
             for nuevo in mod.get("gente", []) if isinstance(mod.get("gente", []), list) else []:      # las listas de la gente se suman, o se sustituyen si el mod lo pide
                 d["gente"] = [gente.fusionar_gente(d["gente"][0] if d["gente"] else {}, nuevo)]
-            for clave in ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO + SECCIONES_ACUSTICA + SECCIONES_LIMPIEZA + SECCIONES_IGLESIAS + SECCIONES_ESTADIO + SECCIONES_TRABAJOS_MUNDO:
+            for clave in ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO + SECCIONES_ACUSTICA + SECCIONES_LIMPIEZA + SECCIONES_IGLESIAS + SECCIONES_ESTADIO + SECCIONES_TRABAJOS_MUNDO + SECCIONES_MUSEOS:
                 for nuevo in mod.get(clave, []):
                     lista = d[clave]
                     ident = nuevo.get("id")
@@ -321,6 +332,7 @@ def cargar_datos(con_mods=True, traducir=True):
     from . import iglesias                                     # noqa: F401  (apunta sus ajustes al cargarse)
     from . import biblioteca, estadio, universidad             # noqa: F401  (apuntan sus ajustes al cargarse)
     from . import trabajos_mundo                               # noqa: F401  (apunta sus ajustes al cargarse)
+    from . import museos                                       # noqa: F401  (apunta sus ajustes al cargarse)
     from . import agente, ajustes, alquiler, atracos, bolsa, capo, compra, contratos, convivencia, dependiente, desguace, domicilio, encuentros, escolta, honrado, locales, mochila, necesidades, ocio, pactos, persecucion, reacciones, recompensas, reconquista, vestuario      # noqa: F401  (cada uno apunta sus ajustes al cargarse)
     from . import defensa                                      # noqa: F401  (el gas pimienta: apunta sus ajustes al cargarse)
     ajustes.configurar_todos(d)
@@ -332,6 +344,7 @@ def cargar_datos(con_mods=True, traducir=True):
     universidad.configurar(d)                                  # las carreras de la universidad
     biblioteca.configurar(d)                                   # los libros de la biblioteca
     trabajos_mundo.configurar(d)                               # la mina, el campo y el ferry (issue 68)
+    museos.configurar(d)                                       # los museos, sus salas y piezas, los grupos, las exposiciones y los recuerdos del padre
     return d
 
 

@@ -185,7 +185,7 @@ def empleos_para_servidor(datos):
     try:
         for c in datos.get("empleos_fijos") or []:
             lista = [[max(1, int(p.get("cupo", 3))), max(0, int(p.get("sueldo", 0)))] for p in c.get("puestos") or []]
-            if lista and isinstance(c.get("id"), str):
+            if lista and isinstance(c.get("id"), str) and not c.get("sin_servidor"):      # los museos, solo sin conexión
                 puestos[c["id"][:40]] = lista
         return {"periodo": AJ.entero("periodo_dias"), "prima": AJ.entero("prima_buena"), "puestos": puestos} if puestos else {}
     except (KeyError, TypeError, ValueError, AttributeError):

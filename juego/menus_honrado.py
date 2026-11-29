@@ -211,6 +211,18 @@ def opciones_ir_a_trabajar(p, c):
         nombres = ", ".join(jornadas.get(cl.partition(":")[2], cl.partition(":")[2]) for cl in c["cuenta"] if cl.startswith("jornada:") and cl.partition(":")[2] in jornadas)
         ops.append(Opcion(tr('Ir a hacer un turno: {nombres}, en la oficina de empleo').format(nombres=nombres), oficina,
                           ayuda=tr("Marca en el GPS la oficina de empleo más cercana. Allí eliges la jornada, y cuenta como turno de tu contrato.")))
+    if any(cl.startswith("museo:") for cl in c.get("cuenta") or []):      # los museos (museos.py): el turno se hace en el museo
+        def museo():
+            from . import museos
+            x, y = p.pos()
+            ls = [p.lug(m["lugar"]) for m in museos.MUSEOS if p.lug(m["lugar"]) is not None]
+            aqui = [l for l in ls if l.mapa == p.mundo.id] or ls
+            if not aqui:
+                p.app.son("error")
+                return p.app.decir(tr("No hay ningún museo en el mapa."), True)
+            l = min(aqui, key=lambda l: (l.x - x) ** 2 + (l.y - y) ** 2)
+            ir(l, tr('Destino: {nombre}. Allí, en el menú del museo, eliges el turno: una visita guiada, la conservación o, de noche, la guardia.').format(nombre=l.nombre))
+        ops.append(Opcion(tr("Ir a hacer un turno en el museo"), museo, ayuda=tr("Marca en el GPS el museo más cercano. Cada visita guiada, turno de conservación, guardia o tasación cuenta como turno.")))
     for cl in c.get("cuenta") or []:
         tipo, _, ident = cl.partition(":")
         if tipo == "oficio":
@@ -227,6 +239,10 @@ def cuenta_txt(p, c):
     partes = []
     for clave in c.get("cuenta") or []:
         tipo, _, ident = clave.partition(":")
+        if tipo == "museo":
+            partes.append({"visita": tr("visitas guiadas"), "conservacion": tr("turnos de conservación"), "guardia": tr("guardias de noche"),
+                           "tasacion": tr("tasaciones")}.get(ident, ident))
+            continue
         partes.append(jornadas.get(ident, ident) if tipo == "jornada" else tr('servicios de {get}').format(get=(NOMBRE_TRABAJO.get(ident, ident))))
     return ", ".join(partes) or "nada"
 

@@ -1096,6 +1096,12 @@ def opciones(app):
                    ayuda=tr("Cámbialo con las flechas. Con horarios, la ficha de cada persona dice cuándo está en su sitio y qué día libra; fuera de esas horas, llámale o proponle quedar. "
                          "Con los locales, al llegar a uno cerrado el juego dice cuándo abre. Lo que pide una misión o un trabajo en curso está siempre abierto, y tus casas y negocios también. "
                          "El primer día de la partida es lunes.")),
+            si_no("vida_museos", tr("Los museos y el cementerio"),
+                  tr("Con sí, que es lo de serie, el Museo del Mar y el Museo de la Ciencia se visitan sala por sala con su audioguía, con el planetario y con quien vaya "
+                  "contigo, como una cita; en la sala del pirata Tuerto hay pistas de su tesoro; se puede trabajar de conservador, con visitas guiadas, conservación, "
+                  "guardias de noche, exposiciones, tasaciones y ascensos; lo que encuentras buceando se dona o se vende al museo; y en el Cementerio de la Alameda "
+                  "está la tumba de tu padre, con sus flores y sus recuerdos, que llegan según avanza la historia. Para quien va por el lado oscuro, un golpe al museo "
+                  "con ayuda desde dentro. Con no, son monumentos, como antes. En un servidor en línea se visitan sin pagar, pero no hay trabajo ni compras.")),
             si_no("vida_iglesias", tr("La vida en las iglesias"),
                   tr("Con sí, que es lo de serie, en las iglesias se entra: la misa a sus horas, más los domingos, vivida por partes y con su sonido (las campanas, el órgano, "
                   "las lecturas, la homilía, la colecta, la paz, la comunión y la bendición); la confesión, que cuenta lo que de verdad has hecho y nunca te denuncia; "
@@ -1800,6 +1806,10 @@ def lugar(p, l):
     if f is None and trabajos_mundo.es_suyo(p, l):               # la mina, la cooperativa del campo o la terminal del ferry (issue 68)
         from . import menus_trabajos_mundo
         f = menus_trabajos_mundo.menu_lugar
+    from . import museos
+    if f is None and museos.es_suyo(p, l):                       # un museo o el cementerio (museos.py, menus_museo.py)
+        from . import menus_museo
+        f = menus_museo.menu_lugar
     from . import acrobacias
     if f is None and not en_coche and l.id in acrobacias.SALTOS_EDIFICIO:     # un sitio alto desde el que se salta en paracaídas (issue 58)
         f = acrobacias.menu_edificio
