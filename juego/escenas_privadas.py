@@ -101,7 +101,7 @@ def ofrecer(p, nombre, tipo, donde, completar, *, participante=None, pid=None):
     propuesta, con_preservativo = propuestas[orden[(i + vuelta // len(banco)) % len(propuestas)]]
     pregunta = hueco(propuesta, n=nombre)
     inicio = f"{donde[:1].upper()}{donde[1:]}. {hueco(entrada, n=nombre)} {pregunta}"
-    sin_preservativo = tr("Lo dejáis para otro día.")
+    sin_preservativo = tr("{n} quiere hacerlo con protección y no llevas preservativos: se compran en la tienda discreta del club. Lo dejáis para otro día, y esta noche os sigue quedando libre.")
     participante = participante or {}
 
     def juntos(relato):
@@ -157,7 +157,11 @@ def ofrecer(p, nombre, tipo, donde, completar, *, participante=None, pid=None):
         def aceptar():
             p.app.cerrar(menu)
             if con_preservativo and not p.j.intimos.get("preservativos", 0):
-                p.app.decir(sin_preservativo, True)
+                p.app.decir(hueco(sin_preservativo, n=nombre), True)
+                if pid:                                          # no ha pasado nada: la noche de hoy no se gasta (lo avisaron en el foro)
+                    hoy = p.relacion(pid).get("hoy", {})
+                    if hoy.get("noche") == p.dia:
+                        hoy.pop("noche", None)
                 return
             clave, banco_propio = relatos(p, pid, participante)
             relato = None

@@ -90,6 +90,8 @@ SECCIONES_VIDA = ("sucesos", "prendas", "complementos", "protecciones", "jornada
                   # trabajar detrás del mostrador y los locales tuyos (issue 55, 1.8.0)
                   "dependiente", "clientes_tienda", "mostradores", "locales_propios", "tomar_locales", "concesionario_propio", "compradores_coches")
 # El tiempo libre (1.8.0, ocio.json): billar, dardos, bolos, golf, tenis, pulsos, póquer, caballos, caza y carreras deportivas.
+# Cómo suena el mundo (acustica.json, acustica.py): los ajustes, los grupos de la mezcla, el eco de cada sitio y las suelas
+SECCIONES_ACUSTICA = ("ajustes_acustica", "grupos_sonido", "ecos_lugares", "suelas_sonido")
 SECCIONES_OCIO = ("ocio", "juegos_ocio", "rivales_ocio", "zonas_dardos", "palos_golf", "hoyos_golf", "mesas_poquer", "caballos", "presas_caza",
                   "licencias_ocio", "pruebas_deportivas")
 # Contenido para adultos de la noche con alguien: cada archivo y sus secciones. Los mods las suman o las sustituyen por id.
@@ -159,6 +161,13 @@ def cargar_datos(con_mods=True, traducir=True):
     for clave in SECCIONES_OCIO:
         v = ocio.get(clave, [])
         d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
+    try:
+        acus = _leer_json(os.path.join(rutas.DATOS, "acustica.json"))
+    except (OSError, ValueError):
+        acus = {}                                              # unos datos antiguos, sin el archivo: el sonido del mundo vale lo de serie
+    for clave in SECCIONES_ACUSTICA:
+        v = acus.get(clave, [])
+        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
     from . import gente
     try:
         gen = _leer_json(os.path.join(rutas.DATOS, "gente.json"))
@@ -198,7 +207,7 @@ def cargar_datos(con_mods=True, traducir=True):
                 continue
             for nuevo in mod.get("gente", []) if isinstance(mod.get("gente", []), list) else []:      # las listas de la gente se suman, o se sustituyen si el mod lo pide
                 d["gente"] = [gente.fusionar_gente(d["gente"][0] if d["gente"] else {}, nuevo)]
-            for clave in ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO:
+            for clave in ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO + SECCIONES_ACUSTICA:
                 for nuevo in mod.get(clave, []):
                     lista = d[clave]
                     ident = nuevo.get("id")
@@ -269,6 +278,8 @@ def cargar_datos(con_mods=True, traducir=True):
     pecios.configurar(d)
     from . import agente, ajustes, alquiler, atracos, bolsa, capo, compra, contratos, convivencia, dependiente, desguace, domicilio, encuentros, escolta, honrado, locales, mochila, necesidades, ocio, pactos, persecucion, reacciones, recompensas, reconquista, vestuario      # noqa: F401  (cada uno apunta sus ajustes al cargarse)
     ajustes.configurar_todos(d)
+    from . import acustica                                       # cómo suena el mundo: grupos, ecos, suelas, lluvia y locales
+    acustica.configurar(d)
     return d
 
 

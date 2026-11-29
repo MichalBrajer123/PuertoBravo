@@ -1,27 +1,77 @@
 """Propagación horizontal por las calles y las puertas del mapa.
 
-Las tablas (grupos de la mezcla, ecos, lluvia, suelas, locales que se oyen desde la calle) están en
-data/datos/acustica.json. Todos los sonidos que nombran son de serie y vienen en todos los packs. Las señales de
-orientación (catalogo_sonidos.es_orientacion) y las de «protegidos» no se tapan, no se apagan con el oído amortiguado
-y no bajan en la mezcla: de ellas depende orientarse sin ver."""
-import json
+Las tablas (grupos de la mezcla, ecos, lluvia, suelas, locales que se oyen desde la calle y el murmullo de la gente)
+están en data/datos/acustica.json, en cuatro secciones: ajustes_acustica, grupos_sonido, ecos_lugares y
+suelas_sonido. Las lee mundo.cargar_datos(), como las demás, con los mods encima (por id) y protegidas en el juego
+compilado, y las pone aquí con configurar(). Se cambian con el editor de mods. Todos los sonidos que nombran son de
+serie y vienen en todos los packs. Las señales de orientación (catalogo_sonidos.es_orientacion) y las de «protegidos»
+no se tapan, no se apagan con el oído amortiguado y no bajan en la mezcla: de ellas depende orientarse sin ver."""
 import math
 import os
 
 from . import rutas
 from .mundo import ACERA, B
 
+SECCIONES = ("ajustes_acustica", "grupos_sonido", "ecos_lugares", "suelas_sonido")
+GRUPOS = ("combate", "vehiculos", "dialogo")          # los que tienen su volumen en Opciones, Sonido y música
 _DATOS = {}
+
+# Lo de serie, por si unos datos antiguos o un mod no traen algo
+SERIE = {
+    "protegidos": [], "lluvia_cabina": "lluvia_cabina", "lluvia_suelo_duro": "lluvia_suelo", "lluvia_suelo_blando": "lluvia_charco",
+    "lluvia_bajo_techo": "lluvia_chapa", "suelos_duros": ["calzada", "acera", "plaza"], "locales_distancia": 24,
+    "locales_musica_sonido": "musica_local", "locales_charla_sonido": "charla", "locales_con_musica": [], "lugares_con_musica": [],
+    "locales_con_charla": [], "gente_murmullo": "murmullo", "gente_huida": "grito", "gente_risa": "risa", "gente_risa_pct": 20,
+}
+
+
+def configurar(d):
+    """Pone las tablas con lo que traen los datos y los mods (mundo.cargar_datos). Lo que falte vale lo de serie."""
+    aj = next((x for x in d.get("ajustes_acustica", []) if isinstance(x, dict)), {})
+    t = {}
+    for k, serie in SERIE.items():
+        v = aj.get(k, serie)
+        if isinstance(serie, list):
+            v = [str(x) for x in v if str(x).strip()] if isinstance(v, list) else list(serie)
+        elif isinstance(serie, (int, float)):
+            try:
+                v = max(0.0, float(v))
+            except (TypeError, ValueError):
+                v = serie
+        else:
+            v = str(v or serie)
+        t[k] = v
+    grupos = {}
+    for g in d.get("grupos_sonido", []):
+        if isinstance(g, dict) and g.get("id") and isinstance(g.get("prefijos"), list):
+            grupos[str(g["id"])] = [str(p) for p in g["prefijos"] if str(p).strip()]
+    ecos = {}
+    for e in d.get("ecos_lugares", []):
+        try:
+            ecos[str(e["id"])] = (max(0.0, min(1.0, float(e["demora"]))), max(0.0, min(1.0, float(e["nivel"]))))
+        except (KeyError, TypeError, ValueError):
+            continue
+    suelas = {str(s["id"]): str(s["sonido"]) for s in d.get("suelas_sonido", []) if isinstance(s, dict) and s.get("id") and s.get("sonido")}
+    _DATOS.clear()
+    _DATOS.update({
+        "protegidos": t["protegidos"], "grupos": grupos, "ecos": ecos, "suelas": suelas,
+        "lluvia": {"cabina": t["lluvia_cabina"], "suelo_duro": t["lluvia_suelo_duro"], "suelo_blando": t["lluvia_suelo_blando"],
+                   "bajo_techo": t["lluvia_bajo_techo"], "suelos_duros": t["suelos_duros"]},
+        "fuga_locales": {"musica": t["locales_con_musica"], "lugares_con_musica": t["lugares_con_musica"], "charla": t["locales_con_charla"],
+                         "musica_sonido": t["locales_musica_sonido"], "charla_sonido": t["locales_charla_sonido"], "distancia": t["locales_distancia"]},
+        "multitud": {"murmullo": t["gente_murmullo"], "huida": t["gente_huida"], "risa": t["gente_risa"], "prob_risa": t["gente_risa_pct"] / 100.0},
+    })
 
 
 def datos():
-    """Las tablas de acustica.json, leídas una vez."""
+    """Las tablas, como las dejó configurar(). Si aún no se han cargado los datos (una prueba suelta), se leen de
+    acustica.json, que en el juego compilado está protegido (mundo._leer_json lo sabe abrir)."""
     if not _DATOS:
+        from .mundo import _leer_json
         try:
-            with open(os.path.join(rutas.DATOS, "acustica.json"), encoding="utf-8") as f:
-                _DATOS.update(json.load(f))
+            configurar(_leer_json(os.path.join(rutas.DATOS, "acustica.json")))
         except (OSError, ValueError):
-            pass
+            configurar({})
     return _DATOS
 
 

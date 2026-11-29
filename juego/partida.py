@@ -2445,12 +2445,14 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
             azar = self.mez._azar_tomas
             self.t_multitud = azar.uniform(6., 10.) / max(1., min(3., len(gente) / 2.))
             if len(gente) >= 2:
+                from .acustica import datos as acustica_datos            # qué suena entre la gente (acustica.json)
+                mt = acustica_datos()["multitud"]
                 p = azar.choice(gente)
-                ruido = "murmullo"
+                ruido = mt["murmullo"]
                 if p.estado == "huye":
-                    ruido = "grito"
-                elif azar.random() < .2:
-                    ruido = "risa"
+                    ruido = mt["huida"]
+                elif azar.random() < mt["prob_risa"]:
+                    ruido = mt["risa"]
                 self.son(ruido, xy=(p.x, p.y), cat="ambiente", ref=3., maxd=38., vol=.34, tono=p.tono)
         self.t_azar -= dt
         if self.t_azar <= 0 and techo:

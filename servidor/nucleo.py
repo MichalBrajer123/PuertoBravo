@@ -143,6 +143,13 @@ def _constante_no_valida(nombre):
 NOMBRES_SIN_PONER = {"jugador", "player", "người chơi"}
 
 
+def nombre_de_serie(nombre):
+    """¿Es un nombre que se puso solo, «Jugador» o «Jugador 7», y no el que eligió quien juega?"""
+    n = " ".join(str(nombre or "").lower().split())
+    base, _, cola = n.rpartition(" ")
+    return (base if base and cola.isdigit() else n) in NOMBRES_SIN_PONER
+
+
 def limpiar_nombre(t, tope=24):
     t = "".join(ch for ch in str(t or "") if ch.isprintable() and ch not in "\\/<>|\"").strip()
     return " ".join(t.split())[:tope]
@@ -1080,6 +1087,16 @@ class Servidor(Bots, Trafico, Peatones, Policia):
             fila = self.alm.crear_cuenta(pub, nombre, admin=primera)
             if modo == "invitacion":
                 self.alm.usar_invitacion(str(m.get("invitacion", "")).strip().upper(), fila["id"])
+        elif nombre_de_serie(fila["nombre"]):
+            # Una cuenta de un juego anterior a la 1.7.3, que entraba sin nombre, se quedó con «Jugador 7». Si ahora llega
+            # con el nombre que ha elegido quien juega, y nadie más lo tiene, la cuenta se queda con él sin perder nada.
+            nuevo = limpiar_nombre(m.get("nombre"))
+            if len(nuevo) >= 2 and not nombre_de_serie(nuevo):
+                otra = self.alm.cuenta_por_nombre(nuevo)
+                if otra is None or otra["id"] == fila["id"]:
+                    self.alm.poner(fila["id"], nombre=nuevo)
+                    self.alm.guardar()
+                    fila = self.alm.cuenta_por_pub(pub)
         heredado = None
         for o in list(self.jugadores.values()):               # una sola sesión por cuenta: la nueva echa a la vieja
             if o.cuenta == fila["id"] and o is not j and not si(self.cfg["varias_sesiones"]):

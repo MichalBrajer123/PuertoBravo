@@ -7,7 +7,7 @@ e «Instalar todo» los pone todos de una vez. Al arrancar, si está activado, s
 F1 sobre un componente dice qué es y qué traen sus versiones nuevas; Novedades de los componentes (aquí y en Opciones,
 Actualizaciones) abre el historial de cada uno, versión a versión, lo tengas o no (issue 63).
 """
-from .i18n import tr
+from .i18n import es, tr
 
 from . import componentes as C, registro
 from .menus import Menu, Opcion
@@ -55,6 +55,19 @@ def buscar(app):
 
 ORDEN = ("idioma", "voces", "documentacion", "sonidos", "mod", "musica", "radio")
 
+# Qué trae cada categoría, para F1: así se sabe, por ejemplo, que los idiomas son otros idiomas y no más diálogos en español
+QUE_TRAE = {
+    "idioma": es("Los otros idiomas del juego, como el inglés, el portugués, el ruso, el vietnamita o el polaco, con sus guías. No son más diálogos: el español viene con el juego y se pone al día con cada versión, así que si juegas en español no te hace falta ninguno."),
+    "voces": es("Las voces grabadas de las escenas de la historia en otros idiomas. Las del español vienen con el juego."),
+    "documentacion": es("El manual y las demás guías, corregidos sin esperar a una versión nueva del juego."),
+    "sonidos": es("Packs de sonidos: otra manera de sonar el juego, que se elige en Opciones, Sonido y música, Pack de sonidos."),
+    "mod": es("Mods: ciudades, historias, misiones y cosas nuevas hechas con el editor de mods, que se activan y desactivan en Opciones, Mods."),
+}
+
+
+def que_trae(tipo):
+    return tr(QUE_TRAE[tipo]) if tipo in QUE_TRAE else ""
+
 
 def _orden(tipo):
     return ORDEN.index(tipo) if tipo in ORDEN else len(ORDEN)
@@ -89,7 +102,7 @@ def lista(app, publicados, antes=None):
             suyos = [c for c in nuevos if c.tipo == tipo]
             lista_.append(Opcion(tr("{tipo}: {n} para instalar o actualizar, {tamano}").format(tipo=suyos[0].tipo_txt, n=len(suyos), tamano=tamano_txt(sum(c.tamano for c in suyos))),
                                  lambda t=tipo: categoria(app, publicados, t),
-                                 ayuda=tr("Intro abre los componentes de esta categoría: puedes instalar solo esos, todos o uno a uno.")))
+                                 ayuda=(que_trae(tipo) + " " + tr("Intro abre los componentes de esta categoría: puedes instalar solo esos, todos o uno a uno.")).strip()))
         ocultos = len(todos) - len(nuevos)
         if ocultos:
             lista_.append(Opcion(tr("En las categorías que no te interesan hay {n} más").format(n=ocultos),
@@ -224,7 +237,7 @@ def elegir_categorias(app, al_cambiar=None):
     def ops():
         fuera = app.cfg["comp_sin_interes"] or []
         return [Opcion(lambda t=t: (tr("{tipo}: sí") if t not in fuera else tr("{tipo}: no")).format(tipo=tr(C.NOMBRE_TIPO[t])), cambiar(t),
-                       ayuda=tr("Intro cambia entre sí y no. Con no, esta clase de componentes no sale en la lista ni te avisa al arrancar."))
+                       ayuda=(que_trae(t) + " " + tr("Intro cambia entre sí y no. Con no, esta clase de componentes no sale en la lista ni te avisa al arrancar.")).strip())
                 for t in ORDEN[:5]] + [Opcion(tr("Volver"), lambda: app.cerrar(m))]
     m = Menu(app, tr("Categorías de componentes que te interesan"), ops, intro=tr("Intro cambia entre sí y no"))
     app.abrir(m)

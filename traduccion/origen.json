@@ -3673,6 +3673,9 @@
 "Además de las misiones anteriores: un contrato, turnos trabajados, títulos, prestigio, negocios, la ficha limpia o contratos del tablón cumplidos. Mientras falte algo, la misión no aparece. Al cumplir una misión o un contrato, el juego avisa de las que se abren con eso. En las del buen camino, el móvil dice qué falta.": [
 "editor/esquema_honrado.py"
 ],
+"Además de las señales de orientación del juego, que ya lo están: nada las tapa, las apaga ni las baja en la mezcla. Pon aquí las tuyas si sirven para orientarse.": [
+"editor/esquema_acustica.py"
+],
 "Además de llegar, exige": [
 "editor/esquema.py"
 ],
@@ -6286,6 +6289,9 @@
 "Aulario de la Universidad": [
 "data/datos/mapas/san_lucero.json"
 ],
+"Aunque su tipo no la tenga, como una discoteca que es de tipo club.": [
+"editor/esquema_acustica.py"
+],
 "Aunque {dueno} no lo venda, el servidor te deja quedártelo pagándole más de lo que vale. No vale con los negocios de tu banda ni de una banda aliada, ni con uno que ha cambiado de dueño hace muy poco: {dias} días.": [
 "juego/menus_juego.py"
 ],
@@ -7528,7 +7534,8 @@
 "data/datos/vida.json"
 ],
 "Blanda, de goma": [
-"editor/esquema.py"
+"editor/esquema.py",
+"editor/esquema_acustica.py"
 ],
 "Blanquear dinero en fichas": [
 "juego/menus_capo.py"
@@ -8477,6 +8484,9 @@
 "Cada uno se queda lo suyo y tú cobras de los tres: trescientos euros cada medianoche. Nadie sale herido.": [
 "data/datos/misiones_extra2.json"
 ],
+"Cada uno tiene su volumen en Opciones, Sonido y música.": [
+"editor/esquema_acustica.py"
+],
 "Cada uno, con sus creencias. Yo respeto.": [
 "juego/respuestas_datos2.py"
 ],
@@ -8742,6 +8752,9 @@
 "Callar y pagarle tú también, para que te deje en paz": [
 "data/datos/misiones_honrada.json"
 ],
+"Calle": [
+"editor/esquema_acustica.py"
+],
 "Calle Ancha": [
 "data/datos/mapas/san_lucero.json"
 ],
@@ -8877,6 +8890,9 @@
 ],
 "Calle, o metros al norte": [
 "editor/esquema.py"
+],
+"Callejón: fachadas a los dos lados": [
+"editor/esquema_acustica.py"
 ],
 "Calles": [
 "editor/esquema.py",
@@ -9192,6 +9208,9 @@
 ],
 "Campaña de tráfico: este mes, más controles de velocidad.": [
 "juego/sistemas.py"
+],
+"Campo abierto, playa o mar": [
+"editor/esquema_acustica.py"
 ],
 "Campo de girasoles": [
 "data/datos/mapas/villaseca.json"
@@ -10231,6 +10250,9 @@
 "Charla de un local": [
 "juego/catalogo_sonidos.py"
 ],
+"Charla que sale por la puerta": [
+"editor/esquema_acustica.py"
+],
 "Charlar un rato": [
 "juego/menus_adultos.py"
 ],
@@ -11144,6 +11166,9 @@
 ],
 "Combate, puntería y heridas": [
 "juego/catalogo_sonidos.py"
+],
+"Combate: disparos y explosiones": [
+"editor/esquema_acustica.py"
 ],
 "Combates del gimnasio": [
 "editor/esquema.py"
@@ -14593,6 +14618,13 @@
 "Cómo suena al andar: una capa que acompaña a cada paso. Sin valor, blanda.": [
 "editor/esquema.py"
 ],
+"Cómo suena el mundo (acustica.py): los grupos de la mezcla, el eco de los disparos en cada sitio, las suelas, la lluvia, los locales que se oyen desde la calle y el murmullo de la gente. Todos los sonidos que nombra son de serie y vienen en todos los packs. Las señales de orientación, y las que se añadan aquí como protegidas, suenan siempre igual. Se cambia con el editor de mods; un mod lo cambia por id.": [
+"data/datos/acustica.json"
+],
+"Cómo suena el mundo: lluvia, locales y gente": [
+"editor/esquema_acustica.py",
+"editor/esquema_acustica.py"
+],
 "Cómo suena, explicado": [
 "editor/esquema_vehiculos.py"
 ],
@@ -15000,7 +15032,8 @@
 "juego/respuestas_datos2.py"
 ],
 "De bota, grave y pesada": [
-"editor/esquema.py"
+"editor/esquema.py",
+"editor/esquema_acustica.py"
 ],
 "De cada cien asaltos, cuántos son de dos bandas aliadas": [
 "editor/esquema.py"
@@ -15823,6 +15856,9 @@
 ],
 "Dentro de cada juego del tiempo libre, F1 dice sus teclas. Con el mando, la cruceta son las flechas, A o Equis es Intro y B o Círculo, Escape.": [
 "juego/menus_juego.py"
+],
+"Dentro de un local": [
+"editor/esquema_acustica.py"
 ],
 "Dentro de un rato, a las {_hora}": [
 "juego/encuentros.py"
@@ -17030,6 +17066,9 @@
 "juego/bolsa.py",
 "data/datos/vida.json"
 ],
+"Diálogo grabado": [
+"editor/esquema_acustica.py"
+],
 "Diálogo: una conversación": [
 "editor/esquema.py"
 ],
@@ -17310,7 +17349,8 @@
 "juego/menus_adultos.py"
 ],
 "Dura, de tacón o de cuero": [
-"editor/esquema.py"
+"editor/esquema.py",
+"editor/esquema_acustica.py"
 ],
 "Duración del efecto en segundos": [
 "editor/esquema.py"
@@ -17381,6 +17421,7 @@
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema.py",
+"editor/esquema_acustica.py",
 "editor/esquema_golpes.py",
 "editor/esquema_honrado.py",
 "editor/esquema_locales.py",
@@ -17753,6 +17794,12 @@
 ],
 "Echáis el ancla lejos de la costa. Las luces de la ciudad quedan pequeñas y el camarote, muy cerca.": [
 "data/datos/noches.json"
+],
+"Eco de los disparos en cada sitio": [
+"editor/esquema_acustica.py"
+],
+"Eco de los disparos en un sitio": [
+"editor/esquema_acustica.py"
 ],
 "Eco según el lugar, solo con el motor envolvente": [
 "juego/menus_juego.py"
@@ -19626,6 +19673,9 @@
 "El manual y las demás guías en {idioma}, puestas al día sin esperar a una versión nueva del juego.": [
 "juego/componentes.py"
 ],
+"El manual y las demás guías, corregidos sin esperar a una versión nueva del juego.": [
+"juego/menus_componentes.py"
+],
 "El manual y las guías, puestos al día con la versión {juego} del juego.": [
 "juego/componentes.py"
 ],
@@ -20624,6 +20674,9 @@
 ],
 "El tipo de lugar: tienda, bar, banco, cine... Los tipos que no tengan horario abren siempre.": [
 "editor/esquema.py"
+],
+"El tipo de sitio donde estás, según el ambiente del barrio, o dentro de un local.": [
+"editor/esquema_acustica.py"
 ],
 "El tirador empieza a disparar": [
 "editor/esquema_golpes.py"
@@ -26657,6 +26710,9 @@
 "Fuerza de la vibración: {int} por ciento": [
 "juego/menus_extra.py"
 ],
+"Fuerza del eco, de 0 a 1": [
+"editor/esquema_acustica.py"
+],
 "Fuerza desde la que traen una oleada más": [
 "editor/esquema.py"
 ],
@@ -27033,6 +27089,12 @@
 "Generar las voces de tu propio personaje": [
 "juego/menus_juego.py"
 ],
+"Gente": [
+"editor/esquema_acustica.py",
+"editor/esquema_acustica.py",
+"editor/esquema_acustica.py",
+"editor/esquema_acustica.py"
+],
 "Gente bailando apretada.": [
 "juego/sistemas.py"
 ],
@@ -27078,6 +27140,9 @@
 ],
 "Gente que habla al pasar": [
 "juego/menus_juego.py"
+],
+"Gente que huye": [
+"editor/esquema_acustica.py"
 ],
 "Gente que se queda en el barrio. Cada guardia sube la defensa, cobra cada medianoche y hace que la lealtad baje la mitad de deprisa. Si te asaltan y no haces nada, la guardia defiende sola; sin guardia, el barrio se pierde. Si una medianoche no puedes pagarles, se van. Pagas el primer día al contratar.": [
 "juego/reconquista.py"
@@ -27420,6 +27485,9 @@
 "Grito de una mujer asustada": [
 "juego/catalogo_sonidos.py"
 ],
+"Grupo": [
+"editor/esquema_acustica.py"
+],
 "Grupo Belmonte": [
 "juego/bolsa.py",
 "data/datos/vida.json"
@@ -27433,6 +27501,9 @@
 ],
 "Grupo de enemigos": [
 "editor/esquema.py"
+],
+"Grupo de la mezcla": [
+"editor/esquema_acustica.py"
 ],
 "Grupo de misión": [
 "juego/menus_enlinea.py"
@@ -27448,6 +27519,9 @@
 ],
 "Grupos de enemigos": [
 "editor/esquema.py"
+],
+"Grupos de la mezcla": [
+"editor/esquema_acustica.py"
 ],
 "Grupos de mensajería, foros, servidores y otros sitios que crean y llevan los propios jugadores. No es oficial: el autor solo les da visibilidad.": [
 "juego/menus_juego.py"
@@ -29762,6 +29836,7 @@
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema.py",
+"editor/esquema_acustica.py",
 "editor/esquema_golpes.py",
 "editor/esquema_golpes.py",
 "editor/esquema_honrado.py",
@@ -32545,6 +32620,9 @@
 "La puerta se cierra de un golpe y ya no hay nada más en el mundo que vosotros dos.": [
 "data/datos/noches.json"
 ],
+"La que dice cada calzado en su campo Suela.": [
+"editor/esquema_acustica.py"
+],
 "La quiero para la puerta de la tienda. Alquila una lancha, ve despacio al llegar y súbela a bordo.": [
 "data/datos/misiones_extra3.json"
 ],
@@ -33333,6 +33411,9 @@
 ],
 "Las vendes al precio de hoy y te dice si con ellas ganas o pierdes respecto a lo que te costaron. Si tienes menos de diez, vendes las que tengas.": [
 "juego/menus_extra.py"
+],
+"Las voces grabadas de las escenas de la historia en otros idiomas. Las del español vienen con el juego.": [
+"juego/menus_componentes.py"
 ],
 "Las voces grabadas de las escenas de la historia en {idioma}. Sin ellas, las escenas las dice tu lector de pantalla.": [
 "juego/componentes.py"
@@ -34657,7 +34738,15 @@
 "juego/sistemas.py"
 ],
 "Lluvia": [
-"juego/catalogo_sonidos.py"
+"juego/catalogo_sonidos.py",
+"editor/esquema_acustica.py",
+"editor/esquema_acustica.py",
+"editor/esquema_acustica.py",
+"editor/esquema_acustica.py",
+"editor/esquema_acustica.py"
+],
+"Lluvia dentro de un vehículo cerrado": [
+"editor/esquema_acustica.py"
 ],
 "Lluvia en los charcos": [
 "juego/catalogo_sonidos.py"
@@ -34670,6 +34759,15 @@
 ],
 "Lluvia sobre el tejado": [
 "juego/catalogo_sonidos.py"
+],
+"Lluvia sobre el tejado, dentro de un local": [
+"editor/esquema_acustica.py"
+],
+"Lluvia sobre suelo blando": [
+"editor/esquema_acustica.py"
+],
+"Lluvia sobre suelo duro": [
+"editor/esquema_acustica.py"
 ],
 "Llévale a {banda} {n} {arma}. Te esperan junto a {lugar}.": [
 "juego/imperio.py"
@@ -34824,9 +34922,6 @@
 "juego/escenas_privadas.py",
 "juego/escenas_privadas.py",
 "juego/laboratorio.py"
-],
-"Lo dejáis para otro día.": [
-"juego/escenas_privadas.py"
 ],
 "Lo dejáis. Ninguno de los dos dice nada durante un rato. Luego {n} te coge la mano, sin muchas ganas de hablar.": [
 "data/datos/noches.json"
@@ -36123,6 +36218,14 @@
 "juego/extras2.py",
 "data/datos/misiones_extra.json"
 ],
+"Locales": [
+"editor/esquema_acustica.py",
+"editor/esquema_acustica.py",
+"editor/esquema_acustica.py",
+"editor/esquema_acustica.py",
+"editor/esquema_acustica.py",
+"editor/esquema_acustica.py"
+],
 "Locales que se pueden tomar y llevar": [
 "editor/esquema_locales.py"
 ],
@@ -36642,6 +36745,9 @@
 "Los libros del prestamista están en la fábrica vieja, y no está sola.": [
 "data/datos/misiones_extra2.json"
 ],
+"Los locales se oyen a {get} metros": [
+"editor/esquema_acustica.py"
+],
 "Los lugares de este grupo, con dónde está cada uno, en orden alfabético o de más cerca a más lejos, según Opciones, Orientación y avisos. Dentro, el Tabulador cambia el orden. Sobre un lugar, F1 dice cómo es.": [
 "juego/menus_juego.py"
 ],
@@ -36677,6 +36783,9 @@
 ],
 "Los ojos de la colina": [
 "data/mods/bahia_del_ocaso.json"
+],
+"Los otros idiomas del juego, como el inglés, el portugués, el ruso, el vietnamita o el polaco, con sus guías. No son más diálogos: el español viene con el juego y se pone al día con cada versión, así que si juegas en español no te hace falta ninguno.": [
+"juego/menus_componentes.py"
 ],
 "Los pandilleros se han marchado.": [
 "data/datos/vida.json"
@@ -37088,6 +37197,9 @@
 ],
 "Lugares sueltos donde se saca": [
 "editor/esquema_ocio.py"
+],
+"Lugares sueltos que suenan a música": [
+"editor/esquema_acustica.py"
 ],
 "Lugares visitados: {len} de {len2}": [
 "juego/menus_juego.py"
@@ -38472,6 +38584,9 @@
 "Metros a los que se nota una rampa sin estar alineado": [
 "editor/esquema_vehiculos.py"
 ],
+"Metros a los que se oye un local desde la calle": [
+"editor/esquema_acustica.py"
+],
 "Metros a los que se sigue a los demás al detalle": [
 "servidor/opciones.py"
 ],
@@ -39262,6 +39377,9 @@
 "juego/gestor_mods.py",
 "juego/menus_juego.py"
 ],
+"Mods: ciudades, historias, misiones y cosas nuevas hechas con el editor de mods, que se activan y desactivan en Opciones, Mods.": [
+"juego/menus_componentes.py"
+],
 "Molino viejo": [
 "data/datos/mapas/villaseca.json"
 ],
@@ -39294,6 +39412,9 @@
 ],
 "Montas un laboratorio en el cuarto del fondo. Para trabajar en él hace falta material: lo vende cualquier proveedor.": [
 "juego/laboratorio.py"
+],
+"Montaña": [
+"editor/esquema_acustica.py"
 ],
 "Montañas de chatarra y una prensa que no descansa. Compran cualquier vehículo sin preguntar de dónde sale.": [
 "data/datos/ciudad.json"
@@ -39656,6 +39777,9 @@
 "Murmullo": [
 "juego/catalogo_sonidos.py"
 ],
+"Murmullo de la gente": [
+"editor/esquema_acustica.py"
+],
 "Murmullo de mucha gente": [
 "juego/catalogo_sonidos.py"
 ],
@@ -39846,6 +39970,9 @@
 ],
 "Música nueva o cambiada.": [
 "juego/componentes.py"
+],
+"Música que sale por la puerta": [
+"editor/esquema_acustica.py"
 ],
 "Música {int} por ciento": [
 "juego/partida.py"
@@ -40213,6 +40340,9 @@
 ],
 "Nave industrial": [
 "data/datos/ciudad.json"
+],
+"Nave o taller por dentro": [
+"editor/esquema_acustica.py"
 ],
 "Navega a Isla Tortuga y recoge la llave escondida en el faro.": [
 "data/datos/misiones_extra.json"
@@ -43298,6 +43428,9 @@
 "Packs de sonidos": [
 "juego/componentes.py"
 ],
+"Packs de sonidos: otra manera de sonar el juego, que se elige en Opciones, Sonido y música, Pack de sonidos.": [
+"juego/menus_componentes.py"
+],
 "Paco": [
 "juego/gente.py",
 "data/datos/gente.json",
@@ -44519,6 +44652,9 @@
 ],
 "Pareja. Ganas {g} euros.": [
 "juego/menus_juego.py"
+],
+"Parque": [
+"editor/esquema_acustica.py"
 ],
 "Parque de bomberos": [
 "data/datos/ciudad.json"
@@ -46163,6 +46299,12 @@
 "Por ejemplo 0,05 o menos 0,05.": [
 "editor/esquema.py"
 ],
+"Por ejemplo 0,08. En una calle con fachadas cerca, el juego lo calcula por la distancia a la fachada.": [
+"editor/esquema_acustica.py"
+],
+"Por ejemplo 0,3: el eco suena a un 30 por ciento del disparo.": [
+"editor/esquema_acustica.py"
+],
 "Por ejemplo 0,7 para un 30 por ciento de descuento.": [
 "editor/esquema.py"
 ],
@@ -47007,6 +47149,9 @@
 ],
 "Probabilidad de una represalia cada noche, por ciento, con el rencor a cien": [
 "editor/esquema_locales.py"
+],
+"Probabilidad de una risa, por ciento": [
+"editor/esquema_acustica.py"
 ],
 "Probabilidad de una tarea tras cada cliente, por ciento": [
 "editor/esquema_locales.py"
@@ -49890,6 +50035,9 @@
 "Risa": [
 "juego/catalogo_sonidos.py"
 ],
+"Risa de la gente": [
+"editor/esquema_acustica.py"
+],
 "Ritmo que le gusta siempre en la noche paso a paso": [
 "editor/esquema.py"
 ],
@@ -52139,6 +52287,9 @@
 "Segundos que sigue buscando antes de irse": [
 "editor/esquema.py"
 ],
+"Segundos que tarda el eco": [
+"editor/esquema_acustica.py"
+],
 "Segundos que tarda en abrirse o cogerse": [
 "editor/esquema_golpes.py"
 ],
@@ -52473,8 +52624,14 @@
 "Señal de entrada": [
 "juego/ferrocarril.py"
 ],
+"Señales": [
+"editor/esquema_acustica.py"
+],
 "Señales que el puesto de mando pone en rojo, por ciento": [
 "editor/esquema_tren.py"
+],
+"Señales que suenan siempre igual": [
+"editor/esquema_acustica.py"
 ],
 "Señales, frenado, horarios y seguridad en la vía, con prácticas en el simulador de cabina.": [
 "data/datos/vida.json"
@@ -53312,6 +53469,9 @@
 "Sisa": [
 "editor/esquema.py"
 ],
+"Sitio": [
+"editor/esquema_acustica.py"
+],
 "Sitio alto para saltar en paracaídas": [
 "editor/esquema_vehiculos.py"
 ],
@@ -53747,6 +53907,7 @@
 "Sonido": [
 "juego/registro.py",
 "editor/esquema.py",
+"editor/esquema_acustica.py",
 "editor/esquema_vehiculos.py"
 ],
 "Sonido al empezar": [
@@ -53759,11 +53920,17 @@
 "Sonido de ambiente": [
 "editor/esquema.py"
 ],
+"Sonido de cada suela": [
+"editor/esquema_acustica.py"
+],
 "Sonido de la bocina": [
 "editor/esquema_tren.py"
 ],
 "Sonido de la rodadura": [
 "editor/esquema_tren.py"
+],
+"Sonido de una suela": [
+"editor/esquema_acustica.py"
 ],
 "Sonido del juego.": [
 "juego/catalogo_sonidos.py"
@@ -53828,6 +53995,9 @@
 ],
 "Sonidos nuevos o cambiados, al día con la versión {juego} del juego.": [
 "juego/componentes.py"
+],
+"Sonidos que entran en él": [
+"editor/esquema_acustica.py"
 ],
 "Sonríe: «Me lo llevo».": [
 "data/datos/vida.json"
@@ -54184,7 +54354,8 @@
 "data/datos/vida.json"
 ],
 "Suela": [
-"editor/esquema.py"
+"editor/esquema.py",
+"editor/esquema_acustica.py"
 ],
 "Suela blanda": [
 "juego/catalogo_sonidos.py"
@@ -54230,6 +54401,9 @@
 ],
 "Suelo": [
 "editor/esquema.py"
+],
+"Suelos duros": [
+"editor/esquema_acustica.py"
 ],
 "Sueltan un perro": [
 "editor/esquema_policia.py",
@@ -56686,6 +56860,12 @@
 ],
 "Tipos de local que no te recuerdan": [
 "editor/esquema.py"
+],
+"Tipos de local que suenan a charla": [
+"editor/esquema_acustica.py"
+],
+"Tipos de local que suenan a música": [
+"editor/esquema_acustica.py"
 ],
 "Tipos de lugar": [
 "editor/esquema_locales.py"
@@ -60056,6 +60236,9 @@
 "Una capa floja sobre la lluvia: llueve sobre tierra, césped o arena y se forman charcos.": [
 "juego/catalogo_sonidos.py"
 ],
+"Una capa suave que acompaña a cada paso, no otro paso.": [
+"editor/esquema_acustica.py"
+],
 "Una caracola con un cordel. No sirve para nada, pero da conversación.": [
 "data/mods/costa_dorada.json"
 ],
@@ -61048,6 +61231,7 @@
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema.py",
+"editor/esquema_acustica.py",
 "editor/esquema_sustancias.py",
 "editor/esquema_sustancias.py",
 "editor/esquema_sustancias.py",
@@ -61578,6 +61762,9 @@
 "Uno por línea. Una jornada se escribe jornada, dos puntos y su identificador: jornada:camarero. Un oficio con vehículo, oficio, dos puntos y su tipo: oficio:taxi. Tres servicios con vehículo hacen un turno.": [
 "editor/esquema_honrado.py"
 ],
+"Uno por línea: calzada, acera, plaza... Sobre los demás, la lluvia suena a charcos.": [
+"editor/esquema_acustica.py"
+],
 "Uno por línea: casino o taberna, por ejemplo.": [
 "editor/esquema_ocio.py"
 ],
@@ -61593,11 +61780,17 @@
 "Uno por línea: el identificador del lugar, un igual y la misión tras la que se queda sin dueño. Por ejemplo, sl_bingo=s06. Sin misión, desde el principio.": [
 "editor/esquema_locales.py"
 ],
+"Uno por línea: el identificador del tipo de lugar, como club, bar, comida, casino o pizzeria.": [
+"editor/esquema_acustica.py"
+],
 "Uno por línea: el identificador, un igual y cómo se dice. Por ejemplo, elegante=elegante, o calle=de calle. La tienda de ropa agrupa por estos estilos, y la ropa, el calzado y las personas usan el identificador.": [
 "editor/esquema.py"
 ],
 "Uno por línea: el nombre interno del tipo, un signo igual y los segundos. Por ejemplo, banco=26.": [
 "editor/esquema_golpes.py"
+],
+"Uno por línea: el principio del nombre de los sonidos, como disparo_ o motor_. Las señales de orientación nunca entran en un grupo.": [
+"editor/esquema_acustica.py"
 ],
 "Uno por línea: modelo=euros, por ejemplo autobus=1800. Vale para los modelos que no tienen valor de mercado.": [
 "editor/esquema.py"
@@ -62407,6 +62600,9 @@
 ],
 "Vehículo siempre aparcado en la puerta": [
 "editor/esquema.py"
+],
+"Vehículos": [
+"editor/esquema_acustica.py"
 ],
 "Vehículos aparcados por jugador": [
 "servidor/opciones.py"
@@ -64816,6 +65012,9 @@
 ],
 "Zona de la diana": [
 "editor/esquema_ocio.py"
+],
+"Zona industrial y muelles": [
+"editor/esquema_acustica.py"
 ],
 "Zona residencial tranquila alrededor del gran Parque de la Alameda.": [
 "data/datos/ciudad.json"
@@ -72511,8 +72710,14 @@
 "{get}: {get2} por ciento del botín": [
 "editor/esquema_golpes.py"
 ],
+"{get}: {get2} prefijos": [
+"editor/esquema_acustica.py"
+],
 "{get}: {get2} raciones, {get3} minutos": [
 "editor/esquema.py"
+],
+"{get}: {get2} segundos": [
+"editor/esquema_acustica.py"
 ],
 "{get}: {get2} sesiones de {get3} euros": [
 "editor/esquema_honrado.py"
@@ -74542,6 +74747,9 @@
 ],
 "{n} puntos más de resistencia": [
 "juego/ficha_vehiculo.py"
+],
+"{n} quiere hacerlo con protección y no llevas preservativos: se compran en la tienda discreta del club. Lo dejáis para otro día, y esta noche os sigue quedando libre.": [
+"juego/escenas_privadas.py"
 ],
 "{n} recoge el dinero sin mirarte: «Otro día será».": [
 "data/datos/ocio.json"
