@@ -403,6 +403,12 @@
 " Has dormido de maravilla.": [
 "juego/sistemas.py"
 ],
+" Has ganado {euros} euros.": [
+"juego/limpieza.py"
+],
+" Has recogido {n} piezas, {kilos}.": [
+"juego/limpieza.py"
+],
 " Hay {len} vigilantes; el más cercano, a {int} metros, {direccion_txt}.": [
 "juego/destinos.py"
 ],
@@ -1971,6 +1977,9 @@
 ", el doble por hacer siete y media.": [
 "juego/sistemas.py"
 ],
+", en el fondo": [
+"juego/limpieza.py"
+],
 ", en el green": [
 "juego/ocio_juegos.py"
 ],
@@ -2591,6 +2600,9 @@
 ". Última nota: {nota} de 100": [
 "juego/menus_honrado.py"
 ],
+"0 kilos": [
+"juego/limpieza.py"
+],
 "1 elemento": [
 "editor/formulario.py"
 ],
@@ -2602,6 +2614,9 @@
 ],
 "1 euro": [
 "juego/ocio.py"
+],
+"1 kilo": [
+"juego/limpieza.py"
 ],
 "1 kilobyte": [
 "juego/menus_componentes.py"
@@ -3852,6 +3867,10 @@
 "Afloja el cuerpo y la cabeza. Al principio suelta la lengua y quita la vergüenza; luego pesa: caminas más torcido, reaccionas tarde y apuntas peor.": [
 "data/datos/sustancias.json"
 ],
+"Afloja: a esta velocidad no la coges.": [
+"juego/limpieza.py",
+"data/datos/limpieza.json"
+],
 "Aflojas un poco para recuperar.": [
 "juego/ocio_juegos.py"
 ],
@@ -4141,6 +4160,12 @@
 "Al acabar cada periodo llega la evaluación y la nómina.": [
 "editor/esquema_honrado.py"
 ],
+"Al acabar la misión de la zona": [
+"editor/esquema_limpieza.py"
+],
+"Al acabarla, su balneario tarda unos días en abrir los baños, menos si se limpia la zona. Como «Aguas turbias».": [
+"editor/esquema_limpieza.py"
+],
 "Al aceptarlo": [
 "editor/esquema_vuelo.py"
 ],
@@ -4329,6 +4354,7 @@
 "editor/esquema_tren.py"
 ],
 "Al salir de la localidad se acaba el trabajo.": [
+"juego/partida.py",
 "juego/partida.py"
 ],
 "Al salir del periódico te espera un hombre con traje. No se presenta.": [
@@ -4467,6 +4493,9 @@
 ],
 "Algo de eso he oído.": [
 "juego/respuestas.py"
+],
+"Algo de valor entre la chatarra": [
+"editor/esquema_limpieza.py"
 ],
 "Algo está pasando cerca: un atraco, unos pandilleros o un maletín perdido. Ayudar es opcional.": [
 "juego/catalogo_sonidos.py"
@@ -4657,6 +4686,9 @@
 ],
 "Alguien te ha invitado a su banda o a su grupo. Entra en esas opciones para aceptar o rechazar.": [
 "juego/menus_enlinea.py"
+],
+"Alguien tira basura": [
+"juego/catalogo_sonidos.py"
 ],
 "Alguien usa el faro de almacén. Vuelves a contárselo a Amparo.": [
 "data/mods/costa_dorada.json"
@@ -5150,6 +5182,9 @@
 "Antes de levantaros os repartís las últimas dos tiritas.": [
 "data/datos/escenas_privadas.json"
 ],
+"Antes de lo que suma tu prestigio.": [
+"editor/esquema_limpieza.py"
+],
 "Antes de nada, le preguntas a {n} qué le parece {f}.": [
 "data/datos/noches.json"
 ],
@@ -5598,6 +5633,9 @@
 ],
 "Aquí no hay servicio de patrulla. Fin del turno.": [
 "juego/agente.py"
+],
+"Aquí no hay sitio donde buscar basura.": [
+"juego/limpieza.py"
 ],
 "Aquí no hay sucesos callejeros": [
 "editor/esquema.py"
@@ -7023,6 +7061,12 @@
 "Balneario de Fuentefría": [
 "data/datos/mapas/fuentefria.json"
 ],
+"Balneario de la zona": [
+"editor/esquema_limpieza.py"
+],
+"Balneario y radio": [
+"editor/esquema_limpieza.py"
+],
 "Baltasar Peña": [
 "data/datos/vida.json"
 ],
@@ -7231,6 +7275,25 @@
 "Bastan dos frases y una mirada: {dueno} te deja {local} y sale por la puerta de atrás.": [
 "data/datos/vida.json"
 ],
+"Basura a la bolsa": [
+"juego/catalogo_sonidos.py"
+],
+"Basura al pescar con el agua muy limpia, veces la de serie": [
+"editor/esquema_limpieza.py"
+],
+"Basura al pescar con el agua muy sucia, veces la de serie": [
+"editor/esquema_limpieza.py"
+],
+"Basura de las rondas de limpieza": [
+"editor/esquema_limpieza.py",
+"editor/esquema_limpieza.py"
+],
+"Basura pescada, a la bolsa": [
+"editor/esquema_limpieza.py"
+],
+"Basura que flota": [
+"juego/catalogo_sonidos.py"
+],
 "Bata blanca": [
 "data/datos/vida.json"
 ],
@@ -7270,6 +7333,9 @@
 ],
 "Bañador, camiseta y gorra.": [
 "data/datos/vida.json"
+],
+"Bañarte en las aguas termales: gratis para ti": [
+"juego/limpieza.py"
 ],
 "Baño reformado, con bañera": [
 "juego/sistemas.py",
@@ -7706,12 +7772,18 @@
 "Bolsa": [
 "juego/catalogo_sonidos.py"
 ],
+"Bolsa de basura: ": [
+"juego/menus_juego.py"
+],
 "Bolsa de la comarca": [
 "juego/menus_extra.py"
 ],
 "Bolsa de patatas fritas": [
 "juego/compra.py",
 "data/datos/vida.json"
+],
+"Bolsa y contenedor": [
+"editor/esquema_limpieza.py"
 ],
 "Bolsa: comprar y vender acciones": [
 "juego/menus_lugares.py"
@@ -7938,6 +8010,9 @@
 ],
 "Buceando, de cada cien vistazos al fondo, cuántos encuentran algo": [
 "editor/esquema.py"
+],
+"Buceando, subes una pieza pesada del fondo, como una moto hundida o un carro del súper: el metal que rasca y las burbujas.": [
+"juego/catalogo_sonidos.py"
 ],
 "Buceas con el propulsor: el zumbido apagado de su hélice bajo el agua, con burbujas.": [
 "juego/catalogo_sonidos.py"
@@ -8374,6 +8449,9 @@
 "Cada persona tiene sus planes favoritos. Descúbrelos": [
 "juego/menus_adultos.py"
 ],
+"Cada pieza pesa algo más o algo menos. Se paga por kilo.": [
+"editor/esquema_limpieza.py"
+],
 "Cada plan se cuenta de una manera, y no siempre igual": [
 "juego/convivencia.py"
 ],
@@ -8701,6 +8779,8 @@
 "juego/menus_capo.py"
 ],
 "Cala Brava": [
+"data/datos/limpieza.json",
+"data/datos/limpieza.json",
 "data/datos/mapas/cala_brava.json",
 "data/datos/mapas/cala_brava.json"
 ],
@@ -10116,13 +10196,18 @@
 "juego/persecucion.py",
 "data/datos/vida.json"
 ],
+"Centro": [
+"editor/esquema_limpieza.py"
+],
 "Centro cívico del Barrio Viejo": [
 "data/datos/ciudad.json"
 ],
 "Centro: metros al este": [
+"editor/esquema_limpieza.py",
 "editor/esquema_vehiculos.py"
 ],
 "Centro: metros al norte": [
+"editor/esquema_limpieza.py",
 "editor/esquema_vehiculos.py"
 ],
 "Cenáis despacio, con velas, y os quedáis hablando hasta que sobran las palabras.": [
@@ -10265,6 +10350,9 @@
 "Charo": [
 "servidor/bots.py",
 "data/datos/gente.json"
+],
+"Chatarra del fondo": [
+"juego/catalogo_sonidos.py"
 ],
 "Chatarrero de la Peña": [
 "data/mods/bahia_del_ocaso.json",
@@ -10828,6 +10916,9 @@
 ],
 "Cobrador de cuentas viejas": [
 "data/datos/misiones_extra2.json"
+],
+"Cobrar la basura: no se puede en un servidor": [
+"juego/limpieza.py"
 ],
 "Cobrar los 100 euros y seguir tu camino": [
 "data/mods/valdeolmos.json"
@@ -11806,6 +11897,9 @@
 "Con cero, aquí no se blanquea.": [
 "editor/esquema_imperio.py"
 ],
+"Con cero, el agua no empeora sola.": [
+"editor/esquema_limpieza.py"
+],
 "Con cero, el nivel de búsqueda cae al momento. Con más, el jugador tiene ese tiempo para alejarse antes de que empiecen a buscarle.": [
 "editor/esquema_golpes.py"
 ],
@@ -12630,10 +12724,16 @@
 "Con sí, que es como viene, tus pasos suenan uno un poco a la izquierda y el siguiente un poco a la derecha, como los dos pies. Con no, todos suenan al centro, delante de ti. Vale con los dos motores de sonido.": [
 "juego/menus_juego.py"
 ],
+"Con sí, que es lo de serie, a veces un barco o un camión tira basura cerca del agua donde estás: lo puedes denunciar a la policía, por una recompensa, o encargarte tú. Va con los sucesos callejeros y con el agua limpia: si quitas uno de los dos, no sale. Solo jugando en solitario: en un servidor en línea y con amigos no ocurre.": [
+"juego/menus_juego.py"
+],
 "Con sí, que es lo de serie, al nivel más alto llegan furgones blindados con agentes muy armados, en el mar te persiguen lanchas de la policía, y la policía corta con controles las carreteras que salen de la localidad: para salir hay que romperlos o despistarlos antes. Con no, el nivel más alto es como antes. En un servidor con policía común no sale.": [
 "juego/menus_juego.py"
 ],
 "Con sí, que es lo de serie, cuando te buscan mucho y vas en un vehículo la policía se adelanta mirando hacia dónde vas: corta la calle por delante con patrullas cruzadas, y lo avisa el juego con los metros y el nombre de la calle; el control suena desde donde está. Puedes desviarte antes de llegar o romperlo a toda velocidad, pero te hace daño y sube la búsqueda. Otras veces una patrulla tira una banda de pinchos en tu carril: cámbiate de carril o gira; si la pisas, revienta una rueda, el coche frena peor y no pasa de media velocidad. Los neumáticos reforzados del taller aguantan mejor. Con no, nada de esto. En un servidor con policía común no sale.": [
+"juego/menus_juego.py"
+],
+"Con sí, que es lo de serie, lo que sacas con la caña y no es un pez, como una bota vieja o un neumático, va a una bolsa de basura que se deja en un contenedor del puerto o de la lonja: la cooperativa paga un poco o, si no cobras, sube tu prestigio. En el puerto, en la lonja, en los muelles y en los puntos de pesca hay trabajo de limpieza, pagado o de voluntario. Cada zona de agua tiene lo limpia que está: cuanto más limpia, menos basura y más peces buenos; si nadie limpia, empeora un poco cada día. La radio lo cuenta. Con no, todo es como antes: la basura no vale nada y desaparece. En un servidor en línea la basura y la limpieza no se pagan: se hacen de voluntario.": [
 "juego/menus_juego.py"
 ],
 "Con sí, que es lo de serie, si llevas un escáner de frecuencias, que se compra en algunas tiendas y bazares, o vas en un coche de la policía robado, cuando te buscan oyes la radio de la policía: un chasquido de la emisora y el lector dice lo que hablan. Describen tu vehículo y su color o tu ropa, hacia dónde vas y por qué calle, y avisan de los controles, los pinchos, los refuerzos y de cuando te pierden. Sirve para saber dónde te buscan. Funciona también en un servidor en línea, salvo lo que lleva allí el servidor.": [
@@ -12747,6 +12847,9 @@
 ],
 "Con un territorio puedes reclutar gente. Te siguen, suben a tu vehículo y pelean a tu lado. Cada territorio te deja mantener a uno más.": [
 "juego/menus_extra.py"
+],
+"Con un valor, no es un pez: con el agua limpia activada, va a la bolsa de basura y se deja en un contenedor. Pica más cuanto más sucia está el agua.": [
+"editor/esquema_limpieza.py"
 ],
 "Con una banda que te respeta, sus pandilleros no te atacan por la calle y no intentan quitarte barrios. Con una que va a por ti, pasa lo contrario. Cambia con las decisiones de la historia, con los pactos y cada vez que matas a uno de los suyos.": [
 "juego/sistemas.py"
@@ -13113,6 +13216,12 @@
 ],
 "Contar un chiste": [
 "juego/menus_charla.py"
+],
+"Contenedor de la cooperativa": [
+"juego/catalogo_sonidos.py"
+],
+"Contenedor de la cooperativa: tu bolsa de basura está vacía": [
+"juego/limpieza.py"
 ],
 "Contenido": [
 "juego/registro.py"
@@ -13803,8 +13912,17 @@
 "Cuanto más alto, más veces pica.": [
 "editor/esquema.py"
 ],
+"Cuanto más alto, más veces sale.": [
+"editor/esquema_limpieza.py"
+],
 "Cuanto más le das, más os acerca, una vez al día. Al día siguiente te cuenta qué se compró": [
 "juego/convivencia.py"
+],
+"Cuanto más limpia está, menos basura sacas pescando y más peces buenos pican. Si nadie limpia, empeora un poco cada día.": [
+"juego/menus_juego.py"
+],
+"Cuanto más limpia, menos basura sacas pescando y más peces buenos pican. Si nadie limpia, empeora un poco cada día.": [
+"juego/limpieza.py"
 ],
 "Cuanto más raro, más pagan, según los números de la nave.": [
 "editor/esquema_imperio.py"
@@ -14438,6 +14556,9 @@
 "Cómo es, para reconocerle": [
 "editor/esquema_policia.py"
 ],
+"Cómo está el agua de cada zona, lo que has sacado de cada una y lo que llevas en la bolsa de basura.": [
+"juego/menus_juego.py"
+],
 "Cómo está el servidor: si está en marcha, cuánta gente hay, el puerto, la dirección para tus amigos, el cifrado y el mundo con el que trabaja. Una cosa por línea. Se pone al día solo cuando cambia algo; F6 lo pone al día en el momento.": [
 "panel_servidor/ventana.py"
 ],
@@ -14555,6 +14676,7 @@
 "editor/esquema.py"
 ],
 "Cómo se dice, con su artículo": [
+"editor/esquema_limpieza.py",
 "editor/esquema_vehiculos.py"
 ],
 "Cómo se dicen las direcciones del radar y del GPS.": [
@@ -15182,6 +15304,9 @@
 "De dónde salen sus camiones": [
 "editor/esquema_imperio.py"
 ],
+"De dónde son los pescadores que la nombran": [
+"editor/esquema_limpieza.py"
+],
 "De ese hombre no se habla. Y menos en la calle.": [
 "juego/respuestas_datos1.py"
 ],
@@ -15377,6 +15502,9 @@
 "De tu fuerza y de cómo te lleves con cada banda depende lo que te contesten: si aceptan, cuánto pagan y cuánto piden. Sube con más gente en tu banda, más barrios y más fama.": [
 "juego/pactos.py"
 ],
+"De un punto de pesca o de un embarcadero.": [
+"editor/esquema_limpieza.py"
+],
 "De una a cuatro. Seguir tu camino está siempre.": [
 "editor/esquema_honrado.py"
 ],
@@ -15446,6 +15574,9 @@
 ],
 "Decide lo que se oye al cocinar. Lo que no lleva fuego no se quema.": [
 "editor/esquema.py"
+],
+"Decide qué haces. F1 explica cada opción; Escape, sigues a lo tuyo": [
+"juego/limpieza.py"
 ],
 "Decide qué haces. F1 explica cada opción; Escape, sigues tu camino": [
 "juego/honrado.py"
@@ -15654,8 +15785,17 @@
 "Dejar la banda": [
 "juego/menus_enlinea.py"
 ],
+"Dejar la basura en el contenedor sin cobrar": [
+"juego/limpieza.py"
+],
+"Dejar la basura en el contenedor y cobrar: {euros} euros": [
+"juego/limpieza.py"
+],
 "Dejar la cesta y salir": [
 "juego/compra.py"
+],
+"Dejar la limpieza": [
+"juego/limpieza.py"
 ],
 "Dejar la policía": [
 "juego/agente.py"
@@ -15783,6 +15923,10 @@
 "Dejas la galería de tiro.": [
 "juego/pantallas.py"
 ],
+"Dejas la limpieza.": [
+"juego/limpieza.py",
+"juego/trabajos.py"
+],
 "Dejas la misión a medias y sin recompensa. Más adelante la puedes volver a empezar.": [
 "juego/menus_juego.py"
 ],
@@ -15892,7 +16036,8 @@
 "juego/menus_juego.py"
 ],
 "Denunciarlo a la policía": [
-"juego/honrado.py"
+"juego/honrado.py",
+"juego/limpieza.py"
 ],
 "Denuncias la extorsión en comisaría. La policía pone vigilancia y los de {banda} no vuelven. Los vecinos te lo agradecen.": [
 "juego/honrado.py",
@@ -16153,6 +16298,10 @@
 "Desde aquí, una cita acerca menos, en el trabajo rindes menos y vendes menos coches.": [
 "editor/esquema.py"
 ],
+"Desde el fondo subes {nombre}, {kilos}.": [
+"juego/limpieza.py",
+"data/datos/limpieza.json"
+],
 "Desde el mirador se ve toda la comarca: el puerto, la carretera de Villaseca y, al fondo, las luces de San Lucero. En el banco hay tres personas, una de cada sitio.": [
 "data/datos/misiones_extra2.json"
 ],
@@ -16206,6 +16355,9 @@
 "Desde que cambió de manos el barrio, la cosa está más tranquila.": [
 "juego/charla.py"
 ],
+"Desde que echaste a los que vertían en {zona}, los baños son gratis para ti. Sales con la salud al máximo y de mejor ánimo.": [
+"juego/limpieza.py"
+],
 "Desde que empieza la reconquista o desde la anterior.": [
 "editor/esquema.py"
 ],
@@ -16220,6 +16372,9 @@
 ],
 "Desde tierra solo pican peces pequeños. Los grandes están mar adentro.": [
 "juego/menus_lugares.py"
+],
+"Desde un pesquero vacían unos bidones al mar. {situar}.": [
+"data/datos/limpieza.json"
 ],
 "Desde {seccion} oyes algo raro: alguien se ha guardado algo.": [
 "juego/dependiente.py"
@@ -16403,6 +16558,9 @@
 ],
 "Después baja al muelle y recíbelos como se merecen.": [
 "data/mods/isla_de_los_vientos.json"
+],
+"Después de echar a los que vertían, el agua tarda unos días en bajar limpia. Si la limpias tú, abren antes.": [
+"juego/menus_lugares.py"
 ],
 "Después de entrenar, gratis.": [
 "editor/esquema.py"
@@ -17424,6 +17582,7 @@
 "editor/esquema_acustica.py",
 "editor/esquema_golpes.py",
 "editor/esquema_honrado.py",
+"editor/esquema_limpieza.py",
 "editor/esquema_locales.py",
 "editor/esquema_noches.py",
 "editor/esquema_ocio.py",
@@ -17620,6 +17779,9 @@
 "Días que tarda el gestor en ingresarlo": [
 "editor/esquema.py"
 ],
+"Días que tarda en abrir un balneario después de su misión": [
+"editor/esquema_limpieza.py"
+],
 "Días que tardan en preparar un asalto, como poco": [
 "editor/esquema.py"
 ],
@@ -17686,6 +17848,9 @@
 "Dónde estoy, con las coordenadas": [
 "juego/mando.py"
 ],
+"Dónde está": [
+"editor/esquema_limpieza.py"
+],
 "Dónde está cada uno y todo lo que puedes hacer con él: marcarle en el GPS, escribirle, darle dinero o cosas, invitarle a tu banda o a tu grupo.": [
 "juego/menus_enlinea.py"
 ],
@@ -17718,6 +17883,9 @@
 ],
 "Dónde puedo {c}": [
 "juego/menus_charla.py"
+],
+"Dónde sale": [
+"editor/esquema_limpieza.py"
 ],
 "Dónde se compra": [
 "editor/esquema.py"
@@ -17785,8 +17953,19 @@
 "Echas la caña: el anzuelo cae al agua.": [
 "juego/catalogo_sonidos.py"
 ],
+"Echas tu bolsa de basura al contenedor del puerto o de la lonja: la tapa, lo que cae dentro y el golpe al cerrarla.": [
+"juego/catalogo_sonidos.py"
+],
 "Echas un producto a la cesta: un golpe sordo y el alambre que tiembla. Más grave, lo devuelves al estante.": [
 "juego/catalogo_sonidos.py"
+],
+"Echas {n} piezas al contenedor de la cooperativa, {kilos} en total, sin cobrar nada. Los pescadores te lo agradecen y se corre la voz.": [
+"juego/limpieza.py",
+"data/datos/limpieza.json"
+],
+"Echas {n} piezas al contenedor de la cooperativa, {kilos} en total. Los pescadores te dan {euros} euros por la molestia.": [
+"juego/limpieza.py",
+"data/datos/limpieza.json"
 ],
 "Echáis a andar sin rumbo.": [
 "juego/encuentros.py",
@@ -18242,14 +18421,40 @@
 "juego/honrado.py",
 "data/datos/vida.json"
 ],
+"El agua de {zona} está ahora {estado}.": [
+"juego/limpieza.py",
+"data/datos/limpieza.json"
+],
+"El agua de {zona} se ensucia: ahora está {estado}.": [
+"juego/limpieza.py",
+"data/datos/limpieza.json"
+],
+"El agua de {zona} vuelve a bajar limpia: el balneario abre antes de lo previsto.": [
+"juego/limpieza.py",
+"data/datos/limpieza.json"
+],
 "El agua del barrio se abre y se cierra desde una sala de la desaladora.": [
 "data/mods/bahia_del_ocaso.json"
+],
+"El agua empeora": [
+"editor/esquema_limpieza.py"
 ],
 "El agua es de todos": [
 "data/mods/bahia_del_ocaso.json"
 ],
 "El agua estaba en el mar, Leocadia. Usted solo puso el contador. Sonría, que esta foto sí va a salir.": [
 "data/mods/bahia_del_ocaso.json"
+],
+"El agua limpia: la basura que pescas, la limpieza y el agua que mejora o empeora": [
+"juego/menus_juego.py"
+],
+"El agua limpia: números y frases": [
+"editor/esquema_limpieza.py",
+"editor/esquema_limpieza.py"
+],
+"El agua mejora": [
+"juego/catalogo_sonidos.py",
+"editor/esquema_limpieza.py"
 ],
 "El agua sigue igual de cara y tú cobras tu parte cada noche. En el Cauce Seco hay quien te saluda con miedo y quien ya no te saluda. El periódico publicó otra cosa en portada.": [
 "data/mods/bahia_del_ocaso.json"
@@ -18259,6 +18464,9 @@
 ],
 "El agua ya baja clara. Para ti, el balneario es gratis de por vida. Bueno, casi gratis.": [
 "data/datos/misiones_extra2.json"
+],
+"El agua: {kilos} sacados. Bolsa de basura: {n} de {max}": [
+"juego/limpieza.py"
 ],
 "El aguardiente de palma se me acaba y el que me lo trae no se atreve a cruzar el centro. Recoge mi pedido en la Nave Catorce y quédate una botella.": [
 "data/mods/bahia_del_ocaso.json"
@@ -18437,6 +18645,9 @@
 ],
 "El ayuntamiento vota el plan del puerto, y los comerciantes te han elegido para hablar en su nombre.": [
 "data/datos/misiones_honrada.json"
+],
+"El balneario abre antes": [
+"editor/esquema_limpieza.py"
 ],
 "El balneario de Fuentefría cuelga el cartel de completo.": [
 "juego/extras2.py"
@@ -21245,6 +21456,9 @@
 "Empieza una promoción": [
 "editor/esquema_imperio.py"
 ],
+"Empieza una ronda": [
+"editor/esquema_limpieza.py"
+],
 "Empiezan las turbulencias": [
 "editor/esquema_vuelo.py"
 ],
@@ -21599,11 +21813,20 @@
 "En el cine de aquí las palomitas cuestan más que la entrada.": [
 "juego/respuestas_datos2.py"
 ],
+"En el contenedor, cobrando": [
+"editor/esquema_limpieza.py"
+],
+"En el contenedor, sin cobrar": [
+"editor/esquema_limpieza.py"
+],
 "En el control de seguridad hay dos agentes mirando una foto tuya. Vuelve cuando no te busquen.": [
 "juego/menus_lugares.py"
 ],
 "En el despacho del bingo hay un disco duro con todo. Yo no sé ni abrir una lata. Tú, en cambio...": [
 "data/datos/misiones_extra.json"
+],
+"En el fondo del mar: se sube buceando": [
+"editor/esquema_limpieza.py"
 ],
 "En el fondo encuentras {nombre}. A la mochila: en una casa de empeños te lo compran.": [
 "juego/partida.py"
@@ -22031,6 +22254,9 @@
 "En la oficina de empleo te dan número y esperanza, y poco más.": [
 "juego/respuestas_datos1.py"
 ],
+"En la orilla de un río, un lago o un puerto": [
+"editor/esquema_limpieza.py"
+],
 "En la pantalla de espera de un servidor: A o Equis repite cómo va, B o Círculo deja de esperar, e Y o Triángulo lo explica": [
 "juego/mando.py"
 ],
@@ -22287,6 +22513,9 @@
 "En puntos de delito: un golpe a un coche es uno; un disparo, más.": [
 "editor/esquema_honrado.py"
 ],
+"En qué aguas": [
+"editor/esquema_limpieza.py"
+],
 "En qué aguas vive": [
 "editor/esquema.py"
 ],
@@ -22333,6 +22562,9 @@
 ],
 "En tierra o en el mar": [
 "editor/esquema_vehiculos.py"
+],
+"En tierra, donde se reparte la basura de una ronda: un punto de pesca. Sin valor, el punto de pesca o el embarcadero más cercano.": [
+"editor/esquema_limpieza.py"
 ],
 "En todos los juegos del tiempo libre": [
 "juego/ayuda.py"
@@ -22406,6 +22638,12 @@
 ],
 "En un servidor en línea la banda es de jugadores: no se recluta a la gente de la calle.": [
 "juego/reacciones.py"
+],
+"En un servidor en línea la cooperativa no paga: el dinero lo lleva el servidor. Puedes dejarla sin cobrar y sube tu prestigio.": [
+"juego/limpieza.py"
+],
+"En un servidor en línea la limpieza no se paga: el dinero lo lleva el servidor. Puedes hacerla de voluntario.": [
+"juego/limpieza.py"
 ],
 "En un servidor en línea la medalla cuenta, pero sin premio: el dinero lo lleva el servidor.": [
 "juego/escuelas.py"
@@ -22549,6 +22787,9 @@
 "En una persecución en vehículo, cada cuánto dice el juego dónde está quien huye.": [
 "editor/esquema.py"
 ],
+"En una ronda de limpieza, la pieza más cercana suena desde donde está, más a menudo cuanto más cerca; la del fondo, más grave.": [
+"juego/catalogo_sonidos.py"
+],
 "En una travesía en vuelo: cruceta arriba y abajo, altitud; cruceta izquierda y derecha, rumbo; X o Cuadrado, piloto automático; A o Equis, cómo va el vuelo; Y o Triángulo, acelerar; LB o L1, repetir a la torre; RB o R1, o B o Círculo, el menú de vuelo; y el botón Vista, Crear o Share, la ayuda": [
 "juego/mando.py"
 ],
@@ -22623,6 +22864,9 @@
 "En {idioma}: {n}": [
 "juego/comunidad.py"
 ],
+"En {lugar} dicen que {zona} vuelve a dar buenas capturas: menos plástico y más peces.": [
+"data/datos/limpieza.json"
+],
 "En {lugar} han decidido que lo que te llevaste lo vas a pagar tú, poco a poco: precios más altos durante {dias}.": [
 "juego/atracos.py",
 "data/datos/vida.json"
@@ -22676,6 +22920,9 @@
 ],
 "Encargar género: {euros} euros. Tienes {g}": [
 "juego/locales.py"
+],
+"Encargarte tú": [
+"juego/limpieza.py"
 ],
 "Encargas género por {euros} euros: los estantes quedan llenos.": [
 "juego/locales.py"
@@ -23056,6 +23303,10 @@
 "Entre cuatro subís al tejado. A media tarde ya no gotea, y huele a potaje.": [
 "data/mods/penas_altas.json"
 ],
+"Entre la chatarra aparece {cosa}. A la mochila: en una casa de empeños te la compran.": [
+"juego/limpieza.py",
+"data/datos/limpieza.json"
+],
 "Entre la escoria aún aparecen herramientas, monedas y alguna pepita.": [
 "data/mods/penas_altas.json"
 ],
@@ -23316,6 +23567,9 @@
 "Es alcohol: sube el ánimo, pero cada copa te hace caminar más torcido y apuntar peor.": [
 "juego/menus_adultos.py"
 ],
+"Es basura: kilos que pesa": [
+"editor/esquema_limpieza.py"
+],
 "Es de noche: grillos.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -23476,6 +23730,9 @@
 ],
 "Es una bebida": [
 "editor/esquema.py"
+],
+"Es una buena acción: no cobras, y los vecinos te aprecian más cuanto más pesa lo que dejas.": [
+"juego/limpieza.py"
 ],
 "Es una caja fuerte": [
 "editor/esquema.py"
@@ -24665,6 +24922,7 @@
 "juego/conduccion.py",
 "juego/enlinea.py",
 "juego/extras2.py",
+"juego/limpieza.py",
 "juego/menus_juego.py",
 "juego/menus_juego.py",
 "juego/misvehiculos.py",
@@ -25109,6 +25367,12 @@
 ],
 "Euros encima a partir de los que te pueden atracar": [
 "editor/esquema.py"
+],
+"Euros por kilo en la limpieza pagada": [
+"editor/esquema_limpieza.py"
+],
+"Euros por kilo que paga la cooperativa en el contenedor": [
+"editor/esquema_limpieza.py"
 ],
 "Evaluaciones buenas para ascender": [
 "editor/esquema_honrado.py"
@@ -26047,6 +26311,9 @@
 "Flechas: mover el cursor. Tabulador: lugares cercanos al cursor. N: descripción. D: distancia desde tu posición. Inicio: volver a donde estás. Intro: marcar en el GPS. Escape: salir.": [
 "juego/pantallas.py"
 ],
+"Flota en el agua": [
+"editor/esquema_limpieza.py"
+],
 "Fonda La Pizarra": [
 "data/mods/penas_altas.json"
 ],
@@ -26167,6 +26434,7 @@
 "editor/esquema.py",
 "editor/esquema_imperio.py",
 "editor/esquema_imperio.py",
+"editor/esquema_limpieza.py",
 "editor/esquema_locales.py",
 "editor/esquema_locales.py",
 "editor/esquema_locales.py",
@@ -26506,7 +26774,8 @@
 "editor/esquema.py"
 ],
 "Frecuencia": [
-"editor/esquema.py"
+"editor/esquema.py",
+"editor/esquema_limpieza.py"
 ],
 "Freiduría": [
 "data/datos/vida.json"
@@ -26654,6 +26923,7 @@
 "data/datos/mapas/san_lucero.json"
 ],
 "Fuentefría": [
+"data/datos/limpieza.json",
 "data/datos/mapas/fuentefria.json",
 "data/datos/mapas/fuentefria.json"
 ],
@@ -27149,6 +27419,12 @@
 ],
 "Gente que tiene que asustarse a la vez para que se oiga el pánico": [
 "editor/esquema.py"
+],
+"Gente que tira basura": [
+"editor/esquema_limpieza.py"
+],
+"Gente que tira basura al agua": [
+"juego/menus_juego.py"
 ],
 "Gestor": [
 "editor/esquema.py"
@@ -28501,6 +28777,9 @@
 "Has sacado a {nombre} de tu partida.": [
 "juego/menus_online.py"
 ],
+"Has sacado con la caña algo que no es un pez, como una bota vieja: va a tu bolsa de basura, que cruje.": [
+"juego/catalogo_sonidos.py"
+],
 "Has salido de {nombre}. Vuelve antes de {int} segundos o la pelea se da por perdida.": [
 "juego/guerra.py"
 ],
@@ -28671,6 +28950,9 @@
 ],
 "Hay policía": [
 "editor/esquema.py"
+],
+"Hay que bucear": [
+"editor/esquema_limpieza.py"
 ],
 "Hay que comer, beber, dormir y lavarse. Con hambre, con sed o con sueño vas más despacio y apuntas peor, y si los ignoras pierdes salud. Se bebe en bares, tiendas y en tu cocina; la ducha, en tu casa o en un hotel. Ir sucio baja el ánimo. La tecla V te dice cómo estás, y Mayúsculas V, solo eso. Además de comer fuera o pedir a domicilio, puedes hacer la compra en las tiendas de comida, guardarla en la cocina de tu casa y cocinar: es lo que más alimenta y lo más barato.": [
 "juego/menus_juego.py"
@@ -29234,6 +29516,9 @@
 "Horas de salida": [
 "editor/esquema_tren.py"
 ],
+"Horas de un baño en el balneario": [
+"editor/esquema_limpieza.py"
+],
 "Horas de verdad que un vehículo dejado en la calle sigue ahí.": [
 "servidor/opciones.py"
 ],
@@ -29668,6 +29953,7 @@
 "editor/esquema_golpes.py",
 "editor/esquema_honrado.py",
 "editor/esquema_imperio.py",
+"editor/esquema_limpieza.py",
 "editor/esquema_locales.py",
 "editor/esquema_ocio.py",
 "editor/esquema_tren.py",
@@ -29726,6 +30012,13 @@
 ],
 "Humo, una lámpara baja y gente que no pregunta de dónde sale el dinero.": [
 "data/datos/ocio.json"
+],
+"Huyen al verte": [
+"editor/esquema_limpieza.py"
+],
+"Huyen y dejan la basura en la orilla. Los vecinos te lo agradecen con una colecta.": [
+"juego/limpieza.py",
+"data/datos/limpieza.json"
 ],
 "Huyes por mar y te siguen buscando": [
 "editor/esquema_policia.py"
@@ -29850,6 +30143,9 @@
 "editor/esquema_imperio.py",
 "editor/esquema_imperio.py",
 "editor/esquema_imperio.py",
+"editor/esquema_limpieza.py",
+"editor/esquema_limpieza.py",
+"editor/esquema_limpieza.py",
 "editor/esquema_locales.py",
 "editor/esquema_locales.py",
 "editor/esquema_locales.py",
@@ -30616,6 +30912,7 @@
 "editor/esquema.py"
 ],
 "Isla Tortuga": [
+"data/datos/limpieza.json",
 "data/datos/mapas/isla_tortuga.json",
 "data/datos/mapas/isla_tortuga.json",
 "data/datos/mapas/mar.json"
@@ -30918,6 +31215,9 @@
 ],
 "Keta": [
 "data/datos/adultos.json"
+],
+"Kilos que pesa": [
+"editor/esquema_limpieza.py"
 ],
 "Kilómetros a los que empieza la aproximación": [
 "editor/esquema_vuelo.py"
@@ -31314,6 +31614,9 @@
 "La bolera de los universitarios: barata, ruidosa y con música de los noventa.": [
 "data/datos/mapas/san_lucero.json"
 ],
+"La bolsa va llena": [
+"editor/esquema_limpieza.py"
+],
 "La bolsa: dividendos, noticias y avisos": [
 "editor/esquema.py",
 "editor/esquema.py"
@@ -31682,6 +31985,9 @@
 "juego/encuentros.py",
 "data/datos/vida.json"
 ],
+"La cooperativa de pescadores paga {e} euros por kilo. Llevas {n} piezas, {kilos}.": [
+"juego/limpieza.py"
+],
 "La cooperativa del pueblo, en venta desde que se jubiló el presidente.": [
 "data/mods/valdeolmos.json"
 ],
@@ -31752,6 +32058,9 @@
 "La de toda la caza se llama caza.": [
 "editor/esquema_ocio.py"
 ],
+"La de una zona que no dice la suya, como las que se hacen solas en cada localidad.": [
+"editor/esquema_limpieza.py"
+],
 "La decisión": [
 "data/datos/misiones_extra2.json"
 ],
@@ -31771,6 +32080,12 @@
 "data/datos/misiones_extra3.json",
 "data/datos/misiones_extra3.json",
 "data/datos/misiones_extra3.json"
+],
+"La denuncia sale bien": [
+"editor/esquema_limpieza.py"
+],
+"La denuncia sale mal": [
+"editor/esquema_limpieza.py"
 ],
 "La desaladora": [
 "data/mods/bahia_del_ocaso.json"
@@ -32271,6 +32586,9 @@
 "La misión seguirá esperándote aquí.": [
 "juego/honrado.py"
 ],
+"La misma ronda, sin cobrar: cada pieza sube tu prestigio con los vecinos, y la ronda completa, más.": [
+"juego/limpieza.py"
+],
 "La mitad con guardia fija.": [
 "editor/esquema.py"
 ],
@@ -32626,8 +32944,14 @@
 "La quiero para la puerta de la tienda. Alquila una lancha, ve despacio al llegar y súbela a bordo.": [
 "data/datos/misiones_extra3.json"
 ],
+"La radio agradece la limpieza": [
+"editor/esquema_limpieza.py"
+],
 "La radio de los vehículos, el reproductor con auriculares y la música de ambiente. Al cambiarlo suena una muestra. Cámbialo con las flechas izquierda y derecha.": [
 "juego/menus_juego.py"
+],
+"La radio se queja del agua sucia": [
+"editor/esquema_limpieza.py"
 ],
 "La radio, al bajarte del vehículo: {v}": [
 "juego/menus_juego.py"
@@ -32959,6 +33283,9 @@
 "La víctima te da las gracias y una recompensa.": [
 "data/datos/vida.json"
 ],
+"La zona de agua que estás limpiando pasa a estar más limpia: un chapoteo claro y tres notas que suben.": [
+"juego/catalogo_sonidos.py"
+],
 "La {n}": [
 "juego/ocio_juegos.py"
 ],
@@ -33040,6 +33367,9 @@
 ],
 "Lanzamiento": [
 "juego/catalogo_sonidos.py"
+],
+"Lanzas el anzuelo. Cuando oigas que pican, pulsa Espacio enseguida.": [
+"juego/menus_lugares.py"
 ],
 "Lanzas el anzuelo. Cuando oigas que pican, pulsa Espacio enseguida. No te muevas.": [
 "juego/extras.py"
@@ -34033,8 +34363,28 @@
 "Limosna a alguien de la calle": [
 "data/datos/vida.json"
 ],
+"Limpiar el agua de voluntario": [
+"juego/limpieza.py"
+],
+"Limpiar el agua, pagado: {e} euros el kilo y {prima} por la ronda completa": [
+"juego/limpieza.py"
+],
+"Limpieza de {zona}: hay {n} piezas de basura. Cada una suena desde donde está, más a menudo cuanto más cerca, y el GPS te lleva a la más cercana. La tecla O te dice cuántas quedan.": [
+"juego/limpieza.py",
+"data/datos/limpieza.json"
+],
+"Limpieza de {zona}: la basura flota mar adentro. Zarpa en un barco y, al llegar a {zona}, te digo dónde está cada pieza.": [
+"juego/limpieza.py",
+"data/datos/limpieza.json"
+],
+"Limpieza de {zona}: llevas {n} de {total} piezas, {kilos}. Quedan {q}.": [
+"juego/limpieza.py"
+],
 "Limpieza en La Marina": [
 "data/datos/misiones_extra.json"
+],
+"Limpieza pagada: no se puede en un servidor": [
+"juego/limpieza.py"
 ],
 "Limpio y rápido. Te voy a presentar a un amigo: le llaman El Profesor y vive en el sótano de la Universidad. Dile que vas de mi parte.": [
 "data/datos/misiones_extra.json"
@@ -34152,6 +34502,14 @@
 ],
 "Llamas a la policía, pero cuando llegan ya no está. Se ha llevado {cosa}.": [
 "juego/dependiente.py"
+],
+"Llamas a la policía, pero la patrulla llega tarde: ni rastro de ellos. Lo tirado se queda en el agua.": [
+"juego/limpieza.py",
+"data/datos/limpieza.json"
+],
+"Llamas a la policía. Interceptan a los que vertían, les ponen una buena multa y les obligan a sacar lo que han tirado. Te dan {euros} euros de recompensa.": [
+"juego/limpieza.py",
+"data/datos/limpieza.json"
 ],
 "Llamas a la policía. Una patrulla le alcanza a la vuelta de la esquina y te devuelven {cosa}.": [
 "juego/dependiente.py"
@@ -34875,6 +35233,9 @@
 "Lo de siempre: una vez al día, te preparas cualquier cosa y recuperas salud. No gasta nada de la despensa.": [
 "juego/menus_cocina.py"
 ],
+"Lo de valor que puede esconder": [
+"editor/esquema_limpieza.py"
+],
 "Lo de {oficio} da para vivir, que no es poco.": [
 "juego/respuestas_datos1.py"
 ],
@@ -35050,6 +35411,18 @@
 "juego/vuelo.py",
 "data/datos/vida.json"
 ],
+"Lo limpia que está al empezar, de 0 a 100": [
+"editor/esquema_limpieza.py"
+],
+"Lo limpia que está una zona al empezar, de 0 a 100": [
+"editor/esquema_limpieza.py"
+],
+"Lo limpia que tiene que estar su zona para que abra antes": [
+"editor/esquema_limpieza.py"
+],
+"Lo limpia que tiene que estar una zona para que la radio lo agradezca": [
+"editor/esquema_limpieza.py"
+],
 "Lo limpio. Pagas, el negocio deja de ser tapadera y lo que no podías justificar queda regularizado.": [
 "juego/honrado.py"
 ],
@@ -35119,6 +35492,9 @@
 "Lo más rápido que hay. No lleva fuego, así que no se quema.": [
 "juego/compra.py",
 "data/datos/vida.json"
+],
+"Lo más sucia que se queda una zona si nadie la limpia": [
+"editor/esquema_limpieza.py"
 ],
 "Lo mínimo que acepta el gestor, en euros": [
 "editor/esquema.py"
@@ -35434,6 +35810,9 @@
 "Lo que encuentres o robes por ahí va a la mochila, si te cabe.": [
 "juego/mochila.py"
 ],
+"Lo que ensucia la zona un vertido": [
+"editor/esquema_limpieza.py"
+],
 "Lo que espera una decisión tuya: una inspección con problemas, un periodista o una banda que pide dinero. Si se acaba el plazo, se resuelve solo.": [
 "juego/menus_honrado.py"
 ],
@@ -35518,6 +35897,9 @@
 "Lo que has pescado y aún no has vendido. Desde tierra solo pican peces pequeños; los grandes están mar adentro.": [
 "juego/menus_lugares.py"
 ],
+"Lo que has sacado con la caña y no es un pez. Se deja en un contenedor del puerto o de la lonja: la cooperativa paga un poco o, si no cobras, sube tu prestigio.": [
+"juego/menus_juego.py"
+],
 "Lo que has sacado de cada pecio del fondo del mar.": [
 "juego/menus_juego.py"
 ],
@@ -35569,6 +35951,9 @@
 "Lo que le pasa a un vehículo cuando no lo estás conduciendo sin más.": [
 "juego/catalogo_sonidos.py"
 ],
+"Lo que limpia como mucho una sola pieza": [
+"editor/esquema_limpieza.py"
+],
 "Lo que llevas encima no se lleva bien con esto. Otra más y acabas en el hospital.": [
 "juego/adultos.py",
 "data/datos/sustancias.json"
@@ -35605,6 +35990,9 @@
 ],
 "Lo que no corre prisa no pisa a lo último que dijo.": [
 "editor/esquema_policia.py"
+],
+"Lo que no es un pez y sacas con la caña, como una bota vieja o un neumático, va a tu bolsa de basura. Aquí se deja: la cooperativa paga un poco por kilo o, si no cobras, sube tu prestigio.": [
+"juego/limpieza.py"
 ],
 "Lo que no necesita frío: latas, pasta, arroz, legumbres, patatas, pan y fruta.": [
 "juego/menus_cocina.py"
@@ -35861,6 +36249,9 @@
 "Lo que se dice si no lo llevas": [
 "editor/esquema_honrado.py"
 ],
+"Lo que se ensucia cada día una zona": [
+"editor/esquema_limpieza.py"
+],
 "Lo que se explica al empezar una persecución en vehículo": [
 "editor/esquema.py"
 ],
@@ -35874,6 +36265,9 @@
 ],
 "Lo que se le pasa el rencor cada día": [
 "editor/esquema_locales.py"
+],
+"Lo que se limpia la zona por cada kilo de basura que sale": [
+"editor/esquema_limpieza.py"
 ],
 "Lo que se olvida cada día del dinero sin justificar, por ciento": [
 "editor/esquema_honrado.py"
@@ -35999,6 +36393,9 @@
 "Lo que suma cada miembro de tu banda al enviarla": [
 "editor/esquema.py"
 ],
+"Lo que suma cada punto de prestigio a esa probabilidad": [
+"editor/esquema_limpieza.py"
+],
 "Lo que suma cada tarea hecha": [
 "editor/esquema_locales.py"
 ],
@@ -36013,6 +36410,12 @@
 ],
 "Lo que suma parar a un ladrón": [
 "editor/esquema_locales.py"
+],
+"Lo que tardan en picar con el agua muy limpia, veces lo de serie": [
+"editor/esquema_limpieza.py"
+],
+"Lo que tardan en picar con el agua muy sucia, veces lo de serie": [
+"editor/esquema_limpieza.py"
 ],
 "Lo que te aprecia más la banda al entregar": [
 "editor/esquema_imperio.py"
@@ -36147,6 +36550,9 @@
 "Lo siento, voy just{o}.": [
 "juego/respuestas_datos1.py"
 ],
+"Lo sucia que tiene que estar para que la radio se queje": [
+"editor/esquema_limpieza.py"
+],
 "Lo sueltas a tu lado y te quedan libres sus huecos. Si lo quieres otra vez, ponte junto a él y pulsa Intro.": [
 "juego/mochila.py"
 ],
@@ -36235,6 +36641,7 @@
 "Localidad": [
 "editor/esquema.py",
 "editor/esquema.py",
+"editor/esquema_limpieza.py",
 "editor/esquema_tren.py",
 "editor/esquema_vehiculos.py",
 "editor/esquema_vehiculos.py",
@@ -36461,6 +36868,13 @@
 "Los barrios que son tuyos, sumando todas las ciudades. Cada uno te paga cada medianoche y te deja mantener a más gente en tu banda.": [
 "juego/menus_extra.py"
 ],
+"Los baños siguen cerrados: el agua de {zona} aún baja sucia. Abren en {dias} días, o antes si se limpia.": [
+"juego/limpieza.py",
+"data/datos/limpieza.json"
+],
+"Los baños, cerrados": [
+"editor/esquema_limpieza.py"
+],
 "Los bidones se compran en las gasolineras. Tienes que estar en tu vehículo o al lado.": [
 "juego/menus_extra.py"
 ],
@@ -36633,6 +37047,10 @@
 "Los del barrio son majos. Saludan y todo.": [
 "juego/respuestas_datos1.py"
 ],
+"Los del camión no se van por las buenas: vienen a por ti.": [
+"juego/limpieza.py",
+"data/datos/limpieza.json"
+],
 "Los del fondo han mandado a tres con garrafas de gasóleo al campo de girasoles y al molino. Si arde la cosecha, vendemos por nada.": [
 "data/datos/misiones_extra2.json"
 ],
@@ -36668,6 +37086,9 @@
 ],
 "Los días de calma, las veces siguientes": [
 "editor/esquema.py"
+],
+"Los echas": [
+"editor/esquema_limpieza.py"
 ],
 "Los enemigos caídos sueltan munición": [
 "juego/menus_juego.py"
@@ -36803,10 +37224,19 @@
 "juego/respuestas_datos1.py"
 ],
 "Los pescadores de Cala Brava denuncian que cada vez hay más botas viejas en el mar.": [
+"juego/extras2.py",
 "juego/extras2.py"
 ],
 "Los pescadores de aquí saben más del tiempo que la televisión.": [
 "juego/respuestas_datos1.py"
+],
+"Los pescadores de {lugar} agradecen a quien está limpiando {zona}.": [
+"juego/limpieza.py",
+"data/datos/limpieza.json"
+],
+"Los pescadores de {lugar} se quejan: en {zona} salen más botas viejas que peces.": [
+"juego/limpieza.py",
+"data/datos/limpieza.json"
 ],
 "Los pinchos rascan las ruedas, pero los neumáticos reforzados no revientan.": [
 "juego/persecucion.py",
@@ -37143,6 +37573,9 @@
 ],
 "Lugar de destino": [
 "editor/esquema.py"
+],
+"Lugar de la orilla": [
+"editor/esquema_limpieza.py"
 ],
 "Lugar de llegada": [
 "editor/esquema.py"
@@ -38523,6 +38956,9 @@
 "Metros a los que cuenta que estás en casa": [
 "editor/esquema.py"
 ],
+"Metros a los que cuenta que has llegado": [
+"editor/esquema_limpieza.py"
+],
 "Metros a los que cuenta que uno de los tuyos está contigo": [
 "editor/esquema_golpes.py"
 ],
@@ -38548,6 +38984,12 @@
 "Metros a los que sale": [
 "editor/esquema_policia.py"
 ],
+"Metros a los que sale, como poco, una pieza en el mar": [
+"editor/esquema_limpieza.py"
+],
+"Metros a los que sale, como poco, una pieza en la orilla": [
+"editor/esquema_limpieza.py"
+],
 "Metros a los que sale, si no hay agentes cerca": [
 "editor/esquema_policia.py"
 ],
@@ -38572,6 +39014,15 @@
 "Metros a los que se choca con el control": [
 "editor/esquema_policia.py"
 ],
+"Metros a los que se coge a pie, en la orilla": [
+"editor/esquema_limpieza.py"
+],
+"Metros a los que se coge nadando": [
+"editor/esquema_limpieza.py"
+],
+"Metros a los que se coge una pieza desde el barco": [
+"editor/esquema_limpieza.py"
+],
 "Metros a los que se escapa": [
 "editor/esquema_policia.py"
 ],
@@ -38587,8 +39038,14 @@
 "Metros a los que se oye un local desde la calle": [
 "editor/esquema_acustica.py"
 ],
+"Metros a los que se oye una pieza": [
+"editor/esquema_limpieza.py"
+],
 "Metros a los que se sigue a los demás al detalle": [
 "servidor/opciones.py"
+],
+"Metros a los que se sube buceando una pieza del fondo": [
+"editor/esquema_limpieza.py"
 ],
 "Metros a los que se ve un animal en la vía, en tren": [
 "editor/esquema_tren.py"
@@ -38620,6 +39077,9 @@
 ],
 "Metros a los que tienes que estar si la abres tú": [
 "editor/esquema_golpes.py"
+],
+"Metros a los que tira la basura un barco, como poco": [
+"editor/esquema_limpieza.py"
 ],
 "Metros a los que todavía se está en el andén, en tren": [
 "editor/esquema_tren.py"
@@ -38656,6 +39116,9 @@
 ],
 "Metros alrededor de un sospechoso en los que usar la fuerza no es delito": [
 "editor/esquema.py"
+],
+"Metros alrededor del centro": [
+"editor/esquema_limpieza.py"
 ],
 "Metros alrededor del sitio donde vale posarse": [
 "editor/esquema_vuelo.py"
@@ -38699,6 +39162,9 @@
 "Metros de vía tras la última estación, hasta la topera": [
 "editor/esquema_tren.py"
 ],
+"Metros del agua a los que tienes que estar en tierra": [
+"editor/esquema_limpieza.py"
+],
 "Metros desde el cruce": [
 "editor/esquema_vehiculos.py"
 ],
@@ -38729,6 +39195,9 @@
 ],
 "Metros por encima de los que no afecta": [
 "editor/esquema_vuelo.py"
+],
+"Metros por segundo a los que hay que ir, como mucho, para cogerla desde el barco": [
+"editor/esquema_limpieza.py"
 ],
 "Metros por segundo a los que una lancha cuenta como parada": [
 "editor/esquema_vehiculos.py"
@@ -39219,6 +39688,9 @@
 ],
 "Misión completada: %s. Ya cobraste por ayudar en ella.": [
 "servidor/nucleo.py"
+],
+"Misión de la zona": [
+"editor/esquema_limpieza.py"
 ],
 "Misión de {nombre}, {get}: {get2}": [
 "juego/enlinea.py"
@@ -39926,6 +40398,9 @@
 ],
 "Más tarde echas en falta {cosa} en el estante: te lo han robado.": [
 "juego/dependiente.py"
+],
+"Más uno por pieza. Con cero, no paga.": [
+"editor/esquema_limpieza.py"
 ],
 "Más uno, siempre. Una vez al día.": [
 "editor/esquema.py"
@@ -41027,6 +41502,9 @@
 "No haces nada. No pasa nada.": [
 "juego/honrado.py"
 ],
+"No haces nada: lo tirado se queda en el agua.": [
+"juego/limpieza.py"
+],
 "No hacía falta, pero gracias.": [
 "juego/charla.py"
 ],
@@ -41592,10 +42070,12 @@
 ],
 "No puedes trabajar durante una misión.": [
 "juego/ferrocarril.py",
+"juego/limpieza.py",
 "juego/trabajos.py",
 "juego/trabajos.py"
 ],
 "No puedes trabajar mientras te busca la policía.": [
+"juego/limpieza.py",
 "juego/trabajos.py"
 ],
 "No puedes vender %s a otro jugador: a este servidor no le consta que la pagaras aquí.": [
@@ -42560,6 +43040,9 @@
 "editor/esquema.py",
 "editor/esquema_honrado.py"
 ],
+"Nombre de la costa de una localidad sin zona propia": [
+"editor/esquema_limpieza.py"
+],
 "Nombre de la decisión": [
 "editor/esquema.py"
 ],
@@ -42574,6 +43057,12 @@
 ],
 "Nombre de los objetos de colección": [
 "editor/esquema.py"
+],
+"Nombre de su lago": [
+"editor/esquema_limpieza.py"
+],
+"Nombre de su río": [
+"editor/esquema_limpieza.py"
 ],
 "Nombre de tu banda": [
 "juego/sistemas.py"
@@ -42627,6 +43116,7 @@
 "Nombre, con su artículo": [
 "editor/esquema.py",
 "editor/esquema.py",
+"editor/esquema_limpieza.py",
 "editor/esquema_vehiculos.py",
 "editor/esquema_vehiculos.py"
 ],
@@ -43520,6 +44010,9 @@
 "Paga unos {n} euros, más los extras por puntualidad y por marcha suave.": [
 "juego/ferrocarril.py"
 ],
+"Paga y prestigio": [
+"editor/esquema_limpieza.py"
+],
 "Paga {dices} encantad[o|a] de la vida. Le has cobrado {falta} de menos: saldrá de tu caja.": [
 "data/datos/vida.json"
 ],
@@ -44084,6 +44577,9 @@
 "Para la plata": [
 "editor/esquema_vehiculos.py"
 ],
+"Para la radio: los pescadores de Cala Brava.": [
+"editor/esquema_limpieza.py"
+],
 "Para la verbena tiran la casa por la ventana.": [
 "juego/respuestas_datos1.py"
 ],
@@ -44181,6 +44677,9 @@
 ],
 "Para que se noten los cambios en los mods, sal del juego y vuelve a abrirlo.": [
 "juego/gestor_mods.py"
+],
+"Para que una moto hundida no deje la bahía limpia de golpe.": [
+"editor/esquema_limpieza.py"
 ],
 "Para quedar, abre la ficha de alguien de tu vida social en el móvil.": [
 "juego/encuentros.py"
@@ -45110,6 +45609,12 @@
 "Peces": [
 "editor/esquema.py"
 ],
+"Peces buenos con el agua muy limpia, veces lo de serie": [
+"editor/esquema_limpieza.py"
+],
+"Peces buenos con el agua muy sucia, veces lo de serie": [
+"editor/esquema_limpieza.py"
+],
 "Peces pescados: {get}. Servicios de trabajo: {get2}": [
 "juego/menus_juego.py"
 ],
@@ -45566,6 +46071,9 @@
 "Pescador de Cala Brava. Manos ásperas, voz suave y la costumbre de mirar el cielo antes de contestar.": [
 "data/datos/adultos.json"
 ],
+"Pescar aquí": [
+"juego/menus_lugares.py"
+],
 "Pescar desde el muelle": [
 "juego/menus_lugares.py"
 ],
@@ -45594,6 +46102,7 @@
 "data/mods/penas_altas.json"
 ],
 "Peñas Altas": [
+"data/datos/limpieza.json",
 "data/mods/penas_altas.json",
 "data/mods/penas_altas.json",
 "data/mods/penas_altas.json",
@@ -45686,6 +46195,24 @@
 ],
 "Piezas de serie creadas. Si borras este archivo, se vuelven a crear las que falten.": [
 "juego/musica.py"
+],
+"Piezas en el fondo": [
+"editor/esquema_limpieza.py"
+],
+"Piezas en el fondo en una ronda en el mar": [
+"editor/esquema_limpieza.py"
+],
+"Piezas en una ronda por la orilla de un río, un lago o un puerto": [
+"editor/esquema_limpieza.py"
+],
+"Piezas que caben en la bolsa de basura": [
+"editor/esquema_limpieza.py"
+],
+"Piezas que deja lo tirado, para recoger": [
+"editor/esquema_limpieza.py"
+],
+"Piezas que flotan en una ronda en el mar": [
+"editor/esquema_limpieza.py"
 ],
 "Pilar": [
 "juego/gente.py",
@@ -45917,6 +46444,9 @@
 ],
 "Planes para parejas: un paseo sin rumbo, el cine, una cena, una travesía en barco, una tarde de playa... Cada uno se cuenta con una escena distinta cada vez. Uno al día.": [
 "juego/menus_adultos.py"
+],
+"Plantan cara": [
+"editor/esquema_limpieza.py"
 ],
 "Plantarle cara": [
 "juego/capo.py"
@@ -46791,6 +47321,9 @@
 "Prenderle fuego al almacén": [
 "data/datos/misiones.json"
 ],
+"Preocupación en {lugar} por la basura que flota en {zona}.": [
+"data/datos/limpieza.json"
+],
 "Prepara el doctorado en San Lucero y cena de bocadillo casi todas las noches. Curiosa, irónica y con opiniones sobre todo.": [
 "data/datos/adultos.json"
 ],
@@ -46865,8 +47398,17 @@
 "Prestigio por ayudar a una persona mayor": [
 "editor/esquema_locales.py"
 ],
+"Prestigio por kilo si la dejas sin cobrar": [
+"editor/esquema_limpieza.py"
+],
+"Prestigio por la ronda completa, de voluntario": [
+"editor/esquema_limpieza.py"
+],
 "Prestigio por parar a un ladrón": [
 "editor/esquema_locales.py"
+],
+"Prestigio por pieza, de voluntario": [
+"editor/esquema_limpieza.py"
 ],
 "Prestigio que da al completarla": [
 "editor/esquema_honrado.py"
@@ -46880,12 +47422,18 @@
 "Prestigio que da conseguir un título": [
 "editor/esquema_honrado.py"
 ],
+"Prestigio que da encargarte tú": [
+"editor/esquema_limpieza.py"
+],
 "Prestigio que da o quita": [
 "editor/esquema_honrado.py",
 "editor/esquema_honrado.py"
 ],
 "Prestigio que da un periodo bien evaluado": [
 "editor/esquema_honrado.py"
+],
+"Prestigio que da una denuncia que sale bien": [
+"editor/esquema_limpieza.py"
 ],
 "Prestigio que pierdes si cae": [
 "editor/esquema_policia.py"
@@ -46929,6 +47477,10 @@
 ],
 "Prieto": [
 "data/datos/gente.json"
+],
+"Prima por la ronda completa": [
+"juego/limpieza.py",
+"editor/esquema_limpieza.py"
 ],
 "Prima por una evaluación buena, por ciento de la nómina": [
 "editor/esquema_honrado.py"
@@ -47019,6 +47571,9 @@
 "Prisión de Monteferro": [
 "data/datos/mapas/monteferro.json"
 ],
+"Probabilidad de algo de valor entre la chatarra del fondo, por ciento": [
+"editor/esquema_limpieza.py"
+],
 "Probabilidad de cada suceso del trayecto, por ciento": [
 "editor/esquema_tren.py"
 ],
@@ -47091,11 +47646,17 @@
 "Probabilidad de que la bocina lo espante, por ciento": [
 "editor/esquema_tren.py"
 ],
+"Probabilidad de que la denuncia salga bien, por ciento": [
+"editor/esquema_limpieza.py"
+],
 "Probabilidad de que la entrega sea una trampa, por ciento": [
 "editor/esquema_imperio.py"
 ],
 "Probabilidad de que la policía le alcance, por ciento": [
 "editor/esquema_locales.py"
+],
+"Probabilidad de que los del camión planten cara, por ciento": [
+"editor/esquema_limpieza.py"
 ],
 "Probabilidad de que los vecinos encubran una falta, por ciento": [
 "editor/esquema_honrado.py"
@@ -47464,6 +48025,7 @@
 "Puerto Bravo": [
 "juego/upnp.py",
 "data/datos/ciudad.json",
+"data/datos/limpieza.json",
 "data/mods/bahia_del_ocaso.json",
 "data/mods/costa_dorada.json",
 "data/mods/isla_de_los_vientos.json",
@@ -48385,6 +48947,9 @@
 "Qué abre": [
 "editor/esquema_honrado.py"
 ],
+"Qué agua": [
+"editor/esquema_limpieza.py"
+],
 "Qué agua es": [
 "editor/esquema.py"
 ],
@@ -49156,6 +49721,9 @@
 "Recoges el sedal.": [
 "juego/extras.py"
 ],
+"Recoges la basura que flota de oído: cada pieza suena desde donde está y el GPS te lleva a la más cercana. En el mar, desde un barco o nadando, y la del fondo, buceando con la X; en un río o un lago, a pie por la orilla. Se paga por peso, con un extra al acabar la ronda.": [
+"juego/limpieza.py"
+],
 "Recoges la caja de {nombre}: {n} euros, con el diez por ciento de más por venir en persona. Tienes {dinero}.": [
 "juego/extras3.py"
 ],
@@ -49169,12 +49737,22 @@
 "Recoges un objeto del suelo.": [
 "juego/catalogo_sonidos.py"
 ],
+"Recoges una pieza de basura del agua: el chapoteo y el agua que escurre.": [
+"juego/catalogo_sonidos.py"
+],
+"Recoges {nombre}, {kilos}.": [
+"juego/limpieza.py",
+"data/datos/limpieza.json"
+],
 "Recoges {n} {v} de {nombre}. Llevas {v2}.": [
 "juego/calle.py"
 ],
 "Recompensa": [
 "editor/esquema.py",
 "editor/esquema.py"
+],
+"Recompensa de la policía, como poco": [
+"editor/esquema_limpieza.py"
 ],
 "Recompensa por tumbar a un inocente": [
 "servidor/opciones.py"
@@ -50218,6 +50796,13 @@
 "Ronda Sur": [
 "data/datos/mapas/san_lucero.json"
 ],
+"Ronda completa": [
+"editor/esquema_limpieza.py"
+],
+"Ronda completa en {zona}: {kilos} de basura fuera del agua.": [
+"juego/limpieza.py",
+"data/datos/limpieza.json"
+],
 "Ronda de Levante": [
 "data/datos/ciudad.json"
 ],
@@ -50232,6 +50817,9 @@
 ],
 "Ronda {r}.": [
 "juego/ocio_juegos.py"
+],
+"Rondas de limpieza": [
+"editor/esquema_limpieza.py"
 ],
 "Ropa": [
 "editor/esquema.py"
@@ -50474,6 +51062,9 @@
 "Saca antes tus vehículos del garaje: el inquilino lo usa también.": [
 "juego/alquiler.py"
 ],
+"Saca cien kilos de basura del mar, de los ríos y de los lagos.": [
+"juego/extras2.py"
+],
 "Saca del servidor al jugador elegido. Puede volver a entrar.": [
 "panel_servidor/ventana.py"
 ],
@@ -50503,6 +51094,9 @@
 ],
 "Sacar a otro jugador de su vehículo": [
 "juego/mando.py"
+],
+"Sacar basura del agua": [
+"juego/catalogo_sonidos.py"
 ],
 "Sacar del garaje: {get}": [
 "juego/menus_juego.py"
@@ -50555,6 +51149,9 @@
 "Sacas de dinero del furgón": [
 "juego/combate.py"
 ],
+"Sacas del agua {nombre}, {kilos}.": [
+"data/datos/limpieza.json"
+],
 "Sacas del armario {nombre}.": [
 "juego/mochila.py"
 ],
@@ -50579,6 +51176,14 @@
 ],
 "Sacas tú: pulsa Intro.": [
 "juego/ocio_juegos.py"
+],
+"Sacas {nombre}, pero la bolsa de basura va llena. Vacíala en un contenedor del puerto o de la lonja.": [
+"juego/limpieza.py",
+"data/datos/limpieza.json"
+],
+"Sacas {nombre}. No es un pez, pero tampoco vuelve al agua: a la bolsa de basura. Llevas {n} de {max}. Déjala en un contenedor del puerto o de la lonja.": [
+"juego/limpieza.py",
+"data/datos/limpieza.json"
 ],
 "Sacas {nombre}. No vale nada.": [
 "juego/extras.py"
@@ -50727,6 +51332,9 @@
 ],
 "Sale mañana en portada. El problema es que la imprenta está en Las Naves, y Seisdedos ha puesto gente en la puerta del periódico.": [
 "data/mods/bahia_del_ocaso.json"
+],
+"Sale mejor cuanto más te aprecian los vecinos. Si los cogen, te dan una recompensa y los que vertían sacan lo que han tirado.": [
+"juego/limpieza.py"
 ],
 "Sale recta.": [
 "juego/ocio_juegos.py"
@@ -51132,6 +51740,7 @@
 "data/datos/personajes.json"
 ],
 "San Lucero": [
+"data/datos/limpieza.json",
 "data/datos/mapas/san_lucero.json"
 ],
 "San Lucero amanece distinta según a quién le preguntes.": [
@@ -51249,8 +51858,14 @@
 "Se acaba la búsqueda": [
 "editor/esquema_policia.py"
 ],
+"Se acaba la limpieza.": [
+"juego/limpieza.py"
+],
 "Se acaba la protección de llegada.": [
 "juego/enlinea.py"
+],
+"Se acaba la ronda. Lo que ya has recogido cuenta y está cobrado.": [
+"juego/limpieza.py"
 ],
 "Se acaba una relación.": [
 "juego/catalogo_sonidos.py"
@@ -51547,6 +52162,13 @@
 "Se han encontrado unas llaves: preguntar en el mostrador de guardia.": [
 "juego/sistemas.py"
 ],
+"Se han ido": [
+"editor/esquema_limpieza.py"
+],
+"Se han ido antes de que llegaras.": [
+"juego/limpieza.py",
+"data/datos/limpieza.json"
+],
 "Se indigna y se aleja amenazando con llamar a la policía.": [
 "juego/adultos.py"
 ],
@@ -51801,6 +52423,9 @@
 "Se sortean al daros el número.": [
 "editor/esquema_noches.py"
 ],
+"Se suben buceando. Con cero, ninguna.": [
+"editor/esquema_limpieza.py"
+],
 "Se suma a la defensa del barrio.": [
 "editor/esquema.py"
 ],
@@ -51991,6 +52616,9 @@
 "Seguir a alguien a pie sin que te descubra": [
 "editor/esquema.py"
 ],
+"Seguir a lo tuyo": [
+"juego/limpieza.py"
+],
 "Seguir a pie": [
 "editor/esquema.py",
 "editor/esquema.py",
@@ -52069,6 +52697,9 @@
 ],
 "Segundos de espera entre una pelea buscada y la siguiente": [
 "editor/esquema.py"
+],
+"Segundos de juego hasta que alguien tire basura, como poco": [
+"editor/esquema_limpieza.py"
 ],
 "Segundos de la caja según el tipo de local": [
 "editor/esquema_golpes.py"
@@ -52173,6 +52804,9 @@
 "Segundos entre tono y tono de la mira": [
 "editor/esquema_ocio.py"
 ],
+"Segundos entre un aviso de la pieza y el siguiente, muy cerca": [
+"editor/esquema_limpieza.py"
+],
 "Segundos entre un aviso de voz del detector y el siguiente": [
 "editor/esquema_vehiculos.py"
 ],
@@ -52235,6 +52869,9 @@
 ],
 "Segundos para llegar a un aviso": [
 "editor/esquema.py"
+],
+"Segundos para llegar si te encargas tú": [
+"editor/esquema_limpieza.py"
 ],
 "Segundos para resolverlo": [
 "editor/esquema.py"
@@ -53291,6 +53928,9 @@
 "Sin informantes: te enteras el mismo día, si acaso por un rumor, o cuando ya han llegado.": [
 "juego/reconquista.py"
 ],
+"Sin marcar ninguna, en todas.": [
+"editor/esquema_limpieza.py"
+],
 "Sin marcar ninguna, sale en el de todas.": [
 "editor/esquema_policia.py"
 ],
@@ -53383,6 +54023,9 @@
 ],
 "Sin valor, con cualquiera.": [
 "editor/esquema_noches.py"
+],
+"Sin valor, cualquiera de esa localidad.": [
+"editor/esquema_limpieza.py"
 ],
 "Sin valor, el aviso de suceso de siempre.": [
 "editor/esquema.py"
@@ -53477,6 +54120,9 @@
 ],
 "Sitio de más en la nevera con la cocina equipada": [
 "editor/esquema.py"
+],
+"Sitio de una zona de agua": [
+"editor/esquema_limpieza.py"
 ],
 "Sitio para {int} vehículos. Huele a gasolina.": [
 "juego/sistemas.py"
@@ -53720,6 +54366,9 @@
 "Solo en los tablones de estos sitios": [
 "editor/esquema.py"
 ],
+"Solo en un mar: la zona es un círculo. Sin valor, toda la localidad.": [
+"editor/esquema_limpieza.py"
+],
 "Solo entra el chico de los recados. No quiero acusarle sin saber. Sale del banco a las doce, de hacer el ingreso.": [
 "data/datos/misiones_extra3.json"
 ],
@@ -53737,6 +54386,9 @@
 ],
 "Solo informa: Intro lo vuelve a leer. Las teclas se cambian en Opciones, Teclado: cambiar las teclas.": [
 "juego/menus_juego.py"
+],
+"Solo la del fondo. Sin marcar ninguno, lo que sale buceando.": [
+"editor/esquema_limpieza.py"
 ],
 "Solo la pasa por encima un aparato cuyo techo sea cien metros mayor.": [
 "editor/esquema_vuelo.py"
@@ -54136,6 +54788,9 @@
 ],
 "Sube con el prestigio entre los vecinos, con una nómina, con negocios y con créditos devueltos. Baja con antecedentes, impagos y embargos.": [
 "juego/menus_honrado.py"
+],
+"Sube con el rango, como los demás trabajos.": [
+"editor/esquema_limpieza.py"
 ],
 "Sube con la fama en la calle y baja en el nivel exigente.": [
 "editor/esquema_honrado.py"
@@ -54841,6 +55496,9 @@
 "También decide cuántas veces le hace gracia.": [
 "editor/esquema.py"
 ],
+"También la colecta de los vecinos si echas a los del camión.": [
+"editor/esquema_limpieza.py"
+],
 "También lo que tarda el primero desde que llegas a ese nivel.": [
 "editor/esquema_policia.py"
 ],
@@ -55332,6 +55990,9 @@
 "Te duchas en los vestuarios": [
 "juego/menus_lugares.py"
 ],
+"Te encargas tú": [
+"editor/esquema_limpieza.py"
+],
 "Te encuentra en casa con otra persona": [
 "editor/esquema.py"
 ],
@@ -55552,6 +56213,10 @@
 ],
 "Te has ido antes de vaciar la caja.": [
 "servidor/nucleo.py"
+],
+"Te has ido de {zona}: se acaba la limpieza.": [
+"juego/limpieza.py",
+"juego/limpieza.py"
 ],
 "Te has movido: se acabó la rendición.": [
 "juego/calle.py"
@@ -56113,6 +56778,10 @@
 ],
 "Te ven en un vehículo": [
 "editor/esquema_policia.py"
+],
+"Te ven llegar y salen pitando. Lo que han tirado se queda en el agua: recógelo.": [
+"juego/limpieza.py",
+"data/datos/limpieza.json"
 ],
 "Te ven los guardacostas": [
 "editor/esquema_imperio.py"
@@ -59032,11 +59701,21 @@
 "Un barco no sigue carriles: se gobierna a mano. Flecha arriba acelera, flecha abajo frena y da marcha atrás, y las flechas izquierda y derecha giran el timón. La C te dice el rumbo.": [
 "data/datos/misiones.json"
 ],
+"Un barco o un camión tira basura cerca del agua donde estás: el motor y las bolsas que caen. Suena desde donde ocurre.": [
+"juego/catalogo_sonidos.py"
+],
 "Un barco o una aeronave sin valor de mercado, pero con precio de venta, se paga como chatarra a esta parte de su precio.": [
 "editor/esquema.py"
 ],
 "Un barco pequeño. Para salir yo sol{o}, sin nadie.": [
 "juego/respuestas_datos2.py"
+],
+"Un barco tira basura": [
+"editor/esquema_limpieza.py"
+],
+"Un barco tira por la borda bolsas de basura. {situar}.": [
+"juego/limpieza.py",
+"data/datos/limpieza.json"
 ],
 "Un barco zarpa. En el mar, también marca que anochece.": [
 "juego/catalogo_sonidos.py"
@@ -59061,6 +59740,9 @@
 ],
 "Un bazar donde hay absolutamente de todo.": [
 "data/datos/ciudad.json"
+],
+"Un baño en el balneario": [
+"editor/esquema_limpieza.py"
 ],
 "Un baño largo te sube más el ánimo y te quita algún golpe.": [
 "juego/sistemas.py",
@@ -59113,6 +59795,13 @@
 ],
 "Un camión de {empresa} sale de {lugar} cargado. Persíguelo y destrózalo antes de que llegue a su destino.": [
 "juego/imperio.py"
+],
+"Un camión tira basura": [
+"editor/esquema_limpieza.py"
+],
+"Un camión vacía su carga de basura en la orilla. {situar}.": [
+"juego/limpieza.py",
+"data/datos/limpieza.json"
 ],
 "Un camión volquete lento y durísimo. Con la tecla J haces portes entre localidades.": [
 "data/mods/penas_altas.json"
@@ -59471,6 +60160,9 @@
 ],
 "Un hotel tiene algo de escapada: nadie os conoce, nadie os espera, y la puerta tiene un cartel de no molestar.": [
 "data/datos/noches.json"
+],
+"Un hotel. Sus baños, cerrados después de la misión, abren antes si la zona se limpia; luego son gratis para quien la hizo.": [
+"editor/esquema_limpieza.py"
 ],
 "Un hueco escondido en la carrocería. Si un agente te cachea yendo en este vehículo o a su lado, puede que no encuentre la mercancía ni lo robado que llevas. Cada nivel, más difícil de encontrar.": [
 "data/datos/vida.json"
@@ -60427,6 +61119,9 @@
 "Una fundición cerrada hace veinte años. Cristales rotos, eco y palomas.": [
 "data/datos/ciudad.json"
 ],
+"Una furgoneta para junto al agua y tiran sacos de escombros. {situar}.": [
+"data/datos/limpieza.json"
+],
 "Una furgoneta, dos viajes y una planta que casi no sobrevive: la mudanza a {casa} está hecha.": [
 "juego/convivencia.py",
 "data/datos/vida.json"
@@ -60463,6 +61158,10 @@
 "Una hora de olla, cinco raciones y cuatro días de nevera.": [
 "juego/compra.py",
 "data/datos/vida.json"
+],
+"Una hora en las aguas termales. Sales como nuev[o|a] y de buen humor. Son las {hora}.": [
+"juego/limpieza.py",
+"data/datos/limpieza.json"
 ],
 "Una hora. No hay nada que agradezcan más.": [
 "data/datos/vida.json"
@@ -60741,6 +61440,9 @@
 "Una nómina, buen nombre en el barrio y ni un papel pendiente con la justicia. Con eso, aquí le prestamos.": [
 "data/datos/misiones_honrada.json"
 ],
+"Una o varias.": [
+"editor/esquema_limpieza.py"
+],
 "Una obra a lo lejos, en el puerto y en los polígonos.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -60834,6 +61536,12 @@
 "Una pieza de turbina": [
 "juego/vuelo.py",
 "data/datos/vida.json"
+],
+"Una pieza recogida": [
+"editor/esquema_limpieza.py"
+],
+"Una pieza subida del fondo": [
+"editor/esquema_limpieza.py"
 ],
 "Una pista de tenis sobre la arena y la caseta de salida de la travesía a nado y del triatlón.": [
 "data/datos/ciudad.json"
@@ -61338,6 +62046,7 @@
 "Una por línea; se dice una al azar. ": [
 "editor/esquema_golpes.py",
 "editor/esquema_honrado.py",
+"editor/esquema_limpieza.py",
 "editor/esquema_locales.py",
 "editor/esquema_ocio.py",
 "editor/esquema_tren.py",
@@ -61379,6 +62088,9 @@
 ],
 "Una reja y una lupa. Aquí se trata.": [
 "juego/sistemas.py"
+],
+"Una ronda en el mar, desde tierra": [
+"editor/esquema_limpieza.py"
 ],
 "Una ráfaga de aire frío te levanta el vello del brazo. {n} extiende la chaqueta sobre los dos y te cuenta que en su casa se discutía siempre por la manta delante del televisor. Había una solución familiar. Quien quisiera más manta tenía que arrimarse a la otra persona. Debajo de la chaqueta queda sitio de sobra para probar la teoría.": [
 "data/datos/relatos_privados.json"
@@ -61511,6 +62223,9 @@
 ],
 "Una vuelta, una foto y lo devolvemos. O no. Tráelo a la recta en cien segundos, que lo quiero ver llegar.": [
 "data/datos/misiones_extra2.json"
+],
+"Una zona puede estar en varias localidades: la bahía, en el mar y en el pueblo de la costa. Un sitio con posición manda sobre uno sin ella.": [
+"editor/esquema_limpieza.py"
 ],
 "Una última cosa, y esta no te la dice el banco. En cuanto abras, vendrá alguien a decirte que tu negocio necesita protección. Tú verás lo que contestas. Yo contesté que no durante treinta años, y aquí sigo.": [
 "data/datos/misiones_honrada.json"
@@ -61946,6 +62661,9 @@
 "Va en este vehículo": [
 "editor/esquema.py"
 ],
+"Va en mitad de una frase: la bahía de Cala Brava, el Lago Negro.": [
+"editor/esquema_limpieza.py"
+],
 "Va en {seccion}.": [
 "juego/dependiente.py"
 ],
@@ -62071,6 +62789,7 @@
 "data/datos/vida.json"
 ],
 "Valdeolmos": [
+"data/datos/limpieza.json",
 "data/mods/valdeolmos.json",
 "data/mods/valdeolmos.json",
 "data/mods/valdeolmos.json",
@@ -62121,6 +62840,9 @@
 ],
 "Valor": [
 "editor/esquema.py"
+],
+"Valor desde el que un pez cuenta como bueno": [
+"editor/esquema_limpieza.py"
 ],
 "Valor en el desguace": [
 "editor/esquema.py"
@@ -62210,6 +62932,10 @@
 "juego/destinos.py",
 "data/datos/vida.json"
 ],
+"Vas a por ellos. El GPS te lleva hasta allí.": [
+"juego/limpieza.py",
+"data/datos/limpieza.json"
+],
 "Vas adelantado en {estacion}: el jefe de estación te hará esperar a tu hora.": [
 "data/datos/ferrocarril.json"
 ],
@@ -62249,6 +62975,9 @@
 "juego/adultos.py",
 "data/datos/sustancias.json"
 ],
+"Vas demasiado deprisa": [
+"editor/esquema_limpieza.py"
+],
 "Vas demasiado deprisa: {velocidad}, con límite {limite}.": [
 "data/datos/ferrocarril.json"
 ],
@@ -62285,6 +63014,9 @@
 ],
 "Vas hacia el {cardinal}": [
 "juego/partida.py"
+],
+"Vas hasta allí con el GPS. Se van al verte llegar, o plantan cara si es un camión, y lo tirado se queda para que lo recojas.": [
+"juego/limpieza.py"
 ],
 "Vas hasta {destino}, {km}. ": [
 "juego/ferrocarril.py"
@@ -62957,6 +63689,7 @@
 "juego/componentes.py"
 ],
 "Vertedor ilegal": [
+"juego/limpieza.py",
 "data/datos/misiones_extra2.json",
 "data/datos/misiones_extra2.json"
 ],
@@ -63969,6 +64702,10 @@
 "editor/esquema_imperio.py",
 "editor/esquema_imperio.py",
 "editor/esquema_imperio.py",
+"editor/esquema_limpieza.py",
+"editor/esquema_limpieza.py",
+"editor/esquema_limpieza.py",
+"editor/esquema_limpieza.py",
 "editor/esquema_locales.py",
 "editor/esquema_locales.py",
 "editor/esquema_locales.py",
@@ -63983,6 +64720,9 @@
 ],
 "Y como mucho estos": [
 "editor/esquema.py"
+],
+"Y como mucho, en la orilla": [
+"editor/esquema_limpieza.py"
 ],
 "Y con cuidado, que si llega abollada el Sento no te paga.": [
 "data/mods/costa_dorada.json"
@@ -64055,6 +64795,7 @@
 "editor/esquema_tren.py"
 ],
 "Y en el límite": [
+"editor/esquema_limpieza.py",
 "editor/esquema_vehiculos.py"
 ],
 "Y en esta oficina de empleo, y en las academias, está la vida honrada: empleos fijos con horario y cursos para ascender. Todo está también en el móvil, con la M.": [
@@ -64151,6 +64892,9 @@
 ],
 "Y por parada": [
 "editor/esquema_tren.py"
+],
+"Y que la hayas limpiado tú.": [
+"editor/esquema_limpieza.py"
 ],
 "Y quiere pelea": [
 "editor/esquema.py"
@@ -64452,6 +65196,10 @@
 ],
 "Ya no tienes informantes.": [
 "juego/reconquista.py"
+],
+"Ya no vierten, pero {zona} ha quedado llena de bolsas y bidones: los baños tardarán unos días en abrir, menos si la limpias. En el balneario puedes ponerte a ello.": [
+"juego/limpieza.py",
+"data/datos/limpieza.json"
 ],
 "Ya nos veremos.": [
 "data/datos/gente.json"
@@ -65007,6 +65755,9 @@
 "Zarpar: estar en el mar a bordo de un barco": [
 "editor/esquema.py"
 ],
+"Zona de agua": [
+"editor/esquema_limpieza.py"
+],
 "Zona de búsqueda de tesoros": [
 "editor/esquema.py"
 ],
@@ -65025,6 +65776,12 @@
 ],
 "Zona verde": [
 "juego/mundo.py"
+],
+"Zonas de agua": [
+"editor/esquema_limpieza.py"
+],
+"Zonas de agua y pesca": [
+"editor/esquema_limpieza.py"
 ],
 "Zonas seguras": [
 "servidor/opciones.py"
@@ -65046,6 +65803,9 @@
 "data/datos/misiones.json"
 ],
 "[Campeón|Campeona]": [
+"juego/extras2.py"
+],
+"[Guardián|Guardiana] del agua": [
 "juego/extras2.py"
 ],
 "[Jefe|Jefa] de barrio": [
@@ -66565,12 +67325,18 @@
 "data/datos/gente.json",
 "data/datos/vida.json"
 ],
+"el Lago Negro": [
+"data/datos/limpieza.json"
+],
 "el Legionario": [
 "servidor/bots.py",
 "data/datos/gente.json"
 ],
 "el Manco": [
 "data/datos/gente.json"
+],
+"el Mar de Poniente": [
+"data/datos/limpieza.json"
 ],
 "el Martillo": [
 "data/datos/vida.json"
@@ -66915,6 +67681,10 @@
 "el laboratorio": [
 "juego/capo.py"
 ],
+"el lago de {mapa}": [
+"juego/limpieza.py",
+"data/datos/limpieza.json"
+],
 "el libro de caja": [
 "data/mods/bahia_del_ocaso.json"
 ],
@@ -67069,6 +67839,13 @@
 "el router no responde a la petición; puede que tenga UPnP desactivado": [
 "panel_servidor/ventana.py"
 ],
+"el río Olmedilla": [
+"data/datos/limpieza.json"
+],
+"el río de {mapa}": [
+"juego/limpieza.py",
+"data/datos/limpieza.json"
+],
 "el salón": [
 "juego/sistemas.py",
 "juego/sistemas.py"
@@ -67167,6 +67944,9 @@
 ],
 "el veinte": [
 "data/datos/ocio.json"
+],
+"el vertido": [
+"juego/limpieza.py"
 ],
 "el vestíbulo": [
 "juego/sistemas.py"
@@ -68130,6 +68910,9 @@
 "la Plaza Mayor, en vuelo rasante": [
 "data/datos/vida.json"
 ],
+"la Poza del Río Frío": [
+"data/datos/limpieza.json"
+],
 "la Rubia": [
 "servidor/bots.py",
 "data/datos/gente.json",
@@ -68181,6 +68964,12 @@
 ],
 "la azotea de la Torre Belmonte": [
 "data/datos/vida.json"
+],
+"la bahía de Cala Brava": [
+"data/datos/limpieza.json"
+],
+"la bahía de Puerto Bravo": [
+"data/datos/limpieza.json"
 ],
 "la banda": [
 "juego/honrado.py"
@@ -68271,6 +69060,13 @@
 ],
 "la cola": [
 "juego/sistemas.py"
+],
+"la costa de San Lucero": [
+"data/datos/limpieza.json"
+],
+"la costa de {mapa}": [
+"juego/limpieza.py",
+"data/datos/limpieza.json"
 ],
 "la crupier": [
 "data/mods/bahia_del_ocaso.json"
@@ -68635,6 +69431,9 @@
 "la última cifra: el reintegro": [
 "juego/loteria.py"
 ],
+"las aguas de Isla Tortuga": [
+"data/datos/limpieza.json"
+],
 "las armas se eligen con arma siguiente y arma anterior, o en la lista de armas": [
 "juego/mando.py"
 ],
@@ -68781,6 +69580,13 @@
 ],
 "libre, tú llevas el volante": [
 "juego/menus_juego.py"
+],
+"limpia": [
+"juego/limpieza.py"
+],
+"limpiador[|a] del agua": [
+"juego/limpieza.py",
+"juego/trabajos.py"
 ],
 "lista de armas": [
 "juego/mando.py"
@@ -69161,6 +69967,9 @@
 "juego/gente.py",
 "data/datos/gente.json"
 ],
+"muy limpia": [
+"juego/limpieza.py"
+],
 "muy peligroso: va armado y acompañado": [
 "juego/recompensas.py"
 ],
@@ -69169,6 +69978,9 @@
 ],
 "muy rápida": [
 "juego/combate.py"
+],
+"muy sucia": [
+"juego/limpieza.py"
 ],
 "más": [
 "juego/menus_enlinea.py",
@@ -70036,6 +70848,9 @@
 "recupera el último destino o desvío que quitaste con Mayúsculas G, sin tener que buscarlo otra vez. Si ahora vas a otro sitio, entra como desvío": [
 "juego/ayuda.py"
 ],
+"regular": [
+"juego/limpieza.py"
+],
 "rehaciéndose": [
 "juego/reconquista.py"
 ],
@@ -70479,6 +71294,9 @@
 ],
 "subir a un vehículo o bajarte. También a un tranvía parado en su parada o al tren parado en la estación, para llevártelo": [
 "juego/ayuda.py"
+],
+"sucia": [
+"juego/limpieza.py"
 ],
 "sueco": [
 "juego/i18n.py"
@@ -70976,6 +71794,9 @@
 "un bidón con el nombre de la barca": [
 "data/mods/isla_de_los_vientos.json"
 ],
+"un bidón de aceite": [
+"data/datos/limpieza.json"
+],
 "un bonito": [
 "data/datos/armas.json"
 ],
@@ -71009,6 +71830,9 @@
 ],
 "un cangrejo de río": [
 "data/datos/armas.json"
+],
+"un carro del súper": [
+"data/datos/limpieza.json"
 ],
 "un coche patrulla": [
 "juego/menus_vida.py"
@@ -71156,6 +71980,9 @@
 "un negocio de tu banda": [
 "juego/enlinea.py"
 ],
+"un neumático": [
+"data/datos/limpieza.json"
+],
 "un neumático viejo": [
 "data/datos/armas.json"
 ],
@@ -71215,12 +72042,18 @@
 "un punto más de tracción en el manipulador, o un punto menos de freno. Con las puertas abiertas no hay tracción": [
 "juego/ayuda.py"
 ],
+"un puñado de latas": [
+"data/datos/limpieza.json"
+],
 "un reloj de oro": [
 "juego/pantallas.py"
 ],
 "un reloj de pulsera": [
 "juego/mochila.py",
 "data/datos/vida.json"
+],
+"un saco de escombros": [
+"data/datos/limpieza.json"
 ],
 "un saco de sal gorda": [
 "data/mods/isla_de_los_vientos.json"
@@ -71238,6 +72071,9 @@
 "juego/contratos.py",
 "data/datos/vida.json"
 ],
+"un somier oxidado": [
+"data/datos/limpieza.json"
+],
 "un striptease, con su música y sin prisa": [
 "data/datos/noches.json"
 ],
@@ -71250,6 +72086,9 @@
 ],
 "un tramo de tubería marcada": [
 "data/mods/bahia_del_ocaso.json"
+],
+"un trozo de red de pesca": [
+"data/datos/limpieza.json"
 ],
 "un vehículo": [
 "juego/enlinea.py",
@@ -71287,6 +72126,13 @@
 "juego/contratos.py",
 "data/datos/vida.json"
 ],
+"una bolsa de basura reventada": [
+"data/datos/limpieza.json"
+],
+"una bolsa de plástico": [
+"data/datos/armas.json",
+"data/datos/limpieza.json"
+],
 "una bota vieja": [
 "data/datos/armas.json"
 ],
@@ -71294,6 +72140,9 @@
 "juego/mochila.py",
 "data/datos/vida.json",
 "data/datos/vida.json"
+],
+"una botella de plástico": [
+"data/datos/limpieza.json"
 ],
 "una brújula de latón": [
 "juego/mochila.py",
@@ -71325,6 +72174,9 @@
 ],
 "una caja de clavos de pizarrero": [
 "data/mods/penas_altas.json"
+],
+"una caja de corcho blanco": [
+"data/datos/limpieza.json"
 ],
 "una caja de herramientas": [
 "juego/mochila.py",
@@ -71419,6 +72271,9 @@
 "una morena": [
 "data/mods/isla_de_los_vientos.json"
 ],
+"una moto hundida": [
+"data/datos/limpieza.json"
+],
 "una mujer": [
 "juego/ia.py"
 ],
@@ -71456,6 +72311,9 @@
 ],
 "una ración de ": [
 "juego/menus_cocina.py"
+],
+"una red vieja enredada en las rocas": [
+"data/datos/limpieza.json"
 ],
 "una sardina": [
 "data/datos/armas.json"
@@ -71564,7 +72422,8 @@
 "juego/capo.py"
 ],
 "vacía": [
-"juego/compra.py"
+"juego/compra.py",
+"juego/menus_juego.py"
 ],
 "vacío": [
 "editor/formulario.py",
@@ -72534,6 +73393,9 @@
 "{estado}. {capitalize}. Habéis tenido {get} citas": [
 "juego/menus_adultos.py"
 ],
+"{euros} euros.": [
+"juego/limpieza.py"
+],
 "{e} euros": [
 "juego/convivencia.py"
 ],
@@ -72573,6 +73435,9 @@
 ],
 "{get} dice{canal}: {get2}": [
 "juego/enlinea.py"
+],
+"{get} euros el kilo, bolsa de {get2}": [
+"editor/esquema_limpieza.py"
 ],
 "{get} euros, se abre solo a {get2} metros": [
 "editor/esquema_vehiculos.py"
@@ -72659,6 +73524,9 @@
 "{get}: de {get2} a {get3} euros": [
 "editor/esquema.py"
 ],
+"{get}: empieza en {get2}": [
+"editor/esquema_limpieza.py"
+],
 "{get}: {get2}": [
 "editor/esquema_imperio.py",
 "editor/esquema_imperio.py"
@@ -72694,6 +73562,9 @@
 ],
 "{get}: {get2} euros, {len} escenas": [
 "editor/esquema.py"
+],
+"{get}: {get2} kilos": [
+"editor/esquema_limpieza.py"
 ],
 "{get}: {get2} kilómetros por hora, {get3} de autonomía": [
 "editor/esquema_vuelo.py"
@@ -73200,6 +74071,10 @@
 ],
 "{nombre} está aquí: acercarte a hablar": [
 "juego/sistemas.py"
+],
+"{nombre} está en el fondo: métete en el agua y bucea con la X para subirla.": [
+"juego/limpieza.py",
+"data/datos/limpieza.json"
 ],
 "{nombre} está en una localidad que no tienes en tu juego.": [
 "juego/online.py"
@@ -74423,6 +75298,10 @@
 "juego/convivencia.py",
 "data/datos/vida.json"
 ],
+"{n} de ellas están en el fondo: para subirlas, métete en el agua y bucea con la X.": [
+"juego/limpieza.py",
+"data/datos/limpieza.json"
+],
 "{n} de guardia": [
 "juego/atracos.py"
 ],
@@ -74511,6 +75390,9 @@
 "{n} golpea un ritmo en la mesa y espera a que adivines la canción.": [
 "data/datos/escenas_privadas.json"
 ],
+"{n} gramos": [
+"juego/limpieza.py"
+],
 "{n} ha cocinado en {casa}: {u} unidades de {sust}, guardadas en el armario.": [
 "juego/capo.py",
 "data/datos/vida.json"
@@ -74552,6 +75434,9 @@
 ],
 "{n} kilobytes": [
 "juego/menus_componentes.py"
+],
+"{n} kilos": [
+"juego/limpieza.py"
 ],
 "{n} kilómetros por hora menos de punta": [
 "juego/ficha_vehiculo.py"
@@ -75951,6 +76836,12 @@
 ],
 "{yo}... me llamo {yo}.": [
 "juego/respuestas_datos1.py"
+],
+"{zona}: el agua está {estado}": [
+"juego/limpieza.py"
+],
+"{zona}: {estado}. Has sacado {kilos}": [
+"juego/menus_juego.py"
 ],
 "¡%s os declara la guerra por %s! Empieza dentro de %d minutos y dura %d. Gana quien más gente tenga dentro del barrio y más rivales tumbe.": [
 "servidor/nucleo.py"
@@ -77691,6 +78582,9 @@
 ],
 "Ánimo que da de más un plato de categoría": [
 "editor/esquema.py"
+],
+"Ánimo que da el baño": [
+"editor/esquema_limpieza.py"
 ],
 "Ánimo que da estrenarlo": [
 "editor/esquema.py",

@@ -1441,6 +1441,7 @@ class Misiones:
             self.decisiones["_final"] = {"opcion": 0, "texto": self.txt(m.get("final_titulo") or m["titulo"]), "mision": m["id"]}
             self.app.son("logro" if "logro" in self.mez.sonidos else "mision_ok")
             self.decir(tr("Final de la historia. ") + self.txt(m["final"]))
+        self.limpieza_mision(m)                                  # Aguas turbias: la poza que queda por limpiar (limpieza.py)
         nuevas = [x for x in self.misiones_disponibles() if x["id"] not in antes]
         if len(nuevas) > 3:
             self.decir(tr('Hay {len} misiones nuevas disponibles, algunas en otras localidades. Míralas en el móvil con M.').format(len=(len(nuevas))))

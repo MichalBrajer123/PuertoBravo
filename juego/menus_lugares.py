@@ -359,8 +359,9 @@ def embarcadero(p, l):
         lista.append(Opcion(tr('Alquilar una lancha: {precio} euros').format(precio=(p.precio('alquiler_lancha', 60))), alquilar, ayuda=tr("La lancha de alquiler se devuelve sola al atracar en cualquier muelle.")))
         lista.append(Opcion(tr("Robar una embarcación amarrada"), robar, ayuda=tr("Gratis, pero puede que te vean.")))
         lista.append(Opcion(tr("Pescar desde el muelle"), pescar, ayuda=tr("Desde tierra solo pican peces pequeños. Los grandes están mar adentro.")))
-        from . import escuelas
+        from . import escuelas, limpieza
         lista += escuelas.opciones_embarcadero(p, l)             # la escuela de navegación (issue 58)
+        lista += limpieza.opciones_lugar(p, l, lambda: m.refrescar(False))      # el contenedor y la limpieza del agua (issue 67)
         otros = [b for b in j.barcos if b.get("en") != l.id]
         for b in otros:
             e = p.lug(b.get("en"))
@@ -394,16 +395,27 @@ def muelle(p, l):
         p.son("lugar_embarcadero", cat="interfaz")
         p.cambiar_mapa(dest.mapa, dest.x, dest.y, None, tr('Atracas y saltas a tierra en {nombre}, {nombre2}.{extra}').format(nombre=(dest.nombre), nombre2=(p.mapas[dest.mapa].nombre), extra=(extra)))
         p.practica_evento("atracar")                             # el tutorial de navegar comprueba que has atracado de verdad
-    m = _menu(p, l, [Opcion(tr('Atracar y desembarcar en {nombre}').format(nombre=(p.mapas[dest.mapa].nombre)), atracar, ayuda=l.desc)])
+    from . import limpieza
+    m = _menu(p, l, lambda: [Opcion(tr('Atracar y desembarcar en {nombre}').format(nombre=(p.mapas[dest.mapa].nombre)), atracar, ayuda=l.desc)]
+              + limpieza.opciones_lugar(p, l, lambda: m.refrescar(False)))      # el contenedor del puerto y la limpieza de la bahía (issue 67)
 
 
 def punto_pesca(p, l):
     if p.j.veh and p.mundo.tipo != "mar":
         p.app.decir(tr('{nombre}. Bájate del vehículo para pescar.').format(nombre=(l.nombre)), True)
         return
-    p.app.decir(f"{l.nombre}. {l.desc}", True)
-    if not p.pesca:
+    if not p.cfg["limpieza_agua"] or p.pesca:
+        p.app.decir(f"{l.nombre}. {l.desc}", True)
+        if not p.pesca:
+            p.empezar_pesca(desde_muelle=p.mundo.tipo != "mar", agua=agua_de(l, p.mundo))
+        return
+
+    def pescar():
+        p.app.cerrar(m)
         p.empezar_pesca(desde_muelle=p.mundo.tipo != "mar", agua=agua_de(l, p.mundo))
+    from . import limpieza                                       # con el agua limpia, aquí también se limpia la orilla (issue 67)
+    m = _menu(p, l, lambda: [Opcion(tr("Pescar aquí"), pescar, ayuda=(l.desc + " " if l.desc else "") + tr("Lanzas el anzuelo. Cuando oigas que pican, pulsa Espacio enseguida."))]
+              + limpieza.opciones_trabajo(p, l))
 
 
 def nautica(p, l):
@@ -612,10 +624,12 @@ def pescaderia(p, l):
         j.pescado = []
         p.dar_dinero(total)
         app.decir(tr('Vendes {n} capturas por {total} euros.').format(n=(n), total=(total)), True)
-    _menu(p, l, [Opcion(lambda: tr('Vender tu pesca: {len} capturas por {sum} euros').format(len=(len(j.pescado)), sum=(sum(x['valor'] for x in j.pescado))), vender,
-                        ayuda=tr("Vendes todo lo que has pescado de una vez y cobras al momento. Se pesca en barco, pulsando P, o desde un muelle.")),
-                 Opcion(lambda: tr("Tus capturas: ") + (", ".join(x["nombre"] for x in j.pescado) or "ninguna"),
-                        ayuda=tr("Lo que has pescado y aún no has vendido. Desde tierra solo pican peces pequeños; los grandes están mar adentro."))])
+    from . import limpieza
+    m = _menu(p, l, lambda: [Opcion(lambda: tr('Vender tu pesca: {len} capturas por {sum} euros').format(len=(len(j.pescado)), sum=(sum(x['valor'] for x in j.pescado))), vender,
+                                    ayuda=tr("Vendes todo lo que has pescado de una vez y cobras al momento. Se pesca en barco, pulsando P, o desde un muelle.")),
+                             Opcion(lambda: tr("Tus capturas: ") + (", ".join(x["nombre"] for x in j.pescado) or "ninguna"),
+                                    ayuda=tr("Lo que has pescado y aún no has vendido. Desde tierra solo pican peces pequeños; los grandes están mar adentro."))]
+              + limpieza.opciones_lugar(p, l, lambda: m.refrescar(False)))      # el contenedor de la lonja y la limpieza del agua (issue 67)
 
 
 # ========================================================================= ocio
@@ -696,8 +710,15 @@ def hotel(p, l):
             p.ha_bebido(100)
             p.son("pasan_horas", cat="interfaz")
             p.app.decir(tr('Duermes ocho horas en una cama estupenda. Salud al máximo. Son las {hora_txt} del día {dia}.').format(hora_txt=(p.hora_txt()), dia=(p.dia)), True)
-    _menu(p, l, [Opcion(tr('Pasar la noche: {int} euros').format(int=(int(l.get('precio_noche', p.precio('hotel_noche', 70))))), dormir,
-                        ayuda=tr("Duermes ocho horas y sales con la salud al máximo, duchado y sin sed. Con la policía detrás no te admiten."))])
+    from . import limpieza
+    noche = [Opcion(tr('Pasar la noche: {int} euros').format(int=(int(l.get('precio_noche', p.precio('hotel_noche', 70))))), dormir,
+                    ayuda=tr("Duermes ocho horas y sales con la salud al máximo, duchado y sin sed. Con la policía detrás no te admiten."))]
+    if p.limpieza_cerrado(l):                                    # un balneario con el agua aún sucia, después de su misión (issue 67)
+        zona = p.limpieza_zona_lugar(l)
+        _menu(p, l, lambda: [Opcion(lambda: p.limpieza_balneario_txt(l), ayuda=tr("Después de echar a los que vertían, el agua tarda unos días en bajar limpia. Si la limpias tú, abren antes."))]
+              + noche + limpieza.opciones_trabajo(p, l, zona))
+        return
+    _menu(p, l, noche + limpieza.opciones_balneario(p, l))     # los baños del balneario, ya abiertos
 
 
 def taberna(p, l):

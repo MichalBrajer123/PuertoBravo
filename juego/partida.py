@@ -55,6 +55,7 @@ from .tuneo import Tuneo
 from .acrobacias import Acrobacias
 from .escuelas import Escuelas
 from .pecios import Pecios
+from .limpieza import Limpieza
 
 UMBRAL_ESTRELLAS = [1, 4, 8, 13, 20]
 
@@ -99,7 +100,7 @@ def migrar(d):
 
 class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3, Adultos, Vida, Online, EnLinea, Charla, Intimidad, Necesidades, Azar, Combustible, Realismo, MisVehiculos, Calle, Guerra,
               Domicilio, Atracos, Golpes, Vuelo, Pactos, Contratos, Reacciones, Convivencia, Agente, Compra, Reconquista, Escolta, Destinos, Honrado,
-              Alquiler, Mochila, Bolsa, Capo, Imperio, Persecucion, Recompensas, Tuneo, Acrobacias, Escuelas, Pecios):
+              Alquiler, Mochila, Bolsa, Capo, Imperio, Persecucion, Recompensas, Tuneo, Acrobacias, Escuelas, Pecios, Limpieza):
     pausa_mundo = False
 
     def __init__(self, app, guardado=None, personaje=None):
@@ -218,6 +219,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.acrobacias_iniciar()        # saltos con rampa y paracaídas (acrobacias.py)
         self.escuelas_iniciar()          # retos de las escuelas de vuelo y de navegación (escuelas.py)
         self.pecios_iniciar()            # buceo con propulsor y pecios (pecios.py)
+        self.limpieza_iniciar()          # el agua limpia: la basura, la limpieza y quien tira basura (limpieza.py)
         if guardado:
             self.cargar_dict(guardado)
         else:
@@ -753,7 +755,10 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
 
     def cambiar_mapa(self, mapa_id, x, y, rumbo=None, texto=None):
         j = self.j
-        if self.trabajo and self.trabajo["tipo"] != "camion":
+        if self.trabajo and self.trabajo["tipo"] == "limpieza":      # la limpieza del agua: zarpar hacia la zona no la acaba (limpieza.py)
+            if self.trabajo.get("fase") != "zarpar":
+                self.terminar_trabajo(self.limpieza_resumen(self.trabajo, tr("Al salir de la localidad se acaba el trabajo.")))
+        elif self.trabajo and self.trabajo["tipo"] != "camion":
             self.terminar_trabajo(tr("Al salir de la localidad se acaba el trabajo."))
         v = j.veh
         u = self.tu_vehiculo() if not v and not getattr(self, "en_servidor", False) else None
@@ -2135,6 +2140,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.actualizar_mision(dt)
         self.actualizar_trabajo(dt)
         self.actualizar_extras(dt)
+        self.actualizar_limpieza(dt)                             # quien tira basura cerca del agua (limpieza.py)
         self.actualizar_adultos(dt)
         self.actualizar_calle(dt)
         self.actualizar_reconquista(dt)
@@ -2237,6 +2243,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.ingresos_territorios()
         from . import locales
         locales.dia(self)                                        # los locales que has tomado: lo que dan y lo que trama su dueño de antes (issue 55)
+        self.dia_limpieza()                                      # el agua que nadie limpia se ensucia un poco (limpieza.py)
         from . import sistemas
         sistemas.paga(self)
         sistemas.sucesos_territorio(self)
