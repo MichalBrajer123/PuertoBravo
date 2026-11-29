@@ -3670,6 +3670,7 @@
  "sustancias": [
   {
    "id": "oc_aguardiente",
+   "arquetipo": "depresor",
    "nombre": "Aguardiente de palma",
    "unidad": "botella",
    "legal": true,

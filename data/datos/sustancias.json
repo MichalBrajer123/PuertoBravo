@@ -1,0 +1,96 @@
+{
+  "nota": "Contenido para mayores de 18 años (issue 51): los arquetipos de las sustancias de adultos.json y cómo se pasa cada efecto. Solo se usa con la opción activada. Todo es inventado para el juego: no son dosis, ni efectos reales, ni consejos. Cada sustancia dice su arquetipo; un mod puede añadir arquetipos o cambiarlos por id.",
+  "arquetipos_sustancias": [
+    {
+      "id": "depresor",
+      "nombre": "Depresor",
+      "desc": "Afloja el cuerpo y la cabeza. Al principio suelta la lengua y quita la vergüenza; luego pesa: caminas más torcido, reaccionas tarde y apuntas peor.",
+      "riesgos": "Cuanto más tomas, más te duerme. Junto con otro depresor o con un opioide, el riesgo se suma y puedes acabar en el hospital antes de lo que esperas.",
+      "deterioro": 20,
+      "mezcla": ["sedacion"],
+      "frase_pico": "Te notas suelt[o|a], más hablador[|a] de lo normal. El suelo no está tan quieto como antes.",
+      "frase_bajada": "Se te va pasando, pero sigues pesad[o|a] y con sueño."
+    },
+    {
+      "id": "estimulante",
+      "nombre": "Estimulante",
+      "desc": "Acelera. Te sientes despiert[o|a] y capaz de todo, corres más y te cuesta estarte quiet[o|a]. Sentirte despiert[o|a] no quiere decir que pienses mejor.",
+      "riesgos": "El corazón va a toda prisa. Detrás llega un bajón con cansancio y mal humor, y engancha. Mezclado con otro que acelera, el corazón puede no aguantar.",
+      "deterioro": 10,
+      "mezcla": ["corazon"],
+      "frase_pico": "Va todo deprisa: el pulso, las ideas, las ganas de moverte. Te cuesta acabar una frase sin empezar otra.",
+      "frase_bajada": "El empuje se apaga y deja el cuerpo cansado y la cabeza irritable."
+    },
+    {
+      "id": "cannabinoide",
+      "nombre": "Cannabinoide",
+      "desc": "Relaja y cambia cómo notas el tiempo y los sonidos. Te ríes con facilidad, te entra hambre y los reflejos van más lentos.",
+      "riesgos": "A algunas personas les da ansiedad o les hace desconfiar. Embota los reflejos y la memoria de lo que acaba de pasar.",
+      "deterioro": 18,
+      "mezcla": [],
+      "frase_pico": "Los sonidos se alargan y una idea tarda en llegar a la siguiente. Te entra la risa por nada.",
+      "frase_bajada": "Se va despejando. Te queda hambre y un poco de sueño."
+    },
+    {
+      "id": "psicodelico",
+      "nombre": "Psicodélico",
+      "desc": "Cambia cómo percibes lo que te rodea y lo que sientes. Los sonidos se deforman, el tiempo se estira y las emociones se vuelven muy intensas, buenas o malas.",
+      "riesgos": "Puede ser un mal viaje: miedo, confusión y no saber dónde estás. Dura mucho. Lo que oyes deja de ser fiable, pero el juego nunca te miente en lo que dice la voz.",
+      "deterioro": 35,
+      "mezcla": ["confusion"],
+      "frase_pico": "El mundo suena distinto: los ruidos tienen color y las voces llegan de lejos. Cuesta saber cuánto rato ha pasado.",
+      "frase_bajada": "Las cosas vuelven poco a poco a su sitio. Te sientes cansad[o|a] y muy pensativ[o|a]."
+    },
+    {
+      "id": "disociativo",
+      "nombre": "Disociativo",
+      "desc": "Te separa del cuerpo y de lo que pasa alrededor. Las distancias engañan, el sonido se vuelve hueco y moverte con precisión cuesta mucho. Duele menos.",
+      "riesgos": "Te deja muy torpe y confundid[o|a], sin saber bien dónde estás. Mezclado con algo que también confunde, o con un depresor, puedes perder el conocimiento.",
+      "deterioro": 40,
+      "mezcla": ["confusion", "sedacion"],
+      "frase_pico": "Tu cuerpo parece de otra persona. El sonido llega como desde dentro de un pozo y cuesta calcular dónde está nada.",
+      "frase_bajada": "Vuelves despacio a tu cuerpo. Sigues torpe y te cuesta recordar lo que acaba de pasar."
+    },
+    {
+      "id": "opioide",
+      "nombre": "Opioide",
+      "desc": "Calma el dolor y envuelve en una calma pesada. Casi no notas los golpes, pero te mueves lento y te entra sueño.",
+      "riesgos": "Es lo que más engancha y lo que más fácil acaba mal: el cuerpo se va durmiendo. Con un depresor o con otro opioide, el peligro es muy alto.",
+      "deterioro": 38,
+      "mezcla": ["sedacion"],
+      "frase_pico": "Una calma tibia lo tapa todo. Los golpes no importan y los párpados pesan.",
+      "frase_bajada": "La calma se retira y deja frío, cansancio y ganas de más."
+    },
+    {
+      "id": "empatogeno",
+      "nombre": "Empatógeno",
+      "desc": "Abre las emociones: te sientes cerca de la gente, con ganas de hablar y de bailar, y con energía durante un buen rato.",
+      "riesgos": "Calienta el cuerpo y cansa mucho más de lo que parece. Detrás llega un bajón que hunde el ánimo. Con algo que acelera, el corazón sufre.",
+      "deterioro": 15,
+      "mezcla": ["corazon"],
+      "frase_pico": "Todo el mundo te cae bien y la música se mete en el cuerpo. Tienes ganas de contarle a alguien lo que sientes.",
+      "frase_bajada": "La calidez se va enfriando y deja un cansancio raro, como si te hubieran vaciado."
+    }
+  ],
+  "ajustes_sustancias": [
+    {
+      "id": "general",
+      "leve": 15,
+      "moderado": 35,
+      "severo": 55,
+      "subida_pct": 15,
+      "bajada_pct": 35,
+      "subida_fuerza": 50,
+      "bajada_fuerza": 40,
+      "mezcla_aviso": 3,
+      "mezcla_riesgo": 4,
+      "frases_nivel_0": ["Se te ha despejado la cabeza.", "Vuelves a estar despejad[o|a]."],
+      "frases_nivel_1": ["Lo empiezas a notar: estás un poco tocad[o|a].", "Notas el efecto, todavía flojo."],
+      "frases_nivel_2": ["Vas bastante afectad[o|a]: te cuesta concentrarte y moverte bien.", "Se te nota: hablas y te mueves peor que hace un rato."],
+      "frases_nivel_3": ["Vas muy mal. Apenas controlas lo que haces: hoy no es momento de nada más que de estar a salvo.", "Te has pasado mucho. Te cuesta tenerte en pie y pensar con claridad."],
+      "frases_mezcla": ["Lo que llevas encima no se lleva bien con esto. Otra más y acabas en el hospital.", "Esta mezcla te está pasando factura. Una más y te caes redond[o|a]."],
+      "frases_sin_consentimiento": ["Vas demasiado afectad[o|a] para algo así. {n} no quiere seguir, y es lo justo.", "{n} te mira y niega con la cabeza: así no. Mejor otro día, con la cabeza despejada."],
+      "frases_sin_consentimiento_solo": ["Vas demasiado afectad[o|a] para algo así. Ahora no.", "Así no. Espera a tener la cabeza despejada."]
+    }
+  ]
+}

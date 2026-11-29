@@ -96,7 +96,9 @@ SECCIONES_OCIO = ("ocio", "juegos_ocio", "rivales_ocio", "zonas_dardos", "palos_
 ARCHIVOS_PRIVADOS = (("escenas_privadas.json", ("escenas_privadas", "acuerdos_privados", "momentos_privados")),
                      ("relatos_privados.json", ("relatos_privados",)),
                      # las noches con alguien (issue 53, noches.py): tipos de noche, tienda íntima, fantasías, ambientes y ajustes
-                     ("noches.json", ("tipos_noche", "articulos_intimos", "fantasias", "ambientes_noche", "ajustes_noches")))
+                     ("noches.json", ("tipos_noche", "articulos_intimos", "fantasias", "ambientes_noche", "ajustes_noches")),
+                     # los arquetipos de las sustancias y cómo se pasa cada efecto (issue 51, adultos.py)
+                     ("sustancias.json", ("arquetipos_sustancias", "ajustes_sustancias")))
 SECCIONES_PRIVADAS = tuple(clave for _, claves in ARCHIVOS_PRIVADOS for clave in claves)
 # Conducir el tren y el tranvía (ferrocarril.json): números y frases, los modelos, las líneas con sus paradas y horarios, y los sucesos
 SECCIONES_FERROCARRIL = ("ferrocarril", "trenes", "lineas_tren", "sucesos_tren")

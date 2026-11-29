@@ -1045,6 +1045,9 @@
 " Vas por el punto {v} de {len}. {_carrera_puesto_txt}": [
 "juego/misiones.py"
 ],
+" Vas {deterioro_txt}.": [
+"juego/partida.py"
+],
 " Vas {v}.": [
 "juego/vestuario.py"
 ],
@@ -1878,9 +1881,6 @@
 ],
 ", añadidos a los del juego": [
 "editor/esquema.py"
-],
-", bajón": [
-"juego/menus_adultos.py"
 ],
 ", barra, releases.": [
 "juego/menus_actualizar.py"
@@ -2760,6 +2760,9 @@
 "A %s ya le has atracado hace un momento. No lleva más encima.": [
 "servidor/nucleo.py"
 ],
+"A algunas personas les da ansiedad o les hace desconfiar. Embota los reflejos y la memoria de lo que acaba de pasar.": [
+"data/datos/sustancias.json"
+],
 "A aterrizar": [
 "editor/esquema_vehiculos.py"
 ],
@@ -3259,6 +3262,9 @@
 "Abre la página de donaciones de PayPal en el navegador.": [
 "editor/ventana.py"
 ],
+"Abre las emociones: te sientes cerca de la gente, con ganas de hablar y de bailar, y con energía durante un buen rato.": [
+"data/datos/sustancias.json"
+],
 "Abre las puertas con {p}.": [
 "juego/ferrocarril.py"
 ],
@@ -3477,6 +3483,9 @@
 ],
 "Acelera como un rayo, pero no te protege de nada.": [
 "data/datos/vehiculos.json"
+],
+"Acelera. Te sientes despiert[o|a] y capaz de todo, corres más y te cuesta estarte quiet[o|a]. Sentirte despiert[o|a] no quiere decir que pienses mejor.": [
+"data/datos/sustancias.json"
 ],
 "Aceleración": [
 "editor/esquema.py"
@@ -3836,6 +3845,9 @@
 ],
 "Afinidad, como mucho, con la que empezáis": [
 "editor/esquema.py"
+],
+"Afloja el cuerpo y la cabeza. Al principio suelta la lengua y quita la vergüenza; luego pesa: caminas más torcido, reaccionas tarde y apuntas peor.": [
+"data/datos/sustancias.json"
 ],
 "Aflojas un poco para recuperar.": [
 "juego/ocio_juegos.py"
@@ -5799,6 +5811,18 @@
 "Arpones, remos, bengalas y lo que haga falta en la mar.": [
 "data/mods/costa_dorada.json"
 ],
+"Arquetipo": [
+"editor/esquema_sustancias.py"
+],
+"Arquetipo de sustancia, contenido para adultos": [
+"editor/esquema_sustancias.py"
+],
+"Arquetipo: {nombre}. {desc} Riesgos: {riesgos}": [
+"juego/adultos.py"
+],
+"Arquetipos de sustancias, contenido para adultos": [
+"editor/esquema_sustancias.py"
+],
 "Arranca antes: el nitro empuja cuando ya vas rodando.": [
 "juego/tuneo.py"
 ],
@@ -6032,12 +6056,18 @@
 "Así me siento yo todos los días.": [
 "juego/respuestas_datos2.py"
 ],
+"Así no hay nada íntimo con nadie: ni ligar, ni noches, ni compañía de pago, ni gestos de cariño.": [
+"editor/esquema_sustancias.py"
+],
 "Así no lo quiere nadie: está al {estado} por ciento. Tráelo al menos al {minimo}.": [
 "juego/imperio.py"
 ],
 "Así no se puede estar: tienes el cuerpo pidiendo a gritos lo que le falta.": [
 "juego/necesidades.py",
 "data/datos/vida.json"
+],
+"Así no. Espera a tener la cabeza despejada.": [
+"data/datos/sustancias.json"
 ],
 "Así que tú eres Dani. La Rusa habla bien de ti, y La Rusa no habla bien ni de su madre.": [
 "data/datos/misiones_adultos.json"
@@ -6541,6 +6571,9 @@
 ],
 "Aviso de una cuota": [
 "editor/esquema_honrado.py"
+],
+"Aviso de una mezcla peligrosa": [
+"editor/esquema_sustancias.py"
 ],
 "Aviso de última hora: están atracando a alguien cerca de aquí.": [
 "juego/sistemas.py"
@@ -8085,6 +8118,9 @@
 "C&errar": [
 "editor/accesibilidad/dialogos.py"
 ],
+"Caballo": [
+"data/datos/adultos.json"
+],
 "Caballo de carreras": [
 "editor/esquema_ocio.py"
 ],
@@ -8691,6 +8727,12 @@
 "juego/compra.py",
 "data/datos/vida.json"
 ],
+"Calienta el cuerpo": [
+"editor/esquema_sustancias.py"
+],
+"Calienta el cuerpo y cansa mucho más de lo que parece. Detrás llega un bajón que hunde el ánimo. Con algo que acelera, el corazón sufre.": [
+"data/datos/sustancias.json"
+],
 "Calla, calla, ": [
 "juego/respuestas.py"
 ],
@@ -8853,6 +8895,12 @@
 "Calles, de sur a norte": [
 "editor/esquema.py"
 ],
+"Calma el dolor y envuelve en una calma pesada. Casi no notas los golpes, pero te mueves lento y te entra sueño.": [
+"data/datos/sustancias.json"
+],
+"Calman los nervios y lo ralentizan todo: caminas más lento y torcido y apuntas peor. Con alcohol encima, el riesgo se suma.": [
+"data/datos/adultos.json"
+],
 "Calzado": [
 "editor/esquema.py"
 ],
@@ -8885,6 +8933,9 @@
 ],
 "Cambia cada uno con las flechas izquierda y derecha. Con no, ese suceso no sale nunca. Los sucesos solo salen con la opción Sucesos callejeros al azar en sí": [
 "juego/menus_juego.py"
+],
+"Cambia cómo percibes lo que te rodea y lo que sientes. Los sonidos se deforman, el tiempo se estira y las emociones se vuelven muy intensas, buenas o malas.": [
+"data/datos/sustancias.json"
 ],
 "Cambia cómo te hablan los demás y cómo te habla el juego: bienvenido o bienvenida, el sobrino o la sobrina de Encarna. La historia y todo lo demás son iguales.": [
 "juego/menus_vida.py"
@@ -9183,6 +9234,9 @@
 "Canela": [
 "juego/gente.py",
 "data/datos/gente.json"
+],
+"Cannabinoide": [
+"data/datos/sustancias.json"
 ],
 "Cano": [
 "juego/gente.py",
@@ -11338,6 +11392,9 @@
 "Como un rey. ¿No se me nota?": [
 "juego/respuestas_datos1.py"
 ],
+"Como una sobredosis.": [
+"editor/esquema_sustancias.py"
+],
 "Compartimento oculto": [
 "juego/catalogo_sonidos.py",
 "data/datos/vida.json"
@@ -12921,6 +12978,9 @@
 "Confirmación": [
 "editor/accesibilidad/dialogos.py"
 ],
+"Confunde y desorienta": [
+"editor/esquema_sustancias.py"
+],
 "Conquista de {nombre}": [
 "juego/extras3.py"
 ],
@@ -13047,6 +13107,9 @@
 ],
 "Contenido para adultos: ": [
 "juego/menus_enlinea.py"
+],
+"Contenido para mayores de 18 años (issue 51): los arquetipos de las sustancias de adultos.json y cómo se pasa cada efecto. Solo se usa con la opción activada. Todo es inventado para el juego: no son dosis, ni efectos reales, ni consejos. Cada sustancia dice su arquetipo; un mod puede añadir arquetipos o cambiarlos por id.": [
+"data/datos/sustancias.json"
 ],
 "Contenido para mayores de 18 años. Los relatos de cada persona de la vida social, por su identificador, y los de la gente de la calle, por el carácter con el que habla (amable, hablador, seco, timido o chulo). Cada relato tiene dos partes: cómo empieza y cómo sigue.": [
 "data/datos/relatos_privados.json"
@@ -13723,6 +13786,9 @@
 ],
 "Cuanto más rápido, más favorito y menos paga.": [
 "editor/esquema_ocio.py"
+],
+"Cuanto más tomas, más te duerme. Junto con otro depresor o con un opioide, el riesgo se suma y puedes acabar en el hospital antes de lo que esperas.": [
+"data/datos/sustancias.json"
 ],
 "Cuarenta años bajé a La Encantada, y te digo que esa mina está cerrada. Pues anoche había luces en la bocamina.": [
 "data/mods/penas_altas.json"
@@ -14575,6 +14641,9 @@
 "Cómo vas vestido ahora. Si el calzado va con el estilo de la ropa, vas conjuntado, y eso se nota en las citas.": [
 "juego/vestuario.py"
 ],
+"Cómo vas: {deterioro_txt}": [
+"juego/menus_adultos.py"
+],
 "DJ Salitre": [
 "data/datos/vida.json"
 ],
@@ -14875,6 +14944,9 @@
 ],
 "De 0 a 100. Con cero, cualquiera que te haya dado su número.": [
 "editor/esquema_ocio.py"
+],
+"De 0 a 100: lo que afecta una toma en lo más fuerte. Varias tomas se juntan sin pasar nunca de 100.": [
+"editor/esquema_sustancias.py"
 ],
 "De 0 a 23.": [
 "editor/esquema.py"
@@ -15824,6 +15896,9 @@
 "Deportivo de encargo": [
 "data/datos/misiones.json"
 ],
+"Depresor": [
+"data/datos/sustancias.json"
+],
 "Depósito de autobuses y camiones": [
 "data/datos/ciudad.json"
 ],
@@ -16026,6 +16101,15 @@
 ],
 "Desde aquí se ven los tejados de pizarra, las chimeneas y, muy lejos, el mar.": [
 "data/datos/mapas/monteferro.json"
+],
+"Desde aquí vas bastante afectado": [
+"editor/esquema_sustancias.py"
+],
+"Desde aquí vas muy afectado": [
+"editor/esquema_sustancias.py"
+],
+"Desde aquí vas un poco tocado": [
+"editor/esquema_sustancias.py"
 ],
 "Desde aquí, la gente te coge menos confianza, no hay besos ni noches, y en los locales exigentes no entras.": [
 "editor/esquema.py"
@@ -16867,6 +16951,9 @@
 "Disfrútalo, que estas cosas no pasan todos los días.": [
 "juego/respuestas_datos2.py"
 ],
+"Disociativo": [
+"data/datos/sustancias.json"
+],
 "Disolver la banda": [
 "juego/menus_enlinea.py"
 ],
@@ -17186,6 +17273,9 @@
 "Ducharte en los vestuarios": [
 "juego/menus_lugares.py"
 ],
+"Duerme el cuerpo": [
+"editor/esquema_sustancias.py"
+],
 "Duermen en las salinas. Toma el fusil de pesca de mi marido: no hace ruido.": [
 "data/mods/isla_de_los_vientos.json"
 ],
@@ -17243,6 +17333,9 @@
 "Durante estos días de verdad después de comprarlo, nadie puede quedarse a la fuerza con ese negocio.": [
 "servidor/opciones.py"
 ],
+"Durante un buen rato el mundo suena distinto y apuntas peor. Casi no engancha, pero puede salir un mal viaje.": [
+"data/datos/adultos.json"
+],
 "Durante una misión no te la juegas con esto.": [
 "juego/menus_lugares.py"
 ],
@@ -17295,6 +17388,7 @@
 "editor/esquema_ocio.py",
 "editor/esquema_policia.py",
 "editor/esquema_policia.py",
+"editor/esquema_sustancias.py",
 "editor/esquema_tren.py",
 "editor/esquema_vehiculos.py",
 "editor/esquema_vuelo.py"
@@ -18799,6 +18893,9 @@
 "data/datos/misiones_extra2.json",
 "data/mods/bahia_del_ocaso.json"
 ],
+"El corazón va a toda prisa. Detrás llega un bajón con cansancio y mal humor, y engancha. Mezclado con otro que acelera, el corazón puede no aguantar.": [
+"data/datos/sustancias.json"
+],
 "El coto te compra la carne y las pieles.": [
 "juego/ocio.py"
 ],
@@ -19009,6 +19106,9 @@
 ],
 "El empresario Octavio Belmonte niega cualquier relación con la banda de Los Calaveras.": [
 "juego/extras2.py"
+],
+"El empuje se apaga y deja el cuerpo cansado y la cabeza irritable.": [
+"data/datos/sustancias.json"
 ],
 "El encargado": [
 "juego/atracos.py",
@@ -19685,6 +19785,9 @@
 ],
 "El mundo se apaga de golpe. Demasiado {lower}. Despiertas doce horas después en {nombre} con un gotero en el brazo, {coste} euros menos y la peor resaca de tu vida.": [
 "juego/adultos.py"
+],
+"El mundo suena distinto: los ruidos tienen color y las voces llegan de lejos. Cuesta saber cuánto rato ha pasado.": [
+"data/datos/sustancias.json"
 ],
 "El más cercano: ": [
 "juego/destinos.py"
@@ -20975,6 +21078,9 @@
 "Empate: recuperas tu apuesta.": [
 "juego/ocio.py"
 ],
+"Empatógeno": [
+"data/datos/sustancias.json"
+],
 "Empeora tu ánimo": [
 "juego/catalogo_sonidos.py"
 ],
@@ -21094,6 +21200,9 @@
 ],
 "Empiezas a cocinar: el cuchillo picando sobre la tabla.": [
 "juego/catalogo_sonidos.py"
+],
+"Empiezas a ir un poco tocado": [
+"editor/esquema_sustancias.py"
 ],
 "Empiezas a jugar al momento, con el GPS marcando el bar donde empieza la historia. Las teclas están siempre en F1.": [
 "juego/menus_juego.py"
@@ -22607,6 +22716,10 @@
 "juego/vuelo.py",
 "data/datos/vida.json"
 ],
+"Enciclopedia de sustancias": [
+"juego/menus_adultos.py",
+"juego/menus_adultos.py"
+],
 "Enciende las luces de la Torre del Semáforo, el Aljibe, la Rompiente y el Muelle, por ese orden, en siete minutos. A pie.": [
 "data/mods/isla_de_los_vientos.json"
 ],
@@ -23215,6 +23328,9 @@
 ],
 "Es lo que el juego cobra o paga, y lo que dice en los menús y en las ayudas. Donde el precio sale de una cuenta, por ejemplo por cada nivel de búsqueda, esta es la base.": [
 "editor/esquema.py"
+],
+"Es lo que más engancha y lo que más fácil acaba mal: el cuerpo se va durmiendo. Con un depresor o con otro opioide, el peligro es muy alto.": [
+"data/datos/sustancias.json"
 ],
 "Es lo que se espera de quien manda.": [
 "data/datos/vida.json"
@@ -24084,6 +24200,9 @@
 "Esta localidad no existe en la versión del juego con la que va este servidor, la %s. Puedes estar en ella, pero aquí no verás a los demás jugadores ni ellos a ti.": [
 "servidor/nucleo.py"
 ],
+"Esta mezcla te está pasando factura. Una más y te caes redond[o|a].": [
+"data/datos/sustancias.json"
+],
 "Esta misión se puede hacer con el vehículo que te dejan o con uno de los tuyos: tú eliges. Para ir con uno tuyo, pídelo en el móvil, en Mis vehículos, y detente con él junto al que te dejan.": [
 "juego/misvehiculos.py"
 ],
@@ -24390,6 +24509,9 @@
 ],
 "Estilos de ropa": [
 "editor/esquema.py"
+],
+"Estimulante": [
+"data/datos/sustancias.json"
 ],
 "Esto antes era todo huerta. Ahora, bloques.": [
 "juego/respuestas_datos1.py"
@@ -25127,6 +25249,9 @@
 "F1 explica cada salida": [
 "juego/menus_honrado.py"
 ],
+"F1 explica cada tipo. Todo es inventado para el juego: no son efectos ni consejos reales": [
+"juego/menus_adultos.py"
+],
 "F1 explica el efecto de cada una": [
 "juego/menus_adultos.py"
 ],
@@ -25464,7 +25589,11 @@
 "editor/esquema_golpes.py",
 "editor/esquema_golpes.py",
 "editor/esquema_golpes.py",
-"editor/esquema_golpes.py"
+"editor/esquema_golpes.py",
+"editor/esquema_sustancias.py",
+"editor/esquema_sustancias.py",
+"editor/esquema_sustancias.py",
+"editor/esquema_sustancias.py"
 ],
 "Fatal Python error": [
 "juego/registro.py"
@@ -26015,6 +26144,7 @@
 "editor/esquema_ocio.py",
 "editor/esquema_ocio.py",
 "editor/esquema_policia.py",
+"editor/esquema_sustancias.py",
 "editor/esquema_tren.py",
 "editor/esquema_tren.py",
 "editor/esquema_tren.py",
@@ -26509,6 +26639,12 @@
 "Fuerte como un toro.": [
 "juego/respuestas_datos1.py"
 ],
+"Fuerza al acabar de bajar, por ciento": [
+"editor/esquema_sustancias.py"
+],
+"Fuerza al empezar a subir, por ciento": [
+"editor/esquema_sustancias.py"
+],
 "Fuerza con la que empieza cada banda, como poco": [
 "editor/esquema.py"
 ],
@@ -26523,6 +26659,9 @@
 ],
 "Fuerza desde la que traen una oleada más": [
 "editor/esquema.py"
+],
+"Fuerza el corazón": [
+"editor/esquema_sustancias.py"
 ],
 "Fuerza mínima de la banda que se suma": [
 "editor/esquema.py"
@@ -29661,6 +29800,8 @@
 "editor/esquema_policia.py",
 "editor/esquema_policia.py",
 "editor/esquema_policia.py",
+"editor/esquema_sustancias.py",
+"editor/esquema_sustancias.py",
 "editor/esquema_tren.py",
 "editor/esquema_tren.py",
 "editor/esquema_tren.py",
@@ -30664,6 +30805,9 @@
 "Julián se ata bien las zapatillas: «Yo a mi ritmo».": [
 "data/datos/ocio.json"
 ],
+"Junta todo lo que llevas encima. Muy afectad[o|a], no puedes ligar, ni pasar la noche con nadie, ni pagar por compañía, ni hacer gestos de cariño: nadie da su consentimiento así. Sentirte despiert[o|a] no quiere decir que vayas bien.": [
+"juego/menus_adultos.py"
+],
 "Junto a estos sitios aparecen sus camiones cuando alguien los sabotea.": [
 "editor/esquema_imperio.py"
 ],
@@ -30696,6 +30840,9 @@
 ],
 "Katana": [
 "data/datos/armas.json"
+],
+"Keta": [
+"data/datos/adultos.json"
 ],
 "Kilómetros a los que empieza la aproximación": [
 "editor/esquema_vuelo.py"
@@ -31199,6 +31346,9 @@
 "La calidad va de cero a cien y cuenta el cuarenta por ciento de la evaluación.": [
 "editor/esquema_honrado.py"
 ],
+"La calidez se va enfriando y deja un cansancio raro, como si te hubieran vaciado.": [
+"data/datos/sustancias.json"
+],
 "La calle": [
 "editor/esquema_honrado.py",
 "editor/esquema_honrado.py",
@@ -31216,6 +31366,9 @@
 "La calle: reacciones, policía y helicóptero": [
 "editor/esquema.py",
 "editor/esquema.py"
+],
+"La calma se retira y deja frío, cansancio y ganas de más.": [
+"data/datos/sustancias.json"
 ],
 "La cama está hecha. Aquí se duerme y se guarda la partida.": [
 "juego/sistemas.py"
@@ -32954,6 +33107,9 @@
 "Las consecuencias están apagadas: el prestigio solo cuenta en la paga, el banco y la policía, como antes": [
 "juego/honrado.py"
 ],
+"Las cosas vuelven poco a poco a su sitio. Te sientes cansad[o|a] y muy pensativ[o|a].": [
+"data/datos/sustancias.json"
+],
 "Las cuadernas de un galeón de hace siglos, entre los corales del Arrecife de las Sirenas.": [
 "data/datos/vida.json"
 ],
@@ -34545,6 +34701,9 @@
 "Lo abates": [
 "editor/esquema_policia.py"
 ],
+"Lo afectado que vas, de 0 a 100, juntando todo lo que llevas encima.": [
+"editor/esquema_sustancias.py"
+],
 "Lo agradece con una sonrisa.": [
 "juego/menus_adultos.py"
 ],
@@ -34698,6 +34857,10 @@
 ],
 "Lo dicho.": [
 "juego/respuestas_datos2.py"
+],
+"Lo empiezas a notar: estás un poco tocad[o|a].": [
+"juego/adultos.py",
+"data/datos/sustancias.json"
 ],
 "Lo encuentran": [
 "editor/esquema_vehiculos.py"
@@ -34904,6 +35067,12 @@
 ],
 "Lo que acorta el de la caja, por ciento, si valiera cien": [
 "editor/esquema_golpes.py"
+],
+"Lo que afecta cada toma": [
+"editor/esquema_sustancias.py"
+],
+"Lo que afecta cada toma, si no es lo de su arquetipo": [
+"editor/esquema_sustancias.py"
 ],
 "Lo que aguanta": [
 "editor/esquema.py",
@@ -35218,6 +35387,9 @@
 "Lo que hace en el golpe. Puedes tener varios papeles con el mismo efecto, pero en cada golpe solo uno de ellos lo hace.": [
 "editor/esquema_golpes.py"
 ],
+"Lo que hace en el juego": [
+"editor/esquema_sustancias.py"
+],
 "Lo que hace en el vehículo. Sin valor, la mejora se puede comprar y se describe, pero no cambia nada.": [
 "editor/esquema.py"
 ],
@@ -35301,6 +35473,10 @@
 ],
 "Lo que le pasa a un vehículo cuando no lo estás conduciendo sin más.": [
 "juego/catalogo_sonidos.py"
+],
+"Lo que llevas encima no se lleva bien con esto. Otra más y acabas en el hospital.": [
+"juego/adultos.py",
+"data/datos/sustancias.json"
 ],
 "Lo que llevas encima para tomar o para vender, los efectos que notas ahora y tu dependencia.": [
 "juego/menus_juego.py"
@@ -35518,6 +35694,9 @@
 "Lo que se dice": [
 "editor/esquema_tren.py"
 ],
+"Lo que se dice al empezar a bajar": [
+"editor/esquema_sustancias.py"
+],
 "Lo que se dice al empezar el asalto": [
 "editor/esquema.py"
 ],
@@ -35541,6 +35720,9 @@
 ],
 "Lo que se dice al ganar la pelea": [
 "editor/esquema.py"
+],
+"Lo que se dice al llegar a lo más fuerte": [
+"editor/esquema_sustancias.py"
 ],
 "Lo que se dice al llegar: qué hay, a qué huele, qué se oye.": [
 "editor/esquema.py"
@@ -35801,7 +35983,7 @@
 "Lo que tienes a la venta.": [
 "juego/locales.py"
 ],
-"Lo que tienes en el cuerpo y los segundos que le quedan a cada efecto. Detrás de algunos llega un bajón.": [
+"Lo que tienes en el cuerpo, si está subiendo, en lo más fuerte o bajando, y los segundos que le quedan a cada efecto. Detrás de algunos llega un bajón.": [
 "juego/menus_adultos.py"
 ],
 "Lo que tienes guardado en la cocina de esa casa. Para cocinar, comer o guardar la compra hay que ir allí.": [
@@ -36608,6 +36790,9 @@
 "Los sonidos están por los mismos grupos que en Aprender los sonidos. Cada uno se ajusta del 30 al 200 por ciento de su volumen de serie, y encima se aplican los volúmenes generales de efectos, de ambiente y de avisos. Pulsa Intro para entrar en un grupo": [
 "juego/menus_juego.py"
 ],
+"Los sonidos se alargan y una idea tarda en llegar a la siguiente. Te entra la risa por nada.": [
+"data/datos/sustancias.json"
+],
 "Los sucesos se sortean con estos pesos. Con cero, ese no sale.": [
 "editor/esquema_vuelo.py"
 ],
@@ -36626,6 +36811,9 @@
 ],
 "Los tienes encima: a {metros}.": [
 "data/datos/vida.json"
+],
+"Los tipos de sustancia del juego, con lo que hace cada uno, sus riesgos y qué sustancias son de ese tipo.": [
+"juego/menus_adultos.py"
 ],
 "Los trabajos con vehículo se empiezan todos igual: te subes al vehículo adecuado y pulsas la J. Un taxi para llevar clientes, una ambulancia, un autobús, un camión, una furgoneta de helados.": [
 "data/datos/misiones.json"
@@ -38481,6 +38669,10 @@
 "Metros que vuela a esa velocidad": [
 "editor/esquema_vehiculos.py"
 ],
+"Mezclas": [
+"editor/esquema_sustancias.py",
+"editor/esquema_sustancias.py"
+],
 "Mi abuela decía que la familia es lo único que no se elige. Y tenía razón.": [
 "juego/respuestas_datos1.py"
 ],
@@ -39479,6 +39671,15 @@
 "Musiquilla de la furgoneta de helados": [
 "juego/catalogo_sonidos.py"
 ],
+"Muy afectado desde {get}; al hospital con {get2} tomas mezcladas": [
+"editor/esquema_sustancias.py"
+],
+"Muy afectado, la otra persona no sigue": [
+"editor/esquema_sustancias.py"
+],
+"Muy afectado, no hay nada íntimo": [
+"editor/esquema_sustancias.py"
+],
 "Muy bajo para saltar: hace falta estar a {alt} metros o más.": [
 "juego/acrobacias.py"
 ],
@@ -40429,6 +40630,11 @@
 ],
 "Nivel {get}: {v}": [
 "editor/esquema.py"
+],
+"Niveles": [
+"editor/esquema_sustancias.py",
+"editor/esquema_sustancias.py",
+"editor/esquema_sustancias.py"
 ],
 "Niveles de búsqueda que sube entonces": [
 "editor/esquema_golpes.py"
@@ -42203,6 +42409,7 @@
 "editor/esquema_ocio.py",
 "editor/esquema_ocio.py",
 "editor/esquema_ocio.py",
+"editor/esquema_sustancias.py",
 "editor/esquema_tren.py",
 "editor/esquema_tren.py",
 "editor/esquema_tren.py",
@@ -42427,6 +42634,9 @@
 ],
 "Nota por debajo de la que es mala": [
 "editor/esquema_locales.py"
+],
+"Notas el efecto, todavía flojo.": [
+"data/datos/sustancias.json"
 ],
 "Notas molestias desde hace un par de días. Deberías pasar por una farmacia o un hospital a hacerte una prueba.": [
 "juego/intimidad.py"
@@ -42839,6 +43049,9 @@
 ],
 "Operación salida: hoy hay mucho más tráfico.": [
 "juego/azar.py"
+],
+"Opioide": [
+"data/datos/sustancias.json"
 ],
 "Orden de la lista de lugares": [
 "juego/menus_juego.py"
@@ -45895,6 +46108,12 @@
 "Por ciento de veces que lo que le da curiosidad le acaba gustando": [
 "editor/esquema_noches.py"
 ],
+"Por ciento del efecto que pasa bajando": [
+"editor/esquema_sustancias.py"
+],
+"Por ciento del efecto que tarda en subir": [
+"editor/esquema_sustancias.py"
+],
 "Por cierto: el fondo que compró la cooperativa de Villaseca también es cliente nuestro. Allí ya te conocen. Todo queda en casa.": [
 "data/datos/misiones_extra2.json"
 ],
@@ -47015,6 +47234,9 @@
 "Próximo sorteo, {cuando_txt}. Bote: {lot_bote} euros. Llevas {n} {v}": [
 "juego/loteria.py"
 ],
+"Psicodélico": [
+"data/datos/sustancias.json"
+],
 "Pueblo": [
 "editor/esquema.py"
 ],
@@ -47035,6 +47257,9 @@
 ],
 "Puede ser negativo: menos gente.": [
 "editor/esquema_imperio.py"
+],
+"Puede ser un mal viaje: miedo, confusión y no saber dónde estás. Dura mucho. Lo que oyes deja de ser fiable, pero el juego nunca te miente en lo que dice la voz.": [
+"data/datos/sustancias.json"
 ],
 "Puede ser, puede ser.": [
 "juego/charla.py"
@@ -49117,6 +49342,9 @@
 "Relaciones, solo con el contenido para adultos": [
 "juego/catalogo_sonidos.py"
 ],
+"Relaja y cambia cómo notas el tiempo y los sonidos. Te ríes con facilidad, te entra hambre y los reflejos van más lentos.": [
+"data/datos/sustancias.json"
+],
 "Relaja y sube el ánimo, pero embota los reflejos y la puntería.": [
 "data/datos/adultos.json"
 ],
@@ -49631,6 +49859,15 @@
 ],
 "Riesgo de que te vean los guardacostas, por ciento": [
 "editor/esquema_imperio.py"
+],
+"Riesgos": [
+"editor/esquema_sustancias.py"
+],
+"Riesgos que se suman al mezclar": [
+"editor/esquema_sustancias.py"
+],
+"Riesgos: ": [
+"juego/menus_adultos.py"
 ],
 "Rifle de palanca": [
 "data/datos/armas.json"
@@ -50330,6 +50567,9 @@
 "Sale en el periódico: «La doble vida de {nombre}». Los vecinos ya saben quién eres de noche.": [
 "juego/honrado.py",
 "data/datos/vida.json"
+],
+"Sale en la enciclopedia de sustancias y en la ayuda de F1 de cada sustancia de este tipo. Sin dosis ni nada real.": [
+"editor/esquema_sustancias.py"
 ],
 "Sale la unidad especial": [
 "editor/esquema_policia.py"
@@ -51428,8 +51668,15 @@
 "Se te cierran los ojos. Apuntas peor y vas más despacio.": [
 "juego/necesidades.py"
 ],
+"Se te despeja la cabeza": [
+"editor/esquema_sustancias.py"
+],
 "Se te escapa": [
 "editor/esquema_policia.py"
+],
+"Se te ha despejado la cabeza.": [
+"juego/adultos.py",
+"data/datos/sustancias.json"
 ],
 "Se te ha escapado. La central anota la descripción y sigue.": [
 "juego/agente.py",
@@ -51445,8 +51692,14 @@
 "Se te nota a la legua.": [
 "juego/respuestas_datos2.py"
 ],
+"Se te nota: hablas y te mueves peor que hace un rato.": [
+"data/datos/sustancias.json"
+],
 "Se te va de las manos y arde. Sales tosiendo, con quemaduras. El laboratorio se ha perdido, y medio barrio ha llamado a la policía.": [
 "juego/laboratorio.py"
+],
+"Se te va pasando, pero sigues pesad[o|a] y con sueño.": [
+"data/datos/sustancias.json"
 ],
 "Se toma al momento.": [
 "juego/menus_juego.py"
@@ -51481,6 +51734,9 @@
 "Se va de mal humor.": [
 "juego/dependiente.py",
 "juego/dependiente.py"
+],
+"Se va despejando. Te queda hambre y un poco de sueño.": [
+"data/datos/sustancias.json"
 ],
 "Se va el fundador de Lucero Tecnología.": [
 "juego/bolsa.py",
@@ -52207,6 +52463,9 @@
 "Sesión de {nombre}: llevas {hechas} de {total}. Son las {hora}.": [
 "juego/honrado.py",
 "data/datos/vida.json"
+],
+"Setas": [
+"data/datos/adultos.json"
 ],
 "Señal": [
 "juego/ferrocarril.py"
@@ -53233,6 +53492,9 @@
 "Solo cuenta si la misión tiene un paso de robar un vehículo. Con no, que es lo normal, la misión exige el suyo: hay que subir a ese vehículo concreto y entregarlo. Con sí, el jugador puede llegar con el suyo hasta donde está el de la misión, detenerse a su lado y hacerla con él: al entregar, se lo queda. Tiene que ser de la misma clase: si el de la misión vuela, el suyo también. El resumen de la misión le dice al jugador, antes de aceptarla, si le dan vehículo y si vale el suyo.": [
 "editor/esquema.py"
 ],
+"Solo cuenta si son de sustancias distintas.": [
+"editor/esquema_sustancias.py"
+],
 "Solo da nombre al pedido: el taller fabrica armas sin marca.": [
 "editor/esquema_imperio.py"
 ],
@@ -53641,6 +53903,9 @@
 ],
 "Su sitio es un punto de una acera del barrio, distinto cada vez.": [
 "editor/esquema_policia.py"
+],
+"Su tipo: da la ayuda de la enciclopedia, cuánto afecta, las frases de cada fase y con qué se suma al mezclar.": [
+"editor/esquema_sustancias.py"
 ],
 "Su tren sale a las seis y ve muy poco. Acompáñala hasta la estación. Va despacio y habla mucho.": [
 "data/datos/misiones_extra3.json"
@@ -54134,6 +54399,10 @@
 ],
 "Sustancias, contenido para adultos": [
 "editor/esquema.py"
+],
+"Sustancias: niveles, fases y mezclas, contenido para adultos": [
+"editor/esquema_sustancias.py",
+"editor/esquema_sustancias.py"
 ],
 "Sustituye la de este ordenador por la que pegues.": [
 "juego/menus_enlinea.py"
@@ -54814,6 +55083,12 @@
 "Te deja limpio, como la ducha de casa. Después de entrenar, gratis.": [
 "juego/menus_lugares.py"
 ],
+"Te deja muy torpe durante un rato corto: el sonido se vuelve hueco, te mueves lento y tambaleándote, y duelen menos los golpes.": [
+"data/datos/adultos.json"
+],
+"Te deja muy torpe y confundid[o|a], sin saber bien dónde estás. Mezclado con algo que también confunde, o con un depresor, puedes perder el conocimiento.": [
+"data/datos/sustancias.json"
+],
 "Te deja {euros} de propina.": [
 "juego/dependiente.py"
 ],
@@ -55116,6 +55391,9 @@
 "Te has pasado el andén de {nombre}.": [
 "juego/ferrocarril.py"
 ],
+"Te has pasado mucho. Te cuesta tenerte en pie y pensar con claridad.": [
+"data/datos/sustancias.json"
+],
 "Te has pasado {metros} de la marca.": [
 "juego/ferrocarril.py",
 "data/datos/ferrocarril.json"
@@ -55341,6 +55619,9 @@
 ],
 "Te niegas y no pasa nada": [
 "editor/esquema_honrado.py"
+],
+"Te notas suelt[o|a], más hablador[|a] de lo normal. El suelo no está tan quieto como antes.": [
+"data/datos/sustancias.json"
 ],
 "Te ofrece comprártelo": [
 "editor/esquema_locales.py"
@@ -55570,6 +55851,9 @@
 ],
 "Te saltas {titulo}. Cuenta como hecha, sin recompensa. Puedes repetirla cuando quieras desde el diario del móvil.": [
 "juego/misiones.py"
+],
+"Te separa del cuerpo y de lo que pasa alrededor. Las distancias engañan, el sonido se vuelve hueco y moverte con precisión cuesta mucho. Duele menos.": [
+"data/datos/sustancias.json"
 ],
 "Te sientan entre los primos del novio. Hay cordero para tres días.": [
 "data/mods/valdeolmos.json"
@@ -56659,6 +56943,9 @@
 "Todo el mundo merece otra oportunidad. O eso dicen.": [
 "juego/respuestas_datos2.py"
 ],
+"Todo el mundo te cae bien y la música se mete en el cuerpo. Tienes ganas de contarle a alguien lo que sientes.": [
+"data/datos/sustancias.json"
+],
 "Todo el pleno te mira. ¿Cómo hablas?": [
 "data/datos/misiones_honrada.json"
 ],
@@ -56799,6 +57086,9 @@
 "Toma. Es una remachadora de astillero. Le hemos hecho unos arreglos.": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"Tomar caballo": [
+"juego/catalogo_sonidos.py"
+],
 "Tomar cristal": [
 "juego/catalogo_sonidos.py"
 ],
@@ -56806,6 +57096,9 @@
 "juego/respuestas_datos2.py"
 ],
 "Tomar hierba": [
+"juego/catalogo_sonidos.py"
+],
+"Tomar keta": [
 "juego/catalogo_sonidos.py"
 ],
 "Tomar la carretera hasta {nombre}, {get} kilómetros": [
@@ -56821,7 +57114,13 @@
 "Tomar polvo blanco": [
 "juego/catalogo_sonidos.py"
 ],
+"Tomar setas": [
+"juego/catalogo_sonidos.py"
+],
 "Tomar tierra con paracaídas": [
+"juego/catalogo_sonidos.py"
+],
+"Tomar tranquilizantes": [
 "juego/catalogo_sonidos.py"
 ],
 "Tomar una caña con tapa: {precio} euros": [
@@ -56857,7 +57156,22 @@
 "Tomas alcohol: se sirve y se brinda.": [
 "juego/catalogo_sonidos.py"
 ],
+"Tomas caballo: una calma grave que envuelve y un pulso que se va frenando.": [
+"juego/catalogo_sonidos.py"
+],
+"Tomas con el mismo riesgo para avisar de la mezcla": [
+"editor/esquema_sustancias.py"
+],
+"Tomas con el mismo riesgo que acaban en el hospital": [
+"editor/esquema_sustancias.py"
+],
 "Tomas cristal: crepita.": [
+"juego/catalogo_sonidos.py"
+],
+"Tomas de sustancias distintas con el mismo riesgo se suman. Sin ninguno, no se suma con nada.": [
+"editor/esquema_sustancias.py"
+],
+"Tomas keta: un tapón que salta y un vacío hueco que se aleja.": [
 "juego/catalogo_sonidos.py"
 ],
 "Tomas polvo blanco: una tarjeta y una inspiración.": [
@@ -56866,6 +57180,9 @@
 "Tomas seguidas que provocan sobredosis": [
 "editor/esquema.py"
 ],
+"Tomas setas: la bolsa de papel, unos bocados y un tono que empieza a ondular.": [
+"juego/catalogo_sonidos.py"
+],
 "Tomas tierra con suavidad.": [
 "juego/acrobacias.py",
 "data/datos/vida.json"
@@ -56873,6 +57190,9 @@
 "Tomas tierra de golpe y ruedas por el suelo.": [
 "juego/acrobacias.py",
 "data/datos/vida.json"
+],
+"Tomas tranquilizantes: el bote que se agita, la tapa y un trago.": [
+"juego/catalogo_sonidos.py"
 ],
 "Tomas una pastilla: el blíster y un trago.": [
 "juego/catalogo_sonidos.py"
@@ -57168,6 +57488,9 @@
 "Tranquilidad: te guío hasta el suelo.": [
 "juego/vuelo.py",
 "data/datos/vida.json"
+],
+"Tranquilizantes": [
+"data/datos/adultos.json"
 ],
 "Tranquilo, lo que se dice tranquilo, no es. Pero es mi casa.": [
 "juego/respuestas_datos1.py"
@@ -57672,6 +57995,9 @@
 ],
 "Tu cuenta es la misma en todas las oficinas.": [
 "data/datos/mapas/san_lucero.json"
+],
+"Tu cuerpo parece de otra persona. El sonido llega como desde dentro de un pozo y cuesta calcular dónde está nada.": [
+"data/datos/sustancias.json"
 ],
 "Tu cuerpo pide una sustancia de la que dependes: un temblor.": [
 "juego/catalogo_sonidos.py"
@@ -59701,6 +60027,12 @@
 "Una calle, de oeste a este": [
 "editor/esquema.py"
 ],
+"Una calma pesada en la que casi no notas los golpes, pero te mueves lento. Es lo que más engancha, y a la segunda seguida acabas en el hospital.": [
+"data/datos/adultos.json"
+],
+"Una calma tibia lo tapa todo. Los golpes no importan y los párpados pesan.": [
+"data/datos/sustancias.json"
+],
 "Una cama ancha, con un colchón de los caros.": [
 "juego/sistemas.py",
 "data/datos/vida.json"
@@ -60557,7 +60889,8 @@
 "editor/esquema.py"
 ],
 "Una por línea, con {n}, el nombre de la otra persona.": [
-"editor/esquema_noches.py"
+"editor/esquema_noches.py",
+"editor/esquema_sustancias.py"
 ],
 "Una por línea, con {n}, su nombre.": [
 "editor/esquema.py"
@@ -60714,7 +61047,12 @@
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema.py",
-"editor/esquema.py"
+"editor/esquema.py",
+"editor/esquema_sustancias.py",
+"editor/esquema_sustancias.py",
+"editor/esquema_sustancias.py",
+"editor/esquema_sustancias.py",
+"editor/esquema_sustancias.py"
 ],
 "Una por línea. Al escribir un mensaje a los demás jugadores, Tabulador, o un botón del mando, pasa por ellas y deja escrita la elegida: para no tener que escribir.": [
 "editor/esquema.py"
@@ -60749,6 +61087,9 @@
 ],
 "Una por línea. Lo que cambie según el protagonista sea él o ella va entre corchetes: quiet[o|a].": [
 "editor/esquema.py"
+],
+"Una por línea. Para la compañía de pago y el pase privado.": [
+"editor/esquema_sustancias.py"
 ],
 "Una por línea. Se ofrecen al hablar en personaje en un servidor con canales de rol.": [
 "editor/esquema.py"
@@ -61429,6 +61770,9 @@
 "juego/misiones.py",
 "data/datos/vida.json"
 ],
+"Va todo deprisa: el pulso, las ideas, las ganas de moverte. Te cuesta acabar una frase sin empezar otra.": [
+"data/datos/sustancias.json"
+],
 "Vacaciones, las justas. Una semana en el pueblo y gracias.": [
 "juego/respuestas_datos1.py"
 ],
@@ -61679,6 +62023,13 @@
 "Vas al {p} por ciento: con cien ganas, con cero pierdes.": [
 "juego/ocio_juegos.py"
 ],
+"Vas bastante afectad[o|a]: te cuesta concentrarte y moverte bien.": [
+"juego/adultos.py",
+"data/datos/sustancias.json"
+],
+"Vas bastante afectado": [
+"editor/esquema_sustancias.py"
+],
 "Vas con prisa: {v} corre más": [
 "juego/conduccion.py"
 ],
@@ -61696,6 +62047,14 @@
 ],
 "Vas de viaje en tren: el vagón en marcha, con el traqueteo de los raíles.": [
 "juego/catalogo_sonidos.py"
+],
+"Vas demasiado afectad[o|a] para algo así. Ahora no.": [
+"juego/adultos.py",
+"data/datos/sustancias.json"
+],
+"Vas demasiado afectad[o|a] para algo así. {n} no quiere seguir, y es lo justo.": [
+"juego/adultos.py",
+"data/datos/sustancias.json"
 ],
 "Vas demasiado deprisa: {velocidad}, con límite {limite}.": [
 "data/datos/ferrocarril.json"
@@ -61739,6 +62098,13 @@
 ],
 "Vas hasta {}": [
 "juego/sistemas.py"
+],
+"Vas muy afectado": [
+"editor/esquema_sustancias.py"
+],
+"Vas muy mal. Apenas controlas lo que haces: hoy no es momento de nada más que de estar a salvo.": [
+"juego/adultos.py",
+"data/datos/sustancias.json"
 ],
 "Vas tarde: este paquete ya no tiene propina.": [
 "juego/trabajos.py"
@@ -62852,6 +63218,7 @@
 "juego/menus_adultos.py",
 "juego/menus_adultos.py",
 "juego/menus_adultos.py",
+"juego/menus_adultos.py",
 "juego/menus_capo.py",
 "juego/menus_capo.py",
 "juego/menus_capo.py",
@@ -63229,6 +63596,9 @@
 "Vuelves a casa por la Calle Mayor. Sea lo que sea lo que has decidido, mañana la persiana se levanta igual.": [
 "data/datos/misiones_honrada.json"
 ],
+"Vuelves a estar despejad[o|a].": [
+"data/datos/sustancias.json"
+],
 "Vuelves a la calle con tres direcciones en la cabeza: la oficina de empleo, la academia y el comedor. Ninguna pide un arma.": [
 "data/datos/misiones_honrada.json"
 ],
@@ -63281,6 +63651,9 @@
 ],
 "Vuelves atrás en un menú.": [
 "juego/catalogo_sonidos.py"
+],
+"Vuelves despacio a tu cuerpo. Sigues torpe y te cuesta recordar lo que acaba de pasar.": [
+"data/datos/sustancias.json"
 ],
 "Vuelvo a probar dentro de {max} segundos. ": [
 "juego/reconexion.py"
@@ -64941,8 +65314,14 @@
 "bajan y suben el volumen de la música": [
 "juego/ayuda.py"
 ],
+"bajando": [
+"juego/adultos.py"
+],
 "bajo": [
 "juego/menus_imperio.py"
+],
+"bajón": [
+"juego/adultos.py"
 ],
 "bala": [
 "juego/calle.py"
@@ -64959,6 +65338,9 @@
 "bar=La camarera": [
 "juego/atracos.py",
 "data/datos/vida.json"
+],
+"bastante afectad[o|a]": [
+"juego/adultos.py"
 ],
 "beige": [
 "juego/persecucion.py"
@@ -65782,6 +66164,9 @@
 ],
 "deshecha": [
 "juego/reconquista.py"
+],
+"despejad[o|a]": [
+"juego/adultos.py"
 ],
 "despejado más de 60 metros": [
 "juego/partida.py"
@@ -66705,6 +67090,9 @@
 ],
 "en la calle": [
 "juego/partida.py"
+],
+"en lo más fuerte": [
+"juego/adultos.py"
 ],
 "en línea": [
 "juego/menus_enlinea.py"
@@ -68555,6 +68943,9 @@
 "mujer": [
 "juego/menus_juego.py"
 ],
+"muy afectad[o|a]": [
+"juego/adultos.py"
+],
 "muy alto": [
 "juego/combate.py"
 ],
@@ -68662,6 +69053,9 @@
 "juego/menus_componentes.py",
 "juego/menus_juego.py",
 "juego/ocio_poquer.py"
+],
+"ninguna en el juego": [
+"juego/menus_adultos.py"
 ],
 "ninguna, de momento": [
 "juego/reconquista.py"
@@ -69875,6 +70269,9 @@
 "sube el ánimo": [
 "juego/compra.py"
 ],
+"subiendo": [
+"juego/adultos.py"
+],
 "subinspector[|a]": [
 "juego/agente.py"
 ],
@@ -70592,6 +70989,9 @@
 ],
 "un pez limón": [
 "data/mods/bahia_del_ocaso.json"
+],
+"un poco tocad[o|a]": [
+"juego/adultos.py"
 ],
 "un profesor recién llegado a la comarca": [
 "juego/alquiler.py",
@@ -72047,6 +72447,9 @@
 ],
 "{get}, {paga} euros. {resumen}": [
 "juego/contratos.py"
+],
+"{get}: afecta {get2}": [
+"editor/esquema_sustancias.py"
 ],
 "{get}: blindaje {get2}": [
 "editor/esquema.py"
@@ -73636,6 +74039,9 @@
 "{nombre}: {precio} euros{marca}. Llevas {get}": [
 "juego/menus_adultos.py"
 ],
+"{nombre}: {sustancias}": [
+"juego/menus_adultos.py"
+],
 "{nombre}: {tipo}": [
 "juego/comunidad.py"
 ],
@@ -74440,6 +74846,9 @@
 "{n} te mira un momento y aparta la vista: «Hoy no, de verdad.»": [
 "juego/encuentros.py",
 "data/datos/vida.json"
+],
+"{n} te mira y niega con la cabeza: así no. Mejor otro día, con la cabeza despejada.": [
+"data/datos/sustancias.json"
 ],
 "{n} te oye llegar: ¿Qué tal el día?": [
 "juego/convivencia.py",

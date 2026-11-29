@@ -72,6 +72,9 @@ class Intimidad:
         n = f["nombre"]
         if not self.me_atrae(f["genero"]):
             return tr('{n} no es tu tipo. Lo puedes cambiar en Opciones, Contenido para adultos.').format(n=(n))
+        if self.nivel_deterioro() >= 3:                         # muy afectado, nada íntimo (issue 51)
+            from .adultos import AJS
+            return AJS.frase("frases_sin_consentimiento", n=n)
         if f.get("calabazas"):
             return tr('{n} ya te dijo que no. Déjalo estar.').format(n=(n))
         mi_genero = self.cfg["mi_genero"]
@@ -181,6 +184,8 @@ class Intimidad:
             self.app.son("error")
             self.decir(tr("Con la policía detrás no es momento."), True)
             return False
+        if self.sin_consentimiento(n):                           # muy afectado, nada íntimo (issue 51)
+            return False
         if not self.puede_proponer(q):
             self.decir(f"{n}: " + random.choice([tr("Para, para. Todavía no."), tr("No tan rápido. Conóceme un poco más."), tr("Me caes bien, pero no.")]), True)
             self._trato(f, -4)
@@ -235,6 +240,8 @@ class Intimidad:
         j = self.j
         participante = (self.persona_social(pid) if pid else None) or perfil or {}
         if participante.get("edad", 18) < 18:                  # nunca con menores, por si un mod o unos datos lo intentan
+            return False
+        if sintonia is None and escena is None and self.sin_consentimiento(nombre):     # muy afectado, nada íntimo (issue 51)
             return False
         fant = noches.fantasia(self, fantasia) if fantasia and pid and noches.activo(self) else None
         if fant is None and escena is None and sintonia is None and self.cfg["escenas_directas"] and self.modo_adulto() and not self.en_servidor:
@@ -358,6 +365,8 @@ class Intimidad:
         r = self.relacion(pid)
         if self.hielo_ex(r):                                     # recién rota la relación, ni se te ocurra (issue 41)
             self.decir(self.frase_hielo("gesto", pers), True)
+            return False
+        if self.sin_consentimiento(pers["nombre"]):              # muy afectado, nada íntimo (issue 51)
             return False
         if r["afinidad"] < minimo and self.j.pareja != pid:
             self.decir(tr('{nombre} se aparta con una sonrisa. Todavía es pronto para eso.').format(nombre=(pers['nombre'])), True)

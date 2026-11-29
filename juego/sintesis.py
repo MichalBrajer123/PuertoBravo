@@ -10,7 +10,7 @@ import os
 import numpy as np
 
 SR = 44100
-VERSION_CACHE = 30
+VERSION_CACHE = 31
 PI2 = 2 * np.pi
 
 
@@ -598,6 +598,38 @@ def generar(semilla=7):
     _poner(cri, _filtro(ruido(0.8), 2500, 9000) * (0.4 + 0.6 * np.abs(_filtro(ruido(0.8), hi=30)) * 4), 0.15, 0.5)   # crepitar
     _poner(cri, _filtro(ruido(0.4), 500, 2500) * np.sin(np.pi * _t(0.4) / 0.4) ** 2, 1.0, 0.6)
     S["tomar_cristal"] = _norm(cri, 0.45)
+    # --------------------------- las sustancias de los arquetipos (issue 51), cada una con su propia semilla
+    rt = np.random.default_rng(5101)                             # tranquilizantes: el bote que se agita, la tapa y un trago
+    tra = np.zeros(int(SR * 1.2))
+    for k in range(6):
+        _poner(tra, _filtro(rt.standard_normal(int(SR * 0.025)), 1800, 6000) * _decae(0.025, 0.006), 0.05 * k + rt.uniform(0, 0.015), 0.5 + 0.1 * (k % 2))
+    _poner(tra, (_seno(1700, 0.04) + 0.4 * _seno(2600, 0.04)) * _decae(0.04, 0.008, 0.0005), 0.42, 0.6)
+    _poner(tra, _barrido(240, 140, 0.2) * _decae(0.2, 0.07), 0.8, 0.9)
+    S["tomar_tranquilizantes"] = _norm(tra, 0.5)
+    rs = np.random.default_rng(5102)                             # setas: la bolsa de papel y unos bocados, y el mundo que empieza a ondular
+    set_ = np.zeros(int(SR * 1.8))
+    tb = _t(0.35)
+    _poner(set_, _filtro(rs.standard_normal(len(tb)), 1200, 5000) * (0.5 + 0.5 * np.abs(np.sin(PI2 * 9 * tb))) * np.sin(np.pi * tb / 0.35), 0.0, 0.5)
+    for k in range(3):
+        _poner(set_, _filtro(rs.standard_normal(int(SR * 0.06)), 250, 1200) * _decae(0.06, 0.02), 0.45 + 0.22 * k, 0.7)
+    to = _t(0.8)
+    _poner(set_, _seno(520, 0.8) * (1 + 0.0 * to) * np.sin(PI2 * 3 * to) ** 2 * np.sin(np.pi * to / 0.8) * 0.3, 1.0)
+    S["tomar_setas"] = _norm(set_, 0.45)
+    rk = np.random.default_rng(5103)                             # keta: un tapón que salta y un vacío hueco que se aleja
+    ket = np.zeros(int(SR * 1.6))
+    _poner(ket, (_seno(2400, 0.03) + 0.5 * _seno(3700, 0.03)) * _decae(0.03, 0.006, 0.0003), 0.0, 0.6)
+    _poner(ket, _filtro(rk.standard_normal(int(SR * 0.25)), 2200, 7000) * np.linspace(1, 0.2, int(SR * 0.25)), 0.12, 0.45)
+    th = _t(1.1)
+    _poner(ket, _filtro(_barrido(300, 110, 1.1), hi=700) * np.sin(np.pi * th / 1.1) * 0.6 + _filtro(rk.standard_normal(len(th)), 150, 600) * np.sin(np.pi * th / 1.1) * 0.25, 0.4)
+    S["tomar_keta"] = _norm(ket, 0.45)
+    rc = np.random.default_rng(5104)                             # caballo: una calma grave que envuelve y un pulso que se va frenando
+    cab = np.zeros(int(SR * 2.2))
+    tw = _t(1.8)
+    _poner(cab, (_seno(110, 1.8) + 0.5 * _seno(165, 1.8) + 0.25 * _seno(220, 1.8)) * np.sin(np.pi * tw / 1.8) ** 2 * 0.45, 0.0)
+    _poner(cab, _filtro(rc.standard_normal(len(tw)), 80, 400) * np.sin(np.pi * tw / 1.8) ** 2 * 0.2, 0.0)
+    for k, t0 in enumerate((0.3, 0.95, 1.7)):
+        _poner(cab, _seno(62, 0.16) * _decae(0.16, 0.05), t0, 0.8 - 0.15 * k)
+    S["tomar_caballo"] = _norm(cab, 0.5)
     S["bajon"] = _norm(_filtro(_barrido(330, 90, 1.6, "sierra"), hi=900) * np.sin(np.pi * _t(1.6) / 1.6), 0.5)
     tem = _seno(140, 1.2) * (0.5 + 0.5 * np.sign(np.sin(PI2 * 11 * _t(1.2)))) * np.sin(np.pi * _t(1.2) / 1.2)
     S["abstinencia"] = _norm(tem + 0.3 * _filtro(ruido(1.2), 200, 900), 0.5)

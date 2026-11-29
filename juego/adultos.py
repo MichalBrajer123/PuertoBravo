@@ -11,8 +11,32 @@ import math
 import random
 
 from . import mundo as M
+from .ajustes import Ajustes
 
 CAPACIDAD = 100         # unidades de mercancía que caben en la mochila
+
+# Cómo se pasa cada efecto (issue 51): los números y las frases están en data/datos/sustancias.json, sección
+# ajustes_sustancias; esto es solo la copia de serie por si faltan. Todo es inventado para el juego, sin dosis reales.
+#   - Cada toma sube (subida_pct del tiempo, con subida_fuerza por ciento de su fuerza), llega a lo más fuerte y baja
+#     (bajada_pct del tiempo, hasta bajada_fuerza por ciento). Después, si la sustancia lo tiene, el bajón de siempre.
+#   - Lo afectado que vas, de 0 a 100, junta todas las tomas sin pasarse nunca de 100: cada una cubre una parte de lo
+#     que queda. Con leve, moderado y severo se dice cómo vas; con severo no hay nada íntimo con nadie.
+#   - Las mezclas: tomas activas de sustancias distintas con el mismo riesgo (mezcla del arquetipo). Con mezcla_aviso se
+#     avisa; con mezcla_riesgo, al hospital, como una sobredosis.
+AJS = Ajustes("ajustes_sustancias", {
+    "leve": 15, "moderado": 35, "severo": 55, "subida_pct": 15, "bajada_pct": 35, "subida_fuerza": 50, "bajada_fuerza": 40,
+    "mezcla_aviso": 3, "mezcla_riesgo": 4,
+}, {
+    "frases_nivel_0": [tr("Se te ha despejado la cabeza.")],
+    "frases_nivel_1": [tr("Lo empiezas a notar: estás un poco tocad[o|a].")],
+    "frases_nivel_2": [tr("Vas bastante afectad[o|a]: te cuesta concentrarte y moverte bien.")],
+    "frases_nivel_3": [tr("Vas muy mal. Apenas controlas lo que haces: hoy no es momento de nada más que de estar a salvo.")],
+    "frases_mezcla": [tr("Lo que llevas encima no se lleva bien con esto. Otra más y acabas en el hospital.")],
+    "frases_sin_consentimiento": [tr("Vas demasiado afectad[o|a] para algo así. {n} no quiere seguir, y es lo justo.")],
+    "frases_sin_consentimiento_solo": [tr("Vas demasiado afectad[o|a] para algo así. Ahora no.")],
+})
+NIVELES = (tr("despejad[o|a]"), tr("un poco tocad[o|a]"), tr("bastante afectad[o|a]"), tr("muy afectad[o|a]"))
+FASES = {"subida": tr("subiendo"), "pico": tr("en lo más fuerte"), "bajada": tr("bajando"), "bajon": tr("bajón")}
 
 
 class Adultos:
@@ -30,6 +54,86 @@ class Adultos:
 
     def sustancia(self, ident):
         return next((s for s in self.dato_adulto("sustancias") if s["id"] == ident), None)
+
+    def arquetipo(self, s):
+        """El arquetipo de una sustancia (sustancias.json), o None si no dice ninguno (un mod antiguo)."""
+        a = (s or {}).get("arquetipo")
+        return next((x for x in self.datos.get("arquetipos_sustancias", []) if x.get("id") == a), None) if a else None
+
+    def ficha_sustancia(self, s):
+        """La ayuda de F1 de una sustancia: lo que hace en el juego, su arquetipo y sus riesgos."""
+        a = self.arquetipo(s)
+        texto = s.get("desc", "")
+        if a:
+            texto += " " + tr("Arquetipo: {nombre}. {desc} Riesgos: {riesgos}").format(nombre=a.get("nombre", a["id"]), desc=a.get("desc", ""), riesgos=a.get("riesgos", ""))
+        return texto.strip()
+
+    # ------------------------------------------------- fases y lo afectado que vas
+    def fase_efecto(self, e):
+        """(fase, fuerza de 0 a 1) de una toma: subida, pico o bajada; el bajón va aparte."""
+        if e.get("bajon"):
+            return "bajon", 0.0
+        total = float(e.get("total") or (self.sustancia(e["id"]) or {}).get("duracion") or e["t"] or 1.0)
+        hecho = max(0.0, min(1.0, 1.0 - e["t"] / total)) if total > 0 else 1.0
+        sube, baja = AJS("subida_pct") / 100.0, AJS("bajada_pct") / 100.0
+        f_sube, f_baja = AJS("subida_fuerza") / 100.0, AJS("bajada_fuerza") / 100.0
+        if hecho < sube:
+            return "subida", f_sube + (1.0 - f_sube) * hecho / sube
+        if hecho > 1.0 - baja:
+            return "bajada", 1.0 - (1.0 - f_baja) * (hecho - (1.0 - baja)) / baja
+        return "pico", 1.0
+
+    def deterioro(self):
+        """Lo afectado que vas, de 0 a 100. Cada toma cubre una parte de lo que queda: nunca pasa de 100."""
+        if not self.modo_adulto():
+            return 0.0
+        libre = 1.0
+        for e in self.j.efectos:
+            if e.get("bajon"):
+                continue
+            s = self.sustancia(e["id"])
+            a = self.arquetipo(s) or {}
+            base = (s or {}).get("deterioro", a.get("deterioro", 0))
+            try:
+                x = max(0.0, min(95.0, float(base))) / 100.0
+            except (TypeError, ValueError):
+                continue
+            libre *= 1.0 - x * self.fase_efecto(e)[1]
+        return round((1.0 - libre) * 100.0, 1)
+
+    def nivel_deterioro(self):
+        """0 despejado, 1 leve, 2 moderado, 3 severo."""
+        d = self.deterioro()
+        return 3 if d >= AJS("severo") else 2 if d >= AJS("moderado") else 1 if d >= AJS("leve") else 0
+
+    def deterioro_txt(self):
+        return NIVELES[self.nivel_deterioro()]
+
+    def sin_consentimiento(self, nombre=None):
+        """Con lo afectado que vas en severo, nada íntimo con nadie (issue 51). Lo dice y devuelve True si lo impide."""
+        if self.nivel_deterioro() < 3:
+            return False
+        self.app.son("error")
+        self.decir(AJS.frase("frases_sin_consentimiento", n=nombre) if nombre else AJS.frase("frases_sin_consentimiento_solo"), True)
+        return True
+
+    def _avisar_deterioro(self):
+        """Dice cómo vas cuando cambia de nivel. Solo cuando cambia, para no repetir."""
+        j = self.j
+        nivel = self.nivel_deterioro()
+        if nivel != getattr(j, "nivel_aviso", 0):
+            j.nivel_aviso = nivel
+            self.decir(AJS.frase("frases_nivel_%d" % nivel))
+
+    def _mezclas(self, nueva=None):
+        """{riesgo: (tomas activas, sustancias distintas)} de lo que llevas encima, contando la nueva toma si la hay."""
+        out = {}
+        ids = [e["id"] for e in self.j.efectos if not e.get("bajon")] + ([nueva] if nueva else [])
+        for ident in ids:
+            for r in (self.arquetipo(self.sustancia(ident)) or {}).get("mezcla", []):
+                n, distintas = out.get(r, (0, set()))
+                out[r] = (n + 1, distintas | {ident})
+        return {r: (n, len(d)) for r, (n, d) in out.items()}
 
     def persona_social(self, ident):
         return next((p for p in self.dato_adulto("personas") if p["id"] == ident), None)
@@ -100,7 +204,9 @@ class Adultos:
                 return
             j.sustancias[ident] -= 1
         activas = sum(1 for e in j.efectos if e["id"] == ident and not e.get("bajon"))
-        j.efectos.append({"id": ident, "t": float(s["duracion"]), "punteria": s.get("punteria", 0.0), "velocidad": s.get("velocidad", 1.0),
+        mezclas = self._mezclas(ident)                           # antes de añadirla: cuenta la toma nueva una vez
+        j.efectos.append({"id": ident, "t": float(s["duracion"]), "total": float(s["duracion"]), "fase": "subida",
+                          "punteria": s.get("punteria", 0.0), "velocidad": s.get("velocidad", 1.0),
                           "dano": s.get("dano", 1.0), "deriva": s.get("deriva", 0.0), "tono": s.get("tono", 0.0)})
         j.adiccion[ident] = min(100.0, j.adiccion.get(ident, 0.0) + s.get("adiccion", 0))
         j.ultima_dosis[ident] = self.dia
@@ -112,8 +218,14 @@ class Adultos:
         if activas + 1 >= s.get("sobredosis", 99):
             self.sobredosis(s)
             return
+        mezcla = [n for n, distintas in mezclas.values() if distintas >= 2]   # la misma sustancia sola ya la cuenta la sobredosis
+        if mezcla and max(mezcla) >= AJS.entero("mezcla_riesgo"):
+            self.sobredosis(s)
+            return
         if activas + 1 == s.get("sobredosis", 99) - 1:
             self.decir(tr("Notas que te has pasado. Una más y acabas en el hospital."))
+        elif mezcla and max(mezcla) >= AJS.entero("mezcla_aviso"):
+            self.decir(AJS.frase("frases_mezcla"))
         nivel = j.adiccion[ident]
         if nivel >= 40 and nivel - s.get("adiccion", 0) < 40:
             self.son("abstinencia", cat="interfaz")
@@ -126,6 +238,7 @@ class Adultos:
         j = self.j
         self.transicion = True
         j.efectos = []
+        j.nivel_aviso = 0
         j.stats["sobredosis"] = j.stats.get("sobredosis", 0) + 1
         self.son("sobredosis", cat="interfaz")
         self.app.vibrar(1.0, 0.3, 900)
@@ -154,11 +267,22 @@ class Adultos:
         if not j.efectos:
             if self.mez.tono_mundo != base:
                 self.mez.tono_mundo = base
+            if getattr(j, "nivel_aviso", 0):
+                self._avisar_deterioro()
             return
         tono = 0.0
         for e in list(j.efectos):
             e["t"] -= dt
             tono += e.get("tono", 0.0)
+            if not e.get("bajon") and e["t"] > 0:
+                fase = self.fase_efecto(e)[0]
+                if fase != e.get("fase", "subida"):
+                    e["fase"] = fase
+                    ultima = max((x for x in j.efectos if x["id"] == e["id"] and not x.get("bajon")), key=lambda x: x["t"])
+                    a = self.arquetipo(self.sustancia(e["id"]))
+                    frase = (a or {}).get("frase_" + fase)
+                    if frase and ultima is e:                    # con varias tomas de lo mismo, solo lo cuenta la última
+                        self.decir(frase)
             if e["t"] <= 0:
                 j.efectos.remove(e)
                 if not e.get("bajon"):
@@ -172,6 +296,19 @@ class Adultos:
                         if b.get("salud"):
                             j.salud = max(5.0, j.salud + b["salud"])
         self.mez.tono_mundo = (1.0 + tono * math.sin(self.t * 1.7) if tono else 1.0) * base
+        self._avisar_deterioro()
+
+    def pasar_efectos(self, segundos):
+        """Al dormir o pasar horas de golpe, el efecto también pasa: lo que se acaba deja su bajón, como al despertar.
+        Un minuto del reloj del juego son dos segundos de efecto."""
+        for e in self.j.efectos:
+            if e.get("bajon") or e["t"] <= segundos:
+                e["t"] = e["t"] - segundos if e.get("bajon") else 0.0
+            else:
+                e["t"] -= segundos
+                e["fase"] = self.fase_efecto(e)[0]
+        if self.j.efectos:
+            self.actualizar_adultos(0.0)
 
     def dia_adultos(self):
         """Lo que cambia cada medianoche: ánimo, adicciones y relaciones."""

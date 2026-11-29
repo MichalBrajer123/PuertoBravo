@@ -1314,6 +1314,8 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         t += tr('. Botiquines: {get}. Ánimo {animo_txt}. Entre los vecinos, {ciudadania_txt}. En la calle, {reputacion_txt}.').format(get=(j.objetos.get('botiquin', 0)), animo_txt=(self.animo_txt()), ciudadania_txt=(self.ciudadania_txt()), reputacion_txt=(self.reputacion_txt()))
         if j.efectos:
             t += tr(" Bajo los efectos de: ") + ", ".join(sorted({(self.sustancia(e["id"]) or {"nombre": e["id"]})["nombre"].lower() + (tr(", con bajón") if e.get("bajon") else "") for e in j.efectos})) + "."
+            if self.nivel_deterioro():
+                t += tr(" Vas {deterioro_txt}.").format(deterioro_txt=self.deterioro_txt())
         if self._abstinencia():
             t += tr(" Tienes síndrome de abstinencia.")
         t += self.necesidades_txt()
@@ -2265,6 +2267,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.pasar_perro(horas * 60)
         if self.en_servidor:
             return                                               # en un servidor el reloj es de todos: dormir no lo adelanta
+        self.pasar_efectos(horas * 60 * 2.0)                     # las sustancias también se pasan (adultos.py)
         self.reloj += horas * 60
         while self.reloj >= 1440:
             self.reloj -= 1440

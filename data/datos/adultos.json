@@ -37,15 +37,23 @@
     {"id": "joya", "nombre": "Una joya", "precio": 400, "afinidad": 16}
   ],
   "sustancias": [
-    {"id": "alcohol", "nombre": "Alcohol", "unidad": "copa", "legal": true, "precio": 6, "duracion": 110, "animo": 6, "punteria": -0.05, "deriva": 0.22, "tono": 0.012,
+    {"id": "alcohol", "arquetipo": "depresor", "nombre": "Alcohol", "unidad": "copa", "legal": true, "precio": 6, "duracion": 110, "animo": 6, "punteria": -0.05, "deriva": 0.22, "tono": 0.012,
      "adiccion": 1.5, "sobredosis": 5, "bajon": {"animo": -4, "duracion": 60}, "desc": "Sube el ánimo y afloja la lengua. Con cada copa caminas más torcido y apuntas peor. A la quinta seguida, acabas en el hospital."},
-    {"id": "hierba", "nombre": "Hierba", "unidad": "bolsita", "precio": 12, "duracion": 130, "animo": 12, "punteria": -0.05, "tono": 0.02,
+    {"id": "hierba", "arquetipo": "cannabinoide", "nombre": "Hierba", "unidad": "bolsita", "precio": 12, "duracion": 130, "animo": 12, "punteria": -0.05, "tono": 0.02,
      "adiccion": 2, "sobredosis": 6, "bajon": {"animo": -5, "duracion": 80}, "desc": "Relaja y sube el ánimo, pero embota los reflejos y la puntería."},
-    {"id": "pastillas", "nombre": "Pastillas", "unidad": "pastilla", "precio": 25, "duracion": 150, "animo": 25, "velocidad": 1.08,
+    {"id": "pastillas", "arquetipo": "empatogeno", "nombre": "Pastillas", "unidad": "pastilla", "precio": 25, "duracion": 150, "animo": 25, "velocidad": 1.08,
      "adiccion": 4, "sobredosis": 3, "bajon": {"animo": -22, "duracion": 150}, "desc": "Euforia durante un rato largo. El bajón de después hunde el ánimo."},
-    {"id": "polvo", "nombre": "Polvo blanco", "unidad": "gramo", "precio": 60, "duracion": 90, "animo": 10, "velocidad": 1.15, "punteria": 0.06,
+    {"id": "polvo", "arquetipo": "estimulante", "nombre": "Polvo blanco", "unidad": "gramo", "precio": 60, "duracion": 90, "animo": 10, "velocidad": 1.15, "punteria": 0.06,
      "adiccion": 7, "sobredosis": 3, "bajon": {"animo": -16, "punteria": -0.06, "duracion": 120}, "desc": "Corres más y apuntas mejor durante minuto y medio. Luego llega el bajón, y engancha mucho."},
-    {"id": "cristal", "nombre": "Cristal", "unidad": "dosis", "precio": 90, "duracion": 100, "animo": 8, "velocidad": 1.25, "dano": 0.75, "punteria": -0.03,
-     "adiccion": 12, "sobredosis": 2, "bajon": {"animo": -30, "salud": -15, "duracion": 150}, "desc": "Corres como nadie y casi no notas los golpes. El bajón te quita salud y ánimo, y es lo que más engancha."}
+    {"id": "cristal", "arquetipo": "estimulante", "nombre": "Cristal", "unidad": "dosis", "precio": 90, "duracion": 100, "animo": 8, "velocidad": 1.25, "dano": 0.75, "punteria": -0.03,
+     "adiccion": 12, "sobredosis": 2, "bajon": {"animo": -30, "salud": -15, "duracion": 150}, "desc": "Corres como nadie y casi no notas los golpes. El bajón te quita salud y ánimo, y es lo que más engancha."},
+    {"id": "tranquilizantes", "arquetipo": "depresor", "nombre": "Tranquilizantes", "unidad": "pastilla", "precio": 20, "duracion": 140, "animo": 6, "velocidad": 0.92, "punteria": -0.06, "deriva": 0.12, "deterioro": 24,
+     "adiccion": 5, "sobredosis": 3, "bajon": {"animo": -8, "duracion": 90}, "desc": "Calman los nervios y lo ralentizan todo: caminas más lento y torcido y apuntas peor. Con alcohol encima, el riesgo se suma."},
+    {"id": "setas", "arquetipo": "psicodelico", "nombre": "Setas", "unidad": "bolsita", "precio": 30, "duracion": 240, "animo": 8, "punteria": -0.08, "deriva": 0.08, "tono": 0.035,
+     "adiccion": 0.5, "sobredosis": 4, "bajon": {"animo": -6, "duracion": 120}, "desc": "Durante un buen rato el mundo suena distinto y apuntas peor. Casi no engancha, pero puede salir un mal viaje."},
+    {"id": "keta", "arquetipo": "disociativo", "nombre": "Keta", "unidad": "dosis", "precio": 40, "duracion": 80, "animo": 4, "velocidad": 0.85, "dano": 0.85, "punteria": -0.1, "deriva": 0.3, "tono": 0.03,
+     "adiccion": 3, "sobredosis": 3, "bajon": {"animo": -8, "duracion": 80}, "desc": "Te deja muy torpe durante un rato corto: el sonido se vuelve hueco, te mueves lento y tambaleándote, y duelen menos los golpes."},
+    {"id": "caballo", "arquetipo": "opioide", "nombre": "Caballo", "unidad": "dosis", "precio": 70, "duracion": 160, "animo": 18, "velocidad": 0.85, "dano": 0.7, "punteria": -0.06, "deriva": 0.1,
+     "adiccion": 14, "sobredosis": 2, "bajon": {"animo": -25, "salud": -10, "duracion": 160}, "desc": "Una calma pesada en la que casi no notas los golpes, pero te mueves lento. Es lo que más engancha, y a la segunda seguida acabas en el hospital."}
   ]
 }

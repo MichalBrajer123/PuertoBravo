@@ -1123,6 +1123,7 @@
  "sustancias": [
   {
    "id": "pa_endrinas",
+   "arquetipo": "depresor",
    "nombre": "Licor de endrinas",
    "unidad": "botella",
    "legal": true,

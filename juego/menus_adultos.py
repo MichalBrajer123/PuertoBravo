@@ -2,6 +2,7 @@
 from .i18n import tr
 import random
 
+from .adultos import FASES
 from .menus import Dialogo, Menu, Opcion
 
 
@@ -230,6 +231,8 @@ def vida_social(p, directo=None):
             if p.apesta():                                       # primero, una ducha (necesidades.py)
                 from .necesidades import AJ as NEC
                 app.decir(NEC.frase("frases_gesto_sucio", n=pers["nombre"]), True)
+                return
+            if p.sin_consentimiento(pers["nombre"]):              # muy afectado, nada íntimo (issue 51)
                 return
             if not en_mi_mapa():
                 return lejos()
@@ -549,21 +552,40 @@ def menu_sustancias(p):
         for s in p.dato_adulto("sustancias"):
             n = j.sustancias.get(s["id"], 0)
             if n > 0:
-                lista.append(Opcion(tr('Tomar {lower}: tienes {n}').format(lower=(s['nombre'].lower()), n=(n)), tomar(s["id"]), ayuda=s["desc"]))
+                lista.append(Opcion(tr('Tomar {lower}: tienes {n}').format(lower=(s['nombre'].lower()), n=(n)), tomar(s["id"]), ayuda=p.ficha_sustancia(s)))
         if not lista:
             lista.append(Opcion(tr("No llevas nada encima"), ayuda=tr("Lo que compres a un proveedor aparece aquí para tomarlo.")))
-        activos = [p.sustancia(e["id"])["nombre"] + (tr(", bajón") if e.get("bajon") else "") + tr(', {int} segundos').format(int=(int(e['t']))) for e in j.efectos if p.sustancia(e["id"])]
+        activos = [p.sustancia(e["id"])["nombre"] + ", " + FASES[p.fase_efecto(e)[0]] + tr(', {int} segundos').format(int=(int(e['t']))) for e in j.efectos if p.sustancia(e["id"])]
         lista.append(Opcion(tr("Efectos ahora mismo: ") + ("; ".join(activos) if activos else "ninguno"),
-                            ayuda=tr("Lo que tienes en el cuerpo y los segundos que le quedan a cada efecto. Detrás de algunos llega un bajón.")))
+                            ayuda=tr("Lo que tienes en el cuerpo, si está subiendo, en lo más fuerte o bajando, y los segundos que le quedan a cada efecto. Detrás de algunos llega un bajón.")))
+        lista.append(Opcion(tr("Cómo vas: {deterioro_txt}").format(deterioro_txt=p.deterioro_txt()),
+                            ayuda=tr("Junta todo lo que llevas encima. Muy afectad[o|a], no puedes ligar, ni pasar la noche con nadie, ni pagar por compañía, ni hacer gestos de cariño: nadie da su consentimiento así. Sentirte despiert[o|a] no quiere decir que vayas bien.")))
         enganches = [tr('{nombre} {int} de 100').format(nombre=(p.sustancia(s)['nombre']), int=(int(n))) for s, n in j.adiccion.items() if p.sustancia(s)]
         lista.append(Opcion(tr("Dependencia: ") + (", ".join(enganches) if enganches else "ninguna") + (tr(". Tienes síndrome de abstinencia") if p._abstinencia() else ""),
                             ayuda=tr("A partir de 40 necesitas tomar cada día o sufres abstinencia. Baja sola poco a poco, y en un hospital te desintoxican.")))
+        lista.append(Opcion(tr("Enciclopedia de sustancias"), lambda: enciclopedia(p),
+                            ayuda=tr("Los tipos de sustancia del juego, con lo que hace cada uno, sus riesgos y qué sustancias son de ese tipo.")))
         lista.append(Opcion(tr('Llevas {carga} de {v} unidades de mercancía; te caben {hueco_mercancia} más. {moc_txt}. Para vender, ponte junto a un peatón sin arma en la mano y pulsa E').format(carga=(p.carga()), v=(100), hueco_mercancia=(p.hueco_mercancia()), moc_txt=(p.moc_txt())),
                             ayuda=tr("La mercancía va en la mochila: cada diez unidades ocupan un hueco. Lo que no quieras llevar encima, guárdalo en el armario de una de tus casas.")))
         lista.append(Opcion(tr("Volver"), lambda: app.cerrar()))
         return lista
     m = Menu(app, tr("Sustancias"), ops, intro=tr("F1 explica el efecto de cada una"))
     app.abrir(m)
+
+
+def enciclopedia(p):
+    """Los arquetipos de las sustancias (sustancias.json): qué hace cada uno en el juego, sus riesgos y sus sustancias."""
+    app = p.app
+
+    def ops():
+        lista = []
+        for a in p.datos.get("arquetipos_sustancias", []):
+            suyas = [s["nombre"] for s in p.dato_adulto("sustancias") if s.get("arquetipo") == a.get("id")]
+            lista.append(Opcion(tr("{nombre}: {sustancias}").format(nombre=a.get("nombre", a.get("id", "")), sustancias=", ".join(suyas) if suyas else tr("ninguna en el juego")),
+                                ayuda=a.get("desc", "") + " " + tr("Riesgos: ") + a.get("riesgos", "")))
+        lista.append(Opcion(tr("Volver"), lambda: app.cerrar()))
+        return lista
+    app.abrir(Menu(app, tr("Enciclopedia de sustancias"), ops, intro=tr("F1 explica cada tipo. Todo es inventado para el juego: no son efectos ni consejos reales")))
 
 
 # ========================================================================= club
@@ -585,6 +607,8 @@ def club(p, l):
         if j.estrellas:
             app.son("error")
             app.decir(tr("El portero te ha reconocido de las noticias y no te deja pasar al reservado."), True)
+            return
+        if p.sin_consentimiento():                               # muy afectado, nada íntimo (issue 51)
             return
         if not p.pagar(p.precio("club_compania", 150)):
             return
@@ -631,7 +655,7 @@ def club(p, l):
             app.decir(tr('Bailas una hora en la pista y sales con otra cara. Son las {hora_txt}.').format(hora_txt=(p.hora_txt())), True)
 
     def privado():
-        if p.pagar(p.precio("club_privado", 60)):
+        if not p.sin_consentimiento() and p.pagar(p.precio("club_privado", 60)):
             p.pasar_horas(0.5)
             p.cambiar_animo(9)
             p.son("cita", cat="interfaz")
@@ -702,7 +726,7 @@ def proveedor(p, l):
                                      Opcion(tr("Comprar 10"), comprar(s, 10), ayuda=tr("Pagas diez unidades al precio de hoy. Tienen que caberte: cada diez unidades ocupan un hueco de la mochila, y llevas cien como mucho.")),
                                      Opcion(tr("Vender 10 al 85 por ciento del precio"), vender(s, 10), ayuda=tr("Si llevas menos de diez, vendes las que tengas. Te pagan en dinero negro y sube tu fama en la calle.")),
                                      Opcion(tr("Vender todo"), vender(s, None), ayuda=tr("Vendes todo lo que llevas de esto al 85 por ciento del precio de hoy, en dinero negro. Sube tu fama en la calle.")),
-                                     Opcion(s["desc"], ayuda=tr("Lo que hace al tomarla. Lo que llevas se toma desde tus sustancias, con Mayúsculas Z.")),
+                                     Opcion(s["desc"], ayuda=p.ficha_sustancia(s) + " " + tr("Lo que hace al tomarla. Lo que llevas se toma desde tus sustancias, con Mayúsculas Z.")),
                                      Opcion(tr("Volver"), lambda: app.cerrar())]))
 
     def ops():

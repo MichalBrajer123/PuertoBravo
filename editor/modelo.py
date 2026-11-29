@@ -207,6 +207,9 @@ class Catalogo:
         if ref == "sitio_noche":
             from .esquema_noches import SITIOS
             return list(SITIOS)
+        if ref == "riesgo_mezcla":
+            from .esquema_sustancias import RIESGOS
+            return list(RIESGOS)
         if ref == "habilidad":
             return [("conduccion", tr("Conducción")), ("punteria", tr("Puntería")), ("resistencia", tr("Resistencia")), ("pesca", tr("Pesca"))]
         if ref == "vendible":                                    # lo que una tienda puede vender además de comida
@@ -244,6 +247,7 @@ class Catalogo:
                  "actividad": ("actividades", b["adultos"].get("actividades", [])), "regalo": ("regalos", b["adultos"].get("regalos", [])),
                  "tipo_noche": ("tipos_noche", b.get("tipos_noche", [])), "articulo_intimo": ("articulos_intimos", b.get("articulos_intimos", [])),
                  "fantasia": ("fantasias", b.get("fantasias", [])),
+                 "arquetipo_sustancia": ("arquetipos_sustancias", b.get("arquetipos_sustancias", [])),
                  "juego_ocio": ("juegos_ocio", b.get("juegos_ocio", [])), "presa_caza": ("presas_caza", b.get("presas_caza", [])),
                  "licencia_ocio": ("licencias_ocio", b.get("licencias_ocio", []))}
         if ref in tabla:
