@@ -1871,6 +1871,29 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
             return abs(pos - tren["s"]) < 60
         return 0 < (pos - tren["s"]) * tren["sentido"] < 200
 
+    def paseo_espera_trafico(self, nx, ny):
+        """Caminando solo, ¿hay que esperar en el bordillo? Sí si el paso siguiente baja a la calzada y viene un vehículo
+        por ella que llegaría en pocos segundos. Con los atropellos realistas un camión o un tractor matan: el paseo mira
+        antes de cruzar, como haría cualquiera."""
+        m = self.mundo
+        if m.tipo == "mar" or m.superficie(nx, ny) != "calzada" or m.superficie(self.j.x, self.j.y) == "calzada":
+            return False
+        for v in self.vehiculos:
+            if v is self.j.veh or abs(getattr(v, "vel", 0.0)) < 1.0:
+                continue
+            rx, ry = nx - v.x, ny - v.y
+            if rx * rx + ry * ry > 60 * 60:
+                continue
+            r = math.radians(v.rumbo)
+            hx, hy = math.sin(r), math.cos(r)
+            if v.vel < 0:
+                hx, hy = -hx, -hy
+            delante = rx * hx + ry * hy                          # cuánto le falta para llegar a la altura del paso
+            lado = abs(rx * hy - ry * hx)                         # a qué distancia pasa del paso
+            if -3 < delante and lado < 5 and delante / abs(v.vel) < 4.5:
+                return True
+        return False
+
     def caminar(self, dt):
         j = self.j
         t = self.app.teclas
@@ -1931,6 +1954,13 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
             self.t_paseo_atasco = 0.0
             return
         self.paseo_esperando_tren = False
+        if solo and self.paseo_espera_trafico(nx, ny):           # y en el bordillo, deja pasar al que viene por la calzada
+            if not getattr(self, "paseo_esperando_coche", False):
+                self.paseo_esperando_coche = True
+                self.decir(tr("Viene un vehículo: esperas en el bordillo a que pase."))
+            self.t_paseo_atasco = 0.0
+            return
+        self.paseo_esperando_coche = False
 
         def libre(x, y):                                         # un vehículo parado tampoco se atraviesa (vehiculos_calle.py)
             return self.mundo.transitable(x, y) and self.vc_bloquea(x, y, ox, oy) is None

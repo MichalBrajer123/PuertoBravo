@@ -13855,10 +13855,8 @@
   "deportivo": "thể thao",
   "drama, comedia, terror...": "chính kịch, hài, kinh dị...",
   "elegante": "thanh lịch",
-  "estilo=número, uno por línea.": "phong cách=số, mỗi dòng một mục.",
   "h, hombre; m, mujer. Uno por línea.": "h, nam; m, nữ. Mỗi dòng một mục.",
   "hablador": "hay nói",
-  "identificador=cómo se dice, uno por línea.": "mã định danh=cách gọi, mỗi dòng một mục.",
   "libre, aspecto, pareja, dinero, cuerpo, o el identificador de un suceso que haya pasado estos días.": "libre, aspecto, pareja, dinero, cuerpo, hoặc mã định danh của một sự việc đã xảy ra trong mấy ngày qua.",
   "moderno": "hiện đại",
   "rebelde": "nổi loạn",
@@ -14395,5 +14393,8 @@
   "¡Respuesta correcta! El público aplaude.": "Câu trả lời chính xác! Khán giả vỗ tay.",
   "¡Todas bien! Llamas al programa y te toca el premio del espectador: {euros} euros, que te ingresan en el acto.": "Đúng hết! Bạn gọi điện cho chương trình và nhận giải thưởng của khán giả: {euros} euro, được chuyển khoản ngay lập tức.",
   "No me interesa": "Không quan tâm",
-  "Uno a uno: Me gusta o No me interesa. Si os gustáis los dos, podéis escribiros.": "Từng người một: Thích hoặc Không quan tâm. Nếu cả hai cùng thích nhau, hai bạn có thể nhắn tin."
+  "Uno a uno: Me gusta o No me interesa. Si os gustáis los dos, podéis escribiros.": "Từng người một: Thích hoặc Không quan tâm. Nếu cả hai cùng thích nhau, hai bạn có thể nhắn tin.",
+  "Uno por línea: el identificador, un signo igual y cómo se dice.": "Mỗi dòng một mục: mã định danh, một dấu bằng và cách gọi.",
+  "Uno por línea: el estilo, un signo igual y el número.": "Mỗi dòng một mục: phong cách, một dấu bằng và con số.",
+  "Viene un vehículo: esperas en el bordillo a que pase.": "Có xe đang tới: bạn đứng chờ trên vỉa hè cho xe đi qua."
 }

@@ -84378,6 +84378,9 @@
 "Uno por línea: comisaria, hospital, hotel, bar, taberna...": [
 "editor/esquema_defensa.py"
 ],
+"Uno por línea: el estilo, un signo igual y el número.": [
+"editor/esquema_vida_protagonista.py"
+],
 "Uno por línea: el identificador del lugar, un igual y la misión tras la que se queda sin dueño. Por ejemplo, sl_bingo=s06. Sin misión, desde el principio.": [
 "editor/esquema_locales.py"
 ],
@@ -84386,6 +84389,9 @@
 ],
 "Uno por línea: el identificador, un igual y cómo se dice. Por ejemplo, elegante=elegante, o calle=de calle. La tienda de ropa agrupa por estos estilos, y la ropa, el calzado y las personas usan el identificador.": [
 "editor/esquema.py"
+],
+"Uno por línea: el identificador, un signo igual y cómo se dice.": [
+"editor/esquema_vida_protagonista.py"
 ],
 "Uno por línea: el nombre interno del tipo, un signo igual y los segundos. Por ejemplo, banco=26.": [
 "editor/esquema_golpes.py"
@@ -86102,6 +86108,9 @@
 ],
 "Viene tu pareja": [
 "editor/esquema_justicia.py"
+],
+"Viene un vehículo: esperas en el bordillo a que pase.": [
+"juego/partida.py"
 ],
 "Viene una amistad": [
 "editor/esquema_justicia.py"
@@ -91917,9 +91926,6 @@
 "estibadora": [
 "data/datos/gente.json"
 ],
-"estilo=número, uno por línea.": [
-"editor/esquema_vida_protagonista.py"
-],
 "estoy cansado|estoy cansada|estas cansado|estas cansada|tengo sueno|que sueno|no he dormido|dormir|has dormido|madrugar|el madrugon": [
 "juego/respuestas_datos1.py"
 ],
@@ -92431,9 +92437,6 @@
 ],
 "húngaro": [
 "juego/i18n.py"
-],
-"identificador=cómo se dice, uno por línea.": [
-"editor/esquema_vida_protagonista.py"
 ],
 "identificadores de lugar": [
 "editor/esquema_estadio_universidad.py",

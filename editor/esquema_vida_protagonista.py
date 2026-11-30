@@ -111,8 +111,8 @@ _NUMEROS = {
 }
 _FRASES = {
     "barba_generos": (tr("Géneros con barba"), tr("h, hombre; m, mujer. Uno por línea.")),
-    "estilos_imagen": (tr("Estilos de imagen"), tr("identificador=cómo se dice, uno por línea.")),
-    "estilos_entrevista": (tr("Lo que suma cada estilo de ropa en una entrevista"), tr("estilo=número, uno por línea.")),
+    "estilos_imagen": (tr("Estilos de imagen"), tr("Uno por línea: el identificador, un signo igual y cómo se dice.")),
+    "estilos_entrevista": (tr("Lo que suma cada estilo de ropa en una entrevista"), tr("Uno por línea: el estilo, un signo igual y el número.")),
     "frases_calle_bien": (tr("La gente, de tu cambio, si impones"), "{n} y {que}"), "frases_calle_mal": (tr("La gente, de tu cambio, si da risa"), "{n} y {que}"),
     "frases_calle_neutro": (tr("La gente, de un cambio que ni fu ni fa"), "{n} y {que}"), "frases_calle_fuerte": (tr("La gente, de que estás fuerte"), "{n}"),
     "frases_calle_peso": (tr("La gente, de que has cogido peso"), "{n}"), "frases_calle_delgado": (tr("La gente, de que has adelgazado mucho"), "{n}"),

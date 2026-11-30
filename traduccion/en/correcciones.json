@@ -13639,10 +13639,8 @@
  "deportivo": "sporty",
  "drama, comedia, terror...": "drama, comedy, horror...",
  "elegante": "elegant",
- "estilo=número, uno por línea.": "style=number, one per line.",
  "h, hombre; m, mujer. Uno por línea.": "h, man; m, woman. One per line.",
  "hablador": "talkative",
- "identificador=cómo se dice, uno por línea.": "identifier=how it's said, one per line.",
  "libre, aspecto, pareja, dinero, cuerpo, o el identificador de un suceso que haya pasado estos días.": "free, look, partner, money, body, or the identifier of an event that has happened these days.",
  "moderno": "modern",
  "rebelde": "rebel",
@@ -14179,5 +14177,8 @@
  "¡Respuesta correcta! El público aplaude.": "Correct answer! The audience applauds.",
  "¡Todas bien! Llamas al programa y te toca el premio del espectador: {euros} euros, que te ingresan en el acto.": "All correct! You call the show and win the viewer's prize: {euros} euros, deposited right away.",
  "No me interesa": "Not interested",
- "Uno a uno: Me gusta o No me interesa. Si os gustáis los dos, podéis escribiros.": "One at a time: Like or Not interested. If you both like each other, you can message."
+ "Uno a uno: Me gusta o No me interesa. Si os gustáis los dos, podéis escribiros.": "One at a time: Like or Not interested. If you both like each other, you can message.",
+ "Uno por línea: el identificador, un signo igual y cómo se dice.": "One per line: the identifier, an equals sign and how it's said.",
+ "Uno por línea: el estilo, un signo igual y el número.": "One per line: the style, an equals sign and the number.",
+ "Viene un vehículo: esperas en el bordillo a que pase.": "A vehicle is coming: you wait on the kerb for it to pass."
 }
