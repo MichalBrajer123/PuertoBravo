@@ -2,7 +2,6 @@
  "textos": {
   "Rocaviva: Deudas de Sangre": "Рокавива: Кровные долги",
   "Puerto Bravo": "Пуэрто Браво",
-  "Una ciudad nueva en la sierra, al norte de Puerto Bravo: Rocaviva, vieja ciudad minera e industrial junto al embalse de Peñanegra y un puerto fluvial en el río Cárcavo. Ocho barrios, tres bandas propias con sus territorios y todo lo que hay en Puerto Bravo: tiendas, bares, hospital, comisaría, taller, banco, casas, negocios, trabajos, iglesia, tren, autobús, aeródromo y barco. Una historia de treinta y cinco misiones con voces, tres bandos, traiciones y cinco finales. Solo se juega sin conexión.": "Новый город в горах, к северу от Пуэрто-Браво: Рокавива, старый шахтёрский и промышленный город у водохранилища Пеньянегра с речным портом на реке Каркаво. Восемь районов, три собственные банды со своими территориями и всё, что есть в Пуэрто-Браво: магазины, бары, больница, полицейский участок, мастерская, банк, дома, бизнесы, работы, церковь, поезд, автобус, аэродром и корабль. История из тридцати пяти миссий с озвучкой, тремя сторонами, предательствами и пятью концовками. Играется только без подключения.",
   "Salida noroeste, carretera de la sierra de Rocaviva": "Северо-западный выезд, горная дорога на Рокавиву",
   "La carretera de la sierra, que sube entre pinares y túneles hasta Rocaviva.": "Горная дорога, которая поднимается среди сосен и тоннелей до Рокавивы.",
   "Desembocadura del Cárcavo, desde el mar": "Устье Каркаво, со стороны моря",
@@ -301,7 +300,6 @@
   "El ayuntamiento la prohibirá en cuanto se entere, así que hay que avisar a todos esta misma tarde. Coge el furgón de la Colonia y reparte las octavillas.": "Мэрия запретит его, как только узнает, так что всех надо предупредить сегодня же. Бери фургон рабочего посёлка и раздавай листовки.",
   "Sube al furgón de la Colonia, que está en la puerta de la Casa del Pueblo.": "Садитесь в фургон рабочего посёлка, он у дверей Народного дома.",
   "el furgón de la Colonia": "фургон рабочего посёлка",
-  "Reparte las octavillas en el mercado, la estación, la Plaza Mayor, El Remolcador y La Colada, por ese orden, en cinco minutos y medio.": "Раздайте листовки на рынке, на вокзале, на Главной площади, в «Эль Ремолкадор» и в «Ла Колада», в этом порядке, за пять с половиной минут.",
   "Toda la ciudad lo sabe. Mañana la fundición se llena.": "Весь город знает. Завтра литейный завод будет полон.",
   "La primera asamblea en veinticinco años. Me tiemblan las manos como el día del último colado.": "Первое собрание за двадцать пять лет. Руки дрожат, как в день последней плавки.",
   "El horno frío": "Холодная печь",
@@ -635,7 +633,6 @@
   "Colegiata de la Virgen de la Roca": "Коллегиальная церковь Девы Скалы",
   "Una iglesia románica con la Virgen de la Roca, patrona de los canteros, y una lápida con once nombres junto a la puerta.": "Романская церковь с Девой Скалы, покровительницей каменотёсов, и плитой с одиннадцатью именами у входа.",
   "Comisaría de Rocaviva": "Полицейский участок Рокавивы",
-  "La comisaría de la ciudad, en un caserón con escudo. Aquí manda la inspectora Elvira Duarte.": "Городской полицейский участок в старом особняке с гербом. Здесь командует инспектор Эльвира Дуарте.",
   "Ayuntamiento de Rocaviva": "Мэрия Рокавивы",
   "Un edificio con torre de reloj. En el salón de plenos hay un cuadro de don Gonzalo Ortigosa inaugurando la presa.": "Здание с часовой башней. В зале заседаний висит картина: дон Гонсало Ортигоса открывает плотину.",
   "Armería La Sierra": "Оружейный магазин «Ла Сьерра»",
@@ -686,8 +683,6 @@
   "Desde aquí, cuando baja el agua, asoma la torre de la iglesia del pueblo que se tragó el embalse. Dicen que a veces suena la campana.": "Отсюда, когда вода спадает, видна колокольня церкви деревни, которую поглотило водохранилище. Говорят, иногда звонит колокол.",
   "Pesquera del embalse": "Рыбацкие мостки у водохранилища",
   "Un embarcadero de tablones sobre el agua verde. Pican lucios y carpas.": "Дощатая пристань над зелёной водой. Клюют щука и карп.",
-  "Aeródromo de la sierra": "Горный аэродром",
-  "Una pista asfaltada junto al embalse, de los hidroaviones contra incendios. Llegan avionetas de línea y se alquilan avionetas.": "Асфальтированная полоса у водохранилища, для пожарных гидросамолётов. Прилетают рейсовые самолёты, и можно взять в аренду лёгкий самолёт.",
   "Salida de la carrera de la presa": "Старт гонки к плотине",
   "Se sube por la carretera del embalse hasta la presa y se vuelve. Gana quien no acaba en el agua.": "По дороге вдоль водохранилища поднимаются до плотины и возвращаются. Побеждает тот, кто не окажется в воде.",
   "Merendero del embalse": "Закусочная у водохранилища",
@@ -742,6 +737,11 @@
   "¡Al agua con [él|ella]!": "[Его|Её] в воду!",
   "Escolta de la Naviera": "Охранник Пароходства",
   "Órdenes del señor Ortigosa.": "Приказ сеньора Ортигосы.",
-  "Nadie pasa a la villa sin cita.": "Без приглашения на виллу никто не проходит."
+  "Nadie pasa a la villa sin cita.": "Без приглашения на виллу никто не проходит.",
+  "La comisaría de la ciudad, en un caserón con escudo. La dirige la inspectora Elvira Duarte.": "Городской полицейский участок в старом особняке с гербом. Им руководит инспектор Эльвира Дуарте.",
+  "Aeropuerto de Peñanegra": "Аэропорт Пеньянегра",
+  "En las afueras, al pie de la presa: una terminal pequeña y la pista de los hidroaviones contra incendios. Salen aviones de pasajeros a las otras ciudades, y se alquilan avionetas y helicópteros.": "На окраине, у подножия плотины: небольшой терминал и полоса пожарных гидросамолётов. Отсюда летают пассажирские самолёты в другие города, и можно арендовать легкомоторный самолёт или вертолёт.",
+  "Reparte las octavillas en el mercado, la estación, El Mazo, El Remolcador y La Colada, por ese orden, en cinco minutos y medio.": "Раздайте листовки на рынке, на вокзале, в «Эль Масо», в «Эль Ремолкадор» и в «Ла Колада», в этом порядке, за пять с половиной минут.",
+  "Una ciudad nueva en la sierra, al norte de Puerto Bravo: Rocaviva, vieja ciudad minera e industrial junto al embalse de Peñanegra y un puerto fluvial en el río Cárcavo. Ocho barrios, tres bandas propias con sus territorios y todo lo que hay en Puerto Bravo: tiendas, bares, hospital, comisaría, taller, banco, casas, negocios, trabajos, iglesia, tren, tranvía, autobús, aeropuerto y barco. Una historia de treinta y cinco misiones con voces, tres bandos, traiciones y cinco finales. Solo se juega sin conexión.": "Новый город в горах, к северу от Пуэрто-Браво: Рокавива, старый шахтёрский и промышленный город у водохранилища Пеньянегра с речным портом на реке Каркаво. Восемь районов, три собственные банды со своими территориями и всё, что есть в Пуэрто-Браво: магазины, бары, больница, полицейский участок, мастерская, банк, дома, бизнесы, работы, церковь, поезд, трамвай, автобус, аэропорт и корабль. История из тридцати пяти миссий с озвучкой, тремя сторонами, предательствами и пятью концовками. Играется только без подключения."
  }
 }

@@ -1855,6 +1855,18 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
                 self.app.son("menu_atras")
                 self.decir(mensaje, True)
 
+    def paseo_espera_tren(self, nx, ny):
+        """Caminando solo, ¿hay que esperar antes de pisar la vía del tren? Sí si el paso siguiente entra en ella y el tren
+        viene por ese lado, o está parado al lado. Con los atropellos realistas, un tren mata: el paseo no se le echa encima."""
+        tren = getattr(self, "tren", None)
+        m = self.mundo
+        if not tren or getattr(m, "tren_eje", None) is None or not m.en_via_tren(nx, ny) or m.en_via_tren(self.j.x, self.j.y):
+            return False
+        pos = nx if m.tren_eje == "H" else ny
+        if tren.get("parado"):
+            return abs(pos - tren["s"]) < 60
+        return 0 < (pos - tren["s"]) * tren["sentido"] < 200
+
     def caminar(self, dt):
         j = self.j
         t = self.app.teclas
@@ -1908,6 +1920,13 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         nx, ny = j.x + dx * paso, j.y + dy * paso
         movido = 0.0
         ox, oy = j.x, j.y
+        if solo and self.paseo_espera_tren(nx, ny):              # caminando solo, se para antes de la vía y deja pasar el tren
+            if not getattr(self, "paseo_esperando_tren", False):
+                self.paseo_esperando_tren = True
+                self.decir(tr("Viene el tren: esperas a que pase antes de cruzar la vía."), True)
+            self.t_paseo_atasco = 0.0
+            return
+        self.paseo_esperando_tren = False
 
         def libre(x, y):                                         # un vehículo parado tampoco se atraviesa (vehiculos_calle.py)
             return self.mundo.transitable(x, y) and self.vc_bloquea(x, y, ox, oy) is None

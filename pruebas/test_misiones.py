@@ -90,7 +90,10 @@ def _jugar_mision(robot, m):
                 robot.frames(4)
             assert ms["generado"], f"{m['id']}: no aparecen enemigos. {robot.dicho()}"
             for e in list(ms["enemigos"]):
-                p.danar_persona(e, 9999)
+                if getattr(e, "intimidar", False):              # al que solo hay que asustar se le hace rendirse, no se le mata
+                    p.rendir_persona(e)
+                else:
+                    p.danar_persona(e, 9999)
         elif tipo == "recoger":
             if ms.get("pendiente"):
                 _ir_a(robot, l)
@@ -248,7 +251,14 @@ def test_todas_las_misiones(robot):
     otras_ramas = [m["id"] for m in p.datos["misiones"] if (m.get("si_clave") or m.get("si_cruce")) and not p.cumple_decision(m)]
     faltan = [m["id"] for m in p.datos["misiones"] if m["id"] not in p.completadas and not m.get("adultos") and m["id"] not in otras_ramas]
     assert not faltan, f"faltan: {faltan}"
-    assert len(p.completadas) == total - len(otras_ramas) and len(otras_ramas) == 9          # seis de las encrucijadas, dos de los tres finales cruzados y una de las dos ramas del buen camino
+    import json
+    import os
+    from juego import rutas
+    with open(os.path.join(rutas.DATA, "mods", "rocaviva.json"), encoding="utf-8") as f:
+        de_rocaviva = {m["id"] for m in json.load(f)["misiones"]}
+    otras_rv = [i for i in otras_ramas if i in de_rocaviva]
+    assert len(p.completadas) == total - len(otras_ramas) and len(otras_ramas) - len(otras_rv) == 9          # seis de las encrucijadas, dos de los tres finales cruzados y una de las dos ramas del buen camino
+    assert len(otras_rv) == 14 and {"rv_bando", "rv_carta"} <= set(p.decisiones)     # Rocaviva (1.8.1): dos de sus tres bandos, de cinco misiones, y cuatro de sus cinco finales
     assert set(p.decisiones) >= {"concejal", "cooperativa", "trono", "oc_nombre", "_final"}          # ha pasado por las cuatro encrucijadas
     assert set(p.decisiones) >= {"cartera", "proteccion", "mordida", "_final_honrado"}               # y por el buen camino, hasta uno de sus finales
     assert p.j.dinero > 100000

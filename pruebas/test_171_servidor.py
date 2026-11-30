@@ -1186,7 +1186,12 @@ def test_lo_nuevo_de_la_1_7_1_jugando_conectado_a_un_servidor(dos, tmp_path):
         srv = b_.srv
         ja = srv.jugadores[pa.red.id]
         # ---- tanda 2: el servidor conoce todas las armas y todos los vehículos de esta versión, también los nuevos
-        assert {i for i, a in pa.armas_d.items() if a.get("tipo") != "defensa"} <= set(srv.mundo["armas"]) and set(pa.modelos) <= set(srv.mundo["modelos"])      # el espray de defensa no lo lleva el servidor
+        # el espray de defensa no lo lleva el servidor, ni lo de los mods que solo se juegan sin conexión (Rocaviva, 1.8.1)
+        from juego import mundo as MU
+        sin_red_armas, sin_red_veh = MU.solo_sin_conexion(pa.datos, "armas"), MU.solo_sin_conexion(pa.datos, "vehiculos")
+        assert {"rv_pico", "rv_martillo", "rv_escopeta_monte"} <= sin_red_armas and not sin_red_armas & set(srv.mundo["armas"])
+        assert {i for i, a in pa.armas_d.items() if a.get("tipo") != "defensa"} - sin_red_armas <= set(srv.mundo["armas"])
+        assert set(pa.modelos) - sin_red_veh <= set(srv.mundo["modelos"]) and not sin_red_veh & set(srv.mundo["modelos"])
         assert {"uzi", "carabina", "ballesta", "minigun", "hacha", "pistola_rafagas", "escopeta_corredera", "rifle_palanca", "fusil_semi", "lanzagranadas"} <= set(srv.mundo["armas"])
         assert "furgon_asalto" in srv.mundo["modelos"] and srv.mundo["huella"] == a.app._huella_datos and pa.sv["mundo"]["igual"]
         # con un arma nueva en la mano, el servidor la reconoce (no «cuenta como ir con las manos») y decide el disparo

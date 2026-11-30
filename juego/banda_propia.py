@@ -26,6 +26,7 @@ las sedes están en los datos (data/datos/banda_propia.json) y en el editor de m
 from .i18n import tr
 import random
 
+from . import sistemas
 from .ajustes import Ajustes
 
 AJ = Ajustes("banda_propia", {
@@ -500,8 +501,7 @@ class BandaPropia:
         return cupo(self.j)
 
     def bp_precio_candidato(self):
-        from .sistemas import PRECIO_RECLUTA
-        return int(self.precio("recluta", PRECIO_RECLUTA) * AJ("candidato_pct") / 100.0)
+        return int(self.precio("recluta", sistemas.PRECIO_RECLUTA) * AJ("candidato_pct") / 100.0)
 
     def bp_aceptar_candidato(self, c):
         bp, j = self.bp(), self.j

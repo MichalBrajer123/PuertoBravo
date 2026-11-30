@@ -1057,7 +1057,7 @@ def test_en_las_misiones_de_reparto_eliges_entre_el_vehiculo_que_te_dan_y_el_tuy
     from juego.menus import Dialogo
     p = _calle_vacia(robot)
     libres = sorted(m["id"] for m in p.datos["misiones"] if m.get("vehiculo_libre"))
-    assert libres == ["cd02", "m06", "of01", "v02", "x05"]
+    assert libres == ["cd02", "m06", "of01", "rh1", "rvh1", "rvs2", "v02", "x05"]          # y tres de Rocaviva (1.8.1)
     for m in p.datos["misiones"]:                                # y en todas ellas el vehículo se da abierto: no hay que robarlo
         if m.get("vehiculo_libre"):
             assert all(q.get("abierto") for q in m["pasos"] if q["tipo"] == "robar"), m["id"]

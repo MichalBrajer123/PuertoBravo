@@ -2,7 +2,6 @@
  "textos": {
   "Rocaviva: Deudas de Sangre": "Rocaviva: Nợ Máu",
   "Puerto Bravo": "Puerto Bravo",
-  "Una ciudad nueva en la sierra, al norte de Puerto Bravo: Rocaviva, vieja ciudad minera e industrial junto al embalse de Peñanegra y un puerto fluvial en el río Cárcavo. Ocho barrios, tres bandas propias con sus territorios y todo lo que hay en Puerto Bravo: tiendas, bares, hospital, comisaría, taller, banco, casas, negocios, trabajos, iglesia, tren, autobús, aeródromo y barco. Una historia de treinta y cinco misiones con voces, tres bandos, traiciones y cinco finales. Solo se juega sin conexión.": "Một thành phố mới trên núi, phía bắc Puerto Bravo: Rocaviva, thành phố mỏ và công nghiệp lâu đời bên hồ chứa Peñanegra, với một cảng sông trên sông Cárcavo. Tám khu phố, ba băng đảng riêng với lãnh địa của mình và mọi thứ có ở Puerto Bravo: cửa hàng, quán bar, bệnh viện, đồn cảnh sát, xưởng sửa xe, ngân hàng, nhà ở, cơ sở kinh doanh, việc làm, nhà thờ, tàu hỏa, xe buýt, sân bay và tàu thủy. Một cốt truyện ba mươi lăm nhiệm vụ có lồng tiếng, ba phe, những cuộc phản bội và năm cái kết. Chỉ chơi ngoại tuyến.",
   "Salida noroeste, carretera de la sierra de Rocaviva": "Lối ra phía tây bắc, đường núi đi Rocaviva",
   "La carretera de la sierra, que sube entre pinares y túneles hasta Rocaviva.": "Đường núi, leo lên giữa rừng thông và đường hầm tới Rocaviva.",
   "Desembocadura del Cárcavo, desde el mar": "Cửa sông Cárcavo, nhìn từ phía biển",
@@ -301,7 +300,6 @@
   "El ayuntamiento la prohibirá en cuanto se entere, así que hay que avisar a todos esta misma tarde. Coge el furgón de la Colonia y reparte las octavillas.": "Tòa thị chính sẽ cấm ngay khi biết chuyện, nên phải báo cho mọi người ngay chiều nay. Lấy xe thùng của Khu Tập Thể và đi phát truyền đơn.",
   "Sube al furgón de la Colonia, que está en la puerta de la Casa del Pueblo.": "Lên xe thùng của Khu Tập Thể, đang đỗ trước cửa Nhà Nhân Dân.",
   "el furgón de la Colonia": "xe thùng của Khu Tập Thể",
-  "Reparte las octavillas en el mercado, la estación, la Plaza Mayor, El Remolcador y La Colada, por ese orden, en cinco minutos y medio.": "Phát truyền đơn ở chợ, nhà ga, Quảng trường Lớn, El Remolcador và La Colada, theo đúng thứ tự đó, trong năm phút rưỡi.",
   "Toda la ciudad lo sabe. Mañana la fundición se llena.": "Cả thành phố biết rồi. Ngày mai xưởng đúc sẽ chật kín người.",
   "La primera asamblea en veinticinco años. Me tiemblan las manos como el día del último colado.": "Cuộc họp đầu tiên sau hai mươi lăm năm. Tay tôi run như cái ngày mẻ đúc cuối cùng.",
   "El horno frío": "Lò nguội",
@@ -635,7 +633,6 @@
   "Colegiata de la Virgen de la Roca": "Nhà thờ lớn Đức Mẹ Đá",
   "Una iglesia románica con la Virgen de la Roca, patrona de los canteros, y una lápida con once nombres junto a la puerta.": "Một nhà thờ kiểu Roman thờ Đức Mẹ Đá, bổn mạng của thợ đá, và một tấm bia khắc mười một cái tên cạnh cửa.",
   "Comisaría de Rocaviva": "Đồn cảnh sát Rocaviva",
-  "La comisaría de la ciudad, en un caserón con escudo. Aquí manda la inspectora Elvira Duarte.": "Đồn cảnh sát của thành phố, trong một tòa nhà lớn có gắn huy hiệu. Ở đây nữ thanh tra Elvira Duarte là người chỉ huy.",
   "Ayuntamiento de Rocaviva": "Tòa thị chính Rocaviva",
   "Un edificio con torre de reloj. En el salón de plenos hay un cuadro de don Gonzalo Ortigosa inaugurando la presa.": "Một tòa nhà có tháp đồng hồ. Trong phòng họp có bức tranh ông Gonzalo Ortigosa khánh thành con đập.",
   "Armería La Sierra": "Cửa hàng vũ khí La Sierra",
@@ -686,8 +683,6 @@
   "Desde aquí, cuando baja el agua, asoma la torre de la iglesia del pueblo que se tragó el embalse. Dicen que a veces suena la campana.": "Từ đây, khi nước rút, ngọn tháp nhà thờ của ngôi làng bị hồ chứa nuốt chửng lại nhô lên. Người ta nói đôi khi chuông vẫn còn đổ.",
   "Pesquera del embalse": "Chỗ câu cá ở hồ chứa",
   "Un embarcadero de tablones sobre el agua verde. Pican lucios y carpas.": "Một bến gỗ trên mặt nước xanh. Cá chó và cá chép cắn câu.",
-  "Aeródromo de la sierra": "Sân bay dã chiến vùng núi",
-  "Una pista asfaltada junto al embalse, de los hidroaviones contra incendios. Llegan avionetas de línea y se alquilan avionetas.": "Một đường băng trải nhựa bên hồ chứa, dành cho thủy phi cơ chữa cháy. Có máy bay nhỏ chạy tuyến cố định và cho thuê máy bay nhỏ.",
   "Salida de la carrera de la presa": "Vạch xuất phát cuộc đua lên đập",
   "Se sube por la carretera del embalse hasta la presa y se vuelve. Gana quien no acaba en el agua.": "Chạy theo đường hồ chứa lên tới đập rồi quay về. Ai không rơi xuống nước thì thắng.",
   "Merendero del embalse": "Khu dã ngoại bên hồ chứa",
@@ -742,6 +737,11 @@
   "¡Al agua con [él|ella]!": "Quăng [thằng đó|con đó] xuống nước!",
   "Escolta de la Naviera": "Vệ sĩ của Hãng tàu",
   "Órdenes del señor Ortigosa.": "Lệnh của ông Ortigosa.",
-  "Nadie pasa a la villa sin cita.": "Không ai được vào biệt thự nếu không có hẹn."
+  "Nadie pasa a la villa sin cita.": "Không ai được vào biệt thự nếu không có hẹn.",
+  "La comisaría de la ciudad, en un caserón con escudo. La dirige la inspectora Elvira Duarte.": "Đồn cảnh sát của thành phố, trong một tòa nhà lớn có gắn huy hiệu. Người đứng đầu là nữ thanh tra Elvira Duarte.",
+  "Aeropuerto de Peñanegra": "Sân bay Peñanegra",
+  "En las afueras, al pie de la presa: una terminal pequeña y la pista de los hidroaviones contra incendios. Salen aviones de pasajeros a las otras ciudades, y se alquilan avionetas y helicópteros.": "Ở ngoại ô, dưới chân đập: một nhà ga nhỏ và đường băng của thủy phi cơ chữa cháy. Có máy bay chở khách đi các thành phố khác, và cho thuê máy bay nhỏ và trực thăng.",
+  "Reparte las octavillas en el mercado, la estación, El Mazo, El Remolcador y La Colada, por ese orden, en cinco minutos y medio.": "Phát truyền đơn ở chợ, nhà ga, El Mazo, El Remolcador và La Colada, theo đúng thứ tự đó, trong năm phút rưỡi.",
+  "Una ciudad nueva en la sierra, al norte de Puerto Bravo: Rocaviva, vieja ciudad minera e industrial junto al embalse de Peñanegra y un puerto fluvial en el río Cárcavo. Ocho barrios, tres bandas propias con sus territorios y todo lo que hay en Puerto Bravo: tiendas, bares, hospital, comisaría, taller, banco, casas, negocios, trabajos, iglesia, tren, tranvía, autobús, aeropuerto y barco. Una historia de treinta y cinco misiones con voces, tres bandos, traiciones y cinco finales. Solo se juega sin conexión.": "Một thành phố mới trên núi, phía bắc Puerto Bravo: Rocaviva, thành phố mỏ và công nghiệp lâu đời bên hồ chứa Peñanegra, với một cảng sông trên sông Cárcavo. Tám khu phố, ba băng đảng riêng với lãnh địa của mình và mọi thứ có ở Puerto Bravo: cửa hàng, quán bar, bệnh viện, đồn cảnh sát, xưởng sửa xe, ngân hàng, nhà ở, cơ sở kinh doanh, việc làm, nhà thờ, tàu hỏa, xe điện, xe buýt, sân bay và tàu thủy. Một cốt truyện ba mươi lăm nhiệm vụ có lồng tiếng, ba phe, những cuộc phản bội và năm cái kết. Chỉ chơi ngoại tuyến."
  }
 }

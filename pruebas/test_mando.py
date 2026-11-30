@@ -132,6 +132,11 @@ def test_mando_al_volante_y_reasignar(robot):
         if o is not v:
             p.quitar_vehiculo(o)
     p.plazas_usadas.update(pl["id"] for pl in p.mundo.aparcados)
+    for _ in range(60):                                 # forzado y sin llave: primero se le hace el puente (1.8.1)
+        if not getattr(v, "motor_apagado", False):
+            break
+        robot.frames(5)
+    assert not v.motor_apagado
     md.eje("rt", 1.0)                                   # gatillo derecho: acelerar
     robot.frames(60)
     assert v.vel > 4

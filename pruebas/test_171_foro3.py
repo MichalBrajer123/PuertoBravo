@@ -925,7 +925,8 @@ def test_las_dieciseis_persecuciones_de_la_historia_arrancan_con_la_explicacion(
         l = p.lugares.get(pasos[0].get("lugar", ""))
         if l is None or l.mapa != p.mundo.id:
             continue
-        p.iniciar_mision({"id": "pr_" + m["id"], "titulo": m["titulo"], "lugar": m["lugar"], "requiere": [], "repetible": True, "pasos": [dict(pasos[0])]})
+        p.iniciar_mision({"id": "pr_" + m["id"], "titulo": m["titulo"], "lugar": m["lugar"], "requiere": [], "repetible": True,
+                         "pasos": [{k: v for k, v in pasos[0].items() if not k.startswith("si_")}]})     # sola, sin la decisión de la que depende (Rocaviva)
         _dialogos(robot)
         robot.frames(3)
         ms = p.mision

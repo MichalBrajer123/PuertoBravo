@@ -4259,6 +4259,9 @@
 "Aeropuerto de Monteferro": [
 "data/datos/mapas/monteferro.json"
 ],
+"Aeropuerto de Peñanegra": [
+"data/mods/rocaviva.json"
+],
 "Aeropuerto de Puerto Bravo": [
 "data/datos/ciudad.json"
 ],
@@ -4288,9 +4291,6 @@
 ],
 "Aeródromo de Villaseca": [
 "data/datos/mapas/villaseca.json"
-],
-"Aeródromo de la sierra": [
-"data/mods/rocaviva.json"
 ],
 "Aeródromo de {nombre}": [
 "juego/mundo.py"
@@ -28199,6 +28199,9 @@
 "En la verbena del año pasado bailé hasta las cinco. Con mi rodilla. Estuve una semana sin poder bajar la escalera, pero mereció la pena.": [
 "juego/respuestas_datos1.py"
 ],
+"En las afueras, al pie de la presa: una terminal pequeña y la pista de los hidroaviones contra incendios. Salen aviones de pasajeros a las otras ciudades, y se alquilan avionetas y helicópteros.": [
+"data/mods/rocaviva.json"
+],
 "En las afueras: una terminal pequeña, una pista y un hangar. Salen aviones de pasajeros a las otras ciudades, y se alquilan avionetas y helicópteros.": [
 "juego/mundo.py",
 "data/datos/ciudad.json",
@@ -40933,7 +40936,7 @@
 "La comisaría de San Lucero. Aquí, por lo menos, la policía no está comprada.": [
 "data/datos/mapas/san_lucero.json"
 ],
-"La comisaría de la ciudad, en un caserón con escudo. Aquí manda la inspectora Elvira Duarte.": [
+"La comisaría de la ciudad, en un caserón con escudo. La dirige la inspectora Elvira Duarte.": [
 "data/mods/rocaviva.json"
 ],
 "La comisaría de la sierra.": [
@@ -65485,7 +65488,7 @@
 "Reparte el pan en el molino, en los girasoles, en la era y en la fuente. Tienes tres minutos y medio.": [
 "data/datos/misiones_extra3.json"
 ],
-"Reparte las octavillas en el mercado, la estación, la Plaza Mayor, El Remolcador y La Colada, por ese orden, en cinco minutos y medio.": [
+"Reparte las octavillas en el mercado, la estación, El Mazo, El Remolcador y La Colada, por ese orden, en cinco minutos y medio.": [
 "data/mods/rocaviva.json"
 ],
 "Reparten comida a quien la necesita. Siempre faltan manos.": [
@@ -79949,7 +79952,7 @@
 "Una ciudad grande y nueva en la costa oeste: seis barrios, tres bandas, más de cincuenta lugares y una historia propia en veintiuna misiones, en una ciudad en sequía donde el agua es el contrabando. Con vida honrada, cinco vehículos, tres armas, tres carreras y dos personajes.": [
 "data/mods/bahia_del_ocaso.json"
 ],
-"Una ciudad nueva en la sierra, al norte de Puerto Bravo: Rocaviva, vieja ciudad minera e industrial junto al embalse de Peñanegra y un puerto fluvial en el río Cárcavo. Ocho barrios, tres bandas propias con sus territorios y todo lo que hay en Puerto Bravo: tiendas, bares, hospital, comisaría, taller, banco, casas, negocios, trabajos, iglesia, tren, autobús, aeródromo y barco. Una historia de treinta y cinco misiones con voces, tres bandos, traiciones y cinco finales. Solo se juega sin conexión.": [
+"Una ciudad nueva en la sierra, al norte de Puerto Bravo: Rocaviva, vieja ciudad minera e industrial junto al embalse de Peñanegra y un puerto fluvial en el río Cárcavo. Ocho barrios, tres bandas propias con sus territorios y todo lo que hay en Puerto Bravo: tiendas, bares, hospital, comisaría, taller, banco, casas, negocios, trabajos, iglesia, tren, tranvía, autobús, aeropuerto y barco. Una historia de treinta y cinco misiones con voces, tres bandos, traiciones y cinco finales. Solo se juega sin conexión.": [
 "data/mods/rocaviva.json"
 ],
 "Una clínica privada con moqueta y música ambiental.": [
@@ -80655,9 +80658,6 @@
 ],
 "Una pieza subida del fondo": [
 "editor/esquema_limpieza.py"
-],
-"Una pista asfaltada junto al embalse, de los hidroaviones contra incendios. Llegan avionetas de línea y se alquilan avionetas.": [
-"data/mods/rocaviva.json"
 ],
 "Una pista de tenis sobre la arena y la caseta de salida de la travesía a nado y del triatlón.": [
 "data/datos/ciudad.json"
@@ -83473,6 +83473,9 @@
 ],
 "Viene con uno de ellos, al azar, cuando no le pides uno de tu garaje.": [
 "editor/esquema.py"
+],
+"Viene el tren: esperas a que pase antes de cruzar la vía.": [
+"juego/partida.py"
 ],
 "Viene tormenta y tengo media cosecha en la Viña Vieja. ¿Sabes llevar un tractor? Da igual, se aprende.": [
 "data/mods/valdeolmos.json"

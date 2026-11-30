@@ -273,7 +273,7 @@ def test_recorrer_a_pie_todas_las_paradas_estaciones_y_aeropuertos(robot):
                 if math.hypot(j.x - l.x, j.y - l.y) < 2.5 or not getattr(p, "paseo_auto", False):
                     break                                                     # el paseo te deja en la puerta
             llegada = math.hypot(j.x - l.x, j.y - l.y)
-            assert llegada < 9, f"{l.id}: el paseo se queda a {llegada:.0f} metros. {app.voz.registro[-3:]}"
+            assert llegada < 9, f"{l.id}: el paseo se queda a {llegada:.0f} metros. {app.voz.registro[-12:]} {getattr(p, "paseo_auto", None)} {p.gps and p.gps.get("nombre")}"
             metros += inicio
             robot.frames(15)
             assert p.lugar_cercano(16) is l, l.id                             # es el lugar que tienes delante
@@ -290,7 +290,7 @@ def test_recorrer_a_pie_todas_las_paradas_estaciones_y_aeropuertos(robot):
             # está en la lista de lugares y en el radar
             assert l.id in p.lugares and l in [x for x in p.mundo.lugares.values()]
             visitados[l.tipo] += 1
-    assert visitados == {"tranvia": 44, "tren": 10, "aeropuerto": 10}, visitados          # cuatro aeropuertos y seis aeródromos
+    assert visitados == {"tranvia": 60, "tren": 11, "aeropuerto": 11}, visitados          # cinco aeropuertos (con Rocaviva, 1.8.1) y seis aeródromos
     assert metros > 6000
 
 

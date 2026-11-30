@@ -174,7 +174,8 @@ def test_aeropuerto(robot):
     m = app.pila[-1]
     textos = [o.texto for o in m.opciones]
     vuelos = [t for t in textos if t.startswith("Vuelo a ")]
-    assert len(vuelos) == 3 and all(": 180 euros" in t for t in vuelos)       # a las otras tres ciudades
+    otras = sum(1 for m in p.mapas.values() if m.tipo == "ciudad" and m.id != p.mundo.id)
+    assert len(vuelos) == otras == 4 and all(": 180 euros" in t for t in vuelos)       # a las otras ciudades: tres y Rocaviva (1.8.1)
     assert "Alquilar una avioneta: 600 euros" in textos and "Alquilar un helicóptero: 900 euros" in textos
     # vuelo de pasajeros con trayecto: despegue, cabina, y aterrizas en el otro aeropuerto
     app.viajes_en_pruebas = True

@@ -4,7 +4,7 @@
   "autor": "Puerto Bravo",
   "version": "1.0",
   "sin_conexion": true,
-  "descripcion": "Una ciudad nueva en la sierra, al norte de Puerto Bravo: Rocaviva, vieja ciudad minera e industrial junto al embalse de Peñanegra y un puerto fluvial en el río Cárcavo. Ocho barrios, tres bandas propias con sus territorios y todo lo que hay en Puerto Bravo: tiendas, bares, hospital, comisaría, taller, banco, casas, negocios, trabajos, iglesia, tren, autobús, aeródromo y barco. Una historia de treinta y cinco misiones con voces, tres bandos, traiciones y cinco finales. Solo se juega sin conexión."
+  "descripcion": "Una ciudad nueva en la sierra, al norte de Puerto Bravo: Rocaviva, vieja ciudad minera e industrial junto al embalse de Peñanegra y un puerto fluvial en el río Cárcavo. Ocho barrios, tres bandas propias con sus territorios y todo lo que hay en Puerto Bravo: tiendas, bares, hospital, comisaría, taller, banco, casas, negocios, trabajos, iglesia, tren, tranvía, autobús, aeropuerto y barco. Una historia de treinta y cinco misiones con voces, tres bandos, traiciones y cinco finales. Solo se juega sin conexión."
  },
  "lugares": [
   {
@@ -259,7 +259,7 @@
     7
    ],
    "lado": "N",
-   "pos": 62,
+   "pos": 18,
    "orden": 11,
    "desc": "Una marquesina con un banco y el cartel de la línea. El tranvía recorre Rocaviva parando en todos los barrios."
   }
@@ -1837,12 +1837,12 @@
     },
     {
      "tipo": "ruta",
-     "texto": "Reparte las octavillas en el mercado, la estación, la Plaza Mayor, El Remolcador y La Colada, por ese orden, en cinco minutos y medio.",
+     "texto": "Reparte las octavillas en el mercado, la estación, El Mazo, El Remolcador y La Colada, por ese orden, en cinco minutos y medio.",
      "limite": 330,
      "puntos": [
       "rv_mercado_abastos",
       "rv_estacion",
-      "rv_plaza_mayor",
+      "rv_taberna_mazo",
       "rv_remolcador",
       "rv_taberna_colada"
      ]
@@ -3637,6 +3637,14 @@
     ],
     [
      9,
+     6
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     8,
      8
     ],
     [
@@ -4200,7 +4208,7 @@
      ],
      "lado": "S",
      "pos": 36,
-     "desc": "La comisaría de la ciudad, en un caserón con escudo. Aquí manda la inspectora Elvira Duarte."
+     "desc": "La comisaría de la ciudad, en un caserón con escudo. La dirige la inspectora Elvira Duarte."
     },
     {
      "id": "rv_ayuntamiento",
@@ -4539,18 +4547,17 @@
      "agua": "lago"
     },
     {
-     "id": "rv_aerodromo",
-     "nombre": "Aeródromo de la sierra",
+     "id": "rv_aeropuerto",
+     "nombre": "Aeropuerto de Peñanegra",
      "tipo": "aeropuerto",
      "bloque": [
-      3,
-      6
+      8,
+      7
      ],
-     "lado": "S",
-     "pos": 36,
-     "desc": "Una pista asfaltada junto al embalse, de los hidroaviones contra incendios. Llegan avionetas de línea y se alquilan avionetas.",
-     "precio": 120,
-     "aerodromo": true
+     "lado": "N",
+     "pos": 62,
+     "desc": "En las afueras, al pie de la presa: una terminal pequeña y la pista de los hidroaviones contra incendios. Salen aviones de pasajeros a las otras ciudades, y se alquilan avionetas y helicópteros.",
+     "precio": 180
     },
     {
      "id": "rv_carrera_presa",

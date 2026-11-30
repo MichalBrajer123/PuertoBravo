@@ -1388,7 +1388,7 @@ def _simular(robot, nivel, dias=60, semilla=1):
     j.dinero, j.banda, j.banda_nombre = 60000, 3, "Los Mirlos"
     p.reconquista_revisar()
     r = p.rec()
-    cuenta = {"asaltos": 0, "defendidos": 0, "perdidos": 0, "alianzas": 0, "inicios": [], "golpes": 0, "treguas": 0, "reconquistados": 0, "calma": r["calma"] - p.dia}
+    cuenta = {"asaltos": 0, "defendidos": 0, "perdidos": 0, "alianzas": 0, "inicios": [], "golpes": 0, "treguas": 0, "reconquistados": 0, "calma": r["calma"] - p.dia, "rotas": []}
     visto = None
     dia0 = p.dia
     for _ in range(dias * 4):                                      # de seis en seis horas
@@ -1428,8 +1428,11 @@ def _simular(robot, nivel, dias=60, semilla=1):
                     p._apuntar_trato(banda, "tregua")
         elif cual < 0.29:
             banda = random.choice(p.rec_nombres())
+            rompe = p.en_tregua(banda)
             if p.empezar_golpe(banda):
                 cuenta["golpes"] += 1
+                if rompe:                                          # romper una tregua les deja devolvértela sin días de descanso
+                    cuenta["rotas"].append(p.dia)
                 if random.random() < 0.4:
                     p.mision["def"]["al_completar"]()
                 p.abandonar_mision()
@@ -1491,8 +1494,10 @@ def test_sesenta_dias_acelerados_con_decisiones_al_azar(robot, datos_de_serie, n
     # hay asaltos, pero con medida: entre uno y otro pasan al menos los días de descanso y los de preparación
     tope = {"tranquilo": 6, "normal": 9, "duro": 14}[nivel]
     assert 1 <= c["asaltos"] <= tope, c
-    huecos = [b - a for a, b in zip(c["inicios"], c["inicios"][1:])]
-    assert all(h >= AJ.entero(f"descanso_{nivel}") + AJ.entero("prepara_min") for h in huecos), (huecos, c)
+    # (salvo si entre uno y otro el jugador ha roto una tregua con un golpe: entonces pueden volver sin descansar)
+    for a, b in zip(c["inicios"], c["inicios"][1:]):
+        rota = any(a <= d < b for d in c["rotas"])
+        assert b - a >= (0 if rota else AJ.entero(f"descanso_{nivel}")) + AJ.entero("prepara_min"), (a, b, c)
     assert c["inicios"][0] >= 1 + c["calma"] + AJ.entero("prepara_min")      # nunca durante la calma
     assert c["defendidos"] + c["perdidos"] in (c["asaltos"], c["asaltos"] - 1)
     assert c["perdidos"] <= c["asaltos"] and c["quedan"] >= 1               # jugando al azar se pierden, pero nunca todo de golpe

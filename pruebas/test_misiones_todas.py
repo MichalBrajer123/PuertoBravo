@@ -40,6 +40,12 @@ def _empezar(robot, p, m):
         p.cambiar_mapa(l.mapa, l.x, l.y)
     p.teletransportar(l.x, l.y)
     p.completadas = [x for x in p.completadas if x != m["id"]]
+    # Los pasos que dependen de una decisión de una misión anterior (Rocaviva, 1.8.1): jugando, esa decisión ya está
+    # tomada al llegar aquí. Si esta prueba no la ha tomado aún, se da por elegida la primera opción, como en _escenas.
+    propias = {q.get("clave") for q in m["pasos"] if q["tipo"] == "decision"}
+    for q in m["pasos"]:
+        if q.get("si_clave") and q["si_clave"] not in propias and not isinstance(p.decisiones.get(q["si_clave"]), dict):
+            p.decisiones[q["si_clave"]] = {"opcion": 1, "texto": "", "mision": "prueba"}
     p.iniciar_mision(m)
 
 
@@ -50,7 +56,8 @@ def _escenas(robot, p, parar_en_final=False):
         ms = p.mision
         if ms and parar_en_final and isinstance(c, (Dialogo, Menu)) and c is not p:
             resto = ms["def"]["pasos"][ms["paso"]:]
-            if all(q["tipo"] in HABLADOS or not p.cumple_decision(q) for q in resto) and any(
+            por_decidir = {q.get("clave") for q in resto if q["tipo"] == "decision"}       # tras una decisión aún por tomar puede venir más acción
+            if all(q["tipo"] in HABLADOS or (not p.cumple_decision(q) and q.get("si_clave") not in por_decidir) for q in resto) and any(
                     q["tipo"] not in HABLADOS for q in ms["def"]["pasos"][:ms["paso"]]):
                 return True
         if isinstance(c, Dialogo):

@@ -377,7 +377,7 @@ def test_un_aviso_de_averia_lo_acepta_un_mecanico_y_lo_arregla_en_la_carretera(t
         g.enviar({"t": "taller", "que": "arreglado", "aviso": tuyo["aviso"], "averia": tuyo["averia"]})
         assert "al lado" in _taller(g, que="no", para="arreglado")["motivo"]
         g.estado(mapa="puerto_bravo", x=505.0, y=300.0)
-        assert hasta_srv(b, lambda: _j(b, g).x == 516.0)
+        assert hasta_srv(b, lambda: _j(b, g).x == 505.0)
         b.hacer(lambda: b.srv.tl_avisos[tuyo["aviso"]].update(t0=b.srv._tl_ahora() - 60))
         g.enviar({"t": "taller", "que": "arreglado", "aviso": tuyo["aviso"], "averia": tuyo["averia"]})
         assert g.leer("taller_paga")["n"] == enviado["paga"]

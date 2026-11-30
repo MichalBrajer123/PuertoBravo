@@ -12,7 +12,7 @@ mineral hasta el mar. Tiene ocho barrios (el Barrio del Horno, el Polígono de l
 el Casco Viejo, La Solana, Las Canteras y El Embalse), tres bandas propias con sus territorios (Los Canteros, Los del
 Horno y Los Ribereños), una historia larga de treinta y cinco misiones con tres bandos, traiciones y cinco finales, y
 todo lo que se puede usar en Puerto Bravo: tiendas, bares, hospital, comisaría, taller, gasolinera, banco, casas,
-negocios, trabajos, iglesia, tren, autobús, aeródromo, barco, pesca, carreras y búsqueda de tesoros.
+negocios, trabajos, iglesia, tren, tranvía, autobús, aeropuerto, barco, pesca, carreras y búsqueda de tesoros.
 
 Solo se juega sin conexión (info.sin_conexion): en un servidor no se puede ir y la huella del mundo no cambia.
 Sale con código 1 si el revisor encuentra errores; los avisos se escriben, pero no cuentan como fallo.
@@ -213,7 +213,7 @@ def lugares_ciudad():
         lugar("rv_iglesia", "Colegiata de la Virgen de la Roca", "monumento", L(2, 4, "S"),
               "Una iglesia románica con la Virgen de la Roca, patrona de los canteros, y una lápida con once nombres junto a la puerta.", sonido="lugar_iglesia"),
         lugar("rv_comisaria", "Comisaría de Rocaviva", "comisaria", L(2, 3, "S"),
-              "La comisaría de la ciudad, en un caserón con escudo. Aquí manda la inspectora Elvira Duarte."),
+              "La comisaría de la ciudad, en un caserón con escudo. La dirige la inspectora Elvira Duarte."),
         lugar("rv_ayuntamiento", "Ayuntamiento de Rocaviva", "monumento", L(1, 3, "N"),
               "Un edificio con torre de reloj. En el salón de plenos hay un cuadro de don Gonzalo Ortigosa inaugurando la presa.", sonido="lugar_iglesia"),
         lugar("rv_armeria", "Armería La Sierra", "armeria", L(0, 4, "E"),
@@ -268,8 +268,9 @@ def lugares_ciudad():
               "Desde aquí, cuando baja el agua, asoma la torre de la iglesia del pueblo que se tragó el embalse. Dicen que a veces suena la campana.", sonido="amb_rv_embalse"),
         lugar("rv_pesquera", "Pesquera del embalse", "pesca", P(4, 7, 30, 40),
               "Un embarcadero de tablones sobre el agua verde. Pican lucios y carpas.", sonido="amb_rv_embalse", agua="lago"),
-        lugar("rv_aerodromo", "Aeródromo de la sierra", "aeropuerto", L(3, 6, "S"),
-              "Una pista asfaltada junto al embalse, de los hidroaviones contra incendios. Llegan avionetas de línea y se alquilan avionetas.", aerodromo=True, precio=120),
+        lugar("rv_aeropuerto", "Aeropuerto de Peñanegra", "aeropuerto", L(8, 7, "N", 62),
+              "En las afueras, al pie de la presa: una terminal pequeña y la pista de los hidroaviones contra incendios. Salen aviones de pasajeros a las otras ciudades, "
+              "y se alquilan avionetas y helicópteros.", precio=180),
         lugar("rv_carrera_presa", "Salida de la carrera de la presa", "carrera", L(6, 6, "S"),
               "Se sube por la carretera del embalse hasta la presa y se vuelve. Gana quien no acaba en el agua."),
         lugar("rv_merendero", "Merendero del embalse", "comida", L(6, 6, "N", 20),
@@ -625,8 +626,8 @@ def rama_horno():
                    ("Herminia", "El ayuntamiento la prohibirá en cuanto se entere, así que hay que avisar a todos esta misma tarde. Coge el furgón de la Colonia y reparte las octavillas.")),
                  {"tipo": "robar", "lugar": "rv_casa_pueblo", "modelo": "rv_furgon", "nombre": "el furgón de la Colonia", "abierto": True,
                   "texto": "Sube al furgón de la Colonia, que está en la puerta de la Casa del Pueblo."},
-                 {"tipo": "ruta", "puntos": ["rv_mercado_abastos", "rv_estacion", "rv_plaza_mayor", "rv_remolcador", "rv_taberna_colada"], "limite": 330,
-                  "texto": "Reparte las octavillas en el mercado, la estación, la Plaza Mayor, El Remolcador y La Colada, por ese orden, en cinco minutos y medio."},
+                 {"tipo": "ruta", "puntos": ["rv_mercado_abastos", "rv_estacion", "rv_taberna_mazo", "rv_remolcador", "rv_taberna_colada"], "limite": 330,
+                  "texto": "Reparte las octavillas en el mercado, la estación, El Mazo, El Remolcador y La Colada, por ese orden, en cinco minutos y medio."},
                  D(("Herminia", "Toda la ciudad lo sabe. Mañana la fundición se llena."),
                    ("Severino", "La primera asamblea en veinticinco años. Me tiemblan las manos como el día del último colado."))],
              recompensa={"dinero": 1000}),
@@ -983,7 +984,7 @@ def rocaviva():
         "info": {"nombre": "Rocaviva: Deudas de Sangre", "autor": "Puerto Bravo", "version": "1.0", "sin_conexion": True,
                  "descripcion": "Una ciudad nueva en la sierra, al norte de Puerto Bravo: Rocaviva, vieja ciudad minera e industrial junto al embalse de Peñanegra y un puerto "
                                 "fluvial en el río Cárcavo. Ocho barrios, tres bandas propias con sus territorios y todo lo que hay en Puerto Bravo: tiendas, bares, hospital, "
-                                "comisaría, taller, banco, casas, negocios, trabajos, iglesia, tren, autobús, aeródromo y barco. Una historia de treinta y cinco misiones con voces, "
+                                "comisaría, taller, banco, casas, negocios, trabajos, iglesia, tren, tranvía, autobús, aeropuerto y barco. Una historia de treinta y cinco misiones con voces, "
                                 "tres bandos, traiciones y cinco finales. Solo se juega sin conexión."},
         "capitulos": {"62": "Rocaviva: el barquero", "63": "Rocaviva: la presa", "64": "Rocaviva: Los Canteros", "65": "Rocaviva: la Naviera",
                       "66": "Rocaviva: Los del Horno", "67": "Rocaviva: deudas de sangre", "68": "Rocaviva: encargos y vida honrada"},

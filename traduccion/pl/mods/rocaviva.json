@@ -2,7 +2,6 @@
  "textos": {
   "Rocaviva: Deudas de Sangre": "Rocaviva: Długi Krwi",
   "Puerto Bravo": "Puerto Bravo",
-  "Una ciudad nueva en la sierra, al norte de Puerto Bravo: Rocaviva, vieja ciudad minera e industrial junto al embalse de Peñanegra y un puerto fluvial en el río Cárcavo. Ocho barrios, tres bandas propias con sus territorios y todo lo que hay en Puerto Bravo: tiendas, bares, hospital, comisaría, taller, banco, casas, negocios, trabajos, iglesia, tren, autobús, aeródromo y barco. Una historia de treinta y cinco misiones con voces, tres bandos, traiciones y cinco finales. Solo se juega sin conexión.": "Nowe miasto w górach, na północ od Puerto Bravo: Rocaviva, stare miasto górnicze i przemysłowe nad zbiornikiem Peñanegra, z portem rzecznym na rzece Cárcavo. Osiem dzielnic, trzy własne bandy z terytoriami i wszystko, co jest w Puerto Bravo: sklepy, bary, szpital, komisariat, warsztat, bank, domy, interesy, prace, kościół, pociąg, autobus, lądowisko i łódź. Historia z trzydziestoma pięcioma misjami z głosami, trzema stronami, zdradami i pięcioma zakończeniami. Gra się tylko offline.",
   "Salida noroeste, carretera de la sierra de Rocaviva": "Wyjazd północno-zachodni, górska droga do Rocaviva",
   "La carretera de la sierra, que sube entre pinares y túneles hasta Rocaviva.": "Górska droga, która wspina się wśród sosen i tuneli aż do Rocaviva.",
   "Desembocadura del Cárcavo, desde el mar": "Ujście Cárcavo, od strony morza",
@@ -301,7 +300,6 @@
   "El ayuntamiento la prohibirá en cuanto se entere, así que hay que avisar a todos esta misma tarde. Coge el furgón de la Colonia y reparte las octavillas.": "Ratusz zakaże tego, gdy tylko się dowie, więc trzeba powiadomić wszystkich jeszcze dziś po południu. Weź furgonetkę Kolonii i rozdaj ulotki.",
   "Sube al furgón de la Colonia, que está en la puerta de la Casa del Pueblo.": "Wsiądź do furgonetki Kolonii, która stoi przed drzwiami Domu Ludowego.",
   "el furgón de la Colonia": "furgonetka Kolonii",
-  "Reparte las octavillas en el mercado, la estación, la Plaza Mayor, El Remolcador y La Colada, por ese orden, en cinco minutos y medio.": "Rozdaj ulotki na targu, na dworcu, na Plaza Mayor, w El Remolcador i w La Colada, w tej kolejności, w pięć i pół minuty.",
   "Toda la ciudad lo sabe. Mañana la fundición se llena.": "Całe miasto już wie. Jutro odlewnia będzie pełna.",
   "La primera asamblea en veinticinco años. Me tiemblan las manos como el día del último colado.": "Pierwsze zebranie od dwudziestu pięciu lat. Drżą mi ręce jak w dniu ostatniego wytopu.",
   "El horno frío": "Zimny piec",
@@ -635,7 +633,6 @@
   "Colegiata de la Virgen de la Roca": "Kolegiata Virgen de la Roca",
   "Una iglesia románica con la Virgen de la Roca, patrona de los canteros, y una lápida con once nombres junto a la puerta.": "Romański kościół z Virgen de la Roca, patronką kamieniarzy, i płytą z jedenastoma nazwiskami przy drzwiach.",
   "Comisaría de Rocaviva": "Komisariat w Rocaviva",
-  "La comisaría de la ciudad, en un caserón con escudo. Aquí manda la inspectora Elvira Duarte.": "Komisariat miasta, w starym domiszczu z herbem. Tu rządzi inspektor Elvira Duarte.",
   "Ayuntamiento de Rocaviva": "Ratusz Rocaviva",
   "Un edificio con torre de reloj. En el salón de plenos hay un cuadro de don Gonzalo Ortigosa inaugurando la presa.": "Budynek z wieżą zegarową. W sali obrad wisi obraz przedstawiający don Gonzala Ortigosę otwierającego tamę.",
   "Armería La Sierra": "Sklep z bronią La Sierra",
@@ -686,8 +683,6 @@
   "Desde aquí, cuando baja el agua, asoma la torre de la iglesia del pueblo que se tragó el embalse. Dicen que a veces suena la campana.": "Stąd, kiedy woda opada, widać wieżę kościoła we wsi, którą pochłonął zbiornik. Mówią, że czasem bije dzwon.",
   "Pesquera del embalse": "Łowisko na zbiorniku",
   "Un embarcadero de tablones sobre el agua verde. Pican lucios y carpas.": "Pomost z desek nad zieloną wodą. Biorą szczupaki i karpie.",
-  "Aeródromo de la sierra": "Lądowisko w górach",
-  "Una pista asfaltada junto al embalse, de los hidroaviones contra incendios. Llegan avionetas de línea y se alquilan avionetas.": "Asfaltowy pas przy zbiorniku, dla hydroplanów gaśniczych. Przylatują tu awionetki rejsowe i można wynająć awionetkę.",
   "Salida de la carrera de la presa": "Start wyścigu pod tamę",
   "Se sube por la carretera del embalse hasta la presa y se vuelve. Gana quien no acaba en el agua.": "Jedzie się drogą nad zbiornikiem aż do tamy i z powrotem. Wygrywa ten, kto nie skończy w wodzie.",
   "Merendero del embalse": "Polana piknikowa nad zbiornikiem",
@@ -742,6 +737,11 @@
   "¡Al agua con [él|ella]!": "Do wody z [nim|nią]!",
   "Escolta de la Naviera": "Ochroniarz Naviery",
   "Órdenes del señor Ortigosa.": "Rozkaz pana Ortigosy.",
-  "Nadie pasa a la villa sin cita.": "Nikt nie wchodzi do willi bez umówionego spotkania."
+  "Nadie pasa a la villa sin cita.": "Nikt nie wchodzi do willi bez umówionego spotkania.",
+  "La comisaría de la ciudad, en un caserón con escudo. La dirige la inspectora Elvira Duarte.": "Komisariat miasta, w starym domiszczu z herbem. Kieruje nim inspektor Elvira Duarte.",
+  "Aeropuerto de Peñanegra": "Lotnisko Peñanegra",
+  "En las afueras, al pie de la presa: una terminal pequeña y la pista de los hidroaviones contra incendios. Salen aviones de pasajeros a las otras ciudades, y se alquilan avionetas y helicópteros.": "Na obrzeżach, u stóp zapory: mały terminal i pas startowy hydroplanów gaśniczych. Stąd odlatują samoloty pasażerskie do innych miast i można wynająć awionetkę lub helikopter.",
+  "Reparte las octavillas en el mercado, la estación, El Mazo, El Remolcador y La Colada, por ese orden, en cinco minutos y medio.": "Rozdaj ulotki na targu, na dworcu, w El Mazo, w El Remolcador i w La Colada, w tej kolejności, w pięć i pół minuty.",
+  "Una ciudad nueva en la sierra, al norte de Puerto Bravo: Rocaviva, vieja ciudad minera e industrial junto al embalse de Peñanegra y un puerto fluvial en el río Cárcavo. Ocho barrios, tres bandas propias con sus territorios y todo lo que hay en Puerto Bravo: tiendas, bares, hospital, comisaría, taller, banco, casas, negocios, trabajos, iglesia, tren, tranvía, autobús, aeropuerto y barco. Una historia de treinta y cinco misiones con voces, tres bandos, traiciones y cinco finales. Solo se juega sin conexión.": "Nowe miasto w górach, na północ od Puerto Bravo: Rocaviva, stare miasto górnicze i przemysłowe nad zbiornikiem Peñanegra, z portem rzecznym na rzece Cárcavo. Osiem dzielnic, trzy własne bandy z terytoriami i wszystko, co jest w Puerto Bravo: sklepy, bary, szpital, komisariat, warsztat, bank, domy, interesy, prace, kościół, pociąg, tramwaj, autobus, lotnisko i łódź. Historia z trzydziestoma pięcioma misjami z głosami, trzema stronami, zdradami i pięcioma zakończeniami. Gra się tylko offline."
  }
 }

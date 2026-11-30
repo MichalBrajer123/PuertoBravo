@@ -2,7 +2,6 @@
  "textos": {
   "Rocaviva: Deudas de Sangre": "Rocaviva: Blood Debts",
   "Puerto Bravo": "Puerto Bravo",
-  "Una ciudad nueva en la sierra, al norte de Puerto Bravo: Rocaviva, vieja ciudad minera e industrial junto al embalse de Peñanegra y un puerto fluvial en el río Cárcavo. Ocho barrios, tres bandas propias con sus territorios y todo lo que hay en Puerto Bravo: tiendas, bares, hospital, comisaría, taller, banco, casas, negocios, trabajos, iglesia, tren, autobús, aeródromo y barco. Una historia de treinta y cinco misiones con voces, tres bandos, traiciones y cinco finales. Solo se juega sin conexión.": "A new city in the sierra, north of Puerto Bravo: Rocaviva, an old mining and industrial city by the Peñanegra reservoir, with a river port on the Cárcavo. Eight neighborhoods, three gangs of its own with their territories, and everything Puerto Bravo has: shops, bars, hospital, police station, repair shop, bank, houses, businesses, jobs, church, train, bus, airfield and boat. A story of thirty-five voiced missions, three sides, betrayals and five endings. Offline play only.",
   "Salida noroeste, carretera de la sierra de Rocaviva": "Northwest exit to Rocaviva by the sierra road",
   "La carretera de la sierra, que sube entre pinares y túneles hasta Rocaviva.": "The sierra road, winding up through pine woods and tunnels to Rocaviva.",
   "Desembocadura del Cárcavo, desde el mar": "Mouth of the Cárcavo, from the sea",
@@ -301,7 +300,6 @@
   "El ayuntamiento la prohibirá en cuanto se entere, así que hay que avisar a todos esta misma tarde. Coge el furgón de la Colonia y reparte las octavillas.": "The town hall will ban it as soon as they find out, so everyone has to be told this very afternoon. Take the Colonia van and hand out the flyers.",
   "Sube al furgón de la Colonia, que está en la puerta de la Casa del Pueblo.": "Get in the Colonia van, at the door of the Casa del Pueblo.",
   "el furgón de la Colonia": "the Colonia van",
-  "Reparte las octavillas en el mercado, la estación, la Plaza Mayor, El Remolcador y La Colada, por ese orden, en cinco minutos y medio.": "Hand out the flyers at the market, the station, the Plaza Mayor, El Remolcador and La Colada, in that order, in five and a half minutes.",
   "Toda la ciudad lo sabe. Mañana la fundición se llena.": "The whole city knows. Tomorrow the foundry will be packed.",
   "La primera asamblea en veinticinco años. Me tiemblan las manos como el día del último colado.": "The first assembly in twenty-five years. My hands are shaking like on the day of the last pour.",
   "El horno frío": "The Cold Furnace",
@@ -635,7 +633,6 @@
   "Colegiata de la Virgen de la Roca": "Collegiate Church of the Virgen de la Roca",
   "Una iglesia románica con la Virgen de la Roca, patrona de los canteros, y una lápida con once nombres junto a la puerta.": "A Romanesque church with the Virgen de la Roca, patron saint of the quarrymen, and a tombstone with eleven names by the door.",
   "Comisaría de Rocaviva": "Rocaviva Police Station",
-  "La comisaría de la ciudad, en un caserón con escudo. Aquí manda la inspectora Elvira Duarte.": "The city police station, in a big old house with a coat of arms. Inspector Elvira Duarte is in charge here.",
   "Ayuntamiento de Rocaviva": "Rocaviva Town Hall",
   "Un edificio con torre de reloj. En el salón de plenos hay un cuadro de don Gonzalo Ortigosa inaugurando la presa.": "A building with a clock tower. In the council chamber there's a painting of Don Gonzalo Ortigosa inaugurating the dam.",
   "Armería La Sierra": "La Sierra Gun Shop",
@@ -686,8 +683,6 @@
   "Desde aquí, cuando baja el agua, asoma la torre de la iglesia del pueblo que se tragó el embalse. Dicen que a veces suena la campana.": "From here, when the water drops, you can see the church tower of the village the reservoir swallowed. They say the bell rings sometimes.",
   "Pesquera del embalse": "Reservoir Fishing Weir",
   "Un embarcadero de tablones sobre el agua verde. Pican lucios y carpas.": "A plank pier over the green water. Pike and carp bite here.",
-  "Aeródromo de la sierra": "Sierra Airfield",
-  "Una pista asfaltada junto al embalse, de los hidroaviones contra incendios. Llegan avionetas de línea y se alquilan avionetas.": "A paved strip by the reservoir, built for the firefighting seaplanes. Scheduled light aircraft arrive and planes can be rented.",
   "Salida de la carrera de la presa": "Dam Race Start",
   "Se sube por la carretera del embalse hasta la presa y se vuelve. Gana quien no acaba en el agua.": "You go up the reservoir road to the dam and come back. Whoever doesn't end up in the water wins.",
   "Merendero del embalse": "Reservoir Picnic Area",
@@ -742,6 +737,11 @@
   "¡Al agua con [él|ella]!": "Throw them in the water!",
   "Escolta de la Naviera": "Shipping Company Bodyguard",
   "Órdenes del señor Ortigosa.": "Mr. Ortigosa's orders.",
-  "Nadie pasa a la villa sin cita.": "Nobody gets into the villa without an appointment."
+  "Nadie pasa a la villa sin cita.": "Nobody gets into the villa without an appointment.",
+  "La comisaría de la ciudad, en un caserón con escudo. La dirige la inspectora Elvira Duarte.": "The city police station, in a big old house with a coat of arms. It is run by Inspector Elvira Duarte.",
+  "Aeropuerto de Peñanegra": "Peñanegra Airport",
+  "En las afueras, al pie de la presa: una terminal pequeña y la pista de los hidroaviones contra incendios. Salen aviones de pasajeros a las otras ciudades, y se alquilan avionetas y helicópteros.": "On the outskirts, at the foot of the dam: a small terminal and the runway of the firefighting seaplanes. Passenger planes leave for the other cities, and you can rent light aircraft and helicopters.",
+  "Reparte las octavillas en el mercado, la estación, El Mazo, El Remolcador y La Colada, por ese orden, en cinco minutos y medio.": "Hand out the flyers at the market, the station, El Mazo, El Remolcador and La Colada, in that order, in five and a half minutes.",
+  "Una ciudad nueva en la sierra, al norte de Puerto Bravo: Rocaviva, vieja ciudad minera e industrial junto al embalse de Peñanegra y un puerto fluvial en el río Cárcavo. Ocho barrios, tres bandas propias con sus territorios y todo lo que hay en Puerto Bravo: tiendas, bares, hospital, comisaría, taller, banco, casas, negocios, trabajos, iglesia, tren, tranvía, autobús, aeropuerto y barco. Una historia de treinta y cinco misiones con voces, tres bandos, traiciones y cinco finales. Solo se juega sin conexión.": "A new city in the sierra, north of Puerto Bravo: Rocaviva, an old mining and industrial city by the Peñanegra reservoir, with a river port on the Cárcavo. Eight neighborhoods, three gangs of its own with their territories, and everything Puerto Bravo has: shops, bars, hospital, police station, repair shop, bank, houses, businesses, jobs, church, train, tram, bus, airport and boat. A story of thirty-five voiced missions, three sides, betrayals and five endings. Offline play only."
  }
 }

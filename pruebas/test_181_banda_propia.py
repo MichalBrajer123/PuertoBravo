@@ -303,7 +303,10 @@ def test_con_fama_la_gente_pide_entrar(robot, monkeypatch):
     j.reputacion = 50
     monkeypatch.setitem(BP.AJ.n, "candidato_prob", 100)
     avisos = []
-    p._bp_candidatos(avisos)
+    for _ in range(40):                                  # la probabilidad tiene un tope del 80 por ciento: alguna vez llega
+        p._bp_candidatos(avisos)
+        if avisos:
+            break
     c = p.bp()["candidatos"][0]
     assert avisos and c["n"] in avisos[0]
     j.dinero = 1000
