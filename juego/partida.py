@@ -769,6 +769,10 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
 
     def cambiar_mapa(self, mapa_id, x, y, rumbo=None, texto=None):
         j = self.j
+        if not self.mapa_jugable(mapa_id):                           # una expansión que solo se juega sin conexión (enlinea.py)
+            self.app.son("error")
+            self.decir(self.aviso_sin_conexion(mapa_id))
+            return
         if self.trabajo and self.trabajo["tipo"] == "limpieza":      # la limpieza del agua: zarpar hacia la zona no la acaba (limpieza.py)
             if self.trabajo.get("fase") != "zarpar":
                 self.terminar_trabajo(self.limpieza_resumen(self.trabajo, tr("Al salir de la localidad se acaba el trabajo.")))
