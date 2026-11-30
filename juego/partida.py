@@ -65,6 +65,7 @@ from .trabajos_mundo import TrabajosMundo
 from .museos import Museos
 from .justicia import Justicia
 from .talleres import Talleres
+from .vehiculos_calle import VehiculosCalle
 
 UMBRAL_ESTRELLAS = [1, 4, 8, 13, 20]
 
@@ -109,7 +110,7 @@ def migrar(d):
 
 class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3, Adultos, Vida, Online, EnLinea, Charla, Intimidad, Necesidades, Azar, Combustible, Realismo, MisVehiculos, Calle, Guerra,
               Domicilio, Atracos, Golpes, Vuelo, Pactos, Contratos, Reacciones, Convivencia, Agente, Compra, Reconquista, Escolta, Destinos, Honrado,
-              Alquiler, Mochila, Bolsa, Capo, Imperio, Persecucion, Recompensas, Tuneo, Acrobacias, Escuelas, Pecios, Limpieza, Defensa, Iglesias, Estadio, Universidad, Biblioteca, TrabajosMundo, Museos, Justicia, Talleres):
+              Alquiler, Mochila, Bolsa, Capo, Imperio, Persecucion, Recompensas, Tuneo, Acrobacias, Escuelas, Pecios, Limpieza, Defensa, Iglesias, Estadio, Universidad, Biblioteca, TrabajosMundo, Museos, Justicia, Talleres, VehiculosCalle):
     pausa_mundo = False
 
     def __init__(self, app, guardado=None, personaje=None):
@@ -229,6 +230,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.escuelas_iniciar()          # retos de las escuelas de vuelo y de navegación (escuelas.py)
         self.pecios_iniciar()            # buceo con propulsor y pecios (pecios.py)
         self.limpieza_iniciar()          # el agua limpia: la basura, la limpieza y quien tira basura (limpieza.py)
+        self.vc_iniciar()                # atropellos, coches parados, bomberos, manguera y grúa (vehiculos_calle.py)
         self.iglesias_iniciar()          # la vida en las iglesias: la procesión que suena y las campanas que llaman a misa (iglesias.py)
         self.estadio_iniciar()           # el Atlético Bravo: el público del estadio que se oye desde la calle (estadio.py)
         self.museos_iniciar()            # los museos y el cementerio (museos.py)
@@ -815,6 +817,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         por_mar = self.pol_por_mar(mapa_id)                     # huyendo por mar con el nivel más alto, la búsqueda sigue (persecucion.py)
         self._fin_persecucion()
         self.calle_cambio_mapa()
+        self.vc_cambio_mapa()                                   # los fuegos, los bomberos y el coche remolcado (vehiculos_calle.py)
         self.reflejos.clear()
         self.mez.mapa_acustico = None
         self.mundo = self.mapas[mapa_id]
@@ -1022,6 +1025,8 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
             self.alternar_buceo()
         elif k == pygame.K_x and mayus:
             self.alternar_cobertura()
+        elif k == pygame.K_x and j.veh:
+            self.vc_tecla_x()                                    # la manguera de los bomberos o el gancho de la grúa (vehiculos_calle.py)
         elif k == pygame.K_x:
             if not j.veh:
                 if self.cubierto:
@@ -1236,7 +1241,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
     def corriendo_ahora(self):
         """¿Corre? Con la tecla mantenida o, si el jugador lo prefiere, encendido con una pulsación."""
         t = self.app.teclas
-        if self.j.agachado:
+        if self.j.agachado or not self.vc_puede_correr():           # con una pierna o las costillas rotas no se corre (vehiculos_calle.py)
             return False
         if self.cfg["correr_alternar"]:
             return bool(getattr(self, "correr_fijo", False))
@@ -1338,6 +1343,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         if self._abstinencia():
             t += tr(" Tienes síndrome de abstinencia.")
         t += self.necesidades_txt()
+        t += self.vc_estado_txt()                                # una pierna rota, una herida que sangra (vehiculos_calle.py)
         if self.modo_adulto() and self.estado_intimo_txt():
             t += " " + self.estado_intimo_txt()
         if j.veh:
@@ -1392,6 +1398,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
                 t, idx, _ = self.mundo.via_cercana(cambio[2], cambio[3])
                 txt += tr(" de ") + self.mundo.nombre_via(t, idx)
             partes.append(tr('{txt} a {metros}').format(txt=(txt), metros=(M.metros(cambio[0]))))
+        self.vc_mirar(x, y, sx, sy, pared[0] if pared else None)       # un vehículo parado delante de la pared, con su aviso (vehiculos_calle.py)
         if pared:
             partes.append(tr('{v} a {metros}').format(v=(M.SUPERFICIE_TXT[pared[1]]), metros=(M.metros(pared[0]))))
             dd = min(pared[0], 20)
@@ -1873,7 +1880,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
             self.forzando = None
             self.decir(tr("Dejas de forzar la cerradura."))
         correr = self.corriendo_ahora()
-        vel = (1.3 if j.agachado else 6.0 * (1 + 0.015 * self.nivel("resistencia")) if correr else 2.6) * self.mod_velocidad() * self.mod_necesidades() * self.pol_factor_pie()
+        vel = (1.3 if j.agachado else 6.0 * (1 + 0.015 * self.nivel("resistencia")) if correr else 2.6) * self.mod_velocidad() * self.mod_necesidades() * self.pol_factor_pie() * self.vc_factor_pie()
         n = math.hypot(dx, dy)
         if self.cfg["movimiento"] == "brujula" and not solo:
             j.rumbo = M.rumbo_a(dx, dy)
@@ -1885,13 +1892,17 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         paso = vel * dt
         nx, ny = j.x + dx * paso, j.y + dy * paso
         movido = 0.0
-        if self.mundo.transitable(nx, ny):
+        ox, oy = j.x, j.y
+
+        def libre(x, y):                                         # un vehículo parado tampoco se atraviesa (vehiculos_calle.py)
+            return self.mundo.transitable(x, y) and self.vc_bloquea(x, y, ox, oy) is None
+        if libre(nx, ny):
             movido = paso
             j.x, j.y = nx, ny
-        elif dx and self.mundo.transitable(nx, j.y):
+        elif dx and libre(nx, j.y):
             movido = abs(dx) * paso
             j.x = nx
-        elif dy and self.mundo.transitable(j.x, ny):
+        elif dy and libre(j.x, ny):
             movido = abs(dy) * paso
             j.y = ny
         if solo and movido < paso * 0.5:
@@ -1899,7 +1910,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
             # se avanza a paso normal por el lado que esté libre, empezando por el que corrige el desvío.
             ejes = sorted((((math.copysign(paso, dx), 0.0), abs(dx)), ((0.0, math.copysign(paso, dy)), abs(dy))), key=lambda e: e[1])
             for (ax, ay), peso in ejes:
-                if peso > 0.02 and self.mundo.transitable(j.x + ax, j.y + ay):
+                if peso > 0.02 and libre(j.x + ax, j.y + ay):
                     j.x, j.y = j.x + ax, j.y + ay
                     movido = paso
                     break
@@ -1907,7 +1918,10 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
             self.t_paseo_atasco = self.t_paseo_atasco + dt if movido < paso * 0.5 else 0.0
             if self.t_paseo_atasco > 2.5:
                 self.parar_paseo(tr("Hay un obstáculo y no puedo seguir solo. Sigue tú con las flechas."))
-        if movido < paso * 0.5:
+        coche = self.vc_bloquea(nx, ny, ox, oy) if movido < paso * 0.5 else None
+        if coche is not None:
+            self.vc_choque_coche(coche)                          # contra la chapa, no contra una pared
+        elif movido < paso * 0.5:
             if self.t - self.t_pared > 0.7:
                 self.t_pared = self.t
                 self.son("choque_pared", vol=0.7)
@@ -1938,6 +1952,8 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
             self.son(suela(tipo), vol=peso, pan=pan,
                      tono=(.91 if tipo == "bota" else 1.08 if tipo == "dura" else 1.) * (1.08 if correr else 1.))
             self.son(nombre, vol=0.35 if j.agachado else 0.6, tono=random.uniform(0.93, 1.07), pan=(-0.15 if self.pie else 0.15) if self.cfg["pasos_alternos"] else 0.0)
+            if self.pie and self.vc_cojea():                     # con una pierna rota, un pie se arrastra (vehiculos_calle.py)
+                self.son("pie_arrastra", vol=0.4, pan=-0.15 if self.cfg["pasos_alternos"] else 0.0)
 
     def interactuar(self):
         from . import menus_juego as mj
@@ -2082,7 +2098,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
             from .biblioteca import extra_botiquin
             j.salud = min(j.salud_max, j.salud + 50 + extra_botiquin(self))
             self.son("curar", cat="interfaz")
-            self.decir(tr('Usas un botiquín. Salud {int}. Te quedan {botiquin}.').format(int=(int(j.salud)), botiquin=(j.objetos['botiquin'])), True)
+            self.decir(tr('Usas un botiquín. Salud {int}. Te quedan {botiquin}.').format(int=(int(j.salud)), botiquin=(j.objetos['botiquin'])) + self.vc_botiquin(), True)
 
     def teletransportar(self, x, y):
         j = self.j
@@ -2159,6 +2175,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.actualizar_trabajo(dt)
         self.actualizar_extras(dt)
         self.actualizar_limpieza(dt)                             # quien tira basura cerca del agua (limpieza.py)
+        self.actualizar_vehiculos_calle(dt)                      # lesiones, fuegos, bomberos, manguera, grúa y coches parados (vehiculos_calle.py)
         self.actualizar_defensa(dt)                              # el gas pimienta: quien lo ha recibido tose hasta que se le pasa (defensa.py)
         self.actualizar_iglesias(dt)                             # las campanas de misa y la banda de la procesión (iglesias.py)
         self.actualizar_estadio(dt)                              # el público del Municipal cuando juega en casa el Atlético (estadio.py)

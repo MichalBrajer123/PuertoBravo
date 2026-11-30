@@ -288,6 +288,8 @@ class Coccion:
             p.son("explosion", cat="interfaz", vol=0.8)
             p.danar_jugador(45, None)
             p.delito(6, tr("incendio en un laboratorio"), siempre=True)
+            if getattr(self.l, "mapa", None) == p.mundo.id:      # la casa arde un rato y, en solitario, acuden los bomberos (vehiculos_calle.py)
+                p.vc_incendio(self.l.x, self.l.y, self.l.nombre)
             app.decir(tr("Se te va de las manos y arde. Sales tosiendo, con quemaduras. El laboratorio se ha perdido, y medio barrio ha llamado a la policía."), True)
             return
         if abandonada:

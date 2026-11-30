@@ -114,6 +114,9 @@ POR_DEFECTO = {
     "soltar_armas": False,         # dificultad: a veces sueltan el arma entera
     "patrullas_calle": True,       # coches patrulla que circulan aunque no te busquen
     "ambulancias": True,           # tras un tiroteo o un atropello acude una ambulancia
+    "atropellos_realistas": True,  # el atropello según la masa y la velocidad: un camión o un tren matan, una moto rompe huesos (vehiculos_calle.py)
+    "coches_obstaculo": True,      # a pie, los vehículos parados no se atraviesan: se chocan como una pared de chapa, con aviso antes
+    "bomberos_acuden": True,       # los restos de un vehículo que revienta arden un rato y acude un camión de bomberos a apagarlos
     "helicoptero_policia": False,  # con el nivel de búsqueda más alto, un helicóptero te localiza desde el aire
     "controles_pinchos": True,     # con mucha búsqueda, la policía corta la calle por delante con un control y tira bandas de pinchos (persecucion.py)
     "perros_policia": True,        # a pie y con búsqueda alta, la policía suelta un perro que te persigue

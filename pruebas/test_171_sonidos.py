@@ -308,6 +308,8 @@ def test_una_letra_salta_al_siguiente_que_empieza_por_ella_con_tilde_o_sin_ella(
     robot.tecla(pygame.K_s, unicode="s")
     assert m.opciones[m.i].texto.startswith("Sirena de ambulancia.")
     robot.tecla(pygame.K_s, unicode="s")
+    assert m.opciones[m.i].texto.startswith("Sirena de bomberos.")             # la de los bomberos, de la 1.8.1
+    robot.tecla(pygame.K_s, unicode="s")
     assert m.opciones[m.i].texto.startswith("Sirena de policía.")
     robot.tecla(pygame.K_ESCAPE)
     robot.tecla(pygame.K_ESCAPE)
@@ -543,13 +545,13 @@ def test_cambiados_y_restablecer_uno_un_grupo_o_todos(robot):
         robot.tecla(pygame.K_ESCAPE)
         assert app.pila[-1] is principal and app.cfg["vol_sonidos"] == {"claxon": 1.2, "sirena": 0.8, "esposas": 0.8}
         textos = [o.texto for o in principal.opciones]
-        assert "Sonidos cambiados: 3" in textos and "Vehículos y conducción: 24 sonidos, cambiados: 1" in textos and "Policía y emergencias: 16 sonidos, cambiados: 2" in textos
+        assert "Sonidos cambiados: 3" in textos and "Vehículos y conducción: 24 sonidos, cambiados: 1" in textos and "Policía y emergencias: 20 sonidos, cambiados: 2" in textos
         assert "Ambientes y clima: 26 sonidos" in textos and "Restablecer todos. Tienes 3 sonidos ajustados" in textos
         # restablecer un grupo entero no toca los demás
         _ir(app, "Policía y emergencias")
         robot.tecla(pygame.K_RETURN)
         m = app.pila[-1]
-        assert app.voz.registro[-1].startswith("Policía y emergencias, 16 sonidos, cambiados: 2.")
+        assert app.voz.registro[-1].startswith("Policía y emergencias, 20 sonidos, cambiados: 2.")
         m.i = len(m.opciones) - 2
         robot.tecla(pygame.K_RETURN)
         assert app.cfg["vol_sonidos"] == {"claxon": 1.2} and igual("sirena", 1.0) and igual("esposas", 1.0) and igual("claxon", 1.2)

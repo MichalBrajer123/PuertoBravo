@@ -1034,6 +1034,19 @@ def opciones(app):
             si_no("ambulancias", tr("Ambulancias que acuden cuando hay heridos"),
                   tr("Con sí, un rato después de un tiroteo o de un atropello llega una ambulancia con la sirena, se arrima a la acera, los sanitarios atienden y se va. Es ambiente: no te persigue, no te atropella y no cambia nada. "
                   "Solo jugando en solitario.")),
+            si_no("atropellos_realistas", tr("Atropellos realistas: según la masa y la velocidad del vehículo"),
+                  tr("Con sí, que es lo de serie, cuenta qué te arrolla y a qué velocidad. Un tren, un tranvía, un camión o un autobús lanzados te matan casi siempre; un coche rápido puede matarte; "
+                  "una moto o una bicicleta te dejan malherido. Puedes quedarte con una pierna rota, que te hace cojear y no te deja correr, un brazo roto, que te hace apuntar peor, "
+                  "costillas rotas o una herida que sangra hasta que la taponas con un botiquín. Todo se cura solo con los días, o en un hospital pagando. La tecla V dice lo que tienes. "
+                  "Con no, un atropello solo quita algo de salud, como antes. Los números, las clases de vehículo y las lesiones están en los datos y en el editor de mods.")),
+            si_no("coches_obstaculo", tr("A pie, los vehículos parados no se atraviesan"),
+                  tr("Con sí, que es lo de serie, un coche aparcado o parado es un obstáculo, como una pared: si andas contra él suena el golpe contra la chapa y no pasas; rodéalo. "
+                  "Antes de llegar suena un aviso corto desde el coche, y el escáner, con W, A, S y D, también lo avisa. Los que circulan te atropellan, como siempre. Caminando solo, con la U, el personaje los rodea por su cuenta. "
+                  "Con no, se pasa a través de los coches, como antes.")),
+            si_no("bomberos_acuden", tr("Bomberos que acuden a los incendios"),
+                  tr("Con sí, que es lo de serie, cuando un vehículo revienta sus restos se quedan ardiendo un rato, y un local que arde también: se oye el fuego y quema si te acercas. "
+                  "Al poco llega un camión de bomberos con su sirena, apaga el fuego con la manguera y se va. Si conduces un camión de bomberos, la X abre la manguera, "
+                  "y puedes apagarlo tú, o salvar un coche en llamas antes de que explote. Con no, los restos desaparecen como antes. Solo jugando en solitario.")),
             si_no("helicoptero_policia", tr("Helicóptero de la policía con el nivel de búsqueda más alto"),
                   tr("Con sí, al llegar al nivel 5 acude un helicóptero: se le oye llegar y dar vueltas por encima de ti, y te habla por el altavoz. Mientras te tenga localizado no puedes despistar a la policía. "
                   "Te pierde si te pegas a una fachada unos segundos o entras en un edificio, y no te reconoce si cambias de vehículo sin que te vea. Se le puede derribar con un rifle o un explosivo, "
@@ -2518,6 +2531,7 @@ def _hospital(p, l):
             p.app.decir(tr("Te curan. Salud al máximo."), True)
     ops = [Opcion(lambda: tr('Que te curen: {v} euros. Salud actual {int}').format(v=(max(0, int(j.salud_max - j.salud)) * p.precio('cura_punto', 2)), int=(int(j.salud))), curar,
                   ayuda=tr("Te dejan la salud al máximo. Pagas por cada punto que te falta; si no te falta ninguno, no pagas nada.")), _comprar_objeto(p, "botiquin")]
+    ops[1:1] = p.vc_opciones_hospital(Opcion)                    # un hueso roto o una herida de un atropello (vehiculos_calle.py)
     if p.modo_adulto():
         from . import menus_adultos as ma
         ops.append(Opcion(tr('Desintoxicación: {precio} euros y dos días en la clínica').format(precio=(p.precio('desintoxicacion', 800))), lambda: ma.desintoxicar(p), ayuda=tr("Elimina todas tus dependencias.")))

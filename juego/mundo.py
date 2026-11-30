@@ -96,6 +96,9 @@ SECCIONES_VIDA = ("recogida_pareja", "sucesos", "prendas", "complementos", "prot
 SECCIONES_ACUSTICA = ("ajustes_acustica", "grupos_sonido", "ecos_lugares", "suelas_sonido")
 # El agua limpia (limpieza.json, limpieza.py, issue 67): los números y las frases, las zonas de agua y la basura que se recoge
 SECCIONES_LIMPIEZA = ("limpieza", "aguas_limpieza", "basuras")
+# Los vehículos en la calle (vehiculos_calle.json, vehiculos_calle.py, 1.8.1): los números y las frases de los atropellos, los
+# coches parados, los bomberos, la manguera y la grúa; las clases de masa de los vehículos y las lesiones
+SECCIONES_VEHICULOS_CALLE = ("vehiculos_calle", "masas_vehiculo", "lesiones")
 # La vida en las iglesias (iglesias.json, iglesias.py, 1.8.1): los números y las frases, las iglesias con su sacerdote, los
 # sermones, lo que se puede confesar, las penitencias y la congregación que sirve de tapadera
 SECCIONES_IGLESIAS = ("vida_iglesia", "iglesias", "sermones", "pecados", "penitencias", "congregaciones")
@@ -199,6 +202,13 @@ def cargar_datos(con_mods=True, traducir=True):
         v = lim.get(clave, [])
         d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
     try:
+        vca = _leer_json(os.path.join(rutas.DATOS, "vehiculos_calle.json"))
+    except (OSError, ValueError):
+        vca = {}                                               # unos datos antiguos, sin el archivo: los atropellos y la grúa valen lo de serie
+    for clave in SECCIONES_VEHICULOS_CALLE:
+        v = vca.get(clave, [])
+        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
+    try:
         igl = _leer_json(os.path.join(rutas.DATOS, "iglesias.json"))
     except (OSError, ValueError):
         igl = {}                                               # unos datos antiguos, sin el archivo: las iglesias valen lo de serie
@@ -279,7 +289,7 @@ def cargar_datos(con_mods=True, traducir=True):
                 continue
             for nuevo in mod.get("gente", []) if isinstance(mod.get("gente", []), list) else []:      # las listas de la gente se suman, o se sustituyen si el mod lo pide
                 d["gente"] = [gente.fusionar_gente(d["gente"][0] if d["gente"] else {}, nuevo)]
-            for clave in ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO + SECCIONES_ACUSTICA + SECCIONES_LIMPIEZA + SECCIONES_IGLESIAS + SECCIONES_ESTADIO + SECCIONES_TRABAJOS_MUNDO + SECCIONES_MUSEOS + SECCIONES_JUSTICIA + SECCIONES_TALLERES:
+            for clave in ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO + SECCIONES_ACUSTICA + SECCIONES_LIMPIEZA + SECCIONES_VEHICULOS_CALLE + SECCIONES_IGLESIAS + SECCIONES_ESTADIO + SECCIONES_TRABAJOS_MUNDO + SECCIONES_MUSEOS + SECCIONES_JUSTICIA + SECCIONES_TALLERES:
                 for nuevo in mod.get(clave, []):
                     lista = d[clave]
                     ident = nuevo.get("id")
@@ -349,6 +359,7 @@ def cargar_datos(con_mods=True, traducir=True):
     escuelas.configurar(d)
     pecios.configurar(d)
     from . import limpieza                                     # noqa: F401  (apunta sus ajustes al cargarse)
+    from . import vehiculos_calle                              # noqa: F401  (apunta sus ajustes al cargarse)
     from . import iglesias                                     # noqa: F401  (apunta sus ajustes al cargarse)
     from . import biblioteca, estadio, universidad             # noqa: F401  (apuntan sus ajustes al cargarse)
     from . import trabajos_mundo                               # noqa: F401  (apunta sus ajustes al cargarse)
@@ -361,6 +372,7 @@ def cargar_datos(con_mods=True, traducir=True):
     from . import acustica                                       # cómo suena el mundo: grupos, ecos, suelas, lluvia y locales
     acustica.configurar(d)
     limpieza.configurar(d)                                     # las zonas de agua y la basura que se recoge (issue 67)
+    vehiculos_calle.configurar(d)                              # las clases de masa de los vehículos y las lesiones de los atropellos
     iglesias.configurar(d)                                     # las iglesias, los sermones, los pecados, las penitencias y la congregación
     estadio.configurar(d)                                      # las ligas del Atlético Bravo
     universidad.configurar(d)                                  # las carreras de la universidad

@@ -1,0 +1,125 @@
+"""Esquema del editor para los vehículos en la calle (1.8.1; data/datos/vehiculos_calle.json, juego/vehiculos_calle.py): los
+números y las frases de los atropellos, los coches parados, los bomberos, la manguera y la grúa; las clases de masa de los
+vehículos y las lesiones que deja un atropello."""
+from juego.i18n import tr
+from juego import vehiculos_calle
+
+
+def c(k, e, t="texto", ayuda="", **kw):
+    d = {"k": k, "e": e, "t": t, "ayuda": ayuda}
+    d.update(kw)
+    return d
+
+
+_G_ATRO = tr("Atropellos y lesiones")
+_G_PIE = tr("Coches parados, a pie")
+_G_FUEGO = tr("Fuegos y bomberos")
+_G_MANG = tr("La manguera")
+_G_GRUA = tr("La grúa")
+
+# clave: (etiqueta, grupo, ayuda, mínimo, máximo)
+_NUMEROS = {
+    "vel_minima": (tr("Metros por segundo desde los que un vehículo te atropella"), _G_ATRO, tr("Más despacio, solo te roza."), 0.5, 50),
+    "dano_min": (tr("Daño mínimo de un atropello"), _G_ATRO, "", 0.5, 200),
+    "sangra_aviso": (tr("Segundos entre un aviso de que sangras y el siguiente"), _G_ATRO, "", 0, 600),
+    "hospital_horas": (tr("Horas que pasas en el hospital para curarte una lesión"), _G_ATRO, "", 0.25, 72),
+    "aviso_metros": (tr("Metros por delante a los que avisa un coche parado"), _G_PIE, "", 0.3, 10),
+    "aviso_cada": (tr("Segundos entre un aviso y el siguiente"), _G_PIE, "", 0.2, 20),
+    "obstaculo_vel": (tr("Velocidad por debajo de la que un vehículo cuenta como parado"), _G_PIE, tr("En metros por segundo. Más deprisa, te atropella."), 0.1, 10),
+    "holgura": (tr("Metros de holgura alrededor de cada vehículo"), _G_PIE, tr("Lo que ocupa tu cuerpo: con cero, llegas a rozar la chapa."), 0, 3),
+    "restos_segundos": (tr("Segundos que arden los restos de un vehículo"), _G_FUEGO, "", 5, 3600),
+    "incendio_segundos": (tr("Segundos que arde un local"), _G_FUEGO, "", 5, 7200),
+    "restos_radio": (tr("Metros a los que quema el fuego"), _G_FUEGO, "", 0.5, 30),
+    "restos_dano": (tr("Daño por segundo si te metes en el fuego"), _G_FUEGO, tr("Con cero, no quema."), 0, 100),
+    "bomberos_espera_min": (tr("Segundos hasta que salen los bomberos, como poco"), _G_FUEGO, "", 1, 600),
+    "bomberos_espera_max": (tr("Y como mucho"), _G_FUEGO, "", 1, 900),
+    "bomberos_limite": (tr("Segundos que tiene el camión para llegar"), _G_FUEGO, tr("Pasado ese tiempo, para donde esté y apaga desde allí."), 10, 600),
+    "bomberos_apagan": (tr("Segundos que tardan en apagarlo"), _G_FUEGO, "", 1, 300),
+    "manguera_agua": (tr("Segundos de agua del depósito"), _G_MANG, tr("Se llena en el parque de bomberos, con el camión parado."), 5, 3600),
+    "manguera_alcance": (tr("Metros a los que llega el chorro"), _G_MANG, "", 2, 100),
+    "manguera_potencia": (tr("Lo que apaga por segundo"), _G_MANG, tr("Un fuego tiene 100: con 25, se apaga en cuatro segundos."), 1, 1000),
+    "manguera_coche": (tr("Segundos de agua para salvar un vehículo en llamas"), _G_MANG, "", 0.1, 30),
+    "manguera_vel": (tr("Velocidad máxima con la manguera abierta"), _G_MANG, tr("En metros por segundo. Más deprisa, se cierra."), 0.5, 40),
+    "mojar_alcance": (tr("Metros a los que empapa a la gente"), _G_MANG, "", 1, 60),
+    "mojar_agente": (tr("Búsqueda por empapar a un agente"), _G_MANG, tr("Con cero, no es delito."), 0, 10),
+    "apagar_ciudadania": (tr("Ciudadanía que sube por apagar un fuego"), _G_MANG, tr("Si no estás de servicio."), 0, 50),
+    "apagar_paga": (tr("Lo que te pagan por apagar un fuego de servicio"), _G_MANG, tr("Trabajando de bombero."), 0, 100000),
+    "grua_alcance": (tr("Metros por delante o por detrás a los que se engancha un coche"), _G_GRUA, "", 2, 30),
+    "grua_vel": (tr("Velocidad máxima para enganchar"), _G_GRUA, tr("En metros por segundo."), 0.1, 20),
+    "grua_distancia": (tr("Metros a los que va el coche remolcado"), _G_GRUA, "", 3, 20),
+    "grua_vel_factor": (tr("Velocidad con un coche enganchado, de 0 a 1"), _G_GRUA, tr("La parte de la velocidad máxima de la grúa."), 0.1, 1),
+    "grua_delito": (tr("Búsqueda por llevarte un coche ajeno"), _G_GRUA, tr("Solo si alguien lo ve. Con cero, no es delito."), 0, 10),
+    "grua_taller": (tr("Lo que paga un taller por traerle un coche"), _G_GRUA, tr("En el desguace pagan lo que valga, como al venderlo. Con cero, nada."), 0, 100000),
+}
+_FRASES = {
+    "frases_atropello": (tr("Te atropellan"), "{vehiculo} o {Vehiculo}"), "frases_mortal": (tr("Un atropello mortal"), "{vehiculo} o {Vehiculo}"),
+    "frases_leve": (tr("Sin nada roto"), ""), "frases_curada": (tr("Una lesión curada"), "{lesion} o {Lesion}"),
+    "frases_sangras": (tr("Sigues sangrando"), ""), "frases_hospital": (tr("Te atienden en el hospital"), "{lesion} y {horas}"),
+    "frases_choque_coche": (tr("Chocas a pie con un coche parado"), "{vehiculo}"), "frases_restos": (tr("Los restos que arden"), "{vehiculo}"),
+    "frases_quema": (tr("Te quemas"), ""), "frases_bomberos_vienen": (tr("Vienen los bomberos"), ""),
+    "frases_bomberos_apagan": (tr("Los bomberos apagan el fuego"), "{situar}"), "frases_bomberos_se_van": (tr("Los bomberos se van"), ""),
+    "frases_apagado": (tr("Un fuego se apaga solo"), ""), "frases_apagas": (tr("Apagas un fuego con la manguera"), ""),
+    "frases_apagas_coche": (tr("Salvas un vehículo en llamas"), "{vehiculo}"), "frases_manguera_on": (tr("Abres la manguera"), "{segundos}"),
+    "frases_manguera_off": (tr("Cierras la manguera"), ""), "frases_sin_agua": (tr("Sin agua"), ""), "frases_rellenar": (tr("Depósito lleno"), ""),
+    "frases_mojar": (tr("Empapas a alguien"), "{nombre}"), "frases_mojar_agente": (tr("Empapas a un agente"), ""),
+    "frases_enganchar": (tr("Enganchas un coche"), "{vehiculo}"), "frases_soltar": (tr("Sueltas un coche"), "{vehiculo}"),
+    "frases_taller": (tr("Lo dejas en un taller"), "{vehiculo} y {euros}"), "frases_taller_tuyo": (tr("Dejas el tuyo en un taller"), "{vehiculo}"),
+    "frases_desguace": (tr("Lo dejas en el desguace"), "{vehiculo} y {euros}"), "frases_sin_nada": (tr("No hay nada que enganchar"), ""),
+    "frases_grua_servicio": (tr("La X, de servicio con la grúa"), ""),
+}
+_ENTEROS = ("grua_taller", "apagar_paga")
+
+
+def _campos_ajuste():
+    campos = [c("id", tr("Identificador"), req=True, defecto="general", ayuda=tr("Déjalo en general: solo se usa el primero."))]
+    for k, serie in vehiculos_calle.AJ._n.items():
+        e, grupo, ayuda, minimo, maximo = _NUMEROS[k]
+        campos.append(c(k, e, "entero" if k in _ENTEROS else "decimal", ayuda, minimo=minimo, maximo=maximo, grupo=grupo,
+                        defecto=int(serie) if float(serie).is_integer() else serie))
+    for k in vehiculos_calle.AJ._l:
+        e, huecos = _FRASES[k]
+        campos.append(c(k, e, "textos", (tr("Una por línea; se dice una al azar. ") + (tr("Huecos: ") + huecos + "." if huecos else "")).strip(), grupo=tr("Frases")))
+    return campos
+
+
+ESQUEMAS = {
+    "ajuste_vehiculos_calle": {"titulo": tr("Los vehículos en la calle: números y frases"),
+                               "resumen": lambda d: tr('Daño mínimo {get}, restos {get2} segundos').format(get=d.get("dano_min", 8), get2=d.get("restos_segundos", 150)),
+                               "campos": _campos_ajuste()},
+    "masa_vehiculo": {"titulo": tr("Clase de masa de los vehículos"), "resumen": lambda d: tr('{get}: {get2} kilos').format(get=d.get("nombre", "?"), get2=d.get("masa", 0)), "campos": [
+        c("id", tr("Identificador"), req=True, ayuda=tr("tren y tranvía son los de las vías; turismo es la clase de los vehículos que no dicen otra.")),
+        c("nombre", tr("Cómo se dice, con su artículo"), req=True, ayuda=tr("Va en mitad de una frase: un camión, una moto.")),
+        c("masa", tr("Kilos que pesa"), "decimal", tr("Solo para leerlo y comparar: el daño lo deciden los campos de abajo."), minimo=1, maximo=1000000, defecto=1300),
+        c("modelos", tr("Vehículos de esta clase"), "refs", tr("Los que se nombran aquí son de esta clase, digan lo que digan sus motores."), ref="modelo"),
+        c("motores", tr("Motores de esta clase"), "refs", tr("Un vehículo que no está en ninguna lista es de la clase de su motor."), ref="sonido"),
+        c("vel_mortal", tr("Velocidad desde la que puede matar"), "decimal", tr("En metros por segundo. Con cero, nunca mata de golpe."), minimo=0, maximo=100, defecto=17),
+        c("mortal_pct", tr("Probabilidad de que mate a esa velocidad, por ciento"), "decimal", minimo=0, maximo=100, defecto=50),
+        c("dano_ms", tr("Daño por cada metro por segundo"), "decimal", tr("Si no mata: la velocidad por esto, con el daño mínimo de los números."), minimo=0, maximo=100, defecto=4),
+        c("fractura_vel", tr("Velocidad desde la que rompe huesos"), "decimal", tr("En metros por segundo."), minimo=0, maximo=100, defecto=7),
+        c("fractura_pct", tr("Probabilidad de romper un hueso, por ciento"), "decimal", minimo=0, maximo=100, defecto=45),
+        c("herida_pct", tr("Probabilidad de dejar una herida que sangra, por ciento"), "decimal", tr("Si no rompe nada."), minimo=0, maximo=100, defecto=40),
+        c("largo", tr("Metros de largo"), "decimal", tr("Lo que ocupa parado, para no atravesarlo a pie. Con cero, el de un coche."), minimo=0, maximo=40, defecto=4.6),
+        c("ancho", tr("Metros de ancho"), "decimal", minimo=0, maximo=10, defecto=1.9),
+        c("sonido", tr("Sonido del golpe"), "ref", ref="sonido", defecto="golpe")]},
+    "lesion": {"titulo": tr("Lesión de un atropello"), "resumen": lambda d: tr('{get}: {get2} horas').format(get=d.get("nombre", "?"), get2=d.get("horas", 0)), "campos": [
+        c("id", tr("Identificador"), req=True, ayuda=tr("herida es la que sale cuando no se rompe nada.")),
+        c("nombre", tr("Cómo se dice, con su artículo"), req=True, ayuda=tr("Va en mitad de una frase: la pierna rota.")),
+        c("aviso", tr("Lo que se dice al hacértela"), req=True, ayuda=tr("Qué te pasa y cómo se cura.")),
+        c("fractura", tr("Es un hueso roto"), "si_no", tr("Las fracturas salen en los golpes fuertes; la que no lo es, cuando no se rompe nada.")),
+        c("velocidad", tr("Velocidad a pie, de 0,1 a 1"), "decimal", tr("1 es como siempre."), minimo=0.1, maximo=1, defecto=1),
+        c("correr", tr("Se puede correr"), "si_no", defecto=True),
+        c("punteria", tr("Lo que cambia la puntería"), "decimal", tr("Negativo, apuntas peor: -0,2 es bastante."), minimo=-1, maximo=1, defecto=0),
+        c("sangra", tr("Salud que pierdes por minuto"), "decimal", tr("Con cero, no sangra. Un botiquín para la sangre."), minimo=0, maximo=100, defecto=0),
+        c("horas", tr("Horas del juego que tarda en curarse sola"), "decimal", minimo=0.1, maximo=2000, defecto=48),
+        c("precio", tr("Lo que cuesta curarla en un hospital"), "entero", minimo=0, maximo=100000, defecto=300),
+        c("peso", tr("Frecuencia entre las fracturas"), "decimal", tr("Cuanto más alto, más veces sale. Con cero, nunca."), minimo=0, maximo=1000, defecto=1),
+        c("sonido", tr("Sonido al hacértela"), "ref", ref="sonido", defecto="hueso_roto")]},
+}
+SECCIONES = [("vehiculos_calle", tr("Los vehículos en la calle: números y frases"), "ajuste_vehiculos_calle"),
+             ("masas_vehiculo", tr("Clases de masa de los vehículos"), "masa_vehiculo"), ("lesiones", tr("Lesiones de los atropellos"), "lesion")]
+
+
+def aplicar(esquemas, secciones):
+    esquemas.update(ESQUEMAS)
+    pos = next((k for k, x in enumerate(secciones) if x[0] == "vehiculos"), len(secciones) - 1) + 1
+    secciones[pos:pos] = SECCIONES

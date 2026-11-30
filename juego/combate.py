@@ -298,7 +298,7 @@ class Combate:
             prob *= 0.75
         if self.cfg["dificultad"] == "facil":
             prob = min(1.0, prob + 0.12)
-        prob = max(0.05, min(1.0, prob + 0.012 * self.nivel("punteria") + self.mod_punteria()))
+        prob = max(0.05, min(1.0, prob + 0.012 * self.nivel("punteria") + self.mod_punteria() + self.vc_punteria()))
         if getattr(self, "cubierto", None):
             prob *= 0.85                                         # desde detrás de algo se apunta peor
         if random.random() > prob:
@@ -618,6 +618,7 @@ class Combate:
                 j.stats["enemigos"] += 1
         if v.tag == "objetivo" and self.mision:
             self.mision["restos"] = (x, y)
+        self.vc_restos(v)                                        # sus restos arden un rato y acuden los bomberos (vehiculos_calle.py)
         if self.es_mio(v):
             self.seguro_siniestro(v)                             # con seguro, te lo devuelven; sin él, se pierde (misvehiculos.py)
         if v.modelo["id"] == "blindado" and not v.tag:
@@ -1069,6 +1070,7 @@ class Combate:
         j.dinero -= coste
         j.animo = max(0.0, j.animo - 12)
         j.efectos = []
+        j.lesion = {}                                            # en el hospital te curan también lo que te dejó un atropello
         self.perder_mercancia(todo=False)
         self.salir_arena()                                       # te sacan del pabellón: al hospital de la localidad del gimnasio
         h = self._reaparecer("hospital")

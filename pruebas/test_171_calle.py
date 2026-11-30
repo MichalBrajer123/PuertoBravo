@@ -945,7 +945,8 @@ def test_las_opciones_estan_en_el_menu_con_su_ayuda(robot):
              "reconquista": "normal",                                    # y esta, de la tanda 9
              "recoger_al_pasar": True,                                   # y esta, de la 1.7.4 (issue 28)
              "controles_pinchos": True, "perros_policia": True, "unidades_especiales": True, "radio_policia": True,      # y estas, de la 1.8.0 (issue 56)
-             "limpieza_agua": True, "contaminadores": True}             # y las del agua limpia, de la 1.8.1 (issue 67)
+             "limpieza_agua": True, "contaminadores": True,             # y las del agua limpia, de la 1.8.1 (issue 67)
+             "atropellos_realistas": True, "coches_obstaculo": True, "bomberos_acuden": True}      # y las de los vehículos en la calle, de la 1.8.1
     for k, v in serie.items():
         assert config.POR_DEFECTO[k] == v, k
     menus_juego.opciones(robot.app)

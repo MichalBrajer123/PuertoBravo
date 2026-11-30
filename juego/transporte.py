@@ -159,12 +159,15 @@ def paso(p, dt):
                 t["frenado"] = False
         elif d < 3.2 and delante and not p.transicion:
             t["espera"] = 4.0
-            p.son("choque", xy=(tx, ty), vol=0.9)
             ax, ay = m.fuera_de_la_via(x, y)
             j.x, j.y = ax, ay
-            p.danar_jugador(35, (tx, ty))
-            p.app.vibrar(1.0, 1.0, 400)
-            p.decir(tr("¡Te ha arrollado el tranvía! Te aparta de las vías de un golpe."))
+            if p.cfg["atropellos_realistas"]:                    # según su masa y su velocidad (vehiculos_calle.py)
+                p.vc_arrollado("tranvia", VELOCIDAD, (tx, ty), 35, "")
+            else:
+                p.son("choque", xy=(tx, ty), vol=0.9)
+                p.danar_jugador(35, (tx, ty))
+                p.app.vibrar(1.0, 1.0, 400)
+                p.decir(tr("¡Te ha arrollado el tranvía! Te aparta de las vías de un golpe."))
     _paso_tren(p, dt, x, y)
     p.t_avion -= dt
     if p.t_avion <= 0:
@@ -250,6 +253,9 @@ def _paso_tren(p, dt, x, y):
                 j.veh.vel *= 0.1
                 j.veh.x, j.veh.y = ax, ay
                 p.decir(tr("¡El tren embiste tu vehículo y lo saca de las vías!"))
+            elif p.cfg["atropellos_realistas"]:                 # según su masa y su velocidad (vehiculos_calle.py)
+                j.x, j.y = ax, ay
+                p.vc_arrollado("tren", VEL_TREN, (tx, ty), 60, "")
             else:
                 j.x, j.y = ax, ay
                 p.danar_jugador(60, (tx, ty))

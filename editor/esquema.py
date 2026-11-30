@@ -1589,6 +1589,8 @@ from . import esquema_locales      # noqa: E402  (trabajar detrás del mostrador
 esquema_locales.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_limpieza     # noqa: E402  (el agua limpia, issue 67: números y frases, zonas de agua, basura de las rondas y la basura que se pesca)
 esquema_limpieza.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_vehiculos_calle  # noqa: E402  (los vehículos en la calle, 1.8.1: números y frases, clases de masa y lesiones de los atropellos)
+esquema_vehiculos_calle.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_defensa      # noqa: E402  (el gas pimienta: números y frases, el tipo de arma «defensa» y el suceso «acoso»)
 esquema_defensa.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_iglesias     # noqa: E402  (la vida en las iglesias, 1.8.1: números y frases, iglesias, sermones, pecados, penitencias y la congregación)
