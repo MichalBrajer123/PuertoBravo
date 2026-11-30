@@ -281,28 +281,28 @@
      "lineas": [
       [
        "Encarna",
-       "Siéntate, que te presento a alguien. Este es Paco Requena, barquero del Cárcavo. Nos conocemos de cuando yo servía mesas en la sierra."
+       "Siéntate, que te presento a alguien. Este es Lisardo Requena, barquero del Cárcavo. Nos conocemos de cuando yo servía mesas en la sierra."
       ],
       [
-       "Paco",
+       "Lisardo",
        "Encantado. Tengo una furgoneta con piezas de motor para mi barcaza, aparcada aquí delante. Si no está mañana en Rocaviva, pierdo el contrato del verano."
       ],
       [
-       "Paco",
+       "Lisardo",
        "Mi sobrino iba a llevarla, pero anoche le dieron una paliza en el puerto. Dos tipos con acento de la sierra. Le dijeron que yo debo dinero, y no debo nada."
       ],
       [
        "Encarna",
-       "Paco es de fiar. Llévasela, que yo te respondo. Y ten cuidado en la carretera, que esto huele raro."
+       "Lisardo es de fiar. Llévasela, que yo te respondo. Y ten cuidado en la carretera, que esto huele raro."
       ]
      ]
     },
     {
      "tipo": "robar",
-     "texto": "Sube a la furgoneta de Paco, aparcada junto al Bar La Gaviota. Está abierta.",
+     "texto": "Sube a la furgoneta de Lisardo, aparcada junto al Bar La Gaviota. Está abierta.",
      "lugar": "bar_gaviota",
      "modelo": "furgoneta",
-     "nombre": "la furgoneta de Paco",
+     "nombre": "la furgoneta de Lisardo",
      "abierto": true
     },
     {
@@ -319,15 +319,15 @@
        "Rocaviva te recibe con olor a hierro y a pino. Al fondo del valle brilla el embalse, y encima, la presa, gris como una lápida."
       ],
       [
-       "Paco",
+       "Lisardo",
        "Has llegado entera la furgoneta, que no es poco con esas curvas. Bienvenid[o|a] a Rocaviva."
       ],
       [
-       "Paco",
+       "Lisardo",
        "Te voy a decir una cosa: aquí todo el mundo le debe algo a alguien. Y las deudas de esta ciudad no se pagan con dinero."
       ],
       [
-       "Paco",
+       "Lisardo",
        "Quédate unos días. Mañana tengo una carga para el río y me vendría bien alguien que no tenga miedo a los Ribereños."
       ]
      ]
@@ -341,22 +341,22 @@
    "id": "rv02",
    "titulo": "Peaje en el río",
    "capitulo": 62,
-   "contacto": "Paco",
+   "contacto": "Lisardo",
    "lugar": "rv_remolcador",
    "requiere": [
     "rv01"
    ],
-   "resumen": "Los Ribereños, los hombres de la Naviera Ortigosa, quieren cobrarle a Paco un peaje que no existe.",
+   "resumen": "Los Ribereños, los hombres de la Naviera Ortigosa, quieren cobrarle a Lisardo un peaje que no existe.",
    "pasos": [
     {
      "tipo": "dialogo",
      "lineas": [
       [
-       "Paco",
+       "Lisardo",
        "Las piezas ya están en la barcaza. Ahora viene lo difícil: en el muelle de carga hay una caseta donde Los Ribereños cobran por pasar."
       ],
       [
-       "Paco",
+       "Lisardo",
        "Antes era un euro por tonelada, para el mantenimiento de las esclusas. Ahora es lo que ellos digan, y lo que dicen es que yo debo tres mil."
       ],
       [
@@ -364,8 +364,8 @@
        "¿Y quién manda a los Ribereños?"
       ],
       [
-       "Paco",
-       "La Naviera Ortigosa. Y a la Naviera, don Aurelio y su hijo Íñigo. Ve al muelle y diles que la barcaza de Requena pasa hoy, con o sin su permiso."
+       "Lisardo",
+       "La Naviera Ortigosa. Y a la Naviera, don Gonzalo y su hijo Íñigo. Ve al muelle y diles que la barcaza de Requena pasa hoy, con o sin su permiso."
       ]
      ]
     },
@@ -406,7 +406,7 @@
        "El libro de peajes tiene dos columnas: lo que se cobra y lo que se entrega. Lo que se entrega va a un nombre que se repite en cada página: O. Salcedo, Puerto Bravo."
       ],
       [
-       "Paco",
+       "Lisardo",
        "Salcedo... Ese no es de aquí. Con esto vas a tener visita, ya lo verás. En Rocaviva nadie le quita nada a la Naviera sin que lo sepa la inspectora."
       ]
      ]
@@ -425,14 +425,14 @@
    "requiere": [
     "rv02"
    ],
-   "resumen": "La inspectora Amparo Duarte quiere hablar con quien ha vaciado la caseta del peaje.",
+   "resumen": "La inspectora Elvira Duarte quiere hablar con quien ha vaciado la caseta del peaje.",
    "pasos": [
     {
      "tipo": "dialogo",
      "lineas": [
       [
        "Duarte",
-       "Siéntese. Soy la inspectora Amparo Duarte. En tres días ha hecho usted más ruido en Rocaviva que yo en tres años."
+       "Siéntese. Soy la inspectora Elvira Duarte. En tres días ha hecho usted más ruido en Rocaviva que yo en tres años."
       ],
       [
        "Duarte",
@@ -499,7 +499,7 @@
       ],
       [
        "Nieves",
-       "Culparon al capataz, Ezequiel Cantero. Murió en la cárcel. Su viuda, Brígida, lleva treinta años esperando cobrarse esa deuda."
+       "Culparon al capataz, Ezequiel Cantero. Murió en la cárcel. Su viuda, Brígida, lleva casi cuarenta años esperando cobrarse esa deuda."
       ],
       [
        "Nieves",
@@ -603,7 +603,7 @@
       ],
       [
        "Brígida",
-       "Once. Bajaron todos. Nadie los avisó. Treinta años diciendo que mi Ezequiel los mandó a morir."
+       "Once. Bajaron todos. Nadie los avisó. Cuarenta años diciendo que mi Ezequiel los mandó a morir."
       ],
       [
        "Rufino",
@@ -643,8 +643,8 @@
        "Así que eres quien tiene a media ciudad hablando. Soy Severino Lasa. Fui fundidor treinta años, hasta que los Ortigosa cerraron el horno."
       ],
       [
-       "Carmela",
-       "Y yo Carmela Ruiz. Él habla y yo hago. Ahora mismo sale un camión de la Naviera con la colada de bronce de la fundición, la que guardábamos para el día que volviéramos a abrir."
+       "Herminia",
+       "Y yo Herminia Ruiz. Él habla y yo hago. Ahora mismo sale un camión de la Naviera con la colada de bronce de la fundición, la que guardábamos para el día que volviéramos a abrir."
       ],
       [
        "Severino",
@@ -676,7 +676,7 @@
      "tipo": "dialogo",
      "lineas": [
       [
-       "Carmela",
+       "Herminia",
        "Mira el sello: Altos Hornos de Rocaviva, colada de 1998. Lo hicimos nosotros, el último día."
       ],
       [
@@ -707,7 +707,7 @@
    "requiere": [
     "rv04"
    ],
-   "resumen": "Valentina Ortigosa, la hija de don Aurelio, quiere salir de la villa sin que se entere su hermano.",
+   "resumen": "Valentina Ortigosa, la hija de don Gonzalo, quiere salir de la villa sin que se entere su hermano.",
    "pasos": [
     {
      "tipo": "dialogo",
@@ -1428,7 +1428,7 @@
        "Y una cláusula: si la presa sufre daños antes de la firma, la Naviera cobra el seguro y Albor se queda el agua igual. Mi hermano gana de las dos maneras."
       ],
       [
-       "Aurelio",
+       "Gonzalo",
        "Valentina... ¿Quién es esta persona? ¿Qué haces con mis libros?"
       ],
       [
@@ -1663,7 +1663,7 @@
        "Íñigo ha huido por el jardín. Ya no hay vuelta atrás: o él o yo."
       ],
       [
-       "Aurelio",
+       "Gonzalo",
        "Hija... Haz lo que tengas que hacer. Yo ya no tengo fuerzas para ser un Ortigosa."
       ]
      ]
@@ -1703,12 +1703,12 @@
    "id": "ro5",
    "titulo": "El testamento",
    "capitulo": 65,
-   "contacto": "Aurelio",
+   "contacto": "Gonzalo",
    "lugar": "rv_villa",
    "requiere": [
     "ro4"
    ],
-   "resumen": "Don Aurelio ha cambiado su testamento, y en Rocaviva un testamento es una sentencia.",
+   "resumen": "Don Gonzalo ha cambiado su testamento, y en Rocaviva un testamento es una sentencia.",
    "si_clave": "rv_bando",
    "si_opcion": 2,
    "pasos": [
@@ -1718,11 +1718,11 @@
      "si_opcion": 1,
      "lineas": [
       [
-       "Aurelio",
+       "Gonzalo",
        "He firmado otro testamento. La Naviera es para Valentina. Pero solo vale si llega a la notaría, a la radio y a la comisaría antes del alba."
       ],
       [
-       "Aurelio",
+       "Gonzalo",
        "Íñigo tiene gente en las tres. Lleva las tres copias, rápido, y que nadie las pare."
       ]
      ]
@@ -1749,7 +1749,7 @@
        "Tres copias, tres testigos. Ni mi hermano puede romper eso."
       ],
       [
-       "Aurelio",
+       "Gonzalo",
        "Gracias. Hace cuarenta años mi padre me pidió que callara. Ojalá alguien me hubiera pedido lo contrario."
       ]
      ]
@@ -1804,7 +1804,7 @@
    "id": "rh1",
    "titulo": "Octavillas",
    "capitulo": 66,
-   "contacto": "Carmela",
+   "contacto": "Herminia",
    "lugar": "rv_casa_pueblo",
    "requiere": [
     "rv08"
@@ -1818,11 +1818,11 @@
      "tipo": "dialogo",
      "lineas": [
       [
-       "Carmela",
+       "Herminia",
        "Mañana hay asamblea en la fundición: obreros, canteros, barqueros, quien quiera. Que la ciudad sepa lo que traman en la presa."
       ],
       [
-       "Carmela",
+       "Herminia",
        "El ayuntamiento la prohibirá en cuanto se entere, así que hay que avisar a todos esta misma tarde. Coge el furgón de la Colonia y reparte las octavillas."
       ]
      ]
@@ -1851,7 +1851,7 @@
      "tipo": "dialogo",
      "lineas": [
       [
-       "Carmela",
+       "Herminia",
        "Toda la ciudad lo sabe. Mañana la fundición se llena."
       ],
       [
@@ -1887,7 +1887,7 @@
       ],
       [
        "Severino",
-       "Mira primero quién viene y cuántos son. Luego, Carmela y los chicos te esperan para echarlos."
+       "Mira primero quién viene y cuántos son. Luego, Herminia y los chicos te esperan para echarlos."
       ]
      ]
     },
@@ -1922,7 +1922,7 @@
      "tipo": "dialogo",
      "lineas": [
       [
-       "Carmela",
+       "Herminia",
        "Ni una chapa se han llevado. Mañana la asamblea tiene techo."
       ],
       [
@@ -1940,7 +1940,7 @@
    "id": "rh3",
    "titulo": "La caja de resistencia",
    "capitulo": 66,
-   "contacto": "Carmela",
+   "contacto": "Herminia",
    "lugar": "rv_casa_pueblo",
    "requiere": [
     "rh2"
@@ -1953,11 +1953,11 @@
      "tipo": "dialogo",
      "lineas": [
       [
-       "Carmela",
+       "Herminia",
        "Mientras hablaba Severino, alguien se ha llevado la caja de resistencia: tres mil euros de cuotas de los jubilados."
       ],
       [
-       "Carmela",
+       "Herminia",
        "Un chaval del barrio dice que vio a un Ribereño salir con ella hacia el mercado. Está desayunando allí como si nada. Síguele hasta su escondite."
       ]
      ]
@@ -2003,7 +2003,7 @@
      "tipo": "dialogo",
      "lineas": [
       [
-       "Carmela",
+       "Herminia",
        "Está entera. Y dentro hay algo que no es nuestro: un sobre con el membrete de un hotel de Puerto Bravo."
       ],
       [
@@ -2092,7 +2092,7 @@
        "Te ofreció dinero y le diste en las narices. Eso en el Horno no se olvida."
       ],
       [
-       "Carmela",
+       "Herminia",
        "Pues ahora va a por nosotros con todo. Que venga."
       ]
      ]
@@ -2104,7 +2104,7 @@
      "lineas": [
       [
        "Narrador",
-       "Al salir del hotel te vibra el móvil. Es Carmela: «¿Dónde estás? Te esperamos en la Casa del Pueblo para preparar lo del lunes»."
+       "Al salir del hotel te vibra el móvil. Es Herminia: «¿Dónde estás? Te esperamos en la Casa del Pueblo para preparar lo del lunes»."
       ],
       [
        "Salcedo",
@@ -2172,7 +2172,7 @@
        "El bronce cae en el molde con un resplandor naranja. Por primera vez en veinticinco años, sale humo de una chimenea de los Altos Hornos."
       ],
       [
-       "Carmela",
+       "Herminia",
        "Que lo vea toda la sierra. El Horno no está muerto."
       ]
      ]
@@ -2187,14 +2187,14 @@
        "A las seis de la mañana, la policía entra por la puerta que escribiste en la servilleta. Desalojan la fundición sin un herido. A Severino se lo llevan esposado."
       ],
       [
-       "Carmela",
+       "Herminia",
        "Solo había una persona fuera de la asamblea que sabía la puerta. Solo una."
       ]
      ]
     },
     {
      "tipo": "eliminar",
-     "texto": "Carmela y los del Horno van a por ti. Sal de la Casa del Pueblo con vida.",
+     "texto": "Herminia y los del Horno van a por ti. Sal de la Casa del Pueblo con vida.",
      "si_clave": "rv_trato_h",
      "si_opcion": 2,
      "lugar": "rv_casa_pueblo",
@@ -2206,7 +2206,7 @@
       {
        "n": 1,
        "clase": "rv_hornero",
-       "tipo": "Carmela Ruiz",
+       "tipo": "Herminia Ruiz",
        "salud": 90,
        "intimidar": true
       }
@@ -2219,12 +2219,12 @@
      "si_opcion": 2,
      "lineas": [
       [
-       "Carmela",
+       "Herminia",
        "Mátame, si quieres. Ya has matado al Horno."
       ],
       [
        "Narrador",
-       "Carmela se queda sentada en el suelo, entre los carteles de las huelgas antiguas. No vuelve a mirarte."
+       "Herminia se queda sentada en el suelo, entre los carteles de las huelgas antiguas. No vuelve a mirarte."
       ]
      ]
     }
@@ -2256,7 +2256,7 @@
        "Lleva el contrato del agua firmado por la empresa, en un coche gris, para que lo firmen los Ortigosa esta noche. Sale ahora mismo hacia la sierra."
       ],
       [
-       "Paco",
+       "Lisardo",
        "Estoy en Puerto Bravo con la barcaza. Si ese papel no llega, la venta se retrasa una semana, y una semana es mucho tiempo para Telmo."
       ]
      ]
@@ -2289,7 +2289,7 @@
        "Así que ese es el papel que vale una ciudad. Parece poca cosa."
       ],
       [
-       "Paco",
+       "Lisardo",
        "Una semana de margen. Sube a Rocaviva y díselo a Telmo: el guarda tiene algo que darte, me lo ha dicho por la radio de la barcaza."
       ]
      ]
@@ -2309,7 +2309,13 @@
     "rv09"
    ],
    "resumen": "A Telmo le han dado una paliza y han registrado su casa. Lo que buscaban está escondido en Santa Olvido.",
-   "requiere_alguna": "rc3 ro3 rh3",
+   "requiere_alguna": [
+    [
+     "rc3",
+     "ro3",
+     "rh3"
+    ]
+   ],
    "pasos": [
     {
      "tipo": "dialogo",
@@ -2410,7 +2416,13 @@
     "rv10"
    ],
    "resumen": "Esta noche Íñigo y Salcedo vuelan la compuerta del aliviadero. Hay que bajar a la galería.",
-   "requiere_alguna": "rc5 ro5 rh5",
+   "requiere_alguna": [
+    [
+     "rc5",
+     "ro5",
+     "rh5"
+    ]
+   ],
    "pasos": [
     {
      "tipo": "dialogo",
@@ -2571,30 +2583,12 @@
     },
     {
      "tipo": "dialogo",
-     "si_clave": "rv_trato_c",
-     "si_opcion": 2,
-     "lineas": [
-      [
-       "Duarte",
-       "Y usted, no crea que no sé lo que hizo en su día. Hoy no se lo voy a cobrar. Pero lo tengo apuntado, como el guarda."
-      ]
-     ]
-    },
-    {
-     "tipo": "dialogo",
-     "si_clave": "rv_trato_o",
-     "si_opcion": 2,
-     "lineas": [
-      [
-       "Duarte",
-       "Y usted, no crea que no sé lo que hizo en su día. Hoy no se lo voy a cobrar. Pero lo tengo apuntado, como el guarda."
-      ]
-     ]
-    },
-    {
-     "tipo": "dialogo",
-     "si_clave": "rv_trato_h",
-     "si_opcion": 2,
+     "si_cruce": [
+      "rv_trato_c:2",
+      "rv_trato_o:2",
+      "rv_trato_h:2"
+     ],
+     "si_cruce_min": 1,
      "lineas": [
       [
        "Duarte",
@@ -2617,7 +2611,11 @@
     "rv11"
    ],
    "resumen": "Brígida tiene el cuaderno, y la deuda de sangre se cobra entera.",
-   "si_cruce": "rv_carta:2, rv_bando:1, rv_trato_c:1",
+   "si_cruce": [
+    "rv_carta:2",
+    "rv_bando:1",
+    "rv_trato_c:1"
+   ],
    "final_titulo": "Rocaviva: sangre por sangre",
    "final": "La Naviera Ortigosa arde una noche de agosto y nadie llama a los bomberos hasta el alba. Íñigo y Salcedo desaparecen; dicen que el embalse se los tragó como a Santa Olvido. Brígida Cantero manda en Rocaviva desde la mesa del fondo de El Mazo, y en la ciudad ya nadie cobra peaje en el río. Nadie se atreve a preguntar qué se cobra ahora, ni a quién.",
    "pasos": [
@@ -2686,7 +2684,11 @@
     "rv11"
    ],
    "resumen": "Con el cuaderno en tu mano, Valentina puede quedarse con la Naviera y cambiarlo todo desde dentro.",
-   "si_cruce": "rv_carta:2, rv_bando:2, rv_trato_o:1",
+   "si_cruce": [
+    "rv_carta:2",
+    "rv_bando:2",
+    "rv_trato_o:1"
+   ],
    "final_titulo": "Rocaviva: la heredera de la Naviera",
    "final": "El consejo de la Naviera nombra presidenta a Valentina Ortigosa con el cuaderno del guarda encima de la mesa. Anula la venta del agua, paga la reparación de la presa y entrega a cada familia de la Garganta una pensión que llega cuarenta años tarde. Íñigo se marcha de Rocaviva y Salcedo vuelve a Puerto Bravo con el maletín vacío. Tú tienes un despacho en el puerto fluvial, y nadie sabe muy bien a qué te dedicas.",
    "pasos": [
@@ -2736,7 +2738,7 @@
        "Señores del consejo: esto es lo que hizo mi abuelo, y esto es lo que quería hacer mi hermano. Votemos."
       ],
       [
-       "Aurelio",
+       "Gonzalo",
        "Yo voto con mi hija. Por una vez en la vida, voto lo que debo."
       ],
       [
@@ -2764,9 +2766,13 @@
     "rv11"
    ],
    "resumen": "Con el cuaderno, Los del Horno pueden negociar la ciudad entera. Pero primero hay que llegar a la mesa.",
-   "si_cruce": "rv_carta:2, rv_bando:3, rv_trato_h:1",
+   "si_cruce": [
+    "rv_carta:2",
+    "rv_bando:3",
+    "rv_trato_h:1"
+   ],
    "final_titulo": "Rocaviva: el Horno encendido",
-   "final": "Con el cuaderno sobre la mesa, la Naviera firma lo que nunca habría firmado: la fundición pasa a una cooperativa de sus antiguos obreros, el agua del embalse sigue siendo del valle y la presa se repara con el dinero del seguro. El primer colado sale en primavera. Severino llora delante de todos y Carmela le deja hacerlo. Desde entonces, en la Casa del Pueblo, tu taza es la que no se friega nunca.",
+   "final": "Con el cuaderno sobre la mesa, la Naviera firma lo que nunca habría firmado: la fundición pasa a una cooperativa de sus antiguos obreros, el agua del embalse sigue siendo del valle y la presa se repara con el dinero del seguro. El primer colado sale en primavera. Severino llora delante de todos y Herminia le deja hacerlo. Desde entonces, en la Casa del Pueblo, tu taza es la que no se friega nunca.",
    "pasos": [
     {
      "tipo": "dialogo",
@@ -2776,7 +2782,7 @@
        "Con el cuaderno no queremos venganza: queremos la fundición, el agua y que se repare la presa. Lo vamos a negociar en el ayuntamiento."
       ],
       [
-       "Carmela",
+       "Herminia",
        "La Naviera ha mandado a sus últimos Ribereños a la Plaza Mayor para que no lleguemos. Tú vas delante, con el furgón, y nosotros detrás."
       ]
      ]
@@ -2805,11 +2811,11 @@
        "Aquí está el cuaderno. La orden de 1987 y las grietas de ahora. O firman lo que pedimos, o mañana lo lee la radio."
       ],
       [
-       "Aurelio",
+       "Gonzalo",
        "Firmo. Mi hijo está detenido y a mí ya no me quedan años para mentir. Que el horno vuelva a ser vuestro."
       ],
       [
-       "Carmela",
+       "Herminia",
        "¿Has oído? Vuestro. Vuestro, Severino."
       ]
      ]
@@ -2833,7 +2839,12 @@
     "rv11"
    ],
    "resumen": "Tienes el cuaderno, has cobrado de todos y ya nadie en Rocaviva se fía de ti. Es el momento de cobrar a lo grande.",
-   "si_cruce": "rv_carta:2, rv_trato_c:2, rv_trato_o:2, rv_trato_h:2",
+   "si_cruce": [
+    "rv_carta:2",
+    "rv_trato_c:2",
+    "rv_trato_o:2",
+    "rv_trato_h:2"
+   ],
    "si_cruce_min": 2,
    "final_titulo": "Rocaviva: el rey de la roca",
    "final": "Con el cuaderno guardado en una caja de seguridad, Rocaviva entera trabaja para ti: la Naviera te paga por callar, Salcedo por no publicarlo y los Ribereños cobran peaje en tu nombre. En la colegiata nadie se sienta en tu banco. Has saldado todas las deudas de la ciudad convirtiéndolas en una sola: la que todos tienen contigo.",
@@ -2918,22 +2929,22 @@
    "id": "rvs1",
    "titulo": "La subida a la presa",
    "capitulo": 68,
-   "contacto": "Paco",
+   "contacto": "Lisardo",
    "lugar": "rv_carrera_presa",
    "requiere": [
     "rv02"
    ],
-   "resumen": "Los chavales de Rocaviva corren de noche hasta la presa, y Paco ha apostado por ti.",
+   "resumen": "Los chavales de Rocaviva corren de noche hasta la presa, y Lisardo ha apostado por ti.",
    "pasos": [
     {
      "tipo": "dialogo",
      "lineas": [
       [
-       "Paco",
+       "Lisardo",
        "He apostado doscientos euros a que les ganas a los chavales de la Solana en la subida a la presa. No me hagas quedar mal."
       ],
       [
-       "Paco",
+       "Lisardo",
        "Hasta la presa y vuelta al merendero. Cuidado con la curva del embalse, que hay más de un coche en el fondo."
       ]
      ]
@@ -2955,7 +2966,7 @@
      "tipo": "dialogo",
      "lineas": [
       [
-       "Paco",
+       "Lisardo",
        "¡Doscientos euros! Esta noche invito yo en El Remolcador."
       ]
      ]
@@ -2969,7 +2980,7 @@
    "id": "rvs2",
    "titulo": "Truchas para la lonja",
    "capitulo": 68,
-   "contacto": "Paco",
+   "contacto": "Lisardo",
    "lugar": "rv_lonja",
    "requiere": [
     "rv01"
@@ -2981,11 +2992,11 @@
      "tipo": "dialogo",
      "lineas": [
       [
-       "Paco",
+       "Lisardo",
        "La camioneta de la lonja tiene el frío roto y las truchas no aguantan. Llévala al Mercado de Abastos antes de que abran los puestos."
       ],
       [
-       "Paco",
+       "Lisardo",
        "Rápido, pero sin golpes, que una trucha aplastada no la compra nadie."
       ]
      ]
@@ -3009,7 +3020,7 @@
      "tipo": "dialogo",
      "lineas": [
       [
-       "Paco",
+       "Lisardo",
        "A tiempo. Las truchas del Cárcavo, a la venta. Hoy comemos todos."
       ]
      ]
@@ -3023,7 +3034,7 @@
    "id": "rvh1",
    "titulo": "Pan para el comedor del Horno",
    "capitulo": 68,
-   "contacto": "Carmela",
+   "contacto": "Herminia",
    "lugar": "rv_comedor",
    "requiere": [
     "rv01"
@@ -3035,11 +3046,11 @@
      "tipo": "dialogo",
      "lineas": [
       [
-       "Carmela",
+       "Herminia",
        "Hoy comen cuarenta jubilados en el comedor y el panadero nos ha fallado. Trae el pan del mercado y la fruta de la estación, que la dejan los del tren."
       ],
       [
-       "Carmela",
+       "Herminia",
        "Tienes el furgón en la puerta. Y no corras por la cuesta, que se te sale el pan por la ventanilla."
       ]
      ]
@@ -3066,7 +3077,7 @@
      "tipo": "dialogo",
      "lineas": [
       [
-       "Carmela",
+       "Herminia",
        "Cuarenta platos llenos. Siéntate, que hoy hay lentejas."
       ]
      ]
@@ -3936,7 +3947,7 @@
      ],
      "lado": "S",
      "pos": 36,
-     "desc": "Menú de barquero: guiso, pan y vino de la ribera. Aquí desayuna Paco Requena."
+     "desc": "Menú de barquero: guiso, pan y vino de la ribera. Aquí desayuna Lisardo Requena."
     },
     {
      "id": "rv_orilla",
@@ -4189,7 +4200,7 @@
      ],
      "lado": "S",
      "pos": 36,
-     "desc": "La comisaría de la ciudad, en un caserón con escudo. Aquí manda la inspectora Amparo Duarte."
+     "desc": "La comisaría de la ciudad, en un caserón con escudo. Aquí manda la inspectora Elvira Duarte."
     },
     {
      "id": "rv_ayuntamiento",
@@ -4201,7 +4212,7 @@
      ],
      "lado": "N",
      "pos": 36,
-     "desc": "Un edificio con torre de reloj. En el salón de plenos hay un cuadro de don Aurelio Ortigosa inaugurando la presa.",
+     "desc": "Un edificio con torre de reloj. En el salón de plenos hay un cuadro de don Gonzalo Ortigosa inaugurando la presa.",
      "sonido": "lugar_iglesia"
     },
     {
@@ -4276,7 +4287,7 @@
      ],
      "lado": "S",
      "pos": 36,
-     "desc": "Una casona de indianos con torre, jardín en terrazas y la mejor vista del embalse. Aquí vive don Aurelio Ortigosa con sus hijos.",
+     "desc": "Una casona de indianos con torre, jardín en terrazas y la mejor vista del embalse. Aquí vive don Gonzalo Ortigosa con sus hijos.",
      "sonido": "lugar_fuente"
     },
     {

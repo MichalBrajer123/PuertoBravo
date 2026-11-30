@@ -1,0 +1,450 @@
+{
+"rv01_1_1": {
+"texto": "Siéntate, que te presento a alguien. Este es Lisardo Requena, barquero del Cárcavo. Nos conocemos de cuando yo servía mesas en la sierra.",
+"quien": "Encarna",
+"nota": 0.992,
+"oido": "Siéntate que te presento a alguien. Este es Visardo Requena, barquero del Carcavo. Nos conocemos de cuando yo servía mesas en la sierra.",
+"guardada": true
+},
+"rv01_1_2": {
+"texto": "Encantado. Tengo una furgoneta con piezas de motor para mi barcaza, aparcada aquí delante. Si no está mañana en Rocaviva, pierdo el contrato del verano.",
+"quien": "Lisardo",
+"nota": 1.0,
+"oido": "¡Encantado! Tengo una furgoneta con piezas de motor para mi barcaza, aparcada aquí delante. Si no está mañana en Rocaviva, pierdo el contrato del verano.",
+"guardada": true
+},
+"rv01_1_3": {
+"texto": "Mi sobrino iba a llevarla, pero anoche le dieron una paliza en el puerto. Dos tipos con acento de la sierra. Le dijeron que yo debo dinero, y no debo nada.",
+"quien": "Lisardo",
+"nota": 1.0,
+"oido": "mi sobrino iba a llevarla, pero anoche le dieron una paliza en el puerto, dos tipos con acento de la sierra. Le dijeron que yo debo dinero, y no debo nada.",
+"guardada": true
+},
+"rv01_1_4": {
+"texto": "Lisardo es de fiar. Llévasela, que yo te respondo. Y ten cuidado en la carretera, que esto huele raro.",
+"quien": "Encarna",
+"nota": 0.99,
+"oido": "Lizardo es de Fiar. Llévasela, que yo te respondo. Y ten cuidado en la carretera, que esto huele raro.",
+"guardada": true
+},
+"rv01_4_1": {
+"texto": "Rocaviva te recibe con olor a hierro y a pino. Al fondo del valle brilla el embalse, y encima, la presa, gris como una lápida.",
+"quien": "Narrador",
+"nota": 1.0,
+"oido": "Rocaviva te recibe con olor a hierro y a pino. Al fondo del valle brilla el embalse, y encima, la presa, gris como una lápida.",
+"guardada": true
+},
+"rv01_4_2": {
+"texto": "Has llegado entera la furgoneta, que no es poco con esas curvas. Bienvenido a Rocaviva.",
+"quien": "Lisardo",
+"nota": 0.988,
+"oido": "has llegado entera a la furgoneta, que no es poco con esas curvas. Bienvenido a Rocaviva.",
+"guardada": true
+},
+"rv01_4_2@m": {
+"texto": "Has llegado entera la furgoneta, que no es poco con esas curvas. Bienvenida a Rocaviva.",
+"quien": "Lisardo",
+"nota": 0.988,
+"oido": "has llegado entera la furgoneta, que no es poco con esas curvas. Bienvenida a Rocka Viva.",
+"guardada": true
+},
+"rv01_4_3": {
+"texto": "Te voy a decir una cosa: aquí todo el mundo le debe algo a alguien. Y las deudas de esta ciudad no se pagan con dinero.",
+"quien": "Lisardo",
+"nota": 1.0,
+"oido": "Te voy a decir una cosa, aquí todo el mundo le debe algo a alguien, y las deudas de esta ciudad no se pagan con dinero.",
+"guardada": true
+},
+"rv01_4_4": {
+"texto": "Quédate unos días. Mañana tengo una carga para el río y me vendría bien alguien que no tenga miedo a los Ribereños.",
+"quien": "Lisardo",
+"nota": 1.0,
+"oido": "Quédate unos días. Mañana tengo una carga para el río y me vendría bien alguien que no tenga miedo a los ribereños.",
+"guardada": true
+},
+"rv02_1_1": {
+"texto": "Las piezas ya están en la barcaza. Ahora viene lo difícil: en el muelle de carga hay una caseta donde Los Ribereños cobran por pasar.",
+"quien": "Lisardo",
+"nota": 0.988,
+"oido": "Las piezas ya están en la barcaza. Ahora viene lo difícil. En el muede de carga hay una caseta donde los ribereños cobran por pasar.",
+"guardada": true
+},
+"rv02_1_2": {
+"texto": "Antes era un euro por tonelada, para el mantenimiento de las esclusas. Ahora es lo que ellos digan, y lo que dicen es que yo debo tres mil.",
+"quien": "Lisardo",
+"nota": 0.951,
+"oido": "Antes era un euro por tonelada, para el mantenimiento de las exclusas. Ahora es lo que ellos digan, y lo que dicen es que yo debo 3.000.",
+"guardada": true
+},
+"rv02_1_3": {
+"texto": "¿Y quién manda a los Ribereños?",
+"quien": "Dani",
+"nota": 1.0,
+"oido": "¿Y quién manda a los ribereños?",
+"guardada": true
+},
+"rv02_1_3@dani_m": {
+"texto": "¿Y quién manda a los Ribereños?",
+"quien": "Dani",
+"nota": 0.964,
+"oido": "¿Y quién manda los ribereños?",
+"guardada": true
+},
+"rv02_1_3@alex_h": {
+"texto": "¿Y quién manda a los Ribereños?",
+"quien": "Dani",
+"nota": 1.0,
+"oido": "¿Y quién manda a los ribereños?",
+"guardada": true
+},
+"rv02_1_3@alex_m": {
+"texto": "¿Y quién manda a los Ribereños?",
+"quien": "Dani",
+"nota": 0.964,
+"oido": "¿Y quién manda los ribereños?",
+"guardada": true
+},
+"rv02_1_3@sam_h": {
+"texto": "¿Y quién manda a los Ribereños?",
+"quien": "Dani",
+"nota": 1.0,
+"oido": "¿Y quién manda a los ribereños?",
+"guardada": true
+},
+"rv02_1_3@sam_m": {
+"texto": "¿Y quién manda a los Ribereños?",
+"quien": "Dani",
+"nota": 1.0,
+"oido": "¿Y quién manda a los ribereños?",
+"guardada": true
+},
+"rv02_1_3@cris_h": {
+"texto": "¿Y quién manda a los Ribereños?",
+"quien": "Dani",
+"nota": 1.0,
+"oido": "¿Y quién manda a los ribereños?",
+"guardada": true
+},
+"rv02_1_3@cris_m": {
+"texto": "¿Y quién manda a los Ribereños?",
+"quien": "Dani",
+"nota": 1.0,
+"oido": "¿Y quién manda a los ribereños?",
+"guardada": true
+},
+"rv02_1_4": {
+"texto": "La Naviera Ortigosa. Y a la Naviera, don Gonzalo y su hijo Íñigo. Ve al muelle y diles que la barcaza de Requena pasa hoy, con o sin su permiso.",
+"quien": "Lisardo",
+"nota": 0.986,
+"oido": "la naviera hortigosa y a la naviera don Gonzalo y su hijo indio. Ve al muelle y diles que la barcaza de requena pasa hoy con no sin su permiso.",
+"guardada": true
+},
+"rv02_5_1": {
+"texto": "El libro de peajes tiene dos columnas: lo que se cobra y lo que se entrega. Lo que se entrega va a un nombre que se repite en cada página: O. Salcedo, Puerto Bravo.",
+"quien": "Narrador",
+"nota": 1.0,
+"oido": "El libro de peajes tiene dos columnas, lo que se cobra y lo que se entrega, lo que se entrega va a un nombre que se repite en cada página o. Salcedo, Puerto Bravo.",
+"guardada": true
+},
+"rv02_5_2": {
+"texto": "Salcedo... Ese no es de aquí. Con esto vas a tener visita, ya lo verás. En Rocaviva nadie le quita nada a la Naviera sin que lo sepa la inspectora.",
+"quien": "Lisardo",
+"nota": 1.0,
+"oido": "Salcedo. Ese no es de aquí. Con esto vas a tener visita. Ya lo verás. En Rocaviva nadie le quita nada a la naviera sin que lo sepa la inspectora.",
+"guardada": true
+},
+"rv03_1_1": {
+"texto": "Siéntese. Soy la inspectora Elvira Duarte. En tres días ha hecho usted más ruido en Rocaviva que yo en tres años.",
+"quien": "Duarte",
+"nota": 0.986,
+"oido": "Siéntese, soy la inspectora del Viraduarte. En tres días ha hecho usted más ruido en Rocaviva que yo en tres años.",
+"guardada": true
+},
+"rv03_1_2": {
+"texto": "No la voy a detener. Ese libro de peajes me interesa más que usted. Hay un hombre de Puerto Bravo, Octavio Salcedo, que lleva un mes viniendo los jueves a la Naviera.",
+"quien": "Duarte",
+"nota": 1.0,
+"oido": "No la voy a detener. Ese libro de peajes me interesa más que usted. Hay un hombre de Puerto Bravo, Octavio Salcedo, que lleva un mes viniendo los jueves a la naviera.",
+"guardada": true
+},
+"rv03_1_3": {
+"texto": "Hoy es jueves. Vigile las oficinas de la Naviera desde fuera y dígame quién entra y con qué. Sin que la vean, que a mí no me dejan ni acercarme.",
+"quien": "Duarte",
+"nota": 1.0,
+"oido": "Hoy es jueves. Vigile las oficinas de la naviera desde fuera y dígame quién entra y con qué. Sin que la vean, que a mí no me dejan ni acercarme.",
+"guardada": true
+},
+"rv03_4_1": {
+"texto": "Un maletín que entra lleno y sale vacío. Salcedo le está comprando algo a Íñigo, y no son barcazas.",
+"quien": "Duarte",
+"nota": 1.0,
+"oido": "Un maletín que entra lleno y sale vacío. Salcedo le está comprando algo a Inigo, y no son barcazas.",
+"guardada": true
+},
+"rv03_4_2": {
+"texto": "Le voy a pedir una cosa más. Vaya a Radio Rocaviva y hable con Nieves Olano. Ella lleva años detrás de los Ortigosa, y a mí no me habla.",
+"quien": "Duarte",
+"nota": 0.992,
+"oido": "le voy a pedir una cosa más, vaya a Radio Rocaviva y hable con Nieve Solano. Ella lleva años detrás de los Ortigosa y a mí no me habla.",
+"guardada": true
+},
+"rv04_1_1": {
+"texto": "Te manda la inspectora, ¿verdad? Lo sé porque eres el único que ha entrado aquí este mes sin pedir una canción.",
+"quien": "Nieves",
+"nota": 1.0,
+"oido": "te manda la inspectora, ¿verdad? Lo sé porque eres el único que ha entrado aquí este mes sin pedir una canción.",
+"guardada": true
+},
+"rv04_1_1@m": {
+"texto": "Te manda la inspectora, ¿verdad? Lo sé porque eres la única que ha entrado aquí este mes sin pedir una canción.",
+"quien": "Nieves",
+"nota": 1.0,
+"oido": "te manda la inspectora, ¿verdad? Lo sé porque eres la única que ha entrado aquí este mes sin pedir una canción.",
+"guardada": true
+},
+"rv04_1_2": {
+"texto": "Te cuento lo que sabe toda la ciudad y nadie dice. En 1987 se inundó la mina de la Garganta con once mineros dentro. Dijeron que fue un accidente.",
+"quien": "Nieves",
+"nota": 0.979,
+"oido": "Te cuento lo que sabe toda la ciudad y nadie dice, en 1987 se inundó la mina de la garganta con 11 mineros dentro. Dijeron que fue un accidente.",
+"guardada": true
+},
+"rv04_1_3": {
+"texto": "Culparon al capataz, Ezequiel Cantero. Murió en la cárcel. Su viuda, Brígida, lleva casi cuarenta años esperando cobrarse esa deuda.",
+"quien": "Nieves",
+"nota": 0.955,
+"oido": "Culparon al capataz Ezequiel Cantero, murió en la cárcel. Su viuda abrigida lleva casi 40 años esperando cobrarse esa deuda.",
+"guardada": true
+},
+"rv04_1_4": {
+"texto": "Su hijo Rufino sale cada noche de la Taberna El Mazo y sube a las canteras. Síguele sin que te vea y dime qué hace allí arriba.",
+"quien": "Nieves",
+"nota": 0.992,
+"oido": "Su hijo, Rufino, sale cada noche de la taberna del mazo y sube a las canteras. Sígueles sin que te vea y dime qué hace allí arriba.",
+"guardada": true
+},
+"rv04_3_1": {
+"texto": "Rufino se detiene ante la reja de la bocamina de la Garganta. Deja unas flores, enciende una lámpara de minero y se queda un rato quieto, hablando en voz baja.",
+"quien": "Narrador",
+"nota": 1.0,
+"oido": "Rufino se detiene ante la reja de la bocamina de la garganta. Deja unas flores, enciende una lámpara de minero y se queda un rato quieto, hablando en voz baja.",
+"guardada": true
+},
+"rv04_3_2": {
+"texto": "Once, padre. Once nombres. Y el día que caiga el último Ortigosa, te saco de esa cárcel aunque sea en el recuerdo.",
+"quien": "Rufino",
+"nota": 0.916,
+"oido": "11 padre, 11 nombres y el día que caiga el último hortigosa, te saco de sacársela aunque sea en el recuerdo.",
+"guardada": true
+},
+"rv04_5_1": {
+"texto": "Le habla a su padre. Eso es lo que hace Rufino Cantero: rezar a una reja y afilar el rencor.",
+"quien": "Nieves",
+"nota": 1.0,
+"oido": "le habla a su padre. Eso es lo que hace Rufino Cantero, rezar a una reja y afilar el rencor.",
+"guardada": true
+},
+"rv04_5_2": {
+"texto": "Ahora ya te conocen las tres familias de esta ciudad, aunque tú no las conozcas a ellas. Prepárate, que te van a llamar todas.",
+"quien": "Nieves",
+"nota": 1.0,
+"oido": "Ahora ya te conocen las tres familias de esta ciudad, aunque tú no las conozcas a ellas. Prepárate, que te van a llamar todas.",
+"guardada": true
+},
+"rv05_1_1": {
+"texto": "Mi hijo dice que le seguiste hasta la reja. Si fueras de la Naviera ya estarías en el fondo del embalse. Así que no lo eres.",
+"quien": "Brígida",
+"nota": 1.0,
+"oido": "Mi hijo dice que le seguiste hasta la reja, si fueras de la naviera ya estarías en el fondo del embalse, así que no lo eres.",
+"guardada": true
+},
+"rv05_1_2": {
+"texto": "Mi marido no inundó esa mina. La inundaron desde arriba, subiendo el agua de la presa antes de tiempo, para cobrar la concesión.",
+"quien": "Brígida",
+"nota": 1.0,
+"oido": "Mi marido no inundó esa mina, la inundaron desde arriba subiendo el agua de la presa antes de tiempo para cobrar la concesión.",
+"guardada": true
+},
+"rv05_1_3": {
+"texto": "Cada minero llevaba una chapa con su número para la lámpara. Si las once chapas siguen colgadas en el cuarto de lámparas, es que bajaron todos y nadie les avisó.",
+"quien": "Brígida",
+"nota": 0.981,
+"oido": "Cada minero llevaba una chapa con su número para la lámpara. Si las 11 chapas siguen colgadas en el cuarto de lámparas, es que bajaron todos y nadie les avisó.",
+"guardada": true
+},
+"rv05_1_4": {
+"texto": "Los Ribereños vigilan la bocamina desde hace un mes. Entra sin que te oigan y tráeme esas chapas.",
+"quien": "Brígida",
+"nota": 0.979,
+"oido": "Los ribereños vigilan la bocamina desde hace un mes. Entras sin que te oigan y trae mesas chapas.",
+"guardada": true
+},
+"rv05_4_1": {
+"texto": "Brígida extiende las once chapas sobre la mesa de pizarra. Están oxidadas, pero los números se leen todos.",
+"quien": "Narrador",
+"nota": 0.971,
+"oido": "Brígida extiende las 11 chapas sobre la mesa de pizarra, están oxidadas, pero los números se leen todos.",
+"guardada": true
+},
+"rv05_4_2": {
+"texto": "Once. Bajaron todos. Nadie los avisó. Cuarenta años diciendo que mi Ezequiel los mandó a morir.",
+"quien": "Brígida",
+"nota": 0.908,
+"oido": "11. Bajaron todos. Nadie los avisó. 40 años diciendo que mi Ezequiel los mandó a morir.",
+"guardada": true
+},
+"rv05_4_3": {
+"texto": "Madre, con esto bajamos a la Solana esta misma noche.",
+"quien": "Rufino",
+"nota": 1.0,
+"oido": "Madre, con esto bajamos a la solana esta misma noche.",
+"guardada": true
+},
+"rv05_4_4": {
+"texto": "Con esto no bajamos a ningún sitio, Rufino. Una deuda de sangre se cobra entera o no se cobra.",
+"quien": "Brígida",
+"nota": 1.0,
+"oido": "Con esto no bajamos a ningún sitio, Rufino. Una deuda de sangre se cobra entera o no se cobra.",
+"guardada": true
+},
+"rv06_1_1": {
+"texto": "Así que eres quien tiene a media ciudad hablando. Soy Severino Lasa. Fui fundidor treinta años, hasta que los Ortigosa cerraron el horno.",
+"quien": "Severino",
+"nota": 0.951,
+"oido": "Así que eres quien tiene a media ciudad hablando. Soy Severino Laza. Fui fundidor 30 años, hasta que los hortigosas cerraron el horno.",
+"guardada": true
+},
+"rv06_1_2": {
+"texto": "Y yo Herminia Ruiz. Él habla y yo hago. Ahora mismo sale un camión de la Naviera con la colada de bronce de la fundición, la que guardábamos para el día que volviéramos a abrir.",
+"quien": "Herminia",
+"nota": 1.0,
+"oido": "y yo herminia Ruiz. Él habla y yo hago. Ahora mismo sale un camión de la naviera con la colada de bronce de la fundición, la que guardábamos para el día que volviéramos a abrir.",
+"guardada": true
+},
+"rv06_1_3": {
+"texto": "Es lo último que queda. Si se lo llevan, el horno ya no es más que ladrillo. Párales antes de que lleguen al río.",
+"quien": "Severino",
+"nota": 0.991,
+"oido": "es lo último que queda. Si se lo llevan, el horno ya no es más que el adrillo. Parales antes de que lleguen al río.",
+"guardada": true
+},
+"rv06_5_1": {
+"texto": "Mira el sello: Altos Hornos de Rocaviva, colada de 1998. Lo hicimos nosotros, el último día.",
+"quien": "Herminia",
+"nota": 0.994,
+"oido": "Mira el sello, altos hornos de roca viva, colada de 1998. Lo hicimos nosotros, el último día.",
+"guardada": true
+},
+"rv06_5_2": {
+"texto": "Los Ortigosa no solo vendieron la fundición. Vendieron también el agua del embalse a una empresa de Puerto Bravo. Lo sé porque me ofrecieron trabajo de guarda allí.",
+"quien": "Severino",
+"nota": 0.997,
+"oido": "Los Ortigosas no solo vendieron la fundición, vendieron también el agua del embalse a una empresa de Puerto Bravo. Lo sé porque me ofrecieron trabajo de guarda allí.",
+"guardada": true
+},
+"rv06_5_3": {
+"texto": "Quieren vaciar la sierra y venderla a trozos. Si algún día decides de qué lado estás, aquí hay sitio.",
+"quien": "Severino",
+"nota": 1.0,
+"oido": "Quieren vaciar la sierra y venderla a trozos. Si algún día decides de qué lado estás, aquí hay sitio.",
+"guardada": true
+},
+"rv07_1_1": {
+"texto": "No me mires así. Sé lo que dicen de mi familia, y casi todo es verdad. Soy Valentina Ortigosa.",
+"quien": "Valentina",
+"nota": 0.989,
+"oido": "no me mires así. Sé lo que dicen de mi familia y casi todo es verdad. Soy Valentina Ortibosa.",
+"guardada": true
+},
+"rv07_1_2": {
+"texto": "Mi padre está enfermo y mi hermano Íñigo ha cogido las riendas. Está vendiendo el embalse a un tal Salcedo, de Puerto Bravo, y la presa no aguanta una venta así.",
+"quien": "Valentina",
+"nota": 1.0,
+"oido": "Mi padre está enfermo y mi hermano Íñigo ha cogido las riendas. Está vendiendo el embalse a un tal Salcedo, de Puerto Bravo, y la presa no aguanta una venta así.",
+"guardada": true
+},
+"rv07_1_3": {
+"texto": "Tengo una cita en la estación con un abogado que puede pararlo. Mi hermano tiene hombres en la puerta. Acompáñame hasta el tren.",
+"quien": "Valentina",
+"nota": 1.0,
+"oido": "Tengo una cita en la estación con un abogado que puede pararlo. Mi hermano tiene hombres en la puerta. Acompáñame hasta el tren.",
+"guardada": true
+},
+"rv07_4_1": {
+"texto": "Gracias. Íñigo no me haría daño, creo. Pero no me habría dejado subir al tren.",
+"quien": "Valentina",
+"nota": 1.0,
+"oido": "Gracias. Inigo no me haría daño, creo, pero no me habría dejado subir al tren.",
+"guardada": true
+},
+"rv07_4_2": {
+"texto": "Te diré lo que nadie en esta familia dice: mi abuelo dio la orden de subir el agua en 1987. Mi padre lo sabe. Y mi hermano lo usa para tenerle callado.",
+"quien": "Valentina",
+"nota": 1.0,
+"oido": "Te diré lo que nadie en esta familia dice. Mi abuelo dio la orden de subir el agua en 1987. Mi padre lo sabe. Y mi hermano lo usa para tenerle callado.",
+"guardada": true
+},
+"rv07_4_3": {
+"texto": "Si quieres saber cómo de mal está la presa, habla con Telmo Arrieta, el guarda. Es el único que nunca ha cobrado de nosotros.",
+"quien": "Valentina",
+"nota": 0.992,
+"oido": "Si quieres saber cómo de mal está la presa, habla con telmo a Rieta, el guarda. Es el único que nunca ha cobrado de nosotros.",
+"guardada": true
+},
+"rv08_1_1": {
+"texto": "Te esperaba. Aquí arriba se oye todo: lo que sube del pueblo y lo que se mueve dentro del muro.",
+"quien": "Telmo",
+"nota": 1.0,
+"oido": "Te esperaba. Aquí arriba se oye todo, lo que sube del pueblo y lo que se mueve dentro del muro.",
+"guardada": true
+},
+"rv08_1_2": {
+"texto": "La presa tiene grietas desde hace dos inviernos. Lo apunto todo en mi cuaderno, como me enseñó mi padre, que también fue guarda. La Naviera no quiere ni leerlo.",
+"quien": "Telmo",
+"nota": 1.0,
+"oido": "La presa tiene grietas desde hace dos inviernos. Lo apunto todo en mi cuaderno, como me enseñó mi padre, que también fue guarda. La naviera no quiere ni leerlo.",
+"guardada": true
+},
+"rv08_1_3": {
+"texto": "Y estas noches entran hombres en la galería del aliviadero con taladros. Esta noche vuelven. Míralo tú, que yo ya no tengo edad para esconderme.",
+"quien": "Telmo",
+"nota": 0.996,
+"oido": "Y estas noches entran hombres en la Galería del Aliviadero Contaladros. Esta noche vuelven. Míralo tú, que yo ya no tengo edad para esconderme.",
+"guardada": true
+},
+"rv08_4_1": {
+"texto": "Marcan el aliviadero. Si vuelan la compuerta con el embalse lleno, el agua baja por las canteras y se lleva la mitad del Casco Viejo.",
+"quien": "Telmo",
+"nota": 1.0,
+"oido": "marcan el aliviadero. Si vuelan la compuerta con el embalse lleno, el agua baja por las canteras y se lleva la mitad del casco viejo.",
+"guardada": true
+},
+"rv08_4_2": {
+"texto": "Y después dirán que fue la grieta, que fue la naturaleza. Como en 1987. Las deudas de esta ciudad siempre las pagan los mismos.",
+"quien": "Telmo",
+"nota": 1.0,
+"oido": "Y después dirán que fue la grieta, que fue la naturaleza. Como en 1987, las deudas de esta ciudad siempre las pagan los mismos.",
+"guardada": true
+},
+"rv08_4_3": {
+"texto": "Tú ya has comido en la mesa de las tres familias. Alguna tendrá que pararlo. Piensa bien a quién se lo cuentas primero.",
+"quien": "Telmo",
+"nota": 1.0,
+"oido": "Tú ya has comido en la mesa de las tres familias, alguna tendrá que pararlo. Piensa bien a quién se lo cuentas primero.",
+"guardada": true
+},
+"rc1_1_1": {
+"texto": "Si Íñigo quiere volar la presa, buscará explosivos, y los más cercanos son los nuestros: el polvorín de San Fausto, que está lleno desde que cerramos.",
+"quien": "Brígida",
+"nota": 1.0,
+"oido": "Si Inigo quiere volar la presa, buscará explosivos, y los más cercanos son los nuestros, el polvorín de San Fausto, que está lleno desde que cerramos.",
+"guardada": true
+},
+"rc1_1_2": {
+"texto": "Hay un volquete de la cantera al lado del polvorín. Cárgalo y bájalo a la escombrera, que allí lo enterramos donde no lo encuentre nadie.",
+"quien": "Rufino",
+"nota": 1.0,
+"oido": "Hay un volquete de la cantera al lado del polvorín. Cárgalo y bájalo a la escombrera, que allí lo enterramos donde no lo encuentre nadie.",
+"guardada": true
+}
+}
