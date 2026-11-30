@@ -136,6 +136,32 @@ class Combate:
             t += ", " + municion_txt(a, m)
         self.decir(t, True)
 
+    def tecla_enfundar_txt(self):
+        """La tecla que guarda y saca el arma: el 0, o la que hayas puesto en su lugar."""
+        import pygame
+        from . import teclado
+        k = teclado._mapa(self.cfg).get(pygame.K_0, pygame.K_0) if self.cfg["teclas"] else pygame.K_0
+        return teclado.nombre(k)
+
+    def enfundar_arma(self):
+        """La tecla 0: guarda el arma que llevas en la mano y te quedas con los puños, sin perderla; otra pulsación la
+        vuelve a sacar. Para hablar con la gente o pasear sin que nadie se asuste."""
+        j = self.j
+        if j.arma and j.arma != "punos":
+            j.arma_guardada = j.arma
+            nombre = self.arma()["nombre"]
+            j.arma = "punos"
+            self.son("amartillar", vol=0.3, cat="interfaz", tono=0.7)
+            return self.decir(tr('Guardas {nombre}. Vas con los puños: nadie ve que vas armad[o|a]. El {tecla} la vuelve a sacar.').format(nombre=nombre, tecla=self.tecla_enfundar_txt()), True)
+        guardada = getattr(j, "arma_guardada", "") or ""
+        if guardada in j.armas and guardada != "punos":
+            if self.mision and self.mision["def"].get("solo_punos"):
+                self.app.son("error")
+                return self.decir(tr("En un combate del gimnasio solo valen los puños."), True)
+            return self.elegir_arma(guardada)
+        self.app.son("menu_borde", cat="interfaz")
+        self.decir(tr("Ya vas con los puños y no tienes ningún arma guardada."), True)
+
     def capacidad(self, ident):
         """Balas que caben en el cargador de un arma tuya: la mitad más si lleva el cargador ampliado."""
         a = self.armas_d.get(ident) or {}
@@ -229,6 +255,7 @@ class Combate:
             return
         if self.rendido:
             self._romper_rendicion(tr("Atacas con las manos arriba: se acabó la rendición."))
+        self._t_ultimo_ataque = self.t                   # quien te ve, sabe que la acabas de usar (ia.arma_a_la_vista)
         a = self.arma()
         x, y = self.pos()
         fuego = a["tipo"] == "fuego"

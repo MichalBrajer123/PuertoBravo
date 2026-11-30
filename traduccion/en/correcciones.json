@@ -11125,5 +11125,19 @@
  "Fallo de encendido": "Misfire",
  "Correa que chirría": "Squealing belt",
  "Embrague que rasca": "Grinding clutch",
- "Suspensión que golpea": "Knocking suspension"
+ "Suspensión que golpea": "Knocking suspension",
+ "guarda el arma que llevas en la mano y te quedas con los puños, sin perderla: así nadie te pregunta por ella al hablar. Otra pulsación la vuelve a sacar": "puts away the weapon in your hand and leaves you with your fists, without losing it: that way nobody asks you about it when you talk. Press again to take it out",
+ "Guardas {nombre}. Vas con los puños: nadie ve que vas armad[o|a]. El {tecla} la vuelve a sacar.": "You put away the {nombre}. You're using your fists: nobody can see you're armed. {tecla} takes it out again.",
+ "Ya vas con los puños y no tienes ningún arma guardada.": "You're already using your fists and have no weapon put away.",
+ "El motor ya está en marcha. Si quieres apagarlo, pulsa {tecla} otra vez.": "The engine is already running. If you want to switch it off, press {tecla} again.",
+ "Motor apagado y sin llave: {tecla} le hace el puente.": "Engine off and no key: {tecla} hotwires it.",
+ " Lleva en la mano: {arma}.": " Has in their hand: {arma}.",
+ "{nombre}, bajada, sin apuntar a nadie: no hace falta comentarlo": "{nombre}, lowered, not pointed at anyone: no need to mention it",
+ "{nombre}, y la acaba de usar": "{nombre}, and has just used it",
+ "Guardar el arma, o volver a sacarla": "Put away the weapon, or take it out again",
+ "Te quedas con los puños sin perderla, para que nadie te pregunte por ella al hablar. Otra vez, la vuelves a sacar.": "You keep your fists without losing it, so nobody asks you about it when you talk. Again, you take it out.",
+ "Llevas un arma en la mano y se ve. Si no quieres que te pregunten por ella, guárdala con el {tecla} y vas con los puños; la misma tecla la vuelve a sacar.": "You have a weapon in your hand and it shows. If you don't want people asking about it, put it away with {tecla} and use your fists; the same key takes it out again.",
+ "La voz con la que hablas tú en las escenas de la historia. Hay cuatro de hombre y cuatro de mujer; suena la que corresponde a cómo te hablan. Izquierda y derecha para cambiar. ": "The voice you speak with in the story scenes. There are four male and four female voices; the one that plays matches how people address you. Left and right to change. ",
+ "Se guarda con la partida y vale para toda la historia. Tus frases vienen grabadas con esa voz, y las que dicen tu nombre se generan en tu equipo con la misma voz. Si cambias a mano un archivo de voz del generador, en la carpeta data, phonon, solo se oirá en esas frases generadas y en las pruebas de este menú: las grabadas siguen con la voz de serie. Para poner grabaciones tuyas, déjalas en data, voces, propias, con el nombre de cada frase, que te da el guion de voces del editor de mods.": "It is saved with the game and is used for the whole story. Your lines come recorded with that voice, and the ones that say your name are generated on your computer with the same voice. If you replace a voice file of the generator by hand, in the data, phonon folder, it will only be heard in those generated lines and in this menu's tests: the recorded ones keep the stock voice. To use your own recordings, put them in data, voces, propias, named after each line, as given by the voice script in the mod editor.",
+ "Suena una frase tuya de la historia tal como se oirá en la partida, con la voz elegida. Si no hay grabaciones, la genera, y tarda un momento.": "Plays one of your lines from the story exactly as it will sound in the game, with the chosen voice. If there are no recordings, it generates one, and that takes a moment."
 }

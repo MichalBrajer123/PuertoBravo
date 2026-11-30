@@ -107,7 +107,14 @@ def conversar(p, q):
                   Opcion(tr("Amenazar para que te dé dinero"), decir("amenazar"), ayuda=tr("Es un delito. Puede darte lo que lleve, o gritar pidiendo ayuda.")),
                   Opcion(tr("Despedirte"), lambda: (app.decir(p.responder(q, "despedir"), True), app.cerrar(menu)))]
         return lista
-    menu = Menu(app, tr('Hablas con {nombre}').format(nombre=(f['nombre'])), ops, intro=intro if primera else None)
+    from . import ia
+    arma = ia.arma_a_la_vista(p)
+    aviso = None
+    if arma and not getattr(p, "_aviso_arma_charla", False):     # una vez por partida: que se sepa cómo ir sin que se asusten
+        p._aviso_arma_charla = True
+        aviso = tr('Llevas un arma en la mano y se ve. Si no quieres que te pregunten por ella, guárdala con el {tecla} y vas con los puños; la misma tecla la vuelve a sacar.').format(tecla=p.tecla_enfundar_txt())
+    intro = " ".join(x for x in ((intro if primera else None), aviso) if x) or None
+    menu = Menu(app, tr('Hablas con {nombre}').format(nombre=(f['nombre'])), ops, intro=intro)
     app.abrir(menu)
 
 

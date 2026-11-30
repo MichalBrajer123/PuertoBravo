@@ -155,6 +155,7 @@ MENU_ACCIONES = [
     (tr("Ponerte a cubierto, o salir"), K.K_x, S, "pie", None, tr("Tras una pared o un vehículo parado. A cubierto te alcanzan mucho menos; si te mueves, sales."), False),
     (tr("Tiempo lento: ponerlo o quitarlo"), K.K_BACKSPACE, 0, "ambos", None, tr("Todo va más despacio mientras te quede concentración."), False),
     (tr("Fijar a cualquiera, no solo a los enemigos"), K.K_q, S, "ambos", None, tr("Recorre a todos los que hay cerca, también a quien no te ha atacado."), False),
+    (tr("Guardar el arma, o volver a sacarla"), K.K_0, 0, "ambos", None, tr("Te quedas con los puños sin perderla, para que nadie te pregunte por ella al hablar. Otra vez, la vuelves a sacar."), False),
     (tr("Lista de armas"), K.K_i, 0, "ambos", None, tr("Abre la lista de tus armas para elegir una."), False),
     (tr("Usar un botiquín"), K.K_z, 0, "ambos", None, None, False),
     (tr("Tus sustancias"), K.K_z, S, "ambos", "adultos", None, False),

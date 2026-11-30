@@ -843,7 +843,7 @@ def _teclas_de(etiqueta):
         n = t.lower()
         if n in _SUELTAS:
             k = _SUELTAS[n]
-        elif len(n) == 1 and n.isalpha():
+        elif len(n) == 1 and n.isalnum():                     # letras y cifras (el 0 guarda el arma)
             k = getattr(pygame, "K_" + n)
         elif re.fullmatch(r"f\d{1,2}", n):
             k = pygame.K_F1 + int(n[1:]) - 1

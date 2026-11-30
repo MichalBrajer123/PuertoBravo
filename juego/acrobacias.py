@@ -163,6 +163,8 @@ class Acrobacias:
                 self._rampa_avisada.pop(r["id"] + ":cerca", None)
                 continue
             if alineado and a0 < 0 <= a and v.vel > 0:
+                if getattr(self, "_pilotando", False) and self.piloto_completo():
+                    continue                                     # el piloto del GPS rodea la rampa: saltar es cosa tuya
                 return self._despegar(v, r, desv, lat)
             if alineado and -AJ("aviso") <= a < 0 and v.vel > 1:
                 if r["id"] not in self._rampa_avisada:

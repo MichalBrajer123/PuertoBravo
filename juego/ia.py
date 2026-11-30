@@ -599,13 +599,25 @@ def por_que_no(cfg=None):
 
 
 # ------------------------------------------------------------------ conversación
+def arma_a_la_vista(p):
+    """Lo que la persona ve del arma del jugador, o False si no lleva ninguna (los puños, o un arma de defensa como el
+    espray). Antes bastaba con llevarla elegida para que te preguntaran qué hacías con el arma levantada: ahora se le
+    dice al personaje si está bajada o si la acabas de usar, y solo esto último debe asustarle."""
+    a = p.arma()
+    if a.get("id") == "punos" or a.get("tipo") == "defensa":
+        return False
+    if p.t - getattr(p, "_t_ultimo_ataque", -999.0) < 30:
+        return tr('{nombre}, y la acaba de usar').format(nombre=a.get("nombre", ""))
+    return tr('{nombre}, bajada, sin apuntar a nadie: no hace falta comentarlo').format(nombre=a.get("nombre", ""))
+
+
 def _situacion(p, q, f):
     x, y = p.pos()
     barrio = p.mundo.barrio(x, y)
     j = p.j
     return {"lugar": f"{barrio['nombre']}, {p.mundo.nombre}", "hora": p.hora_txt(), "llueve": bool(p.lluvia), "humor_de_ahora": random.choice(HUMORES),
             "jugador": {"nombre": j.nombre, "es": tr("una mujer") if j.genero == "m" else tr("un hombre"), "fama_en_la_calle": genero.resolver(p.reputacion_txt()), "entre_los_vecinos": genero.resolver(p.ciudadania_txt()), "le_busca_la_policia": bool(j.estrellas),
-                        "lleva_un_arma_en_la_mano": p.arma()["id"] != "punos"},
+                        "lleva_un_arma_en_la_mano": arma_a_la_vista(p)},
             "personaje": {k: f[k] for k in ("nombre", "genero", "edad", "oficio", "caracter", "confianza")}}
 
 
@@ -613,7 +625,8 @@ def texto_local(ficha, sit, texto):
     """La petición corta para el modelo local: quién es el personaje, dónde está y qué le dicen."""
     c = ficha["confianza"]
     trato = tr("No os conocéis.") if -15 < c < 15 else tr("Os lleváis bien.") if c >= 15 else tr("No te cae bien.")
-    extra = tr(" Lleva un arma en la mano.") if sit["jugador"]["lleva_un_arma_en_la_mano"] else ""
+    arma = sit["jugador"]["lleva_un_arma_en_la_mano"]
+    extra = (tr(" Lleva en la mano: {arma}.").format(arma=arma)) if arma else ""
     return (tr('Eres {nombre}, {edad} años, {oficio}. Eres una persona {desc_ia} y ahora estás {humor_de_ahora}. Estás en {lugar}, son {hora}{v}. Te habla {nombre2}. {trato}{extra}\nTe dice: {v2}\nContestas:').format(nombre=(ficha['nombre']), edad=(ficha['edad']), oficio=(ficha['oficio']), desc_ia=(gente.caracter(ficha['caracter'])['desc_ia']), humor_de_ahora=(sit['humor_de_ahora']), lugar=(sit['lugar']), hora=(sit['hora']), v=(tr(' y llueve') if sit['llueve'] else ''), nombre2=(sit['jugador']['nombre']), trato=(trato), extra=(extra), v2=(texto[:300])))
 
 
