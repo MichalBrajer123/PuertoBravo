@@ -411,6 +411,7 @@ def test_una_averia_grande_se_remolca_a_un_taller(tmp_path):
         _taller(g, que="no", para="remolcar")
         r.enviar({"t": "veh_dejar", "id": vid, "x": 500.0, "y": 300.0, "salud": 20})
         r.estado(mapa="puerto_bravo", x=502.0, y=300.0)
+        assert hasta_srv(b, lambda: b.srv.vehiculos[vid]["por"] is None)        # los dos juegos van por conexiones distintas
         g.enviar({"t": "taller", "que": "remolcar", "aviso": tuyo["aviso"]})        # a pie no se remolca
         assert "grúa" in _taller(g, que="no", para="remolcar")["motivo"]
         g.estado(mapa="puerto_bravo", x=500.0, y=305.0, v="grua")
