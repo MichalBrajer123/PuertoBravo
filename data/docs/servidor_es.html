@@ -1226,7 +1226,7 @@ a { color: #9fd0ff; }
 <li>Se aplica sin reiniciar el servidor.</li>
 </ul>
 <h3>Vida honrada</h3>
-<p>Los contratos fijos con su nómina y el trato de las tiendas según el prestigio de cada jugador.</p>
+<p>Los contratos fijos con su nómina, el trato de las tiendas según el prestigio de cada jugador y los mecánicos entre jugadores.</p>
 <h4>Nóminas de los contratos fijos: <code>nominas</code></h4>
 <p>Con si, quien firma un contrato fijo en la oficina de empleo cobra su nómina al acabar cada periodo. La paga el servidor: él cuenta los turnos y pone la cifra, que sale de los datos del juego y no gasta la ganancia por hora. Con no, en este servidor no hay contratos fijos. Hace falta que el mundo del servidor sea el de la versión 1.7.1 o posterior.</p>
 <ul>
@@ -1253,6 +1253,34 @@ a { color: #9fd0ff; }
 <ul>
 <li>Valores: si o no.</li>
 <li>De serie: <code>si</code>.</li>
+<li>Se aplica sin reiniciar el servidor.</li>
+</ul>
+<h4>Mecánicos entre jugadores: <code>mecanicos_jugadores</code></h4>
+<p>Con si, quien trabaja de mecánico en un taller puede reparar el coche de otro jugador que llega a ese taller, atender los avisos de avería que piden los demás desde el móvil (arreglarlo en la carretera o remolcarlo a un taller) y unirse a otro mecánico en una reparación grande. El servidor pone el precio, cobra al cliente, paga a los mecánicos según lo que ha hecho cada uno y deja el coche arreglado; comprueba que todos estén en el mismo taller y que el trabajo esté hecho. Si no hay nadie de mecánico, los talleres reparan como siempre. Hace falta la versión 1.8.1 del juego o una posterior. Con no, todo sigue como antes.</p>
+<ul>
+<li>Valores: si o no.</li>
+<li>De serie: <code>si</code>.</li>
+<li>Se aplica sin reiniciar el servidor.</li>
+</ul>
+<h4>Precio de las reparaciones entre jugadores, por ciento: <code>taller_precio_pct</code></h4>
+<p>Las tarifas de las reparaciones y de la asistencia en carretera entre jugadores salen de los datos del juego, según el daño del coche. Con 100 se cobra eso; con 50, la mitad; con 200, el doble.</p>
+<ul>
+<li>Un número entero entre 10 y 1000.</li>
+<li>De serie: <code>100</code>.</li>
+<li>Se aplica sin reiniciar el servidor.</li>
+</ul>
+<h4>Precio máximo de una reparación entre jugadores: <code>taller_precio_max</code></h4>
+<p>Lo más que se cobra por una reparación o una asistencia en carretera entre jugadores, en euros, diga lo que diga la tarifa.</p>
+<ul>
+<li>Un número entero entre 1 y 1000000.</li>
+<li>De serie: <code>3000</code>.</li>
+<li>Se aplica sin reiniciar el servidor.</li>
+</ul>
+<h4>Segundos que espera un aviso de avería: <code>aviso_espera</code></h4>
+<p>Cuánto espera un aviso de avería a que lo acepte algún mecánico antes de decirle a quien lo pidió que nadie va y que sigue la grúa de siempre. Con 0, lo que digan los datos del juego.</p>
+<ul>
+<li>Un número entero entre 0 y 3600.</li>
+<li>De serie: <code>0</code>.</li>
 <li>Se aplica sin reiniciar el servidor.</li>
 </ul>
 <h3>La ciudad</h3>

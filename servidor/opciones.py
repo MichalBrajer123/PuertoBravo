@@ -30,7 +30,7 @@ SECCIONES = (
     ("negocios", tr("Casas y negocios"), tr("Venderlos, perderlos por no entrar y que nadie se quede con todos los negocios.")),
     ("bandas", tr("Bandas y territorios"), tr("Lo que cuesta fundar una banda, reclamar un barrio y declarar una guerra.")),
     ("rol", tr("Rol y convivencia"), tr("Los canales de chat para interpretar a tu personaje y lo que se oye de los demás jugadores.")),
-    ("vida", tr("Vida honrada"), tr("Los contratos fijos con su nómina y el trato de las tiendas según el prestigio de cada jugador.")),
+    ("vida", tr("Vida honrada"), tr("Los contratos fijos con su nómina, el trato de las tiendas según el prestigio de cada jugador y los mecánicos entre jugadores.")),
     ("ciudad", tr("La ciudad"), tr("La liga del Atlético Bravo con sus apuestas, y quedar a salvo en las escenas por partes.")),
 )
 
@@ -306,6 +306,22 @@ OPCIONES = (
        tr("Con si, a quien tiene buen nombre entre los vecinos las tiendas le rebajan un poco, y a quien lo tiene muy malo le "
        "recargan, como al jugar sin conexión con el nivel suave. Solo lo nota quien juega con la versión 1.7.1 o posterior. "
        "Con no, todos pagan lo mismo."), SINO, "si"),
+    _o("mecanicos_jugadores", "vida", tr("Mecánicos entre jugadores"),
+       tr("Con si, quien trabaja de mecánico en un taller puede reparar el coche de otro jugador que llega a ese taller, "
+       "atender los avisos de avería que piden los demás desde el móvil (arreglarlo en la carretera o remolcarlo a un taller) "
+       "y unirse a otro mecánico en una reparación grande. El servidor pone el precio, cobra al cliente, paga a los mecánicos "
+       "según lo que ha hecho cada uno y deja el coche arreglado; comprueba que todos estén en el mismo taller y que el trabajo "
+       "esté hecho. Si no hay nadie de mecánico, los talleres reparan como siempre. Hace falta la versión 1.8.1 del juego o "
+       "una posterior. Con no, todo sigue como antes."), SINO, "si"),
+    _o("taller_precio_pct", "vida", tr("Precio de las reparaciones entre jugadores, por ciento"),
+       tr("Las tarifas de las reparaciones y de la asistencia en carretera entre jugadores salen de los datos del juego, según "
+       "el daño del coche. Con 100 se cobra eso; con 50, la mitad; con 200, el doble."), ENTERO, 100, 10, 1000),
+    _o("taller_precio_max", "vida", tr("Precio máximo de una reparación entre jugadores"),
+       tr("Lo más que se cobra por una reparación o una asistencia en carretera entre jugadores, en euros, diga lo que diga "
+       "la tarifa."), ENTERO, 3000, 1, 1000000),
+    _o("aviso_espera", "vida", tr("Segundos que espera un aviso de avería"),
+       tr("Cuánto espera un aviso de avería a que lo acepte algún mecánico antes de decirle a quien lo pidió que nadie va y que "
+       "sigue la grúa de siempre. Con 0, lo que digan los datos del juego."), ENTERO, 0, 0, 3600),
     # ------------------------------------------------------------------- ciudad
     _o("liga_futbol", "ciudad", tr("Liga del Atlético Bravo y sus apuestas"),
        tr("Con si, la temporada del Atlético Bravo la lleva el servidor y es la misma para todos: los mismos partidos, los mismos "

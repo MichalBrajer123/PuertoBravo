@@ -1464,6 +1464,9 @@
 "%s deja la banda. Ahora manda %s.": [
 "servidor/nucleo.py"
 ],
+"%s deja su %s en el taller para que lo arregle un jugador: %d euros.": [
+"servidor/talleres.py"
+],
 "%s en %s": [
 "servidor/nucleo.py"
 ],
@@ -1485,17 +1488,26 @@
 "%s está en modo pasivo: no se le puede herir.": [
 "servidor/nucleo.py"
 ],
+"%s ha arreglado el %s de %s en el taller.": [
+"servidor/talleres.py"
+],
 "%s ha completado la misión %s. No cobras tu parte: estabas en otra localidad.": [
 "servidor/nucleo.py"
 ],
 "%s ha completado la misión %s. No cobras tu parte: no has ido con el grupo ni has ayudado.": [
 "servidor/nucleo.py"
 ],
+"%s ha dejado tu coche a medias. Espera a que lo coja otro mecánico.": [
+"servidor/talleres.py"
+],
 "%s ha deshecho el grupo.": [
 "servidor/nucleo.py"
 ],
 "%s ha fundado la banda %s.": [
 "servidor/nucleo.py"
+],
+"%s ha terminado su turno.": [
+"servidor/talleres.py"
 ],
 "%s ha vaciado la caja de %s: %d euros. Se te descuentan a medianoche.": [
 "servidor/nucleo.py"
@@ -1518,6 +1530,12 @@
 "%s no podrá volver a entrar en este servidor hasta que le perdones el veto, en la pestaña Cuentas. Si está dentro, se le saca ahora.": [
 "panel_servidor/ventana.py"
 ],
+"%s no puede pagar la asistencia.": [
+"servidor/talleres.py"
+],
+"%s no puede pagar la reparación y se lleva el coche.": [
+"servidor/talleres.py"
+],
 "%s podrá dar órdenes al servidor desde el chat del juego: expulsar, vetar, avisar, crear invitaciones y apagarlo.": [
 "panel_servidor/ventana.py"
 ],
@@ -1526,6 +1544,18 @@
 ],
 "%s se ha ido sin guardar su última compra: se le reconocen otra vez %d euros.": [
 "servidor/nucleo.py"
+],
+"%s se ha ido y se ha llevado su coche.": [
+"servidor/talleres.py"
+],
+"%s se ha ido.": [
+"servidor/talleres.py"
+],
+"%s se ha llevado su coche del taller.": [
+"servidor/talleres.py"
+],
+"%s se ha llevado su coche sin arreglar.": [
+"servidor/talleres.py"
 ],
 "%s se ha llevado tu %s.": [
 "servidor/nucleo.py"
@@ -1569,6 +1599,12 @@
 ],
 "%s ya no administra.": [
 "servidor/nucleo.py"
+],
+"%s ya no necesita asistencia.": [
+"servidor/talleres.py"
+],
+"%s ya no puede ir a buscarte. Sigue la grúa de siempre.": [
+"servidor/talleres.py"
 ],
 "%s ya va en un grupo.": [
 "servidor/nucleo.py"
@@ -2960,6 +2996,9 @@
 "A esas horas está trabajando. Prueba otro día.": [
 "juego/encuentros.py"
 ],
+"A ese coche ya le queda muy poco.": [
+"servidor/talleres.py"
+],
 "A ese ya le has ofrecido.": [
 "juego/adultos.py"
 ],
@@ -3678,6 +3717,9 @@
 "Ac&tualizar las listas\tF6": [
 "panel_servidor/ventana.py"
 ],
+"Acaba antes lo que tienes entre manos.": [
+"juego/menus_taller.py"
+],
 "Acaba el planetario": [
 "editor/esquema_museos.py"
 ],
@@ -3887,8 +3929,18 @@
 "Aceptar: {euros} euros": [
 "juego/pactos.py"
 ],
+"Aceptas el aviso de {cliente}. El GPS te lleva hasta su {coche}.": [
+"juego/taller_red.py",
+"data/datos/talleres.json"
+],
+"Aceptas el aviso...": [
+"juego/taller_red.py"
+],
 "Aceptas el encargo": [
 "editor/esquema_policia.py"
+],
+"Aceptas un aviso": [
+"editor/esquema_talleres.py"
 ],
 "Acerca de": [
 "juego/menus_juego.py"
@@ -4430,8 +4482,17 @@
 "juego/menus_taller.py",
 "juego/menus_taller.py"
 ],
+"Ahora no hay ningún jugador de mecánico en esta localidad.": [
+"servidor/talleres.py"
+],
+"Ahora no hay ningún jugador de turno en este taller: te lo reparan como siempre, sin esperas.": [
+"servidor/talleres.py"
+],
 "Ahora no llegas: ya ha empezado.": [
 "juego/menus_trabajos_mundo.py"
+],
+"Ahora no puedes ayudar en ese coche.": [
+"servidor/talleres.py"
 ],
 "Ahora no se puede usar el nitro.": [
 "juego/tuneo.py"
@@ -4474,8 +4535,14 @@
 "Ahora suena {musica} en {lugar}.": [
 "juego/imperio.py"
 ],
+"Ahora te toca a ti.": [
+"juego/menus_taller.py"
+],
 "Ahora te toca aprender cómo funciona esto. Cada periodo te evalúan: si cumples los turnos y los haces bien, nómina entera y, a la tercera buena, hablamos de ascenso. Si faltas, avisos. Con tres, a la calle.": [
 "data/datos/misiones_honrada.json"
+],
+"Ahora tienes las manos ocupadas: acaba antes lo que tienes.": [
+"juego/menus_taller.py"
 ],
 "Ahora tienes {n} empleados. Da {euros} euros al día.": [
 "juego/locales.py"
@@ -5049,6 +5116,9 @@
 ],
 "Alguien a quien no conoces suele estar en {nombre_lugar}": [
 "juego/menus_adultos.py"
+],
+"Alguien acepta tu aviso": [
+"editor/esquema_talleres.py"
 ],
 "Alguien arranca de noche el cobre de las tuberías del barrio.": [
 "data/mods/bahia_del_ocaso.json"
@@ -5873,6 +5943,12 @@
 "Anular la quedada con {nombre}": [
 "juego/encuentros.py"
 ],
+"Anular tu aviso de avería": [
+"juego/taller_red.py"
+],
+"Anulas el aviso. No pagas nada.": [
+"servidor/talleres.py"
+],
 "Anunciar los cambios de barrio": [
 "juego/menus_juego.py"
 ],
@@ -6639,7 +6715,8 @@
 "editor/esquema_talleres.py"
 ],
 "Arrancarlo y escuchar": [
-"juego/menus_taller.py"
+"juego/menus_taller.py",
+"juego/taller_red.py"
 ],
 "Arrancas el motor de un vehículo.": [
 "juego/catalogo_sonidos.py"
@@ -6689,7 +6766,8 @@
 "juego/sistemas.py"
 ],
 "Arreglarlo aquí: {a}": [
-"juego/menus_taller.py"
+"juego/menus_taller.py",
+"juego/taller_red.py"
 ],
 "Arreglarlo tú con lo que tengas a mano": [
 "juego/menus_museo.py"
@@ -6902,6 +6980,9 @@
 ],
 "Así me siento yo todos los días.": [
 "juego/respuestas_datos2.py"
+],
+"Así nadie termina una reparación de golpe con un juego trucado.": [
+"editor/esquema_talleres.py"
 ],
 "Así no hay nada íntimo con nadie: ni ligar, ni noches, ni compañía de pago, ni gestos de cariño.": [
 "editor/esquema_sustancias.py"
@@ -7446,6 +7527,10 @@
 "Aviso dado. El servidor se para dentro de %d segundos, guardándolo todo. Los juegos esperarán y volverán a entrar solos cuando lo arranques otra vez.": [
 "servidor/nucleo.py"
 ],
+"Aviso de avería: {cliente} tiene su {coche} parado, a {metros}, {direccion}. Paga {euros}.": [
+"juego/taller_red.py",
+"data/datos/talleres.json"
+],
 "Aviso de la emisora de la policía": [
 "editor/esquema.py"
 ],
@@ -7555,6 +7640,15 @@
 "Avisos con los que te despiden": [
 "editor/esquema_honrado.py"
 ],
+"Avisos de avería": [
+"juego/taller_red.py"
+],
+"Avisos de avería de otros jugadores, de mecánico": [
+"juego/menus_juego.py"
+],
+"Avisos de avería: {n}": [
+"juego/taller_red.py"
+],
 "Avisos de la emisora de la policía": [
 "editor/esquema.py"
 ],
@@ -7612,6 +7706,9 @@
 "Ayuda: lista de teclas": [
 "juego/menus_juego.py"
 ],
+"Ayudar a {mecanico} con el {coche} de {cliente}: {dano} por ciento de daño": [
+"juego/taller_red.py"
+],
 "Ayudar, ayudo. Meterme en líos, no.": [
 "juego/respuestas_datos2.py"
 ],
@@ -7659,6 +7756,9 @@
 ],
 "Aún no contesta: sigo en ello.": [
 "juego/reconexion.py"
+],
+"Aún no está: faltan pasos por hacer.": [
+"servidor/talleres.py"
 ],
 "Aún no ha abierto contigo": [
 "juego/menus_imperio.py"
@@ -9248,6 +9348,9 @@
 "juego/ferrocarril.py",
 "juego/talleres.py",
 "juego/trabajos_mundo.py"
+],
+"Bájate del coche para que te lo enganchen.": [
+"servidor/talleres.py"
 ],
 "Bájate del vehículo con F y pulsa Intro para elegir barco.": [
 "juego/partida.py"
@@ -12713,6 +12816,9 @@
 "Coges carrera: mantén flecha arriba hasta que se levante.": [
 "juego/vuelo.py"
 ],
+"Coges el coche de otro jugador": [
+"editor/esquema_talleres.py"
+],
 "Coges el teléfono y, antes de que marques, se va quemando rueda: «Esto no queda así».": [
 "juego/menus_taller.py"
 ],
@@ -13824,6 +13930,9 @@
 "Con este aparato no hay ningún destino al que volar desde aquí.": [
 "juego/vuelo_pantalla.py"
 ],
+"Con este coche estáis {quienes} y tú: te tocan {n} de los pasos que quedan.": [
+"juego/menus_taller.py"
+],
 "Con este golpe rompes la tregua con {banda}. No lo olvidarán.": [
 "juego/reconquista.py"
 ],
@@ -14038,10 +14147,14 @@
 ],
 "Con la policía buscándote, la grúa no se acerca.": [
 "juego/combustible.py",
-"juego/menus_extra.py"
+"juego/menus_extra.py",
+"juego/taller_red.py"
 ],
 "Con la policía buscándote, lo de ingresar en el cuerpo va a ser que no.": [
 "juego/agente.py"
+],
+"Con la policía buscándote, nadie viene a ayudarte.": [
+"juego/taller_red.py"
 ],
 "Con la policía buscándote, no.": [
 "juego/honrado.py",
@@ -14399,6 +14512,9 @@
 "Con si, quien firma un contrato fijo en la oficina de empleo cobra su nómina al acabar cada periodo. La paga el servidor: él cuenta los turnos y pone la cifra, que sale de los datos del juego y no gasta la ganancia por hora. Con no, en este servidor no hay contratos fijos. Hace falta que el mundo del servidor sea el de la versión 1.7.1 o posterior.": [
 "servidor/opciones.py"
 ],
+"Con si, quien trabaja de mecánico en un taller puede reparar el coche de otro jugador que llega a ese taller, atender los avisos de avería que piden los demás desde el móvil (arreglarlo en la carretera o remolcarlo a un taller) y unirse a otro mecánico en una reparación grande. El servidor pone el precio, cobra al cliente, paga a los mecánicos según lo que ha hecho cada uno y deja el coche arreglado; comprueba que todos estén en el mismo taller y que el trabajo esté hecho. Si no hay nadie de mecánico, los talleres reparan como siempre. Hace falta la versión 1.8.1 del juego o una posterior. Con no, todo sigue como antes.": [
+"servidor/opciones.py"
+],
 "Con su artículo, si lo lleva: Ramiro, el capataz.": [
 "editor/esquema_trabajos_mundo.py"
 ],
@@ -14679,6 +14795,9 @@
 "Con tu pareja, {n}: dos entradas, {euros}": [
 "juego/menus_estadio.py"
 ],
+"Con tu vehículo averiado o muy dañado, a tu lado. El aviso les llega a quienes están de mecánico en esta localidad; uno viene y te lo arregla allí o te lo remolca a un taller. El precio lo pone el servidor. Si nadie lo acepta a tiempo, viene la grúa de siempre.": [
+"juego/taller_red.py"
+],
 "Con un arma de fuego en la mano. Es un delito mayor: búsqueda muy alta, un antecedente grave y el radar siguiéndote. Dentro se explica.": [
 "juego/vuelo_pantalla.py"
 ],
@@ -14732,6 +14851,9 @@
 ],
 "Con una media de {media} o más, o con mucho prestigio y poco dinero, la matrícula te sale gratis mientras no suspendas.": [
 "juego/universidad.py"
+],
+"Con una rueda pinchada se puede siempre.": [
+"editor/esquema_talleres.py"
 ],
 "Con uno o dos niveles de búsqueda y dinero suficiente, cuando un agente te coge puedes pagar la multa en el acto, intentar sobornarle o dejarte detener. Con no, te detienen siempre, como antes.": [
 "juego/menus_juego.py"
@@ -16512,6 +16634,9 @@
 "Cuánto empeora la relación con la banda al retarla": [
 "editor/esquema.py"
 ],
+"Cuánto espera un aviso de avería a que lo acepte algún mecánico antes de decirle a quien lo pidió que nadie va y que sigue la grúa de siempre. Con 0, lo que digan los datos del juego.": [
+"servidor/opciones.py"
+],
 "Cuánto explica el juego al hablar": [
 "juego/menus_juego.py"
 ],
@@ -16643,6 +16768,9 @@
 ],
 "Cuántos niveles tiene": [
 "editor/esquema.py"
+],
+"Cuántos pasos vale encontrar la avería, al repartir la paga": [
+"editor/esquema_talleres.py"
 ],
 "Cuántos peatones lleva el servidor, como mucho, por cada zona de una localidad en la que hay jugadores.": [
 "servidor/opciones.py"
@@ -17449,6 +17577,18 @@
 "Daño de un aterrizaje duro, por ciento": [
 "editor/esquema_vuelo.py"
 ],
+"Daño desde el que hay algo que arreglar, por ciento": [
+"editor/esquema_talleres.py"
+],
+"Daño desde el que la avería es de chapa, por ciento": [
+"editor/esquema_talleres.py"
+],
+"Daño desde el que la reparación es grande, por ciento": [
+"editor/esquema_talleres.py"
+],
+"Daño desde el que se puede pedir un mecánico, por ciento": [
+"editor/esquema_talleres.py"
+],
 "Daño mínimo del arma que puede hacerle algo": [
 "editor/esquema.py"
 ],
@@ -17970,6 +18110,9 @@
 ],
 "De tu fuerza y de cómo te lleves con cada banda depende lo que te contesten: si aceptan, cuánto pagan y cuánto piden. Sube con más gente en tu banda, más barrios y más fama.": [
 "juego/pactos.py"
+],
+"De turno aquí: {mecanicos}": [
+"juego/taller_red.py"
 ],
 "De un punto de pesca o de un embarcadero.": [
 "editor/esquema_limpieza.py"
@@ -18547,9 +18690,16 @@
 "Dejas paso al otro aparato": [
 "editor/esquema_vuelo.py"
 ],
+"Dejas tu coche en el taller": [
+"editor/esquema_talleres.py"
+],
 "Dejas tu puesto en {empresa}. {jefe} te desea suerte.": [
 "juego/honrado.py",
 "data/datos/vida.json"
+],
+"Dejas tu {coche} en la puerta de {taller}. {mecanicos} lo cogerá en cuanto pueda. La reparación cuesta {euros}, y no pagas nada hasta que lo coja.": [
+"juego/taller_red.py",
+"data/datos/talleres.json"
 ],
 "Dejas un donativo": [
 "editor/esquema_iglesias.py"
@@ -18986,6 +19136,9 @@
 "juego/limpieza.py",
 "data/datos/limpieza.json"
 ],
+"Desde el menú del taller puedes llevártelo sin pagar mientras nadie lo haya cogido.": [
+"juego/taller_red.py"
+],
 "Desde el mirador se ve toda la comarca: el puerto, la carretera de Villaseca y, al fondo, las luces de San Lucero. En el banco hay tres personas, una de cada sitio.": [
 "data/datos/misiones_extra2.json"
 ],
@@ -19046,6 +19199,9 @@
 "Desde la mesa del fondo podéis hablar sin alzar la voz.": [
 "juego/encuentros.py",
 "data/datos/adultos.json"
+],
+"Desde la puerta oyes a {mecanico}: «Ya está, es {averia}».": [
+"data/datos/talleres.json"
 ],
 "Desde lo alto de la Torre Belmonte se ven el puerto, Villaseca y San Lucero. En los tres sitios se paga, y en los tres se paga a la misma persona. La tía Encarna ha dejado de preguntar, y en el Barrio Viejo bajan la voz cuando entras. Tienes todo lo que tenía Belmonte. También lo que le quitaba el sueño.": [
 "data/datos/misiones_extra2.json"
@@ -19345,6 +19501,9 @@
 ],
 "Después eliges si te hablan en masculino o en femenino.": [
 "juego/menus_vida.py"
+],
+"Después, sigue la grúa de siempre. Quien lleva el servidor puede poner otra cifra.": [
+"editor/esquema_talleres.py"
 ],
 "Después, su ficha lo dice.": [
 "editor/esquema.py"
@@ -20514,6 +20673,7 @@
 "editor/esquema_policia.py",
 "editor/esquema_sustancias.py",
 "editor/esquema_talleres.py",
+"editor/esquema_talleres.py",
 "editor/esquema_trabajos_mundo.py",
 "editor/esquema_tren.py",
 "editor/esquema_vehiculos.py",
@@ -20528,6 +20688,9 @@
 ],
 "Déjalo en general: solo se usa el primero. Todo esto cuenta solo con la vida realista activada.": [
 "editor/esquema.py"
+],
+"Déjalo en la puerta de un taller.": [
+"servidor/talleres.py"
 ],
 "Déjalo vacío si no es de ninguna. El nombre tal cual: Los Calaveras, Los Lagartos, Los Barrenos, Los Tiburones o Los Cuervos, o el de una banda de la sección Bandas. El juego dice solo de quién es el barrio en cada momento: de esa banda, del jugador si lo conquista, o en guerra.": [
 "editor/esquema.py"
@@ -21799,6 +21962,12 @@
 "El aviso del día del juicio": [
 "editor/esquema_justicia.py"
 ],
+"El aviso que has aceptado.": [
+"juego/taller_red.py"
+],
+"El aviso se ha anulado.": [
+"juego/taller_red.py"
+],
 "El avión acelera por la pista y despega": [
 "juego/pantallas.py"
 ],
@@ -22257,6 +22426,9 @@
 "El cobre de las tuberías del barrio se usa para ampliar la red de Los Miradores.": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"El coche de {cliente}": [
+"juego/taller_red.py"
+],
 "El coche del comisario": [
 "data/datos/misiones.json"
 ],
@@ -22277,6 +22449,15 @@
 ],
 "El coche rueda y, al frenar, chirría metal contra metal: las pastillas de freno están gastadas.": [
 "juego/catalogo_sonidos.py"
+],
+"El coche ya no está en el taller.": [
+"servidor/talleres.py",
+"servidor/talleres.py"
+],
+"El coche ya no está.": [
+"servidor/talleres.py",
+"servidor/talleres.py",
+"servidor/talleres.py"
 ],
 "El cocinero": [
 "data/mods/isla_de_los_vientos.json",
@@ -22712,6 +22893,9 @@
 ],
 "El dormitorio": [
 "editor/esquema.py"
+],
+"El dueño de ese coche se ha ido.": [
+"servidor/talleres.py"
 ],
 "El dueño del chiringuito se recupera en dos días y jura que mientras viva no pagarás un pulpo en su isla.": [
 "data/datos/misiones_extra2.json"
@@ -23571,6 +23755,15 @@
 "El mazo del juez": [
 "juego/catalogo_sonidos.py"
 ],
+"El mecánico": [
+"juego/taller_red.py"
+],
+"El mecánico coge tu coche": [
+"editor/esquema_talleres.py"
+],
+"El mecánico encuentra la avería de tu coche": [
+"editor/esquema_talleres.py"
+],
 "El mejor arroz de la costa.": [
 "data/mods/costa_dorada.json"
 ],
@@ -24140,6 +24333,9 @@
 "El precio del silencio": [
 "data/datos/misiones_extra2.json"
 ],
+"El precio lo ha puesto el servidor: {euros}. Manos a la obra: busca la herramienta en la estantería, tecla H, y luego Intro para cada paso.": [
+"juego/menus_taller.py"
+],
 "El precio vuelve poco a poco hacia este.": [
 "editor/esquema.py"
 ],
@@ -24507,6 +24703,9 @@
 "El servidor ha vuelto, pero ahora mismo está lleno.": [
 "juego/reconexion.py"
 ],
+"El servidor la multiplica por su propio por ciento y no pasa de su tope.": [
+"editor/esquema_talleres.py"
+],
 "El servidor lleva la cuenta del dinero": [
 "servidor/opciones.py"
 ],
@@ -24536,6 +24735,9 @@
 ],
 "El servidor no tenía mundo: toma, de momento, el que trae %s, de la versión %s, que no viene firmado por quien publica el juego. Lo cambiará por el primero firmado que llegue.": [
 "servidor/nucleo.py"
+],
+"El servidor os reparte los pasos que quedan y la paga, según lo que haga cada uno.": [
+"juego/menus_taller.py"
 ],
 "El servidor pasa a los datos de la versión %s del juego. Quien tenga otra versión tendrá que ponerse esta para volver a entrar.": [
 "servidor/nucleo.py"
@@ -24587,6 +24789,13 @@
 ],
 "El servidor te ingresa la nómina en el banco: {n} euros": [
 "juego/honrado.py"
+],
+"El servidor te paga": [
+"editor/esquema_talleres.py"
+],
+"El servidor te paga {euros} por {motivo}.": [
+"juego/taller_red.py",
+"data/datos/talleres.json"
 ],
 "El servidor todavía no contesta.": [
 "juego/reconexion.py"
@@ -24993,7 +25202,8 @@
 "data/datos/vida.json"
 ],
 "El vehículo está perfecto.": [
-"juego/menus_juego.py"
+"juego/menus_juego.py",
+"juego/taller_red.py"
 ],
 "El vehículo ha quedado destrozado, con el conductor dentro. ": [
 "juego/agente.py"
@@ -25070,6 +25280,9 @@
 ],
 "El {cifras}, del día {sorteo}: salió el {cifras2}. Sin premio": [
 "juego/loteria.py"
+],
+"El {coche} de {cliente}, otro jugador, ya está dentro: {dano} por ciento de daño.": [
+"juego/menus_taller.py"
 ],
 "El {coche} está restaurado: parece recién salido de fábrica.": [
 "juego/talleres.py",
@@ -26145,6 +26358,9 @@
 "juego/justicia.py",
 "data/datos/justicia.json"
 ],
+"En el taller, el coche de otro jugador": [
+"editor/esquema_talleres.py"
+],
 "En el taller, el torno no ha parado: {n} armas más, sin número de serie. Tienes {total}.": [
 "juego/imperio.py",
 "data/datos/vida.json"
@@ -26172,6 +26388,9 @@
 ],
 "En ese barrio no hay guardia fija.": [
 "juego/reconquista.py"
+],
+"En ese coche ya no cabe nadie más.": [
+"servidor/talleres.py"
 ],
 "En esta ciudad no hay línea de tranvía que puedas conducir.": [
 "juego/ferrocarril.py",
@@ -26252,6 +26471,9 @@
 ],
 "En este servidor no hay combate entre jugadores.": [
 "servidor/nucleo.py"
+],
+"En este servidor no hay mecánicos entre jugadores: los talleres reparan como siempre.": [
+"servidor/talleres.py"
 ],
 "En este servidor no hay modo pasivo.": [
 "servidor/nucleo.py"
@@ -27283,6 +27505,9 @@
 "En una persecución en vehículo, cada cuánto dice el juego dónde está quien huye.": [
 "editor/esquema.py"
 ],
+"En una reparación grande se puede unir otro mecánico.": [
+"editor/esquema_talleres.py"
+],
 "En una ronda de limpieza, la pieza más cercana suena desde donde está, más a menudo cuanto más cerca; la del fondo, más grave.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -27587,6 +27812,7 @@
 "juego/extras2.py"
 ],
 "Encuentra tú la avería: 1, 2, 3 y 4 para las pruebas, y D para decir qué tiene.": [
+"juego/menus_taller.py",
 "juego/menus_taller.py"
 ],
 "Encuentran lo del sótano: {cajas} cajas y {armas} armas. Todo requisado.": [
@@ -27653,8 +27879,17 @@
 "Energía química": [
 "data/datos/estadio_universidad.json"
 ],
+"Enganchado. No hay ningún taller en esta localidad.": [
+"juego/taller_red.py"
+],
+"Engancharlo a la grúa y remolcarlo a un taller": [
+"juego/taller_red.py"
+],
 "Engancharlo y remolcarlo al taller": [
 "juego/menus_taller.py"
+],
+"Enganchas el coche de {cliente}. Llévalo a {taller}.": [
+"juego/taller_red.py"
 ],
 "Enganchas el {coche} con el cabrestante. Llévalo a {taller}.": [
 "juego/talleres.py",
@@ -27741,6 +27976,9 @@
 ],
 "Entra el inquilino y desde esta medianoche cobras la renta. La recuperas cuando quieras, devolviendo la fianza.": [
 "juego/alquiler.py"
+],
+"Entra en cuanto acabes el que tienes.": [
+"juego/taller_red.py"
 ],
 "Entra en: {_junta}.": [
 "juego/compra.py"
@@ -28251,6 +28489,9 @@
 "Es de noche: grillos.": [
 "juego/catalogo_sonidos.py"
 ],
+"Es de {cliente}, otro jugador: {dano} por ciento de daño. ": [
+"juego/menus_taller.py"
+],
 "Es de {e}": [
 "juego/menus_trabajos_mundo.py",
 "juego/menus_trabajos_mundo.py"
@@ -28421,6 +28662,9 @@
 "Es un sitio estupendo. La gente es muy acogedora, ya lo verás.": [
 "juego/respuestas_datos1.py"
 ],
+"Es un trabajo pequeño: no hace falta ayuda.": [
+"servidor/talleres.py"
+],
 "Es un tutorial: mientras dura, la policía no acude": [
 "editor/esquema.py"
 ],
@@ -28584,6 +28828,9 @@
 ],
 "Esa ranura está vacía.": [
 "juego/menus_juego.py"
+],
+"Esa reparación ya no está en marcha.": [
+"servidor/talleres.py"
 ],
 "Esa sale dentro de mucho. Elige una más cercana.": [
 "juego/menus_trabajos_mundo.py",
@@ -28964,6 +29211,9 @@
 "Ese archivo no es una copia de seguridad del servidor: no trae la base de datos.": [
 "servidor/copias.py"
 ],
+"Ese aviso ya no está: lo ha cogido otro mecánico o lo han anulado.": [
+"servidor/talleres.py"
+],
 "Ese barrio es de una banda aliada. Rompe antes la alianza.": [
 "servidor/nucleo.py"
 ],
@@ -28976,6 +29226,9 @@
 "Ese cobre es de tuberías vuestras y el embarcadero es mío. Vamos a medias: tú los echas, yo me quedo la carga.": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"Ese coche no es tuyo, o no está aquí.": [
+"servidor/talleres.py"
+],
 "Ese coche no lo ha pedido nadie": [
 "editor/esquema_imperio.py"
 ],
@@ -28983,6 +29236,9 @@
 "juego/conduccion.py",
 "juego/enlinea.py",
 "servidor/trafico.py"
+],
+"Ese coche ya no espera: se lo han llevado o lo ha cogido otro.": [
+"servidor/talleres.py"
 ],
 "Ese día hay misa mayor y procesión por las calles.": [
 "juego/menus_iglesia.py"
@@ -29038,6 +29294,16 @@
 "Ese partido ya ha empezado: no se admiten más apuestas.": [
 "juego/estadio.py",
 "servidor/ciudad.py"
+],
+"Ese paso es de tu compañero": [
+"editor/esquema_talleres.py"
+],
+"Ese paso le toca a {companero}. Espera: te avisarán cuando lo haga.": [
+"juego/taller_red.py",
+"data/datos/talleres.json"
+],
+"Ese paso no te toca ahora.": [
+"servidor/talleres.py"
 ],
 "Ese plan ya no está disponible.": [
 "juego/encuentros.py",
@@ -29730,6 +29996,12 @@
 "Este tren no tiene adónde ir: la vía no lleva a ninguna otra estación.": [
 "juego/ferrocarril.py"
 ],
+"Este vehículo no está apuntado en el servidor.": [
+"juego/taller_red.py"
+],
+"Este vehículo no está apuntado en el servidor: te lo reparan como siempre.": [
+"juego/taller_red.py"
+],
 "Este vehículo no lleva nitro. Se monta en un taller.": [
 "juego/tuneo.py",
 "data/datos/vida.json"
@@ -29782,12 +30054,21 @@
 "Esto me lo regaló mi cuñada. Por eso me queda grande.": [
 "juego/respuestas_datos2.py"
 ],
+"Esto no es un taller.": [
+"servidor/talleres.py"
+],
 "Esto no lo hemos ganado en un día, ni en un sitio. Lo has ido ganando tú, decisión a decisión.": [
 "data/datos/misiones_extra2.json"
+],
+"Esto no se arregla en la carretera: hay que remolcarlo a un taller.": [
+"servidor/talleres.py"
 ],
 "Esto no se arregla en la cuneta: hay que llevarlo al taller.": [
 "juego/talleres.py",
 "data/datos/talleres.json"
+],
+"Esto no se arregla en un taller de coches.": [
+"servidor/talleres.py"
 ],
 "Esto no se hace en el suelo: hace falta un elevador.": [
 "juego/talleres.py",
@@ -30168,6 +30449,9 @@
 "Estás en el taxi. Ahora, lo que has venido a aprender: pulsa la J para empezar a trabajar. El juego te mandará a recoger a un cliente.": [
 "data/datos/misiones.json"
 ],
+"Estás en ello.": [
+"juego/menus_taller.py"
+],
 "Estás en la Prisión de Monteferro.": [
 "juego/justicia.py"
 ],
@@ -30424,6 +30708,12 @@
 ],
 "Euros para comprar a un testigo, por cada nivel de búsqueda": [
 "editor/esquema_justicia.py"
+],
+"Euros por cada punto de daño del coche": [
+"editor/esquema_talleres.py"
+],
+"Euros por cada punto de daño, en la carretera": [
+"editor/esquema_talleres.py"
 ],
 "Euros por kilo de una faena que no dice los suyos": [
 "editor/esquema_trabajos_mundo.py"
@@ -31824,6 +32114,7 @@
 "editor/esquema_ocio.py",
 "editor/esquema_policia.py",
 "editor/esquema_sustancias.py",
+"editor/esquema_talleres.py",
 "editor/esquema_talleres.py",
 "editor/esquema_trabajos_mundo.py",
 "editor/esquema_tren.py",
@@ -33967,6 +34258,9 @@
 "Hace falta una casa tuya con garaje, comprada y no alquilada.": [
 "juego/menus_extra.py"
 ],
+"Hace falta venir con la grúa. Su dueño tiene que bajarse. Lo dejas en la puerta del taller más cercano, allí lo arreglan, y el servidor te paga algo más.": [
+"juego/taller_red.py"
+],
 "Hace lo que hace.": [
 "juego/respuestas_datos1.py"
 ],
@@ -34457,6 +34751,9 @@
 ],
 "Has pedido girar en el próximo cruce. Suena hasta que giras.": [
 "juego/catalogo_sonidos.py"
+],
+"Has pedido un mecánico: esperando a que alguien lo acepte": [
+"juego/taller_red.py"
 ],
 "Has perdido de vista a {nombre}.": [
 "juego/misiones.py"
@@ -36156,6 +36453,7 @@
 "editor/esquema_museos.py",
 "editor/esquema_ocio.py",
 "editor/esquema_talleres.py",
+"editor/esquema_talleres.py",
 "editor/esquema_trabajos_mundo.py",
 "editor/esquema_tren.py",
 "editor/esquema_vehiculos.py",
@@ -36437,6 +36735,7 @@
 "editor/esquema_policia.py",
 "editor/esquema_sustancias.py",
 "editor/esquema_sustancias.py",
+"editor/esquema_talleres.py",
 "editor/esquema_talleres.py",
 "editor/esquema_talleres.py",
 "editor/esquema_talleres.py",
@@ -37024,6 +37323,9 @@
 ],
 "Intro para cambiarlo. Un abogado mejor rebaja la pena y ayuda a que te absuelvan.": [
 "juego/menus_justicia.py"
+],
+"Intro para cogerlo.": [
+"juego/taller_red.py"
 ],
 "Intro para contestar: aceptar el plan o decirle que mejor otro día.": [
 "juego/menus_adultos.py"
@@ -38173,8 +38475,15 @@
 "juego/iglesias.py",
 "data/datos/iglesias.json"
 ],
+"La asistencia es para un coche tuyo.": [
+"servidor/talleres.py"
+],
+"La asistencia tarda demasiado: se anula y te devuelven lo pagado.": [
+"servidor/talleres.py"
+],
 "La asistencia viene a donde esté tu vehículo: tienes que estar en él o al lado.": [
-"juego/combustible.py"
+"juego/combustible.py",
+"juego/taller_red.py"
 ],
 "La autovía de la costa hacia el oeste. Al final está Bahía del Ocaso.": [
 "data/mods/bahia_del_ocaso.json"
@@ -38986,6 +39295,9 @@
 "La embarcación más veloz del Mar de Poniente.": [
 "data/datos/vehiculos.json"
 ],
+"La emisora de la grúa: dos tonos que se repiten tres veces y una llave que choca. En un servidor, a quien está de mecánico: alguien tiene el coche averiado.": [
+"juego/catalogo_sonidos.py"
+],
 "La empleada pone mala cara: con tanto efectivo sin justificar, solo te ingresan {ok} euros. Hacienda se va a enterar.": [
 "juego/capo.py",
 "data/datos/vida.json"
@@ -39289,6 +39601,9 @@
 "editor/esquema_talleres.py",
 "editor/esquema_talleres.py"
 ],
+"La grúa de siempre": [
+"editor/esquema_talleres.py"
+],
 "La grúa de tu seguro se lleva lo que queda de {nombre}. Mañana te lo devuelven reparado, con sus mejoras, por {franquicia} euros de franquicia.": [
 "juego/misvehiculos.py"
 ],
@@ -39297,6 +39612,9 @@
 ],
 "La grúa que se lleva los coches mal aparcados. Con la tecla J haces el servicio.": [
 "data/datos/vehiculos.json"
+],
+"La grúa sin jugadores: tarda media hora y te deja el vehículo al 100 por ciento allí mismo. Cuesta lo de un taller y un recargo por venir.": [
+"juego/taller_red.py"
 ],
 "La grúa y su cabrestante": [
 "juego/catalogo_sonidos.py"
@@ -41132,6 +41450,9 @@
 "Las leyes, los contratos, los derechos de cada uno y cómo funcionan los juzgados. De aquí salen abogados, jueces y alguna que otra política.": [
 "data/datos/estadio_universidad.json"
 ],
+"Las llaves que tintinean y un ding que sube: otro jugador te ha arreglado el coche.": [
+"juego/catalogo_sonidos.py"
+],
 "Las malas hierbas crecen cada día y le quitan fuerza al cultivo.": [
 "juego/menus_trabajos_mundo.py"
 ],
@@ -41304,6 +41625,9 @@
 ],
 "Las tareas de vender y cocinar necesitan el contenido para adultos, y no hay en un servidor": [
 "juego/golpes.py"
+],
+"Las tarifas de las reparaciones y de la asistencia en carretera entre jugadores salen de los datos del juego, según el daño del coche. Con 100 se cobra eso; con 50, la mitad; con 200, el doble.": [
+"servidor/opciones.py"
 ],
 "Las teclas W, A, S y D son tu bastón: dicen qué hay en cada dirección y a qué distancia está la pared.": [
 "juego/ayuda.py"
@@ -41487,6 +41811,9 @@
 ],
 "Le das las llaves a Remedios. Las mira como si quemaran.": [
 "data/datos/misiones_extra2.json"
+],
+"Le das las llaves a {cliente}.": [
+"juego/menus_taller.py"
 ],
 "Le das las llaves a {cliente}. {dice}": [
 "juego/talleres.py",
@@ -42414,6 +42741,9 @@
 "Llamas desde la esquina. La patrulla llega a tiempo. El tendero sabrá a quién se lo debe.": [
 "data/datos/vida.json"
 ],
+"Llamas para pedir un mecánico...": [
+"juego/taller_red.py"
+],
 "Llamas, esperas y le das la mano. La ambulancia llega en diez minutos.": [
 "data/datos/vida.json"
 ],
@@ -42438,6 +42768,9 @@
 "Llega a tu casa": [
 "editor/esquema.py"
 ],
+"Llega a tu taller el coche de otro jugador": [
+"editor/esquema_talleres.py"
+],
 "Llega al campo de girasoles y después al molino viejo antes de que prendan fuego: tres minutos y veinte segundos.": [
 "data/datos/misiones_extra2.json"
 ],
@@ -42456,6 +42789,9 @@
 "Llega el andén de {nombre}: {d}.": [
 "juego/ferrocarril.py"
 ],
+"Llega el coche de otro jugador": [
+"juego/catalogo_sonidos.py"
+],
 "Llega el dinero del extranjero: {euros} euros en billetes usados.": [
 "data/datos/vida.json"
 ],
@@ -42468,6 +42804,10 @@
 ],
 "Llega la ambulancia y los sanitarios atienden a los heridos. {situar}.": [
 "juego/calle.py"
+],
+"Llega la grúa de siempre, te pone el coche a punto allí mismo y se va.": [
+"juego/taller_red.py",
+"data/datos/talleres.json"
 ],
 "Llega la patrulla": [
 "editor/esquema_defensa.py"
@@ -42522,6 +42862,10 @@
 ],
 "Llega y toca el claxon": [
 "editor/esquema.py"
+],
+"Llega {cliente}, otro jugador, con su {coche}: {dano} por ciento de daño. La reparación la paga a {euros}.": [
+"juego/taller_red.py",
+"data/datos/talleres.json"
 ],
 "Llega {nombre}: agentes con casco y fusil, en un vehículo que aguanta mucho. {situar}.": [
 "juego/persecucion.py",
@@ -42613,6 +42957,9 @@
 "Llegas al bar y {n} ya está en la barra, haciendo como que no te ha visto. Te inventas un nombre, te pide fuego y la noche empieza con una mentira muy bonita.": [
 "data/datos/noches.json"
 ],
+"Llegas al coche averiado": [
+"editor/esquema_talleres.py"
+],
 "Llegas al final del conducto sin aliento.": [
 "data/datos/justicia.json"
 ],
@@ -42647,6 +42994,10 @@
 ],
 "Llegas despacio y {animal} se aparta.": [
 "data/datos/ferrocarril.json"
+],
+"Llegas junto al {coche} de {cliente}.": [
+"juego/taller_red.py",
+"data/datos/talleres.json"
 ],
 "Llegas nadando a {nombre} y sales del agua, chorreando, en {nombre2}.": [
 "juego/partida.py"
@@ -42989,6 +43340,9 @@
 "Llevarlo hoy en persona, detrás del mostrador": [
 "juego/locales.py"
 ],
+"Llevarte el coche sin arreglar, sin pagar nada": [
+"juego/taller_red.py"
+],
 "Llevarte una encima, para comer fuera": [
 "juego/menus_cocina.py"
 ],
@@ -43021,6 +43375,9 @@
 ],
 "Llevas encima {_cuantos} de comida, de {entero} que puedes cargar: ": [
 "juego/compra.py"
+],
+"Llevas enganchado el coche de {cliente}": [
+"juego/taller_red.py"
 ],
 "Llevas esperando {tiempo_txt}. {choice}": [
 "juego/reconexion.py"
@@ -43167,6 +43524,9 @@
 ],
 "Lo acepta, pero no se entera de nada.": [
 "juego/menus_taller.py"
+],
+"Lo aceptas y el GPS te lleva hasta el coche. Allí lo arreglas o lo remolcas a un taller. Si estás en un turno del taller, el turno se acaba.": [
+"juego/taller_red.py"
 ],
 "Lo afectado que tienes que ir tú para notarlo menos, de 0 a 100": [
 "editor/esquema_defensa.py"
@@ -43565,6 +43925,9 @@
 "Lo más que se blanquea aquí al día, en euros": [
 "editor/esquema_imperio.py"
 ],
+"Lo más que se cobra por una reparación o una asistencia en carretera entre jugadores, en euros, diga lo que diga la tarifa.": [
+"servidor/opciones.py"
+],
 "Lo más que se da por bueno de la paga de un solo encargo repetible, en euros. Lo que pase de ahí cuenta contra la ganancia por hora.": [
 "servidor/opciones.py"
 ],
@@ -43795,10 +44158,19 @@
 "Lo que cuesta cada nivel de informantes al día": [
 "editor/esquema.py"
 ],
+"Lo que cuesta como poco una asistencia en carretera": [
+"editor/esquema_talleres.py"
+],
+"Lo que cuesta como poco una reparación, en euros": [
+"editor/esquema_talleres.py"
+],
 "Lo que cuesta comprar una plaza de hangar en este campo. Con cero o sin valor, el de las tarifas.": [
 "editor/esquema_vuelo.py"
 ],
 "Lo que cuesta con una pieza de desguace, por ciento del precio": [
+"editor/esquema_talleres.py"
+],
+"Lo que cuesta de más remolcarlo a un taller": [
 "editor/esquema_talleres.py"
 ],
 "Lo que cuesta el género, por ciento de su precio de venta": [
@@ -44828,7 +45200,8 @@
 "juego/enlinea.py"
 ],
 "Lo que suena te dice qué tiene.": [
-"juego/menus_taller.py"
+"juego/menus_taller.py",
+"juego/taller_red.py"
 ],
 "Lo que suma a la absolución, por ciento": [
 "editor/esquema_justicia.py"
@@ -45351,8 +45724,20 @@
 "Los asientos están rotos y el salpicadero agrietado.": [
 "data/datos/talleres.json"
 ],
+"Los avisos de avería": [
+"editor/esquema_talleres.py"
+],
+"Los avisos de avería les llegan a quienes están de turno de mecánico en un taller o trabajando con la grúa.": [
+"juego/taller_red.py"
+],
+"Los avisos de avería son de los servidores en línea, entre jugadores.": [
+"juego/menus_taller.py"
+],
 "Los avisos de los barrios que son tuyos.": [
 "juego/catalogo_sonidos.py"
+],
+"Los avisos de otros jugadores con el coche averiado en esta localidad. Intro acepta uno y el GPS te lleva.": [
+"juego/taller_red.py"
 ],
 "Los bancos refuerzan su seguridad tras los últimos atracos.": [
 "juego/extras2.py"
@@ -45443,7 +45828,7 @@
 "Los contenedores del Paseo Marítimo": [
 "data/datos/vida.json"
 ],
-"Los contratos fijos con su nómina y el trato de las tiendas según el prestigio de cada jugador.": [
+"Los contratos fijos con su nómina, el trato de las tiendas según el prestigio de cada jugador y los mecánicos entre jugadores.": [
 "servidor/opciones.py"
 ],
 "Los contratos fijos se firman en las oficinas de empleo. Sin contrato, trabajas cuando quieres, como siempre": [
@@ -47335,7 +47720,17 @@
 "Mecánica: el taller te cobra menos. Primeros auxilios: los botiquines curan más. Idiomas: los trabajos pagan algo más. Lo de cocina va a tu mano en la cocina, y lo de pesca y conducción, a su habilidad.": [
 "juego/biblioteca.py"
 ],
+"Mecánicos entre jugadores": [
+"servidor/opciones.py"
+],
+"Mecánicos entre jugadores, en un servidor": [
+"editor/esquema_talleres.py",
+"editor/esquema_talleres.py"
+],
 "Mecánicos que caben": [
+"editor/esquema_talleres.py"
+],
+"Mecánicos que caben en un mismo coche": [
 "editor/esquema_talleres.py"
 ],
 "Medalla": [
@@ -47853,6 +48248,12 @@
 "Metros a los que el gas te llega también a ti": [
 "editor/esquema_defensa.py"
 ],
+"Metros a los que el mecánico ha llegado al coche": [
+"editor/esquema_talleres.py"
+],
+"Metros a los que el mecánico tiene que estar del coche": [
+"editor/esquema_talleres.py"
+],
 "Metros a los que el sonar oye un pecio": [
 "editor/esquema_vehiculos.py"
 ],
@@ -47977,6 +48378,9 @@
 ],
 "Metros a los que te ve y huye o se defiende": [
 "editor/esquema_policia.py"
+],
+"Metros a los que tienen que estar del taller el coche, el cliente y el mecánico": [
+"editor/esquema_talleres.py"
 ],
 "Metros a los que tienes que estar para subir con la F": [
 "editor/esquema_tren.py"
@@ -48391,6 +48795,12 @@
 ],
 "Mientras le pagues, lo que se sepa de tu otra vida hace la mitad de daño, frena a la prensa y puede recurrir las sanciones de una inspección. Se renueva solo cada semana; Intro otra vez lo despide.": [
 "juego/menus_honrado.py"
+],
+"Mientras nadie lo ha aceptado, no pagas nada.": [
+"juego/taller_red.py"
+],
+"Mientras nadie lo ha cogido, te lo llevas sin pagar.": [
+"juego/taller_red.py"
 ],
 "Mientras no estabas, tu gente ha aguantado en {nombre}, pero no puede más: te quedan {_rato} para defenderlo o enviar refuerzos.": [
 "juego/reconquista.py"
@@ -49758,6 +50168,12 @@
 "Más de los que quisiera y menos de los que me echan.": [
 "juego/respuestas_datos1.py"
 ],
+"Más despacio: ese paso no se hace tan deprisa.": [
+"servidor/talleres.py"
+],
+"Más despacio: eso no se arregla tan deprisa.": [
+"servidor/talleres.py"
+],
 "Más grande, más fácil de acertar.": [
 "editor/esquema_ocio.py"
 ],
@@ -49916,6 +50332,9 @@
 "juego/domicilio.py",
 "data/datos/vida.json"
 ],
+"Nadie acepta tu aviso": [
+"editor/esquema_talleres.py"
+],
 "Nadie conduce como yo en esta ciudad.": [
 "juego/respuestas_datos1.py"
 ],
@@ -49933,6 +50352,13 @@
 ],
 "Nadie gana el asalto.": [
 "juego/menus_justicia.py"
+],
+"Nadie ha aceptado tu aviso.": [
+"juego/taller_red.py",
+"data/datos/talleres.json"
+],
+"Nadie ha cogido el coche de %s a tiempo: se lo reparan como siempre.": [
+"servidor/talleres.py"
 ],
 "Nadie ha defendido {nombre}. ": [
 "juego/reconquista.py"
@@ -50546,6 +50972,15 @@
 "Ningún cartel lleva tu cara: no te buscan.": [
 "juego/sistemas.py"
 ],
+"Ningún compañero de turno aquí está con una reparación grande.": [
+"juego/menus_taller.py"
+],
+"Ningún jugador trabaja ahora aquí de mecánico: te lo reparan como siempre, sin esperas": [
+"juego/taller_red.py"
+],
+"Ningún mecánico ha aceptado tu aviso a tiempo. Sigue la grúa de siempre.": [
+"servidor/talleres.py"
+],
 "Ningún sonido estaba cambiado: todos siguen a su volumen normal.": [
 "juego/menus_juego.py"
 ],
@@ -50900,6 +51335,10 @@
 ],
 "No entres. Quédate cerca, sin moverte mucho, y escucha quién entra y quién sale. De vez en cuando sale uno a mirar: cuando oigas pasos que se acercan, quiet[o|a] o agachad[o|a].": [
 "data/datos/misiones_extra2.json"
+],
+"No era eso.": [
+"servidor/talleres.py",
+"servidor/talleres.py"
 ],
 "No era lo mío.": [
 "juego/respuestas_datos1.py"
@@ -51404,6 +51843,9 @@
 ],
 "No les hace gracia. Te llevas dos golpes y ni un euro.": [
 "data/datos/vida.json"
+],
+"No llamas a nadie.": [
+"juego/taller_red.py"
 ],
 "No llega para las facturas": [
 "editor/esquema_honrado.py"
@@ -52101,6 +52543,9 @@
 "No te fíes de quien te promete mucho.": [
 "juego/respuestas_datos2.py"
 ],
+"No te ha llegado ningún aviso de avería.": [
+"juego/taller_red.py"
+],
 "No te ha visto nadie": [
 "editor/esquema_ocio.py"
 ],
@@ -52500,6 +52945,9 @@
 ],
 "No, despedirte por hoy": [
 "juego/escenas_privadas.py"
+],
+"No, gracias": [
+"juego/taller_red.py"
 ],
 "No, me quedo": [
 "juego/menus_honrado.py"
@@ -53747,6 +54195,12 @@
 "Otro día, que hoy voy con prisa.": [
 "juego/respuestas_datos2.py"
 ],
+"Otro jugador te lo arregla en su turno de mecánico. El precio lo pone el servidor según el daño; te lo cobra cuando el mecánico coge el coche, y hasta entonces puedes llevártelo sin pagar. Te irán contando cómo va.": [
+"juego/taller_red.py"
+],
+"Otro mecánico se une a tu reparación": [
+"editor/esquema_talleres.py"
+],
 "Otro servicio compatible": [
 "juego/ia.py"
 ],
@@ -54320,6 +54774,15 @@
 "juego/honrado.py",
 "juego/locales.py"
 ],
+"Para aceptar un aviso tienes que estar de mecánico en esa localidad.": [
+"servidor/talleres.py"
+],
+"Para aceptarlo: en el móvil, Servicios, Avisos de avería.": [
+"juego/taller_red.py"
+],
+"Para aceptarlo: la A en el taller, o en el móvil, Servicios, Avisos de avería.": [
+"juego/taller_red.py"
+],
 "Para alquilar en una playa de turistas.": [
 "data/datos/vida.json"
 ],
@@ -54363,6 +54826,9 @@
 "Para atracar un banco tienes que empuñar un arma de fuego.": [
 "juego/menus_lugares.py"
 ],
+"Para ayudar tienes que estar de turno en ese taller.": [
+"servidor/talleres.py"
+],
 "Para bailar sin parar, con un público fiel.": [
 "data/datos/vida.json"
 ],
@@ -54392,6 +54858,9 @@
 ],
 "Para cocinar, comer de la nevera o guardar la compra, recorre la casa por dentro hasta la cocina": [
 "juego/menus_cocina.py"
+],
+"Para coger un coche tienes que estar de turno en ese taller.": [
+"servidor/talleres.py"
 ],
 "Para comer": [
 "juego/compra.py"
@@ -54513,6 +54982,9 @@
 "Para eso hace falta {a}. Se vende en la tienda discreta del club.": [
 "juego/noches.py",
 "data/datos/noches.json"
+],
+"Para estar de turno tienes que estar en el taller.": [
+"servidor/talleres.py"
 ],
 "Para este ejercicio tienes que estar en el mar, al timón de un barco. Vuelve al embarcadero y zarpa.": [
 "juego/misiones.py"
@@ -54749,6 +55221,12 @@
 ],
 "Para reconocerla en el editor, por ejemplo Heladería o Asador.": [
 "editor/esquema.py"
+],
+"Para remolcarlo tienes que ir en la grúa.": [
+"servidor/talleres.py"
+],
+"Para remolcarlo tienes que venir con la grúa: súbete a una y pulsa J para trabajar con ella.": [
+"juego/taller_red.py"
 ],
 "Para repartos en un mercado de Orán.": [
 "data/datos/vida.json"
@@ -55941,6 +56419,9 @@
 "Pedir un encargo de coche": [
 "juego/menus_juego.py"
 ],
+"Pedir un mecánico: otros jugadores de mecánico vienen a tu coche averiado": [
+"juego/taller_red.py"
+],
 "Pedir un plato para compartir": [
 "juego/encuentros.py",
 "data/datos/adultos.json"
@@ -56349,6 +56830,9 @@
 "Petardeo del escape": [
 "juego/catalogo_sonidos.py"
 ],
+"Petición aceptada": [
+"juego/catalogo_sonidos.py"
+],
 "Pez": [
 "editor/esquema.py"
 ],
@@ -56416,6 +56900,13 @@
 "Pides perdón a la sala. No sabes si te creen, pero lo dices de verdad.": [
 "juego/justicia.py",
 "data/datos/justicia.json"
+],
+"Pides un mecánico": [
+"editor/esquema_talleres.py"
+],
+"Pides un mecánico por el móvil. El aviso les llega a {n} jugadores de mecánico. Costará {euros} si te lo arreglan allí, o {remolque} si te lo remolcan a un taller.": [
+"juego/taller_red.py",
+"data/datos/talleres.json"
 ],
 "Pides {euros}.": [
 "juego/locales.py",
@@ -57634,6 +58125,9 @@
 "Precio de las flores": [
 "editor/esquema_museos.py"
 ],
+"Precio de las reparaciones entre jugadores, por ciento": [
+"servidor/opciones.py"
+],
 "Precio de partida de la acción, en euros": [
 "editor/esquema.py"
 ],
@@ -57697,6 +58191,9 @@
 ],
 "Precio en concesionario o náutica": [
 "editor/esquema.py"
+],
+"Precio máximo de una reparación entre jugadores": [
+"servidor/opciones.py"
 ],
 "Precio o cantidad, en euros": [
 "editor/esquema.py"
@@ -57835,6 +58332,9 @@
 "Preguntas lo que no has entendido. {profesor} lo explica con un ejemplo y medio aula respira aliviada.": [
 "juego/universidad.py",
 "data/datos/estadio_universidad.json"
+],
+"Preguntas por {mecanicos}...": [
+"juego/taller_red.py"
 ],
 "Preguntas si puedes quedártelo. La sonrisa tarda un segundo en llegar y luego ocupa toda la cara. {n} te enseña dónde doblarlo para que no se borre la tinta.": [
 "data/datos/relatos_privados.json"
@@ -59579,6 +60079,9 @@
 "Que te lleven a otro lugar": [
 "juego/menus_juego.py"
 ],
+"Que te lo arregle {mecanicos}, de turno aquí: {dano} por ciento de daño": [
+"juego/taller_red.py"
+],
 "Que te lo paguen con salud.": [
 "juego/charla.py"
 ],
@@ -59608,6 +60111,9 @@
 ],
 "Que venga la grúa a cambiarte la rueda": [
 "juego/menus_extra.py"
+],
+"Que venga la grúa de siempre y te lo ponga a punto: {euros}": [
+"juego/taller_red.py"
 ],
 "Que venga un chófer de tu banda con él: {precio} euros": [
 "juego/misvehiculos.py"
@@ -59818,6 +60324,9 @@
 ],
 "Quien lleva este servidor tiene apagados los canales de rol: usa el chat de siempre.": [
 "juego/enlinea.py"
+],
+"Quien pidió asistencia se ha ido.": [
+"servidor/talleres.py"
 ],
 "Quien se queda sin ninguna, deja la banda.": [
 "editor/esquema_golpes.py"
@@ -60706,8 +61215,14 @@
 "Recargas, impactos, golpes, los tonos de la puntería y lo que se oye cuando hieren a alguien.": [
 "juego/catalogo_sonidos.py"
 ],
+"Recargo de la grúa de siempre cuando nadie acepta un aviso": [
+"editor/esquema_talleres.py"
+],
 "Recargo de los guardaespaldas si nadie te conoce, por ciento": [
 "editor/esquema_honrado.py"
+],
+"Recargo de una reparación grande": [
+"editor/esquema_talleres.py"
 ],
 "Recargo donde te evitan, por ciento": [
 "editor/esquema_honrado.py"
@@ -64070,6 +64585,9 @@
 "Se lleva el vehículo.": [
 "juego/misvehiculos.py"
 ],
+"Se llevan tu coche con la grúa": [
+"editor/esquema_talleres.py"
+],
 "Se llevará algo.": [
 "juego/menus_museo.py"
 ],
@@ -64345,6 +64863,9 @@
 ],
 "Se suma a la defensa del barrio.": [
 "editor/esquema.py"
+],
+"Se suma a lo que costaría reparar el coche en un taller.": [
+"editor/esquema_talleres.py"
 ],
 "Se suma al valor del vehículo, según cómo esté. De uno robado, además, solo la parte de lo robado. Con 0, las mejoras no cuentan.": [
 "editor/esquema.py"
@@ -64991,8 +65512,23 @@
 "Segundos que entretiene el vigilante a la policía": [
 "editor/esquema_golpes.py"
 ],
+"Segundos que espera un aviso a que lo acepte alguien": [
+"editor/esquema_talleres.py"
+],
+"Segundos que espera un aviso de avería": [
+"servidor/opciones.py"
+],
+"Segundos que espera un coche a que lo coja un mecánico": [
+"editor/esquema_talleres.py"
+],
+"Segundos que lleva como poco cada paso": [
+"editor/esquema_talleres.py"
+],
 "Segundos que pasan los sanitarios atendiendo": [
 "editor/esquema.py"
+],
+"Segundos que puede durar una asistencia aceptada": [
+"editor/esquema_talleres.py"
 ],
 "Segundos que se entretiene comiendo": [
 "editor/esquema_policia.py"
@@ -65465,6 +66001,9 @@
 "Si al frenar oyes un chirrido metálico, las pastillas están gastadas. Si el pedal se va al fondo o el coche se va hacia un lado, no esperes: los frenos no avisan dos veces.": [
 "data/datos/estadio_universidad.json"
 ],
+"Si alguien estuviera de turno aquí, podrías dejarle tu coche para que te lo arregle él.": [
+"juego/taller_red.py"
+],
 "Si alguien lo ha pedido y está en buen estado, se queda en la nave hasta que embarques la carga.": [
 "juego/menus_imperio.py"
 ],
@@ -65560,6 +66099,9 @@
 ],
 "Si es eso y es algo pequeño, lo arreglas en la cuneta y cobras con prima. Lo grande no se arregla aquí.": [
 "juego/menus_taller.py"
+],
+"Si es eso y no es algo grande, lo arreglas en la carretera y el servidor te paga. Lo grande no se arregla aquí: hay que remolcarlo.": [
+"juego/taller_red.py"
 ],
 "Si es lo que pide, pasas a decirle el precio. Si no, lo devuelves y vuelves a buscar.": [
 "juego/dependiente.py"
@@ -65711,6 +66253,9 @@
 "Si me hubieran fichado a mí, otro gallo cantaría.": [
 "juego/respuestas_datos1.py"
 ],
+"Si nadie lo acepta en {s} segundos, vendrá la grúa de siempre.": [
+"juego/taller_red.py"
+],
 "Si no consigue entrar: AdGuard, antivirus y cortafuegos": [
 "juego/menus_online.py"
 ],
@@ -65751,6 +66296,9 @@
 ],
 "Si no sabes ir, pregunta en la estación. Son muy amables.": [
 "juego/respuestas_datos1.py"
+],
+"Si no se termina, se anula y se devuelve lo pagado.": [
+"editor/esquema_talleres.py"
 ],
 "Si no tienes casa en esta localidad, vais a un hotel por {precio} euros.": [
 "juego/menus_charla.py"
@@ -66708,6 +67256,9 @@
 "Solo en un mar: la zona es un círculo. Sin valor, toda la localidad.": [
 "editor/esquema_limpieza.py"
 ],
+"Solo en un servidor en línea de la versión 1.8.1 o posterior. Con sí, que es lo de serie, mientras estás de turno en un taller o trabajando con la grúa te llegan, con su sonido, los avisos de los jugadores que piden un mecánico desde el móvil con el coche averiado: aceptas uno con la A en el taller o desde el móvil, en Servicios, el GPS te lleva hasta el coche y allí lo arreglas o lo remolcas a un taller, y el servidor te paga. Con no, no te llegan; los coches de otros jugadores que llegan a tu taller y trabajar junto a otro mecánico siguen igual.": [
+"juego/menus_juego.py"
+],
 "Solo entra el chico de los recados. No quiero acusarle sin saber. Sale del banco a las doce, de hacer el ingreso.": [
 "data/datos/misiones_extra3.json"
 ],
@@ -66717,6 +67268,9 @@
 "Solo hay una galleta. {n} propone echar a suertes quién se la lleva.": [
 "data/datos/escenas_privadas.json"
 ],
+"Solo informa.": [
+"juego/taller_red.py"
+],
 "Solo informa. Estas teclas valen dentro de la cabina y no se cambian.": [
 "juego/menus_juego.py"
 ],
@@ -66724,6 +67278,9 @@
 "juego/faenas.py",
 "juego/ferrocarril.py",
 "juego/menus_taller.py"
+],
+"Solo informa. Te irán contando cómo va.": [
+"juego/taller_red.py"
 ],
 "Solo informa: Intro lo vuelve a leer. Las teclas se cambian en Opciones, Teclado: cambiar las teclas.": [
 "juego/menus_juego.py"
@@ -67130,6 +67687,9 @@
 ],
 "Su dueño": [
 "servidor/nucleo.py"
+],
+"Su dueño está dentro: tiene que bajarse para engancharlo.": [
+"servidor/talleres.py"
 ],
 "Su dueño no puede negarse. Baja tu prestigio y sube el interés de la policía, te guardará rencor, y si pierdes el barrio, pierdes el local.": [
 "juego/locales.py"
@@ -68441,6 +69001,9 @@
 "Te abordan los guardacostas: adiós a la carga, y {multa} euros de multa.": [
 "data/datos/vida.json"
 ],
+"Te acercas a echar una mano...": [
+"juego/menus_taller.py"
+],
 "Te acercas a una rampa de salto: el toque metálico se repite y sube de tono a medida que llegas.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -68535,6 +69098,9 @@
 "Te apuntas. Si es una carrera, tienes que llevar encima el dinero de la apuesta. Empieza cuando lo diga quien la ha propuesto.": [
 "juego/menus_enlinea.py",
 "juego/menus_online.py"
+],
+"Te arreglan el coche en la carretera": [
+"editor/esquema_talleres.py"
 ],
 "Te arrodillas en el confesionario de madera. Al otro lado de la rejilla, la voz de {cura}: «Ave María Purísima».": [
 "juego/iglesias.py",
@@ -68744,6 +69310,9 @@
 "juego/dependiente.py",
 "juego/menus_taller.py"
 ],
+"Te dejan el coche en un taller": [
+"editor/esquema_talleres.py"
+],
 "Te dejan la salud al máximo. Pagas por cada punto que te falta; si no te falta ninguno, no pagas nada.": [
 "juego/menus_juego.py"
 ],
@@ -68793,6 +69362,12 @@
 "Te devuelven tu ropa en una bolsa de plástico y el dinero del peculio. La cancela se abre y te deja fuera, con el viento de la sierra en la cara.": [
 "juego/justicia.py",
 "data/datos/justicia.json"
+],
+"Te devuelven {euros}: {motivo}.": [
+"juego/taller_red.py"
+],
+"Te devuelven {n} euros de una reparación o una asistencia que no se llegó a hacer mientras no estabas.": [
+"juego/enlinea.py"
 ],
 "Te dice cuál es el más cercano, a cuántos metros y hacia dónde, y te lo marca en el GPS. Si en esta localidad no hay, te lo dice.": [
 "juego/menus_charla.py"
@@ -69079,6 +69654,9 @@
 "Te han visto. Los dos del bidón vienen a por ti: quítatelos de encima.": [
 "data/datos/misiones_extra3.json"
 ],
+"Te has alejado del taller: ya no estás de turno.": [
+"servidor/talleres.py"
+],
 "Te has alejado y no sigue": [
 "editor/esquema_golpes.py"
 ],
@@ -69263,6 +69841,9 @@
 "Te llega el rumor un día antes, con el barrio.": [
 "juego/reconquista.py"
 ],
+"Te llega un aviso de avería": [
+"editor/esquema_talleres.py"
+],
 "Te llega un mensaje de {n}: «Voy para allá. En {cuanto} estoy contigo.»": [
 "juego/recogida.py",
 "data/datos/vida.json"
@@ -69275,6 +69856,9 @@
 ],
 "Te lleva una hora. Los vecinos se enteran de estas cosas.": [
 "data/datos/vida.json"
+],
+"Te llevas el coche sin arreglar. No pagas nada.": [
+"servidor/talleres.py"
 ],
 "Te llevas la mercancía: ": [
 "juego/atracos.py"
@@ -69621,6 +70205,9 @@
 "Te quedas atascad[o|a] a mitad del conducto y no hay forma de salir.": [
 "data/datos/justicia.json"
 ],
+"Te quedas como estás.": [
+"juego/taller_red.py"
+],
 "Te quedas con lo que llevas y juega la banca. Si se pasa, ganas; si te iguala o te supera, gana ella.": [
 "juego/sistemas.py"
 ],
@@ -69841,6 +70428,13 @@
 ],
 "Te traen del desguace un {coche} hecho polvo por {euros}. Lo dejan en un rincón de tu taller.": [
 "juego/talleres.py",
+"data/datos/talleres.json"
+],
+"Te unes a un compañero": [
+"editor/esquema_talleres.py"
+],
+"Te unes a {companero} con el {coche} de {cliente}: os repartís los pasos. Te tocan {mios} de los {quedan} que quedan.": [
+"juego/taller_red.py",
 "data/datos/talleres.json"
 ],
 "Te van a ver, eso seguro. Piérdelos antes de entregar.": [
@@ -70144,6 +70738,9 @@
 "Tercio de cerveza": [
 "data/datos/vida.json"
 ],
+"Termina antes el coche que tienes entre manos.": [
+"servidor/talleres.py"
+],
 "Termina antes el trabajo que tienes entre manos.": [
 "juego/ferrocarril.py",
 "juego/trabajos_mundo.py"
@@ -70171,7 +70768,8 @@
 "juego/sistemas.py",
 "juego/talleres.py",
 "juego/vuelo.py",
-"juego/vuelo.py"
+"juego/vuelo.py",
+"servidor/talleres.py"
 ],
 "Termina antes lo que tienes entre manos: ": [
 "juego/atracos.py"
@@ -70497,8 +71095,15 @@
 "Tienes más de {tope} vehículos en la calle: tu mecánico se lleva {nombre}, el que más tiempo llevaba aparcado, al garaje de {nombre_lugar}.": [
 "juego/misvehiculos.py"
 ],
+"Tienes que estar al lado del coche.": [
+"servidor/talleres.py",
+"servidor/talleres.py"
+],
 "Tienes que estar en la puerta, a pie.": [
 "servidor/nucleo.py"
+],
+"Tienes que estar en tu coche o a su lado.": [
+"servidor/talleres.py"
 ],
 "Tienes que estar en tu vehículo o al lado de él.": [
 "juego/combustible.py"
@@ -71504,6 +72109,12 @@
 "Trabajar hoy detrás del mostrador": [
 "juego/locales.py"
 ],
+"Trabajar juntos": [
+"editor/esquema_talleres.py"
+],
+"Trabajar juntos en un coche es de los servidores en línea, entre jugadores.": [
+"juego/menus_taller.py"
+],
 "Trabajar repartiendo pizzas": [
 "juego/menus_juego.py"
 ],
@@ -71934,6 +72545,9 @@
 "Tres notas que bajan: un aviso por la megafonía del ferry.": [
 "juego/catalogo_sonidos.py"
 ],
+"Tres notas que suben, claras: un mecánico ha cogido tu coche o ha aceptado tu aviso, o has aceptado uno tú.": [
+"juego/catalogo_sonidos.py"
+],
 "Tres oleadas de pandilleros, cada una más dura. Si ganas, el barrio te paga {precio} euros cada medianoche.": [
 "juego/menus_extra.py"
 ],
@@ -72206,18 +72820,39 @@
 "Tu chófer no encuentra cómo llegar hasta aquí. Te devuelven el dinero.": [
 "juego/misvehiculos.py"
 ],
+"Tu coche aún anda bien: la asistencia es para un coche averiado o muy dañado.": [
+"servidor/talleres.py"
+],
+"Tu coche está bien: no hay nada que arreglar.": [
+"servidor/talleres.py"
+],
+"Tu coche está listo": [
+"editor/esquema_talleres.py"
+],
 "Tu coche patrulla": [
 "juego/agente.py"
+],
+"Tu coche y tú tenéis que estar en la puerta del taller.": [
+"servidor/talleres.py"
 ],
 "Tu coche, jef[e|a]. Sube.": [
 "juego/misvehiculos.py",
 "data/datos/vida.json"
+],
+"Tu coche, listo": [
+"juego/catalogo_sonidos.py"
+],
+"Tu compañero": [
+"juego/menus_taller.py"
 ],
 "Tu compañero de celda": [
 "editor/esquema_justicia.py"
 ],
 "Tu compañero de celda: ": [
 "juego/menus_justicia.py"
+],
+"Tu compañero ha probado el coche de {cliente} y se lo ha entregado.": [
+"juego/menus_taller.py"
 ],
 "Tu concesionario: números y frases": [
 "editor/esquema_locales.py",
@@ -72528,6 +73163,9 @@
 "Tu pareja te cuenta al oído lo que le gustaría probar, o te propone algo para esta noche.": [
 "juego/catalogo_sonidos.py"
 ],
+"Tu parte del trabajo: {a} de {b}.": [
+"juego/taller_red.py"
+],
 "Tu parte del valor de la pieza, por ciento": [
 "editor/esquema_museos.py"
 ],
@@ -72584,6 +73222,9 @@
 ],
 "Tu primera ronda de cobros en San Lucero. Hay que dejar claro quién manda ahora.": [
 "data/datos/misiones_extra2.json"
+],
+"Tu propio coche no te lo puedes cobrar.": [
+"servidor/talleres.py"
 ],
 "Tu propio taller: solo sin conexión": [
 "juego/menus_taller.py"
@@ -72654,6 +73295,9 @@
 "Tu vehículo despega de una rampa: el golpe de la suspensión, el motor que se queda al aire y el viento.": [
 "juego/catalogo_sonidos.py"
 ],
+"Tu vehículo está perfecto: no hay nada que arreglar.": [
+"juego/taller_red.py"
+],
 "Tu vehículo vuelve al suelo después de un salto: el golpe de los amortiguadores y un chirrido de ruedas.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -72662,6 +73306,9 @@
 ],
 "Tu voz en las escenas: {v}, {v2}": [
 "juego/menus_vida.py"
+],
+"Tu {coche} espera a que lo coja un mecánico: {euros}": [
+"juego/taller_red.py"
 ],
 "Tu {cultivo} de la parcela de Villaseca está para cosechar. No lo dejes pasar.": [
 "juego/trabajos_mundo.py",
@@ -73270,6 +73917,9 @@
 "Un aviso": [
 "juego/contratos.py",
 "data/datos/vida.json"
+],
+"Un aviso de avería de otro jugador": [
+"juego/catalogo_sonidos.py"
 ],
 "Un aviso pide testigos de una carrera ilegal nocturna.": [
 "juego/sistemas.py"
@@ -74053,6 +74703,9 @@
 "Un mostrador y gente esperando. Aquí te atienden.": [
 "juego/sistemas.py"
 ],
+"Un motor al ralentí y dos toques de claxon en la puerta: un jugador te deja su coche en el taller.": [
+"juego/catalogo_sonidos.py"
+],
 "Un motor eléctrico convierte la energía eléctrica en...": [
 "data/datos/estadio_universidad.json"
 ],
@@ -74160,6 +74813,9 @@
 "juego/sistemas.py"
 ],
 "Un paso bien hecho": [
+"editor/esquema_talleres.py"
+],
+"Un paso de la reparación de tu coche": [
 "editor/esquema_talleres.py"
 ],
 "Un paso fuera de orden": [
@@ -76198,6 +76854,7 @@
 "editor/esquema_museos.py",
 "editor/esquema_ocio.py",
 "editor/esquema_talleres.py",
+"editor/esquema_talleres.py",
 "editor/esquema_trabajos_mundo.py",
 "editor/esquema_tren.py",
 "editor/esquema_vehiculos.py",
@@ -77246,6 +77903,16 @@
 "juego/destinos.py",
 "data/datos/vida.json"
 ],
+"Vas a por el coche de {cliente}": [
+"juego/taller_red.py"
+],
+"Vas a por el coche...": [
+"juego/taller_red.py"
+],
+"Vas a por el {coche} de {cliente} y lo metes en el taller.": [
+"juego/taller_red.py",
+"data/datos/talleres.json"
+],
 "Vas a por ellos. El GPS te lleva hasta allí.": [
 "juego/limpieza.py",
 "data/datos/limpieza.json"
@@ -77396,6 +78063,9 @@
 ],
 "Ve a Ultramarinos Paco, en la Avenida del Faro.": [
 "data/datos/misiones.json"
+],
+"Ve a buscarlo, o pide que te lo traigan.": [
+"juego/taller_red.py"
 ],
 "Ve a la Biblioteca Municipal.": [
 "data/datos/misiones_honrada.json"
@@ -79550,6 +80220,9 @@
 "Ya están aquí: {len} de {banda}.": [
 "juego/guerra.py"
 ],
+"Ya están reparando tu coche: espera a que acaben.": [
+"servidor/talleres.py"
+],
 "Ya estás bajando.": [
 "juego/vuelo.py"
 ],
@@ -79605,6 +80278,10 @@
 ],
 "Ya has navegado bastante en línea recta. Ahora lleva el timón: gira con las flechas izquierda y derecha hasta cambiar de rumbo.": [
 "juego/misiones.py"
+],
+"Ya has pedido asistencia: espera.": [
+"juego/taller_red.py",
+"servidor/talleres.py"
 ],
 "Ya has probado: {lista}.": [
 "juego/menus_taller.py"
@@ -79734,6 +80411,9 @@
 "Ya no queda nadie por atender.": [
 "juego/dependiente.py"
 ],
+"Ya no queda ningún jugador de turno en el taller. Te lo reparan como siempre, sin esperas.": [
+"servidor/talleres.py"
+],
 "Ya no se puede mejorar más.": [
 "juego/locales.py"
 ],
@@ -79830,6 +80510,12 @@
 "Ya tienes un aparato secuestrado.": [
 "juego/vuelo.py"
 ],
+"Ya tienes un coche en el taller.": [
+"juego/taller_red.py"
+],
+"Ya tienes un coche en un taller.": [
+"servidor/talleres.py"
+],
 "Ya tienes un contrato fijo. Para firmar otro, deja antes el que tienes.": [
 "juego/honrado.py"
 ],
@@ -79922,6 +80608,9 @@
 ],
 "Ya ves. Por no llorar.": [
 "juego/respuestas_datos2.py"
+],
+"Ya viene alguien: espera a que llegue.": [
+"servidor/talleres.py"
 ],
 "Ya vienen": [
 "editor/esquema_golpes.py"
@@ -80671,6 +81360,9 @@
 "algo que le hacía ilusión": [
 "juego/convivencia.py"
 ],
+"algo que tu juego no conoce": [
+"juego/taller_red.py"
+],
 "alguien": [
 "juego/enlinea.py",
 "juego/enlinea.py",
@@ -81299,7 +81991,14 @@
 "juego/menus_taller.py",
 "juego/menus_taller.py",
 "juego/menus_taller.py",
-"juego/menus_taller.py"
+"juego/menus_taller.py",
+"juego/menus_taller.py",
+"juego/taller_red.py",
+"juego/taller_red.py",
+"juego/taller_red.py",
+"juego/taller_red.py",
+"juego/taller_red.py",
+"juego/taller_red.py"
 ],
 "coches nuevos": [
 "data/datos/ferrocarril.json",
@@ -82647,6 +83346,9 @@
 "el mar|la playa|banarse|nadar|sabes nadar|las olas|la arena|tomar el sol|los turistas|el verano|las vacaciones|veranear|te vas de vacaciones": [
 "juego/respuestas_datos1.py"
 ],
+"el mecánico": [
+"juego/taller_red.py"
+],
 "el mejor taller de la zona": [
 "juego/talleres.py"
 ],
@@ -82835,6 +83537,12 @@
 "el reloj de pulsera del piloto": [
 "data/datos/vida.json"
 ],
+"el remolque de tu coche al taller": [
+"servidor/talleres.py"
+],
+"el remolque del coche de %s": [
+"servidor/talleres.py"
+],
 "el reparto": [
 "juego/universidad.py"
 ],
@@ -82936,7 +83644,8 @@
 "juego/sistemas.py"
 ],
 "el taller": [
-"juego/menus_imperio.py"
+"juego/menus_imperio.py",
+"juego/taller_red.py"
 ],
 "el taxi de prácticas": [
 "data/datos/misiones.json"
@@ -83231,7 +83940,13 @@
 "en un servidor en línea no se apuesta: el dinero lo arbitra él": [
 "juego/estadio.py"
 ],
+"en un servidor, los avisos de avería de otros jugadores: aceptar uno acaba el turno y el GPS te lleva hasta el coche": [
+"juego/ayuda.py"
+],
 "en un servidor, sacar a otro jugador de su vehículo y quedártelo: tiene que ir despacio y estar a tu lado": [
+"juego/ayuda.py"
+],
+"en un servidor, unirte a un compañero de turno con la reparación grande del coche de otro jugador": [
 "juego/ayuda.py"
 ],
 "en un triatlón, cambiar de tramo en la transición": [
@@ -84218,6 +84933,12 @@
 "la alarma": [
 "juego/menus_museo.py"
 ],
+"la asistencia en carretera": [
+"servidor/talleres.py"
+],
+"la asistencia en carretera a %s": [
+"servidor/talleres.py"
+],
 "la avioneta hundida": [
 "data/datos/vida.json"
 ],
@@ -84753,6 +85474,12 @@
 "la redactora": [
 "data/datos/misiones_extra2.json"
 ],
+"la reparación de tu coche en el taller": [
+"servidor/talleres.py"
+],
+"la reparación del coche de %s": [
+"servidor/talleres.py"
+],
 "la ronda": [
 "juego/menus_museo.py"
 ],
@@ -85143,6 +85870,12 @@
 "lo que ha salido en el periódico": [
 "juego/honrado.py",
 "juego/honrado.py"
+],
+"lo que pagaste por una asistencia que no se ha hecho": [
+"servidor/talleres.py"
+],
+"lo que pagaste por una reparación que no se ha hecho": [
+"servidor/talleres.py"
 ],
 "lo que pasó": [
 "juego/justicia.py"
@@ -85950,7 +86683,8 @@
 "juego/enlinea.py",
 "juego/enlinea.py",
 "juego/enlinea.py",
-"juego/enlinea.py"
+"juego/enlinea.py",
+"juego/menus_taller.py"
 ],
 "otro puerto": [
 "juego/menus_lugares.py"
@@ -87452,6 +88186,7 @@
 "juego/enlinea.py",
 "juego/enlinea.py",
 "juego/menus_taller.py",
+"juego/menus_taller.py",
 "juego/universidad.py"
 ],
 "tu cumpleanos|mi cumpleanos|es mi cumpleanos|felicidades|feliz|que celebras": [
@@ -87818,6 +88553,9 @@
 "un paso a nivel sin bocina": [
 "juego/ferrocarril.py"
 ],
+"un paso más": [
+"juego/taller_red.py"
+],
 "un perfume": [
 "juego/convivencia.py",
 "data/datos/vida.json"
@@ -87895,6 +88633,9 @@
 ],
 "un striptease, con su música y sin prisa": [
 "data/datos/noches.json"
+],
+"un taller": [
+"juego/taller_red.py"
 ],
 "un taxi": [
 "juego/menus_vida.py"
@@ -88664,6 +89405,9 @@
 "{a} a {b} coches por turno": [
 "editor/esquema_talleres.py"
 ],
+"{a} euros y {b} por punto de daño": [
+"editor/esquema_talleres.py"
+],
 "{a}, {b} y {c}": [
 "editor/esquema_ocio.py",
 "editor/esquema_ocio.py",
@@ -89037,6 +89781,9 @@
 ],
 "{cliente}, que dice: «{sintoma}»": [
 "juego/menus_taller.py"
+],
+"{cliente}, su {coche}, a {metros}: {euros}": [
+"juego/taller_red.py"
 ],
 "{coche} queda como nuevo, reparado por ti.": [
 "juego/menus_taller.py"
@@ -90128,6 +90875,57 @@
 "{max} segundos": [
 "juego/reconexion.py"
 ],
+"{mecanico} baja tu {coche} del elevador y te tira las llaves: listo, como nuevo.": [
+"data/datos/talleres.json"
+],
+"{mecanico} coge tu {coche} y lo mete en el taller.": [
+"juego/taller_red.py",
+"data/datos/talleres.json"
+],
+"{mecanico} engancha tu coche a la grúa y se lo lleva a un taller.": [
+"juego/taller_red.py",
+"data/datos/talleres.json"
+],
+"{mecanico} está buscando la avería de tu {coche}": [
+"juego/taller_red.py"
+],
+"{mecanico} está con tu {coche}: van {hechos} pasos de {pasos}": [
+"juego/taller_red.py"
+],
+"{mecanico} ha aceptado tu aviso y va de camino. Quédate junto a tu coche.": [
+"juego/taller_red.py",
+"data/datos/talleres.json"
+],
+"{mecanico} ha dejado tu coche arreglado en la puerta de {taller}.": [
+"juego/taller_red.py",
+"data/datos/talleres.json"
+],
+"{mecanico} ha encontrado la avería: {averia}.": [
+"juego/taller_red.py",
+"data/datos/talleres.json"
+],
+"{mecanico} se sube a tu {coche} y lo entra marcha atrás hasta el elevador.": [
+"data/datos/talleres.json"
+],
+"{mecanico} se une a la reparación de tu coche.": [
+"juego/taller_red.py",
+"data/datos/talleres.json"
+],
+"{mecanico} te da las llaves: tu {coche} está como nuevo.": [
+"juego/taller_red.py",
+"data/datos/talleres.json"
+],
+"{mecanico} te ha arreglado el coche allí mismo. Ya puedes seguir.": [
+"juego/taller_red.py",
+"data/datos/talleres.json"
+],
+"{mecanico} viene a por tu coche": [
+"juego/taller_red.py"
+],
+"{mecanico}: {paso}. Van {hechos} de {pasos}.": [
+"juego/taller_red.py",
+"data/datos/talleres.json"
+],
 "{megas} megas descargados.": [
 "juego/menus_actualizar.py"
 ],
@@ -90240,6 +91038,9 @@
 ],
 "{nombre} añadido a tu lista de servidores. Para entrar, en el menú principal, Jugar en un servidor.": [
 "juego/comunidad.py"
+],
+"{nombre} aún anda bien: la asistencia es para un vehículo averiado o muy dañado.": [
+"juego/taller_red.py"
 ],
 "{nombre} cae al suelo.": [
 "juego/combate.py"
@@ -90492,6 +91293,9 @@
 ],
 "{nombre} queda a {metros}, {direccion}. En tierra no se rueda: despega con flecha arriba y vuela hacia allí.": [
 "juego/partida.py"
+],
+"{nombre} queda al 100 por ciento.": [
+"juego/taller_red.py"
 ],
 "{nombre} queda en el hangar de {nombre2}. Aquí no se pierde.": [
 "juego/vuelo.py"
@@ -93095,6 +93899,9 @@
 "juego/contratos.py",
 "data/datos/vida.json"
 ],
+"{quien} deja el coche: los pasos que quedan son tuyos.": [
+"juego/taller_red.py"
+],
 "{quien} entrega en {v}. Quedan {len}.": [
 "juego/online.py"
 ],
@@ -93117,6 +93924,9 @@
 ],
 "{quien} guarda {objeto} en {nombre}, con {n} hombres. Acaba con ellos.": [
 "juego/contratos.py"
+],
+"{quien} ha encontrado la avería: {averia}. A desmontar.": [
+"juego/menus_taller.py"
 ],
 "{quien} huye calle abajo.": [
 "juego/calle.py",
@@ -93188,6 +93998,9 @@
 ],
 "{quien}, hacia {t}: {d}": [
 "juego/ocio_juegos.py"
+],
+"{quien}: {paso}. Hecho.": [
+"juego/menus_taller.py"
 ],
 "{quita} euros": [
 "juego/capo.py",
@@ -95456,6 +96269,9 @@
 "juego/misvehiculos.py",
 "data/datos/vida.json"
 ],
+"¿A quién ayudas?": [
+"juego/menus_taller.py"
+],
 "¿A qué casa le pides a {nombre} que se venga?": [
 "juego/convivencia.py"
 ],
@@ -95631,6 +96447,9 @@
 ],
 "¿Le pides a {n} que se vaya de casa? Le va a doler, y tardará en querer volver": [
 "juego/convivencia.py"
+],
+"¿Llamas a la grúa de siempre?": [
+"juego/taller_red.py"
 ],
 "¿Los tomates de Anselmo? Ya era hora. Toma, lo tuyo. Y oye, tienes pinta de saber arreglar problemas. Pásate a verme otro día, que en este mercado sobran.": [
 "data/datos/misiones_extra.json"

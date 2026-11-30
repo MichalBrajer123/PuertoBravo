@@ -18,6 +18,7 @@ import random
 import pygame
 
 from . import talleres as T
+from . import taller_red as TR
 from .talleres import AJ, euros, paso_txt
 from .menus import Menu, Opcion
 
@@ -131,6 +132,10 @@ class Turno:
             self.coche["fase"] = "desmontar"
             self.coche["precio"] = 0
             return tr("{trabajo}. {sintoma}").format(trabajo=a["trabajo"], sintoma=a["sintomas"][0]) + " " + self._que_toca()
+        if self.propio is None and hasattr(self.p, "tlr_siguiente"):     # en un servidor: el coche de otro jugador entra el primero
+            texto = self.p.tlr_siguiente(self)
+            if texto:
+                return texto
         if self.atendidos >= self.n:
             return AJ.frase("frases_sin_coches", self.rng)
         a, remolcado = self._elegir_averia()
@@ -165,7 +170,9 @@ class Turno:
             return tr("No hay ningún coche en el taller.") + (" " + self.tarea_txt() if self.tarea else "")
         a = c["averia"]
         t = tr("Un {coche}. ").format(coche=c["modelo"])
-        if c["cliente"]:
+        if c.get("red"):
+            t += tr("Es de {cliente}, otro jugador: {dano} por ciento de daño. ").format(cliente=c["red"]["cliente"], dano=c["red"]["dano"])
+        elif c["cliente"]:
             t += tr("{cliente}, que dice: «{sintoma}»").format(cliente=_may(c["cliente"]["nombre"]), sintoma=a["sintomas"][0].rstrip("»«")) + ". "
         else:
             t += a["trabajo"] + ". "
@@ -244,7 +251,7 @@ class Turno:
 
     def _paciencia(self):
         c = self.coche
-        if not c or not c["cliente"] or c["fase"] != "diagnostico":
+        if not c or not c["cliente"] or c["fase"] != "diagnostico" or c.get("red"):
             return ""
         if c["espera"] > c["paciencia"]:
             return self._se_va(AJ.frase("frases_diagnostico_se_va", self.rng))
@@ -280,9 +287,16 @@ class Turno:
             c["nota"] -= AJ("nota_mal_diagnostico")
             self.gastar(AJ("min_mal_diagnostico"))
             self.p.app.son("error")
-            if c["mal"] >= AJ.entero("diagnosticos_max"):
+            if c["mal"] >= AJ.entero("diagnosticos_max") and not c.get("red"):
                 return self._se_va(AJ.frase("frases_diagnostico_se_va", self.rng))
             return (AJ.frase("frases_diagnostico_mal", self.rng, cliente=_may(self.cliente_nombre())) + " " + self._paciencia()).strip()
+        if c.get("red"):                                         # el coche de otro jugador: el precio ya lo ha puesto el servidor
+            c["fase"] = "desmontar"
+            c["precio"] = c["red"]["precio"]
+            self.p.tlr_enviar("diagnostico", trabajo=c["red"]["trabajo"], averia=a["id"])
+            self.p.app.son("menu_ok")
+            return (AJ.frase("frases_diagnostico_bien", self.rng, cliente=_may(self.cliente_nombre())) + " " +
+                    tr("El precio lo ha puesto el servidor: {euros}. Manos a la obra: busca la herramienta en la estantería, tecla H, y luego Intro para cada paso.").format(euros=euros(c["precio"])))
         if a["requiere"] and not self.tiene(a["requiere"]):
             m = T.maquina(a["requiere"])
             texto = tr("Es {averia}, pero aquí no se puede hacer: hace falta {maquina}. Le mandas a otro taller.").format(
@@ -493,10 +507,18 @@ class Turno:
         if not c or c["fase"] not in ("desmontar", "montar"):
             return ""
         a = c["averia"]
-        if a["requiere"] == "elevador" and not self.elevado:
+        red = c.get("red")
+        if red is not None:                                     # trabajando con otro: cada uno hace sus pasos, en orden
+            g = self._global(c)
+            if g not in red["mios"]:
+                self.p.app.son("menu_borde")
+                return _frase(TR.AJ.lista("frases_le_toca"), self.rng, companero=red["dueno"].get(g) or tr("tu compañero"))
+            if red.get("pend") is not None:
+                return tr("Estás en ello.")
+        if a["requiere"] == "elevador" and not self.elevado and (self.tiene("elevador") or red is None):
             self.p.app.son("error")
             return AJ.frase("frases_elevar_antes", self.rng)
-        if a["requiere"] == "cabina" and not self.tiene("cabina"):
+        if a["requiere"] == "cabina" and not self.tiene("cabina") and red is None:
             self.p.app.son("error")
             return tr("Sin cabina de pintura esto no se puede hacer.")
         if self.mano != a["herramienta"]:
@@ -507,7 +529,6 @@ class Turno:
             c["nota"] -= AJ("nota_mala_herramienta")
             self.errores += 1
             return AJ.frase("frases_herramienta_mal", self.rng, herramienta=T.herramienta(self.mano)["nombre"].lower())
-        lista = self._lista()
         k = c["desmontados"] if c["fase"] == "desmontar" else c["montados"]
         if c["fase"] == "montar" and k == 0 and self.pieza_mano != a["pieza"]:
             self.p.app.son("error")
@@ -522,25 +543,54 @@ class Turno:
             self.gastar(AJ("min_mal_paso"))
             self.p.app.son("error")
             return AJ.frase("frases_paso_mal", self.rng)
+        if red is not None:                                     # el servidor lo apunta; el paso se da cuando lo confirma
+            red["pend"] = self._global(c)
+            self.p.tlr_enviar("paso", trabajo=red["trabajo"], n=red["pend"])
+            self.son(T.herramienta(a["herramienta"])["sonido"], vol=0.4)
+            return ""
+        return self._avanzar()
+
+    def _global(self, c):
+        """El número del paso que toca, contando desde el primero de desmontar: así lo cuenta el servidor."""
+        if c["fase"] == "desmontar":
+            return c["desmontados"]
+        if c["fase"] == "montar":
+            return len(c["averia"]["desmontar"]) + c["montados"]
+        return len(c["averia"]["desmontar"]) + len(c["averia"]["montar"])
+
+    def _avanzar(self, quien=None):
+        """Se da el paso que toca: lo haces tú, o (con `quien`) un compañero con el que trabajas el coche de otro jugador."""
+        c = self.coche
+        a = c["averia"]
+        lista = self._lista()
+        k = c["desmontados"] if c["fase"] == "desmontar" else c["montados"]
         paso = lista[k]
-        self.son(paso.get("sonido") or T.herramienta(a["herramienta"])["sonido"], vol=0.8)
-        self.gastar(a["minutos"] * (1.0 - self.p.tal_mecanica() / 300.0) / max(1, len(a["desmontar"]) + len(a["montar"])))
-        t = AJ.frase("frases_paso_bien", self.rng, paso=paso_txt(paso))
+        self.son(paso.get("sonido") or T.herramienta(a["herramienta"])["sonido"], vol=0.8 if quien is None else 0.5)
+        if quien is None:
+            self.gastar(a["minutos"] * (1.0 - self.p.tal_mecanica() / 300.0) / max(1, len(a["desmontar"]) + len(a["montar"])))
+            t = AJ.frase("frases_paso_bien", self.rng, paso=paso_txt(paso))
+        else:
+            t = tr("{quien}: {paso}. Hecho.").format(quien=quien, paso=paso_txt(paso))
+        red = c.get("red")
         if c["fase"] == "desmontar":
             c["desmontados"] += 1
             if c["desmontados"] >= len(a["desmontar"]):
                 c["fase"] = "montar"
-                t += " " + AJ.frase("frases_desmontado", self.rng) + " " + tr("Coge la pieza nueva en la estantería de piezas, tecla P.")
+                t += " " + AJ.frase("frases_desmontado", self.rng)
+                if red is None or self._global(c) in red["mios"]:
+                    t += " " + tr("Coge la pieza nueva en la estantería de piezas, tecla P.")
         else:
             c["montados"] += 1
-            if c["montados"] == 1 and self.existencias(a["pieza"]) is not None:
+            if c["montados"] == 1 and quien is None and self.existencias(a["pieza"]) is not None:
                 self.propio["piezas"][a["pieza"]] = max(0, int(self.propio["piezas"].get(a["pieza"], 0)) - 1)
-            if c["montados"] == 1:
+            if c["montados"] == 1 and quien is None:
                 self.coste_piezas += (T.pieza(a["pieza"]) or {}).get("coste", 0)
                 self.pieza_mano = None
             if c["montados"] >= len(a["montar"]):
                 c["fase"] = "probar"
                 t += " " + AJ.frase("frases_montado", self.rng)
+        if red is not None and quien is not None and c["fase"] in ("desmontar", "montar") and self._global(c) in red["mios"]:
+            t += " " + tr("Ahora te toca a ti.")
         return t
 
     # ------------------------------------------------------------------ probar y entregar
@@ -554,6 +604,9 @@ class Turno:
         self.son("ralenti_sano" if self.vehiculo == "coche" else "motor_tractor", vol=0.7)
         self.gastar(5)
         partes = [AJ.frase("frases_prueba_final", self.rng)]
+        if c.get("red"):
+            self.p.tlr_enviar("listo", trabajo=c["red"]["trabajo"])
+            return " ".join(partes + [self.red_acabado(probado=True)])
         if self.suelto:
             self.hechos += 1
             self.notas.append(max(0.0, min(100.0, c["nota"])))
@@ -608,7 +661,9 @@ class Turno:
             self.p.tal_cambiar_fama(self.l, -AJ("fama_enfado"))
         return (frase + " " + self._fin_coche(contar=False)).strip()
 
-    def _fin_coche(self, contar=True):
+    def _fin_coche(self, contar=True, avisar=True):
+        if self.coche and self.coche.get("red") and avisar:
+            self.p.tlr_enviar("dejar", trabajo=self.coche["red"]["trabajo"])
         if self.coche:
             self.notas.append(max(0.0, min(100.0, self.coche["nota"] if contar else 30.0)))
         self.atendidos += 1
@@ -619,6 +674,105 @@ class Turno:
         return self._quizas_tarea()
 
     # ------------------------------------------------------------------ las tareas de entre coches
+    # ------------------------------------------------------------------ el coche de otro jugador, en un servidor (taller_red.py)
+    def _averia_red(self, aid, pasos):
+        """La avería que ha puesto el servidor; si este juego no la tiene, una con los mismos pasos."""
+        a = T.averia(aid)
+        if a is not None and len(a["desmontar"]) + len(a["montar"]) == pasos:
+            return a
+        igual = [x for x in T.AVERIAS if len(x["desmontar"]) + len(x["montar"]) == pasos and x["clase"] in ("pequena", "chapa", "grande")]
+        return igual[0] if igual else (a or T.AVERIAS[0])
+
+    def red_partes(self, m, yo):
+        """El servidor dice qué pasos te tocan: entra el coche de otro jugador (lo has cogido o te has unido), o cambia el
+        reparto porque alguien se une o lo deja. Devuelve la frase."""
+        tid = m.get("trabajo")
+        partes = m.get("partes") if isinstance(m.get("partes"), dict) else {}
+        nombres = m.get("nombres") if isinstance(m.get("nombres"), dict) else {}
+        mios = {int(x) for x in partes.get(str(yo), []) if isinstance(x, int)}
+        dueno = {int(k): str(nombres.get(i, "")) for i, ks in partes.items() for k in ks if isinstance(k, int)}
+        c = self.coche
+        otros = [str(n) for i, n in nombres.items() if i != str(yo)]
+        if c is not None and (c.get("red") or {}).get("trabajo") == tid:
+            c["red"].update(mios=mios, dueno=dueno)
+            if otros:
+                return tr("Con este coche estáis {quienes} y tú: te tocan {n} de los pasos que quedan.").format(quienes=", ".join(otros), n=len(mios))
+            return ""
+        if c is not None or self.tarea:
+            self.p.tlr_enviar("dejar", trabajo=tid)
+            return tr("Ahora tienes las manos ocupadas: acaba antes lo que tienes.")
+        a = self._averia_red(m.get("averia"), int(m.get("pasos", 0) or 0))
+        nombre = str(m.get("cliente") or tr("otro jugador"))
+        cl = {"id": "jugador", "nombre": nombre, "clase": "normal", "peso": 0.0, "paciencia": 0.0, "entra": [], "extra": [], "contento": [], "enfado": []}
+        modelo = str(m.get("modelo") or tr("coche")).lower()
+        self.coche = c = self._coche(a, cl, modelo, False)
+        c["red"] = {"trabajo": tid, "mios": mios, "dueno": dueno, "precio": int(m.get("precio", 0) or 0), "pend": None, "cliente": nombre,
+                    "dano": int(m.get("dano", 0) or 0)}
+        c["precio"] = c["red"]["precio"]
+        self.n += 1                                              # el coche de un jugador no quita sitio a los del turno
+        hechos = int(m.get("hechos", 0) or 0)
+        nd, nm = len(a["desmontar"]), len(a["montar"])
+        self.son("arranque", vol=0.5)
+        if m.get("diag"):
+            if hechos < nd:
+                c.update(fase="desmontar", desmontados=hechos)
+            elif hechos < nd + nm:
+                c.update(fase="montar", desmontados=nd, montados=hechos - nd)
+            else:
+                c.update(fase="probar", desmontados=nd, montados=nm)
+        if otros:
+            return _frase(TR.AJ.lista("frases_juntos"), self.rng, companero=", ".join(otros), coche=modelo, cliente=nombre, mios=len(mios),
+                          quedan=max(0, int(m.get("pasos", 0) or 0) - hechos)) + " " + self._que_toca()
+        return (tr("El {coche} de {cliente}, otro jugador, ya está dentro: {dano} por ciento de daño.").format(coche=modelo, cliente=nombre, dano=c["red"]["dano"])
+                + " " + tr("Encuentra tú la avería: 1, 2, 3 y 4 para las pruebas, y D para decir qué tiene."))
+
+    def red_diagnosticado(self, tid, quien):
+        c = self.coche
+        if c is None or (c.get("red") or {}).get("trabajo") != tid or c["fase"] != "diagnostico":
+            return ""
+        c["fase"] = "desmontar"
+        return tr("{quien} ha encontrado la avería: {averia}. A desmontar.").format(quien=quien, averia=c["averia"]["nombre"].lower())
+
+    def red_paso(self, m):
+        """El servidor apunta un paso del coche que trabajáis: el tuyo, confirmado, o el de un compañero."""
+        c = self.coche
+        if c is None or (c.get("red") or {}).get("trabajo") != m.get("trabajo") or c["fase"] not in ("desmontar", "montar"):
+            return ""
+        if m.get("n") != self._global(c):
+            return ""
+        c["red"]["pend"] = None
+        mio = self.p.red is not None and m.get("por_id") == self.p.red.id
+        return self._avanzar(None if mio else str(m.get("por") or tr("Tu compañero")))
+
+    def red_cancelado(self, tid, texto):
+        c = self.coche
+        if c is None or (c.get("red") or {}).get("trabajo") != tid:
+            return ""
+        return (texto + " " + self._fin_coche(contar=False, avisar=False)).strip()
+
+    def red_acabado(self, probado=False):
+        """El coche de otro jugador, entregado: cuenta como un coche bien hecho del turno. El dinero lo paga el servidor."""
+        c = self.coche
+        if c is None or not c.get("red"):
+            return ""
+        nota = max(0.0, min(100.0, c["nota"]))
+        self.son("cliente_contento", vol=0.5)
+        self.contentos += 1
+        if nota >= AJ("nota_buena"):
+            self.hechos += 1
+        self.notas.append(nota)
+        self.atendidos += 1
+        self.p.tal_practicar(AJ("practica_buena") if nota >= AJ("nota_buena") else AJ("practica_mala"))
+        self.p.tal()["arreglados"] = int(self.p.tal().get("arreglados", 0)) + 1
+        self.p.j.stats["coches_jugadores"] = self.p.j.stats.get("coches_jugadores", 0) + 1
+        nombre = c["red"]["cliente"]
+        self.coche = None
+        self.mano = None
+        self.pieza_mano = None
+        self.elevado = False
+        texto = (tr("Le das las llaves a {cliente}.") if probado else tr("Tu compañero ha probado el coche de {cliente} y se lo ha entregado.")).format(cliente=nombre)
+        return " ".join(x for x in (texto, self._quizas_tarea()) if x)
+
     def _quizas_tarea(self):
         if self.suelto or self.tarea or not T.TAREAS or not self.quedan() or self.rng.random() * 100 >= AJ("prob_tarea"):
             return ""
@@ -869,6 +1023,10 @@ class PantallaTaller:
             return self.estante_herramientas()
         if k == pygame.K_p:
             return self.estante_piezas()
+        if k == pygame.K_a and t.propio is None and not t.suelto:
+            return self.avisos()
+        if k == pygame.K_j and t.propio is None and not t.suelto:
+            return self.juntos()
         if k in INTRO:
             return self.intro()
 
@@ -878,7 +1036,7 @@ class PantallaTaller:
         if c is None:
             if t.tarea:
                 return self.menu_tarea()
-            if t.suelto or not t.quedan():
+            if t.suelto or (not t.quedan() and not (t.propio is None and self.p.tlr_hay_coches(t))):
                 return self.terminar()
             return self.decir(t.nuevo_coche())
         f = c["fase"]
@@ -953,6 +1111,32 @@ class PantallaTaller:
             cosas.append((pz["id"], pz["nombre"] + (tr(", quedan {n}").format(n=n) if n is not None else ""), "cesta"))
         self.app.abrir(Estante(self.app, tr("La estantería de las piezas"), cosas, lambda pid: self.decir(t.coger_pieza(pid)),
                                intro=tr("Flechas arriba y abajo para buscar la pieza. Intro la coge")))
+
+    def avisos(self):
+        """Los avisos de avería de otros jugadores (en un servidor): aceptar uno acaba el turno y te lleva hasta el coche."""
+        if not self.p.tlr_activo():
+            self.app.son("menu_borde")
+            return self.decir(tr("Los avisos de avería son de los servidores en línea, entre jugadores."))
+        return self.p.menu_avisos()
+
+    def juntos(self):
+        """Unirte a un compañero de turno con una reparación grande del coche de otro jugador (en un servidor)."""
+        t = self.turno
+        if not self.p.tlr_activo():
+            self.app.son("menu_borde")
+            return self.decir(tr("Trabajar juntos en un coche es de los servidores en línea, entre jugadores."))
+        if t.coche is not None or t.tarea:
+            self.app.son("error")
+            return self.decir(tr("Acaba antes lo que tienes entre manos."))
+        ops = self.p.tlr_juntos_ops(t)
+        if not ops:
+            self.app.son("menu_borde")
+            return self.decir(tr("Ningún compañero de turno aquí está con una reparación grande."))
+
+        def unirse(k):
+            self.p.tlr_unirse(k)
+            return tr("Te acercas a echar una mano...")
+        return self._elegir(tr("¿A quién ayudas?"), [(k, txt, tr("El servidor os reparte los pasos que quedan y la paga, según lo que haga cada uno.")) for k, txt in ops], unirse)
 
     def menu(self):
         app = self.app
@@ -1050,6 +1234,9 @@ def trabajo_suelto(p, l, a, al_acabar, coche=None):
 def terminar(p, t):
     """Fin del turno: lo que se cobra, lo que cuenta para tu contrato y cómo ha ido."""
     j = p.j
+    if t.coche is not None and t.coche.get("red"):                # el coche de otro jugador, a medias: vuelve a esperar
+        p.tlr_enviar("dejar", trabajo=t.coche["red"]["trabajo"])
+        t.coche = None
     nota = t.nota()
     horas = max(1.0, min(AJ("turno_horas") + 2, t.minutos / 60.0 if t.minutos else AJ("turno_horas") / 2))
     p.pasar_horas(horas)

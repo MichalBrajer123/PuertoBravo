@@ -1226,7 +1226,7 @@ a { color: #9fd0ff; }
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
 <h3>Cuộc sống lương thiện</h3>
-<p>Hợp đồng dài hạn kèm bảng lương và cách ứng xử của các cửa hàng theo uy tín của từng người chơi.</p>
+<p>Hợp đồng cố định kèm lương, cách cửa hàng đối xử theo uy tín của từng người chơi và thợ máy giữa người chơi.</p>
 <h4>Tiền lương hợp đồng dài hạn: <code>nominas</code></h4>
 <p>Chọn si: người ký hợp đồng dài hạn tại trung tâm việc làm sẽ nhận lương khi hết kỳ. Máy chủ trực tiếp chi trả: máy chủ đếm số ca làm và định ra mức tiền theo dữ liệu game, không tính vào hạn mức kiếm tiền mỗi giờ. Chọn no: không có hợp đồng dài hạn trên máy chủ này. Yêu cầu dữ liệu thế giới của máy chủ từ bản 1.7.1 trở lên.</p>
 <ul>
@@ -1253,6 +1253,34 @@ a { color: #9fd0ff; }
 <ul>
 <li>Các giá trị: si (có) hoặc no (không).</li>
 <li>Mặc định: <code>si</code>.</li>
+<li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
+</ul>
+<h4>Thợ máy giữa người chơi: <code>mecanicos_jugadores</code></h4>
+<p>Nếu chọn có, người làm thợ máy ở một xưởng có thể sửa xe của người chơi khác đến xưởng đó, nhận các tin báo hỏng xe mà người khác gửi từ điện thoại (sửa ngay trên đường hoặc kéo về một xưởng) và vào làm cùng một thợ máy khác trong lần sửa chữa lớn. Máy chủ đặt giá, thu tiền của khách, trả tiền cho các thợ máy theo phần việc mỗi người đã làm và giao xe đã sửa xong; máy chủ kiểm tra để mọi người ở cùng một xưởng và công việc đã thật sự hoàn thành. Nếu không có ai làm thợ máy, các xưởng sửa xe như thường lệ. Cần phiên bản game 1.8.1 trở lên. Nếu chọn không, mọi thứ vẫn như trước.</p>
+<ul>
+<li>Các giá trị: si (có) hoặc no (không).</li>
+<li>Mặc định: <code>si</code>.</li>
+<li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
+</ul>
+<h4>Giá sửa chữa giữa người chơi, tính theo phần trăm: <code>taller_precio_pct</code></h4>
+<p>Giá sửa chữa và cứu hộ trên đường giữa người chơi lấy từ dữ liệu của game, theo mức hư hại của xe. Với 100 thì thu đúng giá đó; với 50, một nửa; với 200, gấp đôi.</p>
+<ul>
+<li>Một số nguyên từ 10 đến 1000.</li>
+<li>Mặc định: <code>100</code>.</li>
+<li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
+</ul>
+<h4>Giá tối đa của một lần sửa chữa giữa người chơi: <code>taller_precio_max</code></h4>
+<p>Số tiền tối đa thu cho một lần sửa chữa hoặc cứu hộ trên đường giữa người chơi, tính bằng euro, bất kể biểu giá nói gì.</p>
+<ul>
+<li>Một số nguyên từ 1 đến 1000000.</li>
+<li>Mặc định: <code>3000</code>.</li>
+<li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
+</ul>
+<h4>Số giây một tin báo hỏng xe chờ: <code>aviso_espera</code></h4>
+<p>Thời gian một tin báo hỏng xe chờ thợ máy nhận trước khi báo cho người gọi rằng không ai đến và xe cứu hộ thông thường sẽ đến. Đặt là 0 thì theo dữ liệu của game.</p>
+<ul>
+<li>Một số nguyên từ 0 đến 3600.</li>
+<li>Mặc định: <code>0</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
 <h3>Thành phố</h3>

@@ -65,6 +65,7 @@ from .trabajos_mundo import TrabajosMundo
 from .museos import Museos
 from .justicia import Justicia
 from .talleres import Talleres
+from .taller_red import TallerRed
 
 UMBRAL_ESTRELLAS = [1, 4, 8, 13, 20]
 
@@ -109,7 +110,7 @@ def migrar(d):
 
 class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3, Adultos, Vida, Online, EnLinea, Charla, Intimidad, Necesidades, Azar, Combustible, Realismo, MisVehiculos, Calle, Guerra,
               Domicilio, Atracos, Golpes, Vuelo, Pactos, Contratos, Reacciones, Convivencia, Agente, Compra, Reconquista, Escolta, Destinos, Honrado,
-              Alquiler, Mochila, Bolsa, Capo, Imperio, Persecucion, Recompensas, Tuneo, Acrobacias, Escuelas, Pecios, Limpieza, Defensa, Iglesias, Estadio, Universidad, Biblioteca, TrabajosMundo, Museos, Justicia, Talleres):
+              Alquiler, Mochila, Bolsa, Capo, Imperio, Persecucion, Recompensas, Tuneo, Acrobacias, Escuelas, Pecios, Limpieza, Defensa, Iglesias, Estadio, Universidad, Biblioteca, TrabajosMundo, Museos, Justicia, Talleres, TallerRed):
     pausa_mundo = False
 
     def __init__(self, app, guardado=None, personaje=None):

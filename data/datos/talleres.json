@@ -281,5 +281,32 @@
     {"id": "pedido", "tipo": "pedido"},
     {"id": "herramientas", "tipo": "herramientas"},
     {"id": "companero", "tipo": "companero"}
+  ],
+  "talleres_en_linea": [
+    {"id": "general",
+     "metros_taller": 30, "tarifa_base": 40, "tarifa_punto": 6, "tarifa_grande": 60, "dano_minimo": 5, "dano_chapa": 25, "dano_grande": 55,
+     "segundos_paso": 2, "espera_cliente": 600, "auxilio_base": 90, "auxilio_punto": 3, "remolque_extra": 60, "espera_aviso": 90, "dano_aviso": 30,
+     "metros_auxilio": 20, "auxilio_max": 900, "parte_diagnostico": 2, "juntos_max": 3, "grua_recargo": 80, "metros_llegar": 12,
+     "frases_cliente_espera": ["Dejas tu {coche} en la puerta de {taller}. {mecanicos} lo cogerá en cuanto pueda. La reparación cuesta {euros}, y no pagas nada hasta que lo coja."],
+     "frases_cliente_cogido": ["{mecanico} coge tu {coche} y lo mete en el taller.", "{mecanico} se sube a tu {coche} y lo entra marcha atrás hasta el elevador."],
+     "frases_cliente_diagnostico": ["{mecanico} ha encontrado la avería: {averia}.", "Desde la puerta oyes a {mecanico}: «Ya está, es {averia}»."],
+     "frases_cliente_paso": ["{mecanico}: {paso}. Van {hechos} de {pasos}."],
+     "frases_cliente_listo": ["{mecanico} te da las llaves: tu {coche} está como nuevo.", "{mecanico} baja tu {coche} del elevador y te tira las llaves: listo, como nuevo."],
+     "frases_cliente_ayuda": ["{mecanico} se une a la reparación de tu coche."],
+     "frases_mecanico_llega": ["Llega {cliente}, otro jugador, con su {coche}: {dano} por ciento de daño. La reparación la paga a {euros}."],
+     "frases_mecanico_coge": ["Vas a por el {coche} de {cliente} y lo metes en el taller."],
+     "frases_mecanico_cobra": ["El servidor te paga {euros} por {motivo}."],
+     "frases_juntos": ["Te unes a {companero} con el {coche} de {cliente}: os repartís los pasos. Te tocan {mios} de los {quedan} que quedan."],
+     "frases_le_toca": ["Ese paso le toca a {companero}. Espera: te avisarán cuando lo haga."],
+     "frases_aviso": ["Aviso de avería: {cliente} tiene su {coche} parado, a {metros}, {direccion}. Paga {euros}."],
+     "frases_aviso_enviado": ["Pides un mecánico por el móvil. El aviso les llega a {n} jugadores de mecánico. Costará {euros} si te lo arreglan allí, o {remolque} si te lo remolcan a un taller."],
+     "frases_aviso_aceptado": ["{mecanico} ha aceptado tu aviso y va de camino. Quédate junto a tu coche."],
+     "frases_aviso_nadie": ["Nadie ha aceptado tu aviso."],
+     "frases_auxilio_vas": ["Aceptas el aviso de {cliente}. El GPS te lleva hasta su {coche}."],
+     "frases_auxilio_llegas": ["Llegas junto al {coche} de {cliente}."],
+     "frases_auxilio_arreglado": ["{mecanico} te ha arreglado el coche allí mismo. Ya puedes seguir."],
+     "frases_auxilio_remolcado": ["{mecanico} ha dejado tu coche arreglado en la puerta de {taller}."],
+     "frases_remolcando": ["{mecanico} engancha tu coche a la grúa y se lo lleva a un taller."],
+     "frases_grua_siempre": ["Llega la grúa de siempre, te pone el coche a punto allí mismo y se va."]}
   ]
 }

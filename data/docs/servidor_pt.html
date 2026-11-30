@@ -1225,7 +1225,7 @@ a { color: #9fd0ff; }
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h3>Vida honesta</h3>
-<p>Contratos permanentes com seus contracheques e como as lojas tratam cada jogador de acordo com sua posição.</p>
+<p>Os contratos fixos com seu salário, o tratamento das lojas conforme o prestígio de cada jogador e os mecânicos entre jogadores.</p>
 <h4>Contracheques para contratos permanentes: <code>nominas</code></h4>
 <p>Com o si, quem assina contrato permanente no centro de emprego recebe o contracheque ao final de cada período. O servidor paga: conta o turnos e define o valor, que vem dos dados do jogo e não esgota o ganho por hora. Sem, não há contratos permanentes neste servidor. O mundo do servidor deve ser da versão 1.7.1 ou posterior.</p>
 <ul>
@@ -1252,6 +1252,34 @@ a { color: #9fd0ff; }
 <ul>
 <li>Valores: sim ou não.</li>
 <li>Padrão: <code>si</code>.</li>
+<li>Aplica-se sem reiniciar o servidor.</li>
+</ul>
+<h4>Mecânicos entre jogadores: <code>mecanicos_jugadores</code></h4>
+<p>Com sim, quem trabalha de mecânico numa oficina pode consertar o carro de outro jogador que chega a essa oficina, atender os chamados de defeito que os outros pedem pelo celular (consertar na estrada ou rebocar até uma oficina) e se juntar a outro mecânico num conserto grande. O servidor define o preço, cobra do cliente, paga os mecânicos conforme o que cada um fez e deixa o carro consertado; ele verifica se todos estão na mesma oficina e se o trabalho foi feito. Se não houver ninguém de mecânico, as oficinas consertam como sempre. É preciso a versão 1.8.1 do jogo ou posterior. Com não, tudo continua como antes.</p>
+<ul>
+<li>Valores: sim ou não.</li>
+<li>Padrão: <code>si</code>.</li>
+<li>Aplica-se sem reiniciar o servidor.</li>
+</ul>
+<h4>Preço dos consertos entre jogadores, por cento: <code>taller_precio_pct</code></h4>
+<p>As tarifas dos consertos e da assistência rodoviária entre jogadores vêm dos dados do jogo, conforme o dano do carro. Com 100 se cobra isso; com 50, a metade; com 200, o dobro.</p>
+<ul>
+<li>Um número inteiro entre 10 e 1000.</li>
+<li>Padrão: <code>100</code>.</li>
+<li>Aplica-se sem reiniciar o servidor.</li>
+</ul>
+<h4>Preço máximo de um conserto entre jogadores: <code>taller_precio_max</code></h4>
+<p>O máximo que se cobra por um conserto ou uma assistência rodoviária entre jogadores, em euros, diga o que disser a tarifa.</p>
+<ul>
+<li>Um número inteiro entre 1 e 1000000.</li>
+<li>Padrão: <code>3000</code>.</li>
+<li>Aplica-se sem reiniciar o servidor.</li>
+</ul>
+<h4>Segundos que um chamado de defeito espera: <code>aviso_espera</code></h4>
+<p>Quanto tempo um chamado de defeito espera que algum mecânico o aceite antes de avisar quem o fez que ninguém vai e que vem o guincho de sempre. Com 0, o que disserem os dados do jogo.</p>
+<ul>
+<li>Um número inteiro entre 0 e 3600.</li>
+<li>Padrão: <code>0</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h3>A cidade</h3>

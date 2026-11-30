@@ -114,7 +114,8 @@ SECCIONES_MUSEOS = ("vida_museos", "cementerio", "museos", "salas_museo", "pieza
 SECCIONES_JUSTICIA = ("justicia", "cargos_justicia", "abogados", "jueces", "juzgados", "presos", "bandas_carcel", "planes_fuga", "familias_carcel")
 # El oficio de mecánico y tu taller (talleres.json, talleres.py, issue 72): los números y las frases, los talleres del mapa, las
 # averías y los trabajos, las herramientas, las piezas, los clientes, las máquinas y las tareas de entre coches
-SECCIONES_TALLERES = ("talleres", "talleres_mapa", "averias_taller", "herramientas_taller", "piezas_taller", "clientes_taller", "maquinas_taller", "tareas_taller")
+SECCIONES_TALLERES = ("talleres", "talleres_mapa", "averias_taller", "herramientas_taller", "piezas_taller", "clientes_taller", "maquinas_taller", "tareas_taller",
+                      "talleres_en_linea")
 SECCIONES_OCIO = ("ocio", "juegos_ocio", "rivales_ocio", "zonas_dardos", "palos_golf", "hoyos_golf", "mesas_poquer", "caballos", "presas_caza",
                   "licencias_ocio", "pruebas_deportivas")
 # Contenido para adultos de la noche con alguien: cada archivo y sus secciones. Los mods las suman o las sustituyen por id.
@@ -355,6 +356,7 @@ def cargar_datos(con_mods=True, traducir=True):
     from . import museos                                       # noqa: F401  (apunta sus ajustes al cargarse)
     from . import justicia                                     # noqa: F401  (apunta sus ajustes al cargarse)
     from . import talleres                                     # noqa: F401  (apunta sus ajustes al cargarse)
+    from . import taller_red                                   # noqa: F401  (los mecánicos entre jugadores: apunta sus ajustes al cargarse)
     from . import agente, ajustes, alquiler, atracos, bolsa, capo, compra, contratos, convivencia, dependiente, desguace, domicilio, encuentros, escolta, honrado, locales, mochila, necesidades, ocio, pactos, persecucion, reacciones, recompensas, reconquista, vestuario      # noqa: F401  (cada uno apunta sus ajustes al cargarse)
     from . import defensa                                      # noqa: F401  (el gas pimienta: apunta sus ajustes al cargarse)
     ajustes.configurar_todos(d)

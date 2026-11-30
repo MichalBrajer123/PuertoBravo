@@ -204,6 +204,76 @@ SECCIONES = [("talleres", tr("El oficio de mecánico: números y frases"), "ajus
              ("maquinas_taller", tr("Máquinas para tu taller"), "maquina_taller"), ("tareas_taller", tr("Tareas de entre coches"), "tarea_taller")]
 
 
+# ====================================================================== los mecánicos entre jugadores, en un servidor (taller_red.py)
+from juego import taller_red    # noqa: E402
+
+_G_RED_TALLER = tr("En el taller, el coche de otro jugador")
+_G_RED_AVISO = tr("Los avisos de avería")
+_G_RED_JUNTOS = tr("Trabajar juntos")
+_NUMEROS_RED = {
+    "metros_taller": (tr("Metros a los que tienen que estar del taller el coche, el cliente y el mecánico"), _G_RED_TALLER, "", 5, 200),
+    "tarifa_base": (tr("Lo que cuesta como poco una reparación, en euros"), _G_RED_TALLER, tr("El servidor la multiplica por su propio por ciento y no pasa de su tope."), 0, 100000),
+    "tarifa_punto": (tr("Euros por cada punto de daño del coche"), _G_RED_TALLER, "", 0, 10000),
+    "tarifa_grande": (tr("Recargo de una reparación grande"), _G_RED_TALLER, "", 0, 100000),
+    "dano_minimo": (tr("Daño desde el que hay algo que arreglar, por ciento"), _G_RED_TALLER, "", 0, 100),
+    "dano_chapa": (tr("Daño desde el que la avería es de chapa, por ciento"), _G_RED_TALLER, "", 1, 100),
+    "dano_grande": (tr("Daño desde el que la reparación es grande, por ciento"), _G_RED_JUNTOS, tr("En una reparación grande se puede unir otro mecánico."), 1, 100),
+    "segundos_paso": (tr("Segundos que lleva como poco cada paso"), _G_RED_TALLER, tr("Así nadie termina una reparación de golpe con un juego trucado."), 0, 120),
+    "espera_cliente": (tr("Segundos que espera un coche a que lo coja un mecánico"), _G_RED_TALLER, "", 30, 7200),
+    "auxilio_base": (tr("Lo que cuesta como poco una asistencia en carretera"), _G_RED_AVISO, "", 0, 100000),
+    "auxilio_punto": (tr("Euros por cada punto de daño, en la carretera"), _G_RED_AVISO, "", 0, 10000),
+    "remolque_extra": (tr("Lo que cuesta de más remolcarlo a un taller"), _G_RED_AVISO, "", 0, 100000),
+    "espera_aviso": (tr("Segundos que espera un aviso a que lo acepte alguien"), _G_RED_AVISO, tr("Después, sigue la grúa de siempre. Quien lleva el servidor puede poner otra cifra."), 10, 3600),
+    "dano_aviso": (tr("Daño desde el que se puede pedir un mecánico, por ciento"), _G_RED_AVISO, tr("Con una rueda pinchada se puede siempre."), 0, 100),
+    "metros_auxilio": (tr("Metros a los que el mecánico tiene que estar del coche"), _G_RED_AVISO, "", 5, 200),
+    "auxilio_max": (tr("Segundos que puede durar una asistencia aceptada"), _G_RED_AVISO, tr("Si no se termina, se anula y se devuelve lo pagado."), 60, 7200),
+    "parte_diagnostico": (tr("Cuántos pasos vale encontrar la avería, al repartir la paga"), _G_RED_JUNTOS, "", 0, 20),
+    "juntos_max": (tr("Mecánicos que caben en un mismo coche"), _G_RED_JUNTOS, "", 2, 6),
+    "grua_recargo": (tr("Recargo de la grúa de siempre cuando nadie acepta un aviso"), _G_RED_AVISO, tr("Se suma a lo que costaría reparar el coche en un taller."), 0, 100000),
+    "metros_llegar": (tr("Metros a los que el mecánico ha llegado al coche"), _G_RED_AVISO, "", 3, 60),
+}
+_FRASES_RED = {
+    "frases_cliente_espera": (tr("Dejas tu coche en el taller"), "{coche}, {taller}, {mecanicos} y {euros}"),
+    "frases_cliente_cogido": (tr("El mecánico coge tu coche"), "{mecanico} y {coche}"),
+    "frases_cliente_diagnostico": (tr("El mecánico encuentra la avería de tu coche"), "{mecanico} y {averia}"),
+    "frases_cliente_paso": (tr("Un paso de la reparación de tu coche"), "{mecanico}, {paso}, {hechos} y {pasos}"),
+    "frases_cliente_listo": (tr("Tu coche está listo"), "{mecanico} y {coche}"),
+    "frases_cliente_ayuda": (tr("Otro mecánico se une a tu reparación"), "{mecanico}"),
+    "frases_mecanico_llega": (tr("Llega a tu taller el coche de otro jugador"), "{cliente}, {coche}, {dano} y {euros}"),
+    "frases_mecanico_coge": (tr("Coges el coche de otro jugador"), "{coche} y {cliente}"),
+    "frases_mecanico_cobra": (tr("El servidor te paga"), "{euros} y {motivo}"),
+    "frases_juntos": (tr("Te unes a un compañero"), "{companero}, {coche}, {cliente}, {mios} y {quedan}"),
+    "frases_le_toca": (tr("Ese paso es de tu compañero"), "{companero}"),
+    "frases_aviso": (tr("Te llega un aviso de avería"), "{cliente}, {coche}, {metros}, {direccion} y {euros}"),
+    "frases_aviso_enviado": (tr("Pides un mecánico"), "{n}, {euros} y {remolque}"),
+    "frases_aviso_aceptado": (tr("Alguien acepta tu aviso"), "{mecanico}"),
+    "frases_aviso_nadie": (tr("Nadie acepta tu aviso"), ""),
+    "frases_auxilio_vas": (tr("Aceptas un aviso"), "{cliente} y {coche}"),
+    "frases_auxilio_llegas": (tr("Llegas al coche averiado"), "{coche} y {cliente}"),
+    "frases_auxilio_arreglado": (tr("Te arreglan el coche en la carretera"), "{mecanico}"),
+    "frases_auxilio_remolcado": (tr("Te dejan el coche en un taller"), "{mecanico} y {taller}"),
+    "frases_remolcando": (tr("Se llevan tu coche con la grúa"), "{mecanico}"),
+    "frases_grua_siempre": (tr("La grúa de siempre"), ""),
+}
+
+
+def _campos_red(aj):
+    campos = [c("id", tr("Identificador"), req=True, defecto="general", ayuda=tr("Déjalo en general: solo se usa el primero."))]
+    for k, serie in aj._n.items():
+        e, grupo, ayuda, minimo, maximo = _NUMEROS_RED[k]
+        campos.append(c(k, e, "entero", ayuda, minimo=minimo, maximo=maximo, grupo=grupo, defecto=int(serie)))
+    for k in aj._l:
+        e, huecos = _FRASES_RED[k]
+        campos.append(c(k, e, "textos", (tr("Una por línea; se dice una al azar. ") + (tr("Huecos: ") + huecos + "." if huecos else "")).strip(), grupo=tr("Frases")))
+    return campos
+
+
+ESQUEMAS["ajuste_taller_red"] = {"titulo": tr("Mecánicos entre jugadores, en un servidor"),
+                                 "resumen": lambda d: tr('{a} euros y {b} por punto de daño').format(a=d.get("tarifa_base", 40), b=d.get("tarifa_punto", 6)),
+                                 "campos": _campos_red(taller_red.AJ)}
+SECCIONES.append(("talleres_en_linea", tr("Mecánicos entre jugadores, en un servidor"), "ajuste_taller_red"))
+
+
 def aplicar(esquemas, secciones):
     esquemas.update(ESQUEMAS)
     pos = next((k for k, x in enumerate(secciones) if x[0] == "congregaciones"), len(secciones) - 1) + 1

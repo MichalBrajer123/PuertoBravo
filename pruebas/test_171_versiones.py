@@ -1234,7 +1234,7 @@ def test_con_un_servidor_que_no_lleva_nominas_el_juego_lo_dice_y_no_envia_nada(c
 def test_las_opciones_nuevas_estan_en_el_servidor_en_el_panel_y_en_la_guia():
     for clave, serie in (("mundo_distinto", "admitir"), ("nominas", "si"), ("nomina_max", 2000), ("nomina_turnos_dia", 3), ("trato_prestigio", "si")):
         assert opciones.POR_CLAVE[clave].defecto == serie and not opciones.POR_CLAVE[clave].reinicio, clave
-    assert [o.clave for o in opciones.de_seccion("vida")] == ["nominas", "nomina_max", "nomina_turnos_dia", "trato_prestigio"]
+    assert [o.clave for o in opciones.de_seccion("vida")] == ["nominas", "nomina_max", "nomina_turnos_dia", "trato_prestigio", "mecanicos_jugadores", "taller_precio_pct", "taller_precio_max", "aviso_espera"]
     assert [o.clave for o in opciones.de_seccion("versiones")] == ["comprobar_datos", "mundo_distinto", "versiones", "version_minima", "actualizar_mundo"]
     letras = "abcdefghijklmnopqrstuvwxyz"
     for ident, _, _ in opciones.SECCIONES:                 # en el panel, las letras de acceso salen de las etiquetas y no se repiten

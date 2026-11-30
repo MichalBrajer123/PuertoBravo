@@ -140,6 +140,7 @@ POR_DEFECTO = {
     "vida_biblioteca": True,       # la biblioteca (1.8.1): audiolibros, libros para aprender y préstamos (biblioteca.py)
     "vida_museos": True,           # los museos y el cementerio (1.8.1): audioguía, planetario, citas, el oficio de conservador y la tumba del padre con sus recuerdos
     "vida_talleres": True,         # el oficio de mecánico jugado y tu propio taller (1.8.1, issue 72, talleres.py): con no, el trabajo rápido de siempre
+    "taller_avisos": True,         # en un servidor, de mecánico, recibir los avisos de avería de otros jugadores (1.8.1, taller_red.py)
     "justicia_carcel": False,      # el juicio y la cárcel (1.8.1): fianza, abogado, juicio vivido, la vida en Monteferro, fugas y contactos; con no, la detención de siempre
     "vida_iglesias": True,         # la vida en las iglesias (1.8.1): misa, confesión, fiestas, coro, boda por la iglesia y, por el lado oscuro, el cepillo y la congregación
     "trabajos_mundo": True,        # la mina de Monteferro, el campo de Villaseca con su parcela y el ferry a las islas (1.8.1, trabajos_mundo.py)

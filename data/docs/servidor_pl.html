@@ -1226,7 +1226,7 @@ a { color: #9fd0ff; }
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
 <h3>Uczciwe życie</h3>
-<p>Stałe umowy z pensją i traktowanie w sklepach zależne od prestiżu każdego gracza.</p>
+<p>Stałe umowy z pensją, traktowanie w sklepach według prestiżu każdego gracza i mechanicy między graczami.</p>
 <h4>Pensje ze stałych umów: <code>nominas</code></h4>
 <p>Przy tak osoba, która podpisze stałą umowę w urzędzie pracy, dostaje pensję na koniec każdego okresu. Płaci serwer: liczy zmiany i ustala kwotę, która wynika z danych gry i nie zużywa zarobku na godzinę. Przy nie na tym serwerze nie ma stałych umów. Świat serwera musi być z wersji 1.7.1 lub nowszej.</p>
 <ul>
@@ -1253,6 +1253,34 @@ a { color: #9fd0ff; }
 <ul>
 <li>Wartości: si albo no.</li>
 <li>Domyślnie: <code>si</code>.</li>
+<li>Działa bez ponownego uruchomienia serwera.</li>
+</ul>
+<h4>Mechanicy między graczami: <code>mecanicos_jugadores</code></h4>
+<p>Przy tak osoba, która pracuje jako mechanik w warsztacie, może naprawić samochód innego gracza, który przyjeżdża do tego warsztatu, obsługiwać zgłoszenia awarii wysyłane przez innych z telefonu (naprawić samochód na drodze albo odholować go do warsztatu) i dołączyć do innego mechanika przy dużej naprawie. Serwer ustala cenę, pobiera ją od klienta, płaci mechanikom według tego, co zrobił każdy, i zostawia samochód naprawiony; sprawdza, czy wszyscy są w tym samym warsztacie i czy praca została wykonana. Jeśli nie ma żadnego mechanika, warsztaty naprawiają jak zawsze. Potrzebna jest wersja gry 1.8.1 lub nowsza. Przy nie wszystko działa jak dotąd.</p>
+<ul>
+<li>Wartości: si albo no.</li>
+<li>Domyślnie: <code>si</code>.</li>
+<li>Działa bez ponownego uruchomienia serwera.</li>
+</ul>
+<h4>Cena napraw między graczami, w procentach: <code>taller_precio_pct</code></h4>
+<p>Stawki za naprawy i pomoc drogową między graczami pochodzą z danych gry, według uszkodzeń samochodu. Przy 100 pobiera się tyle; przy 50 połowę; przy 200 dwa razy tyle.</p>
+<ul>
+<li>Liczba całkowita od 10 do 1000.</li>
+<li>Domyślnie: <code>100</code>.</li>
+<li>Działa bez ponownego uruchomienia serwera.</li>
+</ul>
+<h4>Maksymalna cena naprawy między graczami: <code>taller_precio_max</code></h4>
+<p>Najwięcej, ile pobiera się za naprawę albo pomoc drogową między graczami, w euro, bez względu na stawkę.</p>
+<ul>
+<li>Liczba całkowita od 1 do 1000000.</li>
+<li>Domyślnie: <code>3000</code>.</li>
+<li>Działa bez ponownego uruchomienia serwera.</li>
+</ul>
+<h4>Sekundy oczekiwania zgłoszenia awarii: <code>aviso_espera</code></h4>
+<p>Ile zgłoszenie awarii czeka, aż przyjmie je jakiś mechanik, zanim osoba, która je wysłała, usłyszy, że nikt nie jedzie i że przyjedzie zwykła laweta. Przy 0 obowiązuje to, co mówią dane gry.</p>
+<ul>
+<li>Liczba całkowita od 0 do 3600.</li>
+<li>Domyślnie: <code>0</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
 <h3>Miasto</h3>

@@ -31,6 +31,7 @@ from .trafico import Trafico
 from .peatones import Peatones
 from .policia import Policia
 from .ciudad import Ciudad, liga_valida
+from .talleres import Talleres, talleres_validos
 
 VERSION_RED = 2                   # la versión del protocolo que habla este servidor
 PROTOCOLO_MIN = 2                 # la más antigua con la que todavía se entiende
@@ -48,7 +49,10 @@ FUNCIONES = ("vehiculos", "combate", "bandas", "barrios", "grupos", "propiedades
              "equivalencias", "nominas",
              # desde la 1.8.1: la liga del Atlético Bravo, la misma para todos, con sus apuestas; el contrato de los museos con
              # su nómina; y quien está en una escena por partes (una clase, un turno del museo, un partido) queda a salvo
-             "ciudad")
+             "ciudad",
+             # también de la 1.8.1: el oficio de mecánico entre jugadores (reparar el coche de otro, los avisos de avería
+             # y trabajar juntos), con el dinero y el estado del coche en manos del servidor
+             "talleres")
 CANALES =("todos", "cerca", "banda", "priv", "grupo")
 CANALES_ROL = ("ic", "ooc", "yo")                 # en personaje, fuera de personaje y una acción
 # Órdenes que cualquiera puede escribir en el chat con una barra delante, también con un juego anterior a los canales de rol.
@@ -246,7 +250,7 @@ class Jugador:
         return {"id": self.id, "nombre": self.nombre, "banda": self.banda, "ia": self.bot}
 
 
-class Servidor(Bots, Trafico, Peatones, Policia, Ciudad):
+class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres):
     def __init__(self, config=None, mundo=None, reloj_real=time.time):
         self.cfg = dict(CONFIG)
         self.cfg.update(config or {})
@@ -329,6 +333,7 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad):
         self.peatones_iniciar()
         self.policia_iniciar()
         self.ciudad_iniciar()
+        self.talleres_iniciar()
         try:                                                  # a quién buscaba la policía cuando el servidor se paró: no se libra por el reinicio
             for cuenta, puntos in dict(self.alm.meta("buscados", {})).items():
                 self.buscados_fuera[int(cuenta)] = (float(puntos), time.monotonic())
@@ -376,6 +381,7 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad):
                 self._recordar_catalogo(mundo["huella"], mundo)
         self.empleos = compat.empleos_validos(mundo)
         self._liga_def = liga_valida(mundo)                  # la liga del Atlético Bravo, si el mundo la trae (1.8.1 o posterior)
+        self._tl_def = talleres_validos(mundo)               # los talleres y sus tarifas, para los mecánicos entre jugadores (1.8.1)
         for c in self.catalogos.values():                     # lo más parecido a cada cosa se calcula con el mundo que hay: otra vez
             c["eq"].clear()
         for j in getattr(self, "jugadores", {}).values():
@@ -830,7 +836,7 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad):
     def _enviar(self, j, obj, hecho=None):
         """Pone un mensaje en la cola de un jugador. ``hecho`` es el mismo mensaje ya escrito, cuando va a muchos."""
         t = obj.get("t")
-        if t in ("dinero", "paga_mision", "nomina", "apuesta_cobro") and not j.bot:      # lo que da el servidor queda apuntado: es dinero justificado
+        if t in ("dinero", "paga_mision", "nomina", "apuesta_cobro", "taller_paga") and not j.bot:      # lo que da el servidor queda apuntado: es dinero justificado
             j.credito += max(0, int(obj.get("n", 0)))
         elif t in ("baja", "atraco_ok", "robo_fin") and not j.bot:
             j.credito += max(0, int(obj.get("botin", 0)))
@@ -1156,7 +1162,7 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad):
             # Lo que cobró estando fuera (le compraron una casa, o volvió al mercado) es dinero suyo: entra en su saldo.
             # Si no, su juego se lo daría y acto seguido se lo quitaría por no cuadrar con lo que el servidor tiene apuntado.
             try:
-                cobrado = sum(max(0, int(c.get("n", 0) or 0)) for c in pendientes if isinstance(c, dict) and c.get("que") in ("venta", "caducada"))
+                cobrado = sum(max(0, int(c.get("n", 0) or 0)) for c in pendientes if isinstance(c, dict) and c.get("que") in ("venta", "caducada", "taller"))
             except (TypeError, ValueError):
                 cobrado = 0
             if cobrado:
@@ -1201,6 +1207,7 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad):
                          "nominas": self._nominas() is not None, "trato_prestigio": si(self.cfg["trato_prestigio"]),
                          # lo de la 1.8.1: la liga del Atlético y sus apuestas, y si en las escenas se queda a salvo
                          "liga": self.liga_def() is not None, "apuesta_max": int(self.cfg["apuesta_max"]), "escenas": si(self.cfg["escenas_a_salvo"]),
+                         "talleres": self.tl_def() is not None,
                          "economia": self._economia_datos(j),
                          "precios": {k: int(self.cfg[k]) for k in ("precio_banda", "precio_barrio", "renta_barrio", "precio_guerra", "guerra_espera", "guerra_dura")}},
             "ficha": j.ficha,
@@ -1225,6 +1232,7 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad):
         self._a_todos({"t": "entra", "id": j.id, "nombre": j.nombre, "banda": j.banda}, menos=j)
         self.po_entra(j)
         self.ciudad_entra(j)                                  # sus apuestas al fútbol y cómo va la temporada (1.8.1)
+        self.talleres_entra(j)                                # quién está de mecánico en cada taller (1.8.1)
         if self.parando and self.parando != "apagado" and self._parada_fin > time.monotonic():      # entra en plena cuenta atrás: que lo sepa
             self._anunciar_parada(j, self.parando, self._parada_fin - time.monotonic(), VUELVE.get(self.parando, 0))
         self.log(tr("Entra %s%s. Hay %d.") % (j.nombre, (tr(", con el juego %s") % j.juego) if j.juego else "", self._cuantos()))
@@ -1267,6 +1275,7 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad):
         for ident in [i for i, lider in self.invitaciones_grupo.items() if lider == j.id]:
             self.invitaciones_grupo.pop(ident, None)
         self.po_sale(j)
+        self.talleres_sale(j)                                 # deja de estar de mecánico; lo que pidió y nadie cogió, se anula
         self._devolver_sin_guardar(j)
         self._guardar_saldo(j)
         if j.cuenta is not None:
@@ -2032,6 +2041,7 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad):
         self._guerras_paso(dt)
         self._robos_paso()
         self._misiones_grupo_paso(dt)
+        self.talleres_paso()
         if k % 5 == 0:
             self.liga_paso()
         if k % 60 == 0:

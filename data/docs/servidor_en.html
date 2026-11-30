@@ -1226,7 +1226,7 @@ a { color: #9fd0ff; }
 <li>It applies without restarting the server.</li>
 </ul>
 <h3>Honest life</h3>
-<p>Permanent contracts with their paychecks and how shops treat each player according to their standing.</p>
+<p>Permanent contracts with their paycheck, how shops treat each player based on their standing, and mechanics between players.</p>
 <h4>Paychecks for permanent contracts: <code>nominas</code></h4>
 <p>With si, whoever signs a permanent contract at the job center gets their paycheck at the end of each period. The server pays it: it counts the shifts and sets the amount, which comes from the game data and does not use up the hourly earnings. With no, there are no permanent contracts on this server. The server&#x27;s world must be from version 1.7.1 or later.</p>
 <ul>
@@ -1253,6 +1253,34 @@ a { color: #9fd0ff; }
 <ul>
 <li>Values: si or no.</li>
 <li>Default: <code>si</code>.</li>
+<li>It applies without restarting the server.</li>
+</ul>
+<h4>Mechanics between players: <code>mecanicos_jugadores</code></h4>
+<p>With yes, whoever works as a mechanic at a repair shop can repair another player’s car that arrives at that repair shop, answer the breakdown calls others make from their phone (fixing the car on the road or towing it to a repair shop) and join another mechanic on a big repair. The server sets the price, charges the customer, pays the mechanics based on what each one has done and leaves the car fixed; it checks that everyone is at the same repair shop and that the work is done. If nobody is working as a mechanic, repair shops repair as usual. It requires version 1.8.1 of the game or later. With no, everything stays as before.</p>
+<ul>
+<li>Values: si or no.</li>
+<li>Default: <code>si</code>.</li>
+<li>It applies without restarting the server.</li>
+</ul>
+<h4>Price of repairs between players, percent: <code>taller_precio_pct</code></h4>
+<p>The rates for repairs and roadside assistance between players come from the game data, based on the car’s damage. With 100 that is what’s charged; with 50, half; with 200, double.</p>
+<ul>
+<li>A whole number between 10 and 1000.</li>
+<li>Default: <code>100</code>.</li>
+<li>It applies without restarting the server.</li>
+</ul>
+<h4>Maximum price of a repair between players: <code>taller_precio_max</code></h4>
+<p>The most charged for a repair or roadside assistance between players, in euros, whatever the rate says.</p>
+<ul>
+<li>A whole number between 1 and 1000000.</li>
+<li>Default: <code>3000</code>.</li>
+<li>It applies without restarting the server.</li>
+</ul>
+<h4>Seconds a breakdown call waits: <code>aviso_espera</code></h4>
+<p>How long a breakdown call waits for a mechanic to accept it before telling whoever asked that nobody is coming and the usual tow truck follows. With 0, whatever the game data says.</p>
+<ul>
+<li>A whole number between 0 and 3600.</li>
+<li>Default: <code>0</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
 <h3>The city</h3>

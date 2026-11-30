@@ -35,7 +35,9 @@ SABE = ("rol", "radio", "pasajeros", "mis_vehiculos", "topes", "encargos",
         # sabe esperar a un servidor que se reinicia y volver a entrar solo: el servidor le avisa con cifras, no con un texto
         "reconexion",
         # 1.8.1: la liga del Atlético que lleva el servidor y sus apuestas, y quedar a salvo en las escenas por partes
-        "ciudad")
+        "ciudad",
+        # 1.8.1: el oficio de mecánico entre jugadores: reparar el coche de otro, los avisos de avería y trabajar juntos
+        "talleres")
 CANALES_ROL = {"ic": (tr("en personaje"), "chat_personaje"), "ooc": (tr("fuera de personaje"), "chat_fuera"), "yo": (tr("acción"), "chat_accion")}
 ORDENES_ROL = {"yo": "yo", "me": "yo", "ep": "ic", "ic": "ic", "fp": "ooc", "ooc": "ooc"}
 MAX_FICHA = 200
@@ -178,6 +180,10 @@ def mundo_servidor():
     ciudad = ciudad_para_servidor(datos)
     if ciudad:
         out["ciudad"] = ciudad
+    from . import taller_red                     # los mecánicos entre jugadores (1.8.1): los talleres, las averías y las tarifas
+    talleres = taller_red.para_servidor(datos)
+    if talleres:
+        out["talleres"] = talleres
     return out
 
 
@@ -565,6 +571,11 @@ class EnLinea:
         if not vuelta:
             self.hon_sv_al_entrar(ok.get("contrato"))               # tu contrato fijo, como lo tiene apuntado el servidor
         self.sv_al_dia(int(ok.get("dias_fuera") or 0))
+        for cosa in ok.get("pendientes", []):                    # lo que te devuelve el servidor de un arreglo que no se hizo (1.8.1)
+            if cosa.get("que") == "taller":
+                n = max(0, int(cosa.get("n", 0) or 0))
+                self.j.dinero += n
+                self.decir(tr('Te devuelven {n} euros de una reparación o una asistencia que no se llegó a hacer mientras no estabas.').format(n=n))
         for cosa in ok.get("pendientes", []):                    # lo que pasó con tus propiedades mientras no estabas
             if cosa.get("que") in ("venta", "caducada", "forzada", "tope"):
                 l = self.lugares.get(cosa.get("lugar"))
@@ -1049,6 +1060,7 @@ class EnLinea:
                     self.red.enviar({"t": "atropello", "a": r.id})
                     break
         self._sv_grupo_paso(dt)
+        self.tlr_paso(dt)                         # el oficio de mecánico con otros jugadores (taller_red.py)
 
     # ----------------------------------------------------------------- mensajes
     def sv_mensaje(self, m):

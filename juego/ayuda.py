@@ -262,6 +262,8 @@ TECLAS_TALLER = [
     ("E", tr("subir o bajar el coche en el elevador")),
     ("H", tr("la estantería de las herramientas: al moverte suena cada una, e Intro la coge")),
     ("P", tr("la estantería de las piezas")),
+    ("A", tr("en un servidor, los avisos de avería de otros jugadores: aceptar uno acaba el turno y el GPS te lleva hasta el coche")),
+    ("J", tr("en un servidor, unirte a un compañero de turno con la reparación grande del coche de otro jugador")),
     (tr("Tabulador"), tr("cómo vas: el coche, la fase y los coches que quedan")),
     ("N", tr("repetir lo último que se ha dicho")),
     ("F1", tr("estas teclas")),

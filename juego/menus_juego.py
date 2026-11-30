@@ -1118,6 +1118,11 @@ def opciones(app):
                   "de la carretera. En tu propio taller, el dinero es tuyo: mecánicos, máquinas, piezas, precios y fama, tus mejoras de tuneo montadas por ti, coches restaurados "
                   "y, de noche, el desguace clandestino con su riesgo de redada. El turno rápido de ayudante sigue estando. Con no, los talleres son lo que eran. En un servidor "
                   "en línea se trabaja de mecánico con su nómina, pero tu propio taller es solo sin conexión.")),
+            si_no("taller_avisos", tr("Avisos de avería de otros jugadores, de mecánico"),
+                  tr("Solo en un servidor en línea de la versión 1.8.1 o posterior. Con sí, que es lo de serie, mientras estás de turno en un taller o trabajando con la grúa te "
+                  "llegan, con su sonido, los avisos de los jugadores que piden un mecánico desde el móvil con el coche averiado: aceptas uno con la A en el taller o desde el móvil, "
+                  "en Servicios, el GPS te lleva hasta el coche y allí lo arreglas o lo remolcas a un taller, y el servidor te paga. Con no, no te llegan; los coches de otros "
+                  "jugadores que llegan a tu taller y trabajar junto a otro mecánico siguen igual.")),
             si_no("justicia_carcel", tr("El juicio y la cárcel"),
                   tr("Con sí, una detención grave, con nivel de búsqueda tres o más, no acaba en una noche de calabozo: el juez de guardia, un abogado que eliges (y el que ya tengas contratado), "
                   "la fianza para esperar fuera o la prisión provisional, y un juicio que se vive por partes, con la acusación, las pruebas de lo que de verdad hiciste, los testigos "
@@ -2647,10 +2652,12 @@ def _taller_oficio(p, l, v, a_pie):
     """Lo del oficio de mecánico en el menú de reparar (issue 72): en tu taller, repararlo o mejorarlo tú y, de noche, el
     desguace clandestino; y a pie, con tu vehículo en la puerta, también trabajar aquí."""
     from . import talleres
+    # en un servidor (1.8.1, taller_red.py): que te lo arregle otro jugador de turno aquí, o que se diga que no hay nadie
+    red = p.tlr_opciones_taller(l, v) if (l.tipo == "taller" or l.id in talleres._POR_LUGAR) else []
     if not talleres.es_taller(p, l):
-        return []
+        return red
     from . import menus_taller
-    return menus_taller.opciones_vehiculo(p, l, v) + (menus_taller.opciones_pie(p, l, con_vehiculo=True) if a_pie else [])
+    return red + menus_taller.opciones_vehiculo(p, l, v) + (menus_taller.opciones_pie(p, l, con_vehiculo=True) if a_pie else [])
 
 
 def _desguace(p, l):

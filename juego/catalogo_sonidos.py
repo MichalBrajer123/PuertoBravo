@@ -534,6 +534,10 @@ SONIDOS = {
         ("taller_ambiente", tr("El ambiente del taller"), tr("Herramientas a lo lejos, una llave que cae, el compresor y voces: estás dentro de un taller.")),
         ("chapa_martillo", tr("El martillo de chapista"), tr("Golpes contra la chapa, que resuena: se saca un bollo o se suelda un doble fondo.")),
         ("telefono_taller", tr("El teléfono del taller"), tr("Un timbre de campanilla antiguo, dos veces: alguien llama para pedir cita.")),
+        ("taller_aviso", tr("Un aviso de avería de otro jugador"), tr("La emisora de la grúa: dos tonos que se repiten tres veces y una llave que choca. En un servidor, a quien está de mecánico: alguien tiene el coche averiado.")),
+        ("taller_aceptado", tr("Petición aceptada"), tr("Tres notas que suben, claras: un mecánico ha cogido tu coche o ha aceptado tu aviso, o has aceptado uno tú.")),
+        ("taller_cliente", tr("Llega el coche de otro jugador"), tr("Un motor al ralentí y dos toques de claxon en la puerta: un jugador te deja su coche en el taller.")),
+        ("taller_listo", tr("Tu coche, listo"), tr("Las llaves que tintinean y un ding que sube: otro jugador te ha arreglado el coche.")),
     ],
     "ambientes": [
         ("amb_ciudad", tr("Ambiente de ciudad"), tr("Estás en el centro de la ciudad: tráfico lejano.")),

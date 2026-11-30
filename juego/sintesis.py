@@ -10,7 +10,7 @@ import os
 import numpy as np
 
 SR = 44100
-VERSION_CACHE = 39
+VERSION_CACHE = 40
 PI2 = 2 * np.pi
 
 
@@ -1458,7 +1458,47 @@ def _ocio():
     _sonidos_museo(S)
     _sonidos_justicia(S)
     _sonidos_taller(S)
+    _sonidos_taller_red(S)
     return S
+
+
+def _sonidos_taller_red(S):
+    """Los mecánicos entre jugadores en un servidor (1.8.1, taller_red.py): el aviso de avería que les llega a los mecánicos,
+    la petición aceptada, el coche de otro jugador que llega a tu taller y tu coche listo. Cada uno con su semilla (8701 a
+    8704), para no cambiar ningún otro; lo bueno sube y lo urgente se repite."""
+    r = np.random.default_rng(8701)                              # el aviso de avería: la emisora de la grúa, dos tonos que se repiten tres veces
+    av = np.zeros(int(SR * 1.5))
+    for k in range(3):
+        for j, f in enumerate((988.0, 1319.0)):
+            tv = _t(0.11)
+            tono = (_seno(f, 0.11) + 0.25 * _seno(f * 2, 0.11)) * np.minimum(1.0, np.minimum(tv / 0.006, (0.11 - tv) / 0.012))
+            _poner(av, tono, k * 0.42 + j * 0.13, 0.9)
+    _poner(av, 0.08 * _filtro(r.standard_normal(len(av)), 400, 3500) * np.exp(-_t(1.5) / 0.9), 0.0)          # el soplido de la radio
+    _poner(av, _metal(2300.0, 0.25, 0.05, r) * 0.25, 1.28, 0.6)                                                # y una llave que choca
+    S["taller_aviso"] = _norm(_filtro(av, 250, 7000), 0.6)
+    r = np.random.default_rng(8702)                              # aceptado: tres notas que suben, claras
+    ac = np.zeros(int(SR * 0.9))
+    for k, f in enumerate((523.3, 659.3, 784.0)):
+        _poner(ac, _nota(f, 0.45, 0.16, (1, 0.35, 0.12)), k * 0.11, 0.8 + 0.1 * k)
+    ac += 0.002 * r.standard_normal(len(ac))
+    S["taller_aceptado"] = _norm(ac, 0.5)
+    r = np.random.default_rng(8703)                              # llega el coche de otro jugador: el motor al ralentí y dos toques de claxon
+    d = 1.6
+    cl = _filtro(_motor_taller(d, r, rpm=780.0), 30, 900) * 0.35
+    for t0, dur in ((0.35, 0.16), (0.62, 0.3)):
+        tv = _t(dur)
+        bocina = (_cuadrada(415.0, dur) + 0.8 * _cuadrada(523.0, dur)) * np.minimum(1.0, np.minimum(tv / 0.01, (dur - tv) / 0.02))
+        _poner(cl, _filtro(bocina, 300, 2600) * 0.5, t0)
+    S["taller_cliente"] = _norm(cl * np.minimum(1.0, (d - _t(d)) / 0.25), 0.6)
+    r = np.random.default_rng(8704)                              # tu coche, listo: las llaves que tintinean y un ding que sube
+    li = np.zeros(int(SR * 1.6))
+    for k in range(9):
+        _poner(li, _metal(r.uniform(2800, 4600), 0.12, 0.03, r) * r.uniform(0.3, 0.7), 0.04 + k * 0.06 + r.uniform(0, 0.02))
+    for k, f in enumerate((659.3, 987.8)):
+        _poner(li, _nota(f, 0.8, 0.3, (1, 0.5, 0.2)), 0.72 + k * 0.16, 0.7)
+    S["taller_listo"] = _norm(li, 0.55)
+    for n in ("taller_aviso", "taller_aceptado", "taller_cliente", "taller_listo"):
+        S[n] = _bordes(S[n], 20)                     # sin chasquido al empezar ni al acabar
 
 
 def _sonidos_limpieza(S):
