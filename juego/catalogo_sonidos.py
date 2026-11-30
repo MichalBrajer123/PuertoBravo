@@ -375,6 +375,12 @@ SONIDOS = {
          "Mira el móvil, en Territorios.")),
         ("barrio_defendido", tr("Barrio defendido"), tr("Has rechazado un asalto, o has arrasado el escondite de una banda: un redoble y tres notas que suben.")),
         ("barrio_perdido", tr("Barrio perdido"), tr("Una banda te ha quitado un barrio: una campana grave y notas que bajan.")),
+        ("banda_ascenso", tr("Un ascenso en tu banda"), tr("Alguien de los tuyos sube de rango: dos palmadas en la espalda y tres notas firmes que suben.")),
+        ("banda_caja", tr("La caja de la banda"), tr("Entra o sale dinero de la caja de tu banda: billetes que se cuentan y una caja de metal que se cierra con llave.")),
+        ("banda_candidato", tr("Alguien pide entrar en tu banda"), tr("Tres golpes en una puerta y un silbido corto: lo tienes en Tu banda, en los que piden entrar.")),
+        ("banda_sede", tr("Una sede nueva para tu banda"), tr("Un manojo de llaves, una persiana que sube y un acorde abierto: ahora cabe más gente.")),
+        ("banda_disuelta", tr("Banda disuelta"), tr("Disuelves tu banda: una puerta de metal que se cierra, pasos que se alejan y tres notas graves que se apagan.")),
+        ("banda_calma", tr("Las bandas te olvidan"), tr("Tras disolver tu banda, las que iban a por ti dejan de buscarte: la calle que se aleja y dos notas suaves que se resuelven.")),
     ],
     "linea": [
         ("amigo_entra", tr("Amigo que entra"), tr("Jugando con amigos, alguien se une a la partida, o te conectas tú. Tres notas que suben.")),

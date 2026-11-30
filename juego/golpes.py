@@ -154,7 +154,8 @@ class Golpes:
         return {"id": max([int(f.get("id", 0)) for f in j.banda_gente if isinstance(f, dict)] or [0]) + 1, "n": nombre, "g": genero,
                 "punteria": random.randint(a, b), "conduccion": random.randint(a, b),
                 "nervios": int(nervios) if nervios is not None else random.randint(a, b),
-                "lealtad": int(lealtad) if lealtad is not None else random.randint(max(a, 40), max(b, 60)), "exp": 0, "baja": 0, "alta": self.dia}
+                "lealtad": int(lealtad) if lealtad is not None else random.randint(max(a, 40), max(b, 60)), "exp": 0, "baja": 0, "alta": self.dia,
+                "rango": "soldado", "meritos": 0}
 
     def banda_fichas(self):
         """La gente de tu banda, uno por uno, con su nombre y lo que vale. Siempre tantos como diga la banda: una partida
@@ -173,6 +174,8 @@ class Golpes:
             f.setdefault("baja", 0)
             f.setdefault("g", "h")
             f.setdefault("id", 0)
+            f.setdefault("rango", "soldado")                     # una partida anterior, sin rangos: eran de la banda de verdad (banda_propia.py)
+            f.setdefault("meritos", 0)
         n = max(0, int(j.banda))
         while len(j.banda_gente) < n:
             j.banda_gente.append(self._ficha_banda())
@@ -189,7 +192,10 @@ class Golpes:
             j.banda_gente = []
         if len(j.banda_gente) < j.banda:
             del j.banda_gente[max(0, j.banda - 1):]
-            j.banda_gente.append(self._ficha_banda(nombre, genero, nervios, lealtad))
+            nuevo = self._ficha_banda(nombre, genero, nervios, lealtad)
+            from . import banda_propia
+            nuevo["rango"] = banda_propia.RANGOS[0]["id"] if banda_propia.RANGOS else "novato"      # quien entra, entra desde abajo
+            j.banda_gente.append(nuevo)
         self.banda_fichas()
         return j.banda_gente[-1] if j.banda_gente else None
 
@@ -249,7 +255,9 @@ class Golpes:
         return max(0.05, min(1.0, v / 100.0))
 
     def ficha_banda_txt(self, f):
+        from . import banda_propia
         t = tr('{n}: puntería {punteria}, conducción {conduccion}, nervios {nervios} y lealtad {lealtad}, de 100. ').format(n=(f['n']), punteria=(f['punteria']), conduccion=(f['conduccion']), nervios=(f['nervios']), lealtad=(f['lealtad']))
+        t += tr('Es {rango}, con {m} méritos. ').format(rango=banda_propia.rango_txt(f), m=int(f.get("meritos", 0)))
         t += tr("Aún no ha dado ningún golpe contigo") if not f.get("exp") else tr("Lleva un golpe contigo") if f["exp"] == 1 else tr('Lleva {exp} golpes contigo').format(exp=(f['exp']))
         if f.get("baja", 0) >= self.dia:
             dias = f["baja"] - self.dia + 1
@@ -771,6 +779,7 @@ class Golpes:
             for f in fichas:
                 f["exp"] = int(f.get("exp", 0)) + 1
                 f["lealtad"] = min(100, f["lealtad"] + AJ.entero("lealtad_exito"))
+                self.bp_merito(f, __import__("juego.banda_propia", fromlist=["x"]).AJ.entero("merito_golpe"))      # cuenta para ascender
             self.j.stats["golpes_preparados"] = self.j.stats.get("golpes_preparados", 0) + 1
             if lista and botin and not callar:
                 self.son("dinero", cat="interfaz", vol=0.5)
@@ -914,9 +923,10 @@ def menu_miembro(p, f, al_cambiar=None):
            Opcion(tr('Invitar a {n} a algo: {entero} euros').format(n=(n), entero=(AJ.entero('invitar_precio'))), invitar, ayuda=tr("Una cerveza, un café, un bocadillo. Gana más lealtad que hablando. Una vez al día.")),
            Opcion(tr('Darle una paga extra a {n}: {entero} euros').format(n=(n), entero=(AJ.entero('paga_precio'))), paga,
                   ayuda=tr("Dinero aparte de lo que se lleva en los golpes. Es lo que más lealtad da, y alguien leal no te delata si lo detienen. Una vez al día.")),
+           *__import__("juego.menus_banda", fromlist=["x"]).opciones_miembro(p, f, Opcion, hecho),
            Opcion(lambda: tr('Tarea: {tarea_txt}. Intro para cambiarla').format(tarea_txt=(p.tarea_txt(f))), lambda: menu_tarea(p, f, lambda: mm.refrescar(False)),
-                  ayuda=tr("Vender en la calle la mercancía que guardas en el armario de tus casas, o cocinar en uno de tus laboratorios con el material que tengas. "
-                        "Al final del día te traen lo vendido, menos su parte. A un camello lo pueden detener, y uno poco leal se queda con algo más.")),
+                  ayuda=tr("Acompañarte, vigilar un barrio, defenderlo o cobrar protección en él; con el contenido para adultos, también vender en la calle la mercancía que guardas en el armario de tus casas "
+                        "o cocinar en uno de tus laboratorios. Lo que hacen pasa cada medianoche aunque no estés.")),
            Opcion(tr('Echar a {n} de la banda').format(n=(n)), echar, ayuda=tr("Se va y no vuelve. Tu banda tiene una persona menos.")),
            Opcion(tr("Volver"), lambda: app.cerrar(mm))]
     mm = Menu(app, n, ops)
@@ -938,7 +948,10 @@ def menu_tarea(p, f, al_cambiar=None):
                 al_cambiar()
         return g
     ops = [Opcion(tr("Ninguna: que solo te acompañe cuando le llames"), poner("", tr('{n} deja lo que hacía.').format(n=(f['n']))),
-                  ayuda=tr("Deja de vender o de cocinar. Sigue en tu banda y viene contigo cuando llamas a los tuyos."))]
+                  ayuda=tr("Deja lo que hacía. Sigue en tu banda y viene contigo cuando llamas a los tuyos, si hay sitio."))]
+    if p.bp_activa():
+        from . import menus_banda
+        ops += menus_banda.opciones_tarea(p, f, Opcion, poner)
     if p.modo_adulto() and p.capo_activo():
         tt = capo.tareas()
         if "vender" in tt:

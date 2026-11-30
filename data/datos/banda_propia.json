@@ -1,0 +1,243 @@
+{
+ "banda_propia": [
+  {
+   "id": "general",
+   "tope": 60,
+   "cupo_base": 1,
+   "por_barrio": 1,
+   "fama_por_plaza": 10,
+   "fama_plazas_max": 10,
+   "acompanan_max": 8,
+   "jefe_a_cargo": 8,
+   "descontrol_resta": 2,
+   "merito_tarea": 1,
+   "merito_golpe": 3,
+   "merito_defensa": 2,
+   "ascenso_lealtad": 10,
+   "degradar_lealtad": 25,
+   "pide_ascenso_dias": 7,
+   "pide_ascenso_resta": 3,
+   "proteccion_min": 40,
+   "proteccion_max": 120,
+   "proteccion_detencion": 5,
+   "proteccion_baja_dias": 3,
+   "proteccion_barrio": 1,
+   "vigilar_frustra": 30,
+   "vigilar_barrio": 1,
+   "defensa_por_defensor": 6,
+   "defender_repele": 25,
+   "defender_herido": 15,
+   "defender_muere": 4,
+   "herido_dias": 3,
+   "peso_hasta": 10,
+   "peso_resto_pct": 35,
+   "policia_por_diez": 4,
+   "policia_baja_dias": 4,
+   "candidato_prob": 6,
+   "candidato_fama": 0.3,
+   "candidato_max": 3,
+   "candidato_dias": 3,
+   "candidato_pct": 50,
+   "devolucion_pct": 30,
+   "refundar_dias": 3,
+   "calma_dias": 7,
+   "enfria_dia": 8,
+   "represalia_prob": 25,
+   "represalia_min": 2,
+   "represalia_max": 3,
+   "rep_devolver": 10,
+   "fin_rep": -10,
+   "despedidas_dichas": 4,
+   "frases_despedida_leal": [
+    "{n}, {rango}, te da un abrazo largo: «Ha sido un honor, {alias}. Si algún día vuelves a montar algo, me llamas».",
+    "{n} se queda un rato sin decir nada y te estrecha la mano: «Contigo he aprendido más que en toda mi vida. Cuídate».",
+    "«Lo que tú digas, {alias}», dice {n}. «Pero que sepas que yo no me olvido de quien me dio de comer»."
+   ],
+   "frases_despedida_normal": [
+    "{n} recoge sus cosas, te hace un gesto con la cabeza y se pierde calle abajo.",
+    "«Bueno, pues se acabó», dice {n}, encogiéndose de hombros. «Ya nos veremos por ahí».",
+    "{n} cuenta lo que le debes, se lo guarda y se despide sin mucho drama."
+   ],
+   "frases_despedida_rencor": [
+    "{n} escupe al suelo: «Para esto me he jugado el cuello». Dicen que se va con otra banda.",
+    "{n} no se despide. Se lleva lo que sabe de ti y se va con quien le pague mejor."
+   ],
+   "frases_disuelta": [
+    "{banda} ya no existe. Ni nombre, ni barrios, ni nadie que cobre de ti: vuelves a ir por libre.",
+    "Se acabó {banda}. Las calles que eran vuestras vuelven a sus dueños de antes, y tú vuelves a ser independiente."
+   ],
+   "frases_barrio_devuelto": [
+    "{barrio} vuelve a manos de {banda}.",
+    "{banda} recupera {barrio} sin pegar un tiro."
+   ],
+   "frases_barrio_libre": [
+    "{barrio} queda sin dueño.",
+    "Nadie manda ya en {barrio}."
+   ],
+   "frases_calma_fin": [
+    "Ha pasado el tiempo y ya nadie te busca: para las bandas de la ciudad vuelves a ser alguien más.",
+    "Las bandas que iban a por ti se han olvidado de tu cara. Vuelves a ser independiente del todo."
+   ],
+   "frases_represalia_calma": [
+    "{banda} no olvida tan deprisa: alguien les ha dicho dónde estás.",
+    "A {banda} le ha llegado que te has quedado sin banda. Vienen a cobrarse lo de antes."
+   ],
+   "frases_proteccion": [
+    "{n} pasa por los negocios de {barrio} y vuelve con {euros} euros para la caja.",
+    "En {barrio} pagan sin rechistar: {n} mete {euros} euros en la caja."
+   ],
+   "frases_proteccion_detenido": [
+    "Han detenido a {n} cobrando en {barrio}: un comerciante llamó a la policía. Estará unos días fuera.",
+    "{n} no vuelve de {barrio}: se lo han llevado detenido por extorsión."
+   ],
+   "frases_vigilar_frustra": [
+    "{n} vio venir a los de {banda} por {barrio} y se lo hizo saber a toda la calle: se han dado la vuelta.",
+    "Gracias a {n}, que vigilaba {barrio}, {banda} no ha llegado ni a asomarse."
+   ],
+   "frases_defender_repele": [
+    "{banda} intentó entrar en {barrio}, pero {n} y los que lo defienden los han echado a tiros.",
+    "En {barrio} los tuyos aguantan: {banda} se retira con la cabeza gacha."
+   ],
+   "frases_defensor_herido": [
+    "A {n} le han herido en la pelea: unos días de baja.",
+    "A {n} le han dado en la pelea. Se curará, pero tardará unos días."
+   ],
+   "frases_defensor_muere": [
+    "{n} no ha sobrevivido a la pelea. Tu banda tiene una persona menos.",
+    "En la pelea ha caído {n}. Los tuyos lo lloran esta noche."
+   ],
+   "frases_ascenso": [
+    "{n} asciende a {rango}. Se le nota en la cara: no se lo esperaba tan pronto.",
+    "Desde hoy, {n} es {rango}. Los demás lo celebran con una ronda."
+   ],
+   "frases_degradar": [
+    "{n} baja a {rango}. No dice nada, pero aprieta los dientes.",
+    "Le quitas los galones a {n}: vuelve a ser {rango}. No te lo va a perdonar fácil."
+   ],
+   "frases_pide_ascenso": [
+    "{n} se queja: lleva tiempo haciéndolo bien y sigue de {rango}. Se le está agotando la paciencia.",
+    "Te llega que {n} anda diciendo que trabaja más que nadie y nadie se lo reconoce."
+   ],
+   "frases_candidato": [
+    "Un tal {n} pregunta por ti en el barrio: quiere entrar en {banda}. Lo tienes en Tu banda, en los que piden entrar.",
+    "Te dicen que {n} quiere trabajar para {banda}. Si te interesa, está en Tu banda, en los que piden entrar."
+   ],
+   "frases_descontrol": [
+    "Con tanta gente y tan pocos mandos, {cuantos} de los tuyos andan sin que nadie se ocupe de ellos. Se nota en el ambiente.",
+    "Tu banda ha crecido más que tus mandos: {cuantos} van a su aire y se van enfriando. Asciende a alguien a capo."
+   ],
+   "frases_detenido_policia": [
+    "Con tanta gente tuya en la calle, la policía se fija: han detenido a {n} en un control.",
+    "{n} ha caído en una redada de la policía. Unos días fuera, como poco."
+   ],
+   "frases_sede": [
+    "Ya tenéis {sede}. Caben más de los tuyos, y se nota en la calle.",
+    "{sede} es vuestra desde hoy. Ahí cabe más gente."
+   ]
+  }
+ ],
+ "rangos_banda": [
+  {
+   "id": "novato",
+   "nombre": "novato",
+   "nombre_f": "novata",
+   "nivel": 0,
+   "sueldo_pct": 80,
+   "meritos": 0,
+   "lealtad": 0,
+   "a_cargo": 0,
+   "maximo": 0,
+   "por_cada": 0,
+   "rinde_pct": 0,
+   "lealtad_grupo": 0,
+   "desc": "Acaba de entrar: cobra menos y aún tiene que demostrar lo que vale."
+  },
+  {
+   "id": "soldado",
+   "nombre": "soldado",
+   "nombre_f": "soldado",
+   "nivel": 1,
+   "sueldo_pct": 100,
+   "meritos": 5,
+   "lealtad": 45,
+   "a_cargo": 0,
+   "maximo": 0,
+   "por_cada": 0,
+   "rinde_pct": 10,
+   "lealtad_grupo": 0,
+   "desc": "Uno de los tuyos de verdad: cobra lo normal y rinde algo más en sus tareas."
+  },
+  {
+   "id": "capo",
+   "nombre": "capo",
+   "nombre_f": "capo",
+   "nivel": 2,
+   "sueldo_pct": 160,
+   "meritos": 15,
+   "lealtad": 60,
+   "a_cargo": 8,
+   "maximo": 0,
+   "por_cada": 6,
+   "rinde_pct": 20,
+   "lealtad_grupo": 1,
+   "desc": "Manda sobre un grupo: se ocupa de los que tiene a su cargo para que no se enfríen. Uno por cada seis de la banda, como mucho."
+  },
+  {
+   "id": "lugarteniente",
+   "nombre": "lugarteniente",
+   "nombre_f": "lugarteniente",
+   "nivel": 3,
+   "sueldo_pct": 250,
+   "meritos": 30,
+   "lealtad": 75,
+   "a_cargo": 12,
+   "maximo": 1,
+   "por_cada": 0,
+   "rinde_pct": 25,
+   "lealtad_grupo": 1,
+   "desc": "Tu mano derecha: solo uno. Se ocupa de más gente que nadie y la banda lo respeta."
+  }
+ ],
+ "sedes_banda": [
+  {
+   "id": "piso_franco",
+   "nombre": "un piso franco",
+   "precio": 2500,
+   "plazas": 4,
+   "mantenimiento": 20,
+   "barrios_min": 1,
+   "fama_min": 0,
+   "desc": "Un piso discreto donde dormir y guardar cosas. Caben unos pocos más."
+  },
+  {
+   "id": "trastienda",
+   "nombre": "la trastienda de un bar",
+   "precio": 8000,
+   "plazas": 10,
+   "mantenimiento": 50,
+   "barrios_min": 2,
+   "fama_min": 10,
+   "desc": "Un sitio donde reuniros sin que os vean, con su puerta de atrás."
+  },
+  {
+   "id": "almacen",
+   "nombre": "un almacén en el puerto",
+   "precio": 20000,
+   "plazas": 20,
+   "mantenimiento": 100,
+   "barrios_min": 4,
+   "fama_min": 25,
+   "desc": "Espacio para mucha gente, vehículos y mercancía. Ya sois una banda de verdad."
+  },
+  {
+   "id": "nave",
+   "nombre": "una nave en las afueras",
+   "precio": 50000,
+   "plazas": 40,
+   "mantenimiento": 200,
+   "barrios_min": 6,
+   "fama_min": 45,
+   "desc": "La sede de una organización grande: decenas de los tuyos entran y salen a todas horas."
+  }
+ ]
+}

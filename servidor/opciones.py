@@ -274,6 +274,8 @@ OPCIONES = (
        ENTERO, 3, 1, 100),
     # ------------------------------------------------------------------- bandas
     _o("precio_banda", "bandas", tr("Precio de fundar una banda"), tr("En euros."), ENTERO, 2000, 0, 1000000000),
+    _o("banda_miembros_max", "bandas", tr("Miembros que puede tener una banda, como mucho"),
+       tr("Contando al jefe. Con 0, sin límite: cada barrio sigue pidiendo gente para sostenerlo."), ENTERO, 0, 0, 1000),
     _o("precio_barrio", "bandas", tr("Precio de reclamar un barrio"), tr("En euros, de la caja de la banda."), ENTERO, 3000, 0, 1000000000),
     _o("renta_barrio", "bandas", tr("Renta diaria de cada barrio"),
        tr("Lo que deja cada barrio en la caja de la banda a medianoche, en euros."), ENTERO, 300, 0, 1000000000),
