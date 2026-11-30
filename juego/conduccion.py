@@ -433,6 +433,7 @@ class Conduccion:
         if robado and not getattr(v, "propio", False):
             j.stats["vehiculos_robados"] += 1
             v.robado = True                                      # para el desguace: no es tuyo, con papeles, hasta que lo mejores
+            self.ventanilla_al_robar(v)                          # lo que se veía dentro, a la mochila (tactica.py)
         v.propio = True
         j.veh = v
         if v.modelo.get("vuela") and self.vuelo_real():

@@ -719,11 +719,10 @@ class Combate:
             self.sv_buscando(dt)
             return
         x, y = self.pos()
-        # A pie se te ve menos que en un coche: basta con alejarse media manzana para que te pierdan.
-        r_p, r_v = (70, 80) if j.veh else (38, 45)
-        if j.veh:                                                # con el escape silenciado te oyen de menos lejos
-            from . import sistemas
-            r_p, r_v = r_p * sistemas.factor_oido_policia(j.veh), r_v * sistemas.factor_oido_policia(j.veh)
+        # A pie se te ve menos que en un coche: basta con alejarse media manzana para que te pierdan. Con el escape
+        # silenciado te oyen de menos lejos. La información táctica (Mayúsculas T) usa las mismas cuentas.
+        from . import tactica
+        r_p, r_v = tactica.radios_policia(self)
         cerca = any(p.tipo == "policia" and not p.muerto and p.dist(x, y) < r_p for p in self.personas) or \
             any(v.ia == "policia" and not v.muerto and v.dist(x, y) < r_v for v in self.vehiculos)
         if self.vuelo_alto():                                    # volando alto, las patrullas de tierra no te siguen
@@ -738,7 +737,7 @@ class Combate:
             if self.t_buscando <= 0:
                 self.t_buscando = 1.0
                 self.son("buscando", vol=0.6, cat="interfaz")
-            if self.t_evasion >= (9 + 4 * n if j.veh else 7 + 3 * n) * (2.0 if self.t < self.t_represalia else 1.0):
+            if self.t_evasion >= tactica.despiste_total(self, n):
                 self.limpiar_busqueda()
                 return
         self.t_policia -= dt

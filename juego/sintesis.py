@@ -10,7 +10,7 @@ import os
 import numpy as np
 
 SR = 44100
-VERSION_CACHE = 39
+VERSION_CACHE = 40
 PI2 = 2 * np.pi
 
 
@@ -1458,6 +1458,7 @@ def _ocio():
     _sonidos_museo(S)
     _sonidos_justicia(S)
     _sonidos_taller(S)
+    _sonidos_tactica(S)
     return S
 
 
@@ -2506,6 +2507,74 @@ def _sonidos_taller(S):
               "averia_suspension", "ralenti_sano", "elevador_taller", "llave_impacto", "carraca", "gato_hidraulico", "compresor", "aceite_cae",
               "diagnosis_pitido", "pistola_pintura", "grua_cabrestante", "chapa_martillo", "telefono_taller"):
         S[n] = _bordes(S[n], 25)                     # sin chasquido al empezar ni al acabar
+
+
+def _sonidos_tactica(S):
+    """Información táctica y mercado negro (1.8.1): el aviso de la información táctica, mirar por la ventanilla, la llamada
+    del receptador, apuntar un encargo de suministro, entregarlo, producirlo y el motor de los superdeportivos. Cada uno
+    con su semilla (9101 a 9107), para no cambiar ningún otro; el motor se repite sin corte."""
+    r = np.random.default_rng(9101)                              # información táctica: el chasquido de una radio y dos pitidos cortos que suben
+    it = np.zeros(int(SR * 0.36))
+    _poner(it, _filtro(r.standard_normal(int(SR * 0.035)), 1200, 5000) * _decae(0.035, 0.01, 0.001), 0.0, 0.5)
+    for k, f in enumerate((1320.0, 1760.0)):
+        tono = (_seno(f, 0.07) + 0.25 * _seno(f * 2, 0.07)) * np.sin(np.pi * _t(0.07) / 0.07) ** 0.6
+        _poner(it, tono, 0.06 + 0.11 * k, 0.8)
+    S["info_tactica"] = _norm(it, 0.42)
+    r = np.random.default_rng(9102)                              # mirar por la ventanilla: dos toques de nudillo en el cristal y las manos que se apoyan
+    ve = np.zeros(int(SR * 0.7))
+    for t0, g in ((0.0, 1.0), (0.16, 0.8)):
+        f = r.uniform(2500, 2900)
+        golpe = (_seno(f, 0.09) + 0.6 * _seno(f * 1.47, 0.09) + 0.3 * _seno(f * 2.9, 0.09)) * _decae(0.09, 0.014, 0.0005)
+        _poner(ve, golpe + 0.4 * _filtro(r.standard_normal(int(SR * 0.09)), 2000, 7000) * _decae(0.09, 0.004, 0.0005), t0, g)
+    _poner(ve, _filtro(r.standard_normal(int(SR * 0.3)), 200, 1500) * np.sin(np.pi * _t(0.3) / 0.3) ** 2, 0.34, 0.25)
+    S["ventanilla"] = _norm(ve, 0.45)
+    r = np.random.default_rng(9103)                              # el receptador: el móvil que vibra dos veces y dos notas graves que suben, de trato hecho
+    re_ = np.zeros(int(SR * 1.1))
+    tv = _t(0.22)
+    vib = _filtro(_cuadrada(170, 0.22), hi=900) * (0.6 + 0.4 * np.sin(PI2 * 28 * tv)) * np.sin(np.pi * tv / 0.22) ** 0.5
+    _poner(re_, vib, 0.0, 0.55)
+    _poner(re_, vib, 0.3, 0.55)
+    for k, f in enumerate((293.7, 440.0)):
+        _poner(re_, _nota(f, 0.45, 0.16, (1, 0.5, 0.25, 0.1)), 0.62 + 0.14 * k, 0.8)
+    S["receptador"] = _norm(re_, 0.45)
+    r = np.random.default_rng(9104)                              # apuntar un encargo: un bolígrafo que rasca en una libreta y la libreta que se cierra
+    en = np.zeros(int(SR * 0.95))
+    t0 = 0.0
+    while t0 < 0.55:
+        dd = r.uniform(0.03, 0.09)
+        trazo = _filtro(r.standard_normal(int(SR * dd)), 2500, 8000) * np.sin(np.pi * _t(dd) / dd)
+        _poner(en, trazo, t0, r.uniform(0.25, 0.5))
+        t0 += dd + r.uniform(0.01, 0.04)
+    _poner(en, _filtro(r.standard_normal(int(SR * 0.12)), 120, 1500) * _decae(0.12, 0.025), 0.7, 1.0)
+    S["suministro_encargo"] = _norm(en, 0.45)
+    r = np.random.default_rng(9105)                              # entregar la mercancía: dos cajas de cartón que se dejan en el suelo y tres notas que suben
+    sm = np.zeros(int(SR * 1.2))
+    for t0 in (0.0, 0.22):
+        _poner(sm, _filtro(r.standard_normal(int(SR * 0.16)), 70, 900) * _decae(0.16, 0.035), t0, 1.0)
+        _poner(sm, _filtro(r.standard_normal(int(SR * 0.08)), 900, 4000) * _decae(0.08, 0.015), t0 + 0.01, 0.35)
+    for k, f in enumerate((392.0, 493.9, 587.3)):
+        _poner(sm, _nota(f, 0.35, 0.12, (1, 0.35, 0.1)), 0.5 + 0.11 * k, 0.6)
+    S["suministro_entrega"] = _norm(sm, 0.5)
+    r = np.random.default_rng(9106)                              # producir: una máquina que golpea a compás, con su silbido de aire, mientras pasan las horas
+    pr = np.zeros(int(SR * 1.6))
+    for k in range(5):
+        tk = 0.05 + 0.28 * k
+        f = 160.0 + r.uniform(-8, 8)
+        golpe = (_seno(f, 0.2) + 0.5 * _seno(f * 2.76, 0.2) + 0.3 * _seno(f * 5.4, 0.2)) * _decae(0.2, 0.04, 0.001)
+        _poner(pr, golpe + 0.5 * _filtro(r.standard_normal(int(SR * 0.2)), 60, 600) * _decae(0.2, 0.03), tk, 0.9)
+        _poner(pr, _filtro(r.standard_normal(int(SR * 0.12)), 3000, 9000) * np.sin(np.pi * _t(0.12) / 0.12) ** 2, tk + 0.12, 0.18)
+    S["suministro_producir"] = _norm(_bordes(pr, 20), 0.5)
+    r = np.random.default_rng(9107)                              # el motor de un superdeportivo: doce cilindros finos, agudo y redondo; se repite sin corte
+    d = 1.0
+    tt = _t(d)
+    f0 = 96.0
+    x = np.zeros_like(tt)
+    for k in range(1, 21):
+        x += np.sin(PI2 * f0 * k * tt + r.uniform(0, PI2)) / (k ** 0.62)
+    x *= 1.0 + 0.22 * np.sin(PI2 * 48.0 * tt) + 0.1 * np.sin(PI2 * 24.0 * tt)
+    ruido = _filtro(r.standard_normal(len(tt)), 300, 2400)
+    x += 0.12 * ruido / (np.max(np.abs(ruido)) or 1.0) * np.max(np.abs(x))
+    S["motor_superdeportivo"] = _norm(np.tanh(x * 0.9 / (np.max(np.abs(x)) or 1.0) * 2.2), 0.55)
 
 
 def _sonidos_acustica(S):

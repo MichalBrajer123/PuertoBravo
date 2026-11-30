@@ -1,0 +1,472 @@
+{
+  "tactica": [
+    {
+      "id": "general",
+      "semaforo_metros": 200,
+      "patrulla_metros": 500,
+      "viene_grados": 50,
+      "ventanilla_metros": 6,
+      "asiento_prob": 30,
+      "sin_seguro_prob": 8,
+      "golpeado_prob": 25,
+      "golpeado_min": 45,
+      "romper_segundos": 4,
+      "romper_puntos": 1,
+      "romper_alarma_puntos": 1.6,
+      "mirar_policia_metros": 25,
+      "receptadores_robos": 5,
+      "por_desguace": 2,
+      "prima_min": 25,
+      "prima_max": 70,
+      "reventa_min": 70,
+      "reventa_max": 135,
+      "reventa_calle_pct": 75,
+      "reventa_lote": 10,
+      "reventa_horas": 1,
+      "reventa_riesgo": 12,
+      "ofertas_dia": 2,
+      "plazo_min": 2,
+      "plazo_max": 4,
+      "paga_pct": 165,
+      "retraso_pct": 50,
+      "gracia_dias": 1,
+      "reputacion_entrega": 2,
+      "reputacion_renuncia": 3,
+      "reputacion_perdido": 4,
+      "investigar_coste": 150,
+      "investigar_horas": 1,
+      "compra_min": 85,
+      "compra_max": 130,
+      "compra_riesgo": 6,
+      "asalto_guardias_min": 2,
+      "asalto_guardias_max": 4,
+      "asalto_busqueda": 2,
+      "asalto_min_pct": 70,
+      "asalto_max_pct": 160,
+      "producir_lote": 5,
+      "producir_horas": 2,
+      "producir_coste_pct": 45,
+      "producir_fallo": 10,
+      "prisa_fallo": 35,
+      "fallo_pierde_pct": 50,
+      "modelos_receptador": [
+        "sedan",
+        "deportivo",
+        "todoterreno",
+        "descapotable",
+        "pickup",
+        "limusina",
+        "lujo",
+        "buggy",
+        "moto",
+        "cross",
+        "zafiro",
+        "quimera",
+        "tormenta"
+      ],
+      "colores": [
+        "negro",
+        "blanco",
+        "gris plata",
+        "rojo",
+        "azul marino",
+        "verde botella",
+        "amarillo",
+        "granate",
+        "gris oscuro",
+        "beis"
+      ],
+      "frases_semaforo": [
+        "Semáforo del cruce con {calle}, a {metros}, hacia el {hacia}: en {color} para ti. Cambia en {segundos} segundos."
+      ],
+      "frases_semaforo_aqui": [
+        "Estás en el cruce con {calle}: en {color} para ti hacia el {hacia}. Cambia en {segundos} segundos."
+      ],
+      "frases_sin_semaforo": [
+        "Hacia el {hacia} ya no hay más semáforos: se acaba {localidad}."
+      ],
+      "frases_lejos": [
+        "El próximo semáforo hacia el {hacia} está a {metros}: todavía lejos."
+      ],
+      "frases_sin_policia": [
+        "Nadie te busca."
+      ],
+      "frases_patrulla": [
+        "La patrulla más cercana está a {metros}, {direccion}, {movimiento}."
+      ],
+      "frases_agente": [
+        "El agente más cercano está a {metros}, {direccion}."
+      ],
+      "frases_nadie_cerca": [
+        "No hay ninguna patrulla a menos de {metros}."
+      ],
+      "frases_te_tienen": [
+        "Te tienen a la vista: aléjate unos {metros} más y aguanta {segundos} segundos sin que te vean para perderlos."
+      ],
+      "frases_despistando": [
+        "No te ven: si sigues así, los pierdes en {segundos} segundos."
+      ],
+      "frases_helicoptero": [
+        "El helicóptero te tiene localizado: mientras sea así, no los pierdes. Métete bajo techo o cambia de vehículo sin que te vea."
+      ],
+      "frases_radar": [
+        "El radar te sigue: vuela más bajo para que te pierda."
+      ],
+      "frases_servidor_despiste": [
+        "En este servidor, cuándo te pierden lo decide el servidor."
+      ],
+      "frases_ventanilla": [
+        "Miras por la ventanilla: {modelo}, {color}. {estado} {alarma} {puerta} {dentro}"
+      ],
+      "frases_nada_dentro": [
+        "Dentro no se ve nada que valga la pena."
+      ],
+      "frases_algo_dentro": [
+        "Dentro se ve {objeto} {donde}. Si lo robas, te lo llevas; si pulsas otra vez Mayúsculas I enseguida, rompes la ventanilla y coges solo eso."
+      ],
+      "frases_policia_mira": [
+        "Un agente te mira de reojo desde cerca: mejor no hacer nada ahora."
+      ],
+      "frases_rompes": [
+        "Rompes la ventanilla de un codazo y coges {objeto}."
+      ],
+      "frases_al_robar": [
+        "En el coche iba {objeto}: a la mochila."
+      ],
+      "frases_receptadores": [
+        "Te llama un número oculto: «Me han dicho que te mueves bien con los coches. Los desguaces pagan de más por ciertos modelos: te lo voy contando en el móvil». En el móvil, Mercado negro."
+      ],
+      "frases_receptador_venta": [
+        "Justo lo que buscaba el receptador: te paga un {prima} por ciento más por el {modelo}."
+      ],
+      "frases_oferta": [
+        "{contacto} necesita {cantidad} {unidades} de {mercancia} antes de {plazo}. Paga {paga} euros."
+      ],
+      "frases_acepta": [
+        "Trato hecho con {contacto}: {cantidad} {unidades} de {mercancia} antes de {plazo}. Se entregan en {lugar}. Asaltar a quien la tiene, comprarla o producirla: tú eliges. Todo está en el móvil, en Mercado negro."
+      ],
+      "frases_investigar": [
+        "Preguntando por ahí te enteras de que en {lugar} guardan {mercancia} en la trastienda, con {guardias} vigilantes. Te lo marco en el GPS."
+      ],
+      "frases_asalto": [
+        "¡Al suelo! Vienes a por {mercancia}. Acaba con los vigilantes."
+      ],
+      "frases_asalto_botin": [
+        "Cargas {n} {unidades} de {mercancia}. Llevas {total} de las {cantidad} que pide {contacto}."
+      ],
+      "frases_compra": [
+        "Compras {n} {unidades} de {mercancia} por {euros} euros. Llevas {total} de {cantidad}."
+      ],
+      "frases_chivato": [
+        "El que te la vende es un chivato: alguien avisa a la policía."
+      ],
+      "frases_produce": [
+        "Te pones manos a la obra. Salen {n} {unidades} de {mercancia}. Llevas {total} de {cantidad}. Son las {hora}."
+      ],
+      "frases_produce_mal": [
+        "Las prisas no son buenas: se te estropea parte del lote y solo salen {n} {unidades} de {mercancia}. Llevas {total} de {cantidad}."
+      ],
+      "frases_entrega": [
+        "{contacto} cuenta {cantidad} {unidades} de {mercancia}, asiente y te paga {paga} euros."
+      ],
+      "frases_entrega_tarde": [
+        "{contacto} cuenta {cantidad} {unidades} de {mercancia} y te paga {paga} euros, la mitad de lo hablado: «Llegas tarde, y el tiempo es dinero».",
+        "«Ya era hora». {contacto} recoge {cantidad} {unidades} de {mercancia} y te paga solo {paga} euros por el retraso."
+      ],
+      "frases_perdido": [
+        "{contacto} se ha cansado de esperar {mercancia} y se lo ha encargado a otro. En la calle se comenta."
+      ],
+      "frases_renuncia": [
+        "Le dices a {contacto} que no puedes con el encargo. No le hace ninguna gracia."
+      ],
+      "frases_reventa": [
+        "Vendes {n} {unidades} de {mercancia} en {barrio} por {euros} euros. Te quedan {quedan}."
+      ],
+      "frases_reventa_policia": [
+        "Alguien ha visto el trapicheo y llama a la policía."
+      ]
+    }
+  ],
+  "a_la_vista": [
+    {
+      "id": "portatil_atras",
+      "objeto": "portatil",
+      "donde": "en el asiento de atrás",
+      "peso": 3
+    },
+    {
+      "id": "tableta_copiloto",
+      "objeto": "tableta",
+      "donde": "en el asiento del copiloto",
+      "peso": 3
+    },
+    {
+      "id": "movil_soporte",
+      "objeto": "movil",
+      "donde": "en el soporte del salpicadero",
+      "peso": 4
+    },
+    {
+      "id": "camara_atras",
+      "objeto": "camara",
+      "donde": "en el asiento de atrás, en su funda",
+      "peso": 2
+    },
+    {
+      "id": "consola_copiloto",
+      "objeto": "consola",
+      "donde": "tirada en el asiento del copiloto",
+      "peso": 2
+    },
+    {
+      "id": "gafas_salpicadero",
+      "objeto": "gafas",
+      "donde": "en el salpicadero",
+      "peso": 4
+    },
+    {
+      "id": "cartera_copiloto",
+      "objeto": "cartera_piel",
+      "donde": "en el asiento del copiloto",
+      "peso": 3
+    },
+    {
+      "id": "herramientas_atras",
+      "objeto": "herramientas",
+      "donde": "en el suelo de atrás",
+      "peso": 2
+    },
+    {
+      "id": "altavoz_atras",
+      "objeto": "altavoz",
+      "donde": "en el asiento de atrás",
+      "peso": 2
+    },
+    {
+      "id": "dron_atras",
+      "objeto": "dron",
+      "donde": "en una maleta abierta en el asiento de atrás",
+      "peso": 1
+    },
+    {
+      "id": "auriculares_consola",
+      "objeto": "auriculares",
+      "donde": "junto a la palanca de cambios",
+      "peso": 3
+    }
+  ],
+  "mercancias": [
+    {
+      "id": "tabaco",
+      "nombre": "tabaco de contrabando",
+      "unidad": "cartón",
+      "unidades": "cartones",
+      "precio": 35,
+      "ilegal": true,
+      "compra_en": [
+        "taberna"
+      ],
+      "asalto_en": [
+        "tienda",
+        "hotel"
+      ],
+      "produce_en": [],
+      "cantidad_min": 10,
+      "cantidad_max": 30,
+      "guardia": "maton",
+      "desc": "Cartones sin el sello de Hacienda. Los venden bajo cuerda en algunas tabernas y los guardan tiendas y hoteles que hacen la vista gorda."
+    },
+    {
+      "id": "licor",
+      "nombre": "licor sin precinto",
+      "unidad": "caja",
+      "unidades": "cajas",
+      "precio": 60,
+      "ilegal": true,
+      "compra_en": [
+        "taberna",
+        "bar"
+      ],
+      "asalto_en": [
+        "hotel",
+        "comida"
+      ],
+      "produce_en": [
+        "negocio",
+        "casa"
+      ],
+      "cantidad_min": 5,
+      "cantidad_max": 15,
+      "guardia": "vigilante",
+      "desc": "Cajas de licor destilado sin control. Se puede destilar en una casa tuya o en uno de tus negocios."
+    },
+    {
+      "id": "electronica",
+      "nombre": "móviles de imitación",
+      "unidad": "móvil",
+      "unidades": "móviles",
+      "precio": 50,
+      "ilegal": true,
+      "compra_en": [
+        "empenos"
+      ],
+      "asalto_en": [
+        "empenos",
+        "tienda"
+      ],
+      "produce_en": [],
+      "cantidad_min": 8,
+      "cantidad_max": 25,
+      "guardia": "pandillero",
+      "desc": "Copias baratas que parecen buenas. Las casas de empeños las venden por la trastienda."
+    },
+    {
+      "id": "recambios",
+      "nombre": "recambios de coche",
+      "unidad": "juego",
+      "unidades": "juegos",
+      "precio": 90,
+      "ilegal": false,
+      "compra_en": [
+        "taller",
+        "desguace"
+      ],
+      "asalto_en": [
+        "taller",
+        "concesionario"
+      ],
+      "produce_en": [
+        "taller",
+        "negocio"
+      ],
+      "cantidad_min": 4,
+      "cantidad_max": 12,
+      "guardia": "vigilante",
+      "desc": "Juegos de piezas: frenos, filtros y correas. Se compran en talleres y desguaces, y en un taller o un negocio tuyo se sacan desmontando chatarra."
+    },
+    {
+      "id": "cemento",
+      "nombre": "cemento",
+      "unidad": "saco",
+      "unidades": "sacos",
+      "precio": 9,
+      "ilegal": false,
+      "compra_en": [
+        "tienda"
+      ],
+      "asalto_en": [],
+      "produce_en": [],
+      "cantidad_min": 30,
+      "cantidad_max": 80,
+      "guardia": "",
+      "desc": "Sacos de cemento para una obra con prisa. Un encargo limpio: se compra en cualquier tienda grande."
+    }
+  ],
+  "contactos_suministro": [
+    {
+      "id": "ramon",
+      "nombre": "Ramón el Pirata",
+      "lugar": "taberna_puerto",
+      "mercancias": [
+        "tabaco",
+        "licor",
+        "electronica"
+      ]
+    },
+    {
+      "id": "paca",
+      "nombre": "Doña Paca, la del hostal",
+      "lugar": "hostal",
+      "mercancias": [
+        "licor",
+        "tabaco"
+      ]
+    },
+    {
+      "id": "tuercas",
+      "nombre": "el Tuercas",
+      "lugar": "taller_chispas",
+      "mercancias": [
+        "recambios"
+      ]
+    },
+    {
+      "id": "benito",
+      "nombre": "Benito, el encargado de la obra",
+      "lugar": "ferreteria",
+      "mercancias": [
+        "cemento",
+        "recambios"
+      ]
+    },
+    {
+      "id": "rosi",
+      "nombre": "Rosi, la de las fiestas",
+      "lugar": "sl_taberna",
+      "mercancias": [
+        "electronica",
+        "licor"
+      ]
+    },
+    {
+      "id": "eusebio",
+      "nombre": "Eusebio, el del sindicato",
+      "lugar": "mf_taberna",
+      "mercancias": [
+        "recambios",
+        "cemento",
+        "tabaco"
+      ]
+    }
+  ],
+  "mercado_barrios": [
+    {
+      "id": "playa",
+      "barrio": "playa",
+      "factor": 130,
+      "nota": "zona de fiesta: se paga bien"
+    },
+    {
+      "id": "torres",
+      "barrio": "torres",
+      "factor": 140,
+      "nota": "dinero fresco y pocas preguntas"
+    },
+    {
+      "id": "colina",
+      "barrio": "colina",
+      "factor": 125,
+      "nota": "pagan, pero desconfían"
+    },
+    {
+      "id": "viejo",
+      "barrio": "viejo",
+      "factor": 85,
+      "nota": "aquí nadie tiene un duro"
+    },
+    {
+      "id": "poligono",
+      "barrio": "poligono",
+      "factor": 90,
+      "nota": "se regatea mucho"
+    },
+    {
+      "id": "sl_campus",
+      "barrio": "sl_campus",
+      "factor": 120,
+      "nota": "estudiantes con ganas de fiesta"
+    },
+    {
+      "id": "sl_marina",
+      "barrio": "sl_marina",
+      "factor": 120,
+      "nota": "yates y turistas"
+    },
+    {
+      "id": "mf_fundicion",
+      "barrio": "mf_fundicion",
+      "factor": 80,
+      "nota": "sueldos de mina"
+    }
+  ]
+}

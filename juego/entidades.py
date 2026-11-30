@@ -125,6 +125,7 @@ class Jugador:
         self.talleres = {}           # el oficio de mecánico y tus talleres: {"practica", "mios": {lugar: estado}, "arreglados"} (talleres.py)
         self.justicia = {}           # el juicio y la cárcel: {"causa", "preso", "fugado", "contactos", "trato", "sumario", "salida", "certificado"...} (justicia.py)
         self.iglesia = {}            # la vida en las iglesias: {"base": estadísticas confesadas, "penitencia", "coro", "boda", "cepillo", "hoy"...} (iglesias.py)
+        self.tactica = {}            # el mercado negro: {"receptadores", "suministro", "mercancia", "vendidos", "ofertas"...} (tactica.py)
         self.limpieza = {}           # el agua limpia: {"zonas": {zona: 0-100}, "bolsa": [basura pescada], "kilos": {zona: kg}, "balneario", "dia"} (limpieza.py)
         self.hangares = {}           # tus plazas de hangar: {campo: {"propia", "naves": [fichas], "pagado": día, "debe": euros}} (vuelo.py)
         self.tributos = {}           # bandas que te pagan por dejarles estar: {banda: {"euros", "hasta"}}

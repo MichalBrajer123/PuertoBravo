@@ -7,6 +7,8 @@ TECLAS = {
         ("C", tr("dónde estoy: calle, barrio y hacia dónde miro. Con Mayúsculas añade las coordenadas")),
         ("V", tr("estado: salud, dinero, arma, nivel de búsqueda y vehículo")),
         ("T", tr("hora, día y tiempo que hace")),
+        (tr("Mayúsculas T"), tr("información táctica: el semáforo más cercano hacia donde vas, de qué color está para ti y cuántos segundos le faltan para cambiar; y si te busca la policía, "
+                             "a cuántos metros y hacia dónde está la patrulla más cercana, si viene hacia ti, y cuánto te falta para perderla")),
         ("O", tr("objetivo de la misión o del trabajo en curso: dice primero dónde está, a cuántos metros, en qué dirección y, si se mueve, hacia dónde va, y después lo demás. "
               "Si el objetivo se mueve o corre el tiempo, una pulsación dice solo eso, y dos seguidas leen la explicación entera. En un golpe preparado con tu banda dice además la fase y quién hace qué; "
               "con un vuelo comercial o un aparato secuestrado, adónde tienes que llevarlo")),
@@ -74,6 +76,8 @@ TECLAS = {
         (tr("En caída libre"), tr("con el paracaídas, tras saltar de un aparato o desde lo alto de un sitio de salto: la S, Intro o Espacio lo abren; si no, se abre solo, más abajo, con una toma dura. "
                            "Abierto, izquierda y derecha giran, flecha arriba avanza más y flecha abajo frena: frenar al llegar al suelo es tomar tierra con suavidad. La W dice la altura y dónde está la diana, que marca el GPS")),
         ("U", tr("caminar solo: con un destino marcado en el GPS, el personaje sigue la ruta él solo hasta llegar. Mantén Mayúsculas para que corra. Cualquier flecha, o la U otra vez, lo detiene")),
+        (tr("Mayúsculas I"), tr("junto a un coche aparcado, mirar por la ventanilla: el modelo, el color, cómo está, si tiene alarma, si la puerta tiene el seguro puesto y si se ve algo de valor dentro. "
+                             "Lo que se ve te lo llevas si robas el coche; pulsándola otra vez enseguida, rompes la ventanilla y coges solo eso")),
     ],
     "coche": [
         (tr("Flecha arriba"), tr("acelerar")),

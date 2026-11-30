@@ -32,7 +32,9 @@ POR_DEFECTO = {
     "motor_al_subir": True,        # al subir a un vehículo, el motor arranca solo; con no, se arranca con Mayúsculas E (issue 61)
     "sucesos": True,
     "limpieza_agua": True,         # el agua limpia (issue 67): la basura que pescas va a una bolsa, el trabajo de limpieza y el agua que mejora o empeora
-    "contaminadores": True,        # a veces un barco o un camión tira basura cerca del agua donde estás: denunciarlo o encargarte tú
+    "contaminadores": True,
+    "mercado_negro": True,         # el mercado negro (1.8.1, tactica.py): encargos de suministro, receptadores de coches y reventa por barrio
+    "coches_a_la_vista": True,     # coches aparcados con algo de valor a la vista, sin el seguro echado o con algún golpe (tactica.py)        # a veces un barco o un camión tira basura cerca del agua donde estás: denunciarlo o encargarte tú
     "sucesos_apagados": [],        # los sucesos callejeros que no quieres que salgan, por su id (Opciones, La calle)
     "servidores": [],
     "comp_sin_interes": [],        # categorías de componentes que no quieres ver ni que te avisen: idioma, voces, documentacion, sonidos, mod              # servidores en línea guardados: nombre, dirección y huella de su certificado

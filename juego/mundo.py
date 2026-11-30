@@ -115,6 +115,9 @@ SECCIONES_JUSTICIA = ("justicia", "cargos_justicia", "abogados", "jueces", "juzg
 # El oficio de mecánico y tu taller (talleres.json, talleres.py, issue 72): los números y las frases, los talleres del mapa, las
 # averías y los trabajos, las herramientas, las piezas, los clientes, las máquinas y las tareas de entre coches
 SECCIONES_TALLERES = ("talleres", "talleres_mapa", "averias_taller", "herramientas_taller", "piezas_taller", "clientes_taller", "maquinas_taller", "tareas_taller")
+# Información táctica y mercado negro (tactica.json, tactica.py, 1.8.1): los números y las frases, lo que se ve dentro de los coches
+# aparcados, las mercancías y los contactos de los encargos de suministro y lo que se paga en cada barrio
+SECCIONES_TACTICA = ("tactica", "a_la_vista", "mercancias", "contactos_suministro", "mercado_barrios")
 SECCIONES_OCIO = ("ocio", "juegos_ocio", "rivales_ocio", "zonas_dardos", "palos_golf", "hoyos_golf", "mesas_poquer", "caballos", "presas_caza",
                   "licencias_ocio", "pruebas_deportivas")
 # Contenido para adultos de la noche con alguien: cada archivo y sus secciones. Los mods las suman o las sustituyen por id.
@@ -240,6 +243,13 @@ def cargar_datos(con_mods=True, traducir=True):
     for clave in SECCIONES_TALLERES:
         v = tal.get(clave, [])
         d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
+    try:
+        tac = _leer_json(os.path.join(rutas.DATOS, "tactica.json"))
+    except (OSError, ValueError):
+        tac = {}                                               # unos datos antiguos, sin el archivo: el mercado negro vale lo de serie
+    for clave in SECCIONES_TACTICA:
+        v = tac.get(clave, [])
+        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
     from . import gente
     try:
         gen = _leer_json(os.path.join(rutas.DATOS, "gente.json"))
@@ -279,7 +289,7 @@ def cargar_datos(con_mods=True, traducir=True):
                 continue
             for nuevo in mod.get("gente", []) if isinstance(mod.get("gente", []), list) else []:      # las listas de la gente se suman, o se sustituyen si el mod lo pide
                 d["gente"] = [gente.fusionar_gente(d["gente"][0] if d["gente"] else {}, nuevo)]
-            for clave in ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO + SECCIONES_ACUSTICA + SECCIONES_LIMPIEZA + SECCIONES_IGLESIAS + SECCIONES_ESTADIO + SECCIONES_TRABAJOS_MUNDO + SECCIONES_MUSEOS + SECCIONES_JUSTICIA + SECCIONES_TALLERES:
+            for clave in ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO + SECCIONES_ACUSTICA + SECCIONES_LIMPIEZA + SECCIONES_IGLESIAS + SECCIONES_ESTADIO + SECCIONES_TRABAJOS_MUNDO + SECCIONES_MUSEOS + SECCIONES_JUSTICIA + SECCIONES_TALLERES + SECCIONES_TACTICA:
                 for nuevo in mod.get(clave, []):
                     lista = d[clave]
                     ident = nuevo.get("id")
@@ -355,6 +365,7 @@ def cargar_datos(con_mods=True, traducir=True):
     from . import museos                                       # noqa: F401  (apunta sus ajustes al cargarse)
     from . import justicia                                     # noqa: F401  (apunta sus ajustes al cargarse)
     from . import talleres                                     # noqa: F401  (apunta sus ajustes al cargarse)
+    from . import tactica                                      # noqa: F401  (apunta sus ajustes al cargarse)
     from . import agente, ajustes, alquiler, atracos, bolsa, capo, compra, contratos, convivencia, dependiente, desguace, domicilio, encuentros, escolta, honrado, locales, mochila, necesidades, ocio, pactos, persecucion, reacciones, recompensas, reconquista, vestuario      # noqa: F401  (cada uno apunta sus ajustes al cargarse)
     from . import defensa                                      # noqa: F401  (el gas pimienta: apunta sus ajustes al cargarse)
     ajustes.configurar_todos(d)
@@ -369,6 +380,7 @@ def cargar_datos(con_mods=True, traducir=True):
     museos.configurar(d)                                       # los museos, sus salas y piezas, los grupos, las exposiciones y los recuerdos del padre
     justicia.configurar(d)                                     # los cargos, los abogados, los jueces, los juzgados, los presos y la fuga
     talleres.configurar(d)                                     # los talleres, las averías, las herramientas, las piezas y los clientes (issue 72)
+    tactica.configurar(d)                                      # lo que se ve en los coches, las mercancías, los contactos y los barrios (1.8.1)
     return d
 
 
