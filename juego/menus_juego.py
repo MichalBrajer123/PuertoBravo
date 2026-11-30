@@ -1161,6 +1161,16 @@ def opciones(app):
                   "En la cooperativa de Villaseca, los jornales del tío Anselmo según la estación y el tiempo (arar y cosechar con el tractor, varear la aceituna, vendimiar y cargar sacos) "
                   "y una parcela alquilada para sembrar, cuidar y vender tu cosecha. Y el ferry a Isla Tortuga: billete y travesía de pasajero, de marinero o, con la licencia, de patrón. "
                   "Cada sitio tiene su contrato fijo. Con no, la mina, la cooperativa y la terminal del ferry son lo que eran. En un servidor en línea solo se viaja en el ferry de pasajero.")),
+            si_no("mercado_negro", tr("Mercado negro: encargos de suministro, receptadores y reventa por barrio"),
+                  tr("Con sí, que es lo de serie, en el móvil hay una sección Mercado negro. Cada día, unos contactos piden una cantidad de una mercancía con un plazo: tú decides si asaltas "
+                     "el local que la guarda, si la compras o si la produces en un sitio tuyo, y la entregas en persona. Tras unos cuantos coches robados te llaman los receptadores: "
+                     "cada desguace busca hoy unos modelos y paga una prima por ellos. Y lo que se paga por la mercancía cambia cada día y en cada barrio, también lo de las sustancias "
+                     "con el contenido para adultos. Con no, nada de esto aparece y los precios son los de siempre. En un servidor en línea no hay mercado negro: el dinero lo arbitra el servidor.")),
+            si_no("coches_a_la_vista", tr("Coches aparcados con algo dentro"),
+                  tr("Con sí, que es lo de serie, en algunos coches aparcados se ve algo de valor desde la ventanilla, como un portátil o una cámara, que te llevas si robas el coche "
+                     "o rompiendo la ventanilla; alguno tiene la puerta sin el seguro echado, y otros algún golpe. Cada plaza cambia cada día. Mirar por la ventanilla, con Mayúsculas I, "
+                     "dice además el modelo, el color, cómo está y si tiene alarma, con esta opción o sin ella. Con no, los coches aparcados son como antes. En un servidor en línea "
+                     "no hay nada que coger dentro.")),
         ], tr("Ser buena persona, delincuente o las dos cosas: cuánto pesan el prestigio y la fama, los impuestos, los antecedentes y las relaciones.")),
         Opcion(tr("Personas e inteligencia artificial"), lambda: __import__("juego.menus_charla", fromlist=["x"]).opciones_ia(app),
                ayuda=tr("Cómo contestan las personas de la calle cuando les escribes lo que quieres: con el motor del juego o con una inteligencia artificial.")),
@@ -1705,7 +1715,7 @@ def movil(p):
                                "las carreras aéreas y lo que has sacado de los pecios.")),
                   ] + ([Opcion(lambda: p.limpieza_txt(), lambda: menu_agua(p),
                                ayuda=tr("Cómo está el agua de cada zona, lo que has sacado de cada una y lo que llevas en la bolsa de basura."))] if p.cfg["limpieza_agua"] else []) + \
-                  __import__("juego.ciudad_viva", fromlist=["x"]).opciones_movil(p, Opcion) + [
+                  __import__("juego.ciudad_viva", fromlist=["x"]).opciones_movil(p, Opcion) +                   __import__("juego.tactica", fromlist=["x"]).opciones_movil(p, Opcion) + [
                   Opcion(tr("Estadísticas"), estadisticas, ayuda=tr("Las cifras de tu partida: misiones, dinero, tiempo jugado, lugares visitados, distancias y más."))]
         return lista
     def ops_y_llamada():
@@ -1881,6 +1891,8 @@ def lugar(p, l):
             acrobacias.con_salto(p, l, app.pila[-1], Opcion)     # desde lo alto de un hotel, por ejemplo, se salta en paracaídas
         from . import locales
         locales.opciones_lugar(p, l, app.pila[-1])               # trabajar de dependiente, y tomar un local o llevarlo (issue 55)
+        from . import tactica
+        tactica.opciones_lugar(p, l, app.pila[-1])               # el encargo de suministro: entregar, comprar, asaltar o producir (tactica.py)
     # el menú del local: lo de abajo se le añade solo si sigue arriba (una cita interactiva abre el suyo encima)
     menu_local = app.pila[-1] if not en_coche and app.pila and isinstance(app.pila[-1], Menu) and app.pila[-1] is not p else None
     if p.acompanante:
@@ -2678,7 +2690,7 @@ def _desguace(p, l):
     from . import desguace
 
     def precio():
-        return desguace.precio(p, v)
+        return p.precio_receptador(v, desguace.precio(p, v), l)       # si hoy lo busca el receptador de este desguace, con su prima (tactica.py)
 
     def vender():
         if v.tag:
@@ -2702,16 +2714,19 @@ def _desguace(p, l):
         p.quitar_vehiculo(v)
         j.x, j.y = l.x, l.y
         j.stats["vendidos"] += 1
+        prima = p.prima_receptador(v, l)
         desguace.apuntar_venta(p, l, v)
         if dicho:
             p.decir(dicho)
+        if prima:
+            p.receptador_vendido(v, l)
         p.dar_dinero(n, tr('Vendes {nombre}').format(nombre=(v.nombre)))
     def texto():
         n = precio()
         if n <= 0:
             return tr('{nombre}: aquí no lo compran. {motivo}').format(nombre=(v.nombre), motivo=(desguace.por_que_no(v)))
         extra = desguace.gastado_en_mejoras(v) and not desguace.robado(v)
-        return tr('Vender {nombre} por {precio} euros').format(nombre=(v.nombre), precio=(n)) + (tr(", con parte de lo que pagaste en mejoras") if extra else "")
+        return tr('Vender {nombre} por {precio} euros').format(nombre=(v.nombre), precio=(n)) + (tr(", con parte de lo que pagaste en mejoras") if extra else "") +             (tr(", con la prima del receptador: hoy busca este modelo") if p.prima_receptador(v, l) else "")
     m = _menu_lugar(p, l, [Opcion(texto, vender,
                                   ayuda=tr("Te pagan al momento y el vehículo desaparece. Dan más cuanto más vale y mejor está, y menos si es robado o si ya les has vendido otros del mismo modelo. "
                                            "De uno tuyo, comprado o mejorado en un taller, te devuelven además parte de lo que pagaste en mejoras. Un autobús, un barco o una aeronave se pagan como chatarra; "

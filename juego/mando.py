@@ -156,6 +156,8 @@ MENU_ACCIONES = [
     (tr("Tiempo lento: ponerlo o quitarlo"), K.K_BACKSPACE, 0, "ambos", None, tr("Todo va más despacio mientras te quede concentración."), False),
     (tr("Fijar a cualquiera, no solo a los enemigos"), K.K_q, S, "ambos", None, tr("Recorre a todos los que hay cerca, también a quien no te ha atacado."), False),
     (tr("Lista de armas"), K.K_i, 0, "ambos", None, tr("Abre la lista de tus armas para elegir una."), False),
+    (tr("Información táctica: el semáforo y la policía"), K.K_t, S, "ambos", None, tr("El semáforo más cercano hacia donde vas, su color y cuánto le falta para cambiar; y si te buscan, la patrulla más cercana y cuánto te falta para perderla."), False),
+    (tr("Mirar por la ventanilla del coche aparcado"), K.K_i, S, "pie", None, tr("El modelo, el color, cómo está, si tiene alarma o el seguro puesto y si se ve algo de valor dentro. Otra vez enseguida, rompes la ventanilla y coges lo que se ve."), False),
     (tr("Usar un botiquín"), K.K_z, 0, "ambos", None, None, False),
     (tr("Tus sustancias"), K.K_z, S, "ambos", "adultos", None, False),
     (tr("Tu perro: que busque por el olfato"), K.K_y, 0, "pie", "perro", tr("Busca el objeto más cercano y te lo marca en el GPS."), False),

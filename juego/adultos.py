@@ -448,8 +448,9 @@ class Adultos:
     def precio_calle(self, ident):
         s = self.sustancia(ident)
         x, y = self.pos()
-        extra = 1.2 if self.mundo.barrio(x, y)["id"] in self.j.territorios else 1.0
-        return int(s["precio"] * 1.7 * extra)
+        b = self.mundo.barrio(x, y)["id"]
+        extra = 1.2 if b in self.j.territorios else 1.0
+        return int(s["precio"] * 1.7 * extra * self.factor_barrio(b))      # lo que se paga hoy en este barrio (tactica.py)
 
     def ofrecer_mercancia(self):
         """Vender al menudeo al peatón que tienes al lado."""

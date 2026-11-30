@@ -73,7 +73,7 @@ def _taller(c, **filtro):
 # ====================================================================== el mundo y las opciones
 def test_el_mundo_lleva_los_talleres_sin_cambiar_la_huella():
     m = mundo()
-    assert m["huella"] == "addff00016e2b189"
+    assert m["huella"] == "153fd370ade3797f"
     d = ST.talleres_validos(m)
     assert d is not None and TALLER in d["lugares"] and "taller_poligono" in d["lugares"]
     assert d["lugares"][TALLER]["m"] == "puerto_bravo"
@@ -750,11 +750,11 @@ def test_los_sonidos_nuevos_estan_en_todos_los_packs():
     from juego import catalogo_sonidos, rutas, sintesis
     nuevos = ("taller_aviso", "taller_aceptado", "taller_cliente", "taller_listo")
     S = sintesis.generar()
-    assert set(nuevos) <= set(S) and sintesis.VERSION_CACHE >= 40 and len(S) == 486
+    assert set(nuevos) <= set(S) and sintesis.VERSION_CACHE >= 40 and len(S) == 493
     nombres = {n for lista in catalogo_sonidos.SONIDOS.values() for n, _, _ in lista}
     assert set(nuevos) <= nombres
     for carpeta in ("por_defecto", "alternativo", "envolvente", "realista", "retro"):
         archivos = set(sintesis.archivos_de(os.path.join(rutas.DATA, "sonidos", carpeta)))
-        assert set(nuevos) <= archivos and len(archivos) == 486, carpeta
+        assert set(nuevos) <= archivos and len(archivos) == 493, carpeta
     genny = os.path.join(rutas.base(), "componentes_extra", "sonidos_genny", "pack")
     assert set(nuevos) <= {os.path.splitext(f)[0] for f in os.listdir(genny)}

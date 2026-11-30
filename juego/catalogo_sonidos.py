@@ -64,6 +64,7 @@ SONIDOS = {
         ("semaforo_pio", tr("Semáforo, pío lento"), tr("Los coches de la avenida están parados: puedes cruzar la avenida, andando hacia el este o hacia el oeste.")),
         ("semaforo_rojo", tr("Semáforo en rojo, al volante"), tr("Conduces tú y el semáforo del próximo cruce está en rojo, o se acaba de poner en rojo: dos notas graves que bajan.")),
         ("semaforo_verde", tr("Semáforo en verde, al volante"), tr("Conduces tú y el semáforo del próximo cruce está en verde, o se acaba de poner en verde: dos notas agudas que suben.")),
+        ("info_tactica", tr("Información táctica"), tr("Pides la información táctica con Mayúsculas T: el chasquido de una radio y dos pitidos cortos que suben. Después, el semáforo y la policía.")),
         ("cursor_mapa", tr("Cursor del explorador de mapa"), tr("El cursor del explorador de mapa ha pasado al cruce siguiente. También suena al leer un tablón dentro de un local.")),
         ("sonar", tr("Sensor de proximidad"), tr("Al volante, hay un vehículo delante: pita más rápido y más agudo cuanto más cerca está. También es el pitido de frío o caliente al buscar tesoros.")),
         ("bordillo", tr("Bordillo"), tr("En conducción libre, te sales de la calzada por el lado en el que suena.")),
@@ -140,6 +141,7 @@ SONIDOS = {
     "conducir": [
         ("motor_coche", tr("Motor de coche"), tr("El motor de un coche. Sube de tono con la velocidad.")),
         ("motor_deportivo", tr("Motor de deportivo"), tr("El motor de un deportivo, más bronco que el de un coche normal.")),
+        ("motor_superdeportivo", tr("Motor de superdeportivo"), tr("El motor de los superdeportivos, como el Zafiro Relámpago o el Tormenta Ónice: doce cilindros finos, más agudo y redondo que el de un deportivo.")),
         ("motor_moto", tr("Motor de moto"), tr("El motor de una moto.")),
         ("motor_camion", tr("Motor de camión o autobús"), tr("El motor de un camión o de un autobús, grave y pesado.")),
         ("motor_furgoneta", tr("Motor de furgoneta o todoterreno"), tr("El motor de una furgoneta o de un todoterreno.")),
@@ -173,6 +175,7 @@ SONIDOS = {
         ("alarma", tr("Alarma de coche"), tr("Ha saltado la alarma de un vehículo o de un local.")),
         ("ganzua", tr("Ganzúa"), tr("Estás forzando la cerradura de un vehículo.")),
         ("cristal", tr("Cristales rotos"), tr("Se rompe un cristal: una ventanilla o un escaparate.")),
+        ("ventanilla", tr("Mirar por la ventanilla"), tr("Miras dentro de un coche aparcado con Mayúsculas I: dos toques de nudillo en el cristal y las manos que se apoyan.")),
         ("fuego", tr("Fuego"), tr("Un vehículo o un edificio está ardiendo. Si es un vehículo, va a explotar: aléjate.")),
     ],
     "transporte": [
@@ -321,6 +324,10 @@ SONIDOS = {
         ("campanilla_tienda", tr("Campanilla de la puerta de la tienda"), tr("Trabajando detrás del mostrador, entra un cliente: dos golpes de campanita.")),
         ("escaner_caja", tr("Lector de la caja"), tr("Pasas por caja lo que lleva el cliente: un pitido corto por cada cosa.")),
         ("reponer", tr("Reponer género"), tr("Repones un estante o colocas un pedido: cajas de cartón que se dejan en el estante y latas que tintinean.")),
+        ("receptador", tr("Receptador"), tr("Te llaman los receptadores, o vendes en un desguace un coche que buscaban hoy: el móvil que vibra dos veces y dos notas graves que suben.")),
+        ("suministro_encargo", tr("Encargo de suministro"), tr("Aceptas un encargo de suministro o te dicen quién guarda la mercancía: un bolígrafo que rasca en una libreta y la libreta que se cierra.")),
+        ("suministro_entrega", tr("Entrega de mercancía"), tr("Entregas un encargo de suministro, o cargas la mercancía de un almacén: dos cajas de cartón en el suelo y tres notas que suben.")),
+        ("suministro_producir", tr("Producir mercancía"), tr("Produces mercancía para un encargo en un sitio tuyo: una máquina que golpea a compás, con su silbido de aire.")),
     ],
     "avisos": [
         ("menu_mover", tr("Menú, pasar de opción"), tr("Pasas de una opción a otra en un menú.")),

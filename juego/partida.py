@@ -56,6 +56,7 @@ from .acrobacias import Acrobacias
 from .escuelas import Escuelas
 from .pecios import Pecios
 from .limpieza import Limpieza
+from .tactica import Tactica
 from .defensa import Defensa
 from .iglesias import Iglesias
 from .estadio import Estadio
@@ -110,7 +111,7 @@ def migrar(d):
 
 class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3, Adultos, Vida, Online, EnLinea, Charla, Intimidad, Necesidades, Azar, Combustible, Realismo, MisVehiculos, Calle, Guerra,
               Domicilio, Atracos, Golpes, Vuelo, Pactos, Contratos, Reacciones, Convivencia, Agente, Compra, Reconquista, Escolta, Destinos, Honrado,
-              Alquiler, Mochila, Bolsa, Capo, Imperio, Persecucion, Recompensas, Tuneo, Acrobacias, Escuelas, Pecios, Limpieza, Defensa, Iglesias, Estadio, Universidad, Biblioteca, TrabajosMundo, Museos, Justicia, Talleres, TallerRed):
+              Alquiler, Mochila, Bolsa, Capo, Imperio, Persecucion, Recompensas, Tuneo, Acrobacias, Escuelas, Pecios, Limpieza, Tactica, Defensa, Iglesias, Estadio, Universidad, Biblioteca, TrabajosMundo, Museos, Justicia, Talleres, TallerRed):
     pausa_mundo = False
 
     def __init__(self, app, guardado=None, personaje=None):
@@ -230,6 +231,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.escuelas_iniciar()          # retos de las escuelas de vuelo y de navegación (escuelas.py)
         self.pecios_iniciar()            # buceo con propulsor y pecios (pecios.py)
         self.limpieza_iniciar()          # el agua limpia: la basura, la limpieza y quien tira basura (limpieza.py)
+        self.tactica_iniciar()           # información táctica, la ventanilla y el mercado negro (tactica.py)
         self.iglesias_iniciar()          # la vida en las iglesias: la procesión que suena y las campanas que llaman a misa (iglesias.py)
         self.estadio_iniciar()           # el Atlético Bravo: el público del estadio que se oye desde la calle (estadio.py)
         self.museos_iniciar()            # los museos y el cementerio (museos.py)
@@ -908,6 +910,8 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
                 self.decir(self.necesidades_txt().strip() or tr("La vida realista está desactivada: no pasas hambre, sed ni sueño. Se activa en Opciones, Combate y dificultad."), True)
             else:
                 self.estado()
+        elif k == pygame.K_t and mayus:
+            self.info_tactica()                                  # el semáforo, la patrulla más cercana y cuánto falta para perderla (tactica.py)
         elif k == pygame.K_t:
             self.decir(tr("Son las {hora}, {fecha}. {cielo} {dia_txt}").format(hora=self.hora_txt(), fecha=self.fecha_txt(), cielo=tr('Llueve.') if self.lluvia else tr('Cielo despejado.'), dia_txt=self.dia_txt()).strip(), True)
         elif k == pygame.K_o:
@@ -1006,6 +1010,8 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
                 self.alternar_sirena()
             else:
                 self.decir(tr("La tecla P pesca cuando estás en el mar y enciende la sirena en los vehículos de emergencias."), True)
+        elif k == pygame.K_i and mayus and not j.veh:
+            self.mirar_ventanilla()                              # mirar por la ventanilla del coche aparcado de al lado (tactica.py)
         elif k == pygame.K_i:
             mj.menu_armas(self)
         elif k == pygame.K_LCTRL or k == pygame.K_RCTRL:
@@ -2160,6 +2166,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.actualizar_trabajo(dt)
         self.actualizar_extras(dt)
         self.actualizar_limpieza(dt)                             # quien tira basura cerca del agua (limpieza.py)
+        self.actualizar_tactica(dt)                              # el teléfono de los receptadores (tactica.py)
         self.actualizar_defensa(dt)                              # el gas pimienta: quien lo ha recibido tose hasta que se le pasa (defensa.py)
         self.actualizar_iglesias(dt)                             # las campanas de misa y la banda de la procesión (iglesias.py)
         self.actualizar_estadio(dt)                              # el público del Municipal cuando juega en casa el Atlético (estadio.py)
@@ -2266,6 +2273,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         from . import locales
         locales.dia(self)                                        # los locales que has tomado: lo que dan y lo que trama su dueño de antes (issue 55)
         self.dia_limpieza()                                      # el agua que nadie limpia se ensucia un poco (limpieza.py)
+        self.dia_tactica()                                       # un encargo de suministro que pasa la gracia se pierde (tactica.py)
         self.dia_iglesias()                                      # los cepillos y la boda a la que no fuiste (iglesias.py)
         self.dia_estadio()                                       # las apuestas al fútbol y el final de la temporada (estadio.py)
         self.dia_biblioteca()                                    # los préstamos que vencen y los que van con retraso (biblioteca.py)
@@ -2586,6 +2594,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
                 v.cerrado = True
                 v.con_alarma = pl["azar"] < 0.35
                 v.plaza = pl["id"]
+                self.ventanilla_preparar(v, pl, m.id)                    # lo que se ve dentro, el seguro y los golpes de hoy (tactica.py)
                 self.plazas_activas[pl["id"]] = v
                 self.vehiculos.append(v)
         # vehículos de servicio aparcados ante su edificio (ambulancia, patrulla, taxi, autobús...)

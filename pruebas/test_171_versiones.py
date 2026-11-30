@@ -459,7 +459,7 @@ def test_2_servidor_nuevo_vacio_entra_primero_el_juego_de_ahora_y_luego_el_de_la
     assert s.ev("[srv.mundo['version'], len(srv.mundo['armas'])]") == [VERSION, 44]      # el servidor no retrocede
     assert vieja.ev("hasta(\"'cosas que tu versión del juego no tiene' in dicho(10)\", 8)"), vieja.ev("dicho(5)")
     dicho = vieja.ev("dicho(10)")
-    assert "7 armas" in dicho and "Escopeta de corredera" in dicho and "Un vehículo" in dicho and "el mismo para todos" in dicho, dicho
+    assert "7 armas" in dicho and "Escopeta de corredera" in dicho and "4 vehículos: Furgón de la Unidad Borrasca, Quimera Doce" in dicho and "el mismo para todos" in dicho, dicho
     hecho = jugar_juntos(taller, s, nueva, vieja)
     assert hecho[-1] == "corte y reconexion" and "explosivo" in hecho, hecho
     parar_y_volver(taller, s, nueva, vieja, CFG_JUNTOS)
