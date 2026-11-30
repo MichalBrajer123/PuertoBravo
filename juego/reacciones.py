@@ -212,6 +212,8 @@ class Reacciones:
             return "frases_recluta_no_fama", tr("Para tener banda necesitas un territorio. Conquista o compra un barrio primero.")
         if j.banda >= sistemas.cupo(j):
             return "x", sistemas.sin_sitio_en_banda(j)
+        if self.bp_puede_fundar():
+            return "x", self.bp_puede_fundar()
         if f["edad"] > AJ("recluta_edad_max"):
             return "frases_recluta_no_edad", tr("Con su edad no se unirá nunca: no insistas.")
         if G.caracter(f["caracter"])["valor"] * 100 < AJ("recluta_valor"):         # foro, 1.7.6: se dice que no cambiará, para no insistir
@@ -239,6 +241,7 @@ class Reacciones:
         if j.dinero < prima:
             return False, tr('{n} se uniría, pero quiere una prima de {prima} euros para dejar lo que tiene, y no te llega.').format(n=(n), prima=(prima))
         j.dinero -= prima
+        self.bp_invertir(prima)
         j.banda += 1
         if not j.banda_nombre:
             j.banda_nombre = random.choice(G.lista("bandas_propias"))
@@ -251,6 +254,7 @@ class Reacciones:
         q.sigue_hasta = None
         nuevo = self.banda_alta(n, f.get("genero"), nervios=30 + 60 * G.caracter(f["caracter"])["valor"], lealtad=min(95, 50 + f["confianza"] / 2))
         q.bid = nuevo["id"] if nuevo else None
+        self.bp_al_crecer()
         self.son("pareja", cat="interfaz", vol=0.5)
         from .sistemas import alias_de
         return True, (AJ.frase("frases_recluta_si", nombre=n, banda=j.banda_nombre, alias=alias_de(j))

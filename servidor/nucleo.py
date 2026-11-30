@@ -2789,12 +2789,19 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad):
         self._a_todos({"t": "aviso", "texto": es("%s ha fundado la banda %s.") % (j.nombre, nombre), "son": "territorio"}, menos=j)
         self._a_todos({"t": "de_banda", "id": j.id, "banda": j.banda})
 
+    def _banda_llena(self, banda):
+        """La opción del dueño: cuántos caben en una banda (con 0, sin límite)."""
+        tope = int(self.cfg.get("banda_miembros_max", 0) or 0)
+        return bool(tope) and len(self.alm.miembros(banda)) >= tope
+
     def _m_banda_invitar(self, j, m):
         o = self.jugadores.get(m.get("a"))
         if j.banda is None or j.rango not in ("jefe", "mano"):
             return self._aviso(j, es("Solo el jefe y su mano derecha pueden invitar."))
         if o is None or not o.dentro or o.banda is not None:
             return self._aviso(j, es("Esa persona no está, o ya tiene banda."))
+        if self._banda_llena(j.banda):
+            return self._aviso(j, es("La banda ya está al completo: en este servidor una banda puede tener %d miembros como mucho.") % int(self.cfg["banda_miembros_max"]))
         f = self.alm.banda(j.banda)
         self.invitaciones_banda[o.id] = {"banda": j.banda, "de": j.nombre, "hasta": time.monotonic() + 180}
         self._enviar(o, {"t": "banda_invita", "banda": j.banda, "nombre": f["nombre"], "de": j.nombre})
@@ -2806,6 +2813,8 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad):
             return self._aviso(j, es("Esa invitación ya no vale."))
         if not m.get("si"):
             return
+        if self._banda_llena(inv["banda"]):
+            return self._aviso(j, es("Esa banda se ha llenado mientras te lo pensabas."))
         self.alm.meter_miembro(j.cuenta, inv["banda"])
         j.banda, j.rango = inv["banda"], "miembro"
         self._banda_difundir(j.banda)

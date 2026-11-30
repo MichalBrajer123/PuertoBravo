@@ -219,6 +219,7 @@ class Pactos:
         banda = self.banda_interesada(b)
         if b["id"] in j.territorios or not self.pagar(euros):
             return False
+        self.bp_invertir(euros)                                  # lo que has pagado por el barrio cuenta si disuelves la banda (banda_propia.py)
         j.territorios.append(b["id"])
         j.barrios_banda.pop(b["id"], None)
         self._apuntar_trato(banda, "comprar", b["id"])

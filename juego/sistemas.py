@@ -227,28 +227,27 @@ def opciones_taller(p, v, Opcion):
 # ============================================================ banda propia
 PRECIO_RECLUTA = 400
 SUELDO = 60
-TOPE_BANDA = 10                  # de serie, si los datos no dicen otra cosa (vida.json, capo, banda_tope)
+TOPE_BANDA = 60                  # de serie, si los datos no dicen otra cosa (banda_propia.json, tope)
 
 
 def tope_banda():
-    """Lo más que puede mantener un jefe, tenga los barrios que tenga (vida.json, capo, banda_tope)."""
-    from .capo import AJ as CAPO
-    try:
-        return max(1, CAPO.entero("banda_tope"))
-    except (KeyError, TypeError, ValueError):
-        return TOPE_BANDA
+    """Lo más que puede mantener un jefe, tenga lo que tenga (banda_propia.json, tope)."""
+    from . import banda_propia
+    return banda_propia.tope()
 
 
 def cupo(j):
-    """Cuánta gente puede tener la banda: uno más por cada territorio, hasta el tope. Sin territorios, no hay banda."""
-    return min(tope_banda(), len(j.territorios) + 1) if j.territorios else 0
+    """Cuánta gente puede tener la banda: según tus barrios, tu sede y tu fama, hasta el tope (banda_propia.py). Sin
+    territorios, no hay banda."""
+    from . import banda_propia
+    return banda_propia.cupo(j)
 
 
 def sin_sitio_en_banda(j):
-    """Por qué no cabe nadie más en la banda: le faltan barrios, o ya está al completo."""
+    """Por qué no cabe nadie más en la banda: le faltan barrios, sede o fama, o ya está al completo."""
     if cupo(j) >= tope_banda():
-        return tr('Tu banda ya está al completo: {tope} es lo más que puede mantener un jefe, tengas los barrios que tengas.').format(tope=tope_banda())
-    return tr('Con {len} territorios no puedes mantener a más de {cupo}. Conquista otro barrio.').format(len=(len(j.territorios)), cupo=(cupo(j)))
+        return tr('Tu banda ya está al completo: {tope} es lo más que puede mantener un jefe, tengas lo que tengas.').format(tope=tope_banda())
+    return tr('Con {len} territorios no puedes mantener a más de {cupo}. Conquista otro barrio, consigue una sede más grande o gana fama en la calle.').format(len=(len(j.territorios)), cupo=(cupo(j)))
 
 
 def miembros_presentes(p):
@@ -261,15 +260,21 @@ def reclutar(p):
         return False, tr("Para tener banda necesitas un territorio. Conquista un barrio primero.")
     if j.banda >= cupo(j):
         return False, sin_sitio_en_banda(j)
-    if not p.pagar(p.precio("recluta", PRECIO_RECLUTA)):
+    espera = p.bp_puede_fundar()
+    if espera:
+        return False, espera
+    precio = p.precio("recluta", PRECIO_RECLUTA)
+    if not p.pagar(precio):
         return False, ""
+    p.bp_invertir(precio)
     j.banda += 1
     if not j.banda_nombre:
         from . import gente
         j.banda_nombre = random.choice(gente.lista("bandas_propias"))
     nuevo = p.banda_alta()
+    p.bp_al_crecer()
     p.son("pareja", cat="interfaz", vol=0.5)
-    return True, (tr('{n} entra en {banda_nombre}.').format(n=(nuevo['n']), banda_nombre=(j.banda_nombre)) if nuevo else tr('Uno más en {banda_nombre}.').format(banda_nombre=(j.banda_nombre))) + tr(' Ya sois {banda} además de ti. Cada uno cobra {precio} euros cada medianoche.').format(banda=(j.banda), precio=(p.precio('sueldo_banda', SUELDO)))
+    return True, (tr('{n} entra en {banda_nombre}.').format(n=(nuevo['n']), banda_nombre=(j.banda_nombre)) if nuevo else tr('Uno más en {banda_nombre}.').format(banda_nombre=(j.banda_nombre))) + tr(' Ya sois {banda} además de ti. Cada uno cobra {precio} euros cada medianoche.').format(banda=(j.banda), precio=(p.bp_sueldo(nuevo) if nuevo else p.precio('sueldo_banda', SUELDO)))
 
 
 def llamar(p):
@@ -279,20 +284,36 @@ def llamar(p):
         return 0, tr("No tienes a nadie en la banda todavía.")
     if j.veh and p.mundo.tipo == "mar":
         return 0, tr("En mitad del mar no pueden llegar hasta ti.")
-    aqui = {getattr(e, "bid", None) for e in miembros_presentes(p)}
-    de_baja = sum(1 for f in p.banda_fichas() if f.get("baja", 0) >= p.dia and f["id"] not in aqui)      # los heridos en un golpe no acuden hasta curarse
-    faltan = j.banda - len(miembros_presentes(p)) - de_baja
+    p.banda_ligar()
+    presentes = miembros_presentes(p)
+    aqui = {getattr(e, "bid", None) for e in presentes}
+    fichas = p.banda_fichas()
+    de_baja = sum(1 for f in fichas if f.get("baja", 0) >= p.dia and f["id"] not in aqui)      # los heridos en un golpe no acuden hasta curarse
+    from . import banda_propia as BP
+    # acuden primero los que tienen la tarea de acompañarte y los de más rango; los que vigilan, defienden o cobran siguen a lo suyo
+    libres = [f for f in fichas if f["id"] not in aqui and f.get("baja", 0) < p.dia and p.bp_tarea(f)[0] in ("", "acompanar")]
+    libres.sort(key=lambda f: (p.bp_tarea(f)[0] != "acompanar", -BP.rango_de(f)["nivel"], -int(f.get("lealtad", 0))))
+    ocupados = sum(1 for f in fichas if f["id"] not in aqui and f.get("baja", 0) < p.dia and p.bp_tarea(f)[0] not in ("", "acompanar"))
+    hueco = max(0, BP.AJ.entero("acompanan_max") - len(presentes))
+    faltan = min(hueco, len(libres))
     if faltan <= 0:
-        return 0, tr("Ya está toda tu gente contigo.") + (tr(' {v} de baja, curándose.').format(v=(tr('Falta uno, que está') if de_baja == 1 else tr('Faltan {de_baja}, que están').format(de_baja=(de_baja)))) if de_baja else "")
-    for _ in range(faltan):
+        if libres and not hueco:
+            return 0, tr('Ya llevas contigo a {n}: más a la vez no caben en la calle. Manda a alguno a casa si quieres que venga otro.').format(n=len(presentes))
+        return 0, tr("Ya está toda tu gente contigo.") + (tr(' {v} de baja, curándose.').format(v=(tr('Falta uno, que está') if de_baja == 1 else tr('Faltan {de_baja}, que están').format(de_baja=(de_baja)))) if de_baja else "") \
+            + (tr(' Otros {n} siguen con sus tareas.').format(n=ocupados) if ocupados else "")
+    for f in libres[:faltan]:
         a = p.crear_aliado()
-        a.nombre = tr('Uno de {banda_nombre}').format(banda_nombre=(j.banda_nombre))
+        a.nombre = tr('{n}, de {v}').format(n=(f['n']), v=(j.banda_nombre or tr('tu banda')))
         a.salud = 95.0
         a.arma = random.choice(["pistola", "pistola", "bate", "navaja"])
         a.de_banda = True
+        a.bid = f["id"]
     p.banda_ligar()                                              # cada uno es alguien de tu gente, con su nombre
     p.son("notificacion", cat="interfaz", vol=0.5)
-    return faltan, tr('{v} {faltan} de {banda_nombre} y se {v2} a tu lado.').format(v=(tr('Llega') if faltan == 1 else tr('Llegan')), faltan=(faltan), banda_nombre=(j.banda_nombre), v2=(tr('pone') if faltan == 1 else tr('ponen')))
+    resto = len(libres) - faltan
+    return faltan, tr('{v} {faltan} de {banda_nombre} y se {v2} a tu lado.').format(v=(tr('Llega') if faltan == 1 else tr('Llegan')), faltan=(faltan), banda_nombre=(j.banda_nombre), v2=(tr('pone') if faltan == 1 else tr('ponen'))) \
+        + (tr(' Los otros {n} se quedan esperando: más a la vez no caben en la calle.').format(n=resto) if resto else "") \
+        + (tr(' Otros {n} siguen con sus tareas.').format(n=ocupados) if ocupados else "")
 
 
 def despedir(p):
@@ -307,15 +328,15 @@ def paga(p):
     if not j.banda:
         return
     if not j.territorios:
-        j.banda = 0
         despedir(p)
-        p.decir(tr("Te has quedado sin territorios y tu banda se ha disuelto."))
+        p.decir(tr("Te has quedado sin territorios y tu banda se ha disuelto.") + " " + p.bp_disolver(voluntaria=False))
         return
     j.banda = min(j.banda, cupo(j))
-    total = int(p.precio("sueldo_banda", SUELDO) * p.banda_paga_factor()) * j.banda      # la paga que hayas elegido (capo.py)
-    if j.dinero >= total:
-        j.dinero -= total
-        p.decir(tr('Pagas {total} euros a {banda_nombre}.').format(total=(total), banda_nombre=(j.banda_nombre)))
+    total = p.bp_nomina()                                        # la paga que hayas elegido (capo.py), según el rango de cada uno (banda_propia.py)
+    pagado = p.bp_pagar_nomina(total)
+    if pagado is not None:
+        p.decir(tr('Pagas {total} euros a {banda_nombre}.').format(total=(total), banda_nombre=(j.banda_nombre))
+                + (tr(' {n} salen de la caja de la banda.').format(n=pagado[1]) if pagado[1] else ""))
     else:
         p.decir(p.banda_impago() + tr(' Quedan {banda}.').format(banda=(j.banda)))         # se va el menos leal, y los demás se enfadan (capo.py)
         p.rec_impago()
@@ -327,6 +348,7 @@ def alias_de(j):
 
 
 def menu_banda(p, Menu, Opcion, EntradaTexto):
+    from . import menus_banda
     app = p.app
     j = p.j
 
@@ -366,8 +388,8 @@ def menu_banda(p, Menu, Opcion, EntradaTexto):
     m = Menu(app, lambda: tr('Tu banda: {v}. {banda} de {cupo}').format(v=(j.banda_nombre or tr('sin nombre')), banda=(j.banda), cupo=(cupo(j)))
              + (tr('. Tu alias: {alias}').format(alias=(j.alias)) if getattr(j, "alias", "") else ""), [
         Opcion(lambda: tr('Reclutar a alguien: {precio} euros. Tienes {dinero}').format(precio=(p.precio('recluta', PRECIO_RECLUTA)), dinero=(j.dinero)), hacer(reclutar),
-               ayuda=tr('Cada territorio te deja mantener a uno más, hasta {TOPE_BANDA}. Cada miembro cobra cada medianoche lo que diga la paga de la banda; si no puedes pagar, el menos leal se va y los demás se enfadan.').format(TOPE_BANDA=(tope_banda()))),
-        Opcion(tr("Llamar a tu banda"), hacer(llamar), ayuda=tr("Acuden a donde estés, te siguen a pie, suben contigo al vehículo y pelean a tu lado.")),
+               ayuda=tr('Entra como novato. Cada territorio, tu sede y tu fama te dejan mantener a más gente, hasta {TOPE_BANDA}. Cada miembro cobra cada medianoche lo que diga la paga de la banda y su rango; si no puedes pagar, el menos leal se va y los demás se enfadan.').format(TOPE_BANDA=(tope_banda()))),
+        Opcion(tr("Llamar a tu banda"), hacer(llamar), ayuda=tr("Acuden a donde estés, te siguen a pie, suben contigo al vehículo y pelean a tu lado. Vienen pocos a la vez: primero los que tienen la tarea de acompañarte.")),
         Opcion(tr("Tu gente, uno por uno: lo que vale cada cual"), lambda: __import__("juego.golpes", fromlist=["x"]).menu_gente(p),
                ayuda=tr("El nombre de cada uno y su puntería, su conducción, sus nervios y su lealtad. Es lo que cuenta cuando preparas un golpe.")),
         Opcion(tr("Cómo funcionan los golpes preparados"), lambda: __import__("juego.golpes", fromlist=["x"]).como_funciona(p),
@@ -382,7 +404,8 @@ def menu_banda(p, Menu, Opcion, EntradaTexto):
         Opcion(tr("Cambiar el nombre de la banda"), nombrar, ayuda=tr("Escribes el nombre nuevo, de hasta treinta letras. Es como te llaman en la calle.")),
         Opcion(lambda: tr('Tu alias en la calle: {v}').format(v=(j.alias or tr('ninguno, te llaman por tu nombre'))), apodar,
                ayuda=tr("Tu mote como jefe, de hasta treinta letras: los de tu banda te llaman así, y quien se une a ella también. Vacío, te llaman por tu nombre.")),
-    ])
+    ] + (menus_banda.opciones_banda(p, Menu, Opcion, lambda: m.refrescar(False)) if p.bp_activa() else []))
+    m._es_banda = True
     app.abrir(m)
 
 
@@ -895,6 +918,12 @@ def sucesos_territorio(p, azar=None):
     if tipo == "ataque":
         t = azar.choice(j.territorios)
         nombre = _nombre_barrio(p, t)[0]
+        frenado = p.bp_repele(t, banda, azar)                    # los que vigilan o defienden ese barrio (banda_propia.py)
+        if frenado:
+            p.son("barrio_defendido", cat="interfaz")
+            p.decir(frenado)
+            p.cambiar_reputacion(2)
+            return
         if j.banda >= 2 and azar.random() < min(0.9, 0.25 + 0.15 * j.banda):
             p.son("territorio", cat="interfaz")
             p.decir(tr('{banda} ha intentado quedarse con {nombre}, pero {v} los ha echado sin que tuvieras que ir.').format(banda=(banda), nombre=(nombre), v=(j.banda_nombre or tr('tu banda'))))

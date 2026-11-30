@@ -10,7 +10,7 @@ import os
 import numpy as np
 
 SR = 44100
-VERSION_CACHE = 39
+VERSION_CACHE = 40
 PI2 = 2 * np.pi
 
 
@@ -1458,6 +1458,7 @@ def _ocio():
     _sonidos_museo(S)
     _sonidos_justicia(S)
     _sonidos_taller(S)
+    _sonidos_banda(S)
     return S
 
 
@@ -2505,6 +2506,61 @@ def _sonidos_taller(S):
     for n in ("averia_bielas", "averia_turbo", "averia_encendido", "averia_correa", "averia_pastillas", "averia_rodamiento", "averia_caja",
               "averia_suspension", "ralenti_sano", "elevador_taller", "llave_impacto", "carraca", "gato_hidraulico", "compresor", "aceite_cae",
               "diagnosis_pitido", "pistola_pintura", "grua_cabrestante", "chapa_martillo", "telefono_taller"):
+        S[n] = _bordes(S[n], 25)                     # sin chasquido al empezar ni al acabar
+
+
+def _sonidos_banda(S):
+    """Tu banda como organización (issue 73, 1.8.1): disolverla, un ascenso, la caja de la banda, alguien que pide entrar,
+    una sede nueva y el final de la calma, cuando las bandas te olvidan. Cada uno con su semilla (8801 a 8806), para no
+    cambiar ningún otro, y sin parecerse a las señales de orientación ni a los de los territorios."""
+    r = np.random.default_rng(8801)                              # disolverla: una puerta metálica que se cierra, pasos que se alejan y tres notas graves que se apagan
+    d = 2.6
+    di = np.zeros(int(SR * d))
+    _poner(di, _filtro(r.standard_normal(int(SR * 0.5)), 80, 1400) * _decae(0.5, 0.12, 0.002), 0.0, 0.9)
+    _poner(di, (_seno(110, 0.6) + 0.5 * _seno(167, 0.6)) * _decae(0.6, 0.2), 0.0, 0.6)
+    for k in range(5):
+        paso = _filtro(r.standard_normal(int(SR * 0.06)), 120, 1800) * _decae(0.06, 0.015)
+        _poner(di, paso, 0.6 + 0.3 * k, 0.55 * (1 - k / 6.0))
+    for k, f0 in enumerate((220.0, 196.0, 164.8)):
+        _poner(di, _nota(f0, 0.9, 0.35, (1, 0.4, 0.2)), 1.2 + 0.35 * k, 0.5 - 0.1 * k)
+    S["banda_disuelta"] = _norm(di, 0.6)
+    r = np.random.default_rng(8802)                              # un ascenso: dos palmadas en la espalda y tres notas firmes que suben
+    asc = np.zeros(int(SR * 1.1))
+    for t0 in (0.0, 0.16):
+        _poner(asc, _filtro(r.standard_normal(int(SR * 0.05)), 300, 2500) * _decae(0.05, 0.012), t0, 0.8)
+    for k, f0 in enumerate((293.7, 370.0, 440.0)):
+        _poner(asc, _nota(f0, 0.45, 0.18, (1, 0.6, 0.3, 0.15)), 0.35 + 0.14 * k, 0.7)
+    S["banda_ascenso"] = _norm(asc, 0.55)
+    r = np.random.default_rng(8803)                              # la caja de la banda: billetes que se cuentan y una caja de metal que se cierra con llave
+    ca = np.zeros(int(SR * 1.0))
+    for k in range(6):
+        _poner(ca, _filtro(r.standard_normal(int(SR * 0.04)), 1500, 7000) * _decae(0.04, 0.01), 0.07 * k, 0.4)
+    _poner(ca, _filtro(r.standard_normal(int(SR * 0.08)), 200, 2500) * _decae(0.08, 0.02), 0.5, 0.9)
+    _poner(ca, (_seno(1800, 0.06) + 0.5 * _seno(2700, 0.06)) * _decae(0.06, 0.01), 0.7, 0.5)
+    _poner(ca, (_seno(2200, 0.05) + 0.4 * _seno(3300, 0.05)) * _decae(0.05, 0.008), 0.78, 0.45)
+    S["banda_caja"] = _norm(ca, 0.5)
+    r = np.random.default_rng(8804)                              # alguien pide entrar: tres golpes en una puerta de madera y un silbido corto
+    ca2 = np.zeros(int(SR * 1.1))
+    for k in range(3):
+        _poner(ca2, (_filtro(r.standard_normal(int(SR * 0.05)), 90, 900) + 0.5 * _seno(140, 0.05)) * _decae(0.05, 0.012), 0.14 * k, 0.8)
+    _poner(ca2, _barrido(1400, 2100, 0.25) * np.sin(np.pi * _t(0.25) / 0.25) * 0.4, 0.65)
+    S["banda_candidato"] = _norm(ca2, 0.5)
+    r = np.random.default_rng(8805)                              # una sede nueva: un manojo de llaves, una persiana que sube y un acorde abierto
+    se = np.zeros(int(SR * 1.8))
+    for k in range(5):
+        _poner(se, (_seno(3000 + 400 * r.random(), 0.05) + 0.5 * _seno(4700 + 500 * r.random(), 0.05)) * _decae(0.05, 0.01), 0.04 * k + 0.01 * r.random(), 0.35)
+    tp = _t(0.7)
+    _poner(se, _filtro(r.standard_normal(len(tp)), 300, 3000) * (0.5 + 0.5 * np.sign(np.sin(PI2 * 18 * tp))) * np.sin(np.pi * tp / 0.7), 0.3, 0.45)
+    _poner(se, _nota(261.6, 0.8, 0.35) + _nota(392.0, 0.8, 0.35) + 0.7 * _nota(523.3, 0.8, 0.35), 1.0, 0.6)
+    S["banda_sede"] = _norm(se, 0.55)
+    r = np.random.default_rng(8806)                              # la calma: el rumor de la calle que se aleja y dos notas suaves que bajan y se resuelven
+    ma = np.zeros(int(SR * 2.0))
+    tr2 = _t(1.4)
+    _poner(ma, _filtro(r.standard_normal(len(tr2)), 200, 1200) * np.exp(-tr2 / 0.6) * 0.3, 0.0)
+    _poner(ma, _nota(392.0, 0.9, 0.4, (1, 0.3)), 0.5, 0.5)
+    _poner(ma, _nota(329.6, 0.9, 0.45, (1, 0.3)) + 0.6 * _nota(261.6, 0.9, 0.45, (1, 0.3)), 0.95, 0.5)
+    S["banda_calma"] = _norm(ma, 0.45)
+    for n in ("banda_disuelta", "banda_ascenso", "banda_caja", "banda_candidato", "banda_sede", "banda_calma"):
         S[n] = _bordes(S[n], 25)                     # sin chasquido al empezar ni al acabar
 
 

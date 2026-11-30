@@ -424,7 +424,7 @@ def test_pack_envolvente(app):
     assert meta["nombre"] == "Envolvente" and meta["ambientes_en_estereo"] == 11 and "CC0" in meta["licencia"]
     nombres = {os.path.splitext(f)[0] for f in os.listdir(carpeta) if f.endswith((".wav", ".ogg", ".flac", ".mp3"))}
     realista = {os.path.splitext(f)[0] for f in os.listdir(os.path.join(os.path.dirname(carpeta), "realista")) if f.endswith(".flac")}
-    assert nombres == realista and len(nombres) == 482          # los mismos archivos que los demás packs
+    assert nombres == realista and len(nombres) == 488          # los mismos archivos que los demás packs
     serie = os.path.join(os.path.dirname(carpeta), "por_defecto")
     vistos = 0
     for n in nombres:                                   # los de orientación son, byte a byte, los de serie
@@ -623,7 +623,7 @@ def test_banda_propia(robot):
     robot.frames(60)                                       # te siguen sin romper nada
     dinero = j.dinero
     sistemas.paga(p)
-    assert j.dinero == dinero - 2 * sistemas.SUELDO
+    assert j.dinero == dinero - p.bp_nomina() and p.bp_nomina() == 2 * int(sistemas.SUELDO * 0.8)      # los recién llegados son novatos: cobran menos
     j.dinero = 10
     sistemas.paga(p)
     assert j.banda == 1 and "Uno se marcha" in robot.dicho()

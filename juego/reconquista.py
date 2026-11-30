@@ -232,10 +232,13 @@ class Reconquista:
         return self.rec_barrio(b["id"]).get("de") or b.get("banda") or self.banda_interesada(b, mapa)
 
     def rec_defensa(self, bid):
-        """La defensa de un barrio tuyo, de 0 a 100: guardias, refuerzos, lealtad y la gente de tu banda."""
+        """La defensa de un barrio tuyo, de 0 a 100: guardias, refuerzos, lealtad, la gente de tu banda (los primeros cuentan
+        enteros y los demás menos) y los que tienes defendiéndolo (banda_propia.py)."""
+        from . import banda_propia
         st = self.rec_barrio(bid)
         return max(0.0, min(100.0, st["guardia"] * AJ("defensa_guardia") + st["refuerzo"] * AJ("defensa_refuerzo")
-                            + st["lealtad"] / 100.0 * AJ("defensa_lealtad") + self.j.banda * AJ("defensa_banda")))
+                            + st["lealtad"] / 100.0 * AJ("defensa_lealtad") + banda_propia.peso(self.j.banda) * AJ("defensa_banda")
+                            + (self.bp_defensores(bid) * banda_propia.AJ("defensa_por_defensor") if self.j.banda else 0)))
 
     def rec_renta(self, b, mapa):
         """Lo que te da un barrio al día: su tributo y lo que ingresan los negocios que tengas en él."""
@@ -613,7 +616,8 @@ class Reconquista:
     def _rec_poder(self, modo):
         a = self.rec()["asalto"]
         base = self.rec_defensa(a["barrio"])
-        return base + self.j.banda * AJ("envio_banda") if modo == "gente" else base * AJ("guardia_sola") / 100.0
+        from . import banda_propia
+        return base + banda_propia.peso(self.j.banda) * AJ("envio_banda") if modo == "gente" else base * AJ("guardia_sola") / 100.0
 
     def rec_enviar_gente(self, azar=random):
         """Mandas a tu banda a defender el barrio asaltado. Devuelve (hecho, frase)."""
@@ -773,6 +777,7 @@ class Reconquista:
             return tr("Ese barrio ya está reforzado al máximo.")
         if not self.pagar(precio):
             return ""
+        self.bp_invertir(precio)                                 # lo que metes en tus barrios cuenta si disuelves la banda (banda_propia.py)
         st["refuerzo"] += 1
         st["lealtad"] = min(100.0, st["lealtad"] + 5)
         return tr('Hecho: refuerzo de nivel {refuerzo} de {entero}. Puertas, vigías y gente del barrio pagada para avisar. Defensa: {int} de 100.').format(refuerzo=(st['refuerzo']), entero=(AJ.entero('refuerzo_max')), int=(int(self.rec_defensa(bid))))
@@ -787,6 +792,7 @@ class Reconquista:
             return tr("La gente de este barrio ya está contigo a muerte: no hace falta.")
         if not self.pagar(AJ.entero("inversion_precio")):
             return ""
+        self.bp_invertir(AJ.entero("inversion_precio"))
         st["inversion"] = self.dia
         st["lealtad"] = min(100.0, st["lealtad"] + AJ("lealtad_inversion"))
         self.son("prestigio", cat="interfaz")

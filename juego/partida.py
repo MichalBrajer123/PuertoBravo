@@ -65,6 +65,7 @@ from .trabajos_mundo import TrabajosMundo
 from .museos import Museos
 from .justicia import Justicia
 from .talleres import Talleres
+from .banda_propia import BandaPropia
 
 UMBRAL_ESTRELLAS = [1, 4, 8, 13, 20]
 
@@ -109,7 +110,7 @@ def migrar(d):
 
 class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3, Adultos, Vida, Online, EnLinea, Charla, Intimidad, Necesidades, Azar, Combustible, Realismo, MisVehiculos, Calle, Guerra,
               Domicilio, Atracos, Golpes, Vuelo, Pactos, Contratos, Reacciones, Convivencia, Agente, Compra, Reconquista, Escolta, Destinos, Honrado,
-              Alquiler, Mochila, Bolsa, Capo, Imperio, Persecucion, Recompensas, Tuneo, Acrobacias, Escuelas, Pecios, Limpieza, Defensa, Iglesias, Estadio, Universidad, Biblioteca, TrabajosMundo, Museos, Justicia, Talleres):
+              Alquiler, Mochila, Bolsa, Capo, Imperio, Persecucion, Recompensas, Tuneo, Acrobacias, Escuelas, Pecios, Limpieza, Defensa, Iglesias, Estadio, Universidad, Biblioteca, TrabajosMundo, Museos, Justicia, Talleres, BandaPropia):
     pausa_mundo = False
 
     def __init__(self, app, guardado=None, personaje=None):
@@ -234,6 +235,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.museos_iniciar()            # los museos y el cementerio (museos.py)
         self.justicia_iniciar()          # el juicio y la cárcel: el ambiente de la galería y el menú de la cárcel (justicia.py)
         self.talleres_iniciar()          # el oficio de mecánico y tu taller (talleres.py)
+        self.banda_propia_iniciar()      # tu banda como organización: rangos, tareas, sede, caja y disolverla (banda_propia.py)
         if guardado:
             self.cargar_dict(guardado)
         else:
@@ -2272,6 +2274,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.dia_museos()                                        # la exposición sin ti y la investigación del golpe (museos.py)
         self.dia_justicia()                                      # la conducta y la redención dentro, y los contactos de la cárcel fuera (justicia.py)
         self.dia_talleres()                                      # tus talleres: los mecánicos, la fama y el calor del desguace clandestino (talleres.py)
+        self.dia_banda_propia()                                  # tu banda: tareas, mando, candidatos, sede y la calma tras disolverla (banda_propia.py)
         from . import sistemas
         sistemas.paga(self)
         sistemas.sucesos_territorio(self)
