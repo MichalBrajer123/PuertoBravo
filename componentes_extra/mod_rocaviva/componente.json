@@ -1,0 +1,55 @@
+{
+ "id": "mod-rocaviva",
+ "tipo": "mod",
+ "nombre": "Rocaviva: Deudas de Sangre",
+ "nombres": {
+  "en": "Rocaviva: Blood Debts",
+  "vi": "Rocaviva: Nợ máu",
+  "pt": "Rocaviva: Dívidas de Sangue",
+  "ru": "Рокавива: Долги крови",
+  "pl": "Rocaviva: Długi krwi"
+ },
+ "descripcion": "Una ciudad nueva en la sierra, al norte de Puerto Bravo: Rocaviva, vieja ciudad minera junto al embalse de Peñanegra, con puerto fluvial, ocho barrios, tres bandas propias y todo lo que hay en Puerto Bravo. Una historia de treinta y cinco misiones con voces, tres bandos, traiciones y cinco finales. Se llega por la carretera de la sierra, en tren, en autobús, en avión o en barco. Solo se juega sin conexión.",
+ "descripciones": {
+  "en": "A new city in the mountains north of Puerto Bravo: Rocaviva, an old mining town by the Peñanegra reservoir, with a river port, eight districts, three gangs of its own and everything Puerto Bravo has. A voiced story of thirty-five missions, three sides, betrayals and five endings. You get there by the mountain road, by train, bus, plane or boat. Offline only.",
+  "vi": "Một thành phố mới trên vùng núi phía bắc Puerto Bravo: Rocaviva, thị trấn mỏ cũ bên hồ chứa Peñanegra, có cảng sông, tám khu phố, ba băng đảng riêng và mọi thứ có ở Puerto Bravo. Một câu chuyện ba mươi lăm nhiệm vụ có lồng tiếng, ba phe, những cuộc phản bội và năm cái kết. Đến đó bằng đường núi, tàu hỏa, xe buýt, máy bay hoặc tàu thuyền. Chỉ chơi ngoại tuyến.",
+  "pt": "Uma cidade nova na serra, ao norte de Puerto Bravo: Rocaviva, velha cidade mineira junto à represa de Peñanegra, com porto fluvial, oito bairros, três gangues próprias e tudo o que há em Puerto Bravo. Uma história de trinta e cinco missões com vozes, três lados, traições e cinco finais. Chega-se pela estrada da serra, de trem, ônibus, avião ou barco. Só se joga sem conexão.",
+  "ru": "Новый город в горах к северу от Пуэрто-Браво: Рокавива, старый шахтёрский город у водохранилища Пеньянегра, с речным портом, восемью районами, тремя собственными бандами и всем, что есть в Пуэрто-Браво. История из тридцати пяти миссий с озвучкой, три стороны, предательства и пять концовок. Туда можно добраться по горной дороге, поездом, автобусом, самолётом или на лодке. Только без подключения к сети.",
+  "pl": "Nowe miasto w górach na północ od Puerto Bravo: Rocaviva, stare miasto górnicze nad zbiornikiem Peñanegra, z portem rzecznym, ośmioma dzielnicami, trzema własnymi gangami i wszystkim, co jest w Puerto Bravo. Udźwiękowiona historia z trzydziestoma pięcioma misjami, trzema stronami, zdradami i pięcioma zakończeniami. Dojedziesz tam górską drogą, pociągiem, autobusem, samolotem lub łodzią. Tylko w trybie offline."
+ },
+ "archivos": [
+  {
+   "origen": "../../data/mods/rocaviva.json",
+   "destino": "data/mods/rocaviva.pbm",
+   "proteger": true
+  },
+  {
+   "origen": "../../traduccion/en/mods/rocaviva.json",
+   "destino": "data/idiomas/en/mods/rocaviva.json"
+  },
+  {
+   "origen": "../../traduccion/vi/mods/rocaviva.json",
+   "destino": "data/idiomas/vi/mods/rocaviva.json"
+  },
+  {
+   "origen": "../../traduccion/pt/mods/rocaviva.json",
+   "destino": "data/idiomas/pt/mods/rocaviva.json"
+  },
+  {
+   "origen": "../../traduccion/ru/mods/rocaviva.json",
+   "destino": "data/idiomas/ru/mods/rocaviva.json"
+  },
+  {
+   "origen": "../../traduccion/pl/mods/rocaviva.json",
+   "destino": "data/idiomas/pl/mods/rocaviva.json"
+  },
+  {
+   "carpeta": "../../data/voces/rocaviva_es",
+   "destino": "data/voces/rocaviva_es"
+  },
+  {
+   "carpeta": "../../data/voces/rocaviva_en",
+   "destino": "data/voces/rocaviva_en"
+  }
+ ]
+}
