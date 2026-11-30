@@ -106,16 +106,23 @@ def huella_datos(datos):
     """Una huella de lo que tiene que ser igual en todos: localidades, lugares, barrios, armas, vehículos y misiones.
     Solo entra lo que no cambia mientras se juega: identificadores y las cifras de las armas."""
     partes = [["formato", 2]]                    # cambia cuando el juego le cuenta al servidor más cosas del mismo mundo
+    fuera = {k: M.solo_sin_conexion(datos, k) for k in M.CLAVES_SIN_CONEXION}     # lo de los mods que solo se juegan sin conexión no cuenta
     for m in sorted(datos.get("mapas", []), key=lambda m: str(m.get("id"))):
         if m.get("tipo") == "recinto":           # el pabellón de los combates: solo para jugar sin conexión, y la huella no cambia
             continue
-        partes.append(["mapa", m.get("id"), sorted(str(l.get("id")) for l in m.get("lugares", [])), sorted(str(b.get("id")) for b in m.get("barrios", []))])
+        if str(m.get("id")) in fuera["mapas"]:
+            continue
+        partes.append(["mapa", m.get("id"), sorted(str(l.get("id")) for l in m.get("lugares", []) if str(l.get("id")) not in fuera["lugares"]),
+                       sorted(str(b.get("id")) for b in m.get("barrios", []))])
     for a in sorted(datos.get("armas", []), key=lambda a: str(a.get("id"))):
         if a.get("tipo") == "defensa":           # el espray de defensa no lo arbitra el servidor: solo vale en tu juego (defensa.py)
             continue
+        if str(a.get("id")) in fuera["armas"]:
+            continue
         partes.append(["arma", a.get("id"), a.get("dano"), a.get("alcance"), a.get("cadencia"), a.get("precision")])
-    partes.append(["vehiculos", sorted(str(v.get("id")) for v in datos.get("vehiculos", []))])
-    partes.append(["misiones", sorted(str(m.get("id")) for m in datos.get("misiones", []) if not callable(m.get("al_completar")) and not m.get("generada") and not m.get("honrada"))])
+    partes.append(["vehiculos", sorted(str(v.get("id")) for v in datos.get("vehiculos", []) if str(v.get("id")) not in fuera["vehiculos"])])
+    partes.append(["misiones", sorted(str(m.get("id")) for m in datos.get("misiones", []) if not callable(m.get("al_completar")) and not m.get("generada") and not m.get("honrada")
+                                      and str(m.get("id")) not in fuera["misiones"])])
     return hashlib.sha256(json.dumps(partes, ensure_ascii=False, sort_keys=True, default=str).encode("utf-8")).hexdigest()[:16]
 
 
@@ -129,15 +136,16 @@ def mundo_servidor():
     datos = M.cargar_datos(traducir=False)
     mapas = M.crear_mapas(datos)
     out = {"version": VERSION, "huella": huella_datos(datos), "mapas": {}, "armas": {}, "modelos": {}, "misiones": {}}
+    fuera = {k: M.solo_sin_conexion(datos, k) for k in M.CLAVES_SIN_CONEXION}         # los mods que solo se juegan sin conexión no van
     for ident, m in mapas.items():
-        if m.tipo == "recinto":
+        if m.tipo == "recinto" or ident in fuera["mapas"]:
             continue
         c = next(x for x in datos["mapas"] if x.get("id") == ident)
         out["mapas"][ident] = {
             "nombre": m.nombre, "tipo": m.tipo, "ancho": round(float(m.ancho), 1), "alto": round(float(m.alto), 1),
             "lugares": [{"id": l.id, "tipo": l.tipo, "nombre": l.nombre, "x": round(float(l.x), 1), "y": round(float(l.y), 1), "adultos": bool(l.get("adultos")),
                          "precio": int(l.get("precio", 0) or 0), "ingresos": int(l.get("ingresos", 0) or 0)}
-                        for l in m.lugares.values()],
+                        for l in m.lugares.values() if l.id not in fuera["lugares"]],
             # para el tráfico común: cuántas calles hay a lo largo y a lo ancho, cuánto tráfico y qué coches
             "nx": int(getattr(m, "NX", 0)) if m.tipo != "mar" else 0, "ny": int(getattr(m, "NY", 0)) if m.tipo != "mar" else 0,
             "trafico": int(getattr(m, "trafico", 0)) if m.tipo != "mar" else 0,
@@ -147,15 +155,17 @@ def mundo_servidor():
             "abiertos": sorted([int(k[0]), int(k[1])] for k, v in getattr(m, "bloques", {}).items() if v != "pared") if m.tipo != "mar" else [],
             "barrios": [{"id": b["id"], "nombre": b.get("nombre", b["id"])} for b in c.get("barrios", [])]}
     for a in datos["armas"]:
-        if a.get("tipo") == "defensa":           # el servidor no lo conoce: el espray no afecta a otros jugadores ni a su gente
+        if a.get("tipo") == "defensa" or a["id"] in fuera["armas"]:        # el espray no afecta a otros jugadores ni a su gente
             continue
         out["armas"][a["id"]] = {"nombre": a["nombre"], "tipo": a.get("tipo", "cuerpo"), "dano": a.get("dano", 0), "alcance": a.get("alcance", 2),
                                  "cadencia": a.get("cadencia", 0.5), "precision": a.get("precision", 0.8), "radio": a.get("radio", 0), "automatica": bool(a.get("automatica"))}
     for v in datos["vehiculos"]:
+        if v["id"] in fuera["vehiculos"]:
+            continue
         out["modelos"][v["id"]] = {"nombre": v["nombre"], "salud": v.get("salud", 100), "vel_max": v.get("vel_max", 25), "acel": v.get("acel", 6.0),
                                    "freno": v.get("freno", 12), "vuela": bool(v.get("vuela"))}
     for mi in datos["misiones"]:
-        if mi.get("honrada"):                # el buen camino se juega sin conexión: pide contrato, estudios y negocio, que en un servidor no hay
+        if mi.get("honrada") or mi["id"] in fuera["misiones"]:     # el buen camino y los mods sin conexión se juegan sin conexión
             continue
         r = mi.get("recompensa") or {}
         out["misiones"][mi["id"]] = {"titulo": mi["titulo"], "dinero": int(r.get("dinero", 0) or 0), "repetible": bool(mi.get("repetible"))}
@@ -773,6 +783,16 @@ class EnLinea:
                 if r.nombre in faltan and r.nombre not in g["invitados"] and r.id is not None:
                     g["invitados"].add(r.nombre)
                     self.red.enviar({"t": "grupo_invitar", "a": r.id, "mision": self.mision["def"]["titulo"] if self.mision else ""})
+
+    def mapa_jugable(self, mapa_id):
+        """¿Se puede ir a esa localidad? No, si estás en un servidor y viene de un mod que solo se juega sin conexión."""
+        return not (self.en_servidor and mapa_id in M.solo_sin_conexion(self.datos, "mapas"))
+
+    def aviso_sin_conexion(self, mapa_id):
+        """Lo que se dice al intentar ir en línea a una localidad que solo se juega sin conexión."""
+        m = self.mapas.get(mapa_id)
+        return tr("{nombre} es una expansión que solo se juega sin conexión: en un servidor no se puede ir. Sal del servidor y entra en tu partida para visitarla.").format(
+            nombre=(m.nombre if m else mapa_id))
 
     def sv_aviso_version(self):
         """Lo que hay que saber cuando el servidor trabaja con los datos de otra versión del juego que la tuya.

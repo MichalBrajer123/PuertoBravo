@@ -19,7 +19,7 @@ li { margin-bottom: .3em; }
 <h2>1. Where everything is</h2>
 <ul>
 <li><code>data\sonidos</code>: all the sound effects, spread over subfolders.</li>
-<li><code>data\sonidos\por_defecto</code>: the standard sounds, one file per sound. There are 499 files. If one is missing or you delete it, the game creates it again.</li>
+<li><code>data\sonidos\por_defecto</code>: the standard sounds, one file per sound. There are 505 files. If one is missing or you delete it, the game creates it again.</li>
 <li><code>data\radio</code>: the music of the radio stations, one file per station.</li>
 <li><code>data\radio\mi_musica</code>: your own station. Copy here the songs you want.</li>
 <li><code>data\musica</code>: the ambient music, with one folder per situation and several pieces in each.</li>
@@ -55,7 +55,7 @@ li { margin-bottom: .3em; }
 <p>Every recording comes at a different volume. So that this doesn't spoil the game's balance, when it loads a sound you have changed the game brings it to the same level the original had: it measures the loudest stretch of your file, compares it with the original sound's and raises or lowers it as needed, without letting it clip. That way some footsteps can't end up louder than a gunshot, or a beacon inaudible. You can turn this off in Options, Sound and music, Even out the volume of the changed sounds.</p>
 <p>If a particular sound still seems loud or soft to you, go to Options, Sound and music, Adjust the volume of each sound. They are all there, in the same groups as the list at the end of this document: Enter plays it and the left and right arrows lower or raise it, from 30 to 200 percent. Search for a sound finds it by a word of its name, without having to know which group it is in. The menu says how many sounds you have changed, in total and in each group, and lets you return a single one, a whole group or all of them to their standard volume. The setting is saved with your options and goes by the file name, so it isn't lost when you update the game.</p>
 <h3>Listening to any sound inside the game</h3>
-<p>In the main menu and the pause menu, Learn the sounds has the game's 499 sounds: first the group The most important, then Search for a sound and then all of them, in the same groups as the list at the end of this document and in the same order. Go into a group and press Enter on a sound: the game says what it is called and what it means, and plays it on its own, with the pack you have chosen. With Search for a sound you type a word, for example siren, and you get all the ones that have it in their name or in their explanation. It is useful to check how one of your recordings turned out without having to trigger the sound while playing.</p>
+<p>In the main menu and the pause menu, Learn the sounds has the game's 505 sounds: first the group The most important, then Search for a sound and then all of them, in the same groups as the list at the end of this document and in the same order. Go into a group and press Enter on a sound: the game says what it is called and what it means, and plays it on its own, with the pack you have chosen. With Search for a sound you type a word, for example siren, and you get all the ones that have it in their name or in their explanation. It is useful to check how one of your recordings turned out without having to trigger the sound while playing.</p>
 
 <h2>3. Sound packs</h2>
 <p>A pack is a folder with files named the same as the game's sounds. Packs go inside <code>data\sonidos</code>, each in its own subfolder, next to <code>por_defecto</code>, and you choose them inside the game in Options, Sound and music, Sound pack, with the left and right arrows. The change is heard at once and doesn't touch your files in <code>data\sonidos\por_defecto</code>: to go back, choose «default».</p>
@@ -64,7 +64,7 @@ li { margin-bottom: .3em; }
 <li>The volume of each sound in the pack is evened out to the original's, as explained above.</li>
 <li>The packs that come with the game bring exactly the same files as <code>por_defecto</code>, with the same names: not one more and not one less. Their recordings are public domain (CC0 licence) and come from kenney.nl, opengameart.org, freesound.org and bigsoundbank.com.</li>
 <li>The tones of the role-play channels (<code>chat_personaje</code>, <code>chat_fuera</code> and <code>chat_accion</code>) and the one for waiting for the server (<code>espera_servidor</code>) are the standard ones in every pack, on purpose: they are a code of tones and it helps if they always sound the same.</li>
-<li>The packs installed as standard are «Alternative», with 499 sounds, «Surround», with 499 sounds, «Realistic», with 499 sounds, «Retro», with 499 sounds. Each one brings all the game's sounds: they replace with public domain recordings everything that is not orientation, and keep the original for the orientation sounds: beacons, tones, traffic lights, radar, locators and the sounds of places. Each pack's <code>CREDITOS.txt</code> file says where each sound comes from and which ones are original.</li>
+<li>The packs installed as standard are «Alternative», with 505 sounds, «Surround», with 505 sounds, «Realistic», with 505 sounds, «Retro», with 505 sounds. Each one brings all the game's sounds: they replace with public domain recordings everything that is not orientation, and keep the original for the orientation sounds: beacons, tones, traffic lights, radar, locators and the sounds of places. Each pack's <code>CREDITOS.txt</code> file says where each sound comes from and which ones are original.</li>
 </ul>
 <h3>Making your own pack</h3>
 <ol>
@@ -131,9 +131,9 @@ li { margin-bottom: .3em; }
 <p>There are 27 groups:</p>
 <ol>
 <li>Orientation and GPS: 20 sounds.</li>
-<li>Sounds of places: 37 sounds.</li>
+<li>Sounds of places: 38 sounds.</li>
 <li>Moving on foot and swimming: 23 sounds.</li>
-<li>Vehicles and driving: 25 sounds.</li>
+<li>Vehicles and driving: 26 sounds.</li>
 <li>Breakdowns, repair shop, gas and vehicle theft: 11 sounds.</li>
 <li>Boats, helicopters, train, tram and plane: 24 sounds.</li>
 <li>Tuning, jumps, parachute and diving: 21 sounds.</li>
@@ -154,7 +154,7 @@ li { margin-bottom: .3em; }
 <li>Museums and cemetery: 13 sounds.</li>
 <li>Trial and prison: 11 sounds.</li>
 <li>The mechanic&#x27;s repair shop: 26 sounds.</li>
-<li>Ambience and weather: 26 sounds.</li>
+<li>Ambience and weather: 30 sounds.</li>
 <li>Relationships, only with adult content: 9 sounds.</li>
 <li>Substances and dealing, only with adult content: 17 sounds.</li>
 </ol>
@@ -183,7 +183,7 @@ li { margin-bottom: .3em; }
 <li><code>semaforo_pio</code>: Traffic light, slow chirp. The cars on the avenue are stopped: you can cross the avenue, walking east or west. It lasts 0.09 seconds.</li>
 </ul>
 <h3>Sounds of places</h3>
-<p>37 sounds. Each type of place plays its sound in a loop so you can recognize it as you pass. They must be different from each other and not tiring: remember they are heard many times.</p>
+<p>38 sounds. Each type of place plays its sound in a loop so you can recognize it as you pass. They must be different from each other and not tiring: remember they are heard many times.</p>
 <ul>
 <li><code>lugar_academia</code>: Academy or driving school. You are next to an academy or a driving school: the class bell. It plays in a loop. It lasts 3.50 seconds.</li>
 <li><code>lugar_aeropuerto</code>: Airport. You are next to the airport: the loudspeaker announcement, three descending notes. It plays in a loop. It lasts 3.00 seconds.</li>
@@ -207,6 +207,7 @@ li { margin-bottom: .3em; }
 <li><code>lugar_mina</code>: Mine. You are next to a mine: pickaxes against rock. It plays in a loop. It lasts 3.00 seconds.</li>
 <li><code>lugar_periodico</code>: Newspaper or bookstore. You are next to a newspaper or a bookstore: the tapping of typewriters. It plays in a loop. It lasts 2.00 seconds.</li>
 <li><code>lugar_club</code>: Nightclub, adult content. You are next to a nightclub: muffled music and clinking glasses. It plays in a loop. It lasts 1.96 seconds.</li>
+<li><code>lugar_rv_presa</code>: Peñanegra Dam, in Rocaviva. You&#x27;re by the Rocaviva dam: the broad roar of water falling through the spillway, with a deep rumble. It plays in a loop. It lasts 3.80 seconds.</li>
 <li><code>lugar_embarcadero</code>: Pier or boat dealer. You are next to a pier: water against the docks and mooring lines creaking. It plays in a loop. It lasts 3.80 seconds.</li>
 <li><code>lugar_contacto</code>: Place with a contact. You are next to a place where someone is waiting for you with a job. It plays in a loop. It lasts 1.50 seconds.</li>
 <li><code>lugar_generico</code>: Place with no sound of its own. You are next to a place of a type that has no sound of its own. It plays in a loop. It lasts 2.00 seconds.</li>
@@ -251,7 +252,7 @@ li { margin-bottom: .3em; }
 <li><code>bajo_agua</code>: Underwater. You are diving: a muffled rumble with bubbles. It plays in a loop. It lasts 3.00 seconds.</li>
 </ul>
 <h3>Vehicles and driving</h3>
-<p>25 sounds. Engines play in a loop and the game raises their pitch with speed. Record the engine at idle, at a constant rpm.</p>
+<p>26 sounds. Engines play in a loop and the game raises their pitch with speed. Record the engine at idle, at a constant rpm.</p>
 <ul>
 <li><code>motor_bici</code>: Bicycle. You are riding a bicycle: the click of the chain. It plays in a loop. It lasts 1.00 seconds.</li>
 <li><code>claxon_bici</code>: Bicycle bell. A bicycle bell. It lasts 0.54 seconds.</li>
@@ -263,6 +264,7 @@ li { margin-bottom: .3em; }
 <li><code>claxon_helados</code>: Ice cream van tune. The ice cream van plays its little tune instead of honking. It lasts 1.47 seconds.</li>
 <li><code>choque_leve</code>: Light crash. A scrape or a light bump with the vehicle. It lasts 0.30 seconds.</li>
 <li><code>motor_moto</code>: Motorcycle engine. The engine of a motorcycle. It plays in a loop. It lasts 1.00 seconds.</li>
+<li><code>motor_rv_volquete</code>: Quarry dump truck engine. The Rocaviva quarry dump truck: a deep, laboring diesel, with the rattle of the tipping bed. It plays in a loop. It lasts 1.00 seconds.</li>
 <li><code>frenazo</code>: Screech of brakes. A vehicle brakes hard or skids. It lasts 0.90 seconds.</li>
 <li><code>motor_deportivo</code>: Sports car engine. The engine of a sports car, rougher than a normal car. It plays in a loop. It lasts 1.00 seconds.</li>
 <li><code>arranque</code>: Start the engine. You start a vehicle&#x27;s engine. It lasts 0.90 seconds.</li>
@@ -702,12 +704,13 @@ li { margin-bottom: .3em; }
 <li><code>taller_listo</code>: Your car, ready. Jingling keys and a rising ding: another player has fixed your car. It lasts 1.60 seconds.</li>
 </ul>
 <h3>Ambience and weather</h3>
-<p>26 sounds. Long loops that play in the background in each neighborhood, with rain and at night, and single sounds that appear now and then around you.</p>
+<p>30 sounds. Long loops that play in the background in each neighborhood, with rain and at night, and single sounds that appear now and then around you.</p>
 <ul>
 <li><code>amb_playa</code>: Beach ambience. You are at the beach: waves. It plays in a loop. It lasts 8.70 seconds.</li>
 <li><code>pajaro</code>: Bird. A bird, in parks and quiet neighborhoods. It lasts 0.90 seconds.</li>
 <li><code>charla</code>: Chatter from a venue. You&#x27;re passing the door of an open bar, restaurant or casino: you hear the people inside. It plays in a loop. It lasts 5.80 seconds.</li>
 <li><code>amb_ciudad</code>: City ambience. You are downtown: distant traffic. It plays in a loop. It lasts 7.70 seconds.</li>
+<li><code>amb_rv_fundicion</code>: Closed foundry ambience, in Rocaviva. You&#x27;re in the Barrio del Horno in Rocaviva: the wind inside a huge empty building, a loose metal sheet banging against a beam and drops falling from the roof. It plays in a loop. It lasts 9.70 seconds.</li>
 <li><code>martillo</code>: Construction hammering. Construction work in the distance, at the harbor and in the industrial estates. It lasts 1.20 seconds.</li>
 <li><code>amb_campo</code>: Countryside ambience. You are in the countryside: birds and cowbells. It plays in a loop. It lasts 9.70 seconds.</li>
 <li><code>claxon_lejano</code>: Distant horn. A distant car horn, as ambience: it is not for you. It lasts 0.45 seconds.</li>
@@ -715,18 +718,21 @@ li { margin-bottom: .3em; }
 <li><code>amb_pabellon</code>: Fight arena ambience. You&#x27;re in the gym&#x27;s fight arena: the crowd murmurs under a high roof and cheers now and then. It plays in a loop. It lasts 7.60 seconds.</li>
 <li><code>amb_puerto</code>: Harbor ambience. You are at the harbor: waves and a distant ship&#x27;s horn. It plays in a loop. It lasts 8.70 seconds.</li>
 <li><code>amb_industrial</code>: Industrial estate ambience. You are in an industrial estate: machinery. It plays in a loop. It lasts 5.70 seconds.</li>
+<li><code>amb_rv_mercado</code>: Market ambience, in Rocaviva. You&#x27;re in El Mercado in Rocaviva: lots of people talking under an iron roof, fruit crates, the ding of a scale and a vendor calling out. It plays in a loop. It lasts 9.70 seconds.</li>
 <li><code>amb_montana</code>: Mountain ambience. You are in the mountains: wind. It plays in a loop. It lasts 9.70 seconds.</li>
 <li><code>multitud</code>: Murmur of a crowd. There are lots of people around. It plays in a loop. It lasts 5.70 seconds.</li>
 <li><code>musica_local</code>: Music from a venue. You&#x27;re passing the door of an open nightclub or club: you hear its music, clearer the closer you get. It isn&#x27;t the place&#x27;s signal. It plays in a loop. It lasts 4.94 seconds.</li>
 <li><code>amb_noche</code>: Night ambience. It is night: crickets. It plays in a loop. It lasts 5.80 seconds.</li>
 <li><code>amb_mar</code>: Open sea ambience. You are out at sea, far from the coast. It plays in a loop. It lasts 9.70 seconds.</li>
 <li><code>amb_parque</code>: Park ambience. You are in a park: birds. It plays in a loop. It lasts 9.70 seconds.</li>
+<li><code>amb_rv_cantera</code>: Quarries ambience, in Rocaviva. You&#x27;re in Las Canteras in Rocaviva: the wind whistles between the stone cuts, pebbles roll and, far away, a chisel rings. It plays in a loop. It lasts 9.70 seconds.</li>
 <li><code>amb_residencial</code>: Quiet neighborhood ambience. You are in a residential neighborhood. It plays in a loop. It lasts 7.70 seconds.</li>
 <li><code>lluvia</code>: Rain. It is raining: the ground is slipperier and you hear less well. It plays in a loop. It lasts 4.70 seconds.</li>
 <li><code>lluvia_charco</code>: Rain in puddles. A quiet layer over the rain: it&#x27;s raining on dirt, grass or sand and puddles are forming. It plays in a loop. It lasts 3.70 seconds.</li>
 <li><code>lluvia_suelo</code>: Rain on asphalt. A quiet layer over the rain: it&#x27;s raining on the road, the sidewalk or a square. It plays in a loop. It lasts 3.70 seconds.</li>
 <li><code>lluvia_cabina</code>: Rain on the car roof. You&#x27;re in a closed vehicle and it&#x27;s raining: the drops drum on the roof. It plays in a loop. It lasts 3.70 seconds.</li>
 <li><code>lluvia_chapa</code>: Rain on the roof. You&#x27;re inside a venue and it&#x27;s raining outside: the drops hit the roof. It plays in a loop. It lasts 3.70 seconds.</li>
+<li><code>amb_rv_embalse</code>: Reservoir ambience, in Rocaviva. You&#x27;re by the Peñanegra reservoir: the water laps the shore, the dam hums in the distance and, now and then, a bell rings very softly. It plays in a loop. It lasts 11.70 seconds.</li>
 <li><code>gaviota</code>: Seagulls. Seagulls, on the beach and at the harbor. It lasts 2.00 seconds.</li>
 <li><code>trueno</code>: Thunder. Thunder, when it rains. It lasts 3.50 seconds.</li>
 <li><code>viento_playa</code>: Wind. Wind in your face, when you are in a helicopter. It lasts 8.70 seconds.</li>

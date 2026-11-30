@@ -37,6 +37,10 @@ def salida(p, l):
         return
     mapa = p.mapas[dest.mapa]
     horas = float(l.get("horas", 1))
+    if not p.mapa_jugable(dest.mapa):                            # una expansión que solo se juega sin conexión
+        app.son("error")
+        app.decir(f"{l.nombre}. " + p.aviso_sin_conexion(dest.mapa), True)
+        return
     if not j.veh:
         final = p.lug(p.gps["final"]) if p.gps and p.gps.get("final") else None
         estacion_aqui = next((e for e in p.mundo.lugares.values() if e.tipo == "estacion"), None)
@@ -100,7 +104,7 @@ def estacion(p, l):
             trayecto(app, 50.0, llegar, autobus=True, destino=p.mapas[dest.mapa].nombre)
         return f
     ops = [Opcion(tr('Autobús a {nombre}: {int} euros').format(nombre=(p.mapas[e.mapa].nombre), int=(int(e.get('precio', p.precio('autobus', 20))))), viajar(e), ayuda=p.desc_localidad(p.mapas[e.mapa]))
-           for e in p.lugares.values() if e.tipo == "estacion" and e.mapa != p.mundo.id]
+           for e in p.lugares.values() if e.tipo == "estacion" and e.mapa != p.mundo.id and p.mapa_jugable(e.mapa)]
     m = _menu(p, l, ops or [Opcion(tr("Hoy no sale ningún autobús"), ayuda=tr("Ninguna otra localidad tiene estación de autobuses. Para salir de aquí, prueba el tren o tu propio vehículo."))])
 
 
@@ -196,7 +200,7 @@ def tren(p, l):
     def precio(saltos):
         return p.precio("tren_base", 10) + p.precio("tren_salto", 12) * saltos
     ops = []
-    for e in sorted((x for x in p.lugares.values() if x.tipo == "tren" and x.mapa != p.mundo.id), key=lambda x: (p.saltos_por_tierra(p.mundo.id, x.mapa) or 99, x.mapa)):
+    for e in sorted((x for x in p.lugares.values() if x.tipo == "tren" and x.mapa != p.mundo.id and p.mapa_jugable(x.mapa)), key=lambda x: (p.saltos_por_tierra(p.mundo.id, x.mapa) or 99, x.mapa)):
         saltos = p.saltos_por_tierra(p.mundo.id, e.mapa)
         if saltos:
             ops.append(Opcion(tr('Tren a {nombre}: {precio} euros').format(nombre=(p.mapas[e.mapa].nombre), precio=(precio(saltos))), ir(e, saltos),
@@ -269,7 +273,7 @@ def aeropuerto(p, l):
     pequeno = bool(l.get("aerodromo"))
     ops = []
     con_pista = set()
-    for a in sorted((x for x in p.lugares.values() if x.tipo == "aeropuerto" and x.mapa != p.mundo.id), key=lambda x: (bool(x.get("aerodromo")), x.mapa)):
+    for a in sorted((x for x in p.lugares.values() if x.tipo == "aeropuerto" and x.mapa != p.mundo.id and p.mapa_jugable(x.mapa)), key=lambda x: (bool(x.get("aerodromo")), x.mapa)):
         con_pista.add(a.mapa)
         # el avión grande solo va de aeropuerto a aeropuerto; a un aeródromo, o desde él, se va en avioneta de línea
         medio = "avioneta" if pequeno or a.get("aerodromo") else "avion"
@@ -277,7 +281,7 @@ def aeropuerto(p, l):
                           ayuda=(tr("Avión de pasajeros, para los trayectos largos entre ciudades. ") if medio == "avion"
                                  else tr("Una avioneta de ocho plazas con piloto, que aterriza en las pistas cortas de los pueblos. ")) + p.desc_localidad(p.mapas[a.mapa])))
     # a las islas, donde no cabe una pista, se llega en helicóptero de línea
-    for h in sorted((x for x in p.lugares.values() if x.tipo == "helipuerto" and x.mapa != p.mundo.id and x.mapa not in con_pista), key=lambda x: x.mapa):
+    for h in sorted((x for x in p.lugares.values() if x.tipo == "helipuerto" and x.mapa != p.mundo.id and x.mapa not in con_pista and p.mapa_jugable(x.mapa)), key=lambda x: x.mapa):
         ops.append(Opcion(tr('Helicóptero de línea a {nombre}, en {nombre2}: {precio_de} euros').format(nombre=(h.nombre), nombre2=(p.mapas[h.mapa].nombre), precio_de=(precio_de(h, 'helicoptero'))), volar(h, "helicoptero"),
                           ayuda=tr("Allí no hay pista: se llega en helicóptero con piloto. ") + p.desc_localidad(p.mapas[h.mapa])))
     ops.append(Opcion(tr('Alquilar una avioneta: {precio} euros').format(precio=(p.precio('alquiler_avioneta', ALQUILER['avioneta']))), alquilar("avioneta"),
@@ -380,6 +384,10 @@ def muelle(p, l):
     dest = p.lug(l.get("a_lugar"))
     if dest is None or v is None:
         app.decir(f"{l.nombre}. {l.desc}", True)
+        return
+    if not p.mapa_jugable(dest.mapa):                            # una expansión que solo se juega sin conexión
+        app.son("error")
+        app.decir(f"{l.nombre}. " + p.aviso_sin_conexion(dest.mapa), True)
         return
     if abs(v.vel) > 3:
         app.decir(tr("Reduce la velocidad para atracar."), True)

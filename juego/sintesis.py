@@ -1461,6 +1461,7 @@ def _ocio():
     _sonidos_taller_red(S)
     _sonidos_tactica(S)
     _sonidos_banda(S)
+    _sonidos_rocaviva(S)
     return S
 
 
@@ -2669,6 +2670,90 @@ def _sonidos_banda(S):
     S["banda_calma"] = _norm(ma, 0.45)
     for n in ("banda_disuelta", "banda_ascenso", "banda_caja", "banda_candidato", "banda_sede", "banda_calma"):
         S[n] = _bordes(S[n], 25)                     # sin chasquido al empezar ni al acabar
+def _sonidos_rocaviva(S):
+    """Rocaviva, la ciudad de la sierra (expansión de la 1.8.1): el ambiente de cada zona propia y dos sonidos sueltos.
+    La fundición cerrada del Barrio del Horno, el mercado de abastos, las canteras de mármol con su viento, el embalse de
+    Peñanegra con el agua que lame la orilla y la campana del pueblo ahogado, el rugido del aliviadero de la presa y el
+    motor del volquete de cantera. Cada uno con su semilla (9201 a 9206), para no cambiar ningún otro; los ambientes y el
+    aliviadero se repiten sin corte."""
+    r = np.random.default_rng(9201)                              # la fundición cerrada: una nave enorme y vacía con el viento dentro, chapas que crujen y gotas
+    d = 10.0
+    tt = _t(d)
+    nave = _filtro(r.standard_normal(len(tt)), 30, 260) * (0.55 + 0.45 * (0.5 - 0.5 * np.cos(PI2 * tt / 5.0)))
+    silbo = _filtro(r.standard_normal(len(tt)), 700, 900, 6) * (0.5 - 0.5 * np.cos(PI2 * tt / 10.0)) ** 2 * 0.5
+    fu = nave + silbo
+    for t0, f in ((1.3, 180.0), (5.8, 143.0), (8.2, 210.0)):     # una chapa suelta que golpea contra una viga, con su eco metálico
+        dd = 1.6
+        golpe = sum(a * _seno(f * k, dd) * _decae(dd, 0.5 / k ** 0.5) for k, a in ((1, 1.0), (2.76, 0.5), (5.4, 0.3), (8.9, 0.15)))
+        _poner(fu, golpe + 0.4 * _filtro(r.standard_normal(int(SR * dd)), 200, 3000) * _decae(dd, 0.05), t0, 0.35)
+    for t0 in np.sort(r.uniform(0.2, 9.6, 9)):                  # gotas desde el techo hundido, sobre un charco
+        gota = _barrido(1700, 2600, 0.05) * _decae(0.05, 0.012)
+        _poner(fu, gota, t0, r.uniform(0.08, 0.16))
+    S["amb_rv_fundicion"] = _norm(_bucle(fu, 300), 0.45)
+    r = np.random.default_rng(9202)                              # el mercado de abastos: mucha gente hablando bajo un techo de hierro, cajas, una báscula y una voz que pregona
+    d = 10.0
+    tt = _t(d)
+    me = 0.15 * _filtro(r.standard_normal(len(tt)), 150, 2500)
+    for _ in range(18):
+        f0 = r.uniform(110, 260)
+        silabas = (0.5 + 0.5 * np.sin(PI2 * r.uniform(2.5, 5.0) * tt + r.uniform(0, 6))) ** 2
+        frase = (0.5 + 0.5 * np.sin(PI2 * r.uniform(0.1, 0.3) * tt + r.uniform(0, 6))) ** 3
+        me += _filtro(_sierra(f0, d) + 0.5 * r.standard_normal(len(tt)), 300, 1800) * silabas * frase * 0.25
+    for t0 in (0.9, 4.1, 7.3):                                   # una caja de fruta que se deja en el suelo
+        _poner(me, _filtro(r.standard_normal(int(SR * 0.12)), 80, 900) * _decae(0.12, 0.03), t0, 0.7)
+    for t0 in (2.6, 8.4):                                        # el timbre de la báscula
+        _poner(me, (_seno(2350, 0.4) + 0.4 * _seno(4700, 0.4)) * _decae(0.4, 0.12), t0, 0.18)
+    pre = np.zeros(int(SR * 1.1))                                # el pregón de un vendedor, sin palabras: dos sílabas largas que bajan
+    for k, (fa, fb) in enumerate(((320, 300), (300, 240))):
+        tv = _t(0.5)
+        fase = PI2 * np.cumsum(fa + (fb - fa) * tv / 0.5) / SR
+        voz = sum((0.8 ** h) * np.sin(fase * h) for h in range(1, 10))
+        _poner(pre, _filtro(voz, 250, 2400) * np.sin(np.pi * tv / 0.5) ** 0.7, k * 0.55)
+    _poner(me, pre, 5.4, 0.25)
+    S["amb_rv_mercado"] = _norm(_bucle(me, 300), 0.45)
+    r = np.random.default_rng(9203)                              # las canteras: el viento que silba entre los cortes de piedra, guijarros que ruedan y un cincel lejano
+    d = 10.0
+    tt = _t(d)
+    racha = (0.35 + 0.65 * (0.5 - 0.5 * np.cos(PI2 * tt / 5.0)) ** 2)
+    ca = _filtro(r.standard_normal(len(tt)), 120, 1500) * racha
+    ca += 0.6 * _filtro(r.standard_normal(len(tt)), 950, 1150, 8) * racha ** 2       # el silbido en las aristas
+    for t0 in (2.1, 6.7):                                        # guijarros que ruedan por la ladera
+        n = int(r.integers(7, 12))
+        for k in range(n):
+            choque = _filtro(r.standard_normal(int(SR * 0.03)), 1200, 6000) * _decae(0.03, 0.006)
+            _poner(ca, choque, t0 + k * r.uniform(0.05, 0.12), r.uniform(0.1, 0.3) * (1 - k / n))
+    for t0 in (0.6, 1.25, 1.9, 8.0, 8.65):                       # un cincel contra el mármol, muy lejos
+        _poner(ca, (sum(_seno(f, 0.2) for f in (1650, 2900, 4100)) + _filtro(r.standard_normal(int(SR * 0.2)), 2000, 7000)) * _decae(0.2, 0.025), t0, 0.08)
+    S["amb_rv_cantera"] = _norm(_bucle(ca, 300), 0.42)
+    r = np.random.default_rng(9204)                              # el embalse: agua quieta que lame la orilla, el zumbido hondo de la presa y, muy lejos, una campana
+    d = 12.0
+    tt = _t(d)
+    em = 0.25 * _filtro(r.standard_normal(len(tt)), 40, 160) + 0.2 * _seno(50, d) * (0.6 + 0.4 * np.sin(PI2 * 0.1 * tt))
+    for t0 in np.arange(0.3, d - 0.6, 1.45):                     # cada ola pequeña contra las piedras
+        dd = 0.6
+        tv = _t(dd)
+        ola = _filtro(r.standard_normal(len(tv)), 300, 2200) * np.sin(np.pi * tv / dd) ** 2 + 0.5 * _filtro(r.standard_normal(len(tv)), 2000, 5000) * np.exp(-tv / 0.05)
+        _poner(em, ola, t0 + r.uniform(-0.15, 0.15), r.uniform(0.25, 0.45))
+    _poner(em, _campana(523.0, 3.5, 0.9), 6.5, 0.06)             # la campana de Santa Olvido, que dicen que suena bajo el agua
+    S["amb_rv_embalse"] = _norm(_bucle(em, 300), 0.42)
+    r = np.random.default_rng(9205)                              # el aliviadero de la presa: el agua que cae de sesenta metros, un rugido ancho con el retumbe del fondo
+    d = 4.0
+    tt = _t(d)
+    al = _filtro(r.standard_normal(len(tt)), 200, 7000) * (0.8 + 0.2 * np.abs(_filtro(r.standard_normal(len(tt)), hi=6)) * 6)
+    al += 1.2 * _filtro(r.standard_normal(len(tt)), 25, 140) * (0.7 + 0.3 * np.sin(PI2 * 0.5 * tt))
+    S["lugar_rv_presa"] = _norm(_bucle(np.tanh(al * 0.8), 200), 0.5)
+    r = np.random.default_rng(9206)                              # el volquete de cantera: un diésel grave y renqueante, con el traqueteo de la caja vacía
+    d = 1.0
+    tt = _t(d)
+    x = np.zeros(len(tt))
+    for k in range(1, 11):
+        x += np.sin(PI2 * 36 * k * tt + r.uniform(0, PI2)) / (k ** 1.15)
+    x *= 1.0 + 0.4 * np.sin(PI2 * 18 * tt) + 0.2 * np.sin(PI2 * 9 * tt)
+    x += 0.55 * _filtro(r.standard_normal(len(tt)), 90, 1100)
+    caja = np.zeros(len(tt))
+    for t0 in np.arange(0.0, d, 1.0 / 9):                        # la caja basculante que tiembla sobre el chasis
+        _poner(caja, _filtro(r.standard_normal(int(SR * 0.03)), 400, 2500) * _decae(0.03, 0.008), t0, r.uniform(0.15, 0.3))
+    S["motor_rv_volquete"] = _norm(np.tanh((x + caja) * 1.2), 0.55)
 
 
 def _sonidos_acustica(S):

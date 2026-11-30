@@ -56,7 +56,8 @@ class Misiones:
         return [m for m in self.datos["misiones"]
                 if m["id"] not in hechas and (self.cfg["adultos"] or not m.get("adultos")) and all(r in hechas for r in m.get("requiere", []))
                 and all(any(r in hechas for r in grupo) for grupo in grupos_alguna(m.get("requiere_alguna")))
-                and m.get("lugar") in self.lugares and self.cumple_decision(m) and self.cumple_vida(m)]
+                and m.get("lugar") in self.lugares and self.cumple_decision(m) and self.cumple_vida(m)
+                and not (self.en_servidor and m["id"] in M.solo_sin_conexion(self.datos, "misiones"))]
 
     def cumple_decision(self, cosa):
         """¿Vale esta misión o este paso con lo que has decidido? Sin condición, siempre.

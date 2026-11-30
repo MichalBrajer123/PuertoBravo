@@ -1,0 +1,1570 @@
+{
+"rv01_1_1": {
+"texto": "Sit down, I want you to meet someone. This is Lisardo Requena, a Carcavo boatman. We know each other from when I waited tables in the sierra.",
+"quien": "Encarna",
+"nota": 0.985,
+"oido": "Sit down, I want you to meet someone. This is Lusardo Recuena, a Carcavo boatman. We know each other from when I waited tables in the Sierra.",
+"guardada": true
+},
+"rv01_1_2": {
+"texto": "Pleased to meet you. I have a van with engine parts for my barge, parked right out front. If it isn't in Rocaviva tomorrow, I lose the summer contract.",
+"quien": "Lisardo",
+"nota": 1.0,
+"oido": "pleased to meet you. I have a van with engine parts for my barge, parked right out front. If it isn't in Rocaviva tomorrow, I lose the summer contract.",
+"guardada": true
+},
+"rv01_1_3": {
+"texto": "My nephew was going to drive it, but last night he got beaten up at the port. Two guys with a sierra accent. They told him I owe money, and I don't owe a thing.",
+"quien": "Lisardo",
+"nota": 1.0,
+"oido": "My nephew was going to drive it, but last night he got beaten up at the port. Two guys with a Sierra accent. They told him I owe money, and I don't owe a thing.",
+"guardada": true
+},
+"rv01_1_4": {
+"texto": "Lisardo can be trusted. Take it to him, I'll vouch for you. And be careful on the road, something smells off about this.",
+"quien": "Encarna",
+"nota": 0.991,
+"oido": "Losardo can be trusted. Take it to him, I'll vouch for you. And be careful on the road, something smells off about this.",
+"guardada": true
+},
+"rv01_4_1": {
+"texto": "Rocaviva greets you with the smell of iron and pine. At the bottom of the valley the reservoir shines, and above it, the dam, gray as a tombstone.",
+"quien": "Narrador",
+"nota": 1.0,
+"oido": "Rocaviva greets you with the smell of iron and pine. At the bottom of the valley the reservoir shines, and above it, the dam, gray as a tombstone.",
+"guardada": true
+},
+"rv01_4_2": {
+"texto": "You got the van here in one piece, which is no small thing with those curves. Welcome to Rocaviva.",
+"quien": "Lisardo",
+"nota": 1.0,
+"oido": "you got the van here in one piece, which is no small thing with those curves. Welcome to Rocaviva.",
+"guardada": true
+},
+"rv01_4_3": {
+"texto": "I'll tell you something: here everyone owes somebody something. And the debts in this city aren't paid with money.",
+"quien": "Lisardo",
+"nota": 0.991,
+"oido": "I'll tell you something, hear everyone owes somebody something, and the debts in this city aren't paid with money.",
+"guardada": true
+},
+"rv01_4_4": {
+"texto": "Stay a few days. Tomorrow I have a load for the river and I could use someone who isn't afraid of the Riberenyos.",
+"quien": "Lisardo",
+"nota": 0.959,
+"oido": "Stay a few days. Tomorrow I have a load for the river and I could use someone who isn't afraid of the Rebrinios.",
+"guardada": true
+},
+"rv02_1_1": {
+"texto": "The parts are on the barge now. Now comes the hard part: at the loading dock there's a booth where Los Riberenyos charge to get through.",
+"quien": "Lisardo",
+"nota": 0.967,
+"oido": "The parts are on the barge now. Now comes the hard part. At the loading dock, there's a booth where Laws for Berenios charge to get through.",
+"guardada": true
+},
+"rv02_1_2": {
+"texto": "It used to be one euro a ton, for the upkeep of the locks. Now it's whatever they say, and what they say is that I owe three thousand.",
+"quien": "Lisardo",
+"nota": 1.0,
+"oido": "it used to be one euro a ton for the upkeep of the locks. Now it's whatever they say and what they say is that I owe three thousand.",
+"guardada": true
+},
+"rv02_1_3": {
+"texto": "And who gives the Riberenyos their orders?",
+"quien": "Dani",
+"nota": 0.929,
+"oido": "and who gives the rubber inyos their orders.",
+"guardada": true
+},
+"rv02_1_3@dani_m": {
+"texto": "And who gives the Riberenyos their orders?",
+"quien": "Dani",
+"nota": 0.938,
+"oido": "and who gives the Reberinos their orders?",
+"guardada": true
+},
+"rv02_1_3@alex_h": {
+"texto": "And who gives the Riberenyos their orders?",
+"quien": "Dani",
+"nota": 0.963,
+"oido": "and who gives the Riberinos their orders.",
+"guardada": true
+},
+"rv02_1_3@alex_m": {
+"texto": "And who gives the Riberenyos their orders?",
+"quien": "Dani",
+"nota": 0.951,
+"oido": "and who gives the Riberinios their orders.",
+"guardada": true
+},
+"rv02_1_3@sam_h": {
+"texto": "And who gives the Riberenyos their orders?",
+"quien": "Dani",
+"nota": 0.963,
+"oido": "and who gives the Ribernios their orders.",
+"guardada": true
+},
+"rv02_1_3@sam_m": {
+"texto": "And who gives the Riberenyos their orders?",
+"quien": "Dani",
+"nota": 0.94,
+"oido": "and who gives the Ribera Nios their orders.",
+"guardada": true
+},
+"rv02_1_3@cris_h": {
+"texto": "And who gives the Riberenyos their orders?",
+"quien": "Dani",
+"nota": 0.938,
+"oido": "and who gives the Ryberinos their orders?",
+"guardada": true
+},
+"rv02_1_3@cris_m": {
+"texto": "And who gives the Riberenyos their orders?",
+"quien": "Dani",
+"nota": 0.951,
+"oido": "and who gives the Riberinios their orders?",
+"guardada": true
+},
+"rv02_1_4": {
+"texto": "The Ortigosa Shipping Company. And at the Shipping Company, Don Gonzalo and his son Inyigo. Go to the dock and tell them Requena's barge goes through today, with or without their permission.",
+"quien": "Lisardo",
+"nota": 0.981,
+"oido": "the Ortegosa shipping company, and at the shipping company, Don Gonzalo and his son Inigo. Go to the dock and tell them Raquina's barge goes through today, with or without their permission.",
+"guardada": true
+},
+"rv02_5_1": {
+"texto": "The toll ledger has two columns: what is collected and what is handed over. What is handed over goes to a name repeated on every page: O. Salcedo, Puerto Bravo.",
+"quien": "Narrador",
+"nota": 0.964,
+"oido": "The toll ledger has two columns, what is collected and what is handed over. What is handed over goes to a name repeated on every page. Solcito, Porto Bravo.",
+"guardada": true
+},
+"rv02_5_2": {
+"texto": "Salcedo... He's not from around here. You're going to get a visit over this, you'll see. In Rocaviva nobody takes anything from the Shipping Company without the inspector knowing.",
+"quien": "Lisardo",
+"nota": 0.983,
+"oido": "Salsito. He's not from around here. You're going to get a visit over this, you'll see. In Rocaviva, nobody takes anything from the shipping company without the inspector knowing.",
+"guardada": true
+},
+"rv03_1_1": {
+"texto": "Have a seat. I'm Inspector Elvira Duarte. In three days you've made more noise in Rocaviva than I have in three years.",
+"quien": "Duarte",
+"nota": 1.0,
+"oido": "Have a seat. I'm Inspector Elvira Duarte. In three days you've made more noise in Rocaviva than I have in three years.",
+"guardada": true
+},
+"rv03_1_2": {
+"texto": "I'm not going to arrest you. That toll ledger interests me more than you do. There's a man from Puerto Bravo, Octavio Salcedo, who has been coming to the Shipping Company on Thursdays for a month.",
+"quien": "Duarte",
+"nota": 0.974,
+"oido": "I'm not going to arrest you. That toll led your interest me more than you do.\" There's a man from Porto Bravo, Octavio Salcedo, who has been coming to the shipping company on Thursdays for a month.",
+"guardada": true
+},
+"rv03_1_3": {
+"texto": "It's Thursday. Watch the Shipping Company offices from outside and tell me who goes in and with what. Without being seen, they won't even let me get close.",
+"quien": "Duarte",
+"nota": 1.0,
+"oido": "It's Thursday. Watch the shipping company offices from outside and tell me who goes in and with what. Without being seen, they won't even let me get close.",
+"guardada": true
+},
+"rv03_4_1": {
+"texto": "A briefcase that goes in full and comes out empty. Salcedo is buying something from Inyigo, and it isn't barges.",
+"quien": "Duarte",
+"nota": 0.963,
+"oido": "A brief case that goes in full and comes out empty. Salsito is buying something from Inigo and it isn't barges.",
+"guardada": true
+},
+"rv03_4_2": {
+"texto": "I'm going to ask one more thing of you. Go to Radio Rocaviva and talk to Nieves Olano. She's been after the Ortigosas for years, and she won't talk to me.",
+"quien": "Duarte",
+"nota": 0.993,
+"oido": "I'm going to ask one more thing of you, go to Radio Rocaviva and talk to Nieves Olano. She's been after the Ortegosas for years, and she won't talk to me.",
+"guardada": true
+},
+"rv04_1_1": {
+"texto": "The inspector sent you, didn't she? I know because you're the only one who's come in here this month without requesting a song.",
+"quien": "Nieves",
+"nota": 1.0,
+"oido": "the inspector sent you, didn't she? I know because you're the only one who's come in here this month without requesting a song.",
+"guardada": true
+},
+"rv04_1_2": {
+"texto": "I'll tell you what the whole city knows and nobody says. In 1987 the Garganta mine flooded with eleven miners inside. They said it was an accident.",
+"quien": "Nieves",
+"nota": 0.972,
+"oido": "I'll tell you what the whole city knows and nobody says. In 1987, the Garganta Mine flooded with 11 miners inside. They said it was an accident.",
+"guardada": true
+},
+"rv04_1_3": {
+"texto": "They blamed the foreman, Ezequiel Cantero. He died in prison. His widow, Brigida, has been waiting almost forty years to collect that debt.",
+"quien": "Nieves",
+"nota": 0.962,
+"oido": "They blamed the foreman, Ezekiel Cantero, he died in prison. His widow, Brigida, has been waiting almost 40 years to collect that debt.",
+"guardada": true
+},
+"rv04_1_4": {
+"texto": "Her son Rufino leaves El Mazo Tavern every night and goes up to the quarries. Follow him without being seen and tell me what he does up there.",
+"quien": "Nieves",
+"nota": 0.989,
+"oido": "Her son, Rufino, leaves El Mozzo tavern every night and goes up to the quarries. Follow him without being seen and tell me what he does up there.",
+"guardada": true
+},
+"rv04_3_1": {
+"texto": "Rufino stops in front of the grate at the Garganta mine entrance. He leaves some flowers, lights a miner's lamp and stands still for a while, talking quietly.",
+"quien": "Narrador",
+"nota": 0.984,
+"oido": "Rufino stops in front of the grade at the garganta mine entrance. He leaves some flowers, lights a munner's lamp and stands still for a while, talking quietly.",
+"guardada": true
+},
+"rv04_3_2": {
+"texto": "Eleven, father. Eleven names. And the day the last Ortigosa falls, I'll get you out of that prison, even if only in memory.",
+"quien": "Rufino",
+"nota": 0.929,
+"oido": "11. Father. 11 names. And the day the last Ortigosa falls, I'll get you out of that prison, even if only in memory.",
+"guardada": true
+},
+"rv04_5_1": {
+"texto": "He's talking to his father. That's what Rufino Cantero does: pray to a grate and sharpen his grudge.",
+"quien": "Nieves",
+"nota": 0.99,
+"oido": "he's talking to his father. That's what Rufino Cantero does. Pray to a great and sharpen his grudge.",
+"guardada": true
+},
+"rv04_5_2": {
+"texto": "Now all three families in this city know you, even if you don't know them. Get ready, they're all going to call you.",
+"quien": "Nieves",
+"nota": 1.0,
+"oido": "Now all three families in this city know you, even if you don't know them. Get ready, they're all going to call you.",
+"guardada": true
+},
+"rv05_1_1": {
+"texto": "My son says you followed him to the grate. If you were with the Shipping Company you'd already be at the bottom of the reservoir. So you're not.",
+"quien": "Brígida",
+"nota": 0.993,
+"oido": "My son says you followed him to the great. If you were with the shipping company, you'd already be at the bottom of the reservoir. So you're not.",
+"guardada": true
+},
+"rv05_1_2": {
+"texto": "My husband didn't flood that mine. They flooded it from above, raising the dam water ahead of time, to collect on the concession.",
+"quien": "Brígida",
+"nota": 0.98,
+"oido": "my husband didn't flood that mine. They flooded it from above, raising the down water ahead of time to collect on the concession.",
+"guardada": true
+},
+"rv05_1_3": {
+"texto": "Every miner carried a tag with his number for the lamp. If the eleven tags are still hanging in the lamp room, it means they all went down and nobody warned them.",
+"quien": "Brígida",
+"nota": 0.975,
+"oido": "Every miner carried a tag with his number for the lamp. If the 11 tags are still hanging in the lamp room, it means they all went down and nobody warned them.",
+"guardada": true
+},
+"rv05_1_4": {
+"texto": "The Riberenyos have been watching the mine entrance for a month. Get in without being heard and bring me those tags.",
+"quien": "Brígida",
+"nota": 0.956,
+"oido": "The Rabunios have been watching the mine entrance for a month. Get in without being heard and bring me those tags.",
+"guardada": true
+},
+"rv05_4_1": {
+"texto": "Brigida spreads the eleven tags across the slate table. They're rusted, but every number is still legible.",
+"quien": "Narrador",
+"nota": 0.96,
+"oido": "Brigida spreads the 11 tags across the slate table. They're rusted, but every number is still legible.",
+"guardada": true
+},
+"rv05_4_2": {
+"texto": "Eleven. They all went down. Nobody warned them. Forty years of saying my Ezequiel sent them to die.",
+"quien": "Brígida",
+"nota": 0.941,
+"oido": "11. They all went down. Nobody warned them. Forty years of saying my Ezekiel sent them to die.",
+"guardada": true
+},
+"rv05_4_3": {
+"texto": "Mother, with this we go down to La Solana this very night.",
+"quien": "Rufino",
+"nota": 1.0,
+"oido": "Mother, with this we go down to La Solana this very night.",
+"guardada": true
+},
+"rv05_4_4": {
+"texto": "We're not going anywhere with this, Rufino. A blood debt is collected in full or not at all.",
+"quien": "Brígida",
+"nota": 1.0,
+"oido": "We're not going anywhere with this, Rufino. A blood debt is collected in full or not at all.",
+"guardada": true
+},
+"rv06_1_1": {
+"texto": "So you're the one half the city is talking about. I'm Severino Lasa. I was a foundryman for thirty years, until the Ortigosas shut down the furnace.",
+"quien": "Severino",
+"nota": 0.951,
+"oido": "So you're the one half the city is talking about. I'm Severino Lassa. I was a foundryman for 30 years until the autigosa shut down the furnace.",
+"guardada": true
+},
+"rv06_1_2": {
+"texto": "And I'm Herminia Ruiz. He talks and I act. Right now a Shipping Company truck is leaving with the foundry's bronze pour, the one we were saving for the day we reopened.",
+"quien": "Herminia",
+"nota": 0.985,
+"oido": "And I'm Herminia Ruiz. He talks and I act. Right now a shipping company truck is leaving with the foundry's bronze paw, the one we were saving for the day we reopened.",
+"guardada": true
+},
+"rv06_1_3": {
+"texto": "It's the last thing left. If they take it, the furnace is nothing but bricks. Stop them before they reach the river.",
+"quien": "Severino",
+"nota": 1.0,
+"oido": "It's the last thing left. If they take it, the furnace is nothing but bricks. Stop them before they reach the river.",
+"guardada": true
+},
+"rv06_5_1": {
+"texto": "Look at the stamp: Rocaviva Blast Furnaces, 1998 pour. We made it, on the last day.",
+"quien": "Herminia",
+"nota": 0.955,
+"oido": "Look at the Stump Roka Viva Blast Furnaces 1098 pour. We made it on the last day.",
+"guardada": true
+},
+"rv06_5_2": {
+"texto": "The Ortigosas didn't just sell the foundry. They also sold the reservoir water to a Puerto Bravo company. I know because they offered me a job as keeper there.",
+"quien": "Severino",
+"nota": 0.994,
+"oido": "The Ortigozas didn't just sell the foundry. They also sold the reservoir water to a Puerto Bravo company. I know because they offered me a job as keeper there.",
+"guardada": true
+},
+"rv06_5_3": {
+"texto": "They want to empty the sierra and sell it off piece by piece. If you ever decide which side you're on, there's room for you here.",
+"quien": "Severino",
+"nota": 1.0,
+"oido": "they want to empty the Sierra and sell it off piece by piece. If you ever decide which side you're on, there's room for you here.",
+"guardada": true
+},
+"rv07_1_1": {
+"texto": "Don't look at me like that. I know what they say about my family, and almost all of it is true. I'm Valentina Ortigosa.",
+"quien": "Valentina",
+"nota": 0.991,
+"oido": "don't look at me like that. I know what they say about my family and almost all of it is true. I'm Valentina Ortegosa.",
+"guardada": true
+},
+"rv07_1_2": {
+"texto": "My father is ill and my brother Inyigo has taken the reins. He's selling the reservoir to some Salcedo from Puerto Bravo, and the dam can't withstand a sale like that.",
+"quien": "Valentina",
+"nota": 0.961,
+"oido": "My father is ill and my brother Inigo has taken the reins. He's selling the reservoir to some salsa dough from Porto Bravo and the damn can't withstand a sale like that.",
+"guardada": true
+},
+"rv07_1_3": {
+"texto": "I have an appointment at the station with a lawyer who can stop it. My brother has men at the door. Walk me to the train.",
+"quien": "Valentina",
+"nota": 1.0,
+"oido": "I have an appointment at the station with a lawyer who can stop it. My brother has men at the door. Walk me to the train.",
+"guardada": true
+},
+"rv07_4_1": {
+"texto": "Thank you. Inyigo wouldn't hurt me, I think. But he wouldn't have let me get on the train.",
+"quien": "Valentina",
+"nota": 0.994,
+"oido": "Thank you. Inigo wouldn't hurt me, I think, but he wouldn't have let me get on the train.",
+"guardada": true
+},
+"rv07_4_2": {
+"texto": "I'll tell you what nobody in this family says: my grandfather gave the order to raise the water in 1987. My father knows it. And my brother uses it to keep him quiet.",
+"quien": "Valentina",
+"nota": 1.0,
+"oido": "I'll tell you what nobody in this family says. My grandfather gave the order to raise the water in 1987. My father knows it. And my brother uses it to keep him quiet.",
+"guardada": true
+},
+"rv07_4_3": {
+"texto": "If you want to know how bad the dam is, talk to Telmo Arrieta, the keeper. He's the only one who has never taken our money.",
+"quien": "Valentina",
+"nota": 0.983,
+"oido": "If you want to know how bad the dam is, talk to Tomo Arieta, the keeper. He's the only one who has never taken our money.",
+"guardada": true
+},
+"rv08_1_1": {
+"texto": "I was expecting you. Up here you hear everything: what rises from the town and what moves inside the wall.",
+"quien": "Telmo",
+"nota": 1.0,
+"oido": "I was expecting you. Up here you hear everything. What rises from the town and what moves inside the wall?",
+"guardada": true
+},
+"rv08_1_2": {
+"texto": "The dam has had cracks for two winters. I write it all down in my notebook, the way my father taught me, he was a keeper too. The Shipping Company won't even read it.",
+"quien": "Telmo",
+"nota": 1.0,
+"oido": "The dam has had cracks for two winters. I write it all down in my notebook, the way my father taught me, he was a keeper too. The shipping company won't even read it.",
+"guardada": true
+},
+"rv08_1_3": {
+"texto": "And these nights men go into the spillway gallery with drills. They're going back tonight. You go look, I'm too old to be hiding.",
+"quien": "Telmo",
+"nota": 0.992,
+"oido": "And these nights men go into the spillway gullery with drills. They're going back tonight. You go, look, I'm too old to be hiding.",
+"guardada": true
+},
+"rv08_4_1": {
+"texto": "They're marking the spillway. If they blow the gate with the reservoir full, the water will come down through the quarries and take half the Casco Viejo with it.",
+"quien": "Telmo",
+"nota": 0.978,
+"oido": "they're marking the spillway. If they blow the gate with the reservoir full, the water will come down through the quarries and take half the casco viagra with it.",
+"guardada": true
+},
+"rv08_4_2": {
+"texto": "And afterward they'll say it was the crack, that it was nature. Like in 1987. The debts in this city are always paid by the same people.",
+"quien": "Telmo",
+"nota": 1.0,
+"oido": "and afterward they'll say it was the crack, that it was nature, like in 1987. The debts in this city are always paid by the same people.",
+"guardada": true
+},
+"rv08_4_3": {
+"texto": "You've already eaten at the table of all three families. One of them will have to stop it. Think hard about who you tell first.",
+"quien": "Telmo",
+"nota": 1.0,
+"oido": "You've already eaten at the table of all three families. One of them will have to stop it. Think hard about who you tell first.",
+"guardada": true
+},
+"rc1_1_1": {
+"texto": "If Inyigo wants to blow up the dam, he'll look for explosives, and the closest ones are ours: the San Fausto powder magazine, which has been full since we shut down.",
+"quien": "Brígida",
+"nota": 0.994,
+"oido": "If Inigo wants to blow up the dam, he'll look for explosives, and the closest ones are ours, the San Fasto powder magazine, which has been full since we shut down.",
+"guardada": true
+},
+"rc1_1_2": {
+"texto": "There's a quarry dump truck next to the powder magazine. Load it and take it down to the spoil heap, we'll bury it there where nobody will find it.",
+"quien": "Rufino",
+"nota": 0.99,
+"oido": "there's a quarry dump truck next to the powder magazine. Load it and take it down to the spoil heap. We'll bury it there when nobody will find it.",
+"guardada": true
+},
+"rc1_1_3": {
+"texto": "Easy. That dynamite is thirty years old and it sweats. One hard bump and there won't be a scrap left of you.",
+"quien": "Brígida",
+"nota": 0.961,
+"oido": "Easy. That dynamite is 30 years old and it sweats. One hard bump and there won't be a scrap left of you.",
+"guardada": true
+},
+"rc1_4_1": {
+"texto": "Buried. Let the Riberenyos come looking for powder now.",
+"quien": "Rufino",
+"nota": 0.971,
+"oido": "Buried. Let the Riberinos come looking for powder now.",
+"guardada": true
+},
+"rc1_4_2": {
+"texto": "Well done. You're not an outsider anymore. In this house, whoever hauls the Cantero dynamite eats at our table.",
+"quien": "Brígida",
+"nota": 1.0,
+"oido": "Well done. You're not an outsider anymore. In this house, whoever hauls the cantero dynamite eats at our table.",
+"guardada": true
+},
+"rc2_1_1": {
+"texto": "My mother says the debt is collected in full. I say it can be collected in installments. We start with the river toll.",
+"quien": "Rufino",
+"nota": 1.0,
+"oido": "My mother says the debt is collected in full. I say it can be collected in installments. We start with the river toll.",
+"guardada": true
+},
+"rc2_1_2": {
+"texto": "They've opened the booth again, with twice as many men. We'll both go. I'll handle the collector and you handle the rest.",
+"quien": "Rufino",
+"nota": 1.0,
+"oido": "They've opened the booth again, with twice as many men. We'll both go. I'll handle the collector and you handle the rest.",
+"guardada": true
+},
+"rc2_5_1": {
+"texto": "No more toll. Tomorrow the barges go through for free for the first time in ten years.",
+"quien": "Rufino",
+"nota": 0.97,
+"oido": "No more toll. Tomorrow the barges go through for free for the first time in 10 years.",
+"guardada": true
+},
+"rc2_5_2": {
+"texto": "Rufino burns the booth with the ledger inside. From across the river, someone is taking pictures with a telephoto lens.",
+"quien": "Narrador",
+"nota": 1.0,
+"oido": "Rufino burns the booth with the ledger inside. From across the river, someone is taking pictures with a telephoto lens.",
+"guardada": true
+},
+"rc3_1_1": {
+"texto": "My son is a fool with a good heart. He borrowed money in Puerto Bravo to buy weapons, and the man who lent it to him works for Salcedo.",
+"quien": "Brígida",
+"nota": 1.0,
+"oido": "My son is a fool with a good heart. He borrowed money in Puerto Bravo to buy weapons, and the man who lent it to him works for Salcedo.",
+"guardada": true
+},
+"rc3_1_2": {
+"texto": "That IOU has a Cantero's signature on it. If Salcedo shows it around, he'll say we paid for the dam business. Bring it to me.",
+"quien": "Brígida",
+"nota": 0.983,
+"oido": "The IOU has a cantero's signature on it. If Salcedo shows it around, he'll say we paid for the damn business. Bring it to me.",
+"guardada": true
+},
+"rc3_1_3": {
+"texto": "The moneylender does business at La Sirena Tavern, in the port of Puerto Bravo. Talk to him. If he won't talk, you know what to do.",
+"quien": "Brígida",
+"nota": 0.972,
+"oido": "The moneylender does business at La Serena Tavern in the port of Puerto Bravo. Talk to him. If you won't talk, you know what to do.",
+"guardada": true
+},
+"rc3_3_1": {
+"texto": "The moneylender is a small man with a notebook and two big bodyguards. He smiles when he sees your face.",
+"quien": "Narrador",
+"nota": 1.0,
+"oido": "The moneylender is a small man with a notebook and two big bodyguards. He smiles when he sees your face.",
+"guardada": true
+},
+"rc3_3_2": {
+"texto": "I'll save you the trip back: I have the IOU. Octavio Salcedo, pleased to meet you. The moneylender just keeps it for me.",
+"quien": "Salcedo",
+"nota": 0.996,
+"oido": "I'll save you the trip back, I have the IOU, Octavio Salcedo, please to meet you. The moneylender just keeps it for me.",
+"guardada": true
+},
+"rc3_3_3": {
+"texto": "I'll sell it to you. Three thousand euros and Rufino never owes me a thing again. Or we can discuss it another way, though I wouldn't recommend it.",
+"quien": "Salcedo",
+"nota": 0.939,
+"oido": "I'll sell it to you. 3,000 euros and Rufino never owes me a thing again. Or we can discuss it another way, though I wouldn't recommend it.",
+"guardada": true
+},
+"rc3_7_1": {
+"texto": "Salcedo has fled through the back door. The IOU was in his jacket, hanging on the chair.",
+"quien": "Narrador",
+"nota": 1.0,
+"oido": "Salcedo has fled through the back door. The IOU was in his jacket, hanging on the chair.",
+"guardada": true
+},
+"rc3_9_1": {
+"texto": "I'll burn it myself. Rufino, watch this paper burn and never sign anything again in your life.",
+"quien": "Brígida",
+"nota": 1.0,
+"oido": "I'll burn it myself. Rufino, watch this paper burn and never sign anything again in your life.",
+"guardada": true
+},
+"rc3_9_2": {
+"texto": "I'm sorry, mother.",
+"quien": "Rufino",
+"nota": 1.0,
+"oido": "I'm sorry, mother.",
+"guardada": true
+},
+"rc3_9_3": {
+"texto": "Salcedo knows who you are now. From today on, watch your back in Puerto Bravo too.",
+"quien": "Brígida",
+"nota": 1.0,
+"oido": "Salcedo knows who you are now. From today on, watch your back in Puerto Bravo too.",
+"guardada": true
+},
+"rc4_1_1": {
+"texto": "Thirty-nine years ago today. Every year I read the eleven names on the shore of the reservoir, where you can see the tower of the drowned village.",
+"quien": "Brígida",
+"nota": 0.923,
+"oido": "39 years ago today. Every year I read the 11 names on the shore of the reservoir, where you can see the Tower of the Drowned Village.",
+"guardada": true
+},
+"rc4_1_2": {
+"texto": "This year I'm reading them with the tags in my hand. Come with me. Inyigo knows we're coming.",
+"quien": "Brígida",
+"nota": 0.994,
+"oido": "This year I'm reading them with the tags in my hand. Come with me.\" Inigo knows we're coming.",
+"guardada": true
+},
+"rc4_4_1": {
+"texto": "When the shooting stops, Brigida reads the eleven names without her voice trembling. Rufino is no longer by her side: he has taken the car and gone after Villa Ortigosa.",
+"quien": "Narrador",
+"nota": 0.951,
+"oido": "When the shooting stops, Bredita reads the 11 names without her voice trembling. Rufino is no longer by her side. He has taken the car and gone after Villa Ordigosa.",
+"guardada": true
+},
+"rc4_4_2": {
+"texto": "One moment, before you go after him. I know Rufino is going to kill Inyigo tonight, and then Salcedo wins: a Cantero murderer is just what he needs.",
+"quien": "Duarte",
+"nota": 0.996,
+"oido": "one moment before you go after him. I know Rufino is going to kill Inigo tonight, and then Salcedo wins. A Cantero murderer is just what he needs.",
+"guardada": true
+},
+"rc4_4_3": {
+"texto": "I'm offering you a deal. Tell me where Rufino is going to wait and I'll arrest him before he fires. You come out clean and I pay you what I owe you for the toll ledger.",
+"quien": "Duarte",
+"nota": 1.0,
+"oido": "I'm offering you a deal. Tell me where Rufino is going to wait and I'll arrest him before he fires. You come out clean and I pay you what I owe you for the toll ledger.",
+"guardada": true
+},
+"rc4_7_1": {
+"texto": "Let go of me! I had him in my sights!",
+"quien": "Rufino",
+"nota": 1.0,
+"oido": "Let go of me. I had him in my sights.",
+"guardada": true
+},
+"rc4_7_2": {
+"texto": "You had him in your sights and he had you. A blood debt is collected in full, son, not with a dead man in a ditch.",
+"quien": "Brígida",
+"nota": 1.0,
+"oido": "You had him in your sights and he had you. A blood debt is collected in full, son, not with a dead man in a ditch.",
+"guardada": true
+},
+"rc4_7_3": {
+"texto": "Thank you. You've done what I couldn't. From today you're family.",
+"quien": "Brígida",
+"nota": 0.984,
+"oido": "Thank you. You've done what I couldn't. From today, your family.",
+"guardada": true
+},
+"rc4_8_1": {
+"texto": "At midnight, two patrol cars block the road to La Solana. Rufino never gets the shotgun out.",
+"quien": "Narrador",
+"nota": 0.989,
+"oido": "at midnight, two patrol cars block the road to La Salana. Rufino never gets the shotgun out.",
+"guardada": true
+},
+"rc4_8_2": {
+"texto": "Arrested without a shot. You did well, though I don't know if anyone but me will thank you for it.",
+"quien": "Duarte",
+"nota": 1.0,
+"oido": "Arrested without a shot. You did well though. I don't know if anyone but me will thank you for it",
+"guardada": true
+},
+"rc4_8_3": {
+"texto": "My son in the same prison as his father. Someday I'll find out who sold him out, and on that day there will be another debt.",
+"quien": "Brígida",
+"nota": 0.996,
+"oido": "my son in the same prison as his father. Some day I'll find out who sold him out, and on that day there will be another debt.",
+"guardada": true
+},
+"rc5_1_1": {
+"texto": "Inyigo hasn't been sitting still. Tonight he's going up to the quarry with all his Riberenyos, looking for the dynamite we hid.",
+"quien": "Brígida",
+"nota": 0.984,
+"oido": "Inigo hasn't been sitting still. Tonight he's going up to the quarry with all his riberinos, looking for the dynamite we hid.",
+"guardada": true
+},
+"rc5_1_2": {
+"texto": "Rufino and our people are already up there. Go with them. Today we defend the quarry, and tomorrow we collect.",
+"quien": "Brígida",
+"nota": 1.0,
+"oido": "Rufino and our people are already up there. Go with them. Today we defend the quarry and tomorrow we collect.",
+"guardada": true
+},
+"rc5_2_1": {
+"texto": "The tavern is empty. On the back table there's a lamp tag nailed to the slate with a knife.",
+"quien": "Narrador",
+"nota": 1.0,
+"oido": "the tavern is empty. On the back table there's a lamp tag nailed to the slate with a knife.",
+"guardada": true
+},
+"rc5_2_2": {
+"texto": "I know who sold out my son. Come up to the quarry, if you dare. My people are waiting for you there.",
+"quien": "Brígida",
+"nota": 1.0,
+"oido": "I know who sold out my son. Come up to the quarry if you dare. My people are waiting for you there.",
+"guardada": true
+},
+"rc5_5_1": {
+"texto": "They ran off down the hill. Nobody comes up to the quarry unless they're from here.",
+"quien": "Rufino",
+"nota": 1.0,
+"oido": "they ran off down the hill. Nobody comes up to the quarry unless they're from here.",
+"guardada": true
+},
+"rc5_5_2": {
+"texto": "Now we're talking. We'll finish the dam business together, when Telmo says so.",
+"quien": "Brígida",
+"nota": 0.98,
+"oido": "Now we're talking. We'll finish the darn business together when Telmo says so.",
+"guardada": true
+},
+"rc5_6_1": {
+"texto": "When the last quarryman falls, the wind whistles again between the marble blocks. Down in the Casco Viejo, nobody looks you in the eye anymore.",
+"quien": "Narrador",
+"nota": 1.0,
+"oido": "When the last quarryman falls, the wind whistles again between the marble blocks. Down in the casco viejo, nobody looks you in the eye anymore.",
+"guardada": true
+},
+"rc5_6_2": {
+"texto": "He's still alive. I don't know if that's good news for you or bad news for me.",
+"quien": "Duarte",
+"nota": 1.0,
+"oido": "he's still alive. I don't know if that's good news for you or bad news for me.",
+"guardada": true
+},
+"ro1_1_1": {
+"texto": "To take control from Inyigo I need the board to see what he has signed. The Shipping Company ledger is in my father's office, at the port offices.",
+"quien": "Valentina",
+"nota": 0.983,
+"oido": "To take control from Inigo and need the board to see what he has signed, the shipping company Ledger is in my father's office at the port offices.",
+"guardada": true
+},
+"ro1_1_2": {
+"texto": "There are guards at night. I can't get in: Inyigo changed the locks and took my key.",
+"quien": "Valentina",
+"nota": 0.994,
+"oido": "there are guards at night. I can't get in. Inigo changed the locks and took my key.",
+"guardada": true
+},
+"ro1_4_1": {
+"texto": "Here it is. Sale of the Penyanegra water rights to Albor Investments, of Puerto Bravo. Signed: Inyigo Ortigosa. Buyer's representative: Octavio Salcedo.",
+"quien": "Valentina",
+"nota": 0.952,
+"oido": "Here it is, sale of the Penny Niagara Water Rights to Albor Investments of Puerto Bravo, Senged Inigo Ordigosa, Buyer's Representative Octavio Salcedo.",
+"guardada": true
+},
+"ro1_4_2": {
+"texto": "And one clause: if the dam is damaged before the signing, the Shipping Company collects the insurance and Albor gets the water all the same. My brother wins either way.",
+"quien": "Valentina",
+"nota": 0.991,
+"oido": "and one clause. If the dam is damaged before the signing, the shipping company collects the insurance and Albert gets the water all the same. My brother wins either way.",
+"guardada": true
+},
+"ro1_4_3": {
+"texto": "Valentina... Who is this person? What are you doing with my books?",
+"quien": "Gonzalo",
+"nota": 1.0,
+"oido": "Valentina. Who is this person? What are you doing with my books?",
+"guardada": true
+},
+"ro1_4_4": {
+"texto": "Go back to bed, dad. This person is fixing what you all broke.",
+"quien": "Valentina",
+"nota": 1.0,
+"oido": "Go back to bed, dad. This person is fixing what you all broke.",
+"guardada": true
+},
+"ro2_1_1": {
+"texto": "The lawyer she was going to meet at the station is Montalvo. He's at Hotel Miramar in Puerto Bravo and doesn't dare go out: Salcedo's men are waiting for him in the lobby.",
+"quien": "Valentina",
+"nota": 0.991,
+"oido": "The lawyer she was going to meet at the station is Montalvo. He's at Hotel Miramar in Porto Bravo and doesn't dare go out, Salcedo's men are waiting for him in the lobby.",
+"guardada": true
+},
+"ro2_1_2": {
+"texto": "Bring him to me. There's a train to Rocaviva every few hours. Take him to the Puerto Bravo station and get him on board.",
+"quien": "Valentina",
+"nota": 0.987,
+"oido": "Bring him to me. There's a train to Rocaviva every few hours. Take him to the Porto Bravo station and get him on board.",
+"guardada": true
+},
+"ro2_3_1": {
+"texto": "Did Miss Ortigosa send you? Thank God. I've been eating out of the vending machine in the hallway for two days.",
+"quien": "Montalvo",
+"nota": 0.991,
+"oido": "Did Miss Ortegosa send you? Thank God. I've been eating out of the vending machine in the hallway for two days.",
+"guardada": true
+},
+"ro2_3_2": {
+"texto": "There are three of Salcedo's men downstairs. If they see me leave, I won't make it to the station.",
+"quien": "Montalvo",
+"nota": 0.974,
+"oido": "There are three of Salsa Do's men downstairs. If they see me leave, I won't make it to the station.",
+"guardada": true
+},
+"ro2_6_1": {
+"texto": "The train is already moving. Tell Miss Ortigosa she'll have the appeal at the court tomorrow.",
+"quien": "Montalvo",
+"nota": 0.978,
+"oido": "the train is already moving. Tell Ms. Ortegosa she'll have the appeal at the court tomorrow.",
+"guardada": true
+},
+"ro2_6_2": {
+"texto": "From the platform you see Salcedo in the station café. He raises his cup to you, as if making a toast.",
+"quien": "Narrador",
+"nota": 1.0,
+"oido": "From the platform you see Salcedo in the station café, he raises his cup to you, as if making a toast.",
+"guardada": true
+},
+"ro3_1_1": {
+"texto": "Inyigo has withdrawn two hundred thousand euros from the Caja de la Sierra to buy the board. A Shipping Company van is carrying it.",
+"quien": "Valentina",
+"nota": 0.885,
+"oido": "Inigo has withdrawn 200,000 euros from the Kaja de la Sierra to buy the board. A shipping company van is carrying it.",
+"guardada": true
+},
+"ro3_1_2": {
+"texto": "If that money disappears, the board votes with its head and not its wallet. Take it from him and hide it in the Escoria scrapyard.",
+"quien": "Valentina",
+"nota": 1.0,
+"oido": "If that money disappears, the board votes with its head and not its wallet. Take it from him and hide it in the Escoria scrapyard.",
+"guardada": true
+},
+"ro3_4_1": {
+"texto": "Two hundred thousand. Tomorrow the board votes blind, as it should.",
+"quien": "Valentina",
+"nota": 0.783,
+"oido": "200,000. Tomorrow the board votes blind as it should.",
+"guardada": true
+},
+"ro3_4_2": {
+"texto": "Inyigo knows it was me. There's a dinner at the villa tonight and he wants to see you. Be careful with whatever he offers you.",
+"quien": "Valentina",
+"nota": 0.98,
+"oido": "Any ego knows it was me. There's a dinner at the villa tonight and he wants to see you. Be careful with whatever he offers you.",
+"guardada": true
+},
+"ro4_1_1": {
+"texto": "Sit down. The lamb is from our pastures, and the wine from our vineyards. Everything you see on this table is ours, and I want you to keep seeing it.",
+"quien": "Íñigo",
+"nota": 1.0,
+"oido": "Sit down. The lamb is from our pastures and the wine from our vineyards. Everything you see on this table is ours and I want you to keep seeing it.",
+"guardada": true
+},
+"ro4_1_2": {
+"texto": "My sister is an idealist. Idealists come to a bad end in Rocaviva. I'm offering you double what she pays you, and a share of the water when we sell it.",
+"quien": "Íñigo",
+"nota": 1.0,
+"oido": "My sister is an idealist. Idealists come to a bad end in Rocaviva. I'm offering you double what she pays you, and a share of the water when we sell it.",
+"guardada": true
+},
+"ro4_1_3": {
+"texto": "You just have to bring her to the pier tomorrow. No lawyers, no board. We'll talk like brother and sister.",
+"quien": "Íñigo",
+"nota": 1.0,
+"oido": "You just have to bring her to the pier tomorrow. No lawyers, no board. We'll talk like brother and sister.",
+"guardada": true
+},
+"ro4_1_4": {
+"texto": "Don't listen to him. My brother hasn't talked like a brother since mom died.",
+"quien": "Valentina",
+"nota": 1.0,
+"oido": "Don't listen to him. My brother hasn't talked like a brother since mom died.",
+"guardada": true
+},
+"ro4_4_1": {
+"texto": "Inyigo has fled through the garden. There's no turning back now: it's him or me.",
+"quien": "Valentina",
+"nota": 0.993,
+"oido": "Inigo has fled through the garden. There's no turning back now, it's him or me.",
+"guardada": true
+},
+"ro4_4_2": {
+"texto": "Daughter... Do what you have to do. I no longer have the strength to be an Ortigosa.",
+"quien": "Gonzalo",
+"nota": 0.987,
+"oido": "daughter. Do what you have to do. I no longer have the strength to be an Ortegosa.",
+"guardada": true
+},
+"ro4_6_1": {
+"texto": "Valentina goes down to the pier thinking you're going to take a launch downriver. Inyigo is waiting for her on the dock with two Riberenyos.",
+"quien": "Narrador",
+"nota": 0.985,
+"oido": "Valentina goes down to the pier thinking you're going to take a launch downriver. Inigo is waiting for her on the dock with two Riberinos.",
+"guardada": true
+},
+"ro4_6_2": {
+"texto": "You too. I should have guessed.",
+"quien": "Valentina",
+"nota": 1.0,
+"oido": "You too. I should have guessed.",
+"guardada": true
+},
+"ro4_6_3": {
+"texto": "Nobody is going to hurt you, sister. You're just going to rest for a while, far away from the papers.",
+"quien": "Íñigo",
+"nota": 1.0,
+"oido": "Nobody is going to hurt you, sister. You're just going to rest for a while, far away from the papers.",
+"guardada": true
+},
+"ro5_1_1": {
+"texto": "I've signed another will. The Shipping Company goes to Valentina. But it only counts if it reaches the notary, the radio and the police station before dawn.",
+"quien": "Gonzalo",
+"nota": 1.0,
+"oido": "I've signed another will. The shipping company goes to Valentina. But it only counts if it reaches the notary, the radio and the police station before dawn.",
+"guardada": true
+},
+"ro5_1_2": {
+"texto": "Inyigo has people at all three. Deliver the three copies, fast, and don't let anyone stop them.",
+"quien": "Gonzalo",
+"nota": 0.994,
+"oido": "Inigo has people at all three. Deliver the three copies fast, and don't let anyone stop them.",
+"guardada": true
+},
+"ro5_3_1": {
+"texto": "Three copies, three witnesses. Not even my brother can break that.",
+"quien": "Valentina",
+"nota": 1.0,
+"oido": "three copies, three witnesses. Not even my brother can break that.",
+"guardada": true
+},
+"ro5_3_2": {
+"texto": "Thank you. Forty years ago my father asked me to keep quiet. I wish someone had asked me to do the opposite.",
+"quien": "Gonzalo",
+"nota": 0.966,
+"oido": "Thank you. 40 years ago, my father asked me to keep quiet. I wish someone had asked me to do the opposite.",
+"guardada": true
+},
+"ro5_4_1": {
+"texto": "My father has signed a new will and Valentina has escaped from where I was keeping her. She's on her way to Puerto Bravo in Montalvo's car.",
+"quien": "Íñigo",
+"nota": 0.989,
+"oido": "My father has signed a new will and Valentina has escaped from where I was keeping her. She's on her way to Porto Bravo in Montalvo's car.",
+"guardada": true
+},
+"ro5_4_2": {
+"texto": "If she gets to the court with that paper, you and I are left without water. Stop the car. Don't hurt her, just stop the car.",
+"quien": "Íñigo",
+"nota": 1.0,
+"oido": "If she gets to the court with that paper, you and I are left without water. Stop the car. Don't hurt her. Just stop the car.",
+"guardada": true
+},
+"ro5_6_1": {
+"texto": "The car ends up against the guardrail. Montalvo staggers out and Valentina stays inside, looking at you, with the will in her lap.",
+"quien": "Narrador",
+"nota": 1.0,
+"oido": "the car ends up against the guardrail. Montalvo staggers out and Valentina stays inside, looking at you with the will in her lap.",
+"guardada": true
+},
+"ro5_6_2": {
+"texto": "Good work, partner. The paper, for me. My sister, to the villa. And you, go get paid.",
+"quien": "Íñigo",
+"nota": 1.0,
+"oido": "Good work, partner, the paper for me, my sister to the villa, and you go get paid.",
+"guardada": true
+},
+"rh1_1_1": {
+"texto": "Tomorrow there's an assembly at the foundry: workers, quarrymen, boatmen, anyone who wants to come. Let the city know what they're plotting at the dam.",
+"quien": "Herminia",
+"nota": 0.976,
+"oido": "Tomorrow there's an assembly at the foundry, workers, corrimen, boatmen, anyone who wants to come. Let the city know what they're plotting at the dam.",
+"guardada": true
+},
+"rh1_1_2": {
+"texto": "The town hall will ban it as soon as they find out, so everyone has to be told this very afternoon. Take the Colonia van and hand out the flyers.",
+"quien": "Herminia",
+"nota": 0.996,
+"oido": "the town hall will ban it as soon as they find out, so everyone has to be told this very afternoon. Take the colonial van and hand out the flyers.",
+"guardada": true
+},
+"rh1_4_1": {
+"texto": "The whole city knows. Tomorrow the foundry will be packed.",
+"quien": "Herminia",
+"nota": 1.0,
+"oido": "the whole city knows. Tomorrow the foundry will be packed.",
+"guardada": true
+},
+"rh1_4_2": {
+"texto": "The first assembly in twenty-five years. My hands are shaking like on the day of the last pour.",
+"quien": "Severino",
+"nota": 0.915,
+"oido": "the first assembly in 25 years. My hands are shaking like on the day of the last poor.",
+"guardada": true
+},
+"rh2_1_1": {
+"texto": "We've been warned that a crew is breaking into the foundry tonight, with blowtorches. They want to leave it without a roof before the assembly.",
+"quien": "Severino",
+"nota": 0.996,
+"oido": "We've been warned that a crew is breaking into the foundry tonight, with blow torches. They want to leave it without a roof before the assembly.",
+"guardada": true
+},
+"rh2_1_2": {
+"texto": "First see who's coming and how many there are. Then Herminia and the boys are waiting for you to throw them out.",
+"quien": "Severino",
+"nota": 1.0,
+"oido": "First see who's coming and how many there are. Then herminia and the boys are waiting for you to throw them out.",
+"guardada": true
+},
+"rh2_4_1": {
+"texto": "They didn't take a single roof sheet. Tomorrow the assembly has a roof.",
+"quien": "Herminia",
+"nota": 1.0,
+"oido": "They didn't take a single roof sheet. Tomorrow the assembly has a roof.",
+"guardada": true
+},
+"rh2_4_2": {
+"texto": "Albor. Albor Investments, from Puerto Bravo. Now the one paying has a name.",
+"quien": "Severino",
+"nota": 0.957,
+"oido": "Alba Alba Investments from Puerto Bravo Now the one paying has a name",
+"guardada": true
+},
+"rh3_1_1": {
+"texto": "While Severino was talking, someone made off with the strike fund: three thousand euros in retirees' dues.",
+"quien": "Herminia",
+"nota": 0.913,
+"oido": "While Severino was talking, someone made off with the strike fund, 3,000 euros in retirees' dues.",
+"guardada": true
+},
+"rh3_1_2": {
+"texto": "A kid from the neighborhood says he saw a Riberenyo leave with it toward the market. He's having breakfast there as if nothing happened. Follow him to his hideout.",
+"quien": "Herminia",
+"nota": 0.981,
+"oido": "A kid from the neighbourhood says he saw a ribbarenno leave with it toward the market. He's having breakfast there as if nothing happened. Follow him to his hideout.",
+"guardada": true
+},
+"rh3_6_1": {
+"texto": "It's all there. And inside there's something that isn't ours: an envelope with the letterhead of a Puerto Bravo hotel.",
+"quien": "Herminia",
+"nota": 0.987,
+"oido": "it's all there. And inside there's something that isn't ours, an envelope with the letterhead of a Proto Bravo hotel.",
+"guardada": true
+},
+"rh3_6_2": {
+"texto": "A dinner invitation at Hotel Miramar. With your name on it. Salcedo wants to meet you.",
+"quien": "Severino",
+"nota": 1.0,
+"oido": "A dinner invitation at Hotel Miramar. With your name on it. Salcedo wants to meet you.",
+"guardada": true
+},
+"rh4_1_1": {
+"texto": "Have a seat. Octavio Salcedo, of Albor Investments. I'm not a monster: I'm a buyer, and in Rocaviva everything has been for sale for forty years.",
+"quien": "Salcedo",
+"nota": 0.971,
+"oido": "Have a seat. Octavio Salcedo of Albo Investments. I'm not a monster, I'm a buyer, and in Rocaviva everything has been for sale for 40 years.",
+"guardada": true
+},
+"rh4_1_2": {
+"texto": "Your friends from the Horno are going to occupy the foundry on Monday. If I know what time they go in and through where, the police can clear them out with no one hurt and everyone happy.",
+"quien": "Salcedo",
+"nota": 1.0,
+"oido": "your friends from the horno are going to occupy the foundry on Monday. If I know what time they go in and through where, the police can clear them out with no one hurt and everyone happy.",
+"guardada": true
+},
+"rh4_1_3": {
+"texto": "Five thousand euros now and three hundred every day for as long as the water sale lasts. That's more than Severino earned in his whole life.",
+"quien": "Salcedo",
+"nota": 0.876,
+"oido": "5,000 euros now and 300 every day for as long as the water sale lasts. That's more than Severino earned in his whole life.",
+"guardada": true
+},
+"rh4_4_1": {
+"texto": "He offered you money and you slammed the door in his face. In the Horno, that's not forgotten.",
+"quien": "Severino",
+"nota": 0.989,
+"oido": "He offered you money and you slummed the door in his face. In the horno, that's not forgotten.",
+"guardada": true
+},
+"rh4_4_2": {
+"texto": "Well, now he's coming after us with everything he's got. Let him come.",
+"quien": "Herminia",
+"nota": 1.0,
+"oido": "Well, now he's coming after us with everything he's got. Let him come.",
+"guardada": true
+},
+"rh4_5_1": {
+"texto": "As you leave the hotel your phone buzzes. It's Herminia: “Where are you? We're waiting for you at the Casa del Pueblo to get Monday ready.”",
+"quien": "Narrador",
+"nota": 1.0,
+"oido": "As you leave the hotel your phone buzzes. It's Herminia, where are you? We're waiting for you at the Casa del Pueblo to get Monday ready.",
+"guardada": true
+},
+"rh4_5_2": {
+"texto": "Don't make that face. In this life we all owe somebody something. You've just been paid.",
+"quien": "Salcedo",
+"nota": 1.0,
+"oido": "Don't make that face. In this life we all owe somebody something. You've just been paid.",
+"guardada": true
+},
+"rh5_1_1": {
+"texto": "Today we light the small furnace, the test one. A symbolic pour, with the bronze you saved from the truck.",
+"quien": "Severino",
+"nota": 0.97,
+"oido": "Today we like the small furnace, the test one. A symbolic pour with the bronze you save from the truck.",
+"guardada": true
+},
+"rh5_1_2": {
+"texto": "The Riberenyos will come to evict us before the television gets here. We have to hold out.",
+"quien": "Severino",
+"nota": 0.983,
+"oido": "The Riberinos will come to evict us before the television gets here. We have to hold out.",
+"guardada": true
+},
+"rh5_3_1": {
+"texto": "The bronze pours into the mold with an orange glow. For the first time in twenty-five years, smoke rises from a chimney of the Blast Furnaces.",
+"quien": "Narrador",
+"nota": 0.952,
+"oido": "the bronze pours into the mold with an orange glow. For the first time in 25 years, smoke rises from a chimney of the blast furnaces.",
+"guardada": true
+},
+"rh5_3_2": {
+"texto": "Let the whole sierra see it. The Horno isn't dead.",
+"quien": "Herminia",
+"nota": 1.0,
+"oido": "Let the whole Sierra see it. The horno isn't dead.",
+"guardada": true
+},
+"rh5_4_1": {
+"texto": "At six in the morning, the police come in through the door you wrote on the napkin. They clear the foundry without a single injury. Severino is taken away in handcuffs.",
+"quien": "Narrador",
+"nota": 0.988,
+"oido": "At 6 in the morning, the police come in through the door you wrote on the napkin. They clear the foundry without a single injury. Severino is taken away in handcuffs.",
+"guardada": true
+},
+"rh5_4_2": {
+"texto": "Only one person outside the assembly knew which door. Only one.",
+"quien": "Herminia",
+"nota": 1.0,
+"oido": "Only one person outside the Assembly knew which door. Only one.",
+"guardada": true
+},
+"rh5_6_1": {
+"texto": "Kill me, if you want. You've already killed the Horno.",
+"quien": "Herminia",
+"nota": 1.0,
+"oido": "Kill me, if you want. You've already killed the horno.",
+"guardada": true
+},
+"rh5_6_2": {
+"texto": "Herminia stays sitting on the floor, among the posters of old strikes. She never looks at you again.",
+"quien": "Narrador",
+"nota": 1.0,
+"oido": "Herminia stays sitting on the floor, among the posters of old strikes. She never looks at you again.",
+"guardada": true
+},
+"rv09_1_1": {
+"texto": "I'm calling because the Rocaviva business can be heard here too. One of Salcedo's men has been eating at my bar and talking more than he should.",
+"quien": "Encarna",
+"nota": 1.0,
+"oido": "I'm calling because the Rocaviva business can be heard here too. One of Salcedo's men has been eating at my bar and talking more than he should.",
+"guardada": true
+},
+"rv09_1_2": {
+"texto": "He's carrying the water contract signed by the company, in a gray car, for the Ortigosas to sign tonight. He's leaving for the sierra right now.",
+"quien": "Encarna",
+"nota": 0.986,
+"oido": "He's carrying the water contract signed by the company in a grey car for the Ortegosas to sign tonight. He's leaving for the Sierra right now.",
+"guardada": true
+},
+"rv09_1_3": {
+"texto": "I'm in Puerto Bravo with the barge. If that paper doesn't arrive, the sale is delayed a week, and a week is a long time for Telmo.",
+"quien": "Lisardo",
+"nota": 0.988,
+"oido": "I'm in Porto Bravo with the barge. If that paper doesn't arrive, the sale is delayed a week, and a week is a long time for Telmo.",
+"guardada": true
+},
+"rv09_5_1": {
+"texto": "So that's the paper a whole city is worth. Doesn't look like much.",
+"quien": "Encarna",
+"nota": 1.0,
+"oido": "so that's the paper a whole city is worth. Doesn't look like much.",
+"guardada": true
+},
+"rv09_5_2": {
+"texto": "A week's breathing room. Go up to Rocaviva and tell Telmo: the keeper has something to give you, he told me over the barge radio.",
+"quien": "Lisardo",
+"nota": 1.0,
+"oido": "a week's breathing room. Go up to Rocaviva and tell Telmo, the keeper has something to give you, he told me over the barge radio.",
+"guardada": true
+},
+"rv10_1_1": {
+"texto": "The door of the keeper's house has been kicked in. Telmo is sitting in the kitchen, his face swollen and the barometer broken at his feet.",
+"quien": "Narrador",
+"nota": 1.0,
+"oido": "The door of the keeper's house has been kicked in. Telmo is sitting in the kitchen, his face swollen and the barometer broken at his feet.",
+"guardada": true
+},
+"rv10_1_2": {
+"texto": "They were looking for my notebook. They didn't find it, because it isn't here. I hid it where nobody goes: in my father's house, in Santa Olvido.",
+"quien": "Telmo",
+"nota": 1.0,
+"oido": "They were looking for my notebook. They didn't find it because it isn't here. I hid it where nobody goes in my father's house in Santa Olvido.",
+"guardada": true
+},
+"rv10_1_3": {
+"texto": "This summer the water has dropped so low you can walk there along the shore. It's all there: the cracks, and the 1987 business. My father wrote it down that same night.",
+"quien": "Telmo",
+"nota": 0.982,
+"oido": "This sum of the water has dropped so low you can walk there along the shore. It's all there, the cracks, and the 1987 business. My father wrote it down that same night.",
+"guardada": true
+},
+"rv10_5_1": {
+"texto": "You read it, I already know it by heart.",
+"quien": "Telmo",
+"nota": 1.0,
+"oido": "you read it, I already know it by heart.",
+"guardada": true
+},
+"rv10_5_2": {
+"texto": "March twelfth, 1987. Order from Don Fausto Ortigosa: raise the reservoir level two meters tonight. Warning to the mine: not given. Signed: the keeper, Ignacio Arrieta.",
+"quien": "Narrador",
+"nota": 0.951,
+"oido": "March 12, 1987. Order from Don Fasto, Ortegosa. Raise the reservoir level two meters tonight. Warning to the mine, not given. SINGED THE KEEPER, IGNACIO ARIETA",
+"guardada": true
+},
+"rv10_5_3": {
+"texto": "My father wrote it down and kept quiet. Forty years of keeping quiet. Now the notebook is yours. Do with it what the city needs.",
+"quien": "Telmo",
+"nota": 0.971,
+"oido": "My father wrote it down and kept quiet. 40 years of keeping quiet. Now the notebook is yours. Do with it what the city needs.",
+"guardada": true
+},
+"rv10_5_4": {
+"texto": "I know you have it. With that notebook I can reopen the Garganta case and put the Ortigosas and Salcedo where they belong. Give it to me.",
+"quien": "Duarte",
+"nota": 0.993,
+"oido": "I know you have it. With that notebook, I can reopen the Garganta case and put the Ortegosas and Salcedo where they belong. Give it to me.",
+"guardada": true
+},
+"rv11_1_1": {
+"texto": "It's tonight. The reservoir is at its peak and they've closed the bottom outlet so it pushes harder. They're inside, loading the gallery.",
+"quien": "Telmo",
+"nota": 1.0,
+"oido": "It's tonight. The reservoir is at its peak and they've closed the bottom outlet so it pushes harder. They're inside, loading the gallery.",
+"guardada": true
+},
+"rv11_1_2": {
+"texto": "The gallery has a single entrance, the one through the valve house. Get in without being heard and take the detonator from them before they connect the wires.",
+"quien": "Telmo",
+"nota": 1.0,
+"oido": "The gallery has a single entrance, the one through the valve house. Get in without being heard and take the detonator from them before they connect the wires.",
+"guardada": true
+},
+"rv11_1_3": {
+"texto": "And what if they hear me?",
+"quien": "Dani",
+"nota": 1.0,
+"oido": "And what if they hear me?",
+"guardada": true
+},
+"rv11_1_3@dani_m": {
+"texto": "And what if they hear me?",
+"quien": "Dani",
+"nota": 1.0,
+"oido": "And what if they hear me?",
+"guardada": true
+},
+"rv11_1_3@alex_h": {
+"texto": "And what if they hear me?",
+"quien": "Dani",
+"nota": 1.0,
+"oido": "And what if they hear me?",
+"guardada": true
+},
+"rv11_1_3@alex_m": {
+"texto": "And what if they hear me?",
+"quien": "Dani",
+"nota": 1.0,
+"oido": "And what if they hear me?",
+"guardada": true
+},
+"rv11_1_3@sam_h": {
+"texto": "And what if they hear me?",
+"quien": "Dani",
+"nota": 1.0,
+"oido": "And what if they hear me?",
+"guardada": true
+},
+"rv11_1_3@sam_m": {
+"texto": "And what if they hear me?",
+"quien": "Dani",
+"nota": 1.0,
+"oido": "and what if they hear me?",
+"guardada": true
+},
+"rv11_1_3@cris_h": {
+"texto": "And what if they hear me?",
+"quien": "Dani",
+"nota": 1.0,
+"oido": "And what if they hear me?",
+"guardada": true
+},
+"rv11_1_3@cris_m": {
+"texto": "And what if they hear me?",
+"quien": "Dani",
+"nota": 1.0,
+"oido": "And what if they hear me?",
+"guardada": true
+},
+"rv11_1_4": {
+"texto": "If they hear you, run uphill. Downhill there's only water.",
+"quien": "Telmo",
+"nota": 1.0,
+"oido": "if they hear you, run uphill. Downhill there's only water.",
+"guardada": true
+},
+"rv11_5_1": {
+"texto": "Up on the dam road, a car starts with its lights off. It's Inyigo Ortigosa, and beside him sits Salcedo with a briefcase on his knees.",
+"quien": "Narrador",
+"nota": 0.992,
+"oido": "Up on the dam road, a car starts with its lights off. It's Inigo Origosa, and beside him sits Salcedo with a briefcase on his knees.",
+"guardada": true
+},
+"rv11_7_1": {
+"texto": "Stop! Stop, I give up! It was Salcedo's idea, I just signed.",
+"quien": "Íñigo",
+"nota": 0.982,
+"oido": "Stop. Stop. I give up. It was Salcido's idea. I just signed.",
+"guardada": true
+},
+"rv11_7_2": {
+"texto": "How classless, Inyigo. Well, you've won this round. Now tell me: who's going to collect the debt?",
+"quien": "Salcedo",
+"nota": 0.978,
+"oido": "How classless, in ego. Well, you've won this round. Now tell me, who's going to collect the debt?",
+"guardada": true
+},
+"rv11_7_3": {
+"texto": "The dam holds. Tonight, at least, it holds. The rest isn't up to the water anymore: it's up to you.",
+"quien": "Telmo",
+"nota": 1.0,
+"oido": "The dam holds. Tonight, at least, it holds. The rest isn't up to the water anymore. It's up to you.",
+"guardada": true
+},
+"rvf1_1_1": {
+"texto": "The inspector has the notebook, and I have a microphone. Tonight Telmo reads it live, and let the whole sierra hear it.",
+"quien": "Nieves",
+"nota": 1.0,
+"oido": "The inspector has the notebook and I have a microphone. Tonight, Telmo reads it live and let the whole Sierra hear it.",
+"guardada": true
+},
+"rvf1_1_2": {
+"texto": "Inyigo has sent people to the keeper's house so Telmo doesn't make it to the radio. Bring him to me.",
+"quien": "Nieves",
+"nota": 0.995,
+"oido": "Inigo has sent people to the keeper's house so Telmo doesn't make it to the radio. Bring him to me.",
+"guardada": true
+},
+"rvf1_4_1": {
+"texto": "We're on the air. Go ahead, Telmo.",
+"quien": "Nieves",
+"nota": 1.0,
+"oido": "We're on the air. Go ahead, Telmo.",
+"guardada": true
+},
+"rvf1_4_2": {
+"texto": "My name is Telmo Arrieta, keeper of the Penyanegra dam, like my father. This is what my father wrote down on the night of March twelfth, 1987.",
+"quien": "Telmo",
+"nota": 0.951,
+"oido": "My name is Telmo Arieta, keeper of the Penyanigradam, like my father. This is what my father wrote down on the night of March 12, 1987.",
+"guardada": true
+},
+"rvf1_4_3": {
+"texto": "Inyigo Ortigosa and Octavio Salcedo, you are under arrest. The Garganta case reopens tomorrow.",
+"quien": "Duarte",
+"nota": 0.983,
+"oido": "Inigo, Ortegosa, and Octavio Salcedo, you are under arrest. The Garganta case reopens tomorrow.",
+"guardada": true
+},
+"rvf1_4_4": {
+"texto": "Forty years. My Ezequiel didn't send anyone to die. Now the whole sierra knows it. That's enough for me.",
+"quien": "Brígida",
+"nota": 0.949,
+"oido": "40 years. My Ezekiel didn't send anyone to die. Now the whole Sierra knows it. That's enough for me.",
+"guardada": true
+},
+"rvf1_5_1": {
+"texto": "And you, don't think I don't know what you did back in the day. I won't collect on it today. But I have it written down, like the keeper.",
+"quien": "Duarte",
+"nota": 1.0,
+"oido": "and you don't think I don't know what you did back in the day. I won't collect on it today, but I have it written down like the keeper.",
+"guardada": true
+},
+"rvf2_1_1": {
+"texto": "The notebook says it: Don Fausto Ortigosa gave the order. His grandson wanted to repeat it. There's nothing left to talk about.",
+"quien": "Brígida",
+"nota": 0.951,
+"oido": "The notebook says it, Don Foster Autigosa gave the order. His grandson wanted to repeat it. There's nothing left to talk about.",
+"guardada": true
+},
+"rvf2_1_2": {
+"texto": "Inyigo and Salcedo are holed up in the Shipping Company offices, with the last Riberenyos. They're waiting for a lawyer.",
+"quien": "Rufino",
+"nota": 0.979,
+"oido": "Inigo and Salcedo are holed up in the shipping company offices with the last ribberinos. They're waiting for a lawyer.",
+"guardada": true
+},
+"rvf2_1_3": {
+"texto": "Then let them wait. Go with Rufino. Tonight the debt is collected, in full.",
+"quien": "Brígida",
+"nota": 1.0,
+"oido": "then let them wait. Go with Rufino. Tonight the debt is collected in full.",
+"guardada": true
+},
+"rvf2_4_1": {
+"texto": "Flames pour out of the Shipping Company windows and reflect on the river. Brigida watches from the bridge, the eleven tags in her hand.",
+"quien": "Narrador",
+"nota": 0.969,
+"oido": "Flames pour out of the shipping company windows and reflect on the river. Brigida watches from the bridge, the 11 tags in her hand.",
+"guardada": true
+},
+"rvf2_4_2": {
+"texto": "It's done, Ezequiel. In full.",
+"quien": "Brígida",
+"nota": 0.941,
+"oido": "It's done. Ezekiel. In full.",
+"guardada": true
+},
+"rvf3_1_1": {
+"texto": "With the notebook, the board can't look the other way. But Inyigo has called his Riberenyos to the meeting to force the vote.",
+"quien": "Valentina",
+"nota": 0.95,
+"oido": "With the notebook, the board can't look the other way. But Inigo has called his Rebranios to the meeting to force the vote.",
+"guardada": true
+},
+"rvf3_1_2": {
+"texto": "Take me to the Shipping Company offices. I'll go in, with the notebook. You make sure nobody stops me at the door.",
+"quien": "Valentina",
+"nota": 1.0,
+"oido": "Take me to the shipping company offices. I'll go in with the notebook. You make sure nobody stops me at the door.",
+"guardada": true
+},
+"rvf3_4_1": {
+"texto": "Gentlemen of the board: this is what my grandfather did, and this is what my brother wanted to do. Let's vote.",
+"quien": "Valentina",
+"nota": 1.0,
+"oido": "gentlemen of the board, this is what my grandfather did, and this is what my brother wanted to do. Let's vote.",
+"guardada": true
+},
+"rvf3_4_2": {
+"texto": "I vote with my daughter. For once in my life, I vote the way I should.",
+"quien": "Gonzalo",
+"nota": 1.0,
+"oido": "I vote with my daughter. For once in my life, I vote the way I should.",
+"guardada": true
+},
+"rvf3_4_3": {
+"texto": "You'll regret it. All of you. Rocaviva is no city for decent people.",
+"quien": "Íñigo",
+"nota": 1.0,
+"oido": "you'll regret it. All of you, Rocaviva is no city for decent people.",
+"guardada": true
+},
+"rvf4_1_1": {
+"texto": "With the notebook we don't want revenge: we want the foundry, the water, and the dam repaired. We're going to negotiate it at the town hall.",
+"quien": "Severino",
+"nota": 1.0,
+"oido": "With the notebook we don't want revenge, we want the foundry, the water, and the dam repaired. We're going to negotiate it at the town hall.",
+"guardada": true
+},
+"rvf4_1_2": {
+"texto": "The Shipping Company has sent its last Riberenyos to the Plaza Mayor to stop us getting there. You go in front, with the van, and we'll follow.",
+"quien": "Herminia",
+"nota": 0.978,
+"oido": "The shipping company has sent its last rubberinos to the Plaza Mayor to stop us getting there. You go in front, with the van, and we'll follow.",
+"guardada": true
+},
+"rvf4_4_1": {
+"texto": "Here's the notebook. The 1987 order and the cracks of today. Either they sign what we ask, or tomorrow the radio reads it.",
+"quien": "Severino",
+"nota": 1.0,
+"oido": "Here's the notebook, the 1987 order and the cracks of today. Either they sign what we ask, or tomorrow the radio reads it.",
+"guardada": true
+},
+"rvf4_4_2": {
+"texto": "I'll sign. My son is under arrest and I have no years left to lie. Let the furnace be yours again.",
+"quien": "Gonzalo",
+"nota": 1.0,
+"oido": "I'll sign. My son is under arrest and I have no years left to lie. Let the furnace be yours again.",
+"guardada": true
+},
+"rvf4_4_3": {
+"texto": "Did you hear that? Yours. Yours, Severino.",
+"quien": "Herminia",
+"nota": 1.0,
+"oido": "Did you hear that? Yours, yours, Severino.",
+"guardada": true
+},
+"rvf5_1_1": {
+"texto": "So you have the notebook. And you haven't given it to anyone. I like you: you're the only person in Rocaviva who understands what a debt is worth.",
+"quien": "Salcedo",
+"nota": 1.0,
+"oido": "so you have the notebook, and you haven't given it to anyone. I like you, you're the only person in Rocaviva who understands what a debt is worth.",
+"guardada": true
+},
+"rvf5_1_2": {
+"texto": "I propose a split. Albor buys the water, the Shipping Company collects the insurance and you get paid by both to keep quiet. The Riberenyos start taking orders from you.",
+"quien": "Salcedo",
+"nota": 0.954,
+"oido": "I propose a split. Alba buys the water, the shipping company collects the insurance, and you get paid by both to keep quiet. The Rubra Nios start taking orders from you.",
+"guardada": true
+},
+"rvf5_1_3": {
+"texto": "I'll sign whatever it takes. But the Horno people and the Canteros who are left won't let you get out of here.",
+"quien": "Íñigo",
+"nota": 0.977,
+"oido": "I'll sign whatever it takes. But the Horno people and the Quenteros who are left won't let you get out of here.",
+"guardada": true
+},
+"rvf5_3_1": {
+"texto": "When silence falls, Inyigo signs with a shaking hand and Salcedo smiles. Through the window you can see the reservoir, still, green, waiting.",
+"quien": "Narrador",
+"nota": 0.996,
+"oido": "When silence falls, Inigo signs with a shaking hand and Salcedo smiles. Through the window you can see the reservoir. Still green waiting.",
+"guardada": true
+},
+"rvf5_3_2": {
+"texto": "Welcome to the family. In Rocaviva everyone owes somebody something. Now, they owe you.",
+"quien": "Salcedo",
+"nota": 1.0,
+"oido": "Welcome to the family. In Rocaviva, everyone owes somebody something. Now, they owe you.",
+"guardada": true
+},
+"rvs1_1_1": {
+"texto": "I've bet two hundred euros that you'll beat the La Solana kids on the climb to the dam. Don't make me look bad.",
+"quien": "Lisardo",
+"nota": 0.933,
+"oido": "I've bet 200 euros that you'll beat the La Solana kids on the climb to the dam. Don't make me look bad.",
+"guardada": true
+},
+"rvs1_1_2": {
+"texto": "To the dam and back to the picnic area. Watch the reservoir curve, there's more than one car at the bottom.",
+"quien": "Lisardo",
+"nota": 1.0,
+"oido": "to the dam and back to the picnic area. Watch the reservoir curve, there's more than one car at the bottom.",
+"guardada": true
+},
+"rvs1_3_1": {
+"texto": "Two hundred euros! Tonight the drinks at El Remolcador are on me.",
+"quien": "Lisardo",
+"nota": 0.881,
+"oido": "200 Euros. Tonight the drinks at El Remolcador are on me.",
+"guardada": true
+},
+"rvs2_1_1": {
+"texto": "The fish market pickup has a broken cooler and the trout won't last. Take it to the Food Market before the stalls open.",
+"quien": "Lisardo",
+"nota": 1.0,
+"oido": "The fish market pickup has a broken cooler and the trout won't last. Take it to the food market before the stalls open.",
+"guardada": true
+},
+"rvs2_1_2": {
+"texto": "Fast, but no bumps, nobody buys a squashed trout.",
+"quien": "Lisardo",
+"nota": 0.978,
+"oido": "fast, but no bumps, nobody buys a squash trout.",
+"guardada": true
+},
+"rvs2_4_1": {
+"texto": "Just in time. Carcavo trout, up for sale. Today we all eat.",
+"quien": "Lisardo",
+"nota": 0.964,
+"oido": "just in time. Karkavo Trout, up for sale. Today we all eat.",
+"guardada": true
+},
+"rvh1_1_1": {
+"texto": "Forty retirees are eating in the dining hall today and the baker let us down. Bring the bread from the market and the fruit from the station, the train people leave it there.",
+"quien": "Herminia",
+"nota": 0.979,
+"oido": "40 retirees are eating in the dining hall today and the baker let us down. Bring the bread from the market and the fruit from the station, the train people leave it there.",
+"guardada": true
+},
+"rvh1_1_2": {
+"texto": "The van is at the door. And don't speed down the hill, or the bread will fly out the window.",
+"quien": "Herminia",
+"nota": 1.0,
+"oido": "the van is at the door and don't speed down the hill or the bread will fly out the window.",
+"guardada": true
+},
+"rvh1_4_1": {
+"texto": "Forty full plates. Sit down, it's lentils today.",
+"quien": "Herminia",
+"nota": 0.92,
+"oido": "40 full plates. Sit down, it's Lentils today.",
+"guardada": true
+},
+"rvh2_1_1": {
+"texto": "Every week someone has to check the plaster telltales on the cracks. If one is broken, the crack has moved. My knees hurt today: you do it.",
+"quien": "Telmo",
+"nota": 0.977,
+"oido": "Every week someone has to check the plaster teltors on the cracks. If one is broken, the crack has moved. My knees hurt today, you do it.",
+"guardada": true
+},
+"rvh2_1_2": {
+"texto": "The dam, the fishing weir and the shore of Santa Olvido. And if you hear the bell of the drowned village, don't be scared: it's the wind in the tower.",
+"quien": "Telmo",
+"nota": 1.0,
+"oido": "the dam, the fishing weir and the shore of Santa Olvido. And if you hear the bell of the drowned village, don't be scared, it's the wind in the tower.",
+"guardada": true
+},
+"rvh2_3_1": {
+"texto": "All intact. This week the dam holds. Let me buy you a pot-brewed coffee, it's the only thing I'm good at besides looking at cracks.",
+"quien": "Telmo",
+"nota": 0.98,
+"oido": "All intact. This week the dam holds. Let me buy you a pulp-brewed coffee. It's the only thing I'm good at besides looking at cracks.",
+"guardada": true
+}
+}

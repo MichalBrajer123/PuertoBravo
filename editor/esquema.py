@@ -66,6 +66,8 @@ ESQUEMAS = {
         c("nombre", tr("Nombre del mod"), req=True, ayuda=tr("El nombre con el que se conoce tu mod.")),
         c("autor", tr("Autor")),
         c("version", tr("Versión"), defecto="1.0"),
+        c("sin_conexion", tr("Solo se juega sin conexión"), "si_no", tr("Con sí, lo que trae el mod (sus localidades, lugares, misiones, armas y vehículos) no se lleva a los servidores en línea "
+          "ni cambia la huella del mundo: en un servidor no se puede ir a sus localidades ni empezar sus misiones, y el juego lo dice. Es lo que hace Rocaviva.")),
         c("descripcion", tr("Descripción"), "largo", tr("Qué añade o cambia este mod.")),
         c("novedades", tr("Novedades de esta versión"), "largo", tr("Qué trae esta versión del mod respecto a la anterior. Si el mod se publica como componente, "
                                                                  "el juego lo dice antes de instalarlo y en Opciones, Actualizaciones, Novedades de los componentes. Vacío: no se dice nada propio.")),

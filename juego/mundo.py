@@ -135,6 +135,30 @@ SECCIONES_PRIVADAS = tuple(clave for _, claves in ARCHIVOS_PRIVADOS for clave in
 SECCIONES_FERROCARRIL = ("ferrocarril", "trenes", "lineas_tren", "sucesos_tren")
 
 
+CLAVES_SIN_CONEXION = ("mapas", "lugares", "misiones", "armas", "vehiculos")
+
+
+def apuntar_sin_conexion(d, mod):
+    """Un mod marcado «solo sin conexión» (info.sin_conexion, como Rocaviva): sus localidades, lugares, misiones, armas y
+    vehículos se apuntan aparte para que no entren en la huella del mundo ni en lo que se manda a un servidor, y para que en
+    una partida en línea no se pueda ir a sus localidades ni empezar sus misiones."""
+    fuera = d.setdefault("solo_sin_conexion", {})
+    for clave in CLAVES_SIN_CONEXION:
+        lista = fuera.setdefault(clave, [])
+        for x in mod.get(clave, []) if isinstance(mod.get(clave), list) else []:
+            if isinstance(x, dict) and x.get("id") and str(x["id"]) not in lista:
+                lista.append(str(x["id"]))
+    for m in mod.get("mapas", []) if isinstance(mod.get("mapas"), list) else []:
+        for l in m.get("lugares", []) if isinstance(m, dict) else []:
+            if isinstance(l, dict) and l.get("id") and str(l["id"]) not in fuera["lugares"]:
+                fuera["lugares"].append(str(l["id"]))
+
+
+def solo_sin_conexion(datos, clave):
+    """Los identificadores de esa clase (mapas, lugares, misiones, armas o vehiculos) que solo valen sin conexión."""
+    return set((datos.get("solo_sin_conexion") or {}).get(clave) or ())
+
+
 def cargar_datos(con_mods=True, traducir=True):
     """Lee datos/*.json y fusiona encima cualquier JSON de la carpeta mods. Con traducir, los textos quedan en el idioma
     del juego (los datos se escriben en español); el editor y lo que se manda al servidor los quieren tal cual."""
@@ -151,6 +175,7 @@ def cargar_datos(con_mods=True, traducir=True):
     d["misiones"] = mis["misiones"]
     d["capitulos"] = mis["capitulos"]
     d["errores_mods"] = []
+    d["solo_sin_conexion"] = {}                                  # lo de los mods que solo se juegan sin conexión: no va al servidor ni a la huella
     d["ciudad"].setdefault("id", "puerto_bravo")
     d["mapas"] = [d["ciudad"]]
     d["peces"] = arm.get("peces", [])
@@ -297,6 +322,8 @@ def cargar_datos(con_mods=True, traducir=True):
             except (OSError, ValueError) as e:
                 d["errores_mods"].append(f"{nombre}: {e}")
                 continue
+            if isinstance(mod.get("info"), dict) and mod["info"].get("sin_conexion"):
+                apuntar_sin_conexion(d, mod)
             for nuevo in mod.get("gente", []) if isinstance(mod.get("gente", []), list) else []:      # las listas de la gente se suman, o se sustituyen si el mod lo pide
                 d["gente"] = [gente.fusionar_gente(d["gente"][0] if d["gente"] else {}, nuevo)]
             for clave in ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO + SECCIONES_ACUSTICA + SECCIONES_LIMPIEZA + SECCIONES_IGLESIAS + SECCIONES_ESTADIO + SECCIONES_TRABAJOS_MUNDO + SECCIONES_MUSEOS + SECCIONES_JUSTICIA + SECCIONES_TALLERES + SECCIONES_TACTICA + SECCIONES_BANDA_PROPIA:

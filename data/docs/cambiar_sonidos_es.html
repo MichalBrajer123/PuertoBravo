@@ -19,7 +19,7 @@ li { margin-bottom: .3em; }
 <h2>1. Dónde está cada cosa</h2>
 <ul>
 <li><code>data\sonidos</code>: todos los efectos de sonido, repartidos en subcarpetas.</li>
-<li><code>data\sonidos\por_defecto</code>: los sonidos de serie, un archivo por sonido. Son 499 archivos. Si falta alguno o lo borras, el juego lo vuelve a crear.</li>
+<li><code>data\sonidos\por_defecto</code>: los sonidos de serie, un archivo por sonido. Son 505 archivos. Si falta alguno o lo borras, el juego lo vuelve a crear.</li>
 <li><code>data\radio</code>: la música de las emisoras, un archivo por emisora.</li>
 <li><code>data\radio\mi_musica</code>: tu propia emisora. Copia aquí las canciones que quieras.</li>
 <li><code>data\musica</code>: la música de ambiente, con una carpeta por situación y varias piezas en cada una.</li>
@@ -55,7 +55,7 @@ li { margin-bottom: .3em; }
 <p>Cada grabación viene a un volumen distinto. Para que eso no estropee el equilibrio del juego, al cargar un sonido que has cambiado el juego lo lleva al mismo nivel que tenía el original: mide el tramo más fuerte de tu archivo, lo compara con el del sonido original y lo sube o lo baja lo que haga falta, sin dejar que sature. Así unos pasos no pueden quedar más fuertes que un disparo, ni una baliza inaudible. Se puede desactivar en Opciones, Sonido y música, Igualar el volumen de los sonidos cambiados.</p>
 <p>Si aun así un sonido concreto te parece fuerte o flojo, ve a Opciones, Sonido y música, Ajustar el volumen de cada sonido. Están todos, por los mismos grupos que la lista del final de este documento: Intro lo hace sonar y las flechas izquierda y derecha lo bajan o lo suben, del 30 al 200 por ciento. Buscar un sonido lo encuentra por una palabra de su nombre, sin tener que saber en qué grupo está. El menú dice cuántos sonidos tienes cambiados, en total y en cada grupo, y deja devolver a su volumen de serie uno solo, un grupo entero o todos. El ajuste se guarda con tus opciones y va por el nombre del archivo, así que no se pierde al actualizar el juego.</p>
 <h3>Escuchar cualquier sonido dentro del juego</h3>
-<p>En el menú principal y en el de pausa, Aprender los sonidos tiene los 499 sonidos del juego: primero el grupo Los más importantes, después Buscar un sonido y después todos, por los mismos grupos que la lista del final de este documento y en el mismo orden. Entra en un grupo y pulsa Intro sobre un sonido: el juego dice cómo se llama y qué significa, y lo hace sonar a él solo, con el pack que tengas puesto. Con Buscar un sonido escribes una palabra, por ejemplo sirena, y salen todos los que la tienen en el nombre o en la explicación, con tildes o sin ellas. Sirve para comprobar cómo ha quedado una grabación tuya sin tener que provocar el sonido jugando.</p>
+<p>En el menú principal y en el de pausa, Aprender los sonidos tiene los 505 sonidos del juego: primero el grupo Los más importantes, después Buscar un sonido y después todos, por los mismos grupos que la lista del final de este documento y en el mismo orden. Entra en un grupo y pulsa Intro sobre un sonido: el juego dice cómo se llama y qué significa, y lo hace sonar a él solo, con el pack que tengas puesto. Con Buscar un sonido escribes una palabra, por ejemplo sirena, y salen todos los que la tienen en el nombre o en la explicación, con tildes o sin ellas. Sirve para comprobar cómo ha quedado una grabación tuya sin tener que provocar el sonido jugando.</p>
 
 <h2>3. Packs de sonidos</h2>
 <p>Un pack es una carpeta con archivos que se llaman igual que los sonidos del juego. Los packs van dentro de <code>data\sonidos</code>, cada uno en su subcarpeta, al lado de <code>por_defecto</code>, y se eligen dentro del juego en Opciones, Sonido y música, Pack de sonidos, con las flechas izquierda y derecha. El cambio se oye al momento y no toca tus archivos de <code>data\sonidos\por_defecto</code>: para volver atrás, elige «por defecto».</p>
@@ -64,7 +64,7 @@ li { margin-bottom: .3em; }
 <li>El volumen de cada sonido del pack se iguala al del original, como se explica arriba.</li>
 <li>Los packs que vienen con el juego traen exactamente los mismos archivos que <code>por_defecto</code>, con los mismos nombres: ni uno más ni uno menos. Sus grabaciones son de dominio público (licencia CC0) y salen de kenney.nl, opengameart.org, freesound.org y bigsoundbank.com.</li>
 <li>Los tonos de los canales de rol (<code>chat_personaje</code>, <code>chat_fuera</code> y <code>chat_accion</code>) y el de la espera al servidor (<code>espera_servidor</code>) son en todos los packs los de serie, a propósito: son un código de tonos y conviene que suenen siempre igual.</li>
-<li>De serie vienen instalados los packs «Alternativo», con 499 sonidos, «Envolvente», con 499 sonidos, «Realista», con 499 sonidos, «Retro», con 499 sonidos. Cada uno trae todos los sonidos del juego: sustituyen por grabaciones de dominio público todo lo que no es orientación, y conservan el original en los sonidos de orientación: balizas, tonos, semáforos, radar, localizadores y sonidos de los lugares. El archivo <code>CREDITOS.txt</code> de cada pack dice de dónde sale cada sonido y cuáles son originales.</li>
+<li>De serie vienen instalados los packs «Alternativo», con 505 sonidos, «Envolvente», con 505 sonidos, «Realista», con 505 sonidos, «Retro», con 505 sonidos. Cada uno trae todos los sonidos del juego: sustituyen por grabaciones de dominio público todo lo que no es orientación, y conservan el original en los sonidos de orientación: balizas, tonos, semáforos, radar, localizadores y sonidos de los lugares. El archivo <code>CREDITOS.txt</code> de cada pack dice de dónde sale cada sonido y cuáles son originales.</li>
 </ul>
 <h3>Hacer tu propio pack</h3>
 <ol>
@@ -131,9 +131,9 @@ li { margin-bottom: .3em; }
 <p>Son 27 grupos:</p>
 <ol>
 <li>Orientación y GPS: 20 sonidos.</li>
-<li>Sonidos de los lugares: 37 sonidos.</li>
+<li>Sonidos de los lugares: 38 sonidos.</li>
 <li>Moverse a pie y nadar: 23 sonidos.</li>
-<li>Vehículos y conducción: 25 sonidos.</li>
+<li>Vehículos y conducción: 26 sonidos.</li>
 <li>Averías, taller, gasolina y robo de vehículos: 11 sonidos.</li>
 <li>Barcos, helicópteros, tren, tranvía y avión: 24 sonidos.</li>
 <li>Tuneo, saltos, paracaídas y buceo: 21 sonidos.</li>
@@ -154,7 +154,7 @@ li { margin-bottom: .3em; }
 <li>Museos y cementerio: 13 sonidos.</li>
 <li>El juicio y la cárcel: 11 sonidos.</li>
 <li>El taller del mecánico: 26 sonidos.</li>
-<li>Ambientes y clima: 26 sonidos.</li>
+<li>Ambientes y clima: 30 sonidos.</li>
 <li>Relaciones, solo con el contenido para adultos: 9 sonidos.</li>
 <li>Sustancias y trapicheo, solo con el contenido para adultos: 17 sonidos.</li>
 </ol>
@@ -183,7 +183,7 @@ li { margin-bottom: .3em; }
 <li><code>loc_vehiculo</code>: Vehículo de la misión. Suena desde el vehículo que te pide la misión, y desde el de tu chófer mientras te espera. Se reproduce en bucle. Dura 1,80 segundos.</li>
 </ul>
 <h3>Sonidos de los lugares</h3>
-<p>37 sonidos. Cada tipo de lugar emite su sonido en bucle para reconocerlo al pasar. Deben ser distintos entre sí y no cansar: piensa que se oyen muchas veces.</p>
+<p>38 sonidos. Cada tipo de lugar emite su sonido en bucle para reconocerlo al pasar. Deben ser distintos entre sí y no cansar: piensa que se oyen muchas veces.</p>
 <ul>
 <li><code>lugar_academia</code>: Academia o autoescuela. Estás junto a una academia o una autoescuela: el timbre de clase. Se reproduce en bucle. Dura 3,50 segundos.</li>
 <li><code>lugar_aeropuerto</code>: Aeropuerto. Estás junto al aeropuerto: el aviso de megafonía, tres notas que bajan. Se reproduce en bucle. Dura 3,00 segundos.</li>
@@ -213,6 +213,7 @@ li { margin-bottom: .3em; }
 <li><code>lugar_taxi</code>: Parada de taxis o salida de carreras. Estás junto a una parada de taxis o a la salida de una carrera: dos toques cortos de claxon. Se reproduce en bucle. Dura 2,50 segundos.</li>
 <li><code>lugar_tranvia</code>: Parada de tranvía. Estás junto a una parada de tranvía: dos toques de campana. Se reproduce en bucle. Dura 2,40 segundos.</li>
 <li><code>lugar_periodico</code>: Periódico o librería. Estás junto a un periódico o una librería: el tecleo de las máquinas de escribir. Se reproduce en bucle. Dura 2,00 segundos.</li>
+<li><code>lugar_rv_presa</code>: Presa de Peñanegra, en Rocaviva. Estás junto a la presa de Rocaviva: el rugido ancho del agua que cae por el aliviadero, con un retumbe hondo. Se reproduce en bucle. Dura 3,80 segundos.</li>
 <li><code>lugar_prision</code>: Prisión. Estás junto a la prisión: una reja que se cierra y una sirena lejana. Se reproduce en bucle. Dura 4,00 segundos.</li>
 <li><code>lugar_protectora</code>: Protectora de animales. Estás junto a la protectora, donde puedes adoptar un perro: ladridos. Se reproduce en bucle. Dura 4,00 segundos.</li>
 <li><code>lugar_proveedor</code>: Proveedor, contenido para adultos. Estás junto a un proveedor, donde se compra y se vende mercancía: dos siseos y una persiana metálica. Se reproduce en bucle. Dura 3,50 segundos.</li>
@@ -251,7 +252,7 @@ li { margin-bottom: .3em; }
 <li><code>suela_dura</code>: Suela dura. Acompaña a tus pasos con zapatos de vestir, mocasines, tacones, botines o zuecos: un taconeo seco. Dura 0,03 segundos.</li>
 </ul>
 <h3>Vehículos y conducción</h3>
-<p>25 sonidos. Los motores se reproducen en bucle y el juego les sube el tono con la velocidad. Graba el motor al ralentí, a régimen constante.</p>
+<p>26 sonidos. Los motores se reproducen en bucle y el juego les sube el tono con la velocidad. Graba el motor al ralentí, a régimen constante.</p>
 <ul>
 <li><code>cinturon_abrochar</code>: Abrocharse el cinturón. Quien te acompaña sube contigo a un coche y se abrocha el cinturón: la cinta y el clic del cierre, desde su asiento. Dura 0,55 segundos.</li>
 <li><code>motor_apagar</code>: Apagar el motor. Giras la llave y el motor baja de vueltas hasta pararse: lo has apagado con Mayúsculas E. Se reproduce en bucle. Dura 1,29 segundos.</li>
@@ -272,6 +273,7 @@ li { margin-bottom: .3em; }
 <li><code>motor_moto</code>: Motor de moto. El motor de una moto. Se reproduce en bucle. Dura 1,00 segundos.</li>
 <li><code>motor_superdeportivo</code>: Motor de superdeportivo. El motor de los superdeportivos, como el Zafiro Relámpago o el Tormenta Ónice: doce cilindros finos, más agudo y redondo que el de un deportivo. Se reproduce en bucle. Dura 1,00 segundos.</li>
 <li><code>motor_tractor</code>: Motor de tractor. El motor de un tractor, lento y a golpes. Se reproduce en bucle. Dura 1,00 segundos.</li>
+<li><code>motor_rv_volquete</code>: Motor de volquete de cantera. El volquete de las canteras de Rocaviva: un diésel grave y renqueante, con el traqueteo de la caja basculante. Se reproduce en bucle. Dura 1,00 segundos.</li>
 <li><code>claxon_helados</code>: Musiquilla de la furgoneta de helados. La furgoneta de helados, en lugar de claxon, toca su musiquilla. Dura 1,47 segundos.</li>
 <li><code>puerta_coche</code>: Puerta de un vehículo. Subes a un vehículo o te bajas de él. Dura 0,18 segundos.</li>
 <li><code>cinturon_quitar</code>: Quitarse el cinturón. Quien te acompaña se suelta el cinturón antes de bajar: el botón, el clic y la cinta que se recoge. Dura 0,85 segundos.</li>
@@ -702,11 +704,13 @@ li { margin-bottom: .3em; }
 <li><code>ralenti_sano</code>: Un motor sano. Un ralentí redondo y regular, con el capó abierto: por el motor, no es. Dura 2,60 segundos.</li>
 </ul>
 <h3>Ambientes y clima</h3>
-<p>26 sonidos. Bucles largos que suenan de fondo en cada barrio, con la lluvia y de noche, y sonidos sueltos que aparecen de vez en cuando alrededor.</p>
+<p>30 sonidos. Bucles largos que suenan de fondo en cada barrio, con la lluvia y de noche, y sonidos sueltos que aparecen de vez en cuando alrededor.</p>
 <ul>
 <li><code>amb_residencial</code>: Ambiente de barrio tranquilo. Estás en un barrio residencial. Se reproduce en bucle. Dura 7,70 segundos.</li>
 <li><code>amb_campo</code>: Ambiente de campo. Estás en el campo: pájaros y cencerros. Se reproduce en bucle. Dura 9,70 segundos.</li>
 <li><code>amb_ciudad</code>: Ambiente de ciudad. Estás en el centro de la ciudad: tráfico lejano. Se reproduce en bucle. Dura 7,70 segundos.</li>
+<li><code>amb_rv_fundicion</code>: Ambiente de la fundición cerrada, en Rocaviva. Estás en el Barrio del Horno de Rocaviva: el viento dentro de una nave enorme y vacía, una chapa suelta que golpea una viga y gotas que caen del techo. Se reproduce en bucle. Dura 9,70 segundos.</li>
+<li><code>amb_rv_cantera</code>: Ambiente de las canteras, en Rocaviva. Estás en Las Canteras de Rocaviva: el viento silba entre los cortes de piedra, ruedan guijarros y, muy lejos, suena un cincel. Se reproduce en bucle. Dura 9,70 segundos.</li>
 <li><code>amb_mar</code>: Ambiente de mar abierto. Estás en el mar, lejos de la costa. Se reproduce en bucle. Dura 9,70 segundos.</li>
 <li><code>amb_montana</code>: Ambiente de montaña. Estás en la montaña: viento. Se reproduce en bucle. Dura 9,70 segundos.</li>
 <li><code>amb_noche</code>: Ambiente de noche. Es de noche: grillos. Se reproduce en bucle. Dura 5,80 segundos.</li>
@@ -714,6 +718,8 @@ li { margin-bottom: .3em; }
 <li><code>amb_playa</code>: Ambiente de playa. Estás en la playa: olas. Se reproduce en bucle. Dura 8,70 segundos.</li>
 <li><code>amb_industrial</code>: Ambiente de polígono industrial. Estás en un polígono industrial: maquinaria. Se reproduce en bucle. Dura 5,70 segundos.</li>
 <li><code>amb_puerto</code>: Ambiente de puerto. Estás en el puerto: olas y una sirena de barco lejana. Se reproduce en bucle. Dura 8,70 segundos.</li>
+<li><code>amb_rv_embalse</code>: Ambiente del embalse, en Rocaviva. Estás junto al embalse de Peñanegra: el agua lame la orilla, la presa zumba a lo lejos y, a veces, suena muy bajito una campana. Se reproduce en bucle. Dura 11,70 segundos.</li>
+<li><code>amb_rv_mercado</code>: Ambiente del mercado, en Rocaviva. Estás en El Mercado de Rocaviva: mucha gente hablando bajo un techo de hierro, cajas de fruta, el timbre de una báscula y un vendedor que pregona. Se reproduce en bucle. Dura 9,70 segundos.</li>
 <li><code>amb_pabellon</code>: Ambiente del pabellón de los combates. Estás en el pabellón de los combates del gimnasio: el público murmura bajo un techo alto y a ratos jalea. Se reproduce en bucle. Dura 7,60 segundos.</li>
 <li><code>charla</code>: Charla de un local. Pasas junto a la puerta de un bar, un restaurante o un casino abierto: se oye la gente de dentro. Se reproduce en bucle. Dura 5,80 segundos.</li>
 <li><code>claxon_lejano</code>: Claxon lejano. Un claxon a lo lejos, de ambiente: no es para ti. Dura 0,45 segundos.</li>

@@ -19,7 +19,7 @@ li { margin-bottom: .3em; }
 <h2>1. Onde está tudo</h2>
 <ul>
 <li><code>data\sonidos</code>: todos os efeitos sonoros, espalhados em subpastas.</li>
-<li><code>data\sonidos\por_defecto</code>: os sons padrão, um arquivo por som. Existem arquivos 499. Se algum estiver faltando ou você o excluir, o jogo o criará novamente.</li>
+<li><code>data\sonidos\por_defecto</code>: os sons padrão, um arquivo por som. Existem arquivos 505. Se algum estiver faltando ou você o excluir, o jogo o criará novamente.</li>
 <li><code>data\radio</code>: a música das estações de rádio, um arquivo por estação.</li>
 <li><code>data\radio\mi_musica</code>: sua própria estação. Copie aqui as músicas que você deseja.</li>
 <li><code>data\musica</code>: a música ambiente, com uma pasta por situação e diversas peças em cada.</li>
@@ -55,7 +55,7 @@ li { margin-bottom: .3em; }
 <p>Cada gravação tem um volume diferente. Para que isso não prejudique o equilíbrio do jogo, ao carregar um som que você alterou o jogo o coloca no mesmo nível que o original tinha: mede o trecho mais alto do seu arquivo, compara-o com o som original e aumenta ou diminui conforme necessário, sem deixá-lo cortar. Dessa forma, alguns passos não podem ser mais altos que um tiro ou um sinal sonoro inaudível. Você pode desligar isso em Opções, Som e música, equilibrando o volume dos sons alterados.</p>
 <p>Se um som específico ainda parecer alto ou baixo para você, vá para Opções, Som e música, Ajuste o volume de cada som. Eles estão todos lá, nos mesmos grupos da lista no final deste documento: Enter reproduz e as setas esquerda e direita diminuem ou aumentam, de 30 a 200 por cento. A busca por um som o encontra por uma palavra de seu nome, sem precisar saber em qual grupo ele está. O menu diz quantos sons você alterou, no total e em cada grupo, e permite retornar um único, um grupo inteiro ou todos eles ao volume padrão. A configuração é salva com suas opções e atende pelo nome do arquivo, para que não seja perdida quando você atualizar o jogo.</p>
 <h3>Ouvir qualquer som dentro do jogo</h3>
-<p>No menu principal e no menu de pausa, Aprender os sons tem os sons 499 do jogo: primeiro o grupo O mais importante, depois Procurar um som e depois todos eles, nos mesmos grupos da lista no final deste documento e na mesma ordem. Entre em um grupo e pressione Enter em um som: o jogo diz como se chama e o que significa, e joga sozinho, com o pack que você escolheu. Com Procurar um som você digita uma palavra, por exemplo sirene, e obtém todas as que a possuem no nome ou na explicação. É útil verificar como ficou uma de suas gravações sem precisar acionar o som durante a reprodução.</p>
+<p>No menu principal e no menu de pausa, Aprender os sons tem os sons 505 do jogo: primeiro o grupo O mais importante, depois Procurar um som e depois todos eles, nos mesmos grupos da lista no final deste documento e na mesma ordem. Entre em um grupo e pressione Enter em um som: o jogo diz como se chama e o que significa, e joga sozinho, com o pack que você escolheu. Com Procurar um som você digita uma palavra, por exemplo sirene, e obtém todas as que a possuem no nome ou na explicação. É útil verificar como ficou uma de suas gravações sem precisar acionar o som durante a reprodução.</p>
 
 <h2>3. Pacotes de som</h2>
 <p>Um pacote é uma pasta com arquivos com o mesmo nome dos sons do jogo. Os pacotes vão dentro de <code>data\sonidos</code>, cada um em sua subpasta, ao lado de <code>por_defecto</code>, e você os escolhe dentro do jogo em Opções, Som e música, Pacote de sons, com as setas esquerda e direita. A mudança é ouvida imediatamente e não afeta seus arquivos em <code>data\sonidos\por_defecto</code>: para voltar, escolha «default».</p>
@@ -64,7 +64,7 @@ li { margin-bottom: .3em; }
 <li>O volume de cada som do pacote é igual ao original, conforme explicado acima.</li>
 <li>Os pacotes que acompanham o jogo trazem exatamente os mesmos arquivos do <code>por_defecto</code>, com os mesmos nomes: nem um a mais e nem um a menos. Suas gravações são de domínio público (licença CC0) e vêm de kenney.nl, opengameart.org, freesound.org e bigsoundbank.com.</li>
 <li>Os tons dos canais interpretação de personagem (<code>chat_personaje</code>, <code>chat_fuera</code> e <code>chat_accion</code>) e o de espera pelo servidor (<code>espera_servidor</code>) são os padrões em cada pack, propositalmente: são um código de tons e isso ajuda se eles soarem sempre iguais.</li>
-<li>Os pacotes instalados como padrão são «Alternativo», com sons 499, «Envolvente», com sons 499, «Realista», com sons 499, «Retrô», com sons 499. Cada um traz todos os sons do jogo: substituem por gravações de domínio público tudo o que não é orientação, e mantêm o original para os sons de orientação: balizas, tons, semáforos, radar, localizadores e sons de lugares. O arquivo <code>CREDITOS.txt</code> de cada pacote diz de onde vem cada som e quais são originais.</li>
+<li>Os pacotes instalados como padrão são «Alternativo», com sons 505, «Envolvente», com sons 505, «Realista», com sons 505, «Retrô», com sons 505. Cada um traz todos os sons do jogo: substituem por gravações de domínio público tudo o que não é orientação, e mantêm o original para os sons de orientação: balizas, tons, semáforos, radar, localizadores e sons de lugares. O arquivo <code>CREDITOS.txt</code> de cada pacote diz de onde vem cada som e quais são originais.</li>
 </ul>
 <h3>Fazendo seu próprio pacote</h3>
 <ol>
@@ -131,9 +131,9 @@ li { margin-bottom: .3em; }
 <p>Existem 27 grupos:</p>
 <ol>
 <li>Orientação e GPS: 20 sons.</li>
-<li>Sons de lugares: 37 sons.</li>
+<li>Sons de lugares: 38 sons.</li>
 <li>Movendo-se a pé e nadando: 23 sons.</li>
-<li>Veículos e condução: 25 sons.</li>
+<li>Veículos e condução: 26 sons.</li>
 <li>Avarias, oficina, gás e roubo de veículos: 11 sons.</li>
 <li>Barcos, helicópteros, trem, bonde e avião: 24 sons.</li>
 <li>Tunagem, saltos, paraquedas e mergulho: 21 sons.</li>
@@ -154,7 +154,7 @@ li { margin-bottom: .3em; }
 <li>Museus e cemitério: 13 sons.</li>
 <li>O julgamento e a prisão: 11 sons.</li>
 <li>A oficina do mecânico: 26 sons.</li>
-<li>Ambiente e clima: 26 sons.</li>
+<li>Ambiente e clima: 30 sons.</li>
 <li>Relacionamentos, apenas com conteúdo adulto: 9 sons.</li>
 <li>Substâncias e tráfico, apenas com conteúdo adulto: 17 sons.</li>
 </ol>
@@ -183,7 +183,7 @@ li { margin-bottom: .3em; }
 <li><code>loc_vehiculo</code>: Veículo da missão. Soa do veículo que a missão pede e do veículo do seu motorista enquanto ele espera por você. Ele toca em loop. Dura 1.80 segundos.</li>
 </ul>
 <h3>Sons de lugares</h3>
-<p>37 sons. Cada tipo de lugar reproduz seu som em loop para que você possa reconhecê-lo ao passar. Devem ser diferentes entre si e não cansativos: lembre-se que são ouvidos muitas vezes.</p>
+<p>38 sons. Cada tipo de lugar reproduz seu som em loop para que você possa reconhecê-lo ao passar. Devem ser diferentes entre si e não cansativos: lembre-se que são ouvidos muitas vezes.</p>
 <ul>
 <li><code>lugar_protectora</code>: Abrigo de animais. Você está ao lado do abrigo de animais, onde pode adotar um cachorro: latindo. Ele toca em loop. Dura 4.00 segundos.</li>
 <li><code>lugar_gimnasio</code>: Academia. Você está ao lado de uma academia: pesos tilintando. Ele toca em loop. Dura 3.00 segundos.</li>
@@ -191,6 +191,7 @@ li { margin-bottom: .3em; }
 <li><code>lugar_aeropuerto</code>: Aeroporto. Você está próximo ao aeroporto: o anúncio do alto-falante, três notas descendentes. Ele toca em loop. Dura 3.00 segundos.</li>
 <li><code>lugar_banco</code>: Banco ou loja de penhores. Você está ao lado de um banco ou de uma loja de penhores: os bipes de um caixa eletrônico. Ele toca em loop. Dura 2.40 segundos.</li>
 <li><code>lugar_bar</code>: Bar, taberna ou discoteca. Você está ao lado de um bar, uma taberna, uma boate ou um negócio: música grave e profunda através da parede. Ele toca em loop. Dura 2.00 segundos.</li>
+<li><code>lugar_rv_presa</code>: Barragem de Peñanegra, em Rocaviva. Você está junto à barragem de Rocaviva: o rugido largo da água que cai pelo vertedouro, com um retumbar profundo. Ele toca em loop. Dura 3.80 segundos.</li>
 <li><code>lugar_club</code>: Boate, conteúdo adulto. Você está ao lado de uma boate: música abafada e copos tilintando. Ele toca em loop. Dura 1.96 segundos.</li>
 <li><code>lugar_casa</code>: Casa. Você está ao lado de uma casa ou de um hotel, seu ou que você pode comprar: sinos de vento. Ele toca em loop. Dura 4.00 segundos.</li>
 <li><code>lugar_casino</code>: Cassino ou parque de diversões. Você está ao lado de um cassino ou de um parque de diversões: a melodia das máquinas caça-níqueis. Ele toca em loop. Dura 2.40 segundos.</li>
@@ -251,7 +252,7 @@ li { margin-bottom: .3em; }
 <li><code>bajo_agua</code>: Subaquático. Você está mergulhando: um estrondo abafado com bolhas. Ele toca em loop. Dura 3.00 segundos.</li>
 </ul>
 <h3>Veículos e condução</h3>
-<p>25 sons. Os motores funcionam em loop e o jogo aumenta o tom com velocidade. Registre o motor em marcha lenta, em rpm constante.</p>
+<p>26 sons. Os motores funcionam em loop e o jogo aumenta o tom com velocidade. Registre o motor em marcha lenta, em rpm constante.</p>
 <ul>
 <li><code>choque</code>: Acidente grave. Uma pancada forte com o veículo: ele sofre danos. Dura 0.60 segundos.</li>
 <li><code>choque_leve</code>: Acidente leve. Um arranhão ou um leve impacto no veículo. Dura 0.30 segundos.</li>
@@ -263,6 +264,7 @@ li { margin-bottom: .3em; }
 <li><code>motor_apagar</code>: Desligar o motor. Você gira a chave e o motor perde rotação até parar: você o desligou com Shift E. Ele toca em loop. Dura 1.29 segundos.</li>
 <li><code>frenazo</code>: Grito dos freios. Um veículo freia bruscamente ou derrapa. Dura 0.90 segundos.</li>
 <li><code>arranque</code>: Ligue o motor. Você liga o motor de um veículo. Dura 0.90 segundos.</li>
+<li><code>motor_rv_volquete</code>: Motor de basculante de pedreira. O basculante das pedreiras de Rocaviva: um diesel grave e capenga, com o chacoalhar da caçamba basculante. Ele toca em loop. Dura 1.00 segundos.</li>
 <li><code>motor_camion</code>: Motor de caminhão ou ônibus. O motor de um caminhão ou ônibus, profundo e pesado. Ele toca em loop. Dura 1.00 segundos.</li>
 <li><code>motor_coche</code>: Motor de carro. O motor de um carro. Ele aumenta de tom com velocidade. Ele toca em loop. Dura 1.00 segundos.</li>
 <li><code>motor_deportivo</code>: Motor de carro esportivo. O motor de um carro esportivo, mais áspero que um carro normal. Ele toca em loop. Dura 1.00 segundos.</li>
@@ -354,8 +356,8 @@ li { margin-bottom: .3em; }
 <li><code>espray</code>: Spray de gás de pimenta. Você usa o spray de defesa: o clique do botão e o chiado do gás sob pressão. Dura 0.70 segundos.</li>
 <li><code>disparo_escopeta</code>: Tiro de espingarda. Alguém dispara uma espingarda: um grande estrondo. Dura 0.70 segundos.</li>
 <li><code>disparo_corredera</code>: Tiro de espingarda com ação de bombeamento. Um estrondo profundo e, logo atrás, o deslizamento. Dura 1.10 segundos.</li>
-<li><code>disparo_rafaga</code>: Tiro de pistola. Um tiro seco, muito curto, com repetição muito rápida. Dura 0.16 segundos.</li>
 <li><code>disparo_pistola</code>: Tiro de pistola. Alguém dispara uma pistola. Dura 0.35 segundos.</li>
+<li><code>disparo_rafaga</code>: Tiro de pistola. Um tiro seco, muito curto, com repetição muito rápida. Dura 0.16 segundos.</li>
 <li><code>disparo_silenciado</code>: Tiro de pistola silenciado. Um tiro abafado: quase ninguém ao redor ouve. Dura 0.12 segundos.</li>
 <li><code>disparo_revolver</code>: Tiro de revólver. Alguém dispara um revólver: mais profundo e mais forte que a pistola. Dura 0.50 segundos.</li>
 <li><code>disparo_rifle</code>: Tiro de rifle. Alguém dispara um rifle de precisão ou uma carabina: seco e com eco. Dura 0.80 segundos.</li>
@@ -702,12 +704,16 @@ li { margin-bottom: .3em; }
 <li><code>ralenti_sano</code>: Um motor saudável. Uma marcha lenta redonda e regular, com o capô aberto: não é o motor. Dura 2.60 segundos.</li>
 </ul>
 <h3>Ambiente e clima</h3>
-<p>26 sons. Longos loops que tocam ao fundo em cada bairro, com chuva e à noite, e sons únicos que aparecem de vez em quando ao seu redor.</p>
+<p>30 sons. Longos loops que tocam ao fundo em cada bairro, com chuva e à noite, e sons únicos que aparecem de vez em quando ao seu redor.</p>
 <ul>
 <li><code>amb_campo</code>: Ambiente campestre. Você está no campo: pássaros e sinos. Ele toca em loop. Dura 9.70 segundos.</li>
+<li><code>amb_rv_fundicion</code>: Ambiente da fundição fechada, em Rocaviva. Você está no Barrio del Horno de Rocaviva: o vento dentro de um galpão enorme e vazio, uma chapa solta que bate numa viga e gotas que caem do teto. Ele toca em loop. Dura 9.70 segundos.</li>
+<li><code>amb_rv_embalse</code>: Ambiente da represa, em Rocaviva. Você está junto à represa de Peñanegra: a água lambe a margem, a barragem zumbe ao longe e, às vezes, soa bem baixinho um sino. Ele toca em loop. Dura 11.70 segundos.</li>
+<li><code>amb_rv_cantera</code>: Ambiente das pedreiras, em Rocaviva. Você está em Las Canteras de Rocaviva: o vento assobia entre os cortes de pedra, rolam seixos e, muito longe, soa um cinzel. Ele toca em loop. Dura 9.70 segundos.</li>
 <li><code>amb_mar</code>: Ambiente de mar aberto. Você está no mar, longe da costa. Ele toca em loop. Dura 9.70 segundos.</li>
 <li><code>amb_montana</code>: Ambiente de montanha. Você está nas montanhas: vento. Ele toca em loop. Dura 9.70 segundos.</li>
 <li><code>amb_playa</code>: Ambiente de praia. Você está na praia: ondas. Ele toca em loop. Dura 8.70 segundos.</li>
+<li><code>amb_rv_mercado</code>: Ambiente do mercado, em Rocaviva. Você está em El Mercado de Rocaviva: muita gente falando sob um teto de ferro, caixas de fruta, a campainha de uma balança e um vendedor apregoando. Ele toca em loop. Dura 9.70 segundos.</li>
 <li><code>amb_parque</code>: Ambiente do parque. Você está em um parque: pássaros. Ele toca em loop. Dura 9.70 segundos.</li>
 <li><code>amb_pabellon</code>: Ambiente do pavilhão das lutas. Você está no pavilhão das lutas do ginásio: o público murmura sob um teto alto e às vezes vibra. Ele toca em loop. Dura 7.60 segundos.</li>
 <li><code>amb_industrial</code>: Ambiente industrial. Você está em uma área industrial: máquinas. Ele toca em loop. Dura 5.70 segundos.</li>
