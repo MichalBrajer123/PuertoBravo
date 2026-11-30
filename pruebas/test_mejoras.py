@@ -441,7 +441,7 @@ def test_pack_envolvente(app):
         info = app.recargar_sonidos()
         assert info["pack"] == "envolvente" and info["del_pack"] > 150
         # los ambientes largos no se cargan al arrancar: se piden cuando hacen falta y se sueltan después
-        assert info["bajo_demanda"] == 12 and app.mez.memoria_diferidos() == 0
+        assert info["bajo_demanda"] == 15 and app.mez.memoria_diferidos() == 0
         de_serie = app.mez.sonidos["amb_ciudad"]
         assert app.mez.pedir("amb_ciudad") and app.mez.sonidos["amb_ciudad"] is not de_serie and app.mez.memoria_diferidos() > 10
         assert app.mez.pedir("amb_ciudad") and app.mez.pedir("claxon")
