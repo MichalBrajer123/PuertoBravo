@@ -1592,9 +1592,9 @@ class EnLinea:
         # te atropella, como cualquier coche; pero no si vas de pasajero en el vehículo de otro jugador
         if not j.veh and v.vel > 3 and d < 2.4 and self.t > v.t_choque and not getattr(v, "eco_poli", False) and getattr(self, "pasajero", None) is None:
             v.t_choque = self.t + 1.5
-            self.son("golpe")
-            self.danar_jugador(v.vel * 2.2, (v.x, v.y))
-            self.decir(tr("¡Te ha atropellado un vehículo!"))
+            vel = v.vel
+            self.vc_atropello(v)                                 # según su masa y su velocidad, o lo de siempre (vehiculos_calle.py)
+            v.vel = vel                                          # al del servidor no se le frena aquí
 
     def _svm_tr_revienta(self, m):
         v = self.sv["trafico"].pop(m.get("id"), None)
@@ -2110,6 +2110,8 @@ class EnLinea:
             self.danar_vehiculo(self.j.veh, dano * 0.6)
         factor = self.dificultad() or 1.0        # entre jugadores no cuenta la dificultad que cada uno tenga puesta
         self.danar_jugador(dano / factor, (ox, oy))
+        if m.get("arma") == "atropello":
+            self.vc_atropello_remoto(m.get("clase"))             # un hueso roto o una herida, según lo que te ha arrollado (vehiculos_calle.py)
 
     def _svm_silbido(self, m):
         self._sv_agresor(m.get("de"), str(m.get("nombre", "Alguien")))

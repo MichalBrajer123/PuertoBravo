@@ -92,6 +92,7 @@ def test_el_tranvia_circula_y_se_oye_desde_la_calle(robot):
     j = p.j
     m = p.mundo
     p.cfg["sucesos"] = False
+    p.cfg["atropellos_realistas"] = False                        # lo de antes: el golpe del tranvía quita salud (los realistas, en test_181_vehiculos_calle.py)
     robot.frames(2)
     assert len(p.tranvias) == 3 and p._transporte_mapa == m.id                # tres tranvías repartidos por los cuatro kilómetros de línea
     separacion = sorted(t["s"] for t in p.tranvias)

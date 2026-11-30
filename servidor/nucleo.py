@@ -93,6 +93,10 @@ CAUSAS = {"apagado": es("El servidor se ha cerrado."),
 VUELVE = {"actualizacion": 120, "reinicio": 60}      # segundos que se calcula que tarda en volver, para decírselo a los juegos
 AVISOS_PARADA = (60, 30, 10)                          # se repite la cuenta atrás cuando queda esto
 CODIGO_VUELVE = 75                                    # código con el que termina el programa cuando se ha parado para volver
+# La clase de masa de los vehículos que atropellan a otro jugador (como data/datos/vehiculos_calle.json); los demás, un coche
+CLASE_ATROPELLO = {**{m: "pesado" for m in ("camion", "autobus", "bomberos", "grua", "blindado", "monster", "tractor")},
+                   **{m: "furgoneta" for m in ("furgoneta", "todoterreno", "pickup", "ambulancia", "furgon_asalto", "caravana", "heladero", "limusina")},
+                   **{m: "moto" for m in ("moto", "cross", "scooter", "quad", "buggy")}, "bici": "bici"}
 MUNDO_VACIO = {"version": "0", "huella": "", "mapas": {}, "armas": {}, "modelos": {}, "misiones": {}}
 # Mensajes que nombran un arma o un vehículo: a quien juega con un mundo que no los tiene se le cambian por el más parecido.
 TRADUCIBLES = frozenset(("tiro", "herido", "evento", "po_disparo", "veh_ocupado", "veh_libre", "veh_ok", "veh_mio", "ok", "grupo_msg"))
@@ -2610,12 +2614,16 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres):
             return
         j.t_ataque = ahora
         self._marcar_agresion(j, o)
-        dano = round(min(95.0, max(5.0, j.vel * 5.0)), 1)
+        # cuánto pesa lo que te arrolla (1.8.1, como juego/vehiculos_calle.py): un camión o un autobús lanzados matan; una moto o una
+        # bicicleta hacen menos daño. El juego de quien lo recibe decide, con su opción de atropellos realistas, si rompe algún hueso
+        clase = CLASE_ATROPELLO.get(j.veh, "turismo")
+        tope, factor = {"pesado": (100.0, 2.0), "furgoneta": (95.0, 1.3), "moto": (60.0, 0.5), "bici": (40.0, 0.3)}.get(clase, (95.0, 1.0))
+        dano = round(min(tope, max(5.0, j.vel * 5.0 * factor)), 1)
         o.salud = max(0.0, o.salud - dano)
         self._enviar(j, {"t": "impacto", "a": o.id, "nombre": o.nombre, "dano": dano, "atropello": True})
         if o.bot:
             return self.bot_golpeado(o, j)
-        self._enviar(o, {"t": "herido", "de": j.id, "nombre": j.nombre, "arma": "atropello", "dano": dano, "x": round(j.x, 1), "y": round(j.y, 1)})
+        self._enviar(o, {"t": "herido", "de": j.id, "nombre": j.nombre, "arma": "atropello", "dano": dano, "x": round(j.x, 1), "y": round(j.y, 1), "clase": clase})
 
     def _m_atraco(self, j, m):
         """Atracar a otro jugador, como a cualquiera de la calle: con un arma en la mano y a su lado."""

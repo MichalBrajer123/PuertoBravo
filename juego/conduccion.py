@@ -346,6 +346,12 @@ class Conduccion:
         if v.ia == "ambulancia":
             self.decir(tr("Los sanitarios están trabajando y no te dejan subir."), True)
             return
+        if v.ia == "bomberos":                                   # el camión que acude a un fuego (vehiculos_calle.py)
+            self.decir(tr("Los bomberos están trabajando y no te dejan subir."), True)
+            return
+        if getattr(v, "remolcado_por", None) is not None:        # el que lleva enganchado una grúa
+            self.decir(tr("Ese coche va enganchado a una grúa."), True)
+            return
         if v.ia == "chofer":                                     # tu chófer, que todavía está llegando: para y te recoge
             self._chofer_llega(v)
         if v.ia in ("trafico", "huida") and v.ocupado:
@@ -1125,7 +1131,7 @@ class Conduccion:
         if v.t_choque > self.t or v.modelo.get("vuela"):
             return
         for o in self.vehiculos:
-            if o is v or o.muerto or getattr(o, "volando", False):
+            if o is v or o.muerto or getattr(o, "volando", False) or getattr(o, "remolcado_por", None) is v:
                 continue
             if abs(o.x - v.x) < 4 and abs(o.y - v.y) < 4 and o.dist(v.x, v.y) < 3.4:
                 rad = math.radians(v.rumbo)
@@ -1461,6 +1467,8 @@ class Conduccion:
                     continue
             elif v.ia == "ambulancia":
                 obj, decidir = self._ia_ambulancia(v, d, dt)
+            elif v.ia == "bomberos":                             # el camión de bomberos que acude a un fuego (vehiculos_calle.py)
+                obj, decidir = self._ia_bomberos(v, d, dt)
             v.vel += max(-v.modelo["freno"] * dt, min(v.modelo["acel"] * dt, obj - v.vel))
             if v.vel > 0.05:
                 self._mover_via(v, dt, getattr(v, "lat_obj", 0.0), decidir)
@@ -1474,12 +1482,9 @@ class Conduccion:
             if v.sirena:
                 v.sirena.mover(v.x, v.y)
             # atropello del jugador a pie (quien va de pasajero con otro jugador no está en la calzada)
-            if not j.veh and v.vel > 3 and d < 2.4 and self.t > v.t_choque and v.ia != "ambulancia" and getattr(self, "pasajero", None) is None:
+            if not j.veh and v.vel > 3 and d < 2.4 and self.t > v.t_choque and v.ia not in ("ambulancia", "bomberos") and getattr(self, "pasajero", None) is None:
                 v.t_choque = self.t + 1.5
-                self.son("golpe")
-                self.danar_jugador(v.vel * 2.2, (v.x, v.y))
-                self.decir(tr("¡Te ha atropellado un vehículo!"))
-                v.vel *= 0.3
+                self.vc_atropello(v)                             # según su masa y su velocidad, o lo de siempre (vehiculos_calle.py)
 
     def _ia_patrulla(self, v, d, dt):
         j = self.j

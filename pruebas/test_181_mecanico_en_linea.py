@@ -377,7 +377,7 @@ def test_un_aviso_de_averia_lo_acepta_un_mecanico_y_lo_arregla_en_la_carretera(t
         g.enviar({"t": "taller", "que": "arreglado", "aviso": tuyo["aviso"], "averia": tuyo["averia"]})
         assert "al lado" in _taller(g, que="no", para="arreglado")["motivo"]
         g.estado(mapa="puerto_bravo", x=505.0, y=300.0)
-        assert hasta_srv(b, lambda: _j(b, g).x == 505.0)
+        assert hasta_srv(b, lambda: _j(b, g).x == 516.0)
         b.hacer(lambda: b.srv.tl_avisos[tuyo["aviso"]].update(t0=b.srv._tl_ahora() - 60))
         g.enviar({"t": "taller", "que": "arreglado", "aviso": tuyo["aviso"], "averia": tuyo["averia"]})
         assert g.leer("taller_paga")["n"] == enviado["paga"]
@@ -750,11 +750,11 @@ def test_los_sonidos_nuevos_estan_en_todos_los_packs():
     from juego import catalogo_sonidos, rutas, sintesis
     nuevos = ("taller_aviso", "taller_aceptado", "taller_cliente", "taller_listo")
     S = sintesis.generar()
-    assert set(nuevos) <= set(S) and sintesis.VERSION_CACHE >= 40 and len(S) == 505
+    assert set(nuevos) <= set(S) and sintesis.VERSION_CACHE >= 40 and len(S) == 516
     nombres = {n for lista in catalogo_sonidos.SONIDOS.values() for n, _, _ in lista}
     assert set(nuevos) <= nombres
     for carpeta in ("por_defecto", "alternativo", "envolvente", "realista", "retro"):
         archivos = set(sintesis.archivos_de(os.path.join(rutas.DATA, "sonidos", carpeta)))
-        assert set(nuevos) <= archivos and len(archivos) == 505, carpeta
+        assert set(nuevos) <= archivos and len(archivos) == 516, carpeta
     genny = os.path.join(rutas.base(), "componentes_extra", "sonidos_genny", "pack")
     assert set(nuevos) <= {os.path.splitext(f)[0] for f in os.listdir(genny)}

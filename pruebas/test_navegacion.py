@@ -32,6 +32,7 @@ def test_gps_a_pie(robot):
     p = robot.nueva_partida()
     p.cfg["semaforos"] = False
     p.cfg["sucesos"] = False                 # sin encuentros por la calle: aquí solo se prueba la ruta
+    p.cfg["coches_obstaculo"] = False        # ni coches aparcados que rodear: este caminante va en línea recta (vehiculos_calle.py)
     rng = random.Random(4)
     for mapa, pares in (("puerto_bravo", 6), ("san_lucero", 3), ("villaseca", 2), ("isla_tortuga", 2), ("monteferro", 3), ("fuentefria", 2), ("plataforma", 1)):
         ls = [l for l in p.mapas[mapa].lugares.values()]

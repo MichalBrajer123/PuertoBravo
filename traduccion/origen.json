@@ -2796,6 +2796,9 @@
 "1 elemento": [
 "editor/formulario.py"
 ],
+"1 es como siempre.": [
+"editor/esquema_vehiculos_calle.py"
+],
 "1 es el del sonido tal cual.": [
 "editor/esquema_tren.py"
 ],
@@ -3307,6 +3310,9 @@
 "A pie, en los cruces con semáforo se oye si puedes cruzar. Al activarlo se oye una muestra.": [
 "juego/menus_juego.py"
 ],
+"A pie, los vehículos parados no se atraviesan": [
+"juego/menus_juego.py"
+],
 "A pleno pulmón, con la bufanda al aire. Sube el ánimo.": [
 "juego/menus_estadio.py"
 ],
@@ -3670,6 +3676,12 @@
 ],
 "Abres la exposición": [
 "editor/esquema_locales.py"
+],
+"Abres la manguera": [
+"editor/esquema_vehiculos_calle.py"
+],
+"Abres la manguera: agua para {segundos} segundos.": [
+"data/datos/vehiculos_calle.json"
 ],
 "Abres la nevera de casa o guardas la compra: la goma de la puerta y el zumbido del motor.": [
 "juego/catalogo_sonidos.py"
@@ -4436,6 +4448,12 @@
 "Agresividad, de 0 a 100": [
 "editor/esquema_ocio.py"
 ],
+"Agua a presión y el fuego se apaga.": [
+"data/datos/vehiculos_calle.json"
+],
+"Agua a presión: los bomberos apagan un fuego, o tú, con la manguera de tu camión de bomberos.": [
+"juego/catalogo_sonidos.py"
+],
 "Agua de nadie": [
 "data/mods/bahia_del_ocaso.json"
 ],
@@ -5093,6 +5111,9 @@
 ],
 "Al volante, hay un vehículo delante: pita más rápido y más agudo cuanto más cerca está. También es el pitido de frío o caliente al buscar tesoros.": [
 "juego/catalogo_sonidos.py"
+],
+"Al volante, la X abre la manguera de un camión de bomberos y engancha o suelta un coche con una grúa.": [
+"juego/vehiculos_calle.py"
 ],
 "Al volante, pita cuando tienes un obstáculo cerca: más agudo cuanto más cerca, y por el lado en que está. Al activarlo se oye una muestra.": [
 "juego/menus_juego.py"
@@ -6184,6 +6205,17 @@
 ],
 "Apagar el motor": [
 "juego/catalogo_sonidos.py"
+],
+"Apagas a tiempo el fuego de {vehiculo}: ya no va a explotar.": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
+],
+"Apagas el fuego con la manguera.": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
+],
+"Apagas un fuego con la manguera": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Apagáis el móvil, cerráis la persiana y el mundo se queda al otro lado de la puerta.": [
 "data/datos/noches.json"
@@ -7479,6 +7511,12 @@
 "Atropellas a {get}.": [
 "juego/enlinea.py"
 ],
+"Atropellos realistas: según la masa y la velocidad del vehículo": [
+"juego/menus_juego.py"
+],
+"Atropellos y lesiones": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Atún, tres latas": [
 "juego/compra.py",
 "data/datos/vida.json"
@@ -8213,6 +8251,9 @@
 "Bajan {b} y suben {s}.": [
 "juego/ferrocarril.py"
 ],
+"Bajan {vehiculo} al patio del desguace. Te pagan {euros} euros.": [
+"data/datos/vehiculos_calle.json"
+],
 "Bajando en la jaula a la planta {n}.": [
 "juego/faenas.py"
 ],
@@ -8303,6 +8344,9 @@
 ],
 "Bajas o subes por el pozo de la mina: el cable que chirría, la reja, el traqueteo y el viento del pozo.": [
 "juego/catalogo_sonidos.py"
+],
+"Bajas {vehiculo} de la grúa y quitas la cadena.": [
+"data/datos/vehiculos_calle.json"
 ],
 "Bajo de los Meros": [
 "data/datos/mapas/mar.json"
@@ -9279,6 +9323,9 @@
 "Bombero": [
 "editor/esquema.py"
 ],
+"Bomberos que acuden a los incendios": [
+"juego/menus_juego.py"
+],
 "Bomberos: hay un incendio en {nombre}. ¡Corre!": [
 "juego/trabajos.py"
 ],
@@ -9756,6 +9803,12 @@
 ],
 "Búscate la vida.": [
 "juego/respuestas_datos2.py"
+],
+"Búsqueda por empapar a un agente": [
+"editor/esquema_vehiculos_calle.py"
+],
+"Búsqueda por llevarte un coche ajeno": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Búsqueda por romper una ventanilla, si te ven": [
 "editor/esquema_tactica.py"
@@ -12477,6 +12530,9 @@
 "data/datos/misiones_extra2.json",
 "data/datos/misiones_extra2.json"
 ],
+"Chisporroteo grave de plástico y goma: los restos de un vehículo, o un local, que arden. Quema si te acercas.": [
+"juego/catalogo_sonidos.py"
+],
 "Chivatazo con la banda": [
 "editor/esquema.py"
 ],
@@ -12487,8 +12543,14 @@
 "juego/reconquista.py",
 "data/datos/vida.json"
 ],
+"Chocas a pie con un coche parado": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Chocas con la topera": [
 "editor/esquema_tren.py"
+],
+"Chocas con {vehiculo}, que está parado. Rodéalo.": [
+"data/datos/vehiculos_calle.json"
 ],
 "Chocolate con churros": [
 "data/datos/vida.json"
@@ -12627,6 +12689,13 @@
 ],
 "Cierras la exposición": [
 "editor/esquema_locales.py"
+],
+"Cierras la manguera": [
+"editor/esquema_vehiculos_calle.py"
+],
+"Cierras la manguera.": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
 ],
 "Cierras la puerta por dentro. El museo a oscuras es otro: cada crujido parece un paso.": [
 "juego/museos.py",
@@ -12791,6 +12860,9 @@
 "Ciudadan[o|a] ejemplar": [
 "juego/extras2.py"
 ],
+"Ciudadanía que sube por apagar un fuego": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Claro del helicóptero": [
 "data/datos/mapas/isla_tortuga.json"
 ],
@@ -12818,6 +12890,9 @@
 "Clase de local que se puede tomar y llevar": [
 "editor/esquema_locales.py"
 ],
+"Clase de masa de los vehículos": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Clase de trabajo": [
 "editor/esquema_talleres.py"
 ],
@@ -12832,6 +12907,9 @@
 ],
 "Clases de conducción con un profesor de nervios de acero.": [
 "data/datos/ciudad.json"
+],
+"Clases de masa de los vehículos": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Clases de {asignatura}: {n} de {total}. Preparación para el examen: {prep}. Son las {hora}.": [
 "juego/universidad.py"
@@ -13174,6 +13252,9 @@
 ],
 "Coches nuevos, brillantes, con olor a tapicería.": [
 "juego/sistemas.py"
+],
+"Coches parados, a pie": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Coches patrulla a los dos lados de la vía. Saltas de la cabina y echas a correr.": [
 "data/datos/ferrocarril.json"
@@ -14314,14 +14395,23 @@
 "Con cero, ninguno.": [
 "editor/esquema.py"
 ],
+"Con cero, no es delito.": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Con cero, no hay propinas.": [
 "editor/esquema_locales.py"
 ],
 "Con cero, no pasa nada.": [
 "editor/esquema_vuelo.py"
 ],
+"Con cero, no quema.": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Con cero, no reparte.": [
 "editor/esquema.py"
+],
+"Con cero, no sangra. Un botiquín para la sangre.": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Con cero, no se dicen.": [
 "editor/esquema_vuelo.py"
@@ -15348,6 +15438,12 @@
 "Con sí, que es lo de serie, cuando te buscan mucho y vas en un vehículo la policía se adelanta mirando hacia dónde vas: corta la calle por delante con patrullas cruzadas, y lo avisa el juego con los metros y el nombre de la calle; el control suena desde donde está. Puedes desviarte antes de llegar o romperlo a toda velocidad, pero te hace daño y sube la búsqueda. Otras veces una patrulla tira una banda de pinchos en tu carril: cámbiate de carril o gira; si la pisas, revienta una rueda, el coche frena peor y no pasa de media velocidad. Los neumáticos reforzados del taller aguantan mejor. Con no, nada de esto. En un servidor con policía común no sale.": [
 "juego/menus_juego.py"
 ],
+"Con sí, que es lo de serie, cuando un vehículo revienta sus restos se quedan ardiendo un rato, y un local que arde también: se oye el fuego y quema si te acercas. Al poco llega un camión de bomberos con su sirena, apaga el fuego con la manguera y se va. Si conduces un camión de bomberos, la X abre la manguera, y puedes apagarlo tú, o salvar un coche en llamas antes de que explote. Con no, los restos desaparecen como antes. Solo jugando en solitario.": [
+"juego/menus_juego.py"
+],
+"Con sí, que es lo de serie, cuenta qué te arrolla y a qué velocidad. Un tren, un tranvía, un camión o un autobús lanzados te matan casi siempre; un coche rápido puede matarte; una moto o una bicicleta te dejan malherido. Puedes quedarte con una pierna rota, que te hace cojear y no te deja correr, un brazo roto, que te hace apuntar peor, costillas rotas o una herida que sangra hasta que la taponas con un botiquín. Todo se cura solo con los días, o en un hospital pagando. La tecla V dice lo que tienes. Con no, un atropello solo quita algo de salud, como antes. Los números, las clases de vehículo y las lesiones están en los datos y en el editor de mods.": [
+"juego/menus_juego.py"
+],
 "Con sí, que es lo de serie, el Atlético Bravo juega su liga: una jornada cada pocos días, con su clasificación, y al final de la temporada los primeros suben de categoría y los últimos bajan. Los partidos de casa se viven en el Estadio Municipal, por partes y con su sonido (el público, los cánticos, el silbato y los goles), solo o con tu pareja o un amigo; los de fuera se oyen por la radio en una casa de apuestas. Se apuesta al resultado en la taquilla o en una casa de apuestas, y la radio y el periódico cuentan cómo va el equipo. Con no, el estadio es un monumento, como antes. En un servidor en línea de la versión 1.8.1 o posterior la temporada la lleva el servidor, la misma para todos, y las apuestas las cobra y las paga él; en uno anterior la entrada es gratis y no se apuesta.": [
 "juego/menus_juego.py"
 ],
@@ -15382,6 +15478,9 @@
 "juego/menus_juego.py"
 ],
 "Con sí, que es lo de serie, si vas a pie y te buscan mucho, la policía suelta un perro: se le oye ladrar y acercarse. Si te alcanza te muerde, vas más despacio un rato y a veces te tira al suelo. Se le despista subiendo a un vehículo, entrando en un edificio, metiéndote en el agua o corriendo lejos hasta que se cansa; si llevas pienso, a veces se para a comérselo. Herirle es delito. En un servidor con policía común no sale.": [
+"juego/menus_juego.py"
+],
+"Con sí, que es lo de serie, un coche aparcado o parado es un obstáculo, como una pared: si andas contra él suena el golpe contra la chapa y no pasas; rodéalo. Antes de llegar suena un aviso corto desde el coche, y el escáner, con W, A, S y D, también lo avisa. Los que circulan te atropellan, como siempre. Caminando solo, con la U, el personaje los rodea por su cuenta. Con no, se pasa a través de los coches, como antes.": [
 "juego/menus_juego.py"
 ],
 "Con sí, que es lo normal, tumbar a los rivales no es delito ni baja tu prestigio entre los vecinos. Con no, es una pelea ilegal: cada rival que cae cuenta como una agresión si alguien lo ve.": [
@@ -16143,6 +16242,9 @@
 "Contra el reloj, por puntos de control en el aire. Si vas a pie, la inscripción incluye el aparato, que te queda alquilado. La primera vez que la ganas cobras el premio entero; las siguientes, un tercio.": [
 "juego/escuelas.py"
 ],
+"Contra la chapa de un coche": [
+"juego/catalogo_sonidos.py"
+],
 "Contra la puerta, contra la pared, y por fin la cama, que hoy se queda pequeña.": [
 "data/datos/noches.json"
 ],
@@ -16890,6 +16992,9 @@
 "Cuanto más alto, más veces sale.": [
 "editor/esquema_limpieza.py",
 "editor/esquema_tactica.py"
+],
+"Cuanto más alto, más veces sale. Con cero, nunca.": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Cuanto más alto, peores cuotas.": [
 "editor/esquema_estadio_universidad.py"
@@ -17850,7 +17955,9 @@
 ],
 "Cómo se dice, con su artículo": [
 "editor/esquema_limpieza.py",
-"editor/esquema_vehiculos.py"
+"editor/esquema_vehiculos.py",
+"editor/esquema_vehiculos_calle.py",
+"editor/esquema_vehiculos_calle.py"
 ],
 "Cómo se dicen las direcciones del radar y del GPS.": [
 "juego/menus_juego.py"
@@ -18357,8 +18464,20 @@
 "Daño desde el que se puede pedir un mecánico, por ciento": [
 "editor/esquema_talleres.py"
 ],
+"Daño mínimo de un atropello": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Daño mínimo del arma que puede hacerle algo": [
 "editor/esquema.py"
+],
+"Daño mínimo {get}, restos {get2} segundos": [
+"editor/esquema_vehiculos_calle.py"
+],
+"Daño por cada metro por segundo": [
+"editor/esquema_vehiculos_calle.py"
+],
+"Daño por segundo si te metes en el fuego": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Daño que le hace al vehículo romperlo": [
 "editor/esquema_policia.py"
@@ -18872,6 +18991,10 @@
 ],
 "De servicio como policía, o a quien buscas por una recompensa: das el alto a quien tengas cerca. A quien se rinde se le esposa con el botón de interactuar, a su lado.": [
 "juego/mando.py"
+],
+"De servicio, el coche se engancha solo al pararte a su lado y se suelta al llegar al destino.": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
 ],
 "De sol a sol": [
 "juego/extras2.py"
@@ -19431,6 +19554,9 @@
 "Dejas el turno a medias: la naviera no te paga esta travesía.": [
 "juego/faenas.py"
 ],
+"Dejas el tuyo en un taller": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Dejas el vehículo de trabajo: se acaba el servicio.": [
 "juego/conduccion.py"
 ],
@@ -19508,6 +19634,10 @@
 "juego/taller_red.py",
 "data/datos/talleres.json"
 ],
+"Dejas tu {vehiculo} en la puerta del taller.": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
+],
 "Dejas un donativo": [
 "editor/esquema_iglesias.py"
 ],
@@ -19526,6 +19656,9 @@
 "Dejas {origen}. Rumbo {rumbo} hacia {destino}, {km} kilómetros. Viento de {viento}.": [
 "juego/vuelo.py",
 "data/datos/vida.json"
+],
+"Dejas {vehiculo} en el taller. Te pagan {euros} euros por traerlo.": [
+"data/datos/vehiculos_calle.json"
 ],
 "Dejaste {v} en {nombre}, {v2}. Te espera allí.": [
 "juego/partida.py"
@@ -19687,6 +19820,9 @@
 "Depresor": [
 "data/datos/sustancias.json"
 ],
+"Depósito de agua lleno.": [
+"data/datos/vehiculos_calle.json"
+],
 "Depósito de autobuses y camiones": [
 "data/datos/ciudad.json"
 ],
@@ -19695,6 +19831,9 @@
 ],
 "Depósito de combustible mayor": [
 "data/datos/vida.json"
+],
+"Depósito lleno": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Depósito lleno. Con él puedes hacer unos {int} kilómetros. Te quedan {dinero} euros.": [
 "juego/vuelo.py"
@@ -21375,6 +21514,9 @@
 "Dos toques cortos y uno largo, muy agudos: empieza o acaba una parte, o el árbitro pita una falta.": [
 "juego/catalogo_sonidos.py"
 ],
+"Dos toques suaves en una chapa hueca: vas andando hacia un vehículo parado, o el escáner lo encuentra antes que la pared. Suena desde el coche.": [
+"juego/catalogo_sonidos.py"
+],
 "Dos vecinos discuten a gritos por una plaza de aparcamiento. Uno ya ha soltado el primer empujón.": [
 "data/datos/vida.json"
 ],
@@ -21595,6 +21737,7 @@
 "editor/esquema_trabajos_mundo.py",
 "editor/esquema_tren.py",
 "editor/esquema_vehiculos.py",
+"editor/esquema_vehiculos_calle.py",
 "editor/esquema_vuelo.py"
 ],
 "Déjalo en general: solo se usa el primero. En un servidor en línea no hay quedadas, así que tampoco esto.": [
@@ -22694,6 +22837,9 @@
 "juego/tuneo.py",
 "data/datos/vida.json"
 ],
+"El agente sale chorreando y no le ha hecho ninguna gracia.": [
+"data/datos/vehiculos_calle.json"
+],
 "El agente se queda con los {soborno} euros y además te detiene por intento de soborno.": [
 "juego/combate.py"
 ],
@@ -22704,6 +22850,12 @@
 "El agente te mira, niega con la cabeza y sigue su ronda: hoy te da el beneficio de la duda.": [
 "juego/honrado.py",
 "data/datos/vida.json"
+],
+"El agua apaga {vehiculo} antes de que reviente.": [
+"data/datos/vehiculos_calle.json"
+],
+"El agua de la manguera golpea a alguien y chorrea: lo has empapado.": [
+"juego/catalogo_sonidos.py"
 ],
 "El agua de {zona} está ahora {estado}.": [
 "juego/limpieza.py",
@@ -23817,6 +23969,10 @@
 "juego/honrado.py",
 "data/datos/vida.json"
 ],
+"El depósito de agua está vacío. Se llena en el parque de bomberos.": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
+],
 "El depósito está lleno.": [
 "juego/combustible.py",
 "juego/combustible.py",
@@ -23840,6 +23996,10 @@
 ],
 "El desguace que fue de la Peña del Cobre. Pagan por cualquier vehículo y no miran la matrícula.": [
 "data/mods/bahia_del_ocaso.json"
+],
+"El desguace se queda {vehiculo} para despiece: {euros} euros.": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
 ],
 "El despacho del Caimán huele ahora a tu tabaco. Cada medianoche llega un sobre, y cada mañana hay alguien que cruza de acera. Doña Remedios cerró su puesto en el mercado y nadie te ha dicho por qué.": [
 "data/datos/misiones_extra2.json"
@@ -24134,6 +24294,10 @@
 ],
 "El fuego amigo lo decide el jefe.": [
 "servidor/nucleo.py"
+],
+"El fuego se apaga.": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
 ],
 "El fuego sube deprisa. Desde el otro lado del muelle alguien grita tu nombre.": [
 "data/datos/misiones.json"
@@ -25314,6 +25478,9 @@
 "El pez come cuando cambia algo: al amanecer, al anochecer y cuando la marea empieza a moverse. Con el mar como un plato y a pleno sol, mejor quedarse a la sombra arreglando los aparejos.": [
 "data/datos/estadio_universidad.json"
 ],
+"El pie que se arrastra": [
+"juego/catalogo_sonidos.py"
+],
 "El piloto": [
 "juego/conduccion.py",
 "juego/conduccion.py"
@@ -25943,6 +26110,9 @@
 "El sindicato necesita llevar algo urgente a Puerto Bravo, y solo hay una manera rápida.": [
 "data/datos/misiones_extra2.json"
 ],
+"El siseo del vapor y unas gotas: un fuego se ha apagado.": [
+"juego/catalogo_sonidos.py"
+],
 "El siseo fino del espray, con los pulsos del gatillo: se pinta en la cabina, o se repinta de noche.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -26045,6 +26215,10 @@
 ],
 "El taller se queda sin material": [
 "editor/esquema_imperio.py"
+],
+"El taller se queda {vehiculo} para arreglarlo y te paga el servicio de grúa: {euros} euros.": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
 ],
 "El taller ya tiene todo el material que cabe.": [
 "juego/imperio.py"
@@ -26747,6 +26921,16 @@
 "juego/compra.py",
 "data/datos/vida.json"
 ],
+"Empapas a alguien": [
+"editor/esquema_vehiculos_calle.py"
+],
+"Empapas a un agente": [
+"editor/esquema_vehiculos_calle.py"
+],
+"Empapas a {nombre}.": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
+],
 "Empate a {yo}. Recuperas la apuesta.": [
 "juego/menus_lugares.py"
 ],
@@ -27358,6 +27542,9 @@
 "En el descanso, {n} te cuenta la vez que vio al Atlético ganar al líder.": [
 "juego/estadio.py",
 "data/datos/estadio_universidad.json"
+],
+"En el desguace pagan lo que valga, como al venderlo. Con cero, nada.": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "En el despacho del bingo hay un disco duro con todo. Yo no sé ni abrir una lata. Tú, en cambio...": [
 "data/datos/misiones_extra.json"
@@ -28134,6 +28321,19 @@
 "En metros desde la esquina suroeste de la localidad. Mejor en una plaza, un parque o una playa.": [
 "editor/esquema_vehiculos.py"
 ],
+"En metros por segundo.": [
+"editor/esquema_vehiculos_calle.py",
+"editor/esquema_vehiculos_calle.py"
+],
+"En metros por segundo. Con cero, nunca mata de golpe.": [
+"editor/esquema_vehiculos_calle.py"
+],
+"En metros por segundo. Más deprisa, se cierra.": [
+"editor/esquema_vehiculos_calle.py"
+],
+"En metros por segundo. Más deprisa, te atropella.": [
+"editor/esquema_vehiculos_calle.py"
+],
 "En mi barrio a veces hay tiros. Quiero ruedas que aguanten un balazo.": [
 "data/datos/talleres.json"
 ],
@@ -28369,6 +28569,9 @@
 "En un bar: «What would you like?», ¿qué desea tomar?, y «Anything else?», ¿algo más? Para cobrar: «That's eight euros, please», son ocho euros, por favor. Una sonrisa se entiende en todos los idiomas.": [
 "data/datos/estadio_universidad.json"
 ],
+"En un camión de bomberos abre o cierra la manguera; en una grúa engancha el coche parado de delante o de detrás, y otra vez lo suelta.": [
+"juego/mando.py"
+],
 "En un combate del gimnasio solo valen los puños.": [
 "juego/combate.py",
 "juego/combate.py"
@@ -28584,6 +28787,9 @@
 ],
 "En un servidor la banda la lleva el servidor: se disuelve en el menú de la banda en línea.": [
 "juego/banda_propia.py"
+],
+"En un servidor la grúa no engancha coches: los vehículos de la calle los lleva el servidor.": [
+"juego/vehiculos_calle.py"
 ],
 "En un servidor la nómina la paga él, con sus cifras: allí el plus no cuenta, pero asciendes antes igual.": [
 "juego/universidad.py"
@@ -29102,10 +29308,17 @@
 "juego/talleres.py",
 "data/datos/talleres.json"
 ],
+"Enganchas un coche": [
+"editor/esquema_vehiculos_calle.py"
+],
+"Enganchas {vehiculo} con el cabrestante y la cadena. La X lo suelta.": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
+],
 "Enhorabuena. Y que dure.": [
 "juego/respuestas_datos2.py"
 ],
-"Enorme, rojo y con sirena. Con la tecla J acudes a apagar incendios.": [
+"Enorme, rojo y con sirena. Con la tecla J acudes a apagar incendios, y con la X abres la manguera.": [
 "data/datos/vehiculos.json"
 ],
 "Ensalada envasada": [
@@ -29917,6 +30130,9 @@
 "editor/esquema.py",
 "editor/esquema_policia.py"
 ],
+"Es un hueso roto": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Es un juego del tiempo libre": [
 "editor/esquema_ocio.py"
 ],
@@ -30528,6 +30744,9 @@
 "juego/enlinea.py",
 "servidor/trafico.py"
 ],
+"Ese coche va enganchado a una grúa.": [
+"juego/conduccion.py"
+],
 "Ese coche ya no espera: se lo han llevado o lo ha cogido otro.": [
 "servidor/talleres.py"
 ],
@@ -30637,6 +30856,9 @@
 ],
 "Ese ya lo tienes en préstamo.": [
 "juego/biblioteca.py"
+],
+"Eslabones que golpean y el gancho que encaja: enganchas o sueltas un coche con tu grúa.": [
+"juego/catalogo_sonidos.py"
 ],
 "Eslalon de boyas": [
 "data/datos/vida.json"
@@ -31508,6 +31730,7 @@
 "juego/misvehiculos.py",
 "juego/reacciones.py",
 "juego/recompensas.py",
+"juego/vehiculos_calle.py",
 "juego/vuelo.py",
 "editor/esquema.py",
 "data/datos/vida.json",
@@ -33505,7 +33728,8 @@
 "editor/esquema_tren.py",
 "editor/esquema_tren.py",
 "editor/esquema_tren.py",
-"editor/esquema_vehiculos.py"
+"editor/esquema_vehiculos.py",
+"editor/esquema_vehiculos_calle.py"
 ],
 "Frases con sospechosos": [
 "editor/esquema.py",
@@ -33816,6 +34040,9 @@
 "editor/esquema_limpieza.py",
 "editor/esquema_tactica.py"
 ],
+"Frecuencia entre las fracturas": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Freiduría": [
 "data/datos/vida.json"
 ],
@@ -33946,8 +34173,18 @@
 "Fuego amigo: puedes herir a tu perro, a tus guardaespaldas y a tu banda": [
 "juego/menus_juego.py"
 ],
+"Fuego apagado": [
+"juego/catalogo_sonidos.py",
+"juego/vehiculos_calle.py"
+],
+"Fuego apagado. El camión de bomberos se marcha.": [
+"data/datos/vehiculos_calle.json"
+],
 "Fuego en el muelle": [
 "data/datos/misiones.json"
+],
+"Fuegos y bomberos": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Fuente": [
 "juego/catalogo_sonidos.py"
@@ -35521,6 +35758,9 @@
 "Ha saltado la alarma. Calculo {segundos} segundos hasta que lleguen.": [
 "juego/golpes.py",
 "data/datos/vida.json"
+],
+"Ha sido un buen golpe, pero puedes seguir.": [
+"data/datos/vehiculos_calle.json"
 ],
 "Ha sido una de esas noches que se recuerdan: os habéis entendido sin palabras.": [
 "juego/laboratorio.py"
@@ -37378,6 +37618,9 @@
 "Horas del curso de ingreso": [
 "editor/esquema.py"
 ],
+"Horas del juego que tarda en curarse sola": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Horas del juego que tardan, como poco": [
 "editor/esquema.py"
 ],
@@ -37479,6 +37722,9 @@
 ],
 "Horas que pasas con los chavales": [
 "editor/esquema_honrado.py"
+],
+"Horas que pasas en el hospital para curarte una lesión": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Horas que pasas escondido": [
 "editor/esquema_locales.py"
@@ -38027,6 +38273,7 @@
 "editor/esquema_trabajos_mundo.py",
 "editor/esquema_tren.py",
 "editor/esquema_vehiculos.py",
+"editor/esquema_vehiculos_calle.py",
 "editor/esquema_vuelo.py"
 ],
 "Huecos: {dias}.": [
@@ -38340,6 +38587,9 @@
 "editor/esquema_vehiculos.py",
 "editor/esquema_vehiculos.py",
 "editor/esquema_vehiculos.py",
+"editor/esquema_vehiculos_calle.py",
+"editor/esquema_vehiculos_calle.py",
+"editor/esquema_vehiculos_calle.py",
 "editor/esquema_vuelo.py"
 ],
 "Identificador del barrio": [
@@ -39742,7 +39992,8 @@
 "editor/esquema_trabajos_mundo.py"
 ],
 "Kilos que pesa": [
-"editor/esquema_limpieza.py"
+"editor/esquema_limpieza.py",
+"editor/esquema_vehiculos_calle.py"
 ],
 "Kilómetros a los que empieza la aproximación": [
 "editor/esquema_vuelo.py"
@@ -40039,6 +40290,9 @@
 ],
 "La Universidad de San Lucero investiga por qué los estudiantes duermen tan poco.": [
 "juego/extras2.py"
+],
+"La X, de servicio con la grúa": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "La abogada del bufete Salgado desmonta con calma a uno de los agentes: no recuerda bien desde dónde lo vio todo.": [
 "data/datos/justicia.json"
@@ -41288,7 +41542,8 @@
 ],
 "La grúa": [
 "editor/esquema_talleres.py",
-"editor/esquema_talleres.py"
+"editor/esquema_talleres.py",
+"editor/esquema_vehiculos_calle.py"
 ],
 "La grúa de siempre": [
 "editor/esquema_talleres.py"
@@ -41331,6 +41586,12 @@
 ],
 "La heredera de la Naviera": [
 "data/mods/rocaviva.json"
+],
+"La herida deja de sangrar.": [
+"juego/vehiculos_calle.py"
+],
+"La herida no para de sangrar: un botiquín, con la Z, o el hospital.": [
+"data/datos/vehiculos_calle.json"
 ],
 "La herida sigue abierta: unos {d} días para que se le pase.": [
 "juego/encuentros.py",
@@ -41600,6 +41861,10 @@
 ],
 "La maestra lo corrige con una sonrisa: «{respuesta}».": [
 "data/datos/museos.json"
+],
+"La manguera": [
+"juego/catalogo_sonidos.py",
+"editor/esquema_vehiculos_calle.py"
 ],
 "La mano en la cocina va de 0 a 100, y se dice en niveles de 0 a 10. Se guarda con la partida.": [
 "editor/esquema.py"
@@ -41983,6 +42248,9 @@
 ],
 "La parcela ya está sembrada.": [
 "juego/trabajos_mundo.py"
+],
+"La parte de la velocidad máxima de la grúa.": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "La parte nueva de San Lucero: bancos, la estación, la comisaría y el bingo.": [
 "data/datos/mapas/san_lucero.json"
@@ -43076,6 +43344,9 @@
 "Las botellas de nitro están vacías: en un taller te las llenan.": [
 "data/datos/vida.json"
 ],
+"Las cadenas de la grúa": [
+"juego/catalogo_sonidos.py"
+],
 "Las cajas de {mercancia}": [
 "juego/tactica.py"
 ],
@@ -43242,6 +43513,9 @@
 "Las fotos de los restos de {n} helicópteros de la policía.": [
 "juego/justicia.py",
 "data/datos/justicia.json"
+],
+"Las fracturas salen en los golpes fuertes; la que no lo es, cuando no se rompe nada.": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Las frases marcadas con la palabra GRABADA ya tienen archivo.": [
 "juego/voces.py"
@@ -44259,6 +44533,12 @@
 "Les plantas cara": [
 "editor/esquema_honrado.py"
 ],
+"Lesiones de los atropellos": [
+"editor/esquema_vehiculos_calle.py"
+],
+"Lesión de un atropello": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Letras por segundo que lee el lector": [
 "editor/esquema_estadio_universidad.py"
 ],
@@ -44817,6 +45097,9 @@
 "Llegan las cajas del almacén de recambios: {euros}. La estantería queda llena.": [
 "juego/menus_taller.py"
 ],
+"Llegan los bomberos con la sirena puesta.": [
+"data/datos/vehiculos_calle.json"
+],
 "Llegan los funcionarios": [
 "editor/esquema_justicia.py"
 ],
@@ -44964,6 +45247,10 @@
 ],
 "Llena los estantes. Sin género no hay qué vender.": [
 "juego/locales.py"
+],
+"Llenan el depósito de agua del camión.": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
 ],
 "Llenar el depósito de {nombre}: {int} litros, {int2} euros": [
 "juego/menus_juego.py"
@@ -45628,6 +45915,9 @@
 "Lo dejas en el armario de esta casa y te quedan libres sus huecos. Lo sacas cuando quieras desde el mismo armario.": [
 "juego/mochila.py"
 ],
+"Lo dejas en el desguace": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Lo dejas en el mostrador.": [
 "juego/biblioteca.py"
 ],
@@ -45638,7 +45928,8 @@
 "editor/esquema.py"
 ],
 "Lo dejas en un taller": [
-"editor/esquema_talleres.py"
+"editor/esquema_talleres.py",
+"editor/esquema_vehiculos_calle.py"
 ],
 "Lo dejas estar. {n} te da un beso: preguntar antes cuenta, y respetar un no, más.": [
 "juego/noches.py",
@@ -45991,6 +46282,9 @@
 "Lo que aguantan, por ciento de lo que aguanta el modelo": [
 "editor/esquema_policia.py"
 ],
+"Lo que apaga por segundo": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Lo que baja cada día después": [
 "editor/esquema.py"
 ],
@@ -46035,6 +46329,9 @@
 ],
 "Lo que cambia la caja con la fama, por ciento": [
 "editor/esquema_imperio.py"
+],
+"Lo que cambia la puntería": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Lo que cambia la recompensa de un día a otro, por ciento": [
 "editor/esquema_policia.py"
@@ -46145,6 +46442,9 @@
 ],
 "Lo que cuesta con una pieza de desguace, por ciento del precio": [
 "editor/esquema_talleres.py"
+],
+"Lo que cuesta curarla en un hospital": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Lo que cuesta de más remolcarlo a un taller": [
 "editor/esquema_talleres.py"
@@ -46650,6 +46950,12 @@
 "Lo que no tiene botón propio en el mando": [
 "juego/mando.py"
 ],
+"Lo que ocupa parado, para no atravesarlo a pie. Con cero, el de un coche.": [
+"editor/esquema_vehiculos_calle.py"
+],
+"Lo que ocupa tu cuerpo: con cero, llegas a rozar la chapa.": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Lo que ofrece por recuperarlo, por ciento del valor": [
 "editor/esquema_locales.py"
 ],
@@ -46685,6 +46991,9 @@
 ],
 "Lo que paga si llegas tarde, por ciento de lo hablado": [
 "editor/esquema_tactica.py"
+],
+"Lo que paga un taller por traerle un coche": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Lo que pagan por cada una, en euros": [
 "editor/esquema_imperio.py"
@@ -46953,6 +47262,9 @@
 ],
 "Lo que se dice al ganar la pelea": [
 "editor/esquema.py"
+],
+"Lo que se dice al hacértela": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Lo que se dice al llegar a lo más fuerte": [
 "editor/esquema_sustancias.py"
@@ -47337,6 +47649,9 @@
 ],
 "Lo que te paga una banda por un pacto, por cada territorio": [
 "data/datos/vida.json"
+],
+"Lo que te pagan por apagar un fuego de servicio": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Lo que te pide": [
 "editor/esquema.py",
@@ -47867,6 +48182,26 @@
 ],
 "Los bolos caen: cuantos más, más fuerte.": [
 "juego/catalogo_sonidos.py"
+],
+"Los bomberos apagan el fuego": [
+"editor/esquema_vehiculos_calle.py"
+],
+"Los bomberos están trabajando y no te dejan subir.": [
+"juego/conduccion.py"
+],
+"Los bomberos llegan y empiezan a echar agua. {situar}.": [
+"data/datos/vehiculos_calle.json"
+],
+"Los bomberos recogen la manguera y se van.": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
+],
+"Los bomberos sacan la manguera y apagan el fuego. {situar}.": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
+],
+"Los bomberos se van": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Los cajeros admiten poco: para más, el banco. Con cero, en los cajeros solo se saca.": [
 "editor/esquema.py"
@@ -48407,6 +48742,9 @@
 "Los que salen al conquistarle un barrio. El primero es el pandillero corriente y el último, el más duro. Sin marcar ninguno, los pandilleros del juego.": [
 "editor/esquema.py"
 ],
+"Los que se nombran aquí son de esta clase, digan lo que digan sus motores.": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Los que te acompañan a la vez cuando los llamas, como mucho": [
 "editor/esquema_banda_propia.py"
 ],
@@ -48451,6 +48789,13 @@
 ],
 "Los recuerdos llegan según avanza tu historia.": [
 "juego/menus_museo.py"
+],
+"Los restos de {vehiculo} siguen ardiendo.": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
+],
+"Los restos que arden": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Los retos de vuelo necesitan el vuelo real, que tienes apagado en Opciones, Movimiento y conducción.": [
 "juego/escuelas.py"
@@ -48601,6 +48946,10 @@
 ],
 "Los vehículos del jugador no desaparecen. Al pasar de este número, el más antiguo va solo a un garaje con sitio; si no hay sitio, el juego avisa.": [
 "editor/esquema.py"
+],
+"Los vehículos en la calle: números y frases": [
+"editor/esquema_vehiculos_calle.py",
+"editor/esquema_vehiculos_calle.py"
 ],
 "Los viajeros de la cola bajan a la grava y se quejan.": [
 "juego/ferrocarril.py",
@@ -49146,6 +49495,16 @@
 ],
 "Mandíbula de Cristal": [
 "data/datos/vida.json"
+],
+"Manguera abierta. Te queda agua para {segundos} segundos.": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
+],
+"Manguera cerrada.": [
+"data/datos/vehiculos_calle.json"
+],
+"Manguera del camión de bomberos, o enganchar y soltar un coche con la grúa": [
+"juego/mando.py"
 ],
 "Mangueras fuera. Aguanta junto al fuego unos segundos.": [
 "juego/trabajos.py"
@@ -50533,6 +50892,9 @@
 "Metros a los que el sonar oye un pecio": [
 "editor/esquema_vehiculos.py"
 ],
+"Metros a los que empapa a la gente": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Metros a los que empieza a aflojar": [
 "editor/esquema.py",
 "editor/esquema.py"
@@ -50543,11 +50905,17 @@
 "Metros a los que le has dado esquinazo": [
 "editor/esquema_defensa.py"
 ],
+"Metros a los que llega el chorro": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Metros a los que llega lo dicho en personaje": [
 "servidor/opciones.py"
 ],
 "Metros a los que queda el aparato al despegar": [
 "editor/esquema_vuelo.py"
+],
+"Metros a los que quema el fuego": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Metros a los que sale": [
 "editor/esquema_policia.py"
@@ -50682,6 +51050,9 @@
 "Metros a los que una lancha no te deja despistar a la policía": [
 "editor/esquema_policia.py"
 ],
+"Metros a los que va el coche remolcado": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Metros a los que vale un vehículo tuyo para la huida": [
 "editor/esquema_golpes.py"
 ],
@@ -50754,17 +51125,26 @@
 "Metros de altitud que cambia por segundo": [
 "editor/esquema_vuelo.py"
 ],
+"Metros de ancho": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Metros de cada surco": [
 "editor/esquema_trabajos_mundo.py"
 ],
 "Metros de grosor del tablero de un puente": [
 "editor/esquema_vehiculos.py"
 ],
+"Metros de holgura alrededor de cada vehículo": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Metros de la travesía de una línea que no dice los suyos": [
 "editor/esquema_trabajos_mundo.py"
 ],
 "Metros de la travesía, desde el puente": [
 "editor/esquema_trabajos_mundo.py"
+],
+"Metros de largo": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Metros de margen para parar en la marca, en tren": [
 "editor/esquema_tren.py"
@@ -50818,11 +51198,17 @@
 "Metros hasta los que se dice la patrulla más cercana": [
 "editor/esquema_tactica.py"
 ],
+"Metros por delante a los que avisa un coche parado": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Metros por delante a los que la tiran, como poco": [
 "editor/esquema_policia.py"
 ],
 "Metros por delante a los que se monta, como poco": [
 "editor/esquema_policia.py"
+],
+"Metros por delante o por detrás a los que se engancha un coche": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Metros por encima de los que no afecta": [
 "editor/esquema_vuelo.py"
@@ -50847,6 +51233,9 @@
 ],
 "Metros por segundo desde los que se golpea el muelle": [
 "editor/esquema_vehiculos.py"
+],
+"Metros por segundo desde los que un vehículo te atropella": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Metros por segundo que avanzas abierto": [
 "editor/esquema_vehiculos.py"
@@ -52150,6 +52539,9 @@
 "Motor: más velocidad punta y aceleración, y suena más agudo": [
 "editor/esquema.py"
 ],
+"Motores de esta clase": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Motores fueraborda y un velero pequeño en seco.": [
 "juego/sistemas.py"
 ],
@@ -52556,6 +52948,9 @@
 "Más de los que quisiera y menos de los que me echan.": [
 "juego/respuestas_datos1.py"
 ],
+"Más despacio, solo te roza.": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Más despacio: ese paso no se hace tan deprisa.": [
 "servidor/talleres.py"
 ],
@@ -52700,6 +53095,9 @@
 "Nada más tocar tierra en {campo} lo ves: la policía te esperaba.": [
 "juego/vuelo.py",
 "data/datos/vida.json"
+],
+"Nada que enganchar aquí: arrímate a un coche parado.": [
+"data/datos/vehiculos_calle.json"
 ],
 "Nada, hombre.": [
 "juego/respuestas_datos2.py"
@@ -53219,6 +53617,9 @@
 ],
 "Negativo si el trabajo es duro y desgasta; cero si no.": [
 "editor/esquema.py"
+],
+"Negativo, apuntas peor: -0,2 es bastante.": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Negativo, hacia el sur, que es donde está el mar.": [
 "editor/esquema_vuelo.py"
@@ -53765,6 +54166,9 @@
 "No cuesta nada más que un rato.": [
 "data/datos/vida.json"
 ],
+"No da tiempo a nada: {vehiculo} te pasa por encima.": [
+"data/datos/vehiculos_calle.json"
+],
 "No dar nada esta vez": [
 "juego/menus_iglesia.py"
 ],
@@ -54110,6 +54514,9 @@
 "No hay nada que aceptar.": [
 "juego/online.py"
 ],
+"No hay nada que enganchar": [
+"editor/esquema_vehiculos_calle.py"
+],
 "No hay nada que mover, o el sótano está lleno.": [
 "juego/imperio.py"
 ],
@@ -54201,6 +54608,10 @@
 ],
 "No hay ningún coche en la nave para embarcar.": [
 "juego/imperio.py"
+],
+"No hay ningún coche que enganchar a tu lado. Párate justo delante o detrás de él.": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
 ],
 "No hay ningún coche que subir.": [
 "juego/menus_taller.py"
@@ -57652,6 +58063,9 @@
 "Para la droguería: desodorante, toallitas... Se usa desde lo que llevas encima y quita esa suciedad, pero sin ducha nunca se queda del todo limpio. Solo cuenta con la vida realista. Déjalo vacío si es comida.": [
 "editor/esquema.py"
 ],
+"Para la grúa para enganchar un coche.": [
+"juego/vehiculos_calle.py"
+],
 "Para la mansión de Belmonte necesitas más que una pistola. Yo tengo rifles. Bueno, tenía.": [
 "data/datos/misiones.json"
 ],
@@ -58492,6 +58906,9 @@
 ],
 "Pasado el cupo, hay que volver al día siguiente o ir a otro desguace.": [
 "editor/esquema.py"
+],
+"Pasado ese tiempo, para donde esté y apaga desde allí.": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Pasado: estás {metros} por delante de la marca.": [
 "data/datos/ferrocarril.json"
@@ -61627,6 +62044,9 @@
 "Probabilidad de cada suceso del trayecto, por ciento": [
 "editor/esquema_tren.py"
 ],
+"Probabilidad de dejar una herida que sangra, por ciento": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Probabilidad de dejarle atrás si echas a correr, por ciento": [
 "editor/esquema_defensa.py"
 ],
@@ -61750,6 +62170,9 @@
 "Probabilidad de que los vecinos encubran una falta, por ciento": [
 "editor/esquema_honrado.py"
 ],
+"Probabilidad de que mate a esa velocidad, por ciento": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Probabilidad de que no arranque, en por ciento": [
 "editor/esquema.py"
 ],
@@ -61830,6 +62253,9 @@
 "editor/esquema_imperio.py",
 "editor/esquema_imperio.py",
 "editor/esquema_imperio.py"
+],
+"Probabilidad de romper un hueso, por ciento": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Probabilidad de semáforo en rojo en un cruce, por ciento": [
 "editor/esquema_tren.py"
@@ -62923,6 +63349,9 @@
 "Que se te oiga.": [
 "juego/menus_iglesia.py"
 ],
+"Que te atiendan {lesion}: {precio} euros y {horas} horas": [
+"juego/vehiculos_calle.py"
+],
 "Que te curen: {v} euros. Salud actual {int}": [
 "juego/menus_juego.py"
 ],
@@ -62986,6 +63415,9 @@
 ],
 "Queda apuntado en tus antecedentes penales: {texto}, falta {v}. Caduca en {dias} días si no hay más.": [
 "juego/honrado.py"
+],
+"Queda la carcasa de {vehiculo} ardiendo en mitad de la calle.": [
+"data/datos/vehiculos_calle.json"
 ],
 "Queda media manzana. La repartís antes de dar por terminada la noche.": [
 "data/datos/escenas_privadas.json"
@@ -63741,6 +64173,9 @@
 "Qué te cierran: ": [
 "juego/menus_honrado.py"
 ],
+"Qué te pasa y cómo se cura.": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Qué tiene que hacer el jugador": [
 "editor/esquema.py"
 ],
@@ -63937,6 +64372,9 @@
 ],
 "Radio: va en puesto de ascenso": [
 "editor/esquema_estadio_universidad.py"
+],
+"Radiografía, cura y reposo: {lesion}, atendida. Pasan {horas} horas.": [
+"data/datos/vehiculos_calle.json"
 ],
 "Rafa": [
 "juego/gente.py",
@@ -65320,6 +65758,9 @@
 "panel_servidor/ventana.py",
 "panel_servidor/ventana.py",
 "panel_servidor/ventana.py"
+],
+"Restos ardiendo": [
+"juego/catalogo_sonidos.py"
 ],
 "Resuelve diez sucesos callejeros.": [
 "juego/extras2.py"
@@ -66965,6 +67406,9 @@
 "Salud que pierdes en una toma sin frenar": [
 "editor/esquema_vehiculos.py"
 ],
+"Salud que pierdes por minuto": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Salud que pierdes si el ladrón te empuja": [
 "editor/esquema_locales.py"
 ],
@@ -67051,6 +67495,9 @@
 ],
 "Salva el Largo quiere saber de qué lado estás.": [
 "data/mods/bahia_del_ocaso.json"
+],
+"Salvas un vehículo en llamas": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Salvo que su ficha diga otra cosa.": [
 "editor/esquema.py"
@@ -67750,6 +68197,9 @@
 "Se leen por el lector, una a una, como una escena de la historia.": [
 "editor/esquema_museos.py"
 ],
+"Se llena en el parque de bomberos, con el camión parado.": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Se lleva además de la ropa: uno de cada clase. Estrenarlo sube el ánimo.": [
 "juego/vestuario.py"
 ],
@@ -67859,6 +68309,10 @@
 "juego/iglesias.py",
 "data/datos/iglesias.json"
 ],
+"Se oye la sirena de los bomberos: vienen a apagar el fuego.": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
+],
 "Se oye que hay alguien moviendo los hilos en el puerto. Gente nueva.": [
 "juego/charla.py"
 ],
@@ -67940,6 +68394,9 @@
 ],
 "Se produce en un sitio tuyo de estos tipos: {tipos}.": [
 "juego/tactica.py"
+],
+"Se puede correr": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Se puede entrar un rato antes de cada sesión.": [
 "juego/menus_museo.py"
@@ -68434,6 +68891,12 @@
 "Segundos como poco entre un pánico y el siguiente": [
 "editor/esquema.py"
 ],
+"Segundos de agua del depósito": [
+"editor/esquema_vehiculos_calle.py"
+],
+"Segundos de agua para salvar un vehículo en llamas": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Segundos de aire con el equipo": [
 "editor/esquema_vehiculos.py"
 ],
@@ -68581,8 +69044,14 @@
 "Segundos entre un aviso de la pieza y el siguiente, muy cerca": [
 "editor/esquema_limpieza.py"
 ],
+"Segundos entre un aviso de que sangras y el siguiente": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Segundos entre un aviso de voz del detector y el siguiente": [
 "editor/esquema_vehiculos.py"
+],
+"Segundos entre un aviso y el siguiente": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Segundos entre un control y el siguiente, como poco": [
 "editor/esquema_policia.py"
@@ -68631,6 +69100,9 @@
 ],
 "Segundos hasta que sale otro perro": [
 "editor/esquema_policia.py"
+],
+"Segundos hasta que salen los bomberos, como poco": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Segundos hasta que vuelve otro": [
 "editor/esquema.py"
@@ -68682,6 +69154,12 @@
 ],
 "Segundos parado hasta que se va solo": [
 "editor/esquema_tren.py"
+],
+"Segundos que arde un local": [
+"editor/esquema_vehiculos_calle.py"
+],
+"Segundos que arden los restos de un vehículo": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Segundos que corre antes de cansarse": [
 "editor/esquema_policia.py"
@@ -68767,6 +69245,9 @@
 "Segundos que tarda una caja, como poco": [
 "editor/esquema_golpes.py"
 ],
+"Segundos que tardan en apagarlo": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Segundos que tardan en subir y bajar, en tren": [
 "editor/esquema_tren.py"
 ],
@@ -68781,6 +69262,9 @@
 ],
 "Segundos que te sigue antes de acercarse": [
 "editor/esquema_defensa.py"
+],
+"Segundos que tiene el camión para llegar": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Segundos que toses tú si te llega": [
 "editor/esquema_defensa.py"
@@ -69497,6 +69981,9 @@
 "editor/esquema.py",
 "editor/esquema.py"
 ],
+"Si no estás de servicio.": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Si no haces nada, defenderá sola la guardia del barrio.": [
 "juego/reconquista.py"
 ],
@@ -69515,6 +70002,9 @@
 "Si no lo pagas tú, se cobra solo con las facturas del periodo.": [
 "juego/menus_honrado.py"
 ],
+"Si no mata: la velocidad por esto, con el daño mínimo de los números.": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Si no me cubres, no sigo. Vuelve aquí.": [
 "juego/golpes.py",
 "data/datos/vida.json"
@@ -69524,6 +70014,9 @@
 ],
 "Si no quieres caminar tú, pulsa U y el personaje sigue la ruta él solo. Cualquier flecha lo detiene.": [
 "data/datos/misiones.json"
+],
+"Si no rompe nada.": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Si no sabes ir, pregunta en la estación. Son muy amables.": [
 "juego/respuestas_datos1.py"
@@ -69808,6 +70301,13 @@
 "Sigues recto, hacia la tormenta.": [
 "juego/vuelo_pantalla.py"
 ],
+"Sigues sangrando": [
+"editor/esquema_vehiculos_calle.py"
+],
+"Sigues sangrando. Usa un botiquín con la Z o ve a un hospital.": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
+],
 "Sigues sobre las vías del tranvía o del tren: sal de ellas.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -69885,6 +70385,9 @@
 ],
 "Sillones y un piano que nadie toca.": [
 "juego/sistemas.py"
+],
+"Sin agua": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Sin alias: te llaman por tu nombre.": [
 "juego/sistemas.py"
@@ -70033,6 +70536,9 @@
 "Sin nada que cobrar": [
 "editor/esquema_tren.py"
 ],
+"Sin nada roto": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Sin nadie": [
 "juego/menus_imperio.py"
 ],
@@ -70177,6 +70683,9 @@
 "juego/catalogo_sonidos.py"
 ],
 "Sirena de barco": [
+"juego/catalogo_sonidos.py"
+],
+"Sirena de bomberos": [
 "juego/catalogo_sonidos.py"
 ],
 "Sirena de policía": [
@@ -70583,6 +71092,9 @@
 "Solo para el otro servicio. En los demás, el modelo lo elige siempre el juego.": [
 "juego/menus_charla.py"
 ],
+"Solo para leerlo y comparar: el daño lo deciden los campos de abajo.": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Solo para los tramos que no dicen sus kilómetros.": [
 "editor/esquema_tren.py"
 ],
@@ -70618,6 +71130,9 @@
 ],
 "Solo se usa si eliges actualizar desde una dirección personalizada. Intro para escribirla.": [
 "juego/menus_actualizar.py"
+],
+"Solo si alguien lo ve. Con cero, no es delito.": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Solo si el nombre menciona a la banda que manda en el barrio, como una guarida. Se usa cuando el barrio pasa a ser del jugador o de otra banda. Vacío: el nombre no cambia.": [
 "editor/esquema.py"
@@ -70808,6 +71323,9 @@
 "Sonido al escucharla": [
 "editor/esquema_museos.py"
 ],
+"Sonido al hacértela": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Sonido al varear o cortar": [
 "editor/esquema_trabajos_mundo.py"
 ],
@@ -70828,6 +71346,9 @@
 ],
 "Sonido de una suela": [
 "editor/esquema_acustica.py"
+],
+"Sonido del golpe": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Sonido del juego.": [
 "juego/catalogo_sonidos.py"
@@ -71445,6 +71966,13 @@
 ],
 "Sueltas amarras a bordo de {nombre} y sales a {nombre2}. Proa al {cardinal}. En el mar llevas el timón tú: izquierda y derecha giran, arriba acelera. Pulsa P para pescar, Tabulador para oír qué hay cerca y L para elegir un rumbo.": [
 "juego/menus_lugares.py"
+],
+"Sueltas un coche": [
+"editor/esquema_vehiculos_calle.py"
+],
+"Sueltas {vehiculo}.": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
 ],
 "Suena a beber y se pide con sed, no con hambre.": [
 "editor/esquema.py"
@@ -72440,9 +72968,22 @@
 "juego/iglesias.py",
 "data/datos/iglesias.json"
 ],
+"Te arrolla algo pesado": [
+"juego/catalogo_sonidos.py"
+],
 "Te atacaron primero y hay testigos que lo cuentan así: esto no va a empezar ninguna guerra.": [
 "juego/honrado.py",
 "data/datos/vida.json"
+],
+"Te atienden en el hospital": [
+"editor/esquema_vehiculos_calle.py"
+],
+"Te atienden en urgencias: {lesion}. Pasan {horas} horas y sales curad[o|a].": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
+],
+"Te atropellan": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Te avisan de que {banda} quiere devolverle {local} a {dueno}. Ve antes de mañana a medianoche, o lo perderás.": [
 "data/datos/vida.json"
@@ -72571,6 +73112,9 @@
 "Te cuesta dinero, pero sales de aquí sin un tiro y Salcedo pensará que se puede tratar contigo.": [
 "data/mods/rocaviva.json"
 ],
+"Te curan del todo la lesión del atropello: escayola para un hueso roto, puntos para una herida. Pasan unas horas en el hospital.": [
+"juego/vehiculos_calle.py"
+],
 "Te curan. Salud al máximo.": [
 "juego/menus_juego.py"
 ],
@@ -72623,6 +73167,10 @@
 ],
 "Te dan {nombre}. Vale hasta el día {d}.": [
 "juego/ocio.py"
+],
+"Te das contra {vehiculo}: rodéalo.": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
 ],
 "Te defendías: usar el espray así no es delito. Usarlo contra quien no te ha hecho nada, sí.": [
 "juego/defensa.py",
@@ -73148,6 +73696,10 @@
 "Te levantas cuando entra el sacerdote, como todos.": [
 "juego/menus_iglesia.py"
 ],
+"Te levantas dolorid[o|a], pero sin nada roto.": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
+],
 "Te levantas sin hacer ruido y sales antes de que acabe la misa.": [
 "juego/iglesias.py",
 "data/datos/iglesias.json"
@@ -73666,6 +74218,9 @@
 ],
 "Te quedas {local}. Si nadie lo atiende, se resentirá. Ahora da unos {euros} euros al día.": [
 "data/datos/vida.json"
+],
+"Te quemas": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Te quita la sed y recuperas un poco de salud.": [
 "juego/menus_lugares.py"
@@ -74507,6 +75062,10 @@
 "Tienes contrato y ya has cumplido tus primeros turnos. Aurora quiere verte.": [
 "data/datos/misiones_honrada.json"
 ],
+"Tienes costillas rotas: cada paso duele, vas más despacio y no puedes correr.": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
+],
 "Tienes el albarán de los explosivos. El capataz de la cantera te ofrece comprártelo. ¿Qué haces?": [
 "data/mods/penas_altas.json"
 ],
@@ -74598,6 +75157,10 @@
 "Tienes todos los puntos del carné.": [
 "juego/realismo.py"
 ],
+"Tienes un brazo roto: apuntas mucho peor. En un hospital te lo escayolan.": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
+],
 "Tienes un taxi en la calle. {situar}. Sube con F y pulsa J para empezar a hacer carreras.": [
 "juego/menus_juego.py"
 ],
@@ -74607,12 +75170,20 @@
 "Tienes una cita, o un momento de complicidad con tu pareja.": [
 "juego/catalogo_sonidos.py"
 ],
+"Tienes una herida abierta que sangra: pierdes salud poco a poco. Un botiquín, con la Z, la tapona; en un hospital te la cosen.": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
+],
 "Tienes una llamada perdida de {n}. Puedes devolverla desde el móvil o contestar en Vida social.": [
 "juego/encuentros.py",
 "data/datos/vida.json"
 ],
 "Tienes una multa sin pagar de {euros}. Hasta que la pagues no te prestan nada.": [
 "juego/biblioteca.py"
+],
+"Tienes una pierna rota: vas cojeando, despacio y sin poder correr. En un hospital te la escayolan; si no, tarda días en soldar.": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
 ],
 "Tienes una tregua con {nombre}. Si das el golpe, la rompes": [
 "juego/reconquista.py"
@@ -74638,6 +75209,9 @@
 ],
 "Tienes {len}, que dan {sum} euros al día": [
 "juego/menus_honrado.py"
+],
+"Tienes {lesion}: se cura sola en unas {horas} horas, o antes en un hospital.": [
+"juego/vehiculos_calle.py"
 ],
 "Tienes {nombre} a tiro. Fíjalo con la Q y dispara con Control, o embístelo: cada golpe y cada bala le restan.": [
 "juego/misiones.py"
@@ -75563,6 +76137,9 @@
 ],
 "Trabaja, como hacemos todos.": [
 "juego/respuestas_datos1.py"
+],
+"Trabajando de bombero.": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Trabajando detrás del mostrador, entra un cliente: dos golpes de campanita.": [
 "juego/catalogo_sonidos.py"
@@ -76868,6 +77445,9 @@
 "Tu {nombre} está lleno: {v}.": [
 "juego/menus_juego.py"
 ],
+"Tu {vehiculo}, en la puerta del taller.": [
+"data/datos/vehiculos_calle.json"
+],
 "Tu ánimo ahora es {ahora}.": [
 "juego/adultos.py"
 ],
@@ -77478,8 +78058,14 @@
 "Un atraco: una víctima y quien la atraca": [
 "editor/esquema.py"
 ],
+"Un atropello mortal": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Un audiojuego de mundo abierto, en español, pensado desde el principio para jugarse sin ver la pantalla": [
 "juego/menus_juego.py"
+],
+"Un aullido grave que sube y baja despacio, con su bocina: el camión de bomberos que acude a un fuego, o el tuyo.": [
+"juego/catalogo_sonidos.py"
 ],
 "Un autogiro de dos plazas. Vuela por encima de todo, como el helicóptero, pero más despacio.": [
 "data/mods/costa_dorada.json"
@@ -77685,6 +78271,9 @@
 "Un charlatán": [
 "data/datos/vida.json"
 ],
+"Un chasquido seco y astillado: el atropello te ha roto un hueso. La tecla V dice cuál.": [
+"juego/catalogo_sonidos.py"
+],
 "Un chaval de veinte años, flaco y nervioso, con gorra hacia atrás y un manojo de llaves que no son suyas.": [
 "data/datos/vida.json"
 ],
@@ -77695,6 +78284,9 @@
 "data/datos/vida.json"
 ],
 "Un chorro espeso cae a la bandeja, con borboteos: se vacía el aceite viejo del motor.": [
+"juego/catalogo_sonidos.py"
+],
+"Un chorro que empapa a alguien": [
 "juego/catalogo_sonidos.py"
 ],
 "Un cine al aire libre con sillas de tijera.": [
@@ -77779,13 +78371,16 @@
 "Un coche levantado y herramientas por el suelo.": [
 "juego/sistemas.py"
 ],
+"Un coche parado delante": [
+"juego/catalogo_sonidos.py"
+],
 "Un coche pasa anunciando colchones por megafonía. Andrés pone la misma voz de locutor para presentaros como aspirantes al campeonato municipal de estarse quietos. Perdéis en cuanto le cruje una rodilla. Se sienta contigo en el suelo y te cuenta que antes, los días de combate, habría dado lo que fuera por aburrirse así durante cinco minutos.": [
 "data/datos/relatos_privados.json"
 ],
 "Un coche patrulla aguanta 150.": [
 "editor/esquema.py"
 ],
-"Un coche patrulla que va a por ti, o un camión de bomberos.": [
+"Un coche patrulla que va a por ti, o el tuyo, si conduces uno.": [
 "juego/catalogo_sonidos.py"
 ],
 "Un cocido en invierno y un gazpacho en verano. Y a vivir.": [
@@ -77991,6 +78586,12 @@
 "Un frenazo": [
 "editor/esquema_tren.py"
 ],
+"Un fuego se apaga solo": [
+"editor/esquema_vehiculos_calle.py"
+],
+"Un fuego tiene 100: con 25, se apaga en cuatro segundos.": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Un funcionario del juzgado": [
 "data/datos/estadio_universidad.json"
 ],
@@ -78042,6 +78643,9 @@
 "Un golpe fuerte con el vehículo: se daña.": [
 "juego/catalogo_sonidos.py"
 ],
+"Un golpe hueco que vibra: has andado contra un vehículo parado y no puedes pasar. Rodéalo.": [
+"juego/catalogo_sonidos.py"
+],
 "Un golpe hueco, de tubo: sale una granada.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -78057,6 +78661,9 @@
 ],
 "Un golpe seco: te has comido la topera del final de la vía.": [
 "data/datos/ferrocarril.json"
+],
+"Un golpe sordo enorme, chapa que retumba y cristales: te ha arrollado un camión, un autobús, un tranvía o un tren.": [
+"juego/catalogo_sonidos.py"
 ],
 "Un grabado de la época: el Tuerto, con su parche en el ojo derecho y un loro que, dicen, le sobrevivió veinte años.": [
 "data/datos/museos.json"
@@ -78141,6 +78748,9 @@
 ],
 "Un hueco escondido en la carrocería. Si un agente te cachea yendo en este vehículo o a su lado, puede que no encuentre la mercancía ni lo robado que llevas. Cada nivel, más difícil de encontrar.": [
 "data/datos/vida.json"
+],
+"Un hueso que se rompe": [
+"juego/catalogo_sonidos.py"
 ],
 "Un identificador de mercancía por línea. Sin ninguno, cualquiera.": [
 "editor/esquema_tactica.py"
@@ -78941,6 +79551,9 @@
 "Un vehículo o un edificio está ardiendo. Si es un vehículo, va a explotar: aléjate.": [
 "juego/catalogo_sonidos.py"
 ],
+"Un vehículo que no está en ninguna lista es de la clase de su motor.": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Un vehículo sin nitro": [
 "editor/esquema_vehiculos.py"
 ],
@@ -79622,6 +80235,9 @@
 ],
 "Una lente de cristal tallado, más alta que una persona. Su luz se veía a cuarenta kilómetros.": [
 "data/datos/museos.json"
+],
+"Una lesión curada": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Una letra": [
 "herramientas/generar_datos.py"
@@ -80623,6 +81239,7 @@
 "editor/esquema_trabajos_mundo.py",
 "editor/esquema_tren.py",
 "editor/esquema_vehiculos.py",
+"editor/esquema_vehiculos_calle.py",
 "editor/esquema_vuelo.py"
 ],
 "Una por línea; se dice una al azar. Hueco: {juez}.": [
@@ -80750,6 +81367,9 @@
 ],
 "Una sucursal pequeña con un cajero de los de antes.": [
 "data/mods/costa_dorada.json"
+],
+"Una suela que roza el suelo cada dos pasos: cojeas con una pierna rota.": [
+"juego/catalogo_sonidos.py"
 ],
 "Una suite de hotel": [
 "data/datos/noches.json"
@@ -81401,6 +82021,12 @@
 ],
 "Va en mitad de una frase: la bahía de Cala Brava, el Lago Negro.": [
 "editor/esquema_limpieza.py"
+],
+"Va en mitad de una frase: la pierna rota.": [
+"editor/esquema_vehiculos_calle.py"
+],
+"Va en mitad de una frase: un camión, una moto.": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Va en mitad de una frase: veinte cartones de tabaco de contrabando.": [
 "editor/esquema_tactica.py"
@@ -82205,6 +82831,9 @@
 "Ve hacia el {cardinal}. ": [
 "juego/partida.py"
 ],
+"Ve más despacio para abrir la manguera.": [
+"juego/vehiculos_calle.py"
+],
 "Ve y cuéntalas. No entres: quédate cerca y escucha. Sale un guarda a dar vueltas cada poco. Cuando oigas sus pasos, quiet[o|a] o agachad[o|a].": [
 "data/mods/bahia_del_ocaso.json"
 ],
@@ -82253,6 +82882,9 @@
 ],
 "Vehículos circulando": [
 "editor/esquema.py"
+],
+"Vehículos de esta clase": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Vehículos de la banda con los que puede venir": [
 "editor/esquema.py"
@@ -82321,8 +82953,14 @@
 "Velero Tramontana": [
 "data/mods/costa_dorada.json"
 ],
+"Velocidad a pie, de 0,1 a 1": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Velocidad con que se calcula el horario, por ciento del límite": [
 "editor/esquema_tren.py"
+],
+"Velocidad con un coche enganchado, de 0 a 1": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Velocidad de crucero, en kilómetros por hora": [
 "editor/esquema_vuelo.py"
@@ -82339,11 +82977,23 @@
 "Velocidad del barrido de la fuerza": [
 "editor/esquema_ocio.py"
 ],
+"Velocidad desde la que puede matar": [
+"editor/esquema_vehiculos_calle.py"
+],
+"Velocidad desde la que rompe huesos": [
+"editor/esquema_vehiculos_calle.py"
+],
+"Velocidad máxima con la manguera abierta": [
+"editor/esquema_vehiculos_calle.py"
+],
 "Velocidad máxima con la rueda reventada, por ciento": [
 "editor/esquema_policia.py"
 ],
 "Velocidad máxima de caída libre, en metros por segundo": [
 "editor/esquema_vehiculos.py"
+],
+"Velocidad máxima para enganchar": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Velocidad máxima, en kilómetros por hora": [
 "editor/esquema_tren.py"
@@ -82356,6 +83006,9 @@
 ],
 "Velocidad para romperlo, en metros por segundo": [
 "editor/esquema_policia.py"
+],
+"Velocidad por debajo de la que un vehículo cuenta como parado": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Velocidad que te deja al morderte, por ciento": [
 "editor/esquema_policia.py"
@@ -82844,6 +83497,9 @@
 ],
 "Vienen a por ti {oleadas} oleadas de pandilleros, cada una más dura. Si tienes banda, acude a ayudarte. Si caes o te vas, no pierdes nada más que la ocasión: puedes volver a intentarlo. Lleva un arma de fuego, munición de sobra y botiquines. La tecla O dice cómo va la pelea.": [
 "juego/menus_extra.py"
+],
+"Vienen los bomberos": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "Vienen por la avenida. {segundos} segundos y los tenéis encima.": [
 "juego/golpes.py",
@@ -83905,6 +84561,7 @@
 "editor/esquema_talleres.py",
 "editor/esquema_trabajos_mundo.py",
 "editor/esquema_trabajos_mundo.py",
+"editor/esquema_vehiculos_calle.py",
 "editor/esquema_vuelo.py",
 "editor/esquema_vuelo.py"
 ],
@@ -84274,6 +84931,10 @@
 "Ya estás bajando.": [
 "juego/vuelo.py"
 ],
+"Ya estás bien: {lesion} se ha curado.": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
+],
 "Ya estás en el sitio: no hace falta acercarse más. Sin bajarte del vehículo, pulsa Intro para tomar la carretera{a}.": [
 "juego/partida.py"
 ],
@@ -84449,6 +85110,9 @@
 "Ya no pueden enseñarte nada más: tienes el nivel máximo.": [
 "juego/vida.py"
 ],
+"Ya no queda agua. Vuelve al parque de bomberos a llenar el depósito.": [
+"data/datos/vehiculos_calle.json"
+],
 "Ya no queda nada caducado en este estante.": [
 "juego/dependiente.py"
 ],
@@ -84490,6 +85154,9 @@
 "Ya no tienes informantes.": [
 "juego/reconquista.py"
 ],
+"Ya no tienes nada que curar.": [
+"juego/vehiculos_calle.py"
+],
 "Ya no vierten, pero {zona} ha quedado llena de bolsas y bidones: los baños tardarán unos días en abrir, menos si la limpias. En el balneario puedes ponerte a ello.": [
 "juego/limpieza.py",
 "data/datos/limpieza.json"
@@ -84523,6 +85190,9 @@
 ],
 "Ya sois pareja.": [
 "juego/menus_adultos.py"
+],
+"Ya solo queda humo.": [
+"data/datos/vehiculos_calle.json"
 ],
 "Ya solo te queda la negra. ": [
 "juego/ocio_juegos.py"
@@ -87203,6 +87873,10 @@
 "juego/reconexion.py",
 "juego/reconexion.py"
 ],
+"el brazo roto": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
+],
 "el bufete Salgado y Asociados": [
 "data/datos/justicia.json"
 ],
@@ -87860,7 +88534,9 @@
 "data/mods/valdeolmos.json"
 ],
 "el tranvía": [
-"juego/ferrocarril.py"
+"juego/ferrocarril.py",
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
 ],
 "el traslado": [
 "juego/menus_justicia.py"
@@ -87968,6 +88644,9 @@
 ],
 "emisora siguiente": [
 "juego/mando.py"
+],
+"empapar a un agente con la manguera": [
+"juego/vehiculos_calle.py"
 ],
 "empate": [
 "juego/estadio.py",
@@ -88155,6 +88834,9 @@
 ],
 "en tregua contigo hasta el día {tregua}": [
 "juego/reconquista.py"
+],
+"en un camión de bomberos, abre o cierra la manguera: apaga los fuegos y los vehículos en llamas que tengas cerca y empapa a quien pase; el depósito se llena en el parque de bomberos. En una grúa, engancha el coche parado que tengas justo delante o detrás, y otra pulsación lo suelta: en un taller te pagan el servicio y en un desguace te lo compran": [
+"juego/ayuda.py"
 ],
 "en un servidor con canales de rol, describir lo que hace tu personaje: escribes «abre la puerta» y los que están cerca oyen tu nombre y «abre la puerta»": [
 "juego/ayuda.py"
@@ -88817,6 +89499,9 @@
 ],
 "helader[o|a]": [
 "juego/trabajos.py"
+],
+"herida es la que sale cuando no se rompe nada.": [
+"editor/esquema_vehiculos_calle.py"
 ],
 "herir a un perro policía": [
 "juego/persecucion.py"
@@ -89497,6 +90182,10 @@
 "la granja de los Peña": [
 "data/datos/ferrocarril.json"
 ],
+"la herida": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
+],
 "la homilía": [
 "juego/menus_iglesia.py",
 "juego/menus_iglesia.py",
@@ -89666,6 +90355,10 @@
 "la pescadería": [
 "juego/compra.py",
 "data/datos/vida.json"
+],
+"la pierna rota": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
 ],
 "la pieza nueva": [
 "juego/menus_museo.py",
@@ -89955,6 +90648,10 @@
 "las copias de seguridad que hay": [
 "servidor/nucleo.py"
 ],
+"las costillas rotas": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
+],
 "las dos, el servidor del juego y GitHub": [
 "juego/menus_actualizar.py"
 ],
@@ -90113,6 +90810,9 @@
 ],
 "lleva {n} días sin que nadie lo atienda y se resiente": [
 "juego/locales.py"
+],
+"llevarte un coche ajeno con la grúa": [
+"juego/vehiculos_calle.py"
 ],
 "llevas {int} de {total} sesiones; cada una, {int2} euros y {int3} horas": [
 "juego/menus_honrado.py"
@@ -90288,6 +90988,9 @@
 ],
 "los racores del tractor": [
 "data/datos/talleres.json"
+],
+"los restos de {vehiculo}": [
+"juego/vehiculos_calle.py"
 ],
 "los ricos|los jefes|los de arriba|los empresarios|los poderosos|los bancos|el banco|los banqueros|la injusticia|no es justo": [
 "juego/respuestas_datos2.py"
@@ -92507,6 +93210,9 @@
 "travesías de patrón del ferry": [
 "juego/trabajos_mundo.py"
 ],
+"tren y tranvía son los de las vías; turismo es la clase de los vehículos que no dicen otra.": [
+"editor/esquema_vehiculos_calle.py"
+],
 "trigo": [
 "juego/trabajos_mundo.py"
 ],
@@ -92760,6 +93466,10 @@
 ],
 "un carro del súper": [
 "data/datos/limpieza.json"
+],
+"un coche": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
 ],
 "un coche patrulla": [
 "juego/menus_vida.py"
@@ -93044,12 +93754,20 @@
 "un tramo de tubería marcada": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"un tren": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
+],
 "un trozo de red de pesca": [
 "data/datos/limpieza.json"
 ],
 "un vehículo": [
 "juego/enlinea.py",
 "juego/enlinea.py"
+],
+"un vehículo pesado": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
 ],
 "un velero por la proa": [
 "juego/faenas.py"
@@ -93078,6 +93796,10 @@
 ],
 "una bandada de palomas": [
 "data/datos/ferrocarril.json"
+],
+"una bicicleta": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
 ],
 "una bicicleta, un scooter o una moto": [
 "juego/menus_vida.py"
@@ -93221,6 +93943,10 @@
 "una figura de plata": [
 "juego/pantallas.py"
 ],
+"una furgoneta": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
+],
 "una furgoneta de helados": [
 "juego/menus_vida.py"
 ],
@@ -93247,6 +93973,10 @@
 ],
 "una morena": [
 "data/mods/isla_de_los_vientos.json"
+],
+"una moto": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
 ],
 "una moto hundida": [
 "data/datos/limpieza.json"
@@ -93633,6 +94363,9 @@
 "juego/tactica.py",
 "data/datos/tactica.json"
 ],
+"{Lesion} ya no te da guerra. Vuelves a moverte como siempre.": [
+"data/datos/vehiculos_calle.json"
+],
 "{NOMBRE}, versión {VERSION}": [
 "juego/menus_juego.py"
 ],
@@ -93641,6 +94374,16 @@
 ],
 "{NOMBRE}. Menú principal": [
 "juego/menus_juego.py"
+],
+"{Nombre} se lleva un chorro de agua y sale corriendo.": [
+"data/datos/vehiculos_calle.json"
+],
+"{Vehiculo} te arrolla a toda velocidad. El golpe es brutal y todo se apaga.": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
+],
+"{Vehiculo}, enganchado. Llévalo donde quieras: con la X lo sueltas.": [
+"data/datos/vehiculos_calle.json"
 ],
 "{_euros} euros menos": [
 "juego/bolsa.py"
@@ -95001,8 +95744,12 @@
 "{get}: {get2} euros, {len} escenas": [
 "editor/esquema.py"
 ],
+"{get}: {get2} horas": [
+"editor/esquema_vehiculos_calle.py"
+],
 "{get}: {get2} kilos": [
-"editor/esquema_limpieza.py"
+"editor/esquema_limpieza.py",
+"editor/esquema_vehiculos_calle.py"
 ],
 "{get}: {get2} kilómetros por hora, {get3} de autonomía": [
 "editor/esquema_vuelo.py"
@@ -99492,6 +100239,10 @@
 "¡Has derribado el helicóptero de la policía! Cae envuelto en llamas, {metros}, {direccion_txt}: apártate. Toda la policía de la comarca se vuelca en buscarte: durante dos minutos tardarás el doble en despistarla, y si te cogen pagarás {int} euros más por el helicóptero.": [
 "juego/calle.py"
 ],
+"¡Has empapado a un agente!": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
+],
 "¡Has encontrado todos los objetos de colección! Un coleccionista te paga {precio} euros por el lote completo.": [
 "juego/partida.py"
 ],
@@ -99779,6 +100530,9 @@
 "¡Que suene la sirena, que hay visita!": [
 "data/mods/rocaviva.json"
 ],
+"¡Quema! Sal de ahí.": [
+"data/datos/vehiculos_calle.json"
+],
 "¡Quiet[o|a]! ¡Al suelo, despacio!": [
 "juego/calle.py",
 "data/datos/vida.json"
@@ -99893,6 +100647,10 @@
 "¡Suéltame! ¡Lo tenía a tiro!": [
 "data/mods/rocaviva.json"
 ],
+"¡Te arrolla {vehiculo}!": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
+],
 "¡Te disparan! ": [
 "juego/combate.py"
 ],
@@ -99906,6 +100664,9 @@
 "¡Te está ganando! Aprieta.": [
 "juego/ocio_juegos.py"
 ],
+"¡Te golpea {vehiculo} y sales despedid[o|a]!": [
+"data/datos/vehiculos_calle.json"
+],
 "¡Te ha arrollado el tranvía! Te aparta de las vías de un golpe.": [
 "juego/transporte.py"
 ],
@@ -99913,8 +100674,7 @@
 "juego/transporte.py"
 ],
 "¡Te ha atropellado un vehículo!": [
-"juego/conduccion.py",
-"juego/enlinea.py"
+"juego/vehiculos_calle.py"
 ],
 "¡Te han descubierto! Acaba con los matones.": [
 "data/datos/misiones_extra2.json"
@@ -99925,6 +100685,10 @@
 "¡Te has graduado! {nombre}. {abre}": [
 "juego/universidad.py",
 "data/datos/estadio_universidad.json"
+],
+"¡Te quemas! Apártate del fuego.": [
+"juego/vehiculos_calle.py",
+"data/datos/vehiculos_calle.json"
 ],
 "¡Te sales del canal balizado! La boya suena por {lado}: corrige el rumbo.": [
 "juego/trabajos_mundo.py",
@@ -100055,6 +100819,9 @@
 ],
 "¡asalto en curso de {_y}! Quedan {_rato}": [
 "juego/reconquista.py"
+],
+"¡{Vehiculo} se te lleva por delante!": [
+"data/datos/vehiculos_calle.json"
 ],
 "¡{banda} asalta {barrio}!": [
 "juego/reconquista.py",

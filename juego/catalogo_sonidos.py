@@ -138,6 +138,9 @@ SONIDOS = {
         ("salpicadura", tr("Chapuzón"), tr("Alguien o algo cae al agua: tú, un vehículo o lo que tiras al mar.")),
         ("brazada", tr("Brazada"), tr("Suena con cada brazada que das nadando.")),
         ("bajo_agua", tr("Bajo el agua"), tr("Estás buceando: un rumor sordo con burbujas.")),
+        ("aviso_coche", tr("Un coche parado delante"), tr("Dos toques suaves en una chapa hueca: vas andando hacia un vehículo parado, o el escáner lo encuentra antes que la pared. Suena desde el coche.")),
+        ("golpe_chapa", tr("Contra la chapa de un coche"), tr("Un golpe hueco que vibra: has andado contra un vehículo parado y no puedes pasar. Rodéalo.")),
+        ("pie_arrastra", tr("El pie que se arrastra"), tr("Una suela que roza el suelo cada dos pasos: cojeas con una pierna rota.")),
     ],
     "conducir": [
         ("motor_coche", tr("Motor de coche"), tr("El motor de un coche. Sube de tono con la velocidad.")),
@@ -179,6 +182,7 @@ SONIDOS = {
         ("cristal", tr("Cristales rotos"), tr("Se rompe un cristal: una ventanilla o un escaparate.")),
         ("ventanilla", tr("Mirar por la ventanilla"), tr("Miras dentro de un coche aparcado con Mayúsculas I: dos toques de nudillo en el cristal y las manos que se apoyan.")),
         ("fuego", tr("Fuego"), tr("Un vehículo o un edificio está ardiendo. Si es un vehículo, va a explotar: aléjate.")),
+        ("cadenas_grua", tr("Las cadenas de la grúa"), tr("Eslabones que golpean y el gancho que encaja: enganchas o sueltas un coche con tu grúa.")),
     ],
     "transporte": [
         ("motor_lancha", tr("Motor de lancha"), tr("El motor de una lancha o de otra embarcación rápida.")),
@@ -268,14 +272,21 @@ SONIDOS = {
         ("dolor_mujer", tr("Quejido de una mujer"), tr("Has herido a una mujer.")),
         ("muerte_npc", tr("Alguien cae"), tr("Alguien cae abatido.")),
         ("hospital_despertar", tr("Despertar en el hospital"), tr("Has perdido el conocimiento y despiertas en el hospital.")),
+        ("atropello_pesado", tr("Te arrolla algo pesado"), tr("Un golpe sordo enorme, chapa que retumba y cristales: te ha arrollado un camión, un autobús, un tranvía o un tren.")),
+        ("hueso_roto", tr("Un hueso que se rompe"), tr("Un chasquido seco y astillado: el atropello te ha roto un hueso. La tecla V dice cuál.")),
+        ("salpicon", tr("Un chorro que empapa a alguien"), tr("El agua de la manguera golpea a alguien y chorrea: lo has empapado.")),
     ],
     "policia": [
         ("estrella_sube", tr("Sube el nivel de búsqueda"), tr("La policía te busca con más ganas.")),
         ("estrella_baja", tr("Baja el nivel de búsqueda"), tr("La policía te busca con menos ganas.")),
         ("buscando", tr("Te están buscando"), tr("Te buscan pero no te ven: sigue así unos segundos y los despistarás. Más agudo, es el helicóptero el que no te ve.")),
         ("policia_perdida", tr("Policía despistada"), tr("Ya no te buscan.")),
-        ("sirena", tr("Sirena de policía"), tr("Un coche patrulla que va a por ti, o un camión de bomberos.")),
+        ("sirena", tr("Sirena de policía"), tr("Un coche patrulla que va a por ti, o el tuyo, si conduces uno.")),
         ("sirena_ambulancia", tr("Sirena de ambulancia"), tr("Una ambulancia: la tuya, o la que acude tras un tiroteo o un atropello.")),
+        ("sirena_bomberos", tr("Sirena de bomberos"), tr("Un aullido grave que sube y baja despacio, con su bocina: el camión de bomberos que acude a un fuego, o el tuyo.")),
+        ("manguera", tr("La manguera"), tr("Agua a presión: los bomberos apagan un fuego, o tú, con la manguera de tu camión de bomberos.")),
+        ("fuego_apagado", tr("Fuego apagado"), tr("El siseo del vapor y unas gotas: un fuego se ha apagado.")),
+        ("restos_ardiendo", tr("Restos ardiendo"), tr("Chisporroteo grave de plástico y goma: los restos de un vehículo, o un local, que arden. Quema si te acercas.")),
         ("helicoptero_policia", tr("Helicóptero de la policía"), tr("Con el nivel de búsqueda más alto, el helicóptero de la policía: se le oye llegar y dar vueltas por encima.")),
         ("megafono", tr("Altavoz del helicóptero"), tr("El helicóptero de la policía te habla por el altavoz: un acople y una voz metálica. Lo que dice se lee a continuación.")),
         ("esposas", tr("Esposas"), tr("Te detienen.")),
@@ -620,7 +631,7 @@ SONIDOS = {
 
 # Los imprescindibles para orientarse y sobrevivir, en el orden en que conviene aprenderlos: el primer grupo de Aprender los sonidos.
 IMPORTANTES = (
-    "baliza", "baliza_destino", "llegada", "cruce", "radar", "tono_pared", "tono_libre", "choque_pared", "semaforo_tic", "semaforo_pio", "semaforo_rojo", "semaforo_verde",
+    "baliza", "baliza_destino", "llegada", "cruce", "radar", "tono_pared", "tono_libre", "choque_pared", "aviso_coche", "golpe_chapa", "semaforo_tic", "semaforo_pio", "semaforo_rojo", "semaforo_verde",
     "paso_acera0", "paso_calzada0", "paso_hierba0", "paso_arena0", "paso_muelle0", "paso_via0", "paso_npc",
     "loc_mision", "loc_objeto", "loc_casete", "loc_vehiculo", "loc_lugar", "puerta_entrar", "puerta_salir",
     "lugar_casa", "lugar_armeria", "lugar_comida", "lugar_tienda", "lugar_hospital", "lugar_comisaria", "lugar_taller", "lugar_bar", "lugar_casino",
@@ -628,7 +639,7 @@ IMPORTANTES = (
     "lugar_gimnasio", "lugar_cine", "lugar_tranvia", "lugar_tren", "lugar_aeropuerto", "lugar_helipuerto", "lugar_prision", "lugar_mina", "lugar_rio",
     "lugar_protectora", "lugar_empleo", "lugar_academia", "lugar_ong", "lugar_club", "lugar_proveedor",
     "sonar", "bordillo", "intermitente", "frenazo", "choque", "alarma", "ganzua", "fuego", "explosion",
-    "sirena", "estrella_sube", "buscando", "policia_perdida",
+    "sirena", "sirena_bomberos", "estrella_sube", "buscando", "policia_perdida",
     "tono_objetivo", "tono_apuntado", "amartillar", "bala_silbido", "dolor", "latido",
     "evento", "ladrido", "perro_olfatea", "reloj", "dinero", "mision_ok", "mision_fallo", "nivel", "logro",
     "gallo", "buho", "campanadas", "cursor_mapa",

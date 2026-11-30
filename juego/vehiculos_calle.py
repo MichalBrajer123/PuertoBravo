@@ -1,0 +1,802 @@
+"""Los vehículos en la calle (1.8.1): atropellos según la masa y la velocidad, coches parados que no se atraviesan a pie,
+bomberos que acuden a los incendios, la manguera del camión de bomberos y la grúa que engancha y remolca coches.
+
+- Atropellos realistas (opción «atropellos_realistas»): cada vehículo pertenece a una clase de masa (tren, tranvía,
+  pesado, furgoneta, coche, moto, bicicleta). Un tren, un tranvía o un camión a velocidad matan casi siempre; un coche
+  rápido puede matar; una moto o una bicicleta hieren y rompen huesos. Las lesiones (pierna, brazo, costillas, una herida
+  que sangra) cambian cómo te mueves y apuntas hasta que se curan solas, en un hospital, o, la herida, con un botiquín.
+  Con la opción apagada, el atropello hace lo de siempre.
+- Coches que no se atraviesan (opción «coches_obstaculo»): a pie, un vehículo parado es como una pared de chapa: se
+  oye el golpe, no se pasa, y antes de llegar suena un aviso desde el coche. El escáner (W, A, S, D) también lo avisa.
+- Bomberos (opción «bomberos_acuden»): un vehículo que revienta deja sus restos ardiendo un rato, y un local que arde,
+  también. Al rato llega un camión de bomberos con su sirena, apaga el fuego y se va. Solo jugando en solitario.
+- La manguera: en un camión de bomberos, la X la abre y la cierra. Apaga los fuegos y los vehículos en llamas que
+  tengas cerca, ayuda en el trabajo de bombero y moja a la gente. El depósito se llena en el parque de bomberos.
+- La grúa: en una grúa, la X engancha el coche parado que tengas delante o detrás (cabrestante y cadena), lo lleva
+  detrás y lo suelta. En un taller te pagan el servicio; en el desguace, lo que dé por él. De servicio (el trabajo de la
+  grúa y el oficio de mecánico de talleres.py) todo sigue como estaba.
+
+Los números, las frases, las clases de masa y las lesiones están en data/datos/vehiculos_calle.json, que un mod cambia.
+"""
+from .i18n import tr
+import math
+import random
+
+from .ajustes import Ajustes, quien_es
+from .entidades import Vehiculo
+
+AJ = Ajustes("vehiculos_calle", {
+    "vel_minima": 3, "dano_min": 8, "aviso_metros": 1.6, "aviso_cada": 1.2, "obstaculo_vel": 1.0, "holgura": 0.35, "sangra_aviso": 25,
+    "hospital_horas": 3, "restos_segundos": 150, "restos_radio": 3, "restos_dano": 6, "incendio_segundos": 240,
+    "bomberos_espera_min": 8, "bomberos_espera_max": 20, "bomberos_limite": 75, "bomberos_apagan": 12,
+    "manguera_agua": 90, "manguera_alcance": 22, "manguera_potencia": 22, "manguera_coche": 1.5, "manguera_vel": 5,
+    "mojar_alcance": 14, "mojar_agente": 1, "apagar_ciudadania": 1.5, "apagar_paga": 60,
+    "grua_alcance": 9, "grua_vel": 2, "grua_distancia": 7.5, "grua_vel_factor": 0.7, "grua_delito": 2, "grua_taller": 70,
+}, {
+    "frases_atropello": [tr("¡Te arrolla {vehiculo}!")],
+    "frases_mortal": [tr("{Vehiculo} te arrolla a toda velocidad. El golpe es brutal y todo se apaga.")],
+    "frases_leve": [tr("Te levantas dolorid[o|a], pero sin nada roto.")],
+    "frases_curada": [tr("Ya estás bien: {lesion} se ha curado.")],
+    "frases_sangras": [tr("Sigues sangrando. Usa un botiquín con la Z o ve a un hospital.")],
+    "frases_hospital": [tr("Te atienden en urgencias: {lesion}. Pasan {horas} horas y sales curad[o|a].")],
+    "frases_choque_coche": [tr("Te das contra {vehiculo}: rodéalo.")],
+    "frases_restos": [tr("Los restos de {vehiculo} siguen ardiendo.")],
+    "frases_quema": [tr("¡Te quemas! Apártate del fuego.")],
+    "frases_bomberos_vienen": [tr("Se oye la sirena de los bomberos: vienen a apagar el fuego.")],
+    "frases_bomberos_apagan": [tr("Los bomberos sacan la manguera y apagan el fuego. {situar}.")],
+    "frases_bomberos_se_van": [tr("Los bomberos recogen la manguera y se van.")],
+    "frases_apagado": [tr("El fuego se apaga.")],
+    "frases_apagas": [tr("Apagas el fuego con la manguera.")],
+    "frases_apagas_coche": [tr("Apagas a tiempo el fuego de {vehiculo}: ya no va a explotar.")],
+    "frases_manguera_on": [tr("Manguera abierta. Te queda agua para {segundos} segundos.")],
+    "frases_manguera_off": [tr("Cierras la manguera.")],
+    "frases_sin_agua": [tr("El depósito de agua está vacío. Se llena en el parque de bomberos.")],
+    "frases_rellenar": [tr("Llenan el depósito de agua del camión.")],
+    "frases_mojar": [tr("Empapas a {nombre}.")],
+    "frases_mojar_agente": [tr("¡Has empapado a un agente!")],
+    "frases_enganchar": [tr("Enganchas {vehiculo} con el cabrestante y la cadena. La X lo suelta.")],
+    "frases_soltar": [tr("Sueltas {vehiculo}.")],
+    "frases_taller": [tr("El taller se queda {vehiculo} para arreglarlo y te paga el servicio de grúa: {euros} euros.")],
+    "frases_taller_tuyo": [tr("Dejas tu {vehiculo} en la puerta del taller.")],
+    "frases_desguace": [tr("El desguace se queda {vehiculo} para despiece: {euros} euros.")],
+    "frases_sin_nada": [tr("No hay ningún coche que enganchar a tu lado. Párate justo delante o detrás de él.")],
+    "frases_grua_servicio": [tr("De servicio, el coche se engancha solo al pararte a su lado y se suelta al llegar al destino.")],
+}, cero=("restos_dano", "mojar_agente", "apagar_ciudadania", "apagar_paga", "grua_delito", "grua_taller", "sangra_aviso", "holgura"))
+
+# Las clases de masa de serie, por si faltan los datos. Cada vehículo es de la clase que lo nombra, o la de su motor.
+CLASES_SERIE = [
+    {"id": "tren", "nombre": tr("un tren"), "masa": 120000, "largo": 0, "ancho": 0, "vel_mortal": 4, "mortal_pct": 97, "dano_ms": 20, "fractura_vel": 0, "fractura_pct": 100,
+     "herida_pct": 100, "sonido": "atropello_pesado", "modelos": [], "motores": []},
+    {"id": "tranvia", "nombre": tr("el tranvía"), "masa": 35000, "largo": 0, "ancho": 0, "vel_mortal": 6, "mortal_pct": 85, "dano_ms": 12, "fractura_vel": 0, "fractura_pct": 100,
+     "herida_pct": 100, "sonido": "atropello_pesado", "modelos": [], "motores": []},
+    {"id": "pesado", "nombre": tr("un vehículo pesado"), "masa": 12000, "largo": 9, "ancho": 2.5, "vel_mortal": 8, "mortal_pct": 90, "dano_ms": 9, "fractura_vel": 3,
+     "fractura_pct": 85, "herida_pct": 100, "sonido": "atropello_pesado", "modelos": ["camion", "autobus", "bomberos", "grua", "blindado", "monster", "tractor"],
+     "motores": ["motor_camion", "motor_tractor"]},
+    {"id": "furgoneta", "nombre": tr("una furgoneta"), "masa": 2600, "largo": 5.5, "ancho": 2.1, "vel_mortal": 14, "mortal_pct": 60, "dano_ms": 5, "fractura_vel": 6,
+     "fractura_pct": 55, "herida_pct": 45, "sonido": "golpe", "modelos": ["furgoneta", "todoterreno", "pickup", "ambulancia", "furgon_asalto", "caravana", "heladero", "limusina"],
+     "motores": ["motor_furgoneta"]},
+    {"id": "turismo", "nombre": tr("un coche"), "masa": 1300, "largo": 4.6, "ancho": 1.9, "vel_mortal": 17, "mortal_pct": 50, "dano_ms": 4, "fractura_vel": 7, "fractura_pct": 45,
+     "herida_pct": 40, "sonido": "golpe", "modelos": [], "motores": ["motor_coche", "motor_deportivo"]},
+    {"id": "moto", "nombre": tr("una moto"), "masa": 220, "largo": 2.2, "ancho": 0.9, "vel_mortal": 0, "mortal_pct": 0, "dano_ms": 2.2, "fractura_vel": 6, "fractura_pct": 55,
+     "herida_pct": 50, "sonido": "golpe", "modelos": ["moto", "cross", "scooter", "quad", "buggy"], "motores": ["motor_moto"]},
+    {"id": "bici", "nombre": tr("una bicicleta"), "masa": 90, "largo": 1.8, "ancho": 0.7, "vel_mortal": 0, "mortal_pct": 0, "dano_ms": 1.6, "fractura_vel": 5, "fractura_pct": 30,
+     "herida_pct": 45, "sonido": "golpe", "modelos": ["bici"], "motores": ["motor_bici"]},
+]
+LESIONES_SERIE = [
+    {"id": "pierna", "nombre": tr("la pierna rota"), "fractura": True, "velocidad": 0.5, "correr": False, "punteria": 0.0, "sangra": 0.0, "horas": 72, "precio": 600, "peso": 5,
+     "sonido": "hueso_roto", "aviso": tr("Tienes una pierna rota: vas cojeando, despacio y sin poder correr. En un hospital te la escayolan; si no, tarda días en soldar.")},
+    {"id": "brazo", "nombre": tr("el brazo roto"), "fractura": True, "velocidad": 0.9, "correr": True, "punteria": -0.2, "sangra": 0.0, "horas": 60, "precio": 450, "peso": 3,
+     "sonido": "hueso_roto", "aviso": tr("Tienes un brazo roto: apuntas mucho peor. En un hospital te lo escayolan.")},
+    {"id": "costillas", "nombre": tr("las costillas rotas"), "fractura": True, "velocidad": 0.75, "correr": False, "punteria": -0.05, "sangra": 0.0, "horas": 48, "precio": 400,
+     "peso": 3, "sonido": "hueso_roto", "aviso": tr("Tienes costillas rotas: cada paso duele, vas más despacio y no puedes correr.")},
+    {"id": "herida", "nombre": tr("la herida"), "fractura": False, "velocidad": 0.95, "correr": True, "punteria": 0.0, "sangra": 3.0, "horas": 6, "precio": 120, "peso": 1,
+     "sonido": "dolor", "aviso": tr("Tienes una herida abierta que sangra: pierdes salud poco a poco. Un botiquín, con la Z, la tapona; en un hospital te la cosen.")},
+]
+CLASES = [dict(c) for c in CLASES_SERIE]
+LESIONES = [dict(x) for x in LESIONES_SERIE]
+_NUM_CLASE = ("masa", "largo", "ancho", "vel_mortal", "mortal_pct", "dano_ms", "fractura_vel", "fractura_pct", "herida_pct")
+_NUM_LESION = ("velocidad", "punteria", "sangra", "horas", "precio", "peso")
+
+
+def _num(v, serie):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return float(serie)
+
+
+def configurar(datos):
+    """Las clases de masa y las lesiones de los datos; sin ellas, las de serie. Un mod las cambia o añade por id."""
+    serie = {c["id"]: c for c in CLASES_SERIE}
+    nuevas = []
+    for c in datos.get("masas_vehiculo") or []:
+        if not isinstance(c, dict) or not c.get("id"):
+            continue
+        base = serie.get(c["id"], serie["turismo"])
+        d = {"id": str(c["id"]), "nombre": str(c.get("nombre") or base["nombre"]), "sonido": str(c.get("sonido") or base["sonido"]),
+             "modelos": [str(x) for x in (c.get("modelos") or [])], "motores": [str(x) for x in (c.get("motores") or [])]}
+        for k in _NUM_CLASE:
+            d[k] = max(0.0, _num(c.get(k), base[k]))
+        nuevas.append(d)
+    CLASES[:] = nuevas or [dict(c) for c in CLASES_SERIE]
+    if not any(c["id"] == "turismo" for c in CLASES):
+        CLASES.append(dict(serie["turismo"]))
+    serie_l = {x["id"]: x for x in LESIONES_SERIE}
+    nuevas = []
+    for x in datos.get("lesiones") or []:
+        if not isinstance(x, dict) or not x.get("id"):
+            continue
+        base = serie_l.get(x["id"], serie_l["herida"])
+        d = {"id": str(x["id"]), "nombre": str(x.get("nombre") or base["nombre"]), "aviso": str(x.get("aviso") or base["aviso"]),
+             "sonido": str(x.get("sonido") or base["sonido"]), "fractura": bool(x.get("fractura", base["fractura"])), "correr": bool(x.get("correr", base["correr"]))}
+        for k in _NUM_LESION:
+            d[k] = _num(x.get(k), base[k])
+        d["velocidad"] = max(0.1, min(1.0, d["velocidad"]))
+        d["horas"] = max(0.1, d["horas"])
+        d["peso"] = max(0.0, d["peso"])
+        d["precio"] = max(0, int(d["precio"]))
+        nuevas.append(d)
+    LESIONES[:] = nuevas or [dict(x) for x in LESIONES_SERIE]
+
+
+def clase(ident):
+    return next((c for c in CLASES if c["id"] == ident), None) or next(c for c in CLASES if c["id"] == "turismo")
+
+
+def clase_de(modelo):
+    """La clase de masa de un modelo de vehículo: la que lo nombra, o la de su motor; si no, un coche."""
+    ident = (modelo or {}).get("id")
+    c = next((c for c in CLASES if ident in c["modelos"]), None)
+    if c is None:
+        motor = (modelo or {}).get("motor")
+        c = next((c for c in CLASES if motor in c["motores"]), None)
+    return c or clase("turismo")
+
+
+def lesion(ident):
+    return next((x for x in LESIONES if x["id"] == ident), None)
+
+
+def _may(t):
+    return t[:1].upper() + t[1:] if t else t
+
+
+def frase(k, **kw):
+    """Una frase al azar, con sus huecos (también en mayúscula: {Vehiculo}) y el género del protagonista."""
+    extra = {}
+    for clave, valor in kw.items():
+        extra[clave[:1].upper() + clave[1:]] = _may(str(valor))
+    return quien_es(AJ.frase(k, **kw, **extra))
+
+
+def es_manguera(v):
+    return v is not None and (v.modelo.get("id") == "bomberos" or bool(v.modelo.get("manguera")))
+
+
+def es_grua(v):
+    return v is not None and (v.modelo.get("id") == "grua" or bool(v.modelo.get("grua")))
+
+
+class VehiculosCalle:
+    """Mixin de Partida."""
+
+    def vc_iniciar(self):
+        self.vc_fuegos = []              # lo que arde: [{"x", "y", "nombre", "t", "fuerza", "canal", "t_quema"}]
+        self.vc_bomberos = None          # el camión que viene, apaga o se va: {"estado", "t", "fuego", "veh", "limite", "canal"}
+        self.vc_manguera = None          # la manguera abierta: {"canal"}
+        self.t_vc_aviso = -9.0
+        self.t_vc_sangra = 0.0
+        self.t_vc_choque_voz = -9.0
+        self.vc_ultimo_pie = None
+
+    def vc_cambio_mapa(self):
+        """Al cambiar de localidad no queda nada de lo de la calle anterior, y el coche remolcado se suelta."""
+        for f in getattr(self, "vc_fuegos", []):
+            if f.get("canal") is not None:
+                f["canal"].parar()
+        self.vc_fuegos = []
+        b = getattr(self, "vc_bomberos", None)
+        if b and b.get("canal") is not None:
+            b["canal"].parar()
+        self.vc_bomberos = None
+        self._vc_cerrar_manguera(callar=True)
+        v = self.j.veh
+        if v is not None and getattr(v, "remolque", None) is not None:
+            v.remolque.remolcado_por = None
+            v.remolque = None
+
+    # ================================================================ 1. atropellos
+    def vc_atropello(self, v, origen=None):
+        """Un vehículo del mundo te arrolla a pie."""
+        vel = abs(getattr(v, "vel", 0.0))
+        self.vc_arrollado(clase_de(v.modelo), vel, origen or (v.x, v.y), vel * 2.2, tr("¡Te ha atropellado un vehículo!"), nombre=v.nombre.lower())
+        v.vel *= 0.3
+
+    def vc_arrollado(self, c, vel, origen, dano_antes, texto_antes, nombre=None):
+        """Te arrolla algo de la clase c (un dict o su id) a vel metros por segundo. Con la opción apagada, lo de antes:
+        dano_antes de daño y texto_antes. Devuelve True si mata."""
+        if isinstance(c, str):
+            c = clase(c)
+        if not self.cfg["atropellos_realistas"]:
+            self.son("golpe")
+            self.danar_jugador(dano_antes, origen)
+            self.decir(texto_antes)
+            return False
+        quien = nombre or c["nombre"]
+        self.son(c.get("sonido") or "golpe", xy=origen, vol=1.0)
+        self.app.vibrar(1.0, 1.0, 500 if c["masa"] >= 5000 else 300)
+        if self.transicion or self.cfg["invulnerable"]:
+            self.decir(frase("frases_atropello", vehiculo=quien))
+            return False
+        self.j.stats["atropellado"] = self.j.stats.get("atropellado", 0) + 1
+        if c["vel_mortal"] > 0 and vel >= c["vel_mortal"] and random.random() * 100 < c["mortal_pct"]:
+            self.decir(frase("frases_mortal", vehiculo=quien), True)
+            self.son("hueso_roto", vol=0.9)
+            self.j.salud = 0.0
+            self.morir()
+            return True
+        dano = max(AJ("dano_min"), vel * c["dano_ms"])
+        self.decir(frase("frases_atropello", vehiculo=quien), True)
+        self.danar_jugador(dano, origen)
+        if self.transicion or self.j.salud <= 0:
+            return True
+        if c["fractura_pct"] > 0 and vel >= c["fractura_vel"] and random.random() * 100 < c["fractura_pct"]:
+            ops = [x for x in LESIONES if x["fractura"] and x["peso"] > 0]
+            if ops:
+                self.vc_lesionar(random.choices(ops, weights=[x["peso"] for x in ops])[0]["id"])
+                return False
+        if random.random() * 100 < c["herida_pct"] and lesion("herida"):
+            self.vc_lesionar("herida")
+        else:
+            self.decir(frase("frases_leve"))
+        return False
+
+    def vc_atropello_remoto(self, clase_id):
+        """Otro jugador te ha atropellado en un servidor: el daño ya lo ha puesto el servidor; aquí, la lesión."""
+        if not self.cfg["atropellos_realistas"] or self.transicion or self.j.salud <= 0:
+            return
+        c = clase(clase_id or "turismo")
+        if c["fractura_pct"] > 0 and random.random() * 100 < c["fractura_pct"]:
+            ops = [x for x in LESIONES if x["fractura"] and x["peso"] > 0]
+            if ops:
+                self.vc_lesionar(random.choices(ops, weights=[x["peso"] for x in ops])[0]["id"])
+                return
+        if random.random() * 100 < c["herida_pct"] and lesion("herida"):
+            self.vc_lesionar("herida")
+
+    # ------------------------------------------------------------- las lesiones
+    def _vc_ahora(self):
+        return self.dia * 1440 + self.reloj
+
+    def vc_lesion(self):
+        """La lesión que tienes ahora (su definición), o None."""
+        le = getattr(self.j, "lesion", None) or {}
+        return lesion(le.get("id")) if le else None
+
+    def vc_lesionar(self, ident):
+        x = lesion(ident)
+        if x is None:
+            return
+        actual = self.vc_lesion()
+        if actual is not None and actual["horas"] > x["horas"]:
+            return                                                # ya tienes algo peor: se queda eso
+        self.j.lesion = {"id": x["id"], "hasta": self._vc_ahora() + x["horas"] * 60}
+        self.son(x.get("sonido") or "dolor", vol=0.9)
+        self.decir(x["aviso"])
+
+    def vc_curar_lesion(self, hablar=True):
+        x = self.vc_lesion()
+        self.j.lesion = {}
+        if x is not None and hablar:
+            self.son("curar", cat="interfaz")
+            self.decir(frase("frases_curada", lesion=x["nombre"]))
+
+    def vc_factor_pie(self):
+        x = self.vc_lesion()
+        return x["velocidad"] if x else 1.0
+
+    def vc_puede_correr(self):
+        x = self.vc_lesion()
+        return x is None or x["correr"]
+
+    def vc_cojea(self):
+        x = self.vc_lesion()
+        return x is not None and x["velocidad"] < 0.8
+
+    def vc_punteria(self):
+        x = self.vc_lesion()
+        return x["punteria"] if x else 0.0
+
+    def vc_estado_txt(self):
+        """Para la V: la lesión que tienes y lo que falta para que se cure."""
+        x = self.vc_lesion()
+        if x is None:
+            return ""
+        horas = max(0, int(math.ceil((self.j.lesion.get("hasta", 0) - self._vc_ahora()) / 60.0)))
+        return " " + tr("Tienes {lesion}: se cura sola en unas {horas} horas, o antes en un hospital.").format(lesion=x["nombre"], horas=horas)
+
+    def vc_botiquin(self):
+        """Un botiquín tapona la herida que sangra. Devuelve el texto que añadir, o cadena vacía."""
+        x = self.vc_lesion()
+        if x is None or x["sangra"] <= 0:
+            return ""
+        self.j.lesion = {}
+        return " " + tr("La herida deja de sangrar.")
+
+    def vc_opciones_hospital(self, Opcion):
+        """En el hospital: que te atiendan la lesión."""
+        x = self.vc_lesion()
+        if x is None:
+            return []
+        horas = AJ.entero("hospital_horas")
+
+        def atender():
+            if self.vc_lesion() is None:
+                return self.decir(tr("Ya no tienes nada que curar."), True)
+            if self.pagar(x["precio"]):
+                self.pasar_horas(horas)
+                self.j.lesion = {}
+                self.son("curar", cat="interfaz")
+                self.decir(frase("frases_hospital", lesion=x["nombre"], horas=horas), True)
+        return [Opcion(lambda: tr("Que te atiendan {lesion}: {precio} euros y {horas} horas").format(lesion=x["nombre"], precio=x["precio"], horas=horas), atender,
+                       ayuda=tr("Te curan del todo la lesión del atropello: escayola para un hueso roto, puntos para una herida. Pasan unas horas en el hospital."))]
+
+    def _vc_lesion_paso(self, dt):
+        x = self.vc_lesion()
+        if x is None:
+            return
+        if self._vc_ahora() >= self.j.lesion.get("hasta", 0):
+            self.vc_curar_lesion()
+            return
+        if x["sangra"] > 0 and not self.cfg["invulnerable"] and not self.transicion:
+            self.j.salud -= x["sangra"] * dt / 60.0
+            self.t_vc_sangra -= dt
+            if self.t_vc_sangra <= 0:
+                self.t_vc_sangra = max(5.0, AJ("sangra_aviso"))
+                self.son("latido", vol=0.5)
+                self.decir(frase("frases_sangras"))
+            if self.j.salud <= 0:
+                self.j.salud = 0.0
+                self.morir()
+
+    # ================================================================ 2. coches que no se atraviesan
+    def _vc_caja(self, v):
+        c = clase_de(v.modelo)
+        largo, ancho = c["largo"] or 4.6, c["ancho"] or 1.9
+        return largo / 2 + AJ("holgura"), ancho / 2 + AJ("holgura")
+
+    def _vc_dentro(self, v, x, y):
+        hl, hw = self._vc_caja(v)
+        rad = math.radians(v.rumbo)
+        sx, sy = math.sin(rad), math.cos(rad)
+        a = (x - v.x) * sx + (y - v.y) * sy
+        b = (x - v.x) * sy - (y - v.y) * sx
+        return abs(a) < hl and abs(b) < hw
+
+    def _vc_parados(self, x, y, radio=8.0):
+        j = self.j
+        for v in self.vehiculos:
+            if v is j.veh or v.muerto or getattr(v, "volando", False) or v.modelo.get("barco") or v.modelo.get("vuela"):
+                continue
+            if abs(v.x - x) > radio or abs(v.y - y) > radio or abs(getattr(v, "vel", 0.0)) >= AJ("obstaculo_vel"):
+                continue
+            yield v
+
+    def vc_bloquea(self, x, y, ox, oy):
+        """¿Hay un vehículo parado en (x, y)? Si ya estabas dentro de su sitio (te acabas de bajar), te deja salir."""
+        if not self.cfg["coches_obstaculo"] or self.mundo.tipo == "mar" or getattr(self, "paseo_auto", False):
+            return None                                           # caminando solo (la U), el personaje rodea él solo los coches parados
+        for v in self._vc_parados(x, y):
+            if self._vc_dentro(v, x, y) and not self._vc_dentro(v, ox, oy):
+                return v
+        return None
+
+    def vc_choque_coche(self, v):
+        """Te has dado contra un vehículo parado: el golpe contra la chapa, y quién es."""
+        if self.t - self.t_pared > 0.7:
+            self.t_pared = self.t
+            self.son("golpe_chapa", xy=(v.x, v.y), vol=0.8)
+            self.app.vibrar(0.5, 0.0, 110)
+            if self.t - self.t_vc_choque_voz > 3:
+                self.t_vc_choque_voz = self.t
+                self.decir(frase("frases_choque_coche", vehiculo=v.nombre.lower()))
+
+    def _vc_aviso_pie(self):
+        """Andando hacia un vehículo parado, un aviso corto desde él antes de chocar."""
+        j = self.j
+        if j.veh or not self.cfg["coches_obstaculo"] or self.mundo.tipo == "mar" or self.nadando:
+            self.vc_ultimo_pie = None
+            return
+        antes, self.vc_ultimo_pie = self.vc_ultimo_pie, (j.x, j.y)
+        if antes is None or math.hypot(j.x - antes[0], j.y - antes[1]) < 0.01 or self.t - self.t_vc_aviso < AJ("aviso_cada"):
+            return
+        rad = math.radians(j.rumbo)
+        px, py = j.x + math.sin(rad) * AJ("aviso_metros"), j.y + math.cos(rad) * AJ("aviso_metros")
+        for v in self._vc_parados(px, py):
+            if self._vc_dentro(v, px, py) and not self._vc_dentro(v, j.x, j.y):
+                self.t_vc_aviso = self.t
+                self.son("aviso_coche", xy=(v.x, v.y), ref=4, maxd=30, cat="interfaz")
+                return
+
+    def vc_mirar(self, x, y, sx, sy, pared):
+        """El escáner: si en esa dirección hay un vehículo parado antes que la pared, suena el aviso desde él."""
+        if not self.cfg["coches_obstaculo"]:
+            return
+        mejor = None
+        for v in self._vc_parados(x, y, 60):
+            a = (v.x - x) * sx + (v.y - y) * sy
+            lat = abs((v.x - x) * sy - (v.y - y) * sx)
+            if 0.5 < a <= 60 and lat <= 2.5 and (pared is None or a < pared) and (mejor is None or a < mejor[0]):
+                mejor = (a, v)
+        if mejor is not None:
+            self.son("aviso_coche", xy=(mejor[1].x, mejor[1].y), ref=6, maxd=60, cat="interfaz")
+
+    # ================================================================ 3. fuegos y bomberos
+    def vc_restos(self, v):
+        """Un vehículo acaba de reventar: sus restos arden un rato, y llaman a los bomberos."""
+        if not self.cfg["bomberos_acuden"] or self.en_servidor or self.mundo.tipo == "mar" or v.modelo.get("barco") or v.modelo.get("vuela"):
+            return
+        f = self.vc_incendio(v.x, v.y, tr("los restos de {vehiculo}").format(vehiculo=v.nombre.lower()), AJ("restos_segundos"))
+        if f is not None and f["d"] < 120:
+            self.decir(frase("frases_restos", vehiculo=v.nombre.lower()))
+
+    def vc_incendio(self, x, y, nombre, segundos=None):
+        """Algo arde en (x, y): suena, quema a quien se acerca y, en solitario, acuden los bomberos. Devuelve el fuego."""
+        if not self.cfg["bomberos_acuden"] or self.en_servidor or self.mundo.tipo == "mar":
+            return None
+        f = {"x": x, "y": y, "nombre": nombre, "t": float(segundos or AJ("incendio_segundos")), "fuerza": 100.0, "t_quema": 0.0,
+             "canal": self.son("restos_ardiendo", bucle=True, xy=(x, y), ref=8, maxd=120, vol=0.8)}
+        f["d"] = math.hypot(x - self.pos()[0], y - self.pos()[1])
+        self.vc_fuegos.append(f)
+        self._vc_avisar_bomberos(f)
+        return f
+
+    def vc_apagar(self, f, por_ti=False):
+        if f not in self.vc_fuegos:
+            return
+        self.vc_fuegos.remove(f)
+        if f.get("canal") is not None:
+            f["canal"].parar()
+        self.son("fuego_apagado", xy=(f["x"], f["y"]), ref=8, maxd=120)
+        if por_ti:
+            self.j.stats["fuegos_apagados"] = self.j.stats.get("fuegos_apagados", 0) + 1
+            self.decir(frase("frases_apagas"))
+            if self.trabajo and self.trabajo.get("tipo") == "bomberos" and AJ("apagar_paga") > 0:
+                self._cobrar(int(AJ("apagar_paga")), tr("Fuego apagado"))
+            elif AJ("apagar_ciudadania"):
+                self.cambiar_ciudadania(AJ("apagar_ciudadania"))
+        elif math.hypot(f["x"] - self.pos()[0], f["y"] - self.pos()[1]) < 80:
+            self.decir(frase("frases_apagado"))
+
+    def _vc_fuegos_paso(self, dt):
+        if not self.vc_fuegos:
+            return
+        x, y = self.pos()
+        for f in list(self.vc_fuegos):
+            f["t"] -= dt
+            if f["t"] <= 0:
+                self.vc_apagar(f)
+                continue
+            if not self.j.veh and AJ("restos_dano") > 0 and math.hypot(f["x"] - x, f["y"] - y) < AJ("restos_radio"):
+                f["t_quema"] -= dt
+                if f["t_quema"] <= 0:
+                    f["t_quema"] = 1.0
+                    self.danar_jugador(AJ("restos_dano"), (f["x"], f["y"]))
+                    self.decir(frase("frases_quema"))
+
+    def _vc_avisar_bomberos(self, f):
+        if not self.cfg["bomberos_acuden"] or self.en_servidor or self.vc_bomberos or "bomberos" not in self.modelos:
+            return
+        if self.mision and self.mision["def"].get("tutorial"):
+            return
+        self.vc_bomberos = {"estado": "espera", "t": random.uniform(AJ("bomberos_espera_min"), max(AJ("bomberos_espera_min"), AJ("bomberos_espera_max"))),
+                            "fuego": f, "veh": None, "limite": 0.0, "canal": None}
+
+    def _vc_bomberos_paso(self, dt):
+        b = self.vc_bomberos
+        if not b:
+            return
+        v = b["veh"]
+        if v is not None and v.muerto:
+            if b.get("canal") is not None:
+                b["canal"].parar()
+            self.vc_bomberos = None
+            return
+        f = b["fuego"]
+        if b["estado"] == "espera":
+            if f not in self.vc_fuegos:                          # se ha apagado antes de que salieran: ni vienen
+                otro = self.vc_fuegos[0] if self.vc_fuegos else None
+                if otro is None:
+                    self.vc_bomberos = None
+                    return
+                b["fuego"] = f = otro
+            b["t"] -= dt
+            if b["t"] > 0:
+                return
+            pos = self._punto_llegada(f["x"], f["y"])
+            if pos is None:
+                self.vc_bomberos = None
+                return
+            v = Vehiculo(self.modelos["bomberos"], pos[0], pos[1], pos[2], "bomberos")
+            v.ocupado = True
+            v.tag = "bomberos"
+            v.vel = 10.0
+            v.destino = (f["x"], f["y"])
+            v.sirena = self.son("sirena_bomberos", bucle=True, xy=(v.x, v.y), ref=12, maxd=260, vol=0.6)
+            self.vehiculos.append(v)
+            b.update(estado="viene", veh=v, limite=AJ("bomberos_limite"))
+            self.decir(frase("frases_bomberos_vienen"))
+        elif b["estado"] == "apaga":
+            b["t"] -= dt
+            if b["t"] <= 0 or f not in self.vc_fuegos:
+                if b.get("canal") is not None:
+                    b["canal"].parar()
+                    b["canal"] = None
+                for g in [g for g in self.vc_fuegos if math.hypot(g["x"] - f["x"], g["y"] - f["y"]) < 30]:
+                    self.vc_apagar(g)
+                self.son("puerta_coche", xy=(v.x, v.y), tono=0.75)
+                v.lat_obj = 0.0
+                b.update(estado="se_va", limite=45.0)
+                if v.dist(*self.pos()) < 90:
+                    self.decir(frase("frases_bomberos_se_van"))
+        elif b["estado"] == "se_va":
+            b["limite"] -= dt
+            if b["limite"] <= 0 or v.dist(*self.pos()) > 220:
+                self.quitar_vehiculo(v)
+                self.vc_bomberos = None
+
+    def _ia_bomberos(self, v, d, dt):
+        """El camión de bomberos: va al fuego con la sirena, sin llevarse a nadie por delante; se arrima, apaga y se va."""
+        b = self.vc_bomberos
+        if not b or b.get("veh") is not v:
+            return 0.0, self._decidir_trafico
+        if b["estado"] == "viene":
+            f = b["fuego"]
+            if f not in self.vc_fuegos:                          # ya lo has apagado tú: se dan la vuelta
+                if v.sirena:
+                    v.sirena.parar()
+                    v.sirena = None
+                b.update(estado="se_va", limite=45.0)
+                return 10.0, self._decidir_trafico
+            tx, ty = v.destino
+            dd = math.hypot(tx - v.x, ty - v.y)
+            b["limite"] -= dt
+            if dd < 40:
+                v.lat_obj = 2.2
+            lejos = dd >= 22 and self.no_se_acerca(v, dd, 70)
+            if dd < 22 or lejos or b["limite"] <= 0:
+                if v.vel < 1.0:
+                    if v.sirena:
+                        v.sirena.parar()
+                        v.sirena = None
+                    b.update(estado="apaga", t=AJ("bomberos_apagan"))
+                    b["canal"] = self.son("manguera", bucle=True, xy=(f["x"], f["y"]), ref=8, maxd=120, vol=0.8)
+                    self.son("puerta_coche", xy=(v.x, v.y), tono=0.75)
+                    if d < 140:
+                        self.decir(frase("frases_bomberos_apagan", situar=self.situar(v.x, v.y, tr("Está"))))
+                return 0.0, self._decidir_destino
+            if self._obstaculo(v, 11):
+                return 0.0, self._decidir_destino
+            from . import mundo as M
+            dx, dy = M.DIRS[v.dir]
+            if (tx - v.x) * dx + (ty - v.y) * dy < -15 and abs((tx - v.x) * dy - (ty - v.y) * dx) < 20 and self.t > v.t_giro:
+                v.t_giro = self.t + 3
+                v.dir = (v.dir + 2) % 4
+            return (7.0 if dd < 40 else min(v.modelo["vel_max"] * 0.6, 16.0)), self._decidir_destino
+        if b["estado"] == "apaga":
+            return 0.0, self._decidir_trafico
+        if self._obstaculo(v) or self._semaforo_rojo(v):
+            return 0.0, self._decidir_trafico
+        return 10.0, self._decidir_trafico
+
+    # ------------------------------------------------------------- la manguera
+    def _vc_agua(self, v):
+        if getattr(v, "agua", None) is None:
+            v.agua = float(AJ("manguera_agua"))
+        return v.agua
+
+    def vc_alternar_manguera(self):
+        v = self.j.veh
+        if self.vc_manguera:
+            self._vc_cerrar_manguera()
+            return
+        if self._vc_agua(v) <= 0.5:
+            self.app.son("error")
+            return self.decir(frase("frases_sin_agua"), True)
+        if abs(v.vel) > AJ("manguera_vel"):
+            self.app.son("error")
+            return self.decir(tr("Ve más despacio para abrir la manguera."), True)
+        self.vc_manguera = {"canal": self.son("manguera", bucle=True, vol=0.6)}
+        self.decir(frase("frases_manguera_on", segundos=int(v.agua)), True)
+
+    def _vc_cerrar_manguera(self, callar=False):
+        m = getattr(self, "vc_manguera", None)
+        if not m:
+            return
+        if m.get("canal") is not None:
+            m["canal"].parar()
+        self.vc_manguera = None
+        if not callar:
+            self.decir(frase("frases_manguera_off"), True)
+
+    def _vc_manguera_paso(self, dt):
+        v = self.j.veh
+        if not es_manguera(v):
+            self._vc_cerrar_manguera(callar=True)
+            if v is None:
+                return
+        # el depósito se llena en el parque de bomberos, con el camión parado
+        if es_manguera(v) and abs(v.vel) < 1 and self._vc_agua(v) < AJ("manguera_agua") - 0.5:
+            if any(l.d.get("vehiculo") == "bomberos" and math.hypot(l.x - v.x, l.y - v.y) < 30 for l in self.mundo.lugares.values()):
+                v.agua = float(AJ("manguera_agua"))
+                self.son("salpicadura", vol=0.5)
+                self.decir(frase("frases_rellenar"))
+        if not self.vc_manguera:
+            return
+        if abs(v.vel) > AJ("manguera_vel"):
+            self._vc_cerrar_manguera()
+            return
+        v.agua = max(0.0, self._vc_agua(v) - dt)
+        if v.agua <= 0:
+            self._vc_cerrar_manguera(callar=True)
+            self.app.son("error")
+            self.decir(frase("frases_sin_agua"), True)
+            return
+        alcance = AJ("manguera_alcance")
+        for f in list(self.vc_fuegos):                           # los fuegos de la calle
+            if math.hypot(f["x"] - v.x, f["y"] - v.y) < alcance:
+                f["fuerza"] -= AJ("manguera_potencia") * dt
+                if f["fuerza"] <= 0:
+                    self.vc_apagar(f, por_ti=True)
+        for o in self.vehiculos:                                 # los vehículos en llamas, antes de que revienten
+            if o is v or o.muerto or o.ardiendo < 0 or o.dist(v.x, v.y) >= alcance:
+                continue
+            o.vc_agua = getattr(o, "vc_agua", 0.0) + dt
+            if o.vc_agua >= AJ("manguera_coche"):
+                o.ardiendo = -1.0
+                if o.fuego is not None:
+                    o.fuego.parar()
+                    o.fuego = None
+                o.salud = max(o.salud, 1.0)
+                self.son("fuego_apagado", xy=(o.x, o.y), ref=8, maxd=120)
+                self.j.stats["fuegos_apagados"] = self.j.stats.get("fuegos_apagados", 0) + 1
+                self.decir(frase("frases_apagas_coche", vehiculo=o.nombre.lower()))
+        t = self.trabajo                                         # el incendio del trabajo de bombero: con la manguera, el doble de rápido
+        if t and t.get("tipo") == "bomberos" and t.get("lugar") is not None and self._dist(t["lugar"]) < alcance + 12:
+            t["apagando"] = t.get("apagando", 0.0) + dt
+        for p in self.personas:                                  # y quien pase por delante, empapado
+            if p.muerto or getattr(p, "vc_mojado", False) or p.tipo in ("aliado", "perro") or p.dist(v.x, v.y) >= AJ("mojar_alcance"):
+                continue
+            p.vc_mojado = True
+            self.son("salpicon", xy=(p.x, p.y), ref=6, maxd=60)
+            if p.tipo == "policia":
+                self.decir(frase("frases_mojar_agente"))
+                if AJ("mojar_agente") > 0:
+                    self.delito(AJ("mojar_agente"), tr("empapar a un agente con la manguera"))
+            elif p.tipo == "civil":
+                self.asustar(p, 6.0, callar=True)
+                self.decir(frase("frases_mojar", nombre=p.nombre))
+
+    # ================================================================ 4. la grúa
+    def vc_grua(self):
+        """La X en una grúa: engancha el coche parado de delante o de detrás, o suelta el que lleva."""
+        g = self.j.veh
+        if self.en_servidor:
+            self.app.son("error")
+            return self.decir(tr("En un servidor la grúa no engancha coches: los vehículos de la calle los lleva el servidor."), True)
+        if self.trabajo and self.trabajo.get("tipo") == "grua":
+            return self.decir(frase("frases_grua_servicio"), True)
+        if getattr(g, "remolque", None) is not None:
+            return self.vc_soltar()
+        if abs(g.vel) > AJ("grua_vel"):
+            self.app.son("error")
+            return self.decir(tr("Para la grúa para enganchar un coche."), True)
+        rad = math.radians(g.rumbo)
+        sx, sy = math.sin(rad), math.cos(rad)
+        cand = []
+        for o in self.vehiculos:
+            if o is g or o.muerto or o.ardiendo >= 0 or getattr(o, "volando", False) or o.modelo.get("barco") or o.modelo.get("vuela"):
+                continue
+            if o.ia not in ("aparcado", None) or o.ocupado or o.tag or abs(o.vel) > 0.5 or es_grua(o) or clase_de(o.modelo)["id"] in ("pesado", "tren", "tranvia"):
+                continue
+            a = (o.x - g.x) * sx + (o.y - g.y) * sy
+            lat = abs((o.x - g.x) * sy - (o.y - g.y) * sx)
+            if abs(a) <= AJ("grua_alcance") and lat < 3.0:
+                cand.append((abs(a), o))
+        if not cand:
+            self.app.son("error")
+            return self.decir(frase("frases_sin_nada"), True)
+        o = min(cand, key=lambda e: e[0])[1]
+        if o.plaza is not None:                                  # deja de ser un coche de esa plaza: no vuelve a salir otro encima
+            self.plazas_usadas.add(o.plaza)
+            self.plazas_activas.pop(o.plaza, None)
+            o.plaza = None
+        if o.alarma is not None:
+            o.alarma.parar()
+            o.alarma = None
+        o.ia, o.vel = "aparcado", 0.0
+        o.remolcado_por = g
+        g.remolque = o
+        self.son("grua_cabrestante", xy=(o.x, o.y), vol=0.8)
+        self.son("cadenas_grua", xy=(o.x, o.y), vol=0.8)
+        self.decir(frase("frases_enganchar", vehiculo=o.nombre.lower()), True)
+        if not self.es_mio(o):
+            o.robado = True
+            if AJ("grua_delito") > 0:
+                self.delito(AJ("grua_delito"), tr("llevarte un coche ajeno con la grúa"))
+
+    def vc_soltar(self, hablar=True):
+        g = self.j.veh
+        o = getattr(g, "remolque", None) if g is not None else None
+        if o is None:
+            return
+        g.remolque = None
+        o.remolcado_por = None
+        self._vc_poner_detras(g, o)
+        self.son("cadenas_grua", xy=(o.x, o.y), vol=0.8, tono=0.9)
+        nombre = o.nombre.lower()
+        l = self.lugar_cercano(25)
+        if l is not None and l.tipo == "desguace" and not self.es_mio(o):
+            from . import desguace
+            n = desguace.precio(self, o)
+            if n > 0 and not desguace.cupo_lleno(self, l):
+                self.quitar_vehiculo(o)
+                desguace.apuntar_venta(self, l, o)
+                self.j.stats["vendidos"] += 1
+                self.decir(frase("frases_desguace", vehiculo=nombre, euros=n), True)
+                self.dar_dinero(n)
+                return
+            self.decir((desguace.frase_lleno() if n > 0 else desguace.por_que_no(o)), True)
+            return
+        if l is not None and l.tipo == "taller":
+            if self.es_mio(o):
+                return self.decir(frase("frases_taller_tuyo", vehiculo=nombre), True)
+            self.quitar_vehiculo(o)
+            n = int(AJ("grua_taller"))
+            self.decir(frase("frases_taller", vehiculo=nombre, euros=n), True)
+            if n > 0:
+                self.dar_dinero(n)
+            return
+        if hablar:
+            self.decir(frase("frases_soltar", vehiculo=nombre), True)
+
+    def _vc_poner_detras(self, g, o):
+        rad = math.radians(g.rumbo)
+        dist = AJ("grua_distancia")
+        o.x, o.y = g.x - math.sin(rad) * dist, g.y - math.cos(rad) * dist
+        o.rumbo, o.dir, o.vel = g.rumbo, g.dir, 0.0
+
+    def _vc_remolque_paso(self, dt):
+        for g in self.vehiculos:
+            o = getattr(g, "remolque", None)
+            if o is None:
+                continue
+            if g.muerto or o.muerto or o not in self.vehiculos:
+                g.remolque = None
+                o.remolcado_por = None
+                continue
+            self._vc_poner_detras(g, o)
+            tope = g.modelo["vel_max"] * AJ("grua_vel_factor")
+            if g.vel > tope:
+                g.vel = tope
+
+    def vc_tecla_x(self):
+        """La X al volante: la manguera en un camión de bomberos y el gancho en una grúa."""
+        v = self.j.veh
+        if es_manguera(v):
+            self.vc_alternar_manguera()
+        elif es_grua(v):
+            self.vc_grua()
+        else:
+            self.decir(tr("Al volante, la X abre la manguera de un camión de bomberos y engancha o suelta un coche con una grúa."), True)
+
+    # ================================================================ cada fotograma
+    def actualizar_vehiculos_calle(self, dt):
+        self._vc_lesion_paso(dt)
+        if self.transicion:
+            return
+        self._vc_fuegos_paso(dt)
+        self._vc_bomberos_paso(dt)
+        self._vc_manguera_paso(dt)
+        self._vc_remolque_paso(dt)
+        self._vc_aviso_pie()

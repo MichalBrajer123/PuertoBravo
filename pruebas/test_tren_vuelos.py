@@ -108,6 +108,7 @@ def test_el_tren_pasa_para_en_la_estacion_y_se_oye(robot):
 def test_pisar_la_via_avisa_y_el_tren_arrolla(robot):
     p = robot.nueva_partida()
     p.cfg["anunciar_superficie"] = True
+    p.cfg["atropellos_realistas"] = False                        # lo de antes: un golpe que quita salud (los realistas, en test_181_vehiculos_calle.py)
     m = _ir_a(robot, "villaseca")
     # un punto de la vía lejos del andén, hacia el este
     s = m.tren_parada + 90 if m.tren_parada + 90 < m.tren_largo - 5 else m.tren_parada - 90

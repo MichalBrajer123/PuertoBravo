@@ -1462,6 +1462,7 @@ def _ocio():
     _sonidos_tactica(S)
     _sonidos_banda(S)
     _sonidos_rocaviva(S)
+    _sonidos_vehiculos_calle(S)
     return S
 
 
@@ -2754,6 +2755,86 @@ def _sonidos_rocaviva(S):
     for t0 in np.arange(0.0, d, 1.0 / 9):                        # la caja basculante que tiembla sobre el chasis
         _poner(caja, _filtro(r.standard_normal(int(SR * 0.03)), 400, 2500) * _decae(0.03, 0.008), t0, r.uniform(0.15, 0.3))
     S["motor_rv_volquete"] = _norm(np.tanh((x + caja) * 1.2), 0.55)
+def _sonidos_vehiculos_calle(S):
+    """Los vehículos en la calle (1.8.1, vehiculos_calle.py): el atropello de algo pesado, un hueso que se rompe, el golpe contra
+    la chapa de un coche parado y el aviso de que tienes uno delante, la sirena de los bomberos, la manguera, el fuego que se
+    apaga, los restos que arden, las cadenas de la grúa, un chorro de agua que empapa a alguien y el pie que se arrastra.
+    Cada uno con su propia semilla (9001 a 9011), para no cambiar ningún otro, y el aviso del coche distinto de las señales
+    de orientación (la pared del escáner es un seno de 440 Hz; el sonar, uno de 1500)."""
+    r = np.random.default_rng(9001)                              # el atropello de algo pesado: un golpe sordo enorme, chapa que retumba y cristales
+    ap = np.zeros(int(SR * 1.4))
+    _poner(ap, _filtro(r.standard_normal(int(SR * 0.6)), 25, 220) * _decae(0.6, 0.16, 0.002) + 0.8 * _seno(48, 0.6) * _decae(0.6, 0.2), 0.0, 1.0)
+    _poner(ap, _metal(r.uniform(140, 190), 1.0, 0.25, r) * 0.45, 0.01, 0.7)
+    _poner(ap, _filtro(r.standard_normal(int(SR * 0.5)), 2500, 9000) * _decae(0.5, 0.09, 0.001), 0.05, 0.25)
+    S["atropello_pesado"] = _norm(_bordes(_filtro(ap, hi=7000), 10), 0.8)
+    r = np.random.default_rng(9002)                              # un hueso que se rompe: un chasquido seco y astillado, como una rama verde
+    hu = np.zeros(int(SR * 0.45))
+    for k in range(5):
+        _poner(hu, _filtro(r.standard_normal(int(SR * 0.025)), 900, 6000) * _decae(0.025, 0.004, 0.0003), 0.0 + k * r.uniform(0.006, 0.014), r.uniform(0.5, 1.0))
+    _poner(hu, _filtro(r.standard_normal(int(SR * 0.12)), 150, 900) * _decae(0.12, 0.025), 0.01, 0.6)
+    S["hueso_roto"] = _norm(_bordes(hu, 3), 0.6)
+    r = np.random.default_rng(9003)                              # andar contra un coche parado: el golpe hueco contra la chapa de la puerta, que vibra
+    gc = np.zeros(int(SR * 0.55))
+    _poner(gc, _filtro(r.standard_normal(int(SR * 0.08)), 120, 900) * _decae(0.08, 0.02), 0.0, 0.8)
+    for f, g in ((310.0, 1.0), (523.0, 0.6), (871.0, 0.35), (1290.0, 0.2)):
+        _poner(gc, _seno(f, 0.5, r.uniform(0, 6)) * _decae(0.5, 0.09, 0.001), 0.0, g * 0.5)
+    S["golpe_chapa"] = _norm(_bordes(_filtro(gc, hi=4000), 4), 0.6)
+    r = np.random.default_rng(9004)                              # el aviso de un coche parado delante: dos toques suaves de nudillo en una chapa hueca
+    av = np.zeros(int(SR * 0.3))
+    for t0, g in ((0.0, 1.0), (0.12, 0.7)):
+        toque = (_seno(760, 0.12) + 0.45 * _seno(1180, 0.12) + 0.2 * _seno(1930, 0.12)) * _decae(0.12, 0.03, 0.0008)
+        _poner(av, toque + 0.15 * _filtro(r.standard_normal(int(SR * 0.12)), 1500, 5000) * _decae(0.12, 0.006, 0.0003), t0, g)
+    S["aviso_coche"] = _norm(_bordes(av, 3), 0.45)
+    r = np.random.default_rng(9005)                              # la sirena de los bomberos: un aullido grave que sube y baja despacio, con su bocina
+    d = 3.0
+    tv = _t(d)
+    fs = 420 + 380 * (0.5 - 0.5 * np.cos(PI2 * tv / d))
+    fase_s = PI2 * np.cumsum(fs) / SR
+    si = np.sin(fase_s) + 0.35 * np.sin(2 * fase_s) + 0.15 * np.sign(np.sin(fase_s))
+    _poner(si, (_sierra(233, 0.35) + _sierra(277, 0.35)) * np.minimum(1.0, _t(0.35) / 0.02) * np.minimum(1.0, (0.35 - _t(0.35)) / 0.05) * 0.5, 2.4, 1.0)
+    S["sirena_bomberos"] = _norm(_bucle(_filtro(si + 0.01 * r.standard_normal(len(si)), 150, 3200)), 0.5)
+    r = np.random.default_rng(9006)                              # la manguera: el chorro de agua a presión, un siseo ancho con el golpeteo del agua al caer
+    d = 3.0
+    tv = _t(d)
+    ma = _filtro(r.standard_normal(len(tv)), 1200, 7000) * (0.8 + 0.2 * _filtro(r.standard_normal(len(tv)), hi=8)) * 0.6
+    ma += _filtro(r.standard_normal(len(tv)), 150, 900) * (0.6 + 0.4 * np.sin(PI2 * 3.1 * tv)) * 0.4
+    S["manguera"] = _norm(_bucle(ma, 120), 0.5)
+    r = np.random.default_rng(9007)                              # el fuego que se apaga: el siseo del vapor que se va y unas gotas
+    fa = np.zeros(int(SR * 1.6))
+    tv = _t(1.3)
+    _poner(fa, _filtro(r.standard_normal(len(tv)), 2500, 10000) * np.exp(-tv / 0.45) * np.minimum(1.0, tv / 0.03), 0.0, 1.0)
+    for k in range(6):
+        f0 = r.uniform(900, 1700)
+        _poner(fa, _barrido(f0, f0 * 1.6, 0.03) * _decae(0.03, 0.01, 0.001), 0.6 + k * r.uniform(0.08, 0.15), 0.25)
+    S["fuego_apagado"] = _norm(_bordes(fa, 10), 0.5)
+    r = np.random.default_rng(9008)                              # los restos que arden: chisporroteo de plástico y goma, más grave que una hoguera, y chapa que cruje
+    d = 4.0
+    tv = _t(d)
+    ra = _filtro(r.standard_normal(len(tv)), 120, 1800) * (0.55 + 0.45 * _filtro(r.standard_normal(len(tv)), hi=6)) * 0.6
+    for t0 in r.uniform(0.1, 3.8, 40):
+        _poner(ra, _filtro(r.standard_normal(int(SR * 0.02)), 1500, 7000) * _decae(0.02, 0.004, 0.0003), t0, r.uniform(0.2, 0.6))
+    for t0 in (1.1, 2.9):
+        _poner(ra, _metal(r.uniform(300, 420), 0.4, 0.1, r) * 0.15, t0, 0.5)
+    S["restos_ardiendo"] = _norm(_bucle(ra, 150), 0.5)
+    r = np.random.default_rng(9009)                              # las cadenas de la grúa: eslabones que golpean y se arrastran, y el gancho que encaja
+    ca = np.zeros(int(SR * 1.3))
+    for k in range(10):
+        f0 = r.uniform(1800, 3200)
+        _poner(ca, (_seno(f0, 0.12) + 0.5 * _seno(f0 * 1.37, 0.12)) * _decae(0.12, 0.025, 0.0005), 0.04 + k * r.uniform(0.06, 0.1), r.uniform(0.3, 0.7))
+    _poner(ca, _metal(r.uniform(420, 520), 0.4, 0.09, r) * 0.6, 1.0, 1.0)
+    S["cadenas_grua"] = _norm(_bordes(ca, 5), 0.55)
+    r = np.random.default_rng(9010)                              # un chorro que empapa a alguien: el golpe de agua contra la ropa y lo que chorrea
+    sp = np.zeros(int(SR * 0.9))
+    _poner(sp, _filtro(r.standard_normal(int(SR * 0.3)), 600, 6000) * _decae(0.3, 0.08, 0.004), 0.0, 1.0)
+    _poner(sp, _filtro(r.standard_normal(int(SR * 0.15)), 100, 600) * _decae(0.15, 0.04), 0.0, 0.5)
+    for k in range(7):
+        f0 = r.uniform(1000, 2000)
+        _poner(sp, _barrido(f0, f0 * 1.5, 0.02) * _decae(0.02, 0.008, 0.001), 0.3 + k * r.uniform(0.05, 0.08), 0.2)
+    S["salpicon"] = _norm(sp, 0.5)
+    r = np.random.default_rng(9011)                              # el pie que se arrastra: la suela que roza el suelo, un roce corto y áspero
+    tv = _t(0.35)
+    pa = _filtro(r.standard_normal(len(tv)), 400, 3000) * np.sin(np.pi * tv / 0.35) ** 1.5 * (0.7 + 0.3 * np.sin(PI2 * 22 * tv))
+    S["pie_arrastra"] = _norm(_bordes(pa, 6), 0.35)
 
 
 def _sonidos_acustica(S):
@@ -2845,7 +2926,7 @@ def _sonidos_acustica(S):
 
 # Sonidos que el juego reproduce en bucle: si los sustituyes, el final debe empalmar con el principio.
 PREFIJOS_BUCLE = ("amb_", "motor_", "lugar_", "loc_")
-BUCLES = {"amb_pabellon", "control_policia", "avion", "tren", "tranvia", "bajo_agua", "rodadura", "alarma", "sirena", "sirena_ambulancia", "fuego", "ganzua", "intermitente", "lluvia", "latido", "multitud", "helicoptero_policia", "guardacostas", "freno_tren", "paso_nivel", "caballos_galope", "viento_caida", "paracaidas_planeo", "propulsor", "lluvia_suelo", "lluvia_charco", "lluvia_cabina", "lluvia_chapa", "musica_local", "charla", "nave_iglesia", "procesion_banda", "estadio_publico", "aula_clase", "biblioteca_sala", "galeria_mina", "perforadora", "alarma_grisu", "surco_tierra", "ferry_motor", "olas_casco", "museo_sala", "planetario", "grupo_visita", "cementerio", "carcel_ambiente", "sala_juicio", "radio_taller", "taller_ambiente"}
+BUCLES = {"amb_pabellon", "control_policia", "avion", "tren", "tranvia", "bajo_agua", "rodadura", "alarma", "sirena", "sirena_ambulancia", "fuego", "ganzua", "intermitente", "lluvia", "latido", "multitud", "helicoptero_policia", "guardacostas", "freno_tren", "paso_nivel", "caballos_galope", "viento_caida", "paracaidas_planeo", "propulsor", "lluvia_suelo", "lluvia_charco", "lluvia_cabina", "lluvia_chapa", "musica_local", "charla", "nave_iglesia", "procesion_banda", "estadio_publico", "aula_clase", "biblioteca_sala", "galeria_mina", "perforadora", "alarma_grisu", "surco_tierra", "ferry_motor", "olas_casco", "museo_sala", "planetario", "grupo_visita", "cementerio", "carcel_ambiente", "sala_juicio", "radio_taller", "taller_ambiente", "sirena_bomberos", "manguera", "restos_ardiendo"}
 
 
 def es_bucle(nombre):
