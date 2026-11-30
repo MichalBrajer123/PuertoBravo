@@ -89,6 +89,10 @@ class Charla:
         if j.veh:
             return
         q = self.persona_para_hablar()
+        if q is not None and getattr(q, "tag", None) == "protagonista":       # otro de tus protagonistas (vida_protagonista.py)
+            from . import menus_vida_prot
+            if menus_vida_prot.hablar_protagonista(self, q):
+                return
         if q is None and self.sv_hablar_cerca():                 # en un servidor: hablarle al jugador que tienes al lado
             return
         if q is None:
@@ -139,6 +143,9 @@ class Charla:
         self.son("murmullo", xy=(q.x, q.y), vol=0.5)
         if intencion == "saludar":
             self._trato(f, c["saludo"] if f["frases"] <= 2 else 1)
+            comenta = self.vp_al_saludar(nombre, f) if f["frases"] <= 2 else ""      # tu aspecto: cuenta, y a veces lo comenta (vida_protagonista.py)
+            if comenta:
+                return comenta
             return random.choice([tr('{nombre}: Hola, ¿qué tal? Aquí andamos.').format(nombre=(nombre)), tr('{nombre}: Buenas. ¿Nos conocemos?').format(nombre=(nombre)), tr('{nombre}: Hombre, muy buenas.').format(nombre=(nombre)), tr('{nombre}: Hola. Soy {nombre}, {oficio}.').format(nombre=(nombre), oficio=(f['oficio']))])
         if intencion == "trabajo_npc":
             self._trato(f, 2)

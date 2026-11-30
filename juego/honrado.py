@@ -617,6 +617,12 @@ class Honrado:
             self.decir(motivo, True)
             return False
         j, h = self.j, self.hon()
+        rechazo, impresion = self.vp_entrevista(c)               # la primera impresión: tu aspecto cuenta (vida_protagonista.py)
+        if rechazo:
+            h["vetos"][c["id"]] = self.dia + 2
+            self.app.son("error")
+            self.decir(impresion, True)
+            return False
         g = random.choice("hm")
         jefe = f"{random.choice(G.nombres(g))} {random.choice(G.lista('apellidos'))}"
         from . import genero
@@ -631,7 +637,10 @@ class Honrado:
         p = c["puestos"][k]
         self._hon_sv_contrato("firmar", empleo=c["id"], puesto=k)       # en un servidor, la nómina la paga él: que lo sepa
         self.son("mision_ok", cat="interfaz")
-        self.decir(AJ.frase("frases_firma", empresa=c["empresa"], jefe=jefe, caracter=caracter, puesto=p["nombre"], cupo=int(_n(p, "cupo", 3)),
+        if impresion and self.vp_impresion("entrevista")[0] > 0:
+            from .vida_protagonista import AJ as VPA
+            j.contrato["meritos"] += VPA.entero("entrevista_merito")      # buena primera impresión: empiezas con algo a favor
+        self.decir((impresion + " " if impresion else "") + AJ.frase("frases_firma", empresa=c["empresa"], jefe=jefe, caracter=caracter, puesto=p["nombre"], cupo=int(_n(p, "cupo", 3)),
                             dias=AJ.entero("periodo_dias"), sueldo=int(_n(p, "sueldo"))) + (tr(" Tu carta de recomendación te ha ahorrado el primer escalón.") if k else ""), True)
         return True
 

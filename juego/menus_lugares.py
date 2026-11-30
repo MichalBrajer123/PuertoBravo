@@ -647,17 +647,20 @@ def gimnasio(p, l):
     j = p.j
 
     def entrenar():
+        cuerpo = p.vp_cuerpo_activo()                            # con el cuerpo que cambia, entrenar sigue sirviendo aunque la salud esté al máximo
         if j.gimnasio_dia == p.dia:
             p.app.decir(tr("Ya has entrenado hoy. Tienes agujetas hasta en las pestañas."), True)
-        elif j.salud_max >= 150:
+        elif j.salud_max >= 150 and not cuerpo:
             p.app.decir(tr("Estás en tu mejor forma. Ya no puedes mejorar más."), True)
         elif p.pagar(p.precio("gimnasio", 60)):
             j.gimnasio_dia = p.dia
+            maximo = j.salud_max >= 150
             j.salud_max = min(150.0, j.salud_max + 5)
             j.salud = j.salud_max
             p.pasar_horas(2)
             p.son("lugar_gimnasio", cat="interfaz")
-            p.app.decir(tr('Dos horas de pesas y saco. Tu salud máxima sube a {int}.').format(int=(int(j.salud_max))), True)
+            p.app.decir((tr("Dos horas de pesas y saco. Tu salud máxima ya está en lo más alto, {int}.") if maximo else tr('Dos horas de pesas y saco. Tu salud máxima sube a {int}.')).format(int=(int(j.salud_max)))
+                        + p.vp_entrenar(), True)
     def combate(c):
         def f():
             if p.mision or p.trabajo:

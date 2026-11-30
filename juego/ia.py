@@ -617,7 +617,7 @@ def _situacion(p, q, f):
     j = p.j
     return {"lugar": f"{barrio['nombre']}, {p.mundo.nombre}", "hora": p.hora_txt(), "llueve": bool(p.lluvia), "humor_de_ahora": random.choice(HUMORES),
             "jugador": {"nombre": j.nombre, "es": tr("una mujer") if j.genero == "m" else tr("un hombre"), "fama_en_la_calle": genero.resolver(p.reputacion_txt()), "entre_los_vecinos": genero.resolver(p.ciudadania_txt()), "le_busca_la_policia": bool(j.estrellas),
-                        "lleva_un_arma_en_la_mano": arma_a_la_vista(p)},
+                        "lleva_un_arma_en_la_mano": arma_a_la_vista(p), "su_aspecto": p.vp_aspecto_corto() or tr("normal, nada que llame la atención")},
             "personaje": {k: f[k] for k in ("nombre", "genero", "edad", "oficio", "caracter", "confianza")}}
 
 
@@ -627,6 +627,9 @@ def texto_local(ficha, sit, texto):
     trato = tr("No os conocéis.") if -15 < c < 15 else tr("Os lleváis bien.") if c >= 15 else tr("No te cae bien.")
     arma = sit["jugador"]["lleva_un_arma_en_la_mano"]
     extra = (tr(" Lleva en la mano: {arma}.").format(arma=arma)) if arma else ""
+    aspecto = sit["jugador"].get("su_aspecto")
+    if aspecto:
+        extra += tr(" Su aspecto: {aspecto}.").format(aspecto=aspecto)
     return (tr('Eres {nombre}, {edad} años, {oficio}. Eres una persona {desc_ia} y ahora estás {humor_de_ahora}. Estás en {lugar}, son {hora}{v}. Te habla {nombre2}. {trato}{extra}\nTe dice: {v2}\nContestas:').format(nombre=(ficha['nombre']), edad=(ficha['edad']), oficio=(ficha['oficio']), desc_ia=(gente.caracter(ficha['caracter'])['desc_ia']), humor_de_ahora=(sit['humor_de_ahora']), lugar=(sit['lugar']), hora=(sit['hora']), v=(tr(' y llueve') if sit['llueve'] else ''), nombre2=(sit['jugador']['nombre']), trato=(trato), extra=(extra), v2=(texto[:300])))
 
 

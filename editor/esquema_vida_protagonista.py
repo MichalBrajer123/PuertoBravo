@@ -1,0 +1,277 @@
+"""Esquema del editor para la vida del protagonista (versión 1.8.2, issue 60; data/datos/vida_protagonista.json,
+juego/vida_protagonista.py): los números y las frases, los cortes de pelo, las barbas, los tatuajes y sus zonas, los
+estudios en lugares que ya existen, los canales de la tele, los programas, las preguntas del concurso, los juegos de la
+consola, los sucesos que cuentan la tele y la red, lo que se puede publicar, los perfiles de la aplicación de citas y los
+trabajos a dos entre tus protagonistas."""
+from juego.i18n import tr
+from juego import vida_protagonista
+
+
+def c(k, e, t="texto", ayuda="", **kw):
+    d = {"k": k, "e": e, "t": t, "ayuda": ayuda}
+    d.update(kw)
+    return d
+
+
+_G_ASPECTO = tr("El aspecto y lo que dice la gente")
+_G_CUERPO = tr("El cuerpo")
+_G_TELE = tr("La tele y la consola")
+_G_RED = tr("La red social y las citas")
+_G_PROTAS = tr("Los protagonistas")
+
+# clave: (etiqueta, grupo, ayuda, mínimo, máximo)
+_NUMEROS = {
+    "pelo_dura": (tr("Días que dura un corte que no dice los suyos"), _G_ASPECTO, tr("Luego pide un repaso, y al doble ya está sin arreglar."), 1, 365),
+    "pelo_natural_dias": (tr("Días hasta que el pelo de siempre está sin arreglar"), _G_ASPECTO, "", 2, 365),
+    "barba_dura": (tr("Días que dura una barba arreglada"), _G_ASPECTO, "", 1, 365),
+    "afeitado_dura": (tr("Días que dura un afeitado antes de que asome la barba"), _G_ASPECTO, "", 0, 60),
+    "barba_natural_dias": (tr("Días sin afeitar hasta que la barba se ve descuidada"), _G_ASPECTO, "", 1, 365),
+    "novedad_dias": (tr("Días que la gente comenta un cambio de aspecto"), _G_ASPECTO, "", 1, 60),
+    "comentario_pct": (tr("Probabilidad de que lo comente alguien al saludarte, por ciento"), _G_ASPECTO, "", 0, 100),
+    "comentario_calle_cada": (tr("Segundos reales entre comentarios al pasar por la calle, como poco"), _G_ASPECTO, "", 10, 100000),
+    "comentario_calle_pct": (tr("Probabilidad de un comentario al pasar, por ciento"), _G_ASPECTO, "", 0, 100),
+    "fama_por_punto": (tr("Fama de más que ganas por cada punto de imagen en la calle, por ciento"), _G_ASPECTO, tr("Con imagen negativa, de menos."), 0, 100),
+    "trato_por_punto": (tr("Confianza de más al saludar por cada punto de imagen"), _G_ASPECTO, "", 0, 50),
+    "entrevista_rechazo_pct": (tr("Probabilidad de que no te cojan por cada punto de mala impresión, por ciento"), _G_ASPECTO, "", 0, 100),
+    "entrevista_merito": (tr("Méritos con los que empiezas en el contrato si das buena impresión"), _G_ASPECTO, "", 0, 20),
+    "pareja_gusta": (tr("Relación que sube si a tu pareja le gusta tu cambio"), _G_ASPECTO, "", 0, 100),
+    "pareja_disgusta": (tr("Relación que baja si no le gusta"), _G_ASPECTO, "", 0, 100),
+    "banda_lealtad": (tr("Lealtad que gana tu banda si tu imagen impone"), _G_ASPECTO, "", 0, 100),
+    "laser_factor": (tr("Lo que cuesta quitar un tatuaje con láser, veces su precio"), _G_ASPECTO, "", 0.1, 20),
+    "dolor_animo": (tr("Ánimo que se pierde cada vez que aguantas el dolor de un tatuaje"), _G_ASPECTO, "", 0, 100),
+    "seg_corto": (tr("Segundos reales de un momento corto de una escena"), _G_ASPECTO, tr("Con Intro se pasa antes."), 0.5, 60),
+    "seg_medio": (tr("Segundos de un momento normal"), _G_ASPECTO, "", 0.5, 60),
+    "peso_inicial": (tr("Peso al empezar, sobre cien"), _G_CUERPO, tr("Cincuenta es lo normal."), 10, 100),
+    "forma_inicial": (tr("Forma física al empezar, sobre cien"), _G_CUERPO, "", 5, 100),
+    "gasto_base": (tr("Comida al día que no engorda"), _G_CUERPO, tr("En puntos de hambre: una comida normal son unos 45."), 0, 1000),
+    "gasto_km_pie": (tr("Comida que se quema por cada kilómetro a pie"), _G_CUERPO, "", 0, 1000),
+    "gasto_km_nado": (tr("Comida que se quema por cada kilómetro nadando"), _G_CUERPO, "", 0, 1000),
+    "gasto_gimnasio": (tr("Comida que se quema en cada entrenamiento"), _G_CUERPO, "", 0, 1000),
+    "peso_por_punto": (tr("Peso que se gana por cada punto de comida de más"), _G_CUERPO, "", 0.001, 1),
+    "adelgaza_por_punto": (tr("Peso que se pierde por cada punto de comida de menos"), _G_CUERPO, "", 0.001, 1),
+    "peso_dia_max": (tr("Peso que cambia como mucho en un día"), _G_CUERPO, "", 0.1, 20),
+    "forma_gimnasio": (tr("Forma que da cada entrenamiento en el gimnasio"), _G_CUERPO, "", 0.1, 50),
+    "forma_km": (tr("Forma que da cada kilómetro andando"), _G_CUERPO, tr("Nadar cuenta el triple."), 0, 10),
+    "forma_km_max": (tr("Forma que dan andar y nadar en un día, como mucho"), _G_CUERPO, "", 0.1, 50),
+    "forma_baja_dia": (tr("Forma que se pierde cada día sin moverse"), _G_CUERPO, "", 0, 20),
+    "peso_lento": (tr("Peso desde el que vas más lento"), _G_CUERPO, "", 10, 110),
+    "vel_peso": (tr("Velocidad que se pierde por cada punto de peso de más"), _G_CUERPO, "", 0, 0.1),
+    "vel_forma": (tr("Velocidad que se gana por cada punto de forma por encima de cincuenta"), _G_CUERPO, "", 0, 0.1),
+    "vel_min": (tr("Velocidad a pie más baja, veces la normal"), _G_CUERPO, "", 0.3, 1),
+    "vel_max": (tr("Velocidad a pie más alta, veces la normal"), _G_CUERPO, "", 1, 2),
+    "golpe_forma": (tr("Fuerza de los golpes por cada punto de forma"), _G_CUERPO, "", 0, 0.1),
+    "golpe_min": (tr("Fuerza de los golpes más baja, veces la normal"), _G_CUERPO, "", 0.1, 1),
+    "golpe_max": (tr("Fuerza de los golpes más alta, veces la normal"), _G_CUERPO, "", 1, 5),
+    "aguante_peso": (tr("Cansancio de más al nadar por cada punto de peso de más"), _G_CUERPO, "", 0, 0.2),
+    "peso_delgado": (tr("Peso por debajo del cual se te ve muy delgado"), _G_CUERPO, "", 1, 100),
+    "peso_lleno": (tr("Peso desde el que se te ve rellenito"), _G_CUERPO, "", 1, 110),
+    "peso_sobrepeso": (tr("Peso desde el que tienes kilos de más"), _G_CUERPO, "", 1, 110),
+    "peso_obeso": (tr("Peso desde el que tienes bastante sobrepeso"), _G_CUERPO, "", 1, 110),
+    "forma_floja": (tr("Forma por debajo de la cual estás en baja forma"), _G_CUERPO, "", 1, 100),
+    "forma_buena": (tr("Forma desde la que estás en forma"), _G_CUERPO, "", 1, 100),
+    "forma_fuerte": (tr("Forma desde la que estás muy fuerte"), _G_CUERPO, "", 1, 100),
+    "tele_horas": (tr("Horas de ver la tele un rato"), _G_TELE, "", 0.1, 12),
+    "tele_animo": (tr("Ánimo que da la tele"), _G_TELE, "", 0, 100),
+    "sofa_factor": (tr("Veces que multiplica el ánimo un buen sofá"), _G_TELE, "", 1, 10),
+    "pelicula_horas": (tr("Horas de una película que no dice las suyas"), _G_TELE, "", 0.1, 12),
+    "pelicula_animo": (tr("Ánimo que da una película, una vez al día"), _G_TELE, "", 0, 100),
+    "concurso_horas": (tr("Horas del concurso"), _G_TELE, "", 0.1, 12),
+    "concurso_premio": (tr("Premio del espectador por acertarlo todo"), _G_TELE, tr("Con cero, no hay premio."), 0, 100000),
+    "concurso_llamada": (tr("Lo que cuesta la llamada al concurso"), _G_TELE, "", 0, 1000),
+    "concurso_animo": (tr("Ánimo por cada acierto"), _G_TELE, "", 0, 100),
+    "noticias_n": (tr("Noticias del informativo"), _G_TELE, "", 1, 20),
+    "pareja_tele_afinidad": (tr("Relación que sube al ver algo con tu pareja, una vez al día"), _G_TELE, "", 0, 100),
+    "consola_precio": (tr("Precio de la consola"), _G_TELE, "", 0, 100000),
+    "juego_precio": (tr("Precio de un juego que no dice el suyo"), _G_TELE, "", 0, 100000),
+    "consola_animo": (tr("Ánimo que da jugar a la consola, una vez al día"), _G_TELE, "", 0, 100),
+    "consola_horas": (tr("Horas de una partida en la consola"), _G_TELE, "", 0.05, 12),
+    "record_animo": (tr("Ánimo de más por batir tu récord"), _G_TELE, "", 0, 100),
+    "seg_tele": (tr("Segundos reales entre noticia y noticia o escena y escena"), _G_TELE, "", 0.5, 60),
+    "red_feed": (tr("Publicaciones que se leen de una vez en la red"), _G_RED, "", 3, 50),
+    "seguidores_iniciales": (tr("Seguidores al empezar"), _G_RED, "", 0, 100000),
+    "publicar_dia": (tr("Publicaciones al día, como mucho"), _G_RED, "", 1, 50),
+    "likes_por_seguidor": (tr("«Me gusta» por cada seguidor"), _G_RED, "", 0, 1),
+    "seguidores_post": (tr("Seguidores nuevos por publicación"), _G_RED, "", 0, 1000),
+    "seguidores_fama": (tr("Seguidores de más por cada punto de fama"), _G_RED, "", 0, 10),
+    "policia_pct": (tr("Probabilidad de que la policía lea lo que escribes sobre un delito, por ciento"), _G_RED, "", 0, 100),
+    "policia_puntos": (tr("Puntos de búsqueda si la policía lo lee"), _G_RED, "", 0.1, 100),
+    "likes_animo": (tr("Ánimo cuando algo tuyo gusta mucho"), _G_RED, "", 0, 100),
+    "perfiles_dia": (tr("Perfiles nuevos al día en la aplicación de citas"), _G_RED, "", 1, 50),
+    "match_pct": (tr("Probabilidad de coincidir, por ciento"), _G_RED, "", 0, 100),
+    "match_atractivo": (tr("Probabilidad de más por cada punto de atractivo"), _G_RED, tr("Tu imagen, ir limpio, estar en forma y la ropa de su estilo."), 0, 50),
+    "chat_afinidad": (tr("Afinidad que da un buen mensaje"), _G_RED, "", 1, 50),
+    "afinidad_inicial": (tr("Relación con la que entra en tu vida social"), _G_RED, "", 0, 100),
+    "mensajes_quedar": (tr("Mensajes antes de poder quedar"), _G_RED, "", 0, 20),
+    "max_protagonistas": (tr("Protagonistas en una partida, como mucho"), _G_PROTAS, "", 1, 10),
+    "horas_cambio": (tr("Horas que pasan al cambiar de protagonista"), _G_PROTAS, "", 0, 48),
+    "cruce_metros": (tr("Metros a los que te cruzas con otro de tus protagonistas"), _G_PROTAS, "", 5, 500),
+    "pedir_pct": (tr("Parte de su dinero que te deja si se lo pides, por ciento"), _G_PROTAS, "", 0, 100),
+    "trabajo_exito": (tr("Probabilidad de que salga bien un trabajo a dos que no dice la suya, por ciento"), _G_PROTAS, "", 0, 100),
+    "trabajo_por_nivel": (tr("Probabilidad de más por cada nivel de la habilidad de los dos"), _G_PROTAS, "", 0, 50),
+}
+_FRASES = {
+    "barba_generos": (tr("Géneros con barba"), tr("h, hombre; m, mujer. Uno por línea.")),
+    "estilos_imagen": (tr("Estilos de imagen"), tr("identificador=cómo se dice, uno por línea.")),
+    "estilos_entrevista": (tr("Lo que suma cada estilo de ropa en una entrevista"), tr("estilo=número, uno por línea.")),
+    "frases_calle_bien": (tr("La gente, de tu cambio, si impones"), "{n} y {que}"), "frases_calle_mal": (tr("La gente, de tu cambio, si da risa"), "{n} y {que}"),
+    "frases_calle_neutro": (tr("La gente, de un cambio que ni fu ni fa"), "{n} y {que}"), "frases_calle_fuerte": (tr("La gente, de que estás fuerte"), "{n}"),
+    "frases_calle_peso": (tr("La gente, de que has cogido peso"), "{n}"), "frases_calle_delgado": (tr("La gente, de que has adelgazado mucho"), "{n}"),
+    "frases_pareja_gusta": (tr("Tu pareja, si le gusta tu cambio"), "{n} y {que}"), "frases_pareja_no": (tr("Tu pareja, si no le gusta"), "{n} y {que}"),
+    "frases_pareja_neutro": (tr("Tu pareja, si no lo tiene claro"), "{n} y {que}"), "frases_pareja_cuerpo": (tr("Tu pareja, de tu cuerpo"), "{n}"),
+    "frases_banda_bien": (tr("Tu banda, si tu imagen impone"), "{n} y {que}"), "frases_banda_mal": (tr("Tu banda, si da risa"), "{n} y {que}"),
+    "frases_entrevista_bien": (tr("Entrevista: buena impresión"), "{que}"), "frases_entrevista_mal": (tr("Entrevista: mala impresión"), "{que}"),
+    "frases_entrevista_rechazo": (tr("Entrevista: no te cogen"), "{que}"),
+    "frases_pelo_crece": (tr("Te ha crecido el pelo"), ""), "frases_barba_crece": (tr("La barba está descuidada"), ""), "frases_afeitarte": (tr("Te afeitas en casa"), ""),
+    "frases_peso_sube": (tr("Has cogido peso"), ""), "frases_peso_baja": (tr("Has perdido peso"), ""), "frases_forma_sube": (tr("Estás en mejor forma"), ""),
+    "frases_forma_baja": (tr("Pierdes forma"), ""), "frases_ropa_aprieta": (tr("La ropa aprieta"), ""), "frases_ropa_holgada": (tr("La ropa queda holgada"), ""),
+    "frases_tele_encender": (tr("Enciendes la tele"), ""), "frases_noticias_entrada": (tr("Empieza el informativo"), ""), "frases_noticias_cierre": (tr("Acaba el informativo"), ""),
+    "noticias_ciudad": (tr("Noticias de la ciudad, de relleno"), ""), "frases_concurso_entrada": (tr("Empieza el concurso"), ""),
+    "frases_concurso_acierto": (tr("Concurso: aciertas"), ""), "frases_concurso_fallo": (tr("Concurso: fallas"), "{correcta}"),
+    "frases_concurso_premio": (tr("Concurso: el premio del espectador"), "{euros}"), "frases_concurso_final": (tr("Concurso: el final"), "{n} y {total}"),
+    "frases_tele_pareja": (tr("Tu pareja ve la tele contigo"), "{n}"), "frases_concurso_pareja": (tr("Tu pareja juega al concurso"), "{n}"),
+    "frases_futbol_no": (tr("Hoy no hay fútbol"), ""), "frases_consola_pareja": (tr("Tu pareja juega a la consola contigo"), "{n}"),
+    "publicaciones_gente": (tr("Lo que publica la gente de la ciudad"), "{autor}, {barrio} y {ciudad}"), "frases_red_policia": (tr("La policía lee tu publicación"), ""),
+    "palabras_delito": (tr("Palabras que delatan un delito en lo que escribes"), ""), "frases_match": (tr("Coincidís en la aplicación de citas"), "{n}"),
+    "frases_no_match": (tr("No coincidís, por ahora"), "{n}"), "frases_chat_bien": (tr("Le gusta tu mensaje"), "{n}"), "frases_chat_mal": (tr("No le gusta tu mensaje"), "{n}"),
+    "frases_chat_quedar": (tr("Acepta quedar"), "{n}"), "frases_chat_quedar_no": (tr("Todavía no quiere quedar"), "{n}"),
+    "frases_mientras": (tr("Lo que ha hecho tu otro protagonista mientras no estabas"), "{n}"), "frases_cruce": (tr("Te cruzas con otro de tus protagonistas"), "{n} y {donde}"),
+    "frases_charla_prot": (tr("Charlas con otro de tus protagonistas"), "{n} y {dinero}"), "frases_cambio": (tr("Cambias de protagonista"), "{n}"),
+    "frases_llamada_prot": (tr("Llamas a otro de tus protagonistas"), "{n} y {donde}"), "frases_pide_dinero_si": (tr("Te deja dinero"), "{n} y {euros}"),
+    "frases_pide_dinero_no": (tr("No te puede dejar dinero"), "{n}"),
+    "casas_iniciales": (tr("Casas donde empieza a vivir un protagonista nuevo, por orden"), tr("El identificador de cada lugar, uno por línea: la primera que no sea de otro.")),
+}
+
+
+def _campos():
+    aj = vida_protagonista.AJ
+    campos = [c("id", tr("Identificador"), req=True, defecto="general", ayuda=tr("Déjalo en general: solo se usa el primero."))]
+    for k, serie in aj._n.items():
+        e, grupo, ayuda, minimo, maximo = _NUMEROS[k]
+        decimal = not float(serie).is_integer() or maximo <= 2
+        campos.append(c(k, e, "decimal" if decimal else "entero", ayuda, minimo=minimo, maximo=maximo, grupo=grupo,
+                        defecto=int(serie) if float(serie).is_integer() else serie))
+    for k in aj._l:
+        e, huecos = _FRASES[k]
+        ayuda = huecos if k in ("barba_generos", "estilos_imagen", "estilos_entrevista", "casas_iniciales") else \
+            (tr("Una por línea; se dice una al azar. ") + (tr("Huecos: ") + huecos + "." if huecos else "")).strip()
+        campos.append(c(k, e, "textos", ayuda, grupo=tr("Frases y listas")))
+    return campos
+
+
+ESTILOS = [("clasico", tr("clásico")), ("moderno", tr("moderno")), ("rebelde", tr("rebelde")), ("deportivo", tr("deportivo"))]
+ESTILOS_ROPA = [("calle", tr("de calle")), ("deporte", tr("deportivo")), ("elegante", tr("elegante")), ("trabajo", tr("de trabajo")), ("fiesta", tr("de fiesta")),
+                ("playa", tr("de playa")), ("abrigo", tr("abrigado")), ("tactica", tr("táctico"))]
+SERVICIOS = [("pelo", tr("Cortes de pelo")), ("barba", tr("Barbas y afeitados")), ("tatuaje", tr("Tatuajes")), ("laser", tr("Quitar tatuajes con láser"))]
+TIPOS_CANAL = [("noticias", tr("El informativo")), ("concurso", tr("Un concurso de preguntas")), ("futbol", tr("El fútbol del Atlético Bravo")), ("cine", tr("Películas y series"))]
+CARACTERES = [("amable", tr("amable")), ("hablador", tr("hablador")), ("chulo", tr("chulo")), ("timido", tr("tímido")), ("seco", tr("seco"))]
+REQUIERE = [("libre", tr("Nada: siempre")), ("aspecto", tr("Haberte cambiado el aspecto estos días")), ("pareja", tr("Tener pareja")),
+            ("dinero", tr("Llevar más de mil euros")), ("cuerpo", tr("Estar en forma"))]
+_EFECTOS = tr("De menos tres a tres. Positivo suma, negativo resta.")
+_G_EFECTOS = tr("Efecto")
+
+
+def _cosa_imagen(extra=()):
+    return [c("id", tr("Identificador"), req=True), c("nombre", tr("Nombre"), req=True),
+            c("dicho", tr("Cómo lo dice la gente"), ayuda=tr("Con su artículo: «ese rapado», «la calavera». Sin valor, el nombre.")),
+            c("precio", tr("Precio"), "entero", minimo=0, maximo=1000000, defecto=20),
+            c("estilo", tr("Estilo"), "opcion", tr("A quien le guste ese estilo, le encantará."), ops=ESTILOS),
+            c("calle", tr("En la calle"), "entero", _EFECTOS, minimo=-3, maximo=3, defecto=0, grupo=_G_EFECTOS),
+            c("entrevista", tr("En una entrevista de trabajo"), "entero", _EFECTOS, minimo=-3, maximo=3, defecto=0, grupo=_G_EFECTOS)] + list(extra) + \
+        [c("desc", tr("Cómo queda"), "largo")]
+
+
+ESQUEMAS = {
+    "ajuste_vida_prot": {"titulo": tr("La vida del protagonista: números y frases"),
+                         "resumen": lambda d: tr("consola de {e} euros").format(e=d.get("consola_precio", 300)), "campos": _campos()},
+    "peinado": {"titulo": tr("Corte de pelo"), "resumen": lambda d: tr("{n}: {e} euros").format(n=d.get("nombre", "?"), e=d.get("precio", 0)), "campos": _cosa_imagen([
+        c("dura", tr("Días que dura"), "entero", tr("Luego pide un repaso, y al doble está sin arreglar."), minimo=1, maximo=365, defecto=21),
+        c("maquinilla", tr("Se hace con maquinilla"), "si_no")])},
+    "barba": {"titulo": tr("Barba"), "resumen": lambda d: tr("{n}: {e} euros").format(n=d.get("nombre", "?"), e=d.get("precio", 0)), "campos": _cosa_imagen([
+        c("dura", tr("Días que dura"), "entero", minimo=1, maximo=365, defecto=10),
+        c("afeitado", tr("Es un afeitado, sin barba"), "si_no", tr("El que se hace en casa al afeitarte es el primero así."))])},
+    "tatuaje": {"titulo": tr("Tatuaje"), "resumen": lambda d: tr("{n}: {e} euros").format(n=d.get("nombre", "?"), e=d.get("precio", 0)), "campos": _cosa_imagen([
+        c("dolor", tr("Lo que duele"), "entero", tr("De 1 a 4. Se suma al de la zona."), minimo=0, maximo=4, defecto=1),
+        c("horas", tr("Horas que lleva"), "decimal", minimo=0.25, maximo=12, defecto=1.5)])},
+    "zona_tatuaje": {"titulo": tr("Zona del cuerpo para un tatuaje"), "resumen": lambda d: str(d.get("nombre", "?")), "campos": [
+        c("id", tr("Identificador"), req=True), c("nombre", tr("Nombre"), req=True, ayuda=tr("Con su artículo: «el antebrazo».")),
+        c("de", tr("Cómo se dice detrás del tatuaje"), ayuda=tr("«del antebrazo»: «el ancla del antebrazo».")),
+        c("dolor", tr("Lo que duele"), "entero", tr("De 0 a 4. Se suma al del tatuaje."), minimo=0, maximo=4, defecto=1),
+        c("visible", tr("Se ve con ropa"), "si_no", tr("Si no se ve, en una entrevista no cuenta."), defecto=True),
+        c("precio_factor", tr("Precio, veces el del tatuaje"), "decimal", minimo=0.1, maximo=10, defecto=1.0),
+        c("calle", tr("En la calle, además"), "entero", _EFECTOS, minimo=-3, maximo=3, defecto=0, grupo=_G_EFECTOS),
+        c("entrevista", tr("En una entrevista, además"), "entero", _EFECTOS, minimo=-3, maximo=3, defecto=0, grupo=_G_EFECTOS),
+        c("desc", tr("Qué hay que saber"), "largo")]},
+    "estudio_imagen": {"titulo": tr("Peluquería o estudio de tatuajes"), "resumen": lambda d: tr("{n}, en {l}").format(n=d.get("nombre", "?"), l=d.get("lugar", "?")), "campos": [
+        c("id", tr("Identificador"), req=True),
+        c("lugar", tr("Lugar del mapa"), "ref", tr("Un lugar que ya está en el mapa: su menú tendrá estos servicios."), ref="lugar", req=True),
+        c("nombre", tr("Nombre"), req=True), c("servicios", tr("Lo que se hace"), "refs", ref="servicio_imagen", req=True),
+        c("precio_factor", tr("Precios, veces los de serie"), "decimal", minimo=0.1, maximo=20, defecto=1.0),
+        c("desc", tr("Cómo es"), "largo")]},
+    "canal_tele": {"titulo": tr("Canal de la tele"), "resumen": lambda d: str(d.get("nombre", "?")), "campos": [
+        c("id", tr("Identificador"), req=True), c("nombre", tr("Nombre"), req=True),
+        c("tipo", tr("Qué pone"), "opcion", ops=TIPOS_CANAL, req=True, defecto="noticias"),
+        c("sonido", tr("Sintonía"), "ref", ref="sonido"), c("desc", tr("Lo que se dice en el menú, tras el nombre"))]},
+    "programa_tele": {"titulo": tr("Película o serie"), "resumen": lambda d: str(d.get("nombre", "?")), "campos": [
+        c("id", tr("Identificador"), req=True), c("nombre", tr("Título"), req=True), c("genero", tr("Género"), ayuda=tr("drama, comedia, terror...")),
+        c("tipo", tr("Película o serie"), "opcion", ops=[("pelicula", tr("Película")), ("serie", tr("Serie"))], defecto="pelicula"),
+        c("horas", tr("Horas que dura"), "decimal", minimo=0.25, maximo=6, defecto=2),
+        c("desc", tr("De qué va"), "largo"), c("escenas", tr("Lo que pasa, escena a escena"), "textos", tr("Una por línea, en orden."), req=True)]},
+    "pregunta_concurso": {"titulo": tr("Pregunta del concurso"), "resumen": lambda d: str(d.get("pregunta", "?"))[:60], "campos": [
+        c("id", tr("Identificador"), req=True), c("pregunta", tr("Pregunta"), req=True),
+        c("opciones", tr("Respuestas posibles"), "textos", tr("Una por línea; dos como poco."), req=True),
+        c("correcta", tr("Cuál es la buena"), "entero", tr("La primera es la 0, la segunda la 1..."), minimo=0, maximo=9, defecto=0)]},
+    "juego_consola": {"titulo": tr("Juego de la consola"), "resumen": lambda d: str(d.get("nombre", "?")), "campos": [
+        c("id", tr("Identificador"), req=True), c("nombre", tr("Nombre"), req=True),
+        c("tipo", tr("Cómo se juega"), "opcion", ops=[("ritmo", tr("De ritmo: la nota a un lado o al otro")), ("esquivar", tr("De esquivar: cambiar de carril"))], req=True, defecto="ritmo"),
+        c("precio", tr("Precio"), "entero", tr("El primero de la lista viene con la consola."), minimo=0, maximo=100000, defecto=35),
+        c("rondas", tr("Rondas"), "entero", minimo=3, maximo=100, defecto=12),
+        c("velocidad", tr("Segundos de cada ronda al empezar"), "decimal", tr("Cada ronda va un poco más deprisa."), minimo=0.4, maximo=5, defecto=1.4),
+        c("desc", tr("De qué va"), "largo")]},
+    "suceso_vida": {"titulo": tr("Suceso que cuentan la tele y la red"), "resumen": lambda d: tr("{i}: {s}").format(i=d.get("id", "?"), s=d.get("stat", "?")), "campos": [
+        c("id", tr("Identificador"), req=True),
+        c("stat", tr("Estadística de la partida de la que sale"), req=True, ayuda=tr("Como misiones, atracado o bodas: cuando sube, ha pasado.")),
+        c("delito", tr("Es un delito"), "si_no", tr("Sin fama, no te nombran: «un individuo sin identificar».")),
+        c("fama", tr("Fama desde la que te nombran"), "entero", minimo=0, maximo=1000, defecto=30),
+        c("noticias", tr("Lo que dice el informativo"), "textos", tr("Una por línea. Huecos: {tu} y {n}, cuántas veces.")),
+        c("red", tr("Lo que dice la gente en la red"), "textos", tr("Una por línea. Huecos: {tu} y {n}."))]},
+    "publicacion_red": {"titulo": tr("Lo que puedes publicar"), "resumen": lambda d: str(d.get("nombre", "?")), "campos": [
+        c("id", tr("Identificador"), req=True), c("nombre", tr("Cómo sale en el menú"), req=True),
+        c("texto", tr("Lo que se publica"), req=True, ayuda=tr("Huecos: {tu} y {ciudad}.")),
+        c("requiere", tr("Qué hace falta"), ayuda=tr("libre, aspecto, pareja, dinero, cuerpo, o el identificador de un suceso que haya pasado estos días.")),
+        c("seguidores", tr("Seguidores de más"), "entero", minimo=0, maximo=10000, defecto=1),
+        c("fama", tr("Fama que da"), "decimal", minimo=-100, maximo=100, defecto=0),
+        c("prestigio", tr("Prestigio que da"), "decimal", tr("Negativo, lo quita."), minimo=-100, maximo=100, defecto=0),
+        c("riesgo", tr("Probabilidad de que lo lea la policía, por ciento"), "entero", minimo=0, maximo=100, defecto=0)]},
+    "perfil_citas": {"titulo": tr("Perfil de la aplicación de citas"), "resumen": lambda d: tr("{n}, {e}").format(n=d.get("nombre", "?"), e=d.get("edad", "?")), "campos": [
+        c("id", tr("Identificador"), req=True), c("nombre", tr("Nombre"), req=True),
+        c("edad", tr("Edad"), "entero", tr("Dieciocho como poco."), minimo=18, maximo=99, defecto=30),
+        c("genero", tr("Género"), "opcion", ops=[("h", tr("Hombre")), ("m", tr("Mujer"))], req=True, defecto="m"),
+        c("le_gustan", tr("A quién busca"), "opcion", ops=[("todos", tr("A todo el mundo")), ("h", tr("A hombres")), ("m", tr("A mujeres"))], defecto="todos"),
+        c("oficio", tr("Trabajo")), c("caracter", tr("Carácter"), "opcion", tr("Decide qué mensajes le gustan."), ops=CARACTERES, defecto="amable"),
+        c("estilo", tr("Estilo de ropa que le gusta"), "opcion", ops=ESTILOS_ROPA),
+        c("gustos", tr("Planes que le gustan"), "refs", ref="actividad"),
+        c("adultos", tr("Solo con el contenido para adultos"), "si_no"),
+        c("bio", tr("Lo que cuenta de sí"), "largo")]},
+    "trabajo_juntos": {"titulo": tr("Trabajo a dos entre protagonistas"), "resumen": lambda d: str(d.get("nombre", "?")), "campos": [
+        c("id", tr("Identificador"), req=True), c("nombre", tr("Nombre"), req=True), c("desc", tr("De qué va"), "largo"),
+        c("habilidad", tr("Habilidad que cuenta"), "ref", ref="habilidad", defecto="conduccion"),
+        c("pago", tr("Lo que se gana, entre los dos"), "entero", minimo=0, maximo=10000000, defecto=100),
+        c("exito", tr("Probabilidad de que salga bien, por ciento"), "entero", minimo=0, maximo=100, defecto=55),
+        c("horas", tr("Horas que lleva"), "decimal", minimo=0.25, maximo=24, defecto=2),
+        c("delito", tr("Puntos de búsqueda si sale mal"), "decimal", tr("Con cero, no es delito."), minimo=0, maximo=100, defecto=0),
+        c("pasos", tr("Lo que pasa, paso a paso"), "textos", tr("Uno por línea. Huecos: {n}, tu otro protagonista."), req=True),
+        c("bien", tr("Si sale bien"), ayuda=tr("Huecos: {n} y {e}, lo ganado.")), c("mal", tr("Si sale mal"), ayuda=tr("Huecos: {n}."))]},
+}
+SECCIONES = [("vida_protagonista", tr("La vida del protagonista: números y frases"), "ajuste_vida_prot"), ("peinados", tr("Cortes de pelo"), "peinado"),
+             ("barbas", tr("Barbas"), "barba"), ("tatuajes", tr("Tatuajes"), "tatuaje"), ("zonas_tatuaje", tr("Zonas del cuerpo para tatuarse"), "zona_tatuaje"),
+             ("estudios_imagen", tr("Peluquerías y estudios de tatuajes"), "estudio_imagen"), ("canales_tele", tr("Canales de la tele"), "canal_tele"),
+             ("programas_tele", tr("Películas y series"), "programa_tele"), ("preguntas_concurso", tr("Preguntas del concurso"), "pregunta_concurso"),
+             ("juegos_consola", tr("Juegos de la consola"), "juego_consola"), ("sucesos_vida", tr("Sucesos que cuentan la tele y la red"), "suceso_vida"),
+             ("publicaciones_red", tr("Lo que se puede publicar en la red"), "publicacion_red"), ("perfiles_citas", tr("Perfiles de la aplicación de citas"), "perfil_citas"),
+             ("trabajos_juntos", tr("Trabajos a dos entre protagonistas"), "trabajo_juntos")]
+
+
+def aplicar(esquemas, secciones):
+    esquemas.update(ESQUEMAS)
+    pos = next((k for k, x in enumerate(secciones) if x[0] == "sedes_banda"), len(secciones) - 1) + 1
+    secciones[pos:pos] = SECCIONES

@@ -213,6 +213,9 @@ class Catalogo:
         if ref == "donde_arma":                                  # en qué más locales se vende un arma, como el espray de defensa
             from .esquema_defensa import DONDE_ARMA
             return list(DONDE_ARMA)
+        if ref == "servicio_imagen":                             # lo que se hace en una peluquería o un estudio de tatuajes (issue 60)
+            from .esquema_vida_protagonista import SERVICIOS
+            return list(SERVICIOS)
         if ref == "sitio_noche":
             from .esquema_noches import SITIOS
             return list(SITIOS)

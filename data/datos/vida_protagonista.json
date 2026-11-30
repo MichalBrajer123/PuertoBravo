@@ -1,0 +1,1556 @@
+{
+ "nota": "La vida del protagonista (issue 60, 1.8.2): números y frases, cortes de pelo, barbas, tatuajes y sus zonas, los estudios en lugares que ya existen, los canales de la tele, los programas, las preguntas del concurso, los juegos de la consola, los sucesos que cuentan la tele y la red, lo que se puede publicar, los perfiles de la aplicación de citas y los trabajos a dos entre tus protagonistas. Los mods se mezclan por id.",
+ "vida_protagonista": [
+  {
+   "id": "general",
+   "pelo_dura": 21,
+   "pelo_natural_dias": 45,
+   "barba_dura": 10,
+   "afeitado_dura": 2,
+   "barba_natural_dias": 12,
+   "novedad_dias": 4,
+   "comentario_pct": 40,
+   "comentario_calle_cada": 300,
+   "comentario_calle_pct": 25,
+   "fama_por_punto": 8,
+   "trato_por_punto": 2,
+   "entrevista_rechazo_pct": 20,
+   "entrevista_merito": 1,
+   "pareja_gusta": 3,
+   "pareja_disgusta": 2,
+   "banda_lealtad": 2,
+   "laser_factor": 1.5,
+   "dolor_animo": 1,
+   "seg_corto": 3,
+   "seg_medio": 5,
+   "peso_inicial": 50,
+   "forma_inicial": 35,
+   "gasto_base": 110,
+   "gasto_km_pie": 20,
+   "gasto_km_nado": 60,
+   "gasto_gimnasio": 60,
+   "peso_por_punto": 0.03,
+   "adelgaza_por_punto": 0.02,
+   "peso_dia_max": 2.5,
+   "forma_gimnasio": 4,
+   "forma_km": 0.3,
+   "forma_km_max": 2,
+   "forma_baja_dia": 0.5,
+   "peso_lento": 65,
+   "vel_peso": 0.005,
+   "vel_forma": 0.002,
+   "vel_min": 0.8,
+   "vel_max": 1.1,
+   "golpe_forma": 0.012,
+   "golpe_min": 0.8,
+   "golpe_max": 1.6,
+   "aguante_peso": 0.012,
+   "peso_delgado": 35,
+   "peso_lleno": 62,
+   "peso_sobrepeso": 75,
+   "peso_obeso": 90,
+   "forma_floja": 25,
+   "forma_buena": 60,
+   "forma_fuerte": 82,
+   "tele_horas": 1,
+   "tele_animo": 4,
+   "sofa_factor": 2,
+   "pelicula_horas": 2,
+   "pelicula_animo": 6,
+   "concurso_horas": 1,
+   "concurso_premio": 120,
+   "concurso_llamada": 2,
+   "concurso_animo": 2,
+   "noticias_n": 5,
+   "pareja_tele_afinidad": 3,
+   "consola_precio": 300,
+   "juego_precio": 35,
+   "consola_animo": 5,
+   "consola_horas": 0.5,
+   "record_animo": 3,
+   "seg_tele": 4,
+   "red_feed": 8,
+   "seguidores_iniciales": 12,
+   "publicar_dia": 3,
+   "likes_por_seguidor": 0.15,
+   "seguidores_post": 3,
+   "seguidores_fama": 0.2,
+   "policia_pct": 35,
+   "policia_puntos": 5,
+   "likes_animo": 2,
+   "perfiles_dia": 5,
+   "match_pct": 45,
+   "match_atractivo": 7,
+   "chat_afinidad": 4,
+   "afinidad_inicial": 12,
+   "mensajes_quedar": 2,
+   "max_protagonistas": 3,
+   "horas_cambio": 2,
+   "cruce_metros": 45,
+   "pedir_pct": 30,
+   "trabajo_exito": 55,
+   "trabajo_por_nivel": 3,
+   "barba_generos": [
+    "h"
+   ],
+   "estilos_imagen": [
+    "clasico=clásico",
+    "moderno=moderno",
+    "rebelde=rebelde",
+    "deportivo=deportivo"
+   ],
+   "estilos_entrevista": [
+    "elegante=1",
+    "trabajo=1",
+    "fiesta=-1",
+    "playa=-1"
+   ],
+   "frases_calle_bien": [
+    "{n}: ¡Anda, {que}! Te queda de miedo.",
+    "{n} se te queda mirando: «Me gusta {que}. Con eso no te tose nadie».",
+    "Al pasar, {n} comenta con quien va al lado: «Mira, {que}. Eso tiene estilo».",
+    "{n} levanta las cejas: «Vaya, {que}. Ahora sí que impones».",
+    "{n}, de pasada: «¿Dónde te has hecho {que}? Está muy bien».",
+    "{n} te hace un gesto de aprobación con la cabeza. Se ha fijado en {que}."
+   ],
+   "frases_calle_mal": [
+    "{n} pone cara rara al ver {que}, pero no dice nada.",
+    "{n}: Con todo el cariño, {que} no te pega nada.",
+    "Al pasar, oyes a {n} cuchichear sobre {que}. No para bien.",
+    "{n} aparta la vista: {que} le echa para atrás.",
+    "{n} se ríe por lo bajo: «¿Y eso de {que} quién te lo ha recomendado?»."
+   ],
+   "frases_calle_neutro": [
+    "{n}: ¿Te has hecho algo? Estás distint[o|a].",
+    "{n} se queda pensando: «Algo te has cambiado. Ya caerá»."
+   ],
+   "frases_calle_fuerte": [
+    "{n} te da una palmada en el hombro: «¡Cómo te estás poniendo! Se nota el gimnasio».",
+    "{n}: Estás hech[o|a] un toro. ¿Qué comes?"
+   ],
+   "frases_calle_peso": [
+    "{n}, con confianza: «Te veo más rellenit[o|a]. Será la buena vida».",
+    "{n}: Oye, ¿has cogido unos kilos? Te sientan bien, que conste."
+   ],
+   "frases_calle_delgado": [
+    "{n}: ¡Qué delgad[o|a] te veo! ¿Estás bien?",
+    "{n} te mira de arriba abajo: «Has perdido peso. Come algo, anda»."
+   ],
+   "frases_pareja_gusta": [
+    "{n} te pasa la mano por la cara: «Me encanta {que}. Me gustas así».",
+    "{n} sonríe al verte: «{que}. Por fin te haces caso. Te queda genial».",
+    "{n} no deja de mirarte: le gusta {que}, y se le nota."
+   ],
+   "frases_pareja_no": [
+    "{n} te mira un rato largo: «¿{que}? Tendrías que haberme preguntado».",
+    "{n} suspira: «No me convence {que}. Pero tú sabrás».",
+    "{n}: Tú sabrás, pero {que}... yo te prefería como antes."
+   ],
+   "frases_pareja_neutro": [
+    "{n} se fija en {que}: «Estás distint[o|a]. Me tengo que acostumbrar».",
+    "{n}: ¿{que}? Bueno, no está mal."
+   ],
+   "frases_pareja_cuerpo": [
+    "{n} te abraza: «Se te nota el ejercicio. Me gusta».",
+    "{n}: Estás cogiendo peso, ¿eh? Mañana salimos a andar juntos."
+   ],
+   "frases_banda_bien": [
+    "{n}: Jefe, con {que} das miedo. Así me gusta.",
+    "{n} silba al verte: «Eso es imagen, {que}. En la calle se va a notar».",
+    "{n}: Con {que} ya nadie duda de quién manda."
+   ],
+   "frases_banda_mal": [
+    "{n} carraspea: «Con todo el respeto, {que} no da miedo a nadie».",
+    "{n}: ¿{que}? Si te ven los de las otras bandas, se ríen."
+   ],
+   "frases_entrevista_bien": [
+    "Quien te entrevista se fija en tu aspecto y asiente: das buena impresión.",
+    "La primera impresión es buena: vas cuidad[o|a] y se nota."
+   ],
+   "frases_entrevista_mal": [
+    "Quien te entrevista mira {que} un segundo de más. La primera impresión no ayuda.",
+    "Notas que {que} pesa en la entrevista: te tratan con algo de distancia."
+   ],
+   "frases_entrevista_rechazo": [
+    "La entrevista va regular. Te dan las gracias y te dicen que ya te llamarán. No te llaman: {que} no les ha convencido.",
+    "Te miran de arriba abajo y la entrevista dura tres minutos. Con {que}, para este puesto no te ven. Prueba en unos días."
+   ],
+   "frases_pelo_crece": [
+    "Te ha crecido el pelo: el corte ya no es lo que era. Una visita a la peluquería no te vendría mal."
+   ],
+   "frases_barba_crece": [
+    "Te ha crecido la barba más de la cuenta: ya parece descuidada. Aféitate en casa o pásate por la barbería."
+   ],
+   "frases_afeitarte": [
+    "Te afeitas con calma frente al espejo. La cara, como nueva.",
+    "Espuma, cuchilla y agua fría. Afeitad[o|a] y list[o|a]."
+   ],
+   "frases_peso_sube": [
+    "Te miras al pasar por un escaparate: has cogido peso. La ropa empieza a apretarte."
+   ],
+   "frases_peso_baja": [
+    "Has perdido peso: lo notas al andar, más ligero, y en la ropa, que te queda holgada."
+   ],
+   "frases_forma_sube": [
+    "Estás en mejor forma: subes las cuestas sin ahogarte y el brazo pega con más fuerza."
+   ],
+   "frases_forma_baja": [
+    "Estás perdiendo forma: te cansas antes y los golpes ya no salen como antes."
+   ],
+   "frases_ropa_aprieta": [
+    "Al ponerte la ropa notas que te aprieta: los botones tiran y la cintura no cierra bien."
+   ],
+   "frases_ropa_holgada": [
+    "La ropa te queda holgada: tendrás que pensar en comprarte una talla menos."
+   ],
+   "frases_tele_encender": [
+    "Te dejas caer en el sofá y enciendes la tele.",
+    "Coges el mando y la tele se enciende con un chasquido."
+   ],
+   "frases_noticias_entrada": [
+    "Las noticias de la comarca. Buenas noches. Estos son los titulares.",
+    "Comienza el informativo de Bravo Televisión."
+   ],
+   "frases_noticias_cierre": [
+    "Y hasta aquí el informativo. Mañana, más.",
+    "Eso es todo por hoy. Buenas noches."
+   ],
+   "noticias_ciudad": [
+    "El Ayuntamiento anuncia obras en el paseo marítimo para el mes que viene.",
+    "Los comerciantes del Mercado Central se quejan de las cuestas de la ciudad.",
+    "Sube el precio del pescado en la lonja por el mal tiempo en alta mar.",
+    "La feria de la Noria alarga su horario los fines de semana.",
+    "Los vecinos de La Colina piden más farolas en sus calles."
+   ],
+   "frases_concurso_entrada": [
+    "¡Bienvenidos a Saber y Ganar en Bravo! Cinco preguntas, y en casa jugáis con nosotros. ¡Empezamos!"
+   ],
+   "frases_concurso_acierto": [
+    "¡Correcto! Lo sabías.",
+    "¡Respuesta correcta! El público aplaude."
+   ],
+   "frases_concurso_fallo": [
+    "¡Oh, no! La respuesta correcta era: {correcta}.",
+    "Fallo. Era {correcta}."
+   ],
+   "frases_concurso_premio": [
+    "¡Todas bien! Llamas al programa y te toca el premio del espectador: {euros} euros, que te ingresan en el acto."
+   ],
+   "frases_concurso_final": [
+    "Has acertado {n} de {total}. El presentador se despide hasta mañana."
+   ],
+   "frases_tele_pareja": [
+    "{n} se acurruca a tu lado y comenta lo que ve.",
+    "{n} te roba el mando y acabáis riéndoos de la tele.",
+    "{n} se queda dormid[o|a] en tu hombro antes del final.",
+    "{n} comenta cada cosa que sale y no te deja oír nada, pero te ríes."
+   ],
+   "frases_concurso_pareja": [
+    "{n} contesta antes que tú y se ríe cuando acierta.",
+    "{n}: ¡Esa me la sabía yo!"
+   ],
+   "frases_futbol_no": [
+    "Hoy no juega el Atlético Bravo. En el canal de deportes ponen un resumen de la jornada y poco más."
+   ],
+   "frases_consola_pareja": [
+    "{n} coge el otro mando y jugáis un rato a ver quién gana.",
+    "{n} mira cómo juegas y te anima en las partes difíciles."
+   ],
+   "publicaciones_gente": [
+    "{autor}: Hoy en {barrio} hay más tráfico que nunca. ¿Alguien sabe qué pasa?",
+    "{autor}: Mi vecino ha vuelto a cantar en la ducha a las tres de la mañana.",
+    "{autor}: El mejor café de {ciudad} está en la barra del puerto. No acepto discusiones.",
+    "{autor}: Se busca gato atigrado perdido por {barrio}. Responde a Bigotes.",
+    "{autor}: ¿Soy yo o cada día hay más baches en la carretera de la costa?",
+    "{autor}: Atardecer desde el espigón de {ciudad}. Sin filtro.",
+    "{autor}: ¿Alguien más ha oído la sirena esta noche por {barrio}?"
+   ],
+   "frases_red_policia": [
+    "Una hora después, un mensaje de un número desconocido: «Hemos leído tu publicación. Nos vemos pronto». La policía te busca.",
+    "Tu publicación se comparte demasiado: la policía la ha visto y viene a hacerte unas preguntas."
+   ],
+   "palabras_delito": [
+    "atraco",
+    "robo",
+    "robado",
+    "pistola",
+    "pasta fácil",
+    "botín",
+    "tiros",
+    "la poli"
+   ],
+   "frases_match": [
+    "¡Coincidencia! A {n} también le has gustado. Ya podéis escribiros.",
+    "¡Hay chispa! {n} te ha dado también a «Me gusta»."
+   ],
+   "frases_no_match": [
+    "Le das a «Me gusta» a {n}. Por ahora, nada: si le gustas, te avisará la aplicación."
+   ],
+   "frases_chat_bien": [
+    "{n} te contesta enseguida, con un emoticono que se ríe.",
+    "{n}: Jajaja, me caes bien. Sigue.",
+    "{n} tarda en contestar, pero cuando lo hace, se enrolla."
+   ],
+   "frases_chat_mal": [
+    "{n} te deja en visto un buen rato. Luego, un «vale» seco.",
+    "{n}: Mmm. Eso no me lo esperaba."
+   ],
+   "frases_chat_quedar": [
+    "{n}: ¡Venga, sí! Me apetece conocerte en persona. Ya tienes mi número.",
+    "{n}: Vale, quedamos. Te paso mi número."
+   ],
+   "frases_chat_quedar_no": [
+    "{n}: Mejor vamos más despacio. Escríbeme un poco más antes."
+   ],
+   "frases_mientras": [
+    "Mientras no estabas, {n} ha seguido con su vida: algún recado, un par de cafés y la tele de por las noches.",
+    "{n} ha tenido unos días tranquilos. Ha dormido bien y tiene ganas de moverse."
+   ],
+   "frases_cruce": [
+    "{n}, uno de tus protagonistas, está {donde}. Acércate y háblale con la J.",
+    "Ves a {n} {donde}: es otra de tus vidas. Acércate y háblale con la J."
+   ],
+   "frases_charla_prot": [
+    "{n} te cuenta cómo le va: tiene {dinero} euros y la cabeza en sus cosas.",
+    "{n}: ¿Tú también por aquí? Pues a ver si hacemos algo juntos, que hace tiempo."
+   ],
+   "frases_cambio": [
+    "Cambias de vida. Ahora eres {n}.",
+    "La ciudad sigue girando. Ahora la vives como {n}."
+   ],
+   "frases_llamada_prot": [
+    "{n} coge el teléfono: «Ando por {donde}. Todo bien, ¿y tú?».",
+    "{n}: Estoy en {donde}. Si quieres algo, ven a verme."
+   ],
+   "frases_pide_dinero_si": [
+    "{n} te pasa {euros} euros: «Para lo que necesites. Ya me lo devolverás».",
+    "{n} saca la cartera: «Toma, {euros}. Hoy por ti...»."
+   ],
+   "frases_pide_dinero_no": [
+    "{n}: Ahora mismo no tengo ni para mí. Lo siento."
+   ],
+   "casas_iniciales": [
+    "piso_playa",
+    "piso_centro",
+    "cb_casa",
+    "sl_piso",
+    "ff_cabana"
+   ]
+  }
+ ],
+ "peinados": [
+  {
+   "id": "rapado",
+   "nombre": "Rapado al cero",
+   "dicho": "ese rapado",
+   "precio": 12,
+   "estilo": "rebelde",
+   "calle": 1,
+   "entrevista": -1,
+   "dura": 10,
+   "maquinilla": true,
+   "desc": "Todo al cero con la maquinilla: fresco y duro."
+  },
+  {
+   "id": "degradado",
+   "nombre": "Degradado moderno",
+   "dicho": "ese degradado",
+   "precio": 22,
+   "estilo": "moderno",
+   "calle": 1,
+   "entrevista": 0,
+   "dura": 18,
+   "maquinilla": true,
+   "desc": "Corto por los lados y con volumen arriba."
+  },
+  {
+   "id": "clasico",
+   "nombre": "Corte clásico con raya",
+   "dicho": "el corte clásico",
+   "precio": 18,
+   "estilo": "clasico",
+   "calle": 0,
+   "entrevista": 1,
+   "dura": 25,
+   "desc": "Peinado de toda la vida, con su raya al lado."
+  },
+  {
+   "id": "melena",
+   "nombre": "Melena cuidada",
+   "dicho": "esa melena",
+   "precio": 30,
+   "estilo": "moderno",
+   "calle": 0,
+   "entrevista": 0,
+   "dura": 40,
+   "desc": "Larga, limpia y con las puntas arregladas."
+  },
+  {
+   "id": "trenzas",
+   "nombre": "Trenzas pegadas",
+   "dicho": "esas trenzas",
+   "precio": 45,
+   "estilo": "rebelde",
+   "calle": 1,
+   "entrevista": 0,
+   "dura": 30,
+   "desc": "Trenzas finas pegadas a la cabeza. Llevan su rato."
+  },
+  {
+   "id": "cresta",
+   "nombre": "Cresta teñida",
+   "dicho": "la cresta teñida",
+   "precio": 35,
+   "estilo": "rebelde",
+   "calle": 1,
+   "entrevista": -2,
+   "dura": 20,
+   "maquinilla": true,
+   "desc": "Rapado a los lados y una cresta de color en el centro."
+  },
+  {
+   "id": "deportivo",
+   "nombre": "Corte deportivo corto",
+   "dicho": "el corte deportivo",
+   "precio": 15,
+   "estilo": "deportivo",
+   "calle": 0,
+   "entrevista": 1,
+   "dura": 20,
+   "maquinilla": true,
+   "desc": "Corto y práctico: ni se despeina."
+  },
+  {
+   "id": "recogido",
+   "nombre": "Recogido elegante",
+   "dicho": "ese recogido",
+   "precio": 28,
+   "estilo": "clasico",
+   "calle": 0,
+   "entrevista": 1,
+   "dura": 15,
+   "desc": "Un moño bajo, bien sujeto. Para ir de punta en blanco."
+  }
+ ],
+ "barbas": [
+  {
+   "id": "afeitado",
+   "nombre": "Afeitado a navaja",
+   "dicho": "el afeitado",
+   "precio": 8,
+   "estilo": "clasico",
+   "calle": 0,
+   "entrevista": 1,
+   "dura": 2,
+   "afeitado": true,
+   "desc": "Toalla caliente, espuma y navaja: la cara como un espejo."
+  },
+  {
+   "id": "barba_corta",
+   "nombre": "Barba corta perfilada",
+   "dicho": "la barba perfilada",
+   "precio": 12,
+   "estilo": "moderno",
+   "calle": 1,
+   "entrevista": 0,
+   "dura": 12,
+   "desc": "Corta, igualada y con los bordes bien marcados."
+  },
+  {
+   "id": "perilla",
+   "nombre": "Perilla",
+   "dicho": "esa perilla",
+   "precio": 10,
+   "estilo": "rebelde",
+   "calle": 1,
+   "entrevista": -1,
+   "dura": 12,
+   "desc": "Solo en la barbilla, afilada."
+  },
+  {
+   "id": "barba_larga",
+   "nombre": "Barba larga de leñador",
+   "dicho": "esa barba larga",
+   "precio": 15,
+   "estilo": "rebelde",
+   "calle": 1,
+   "entrevista": -1,
+   "dura": 20,
+   "desc": "Larga y poblada, con aceite para que brille."
+  },
+  {
+   "id": "bigote",
+   "nombre": "Bigote clásico",
+   "dicho": "ese bigote",
+   "precio": 10,
+   "estilo": "clasico",
+   "calle": 0,
+   "entrevista": 0,
+   "dura": 14,
+   "desc": "Un bigote bien recortado, de los de antes."
+  }
+ ],
+ "tatuajes": [
+  {
+   "id": "ancla",
+   "nombre": "Un ancla",
+   "dicho": "el ancla",
+   "precio": 80,
+   "estilo": "clasico",
+   "calle": 1,
+   "entrevista": 0,
+   "dolor": 1,
+   "horas": 1.5,
+   "desc": "El ancla de siempre, de marinero. En Puerto Bravo, de lo más visto."
+  },
+  {
+   "id": "rosa",
+   "nombre": "Una rosa",
+   "dicho": "la rosa",
+   "precio": 90,
+   "estilo": "moderno",
+   "calle": 0,
+   "entrevista": 0,
+   "dolor": 1,
+   "horas": 1.5,
+   "desc": "Una rosa con sus espinas, en tinta negra y roja."
+  },
+  {
+   "id": "calavera",
+   "nombre": "Una calavera",
+   "dicho": "la calavera",
+   "precio": 120,
+   "estilo": "rebelde",
+   "calle": 2,
+   "entrevista": -1,
+   "dolor": 2,
+   "horas": 2,
+   "desc": "Una calavera sonriente. En la calle impone; en una oficina, no tanto."
+  },
+  {
+   "id": "corazon",
+   "nombre": "Un corazón con «Madre»",
+   "dicho": "el corazón de «Madre»",
+   "precio": 70,
+   "estilo": "clasico",
+   "calle": 0,
+   "entrevista": 0,
+   "dolor": 1,
+   "horas": 1,
+   "desc": "Un corazón con una cinta que dice «Madre». A las madres les encanta."
+  },
+  {
+   "id": "tribal",
+   "nombre": "Un tribal",
+   "dicho": "el tribal",
+   "precio": 100,
+   "estilo": "deportivo",
+   "calle": 1,
+   "entrevista": 0,
+   "dolor": 2,
+   "horas": 2,
+   "desc": "Líneas negras gruesas que se enroscan."
+  },
+  {
+   "id": "golondrina",
+   "nombre": "Dos golondrinas",
+   "dicho": "las golondrinas",
+   "precio": 60,
+   "estilo": "clasico",
+   "calle": 0,
+   "entrevista": 0,
+   "dolor": 1,
+   "horas": 1,
+   "desc": "Dos golondrinas que vuelan una hacia la otra."
+  },
+  {
+   "id": "dragon",
+   "nombre": "Un dragón grande",
+   "dicho": "el dragón",
+   "precio": 250,
+   "estilo": "rebelde",
+   "calle": 2,
+   "entrevista": -1,
+   "dolor": 3,
+   "horas": 3,
+   "desc": "Un dragón enroscado, con escamas y sombras. Una obra de arte, y duele."
+  },
+  {
+   "id": "lema",
+   "nombre": "Una frase en letra fina",
+   "dicho": "la frase en letra fina",
+   "precio": 70,
+   "estilo": "moderno",
+   "calle": 0,
+   "entrevista": 0,
+   "dolor": 1,
+   "horas": 1,
+   "desc": "Una frase corta, en letra de máquina de escribir."
+  },
+  {
+   "id": "telarana",
+   "nombre": "Una telaraña",
+   "dicho": "la telaraña",
+   "precio": 90,
+   "estilo": "rebelde",
+   "calle": 2,
+   "entrevista": -1,
+   "dolor": 2,
+   "horas": 1.5,
+   "desc": "Una telaraña. En la calle se sabe lo que significa."
+  }
+ ],
+ "zonas_tatuaje": [
+  {
+   "id": "antebrazo",
+   "nombre": "El antebrazo",
+   "de": "del antebrazo",
+   "dolor": 1,
+   "visible": true,
+   "precio_factor": 1.0,
+   "desc": "Se ve con manga corta."
+  },
+  {
+   "id": "brazo",
+   "nombre": "El brazo, en el hombro",
+   "de": "del hombro",
+   "dolor": 1,
+   "visible": false,
+   "precio_factor": 1.0,
+   "desc": "Lo tapa casi cualquier camiseta."
+  },
+  {
+   "id": "espalda",
+   "nombre": "La espalda",
+   "de": "de la espalda",
+   "dolor": 2,
+   "visible": false,
+   "precio_factor": 1.6,
+   "desc": "Mucho sitio para algo grande."
+  },
+  {
+   "id": "pecho",
+   "nombre": "El pecho",
+   "de": "del pecho",
+   "dolor": 2,
+   "visible": false,
+   "precio_factor": 1.3,
+   "desc": "Junto al corazón."
+  },
+  {
+   "id": "tobillo",
+   "nombre": "El tobillo",
+   "de": "del tobillo",
+   "dolor": 2,
+   "visible": false,
+   "precio_factor": 0.8,
+   "desc": "Pequeño y discreto. Sobre el hueso duele."
+  },
+  {
+   "id": "cuello",
+   "nombre": "El cuello",
+   "de": "del cuello",
+   "dolor": 3,
+   "visible": true,
+   "precio_factor": 1.0,
+   "entrevista": -1,
+   "desc": "Se ve siempre."
+  },
+  {
+   "id": "mano",
+   "nombre": "La mano",
+   "de": "de la mano",
+   "dolor": 3,
+   "visible": true,
+   "precio_factor": 0.8,
+   "entrevista": -1,
+   "desc": "Se ve siempre, y en la mano duele."
+  },
+  {
+   "id": "cara",
+   "nombre": "La cara",
+   "de": "de la cara",
+   "dolor": 4,
+   "visible": true,
+   "precio_factor": 1.2,
+   "calle": 1,
+   "entrevista": -2,
+   "desc": "No hay vuelta atrás sin láser. En la calle impone mucho."
+  }
+ ],
+ "estudios_imagen": [
+  {
+   "id": "peluqueria_carmela",
+   "lugar": "ropa_pb",
+   "nombre": "La peluquería de Modas Carmela",
+   "servicios": [
+    "pelo",
+    "barba"
+   ],
+   "precio_factor": 1.0,
+   "desc": "Un sillón al fondo de la tienda. Carmela corta y su sobrino afeita."
+  },
+  {
+   "id": "salon_torres",
+   "lugar": "boutique",
+   "nombre": "El salón de belleza de Las Torres",
+   "servicios": [
+    "pelo",
+    "barba"
+   ],
+   "precio_factor": 1.8,
+   "desc": "Arriba de la boutique: caro, pero sales como de revista."
+  },
+  {
+   "id": "barberia_sierra",
+   "lugar": "mf_ropa",
+   "nombre": "La barbería de Confecciones La Sierra",
+   "servicios": [
+    "pelo",
+    "barba"
+   ],
+   "precio_factor": 0.8,
+   "desc": "Barbería de mineros: barata, rápida y sin conversación."
+  },
+  {
+   "id": "barberia_dedal",
+   "lugar": "sl_ropa",
+   "nombre": "La barbería de El Dedal",
+   "servicios": [
+    "pelo",
+    "barba"
+   ],
+   "precio_factor": 1.2,
+   "desc": "Barbería clásica junto a la sastrería, con sillones de cuero."
+  },
+  {
+   "id": "tinta_mar",
+   "lugar": "tienda_playa",
+   "nombre": "Tinta de Mar, en el Bazar Las Olas",
+   "servicios": [
+    "tatuaje",
+    "laser"
+   ],
+   "precio_factor": 1.0,
+   "desc": "Estudio de tatuajes de la playa, con láser para quitarlos."
+  },
+  {
+   "id": "dragon_rojo",
+   "lugar": "bazar",
+   "nombre": "Estudio Dragón Rojo, en el Bazar Oriental",
+   "servicios": [
+    "tatuaje"
+   ],
+   "precio_factor": 0.9,
+   "desc": "Tatuajes en la trastienda del bazar. Buena mano y buen precio."
+  },
+  {
+   "id": "clinica_laser",
+   "lugar": "clinica",
+   "nombre": "La consulta de dermatología de la Clínica La Colina",
+   "servicios": [
+    "laser"
+   ],
+   "precio_factor": 1.3,
+   "desc": "Láser médico: más caro, más seguro."
+  }
+ ],
+ "canales_tele": [
+  {
+   "id": "bravo_tv",
+   "nombre": "Bravo Televisión",
+   "tipo": "noticias",
+   "sonido": "tele_noticias",
+   "desc": "el informativo"
+  },
+  {
+   "id": "canal_dos",
+   "nombre": "Canal Dos",
+   "tipo": "concurso",
+   "sonido": "tele_concurso",
+   "desc": "el concurso Saber y Ganar en Bravo"
+  },
+  {
+   "id": "deportes_bravo",
+   "nombre": "Deportes Bravo",
+   "tipo": "futbol",
+   "sonido": "tele_encender",
+   "desc": "el Atlético Bravo en directo"
+  },
+  {
+   "id": "cine_casa",
+   "nombre": "Cine en casa",
+   "tipo": "cine",
+   "sonido": "tele_pelicula",
+   "desc": "películas y series"
+  }
+ ],
+ "programas_tele": [
+  {
+   "id": "ultimo_ferry",
+   "nombre": "El último ferry",
+   "tipo": "pelicula",
+   "genero": "drama",
+   "horas": 2,
+   "desc": "Dos desconocidos pierden el último ferry a Isla Tortuga y pasan la noche en el puerto.",
+   "escenas": [
+    "El puerto, de noche. Ella maldice al ver alejarse las luces del ferry.",
+    "Él le ofrece la mitad de su bocadillo. Empiezan a hablar.",
+    "Amanece. Se han contado cosas que no le contaron a nadie.",
+    "Suena la sirena del primer ferry. ¿Subirán los dos?"
+   ]
+  },
+  {
+   "id": "persecucion_costa",
+   "nombre": "Persecución en la costa",
+   "tipo": "pelicula",
+   "genero": "acción",
+   "horas": 2,
+   "desc": "Un conductor de huida hace su último trabajo por la carretera de la costa.",
+   "escenas": [
+    "Neumáticos que chirrían y sirenas detrás.",
+    "Un salto por encima del puente levadizo. El público del cine, en el sofá, contiene el aliento.",
+    "El conductor apaga las luces y se esconde entre los contenedores del puerto.",
+    "Final abierto: el coche se aleja por la sierra."
+   ]
+  },
+  {
+   "id": "abuela_detective",
+   "nombre": "La abuela detective",
+   "tipo": "serie",
+   "genero": "serie de misterio",
+   "horas": 1,
+   "desc": "Una abuela de Puerto Bravo resuelve crímenes entre partida y partida de cartas.",
+   "escenas": [
+    "Doña Remedios encuentra una pista en la lonja: una bota vieja con arena de la sierra.",
+    "Interroga al pescadero mientras le pide medio kilo de boquerones.",
+    "El culpable era el sobrino del alcalde. Fin del capítulo."
+   ]
+  },
+  {
+   "id": "risas_puerto",
+   "nombre": "Risas en el puerto",
+   "tipo": "serie",
+   "genero": "comedia",
+   "horas": 1,
+   "desc": "Una familia lleva un chiringuito que siempre está a punto de cerrar.",
+   "escenas": [
+    "El padre confunde la sal con el azúcar en la paella del concurso.",
+    "La abuela gana el concurso de todas formas.",
+    "Se ríen todos en la terraza. Risas enlatadas."
+   ]
+  },
+  {
+   "id": "noche_sierra",
+   "nombre": "Noche en la sierra",
+   "tipo": "pelicula",
+   "genero": "terror",
+   "horas": 2,
+   "desc": "Cuatro amigos pasan la noche en una cabaña de Fuentefría. Algo ronda fuera.",
+   "escenas": [
+    "Crujidos en el tejado. Nadie quiere salir a mirar.",
+    "La radio se enciende sola.",
+    "Una puerta golpea con el viento. ¿Solo el viento?",
+    "Al amanecer, huellas enormes en la nieve. Y créditos."
+   ]
+  }
+ ],
+ "preguntas_concurso": [
+  {
+   "id": "p1",
+   "pregunta": "¿Cuántos jugadores tiene un equipo de fútbol en el campo?",
+   "opciones": [
+    "Nueve",
+    "Once",
+    "Doce"
+   ],
+   "correcta": 1
+  },
+  {
+   "id": "p2",
+   "pregunta": "¿Qué animal es el más rápido en tierra?",
+   "opciones": [
+    "El guepardo",
+    "El caballo",
+    "El león"
+   ],
+   "correcta": 0
+  },
+  {
+   "id": "p3",
+   "pregunta": "¿Cuántos días tiene un año bisiesto?",
+   "opciones": [
+    "365",
+    "366",
+    "364"
+   ],
+   "correcta": 1
+  },
+  {
+   "id": "p4",
+   "pregunta": "¿Cuál es el planeta más grande del sistema solar?",
+   "opciones": [
+    "Saturno",
+    "La Tierra",
+    "Júpiter"
+   ],
+   "correcta": 2
+  },
+  {
+   "id": "p5",
+   "pregunta": "¿De qué color es la caja negra de un avión?",
+   "opciones": [
+    "Negra",
+    "Naranja",
+    "Blanca"
+   ],
+   "correcta": 1
+  },
+  {
+   "id": "p6",
+   "pregunta": "¿Cuántas patas tiene una araña?",
+   "opciones": [
+    "Seis",
+    "Ocho",
+    "Diez"
+   ],
+   "correcta": 1
+  },
+  {
+   "id": "p7",
+   "pregunta": "¿A qué temperatura hierve el agua al nivel del mar?",
+   "opciones": [
+    "A cien grados",
+    "A noventa grados",
+    "A ciento veinte grados"
+   ],
+   "correcta": 0
+  },
+  {
+   "id": "p8",
+   "pregunta": "¿Qué instrumento tiene teclas blancas y negras?",
+   "opciones": [
+    "La guitarra",
+    "El violín",
+    "El piano"
+   ],
+   "correcta": 2
+  },
+  {
+   "id": "p9",
+   "pregunta": "¿Cuántos minutos tiene una hora?",
+   "opciones": [
+    "Sesenta",
+    "Cien",
+    "Cuarenta"
+   ],
+   "correcta": 0
+  },
+  {
+   "id": "p10",
+   "pregunta": "¿Qué gas respiramos para vivir?",
+   "opciones": [
+    "Nitrógeno",
+    "Oxígeno",
+    "Helio"
+   ],
+   "correcta": 1
+  },
+  {
+   "id": "p11",
+   "pregunta": "¿Cuál es el océano más grande?",
+   "opciones": [
+    "El Atlántico",
+    "El Índico",
+    "El Pacífico"
+   ],
+   "correcta": 2
+  },
+  {
+   "id": "p12",
+   "pregunta": "¿Cuántos lados tiene un hexágono?",
+   "opciones": [
+    "Cinco",
+    "Seis",
+    "Ocho"
+   ],
+   "correcta": 1
+  },
+  {
+   "id": "p13",
+   "pregunta": "¿Qué se usa para medir la temperatura?",
+   "opciones": [
+    "Un termómetro",
+    "Un barómetro",
+    "Una brújula"
+   ],
+   "correcta": 0
+  },
+  {
+   "id": "p14",
+   "pregunta": "¿Qué fruta sale de la vid?",
+   "opciones": [
+    "La uva",
+    "La aceituna",
+    "La ciruela"
+   ],
+   "correcta": 0
+  },
+  {
+   "id": "p15",
+   "pregunta": "¿Cuántas horas tiene un día?",
+   "opciones": [
+    "Doce",
+    "Veinticuatro",
+    "Treinta"
+   ],
+   "correcta": 1
+  }
+ ],
+ "juegos_consola": [
+  {
+   "id": "ritmo_puerto",
+   "nombre": "Ritmo del Puerto",
+   "tipo": "ritmo",
+   "precio": 0,
+   "rondas": 12,
+   "velocidad": 1.4,
+   "desc": "Las notas suenan a la izquierda, al centro o a la derecha: pulsa la flecha de ese lado a tiempo. Viene con la consola."
+  },
+  {
+   "id": "carretera_costa",
+   "nombre": "Carretera de la Costa",
+   "tipo": "esquivar",
+   "precio": 35,
+   "rondas": 15,
+   "velocidad": 1.5,
+   "desc": "Tres carriles y todo viene de frente: oye por dónde y cámbiate de carril."
+  }
+ ],
+ "sucesos_vida": [
+  {
+   "id": "mision",
+   "stat": "misiones",
+   "noticias": [
+    "Movimientos raros en la comarca: la policía relaciona varios sucesos de esta semana."
+   ],
+   "red": [
+    "Dicen que {tu} anda metid[o|a] en algo gordo. Yo no digo nada.",
+    "Hoy he visto a {tu} con prisa y cara de pocos amigos."
+   ]
+  },
+  {
+   "id": "atraco",
+   "stat": "atracado",
+   "delito": true,
+   "fama": 30,
+   "noticias": [
+    "Atraco a mano armada en la ciudad: la policía busca a {tu}.",
+    "Otro atraco esta semana. Los comerciantes piden más patrullas."
+   ],
+   "red": [
+    "¡Han atracado un local en mi barrio! Ya van {n} esta semana.",
+    "Ojo: dicen que el del atraco de hoy es {tu}. Yo no me cruzaría con él."
+   ]
+  },
+  {
+   "id": "robo_coche",
+   "stat": "vehiculos_robados",
+   "delito": true,
+   "fama": 40,
+   "noticias": [
+    "Siguen los robos de vehículos en la comarca."
+   ],
+   "red": [
+    "Me han robado el coche delante de casa. Si alguien ve algo, que avise.",
+    "Otro coche robado en la calle de atrás. Qué asco."
+   ]
+  },
+  {
+   "id": "pelea_banda",
+   "stat": "peleas_banda",
+   "delito": true,
+   "fama": 25,
+   "noticias": [
+    "Tiroteo entre bandas: los vecinos no se atreven a salir."
+   ],
+   "red": [
+    "Tiros otra vez en el barrio. Que alguien haga algo.",
+    "Dicen que {tu} les ha plantado cara a los de la banda. Valiente."
+   ]
+  },
+  {
+   "id": "conquista",
+   "stat": "conquistas",
+   "delito": true,
+   "fama": 20,
+   "noticias": [
+    "Un barrio cambia de manos: la banda de siempre ya no manda allí."
+   ],
+   "red": [
+    "En mi barrio ahora mandan otros. Se nota en la calle.",
+    "Desde que {tu} llegó, el barrio está más tranquilo. Raro, pero es así."
+   ]
+  },
+  {
+   "id": "detencion",
+   "stat": "detenciones",
+   "noticias": [
+    "La policía detiene a {tu} tras una persecución."
+   ],
+   "red": [
+    "¡Han detenido a {tu}! Lo he visto con mis propios ojos.",
+    "Esposas y todo. {tu}, a comisaría."
+   ]
+  },
+  {
+   "id": "boda",
+   "stat": "bodas",
+   "noticias": [
+    "Boda en la ciudad: {tu} se ha casado. Enhorabuena a los novios."
+   ],
+   "red": [
+    "¡Qué boda más bonita la de {tu}! Arroz por todas partes.",
+    "Se ha casado {tu}. ¡Vivan los novios!"
+   ]
+  },
+  {
+   "id": "voluntariado",
+   "stat": "voluntariado",
+   "noticias": [
+    "El comedor social agradece la ayuda de vecinos como {tu}."
+   ],
+   "red": [
+    "Hoy {tu} ha estado sirviendo comidas en el comedor social. Así da gusto.",
+    "Gente como {tu} hace barrio."
+   ]
+  },
+  {
+   "id": "partido",
+   "stat": "partidos_vistos",
+   "noticias": [],
+   "red": [
+    "Qué partido el de hoy en el Municipal. Yo estaba en la grada con {tu}.",
+    "La grada del Atlético, a reventar. ¡Vamos!"
+   ]
+  },
+  {
+   "id": "basura",
+   "stat": "basura_kilos",
+   "noticias": [
+    "Vecinos voluntarios sacan kilos de basura del mar. Entre ellos, {tu}."
+   ],
+   "red": [
+    "Hay gente que limpia el mar sin cobrar. Gracias, {tu}.",
+    "La playa está más limpia que nunca. ¿Quién ha sido?"
+   ]
+  },
+  {
+   "id": "misa",
+   "stat": "misas",
+   "noticias": [],
+   "red": [
+    "Hoy en misa estaba {tu}. Quién lo diría.",
+    "Domingo de misa y vermú en el puerto."
+   ]
+  },
+  {
+   "id": "carrera",
+   "stat": "carreras_taxi",
+   "noticias": [],
+   "red": [
+    "El taxista de hoy conducía como en las películas. Llegué con el corazón en la boca."
+   ]
+  }
+ ],
+ "publicaciones_red": [
+  {
+   "id": "foto_puerto",
+   "nombre": "Una foto del atardecer en el puerto",
+   "texto": "Atardecer en {ciudad}. Hay sitios peores para vivir.",
+   "requiere": "libre",
+   "seguidores": 1
+  },
+  {
+   "id": "aspecto",
+   "nombre": "Una foto con tu aspecto nuevo",
+   "texto": "Cambio de imagen. ¿Qué os parece?",
+   "requiere": "aspecto",
+   "seguidores": 4,
+   "fama": 1
+  },
+  {
+   "id": "pareja",
+   "nombre": "Una foto con tu pareja",
+   "texto": "Con la persona que más quiero.",
+   "requiere": "pareja",
+   "seguidores": 3,
+   "prestigio": 1
+  },
+  {
+   "id": "dinero",
+   "nombre": "Presumir de fajos de billetes",
+   "texto": "Mirad lo que gana uno trabajando duro. Ya me entendéis.",
+   "requiere": "dinero",
+   "seguidores": 6,
+   "fama": 2,
+   "prestigio": -1,
+   "riesgo": 15
+  },
+  {
+   "id": "cuerpo",
+   "nombre": "Una foto en el gimnasio",
+   "texto": "Hoy, pesas. Mañana, más pesas.",
+   "requiere": "cuerpo",
+   "seguidores": 3
+  },
+  {
+   "id": "mision",
+   "nombre": "Contar que has tenido un día movido",
+   "texto": "Día largo. Muy largo. No preguntéis.",
+   "requiere": "mision",
+   "seguidores": 2
+  },
+  {
+   "id": "atraco",
+   "nombre": "Presumir del atraco",
+   "texto": "Hoy ha sido un buen día para el negocio. Ya sabéis cuál.",
+   "requiere": "atraco",
+   "seguidores": 10,
+   "fama": 3,
+   "prestigio": -2,
+   "riesgo": 45
+  },
+  {
+   "id": "robo_coche",
+   "nombre": "Presumir del coche nuevo, que no es tuyo",
+   "texto": "Coche nuevo. Bueno, nuevo para mí.",
+   "requiere": "robo_coche",
+   "seguidores": 5,
+   "fama": 1,
+   "prestigio": -1,
+   "riesgo": 30
+  },
+  {
+   "id": "pelea_banda",
+   "nombre": "Presumir de la pelea con la banda",
+   "texto": "Que vengan más, que aquí estoy.",
+   "requiere": "pelea_banda",
+   "seguidores": 8,
+   "fama": 2,
+   "prestigio": -1,
+   "riesgo": 25
+  },
+  {
+   "id": "boda",
+   "nombre": "Las fotos de tu boda",
+   "texto": "¡Nos hemos casado! Gracias a todos por venir.",
+   "requiere": "boda",
+   "seguidores": 10,
+   "prestigio": 2
+  },
+  {
+   "id": "voluntariado",
+   "nombre": "Animar a hacer voluntariado",
+   "texto": "Hoy, en el comedor social. Hacen falta manos: animaos.",
+   "requiere": "voluntariado",
+   "seguidores": 4,
+   "prestigio": 2
+  },
+  {
+   "id": "partido",
+   "nombre": "Una foto en la grada del Atlético",
+   "texto": "¡Aúpa Atlético Bravo! Desde la grada.",
+   "requiere": "partido",
+   "seguidores": 3
+  },
+  {
+   "id": "basura",
+   "nombre": "Una foto con la basura que has sacado del mar",
+   "texto": "Esto he sacado hoy del mar. Cuidemos el agua.",
+   "requiere": "basura",
+   "seguidores": 5,
+   "prestigio": 2
+  }
+ ],
+ "perfiles_citas": [
+  {
+   "id": "marina",
+   "nombre": "Marina",
+   "edad": 27,
+   "genero": "m",
+   "le_gustan": "todos",
+   "oficio": "enfermera",
+   "caracter": "amable",
+   "estilo": "calle",
+   "gustos": [
+    "paseo",
+    "cena"
+   ],
+   "bio": "Turnos de noche y café de máquina. Busco a alguien con quien ver amanecer sin bata."
+  },
+  {
+   "id": "pablo",
+   "nombre": "Pablo",
+   "edad": 31,
+   "genero": "h",
+   "le_gustan": "todos",
+   "oficio": "cocinero",
+   "caracter": "hablador",
+   "estilo": "calle",
+   "gustos": [
+    "cena",
+    "copas"
+   ],
+   "bio": "Cocino mejor de lo que ligo. Si te gusta comer, ya tenemos algo en común."
+  },
+  {
+   "id": "alba",
+   "nombre": "Alba",
+   "edad": 24,
+   "genero": "m",
+   "le_gustan": "h",
+   "oficio": "estudiante de turismo",
+   "caracter": "hablador",
+   "estilo": "fiesta",
+   "gustos": [
+    "baile",
+    "copas"
+   ],
+   "bio": "Hablo cuatro idiomas y en ninguno sé decir que no a un plan."
+  },
+  {
+   "id": "diego",
+   "nombre": "Diego",
+   "edad": 35,
+   "genero": "h",
+   "le_gustan": "m",
+   "oficio": "patrón de barco",
+   "caracter": "seco",
+   "estilo": "trabajo",
+   "gustos": [
+    "paseo",
+    "barco"
+   ],
+   "bio": "Poco hablador. Mucho mar. Si te mareas, no sigas leyendo."
+  },
+  {
+   "id": "lucia_c",
+   "nombre": "Lucía",
+   "edad": 29,
+   "genero": "m",
+   "le_gustan": "todos",
+   "oficio": "profesora de yoga",
+   "caracter": "amable",
+   "estilo": "deporte",
+   "gustos": [
+    "paseo"
+   ],
+   "bio": "Respira hondo. Ahora escríbeme algo bonito."
+  },
+  {
+   "id": "javi",
+   "nombre": "Javi",
+   "edad": 26,
+   "genero": "h",
+   "le_gustan": "h",
+   "oficio": "camarero",
+   "caracter": "chulo",
+   "estilo": "fiesta",
+   "gustos": [
+    "baile",
+    "copas"
+   ],
+   "bio": "Pongo las mejores copas de la Gran Vía. La tuya, a cuenta de la casa si me haces reír."
+  },
+  {
+   "id": "ines",
+   "nombre": "Inés",
+   "edad": 33,
+   "genero": "m",
+   "le_gustan": "m",
+   "oficio": "abogada",
+   "caracter": "seco",
+   "estilo": "elegante",
+   "gustos": [
+    "cena",
+    "cine"
+   ],
+   "bio": "Directa. Sin rodeos. Sin faltas de ortografía, por favor."
+  },
+  {
+   "id": "ruben",
+   "nombre": "Rubén",
+   "edad": 30,
+   "genero": "h",
+   "le_gustan": "todos",
+   "oficio": "mecánico",
+   "caracter": "timido",
+   "estilo": "trabajo",
+   "gustos": [
+    "cine",
+    "paseo"
+   ],
+   "bio": "Arreglo coches. Lo de las conversaciones lo llevo peor. Pregúntame algo."
+  },
+  {
+   "id": "sara",
+   "nombre": "Sara",
+   "edad": 38,
+   "genero": "m",
+   "le_gustan": "h",
+   "oficio": "arquitecta",
+   "caracter": "hablador",
+   "estilo": "elegante",
+   "gustos": [
+    "cena",
+    "cine"
+   ],
+   "bio": "Diseño casas. Me falta alguien con quien estrenar la mía."
+  },
+  {
+   "id": "nico",
+   "nombre": "Nico",
+   "edad": 23,
+   "genero": "h",
+   "le_gustan": "m",
+   "oficio": "surfista",
+   "caracter": "chulo",
+   "estilo": "playa",
+   "gustos": [
+    "paseo",
+    "baile"
+   ],
+   "bio": "Olas por la mañana, chiringuito por la tarde. ¿Te vienes?"
+  },
+  {
+   "id": "carla",
+   "nombre": "Carla",
+   "edad": 28,
+   "genero": "m",
+   "le_gustan": "todos",
+   "oficio": "fotógrafa",
+   "caracter": "timido",
+   "estilo": "calle",
+   "gustos": [
+    "paseo",
+    "cine"
+   ],
+   "bio": "Hago fotos de la ciudad cuando nadie mira. Me gustaría hacerte una."
+  },
+  {
+   "id": "marcos",
+   "nombre": "Marcos",
+   "edad": 42,
+   "genero": "h",
+   "le_gustan": "todos",
+   "oficio": "profesor de historia",
+   "caracter": "amable",
+   "estilo": "elegante",
+   "gustos": [
+    "cena",
+    "paseo"
+   ],
+   "bio": "Divorciado, dos hijos, un perro y muchas ganas de reírme otra vez."
+  },
+  {
+   "id": "vera",
+   "nombre": "Vera",
+   "edad": 32,
+   "genero": "m",
+   "le_gustan": "todos",
+   "oficio": "relaciones públicas de un club",
+   "caracter": "chulo",
+   "estilo": "fiesta",
+   "gustos": [
+    "baile",
+    "copas"
+   ],
+   "adultos": true,
+   "bio": "La noche es larga y yo no tengo prisa. Si te atreves, escríbeme."
+  },
+  {
+   "id": "dario",
+   "nombre": "Darío",
+   "edad": 34,
+   "genero": "h",
+   "le_gustan": "todos",
+   "oficio": "bailarín",
+   "caracter": "chulo",
+   "estilo": "fiesta",
+   "gustos": [
+    "baile",
+    "copas"
+   ],
+   "adultos": true,
+   "bio": "Sé moverme. Dentro y fuera de la pista. Tú decides hasta dónde."
+  }
+ ],
+ "trabajos_juntos": [
+  {
+   "id": "mudanza",
+   "nombre": "Una mudanza para un amigo",
+   "habilidad": "resistencia",
+   "pago": 120,
+   "exito": 75,
+   "horas": 3,
+   "desc": "Un amigo se muda de piso y paga por la ayuda. Honrado y cansado.",
+   "pasos": [
+    "{n} llega con la furgoneta alquilada y una lista de cajas interminable.",
+    "El sofá no cabe por la escalera. {n} propone sacarlo por el balcón.",
+    "Cuatro pisos sin ascensor. Al final, todo arriba."
+   ],
+   "bien": "Tu amigo os paga {e} y una cerveza fría. {n} se ríe: «La próxima, que contrate a una empresa».",
+   "mal": "Se os cae una caja de platos. Vuestro amigo no os paga, pero os perdona."
+  },
+  {
+   "id": "reparto",
+   "nombre": "Repartir paquetes en dos coches",
+   "habilidad": "conduccion",
+   "pago": 220,
+   "exito": 60,
+   "horas": 3,
+   "desc": "Una empresa de paquetería necesita dos conductores para una tarde.",
+   "pasos": [
+    "Cargáis los dos coches en el almacén del polígono.",
+    "{n} se va por la costa; tú, por el centro. Os avisáis por el móvil.",
+    "El último paquete, a una señora que no abre la puerta."
+   ],
+   "bien": "Todo entregado a tiempo: {e} entre los dos.",
+   "mal": "Llegáis tarde con la mitad de los paquetes. La empresa no os paga."
+  },
+  {
+   "id": "almacen",
+   "nombre": "Vigilar y entrar en un almacén del puerto",
+   "habilidad": "punteria",
+   "pago": 900,
+   "exito": 45,
+   "horas": 2,
+   "delito": 4,
+   "desc": "Uno vigila y el otro entra. Hay mercancía que se vende bien. Si sale mal, viene la policía.",
+   "pasos": [
+    "De noche, en el muelle. {n} vigila desde la esquina.",
+    "Fuerzas la puerta lateral. Dentro huele a gasoil y a cajas nuevas.",
+    "Un perro ladra lejos. {n} te hace una señal: hay que darse prisa."
+   ],
+   "bien": "Salís con la mercancía y la vendéis esa misma noche: {e} a repartir.",
+   "mal": "Salta una alarma. Salís corriendo con las manos vacías y la policía detrás."
+  },
+  {
+   "id": "pesca",
+   "nombre": "Pescar juntos en el espigón",
+   "habilidad": "pesca",
+   "pago": 60,
+   "exito": 70,
+   "horas": 3,
+   "desc": "Una tarde tranquila con las cañas, y lo que saquéis se vende en la lonja.",
+   "pasos": [
+    "Cebo, cañas y dos sillas plegables al final del espigón.",
+    "{n} saca una dorada y la celebra como un gol.",
+    "Atardece. Recogéis los aparejos."
+   ],
+   "bien": "En la lonja os dan {e} por lo pescado.",
+   "mal": "No pica nada. Volvéis sin pescado, pero con la tarde bien pasada."
+  }
+ ]
+}

@@ -10,7 +10,7 @@ import os
 import numpy as np
 
 SR = 44100
-VERSION_CACHE = 40
+VERSION_CACHE = 41
 PI2 = 2 * np.pi
 
 
@@ -1463,6 +1463,7 @@ def _ocio():
     _sonidos_banda(S)
     _sonidos_rocaviva(S)
     _sonidos_vehiculos_calle(S)
+    _sonidos_vida_protagonista(S)
     return S
 
 
@@ -2836,6 +2837,126 @@ def _sonidos_vehiculos_calle(S):
     pa = _filtro(r.standard_normal(len(tv)), 400, 3000) * np.sin(np.pi * tv / 0.35) ** 1.5 * (0.7 + 0.3 * np.sin(PI2 * 22 * tv))
     S["pie_arrastra"] = _norm(_bordes(pa, 6), 0.35)
 
+
+
+def _sonidos_vida_protagonista(S):
+    """La vida del protagonista (issue 60, 1.8.2): la peluquería y el estudio de tatuajes, la tele y la consola de casa, la
+    red social y la aplicación de citas del móvil, la báscula y el cambio de protagonista. Cada uno con su semilla (9401 a
+    9420), para no cambiar ningún otro, y sin parecerse a las señales de orientación. La aguja del tatuaje se repite sin corte."""
+    r = np.random.default_rng(9401)                              # tijeras: cuatro tijeretazos metálicos y secos, con el roce de las hojas
+    ti = np.zeros(int(SR * 1.2))
+    for k in range(4):
+        t0 = 0.05 + 0.27 * k + 0.03 * r.random()
+        _poner(ti, _filtro(r.standard_normal(int(SR * 0.05)), 2500, 9000) * _decae(0.05, 0.008), t0, 0.7)
+        _poner(ti, (_seno(3400 + 300 * r.random(), 0.04) + 0.5 * _seno(5200, 0.04)) * _decae(0.04, 0.006), t0 + 0.01, 0.35)
+    S["tijeras_pelo"] = _norm(ti, 0.5)
+    r = np.random.default_rng(9402)                              # maquinilla: el zumbido eléctrico que arranca, sigue y se para
+    d = 1.6
+    t = _t(d)
+    zum = (_sierra(120, d) * 0.6 + _cuadrada(240, d) * 0.2) * (1 + 0.15 * np.sin(PI2 * 7 * t))
+    zum = _filtro(zum + 0.15 * r.standard_normal(len(t)), 80, 3500)
+    env = np.minimum(1.0, t / 0.08) * np.minimum(1.0, (d - t) / 0.15)
+    S["maquinilla_pelo"] = _norm(zum * env, 0.45)
+    r = np.random.default_rng(9403)                              # aguja de tatuar: un zumbido de bobina a golpes rápidos, un segundo que empalma
+    d = 1.0
+    t = _t(d)
+    bob = _seno(100, d) * 0.5 + _cuadrada(100, d) * 0.15 + 0.3 * np.sign(np.sin(PI2 * 50 * t)) * _filtro(r.standard_normal(len(t)), 800, 4000)
+    S["aguja_tatuaje"] = _norm(_filtro(bob, 60, 5000), 0.4)
+    r = np.random.default_rng(9404)                              # láser: chasquidos secos uno tras otro, con un pitido fino de fondo
+    la = np.zeros(int(SR * 1.4))
+    _poner(la, _seno(6000, 1.4) * 0.05, 0.0)
+    for k in range(7):
+        _poner(la, _filtro(r.standard_normal(int(SR * 0.02)), 2000, 9000) * _decae(0.02, 0.004), 0.08 + 0.18 * k, 0.9)
+    S["laser_tatuaje"] = _norm(_bordes(la, 20), 0.45)
+    r = np.random.default_rng(9405)                              # la tele se enciende: el chasquido del botón, un silbido agudo que cae y el rumor
+    te = np.zeros(int(SR * 1.1))
+    _poner(te, _filtro(r.standard_normal(int(SR * 0.03)), 1000, 6000) * _decae(0.03, 0.006), 0.0, 0.9)
+    _poner(te, _barrido(15600, 9000, 0.5) * np.exp(-_t(0.5) / 0.2) * 0.12, 0.05)
+    _poner(te, _filtro(r.standard_normal(int(SR * 0.9)), 300, 3000) * np.linspace(0.2, 0.05, int(SR * 0.9)), 0.15)
+    S["tele_encender"] = _norm(_bordes(te, 15), 0.45)
+    r = np.random.default_rng(9406)                              # sintonía del informativo: cuatro golpes de timbal y un acorde de metal que se abre
+    no = np.zeros(int(SR * 2.4))
+    for k, g in enumerate((0.8, 0.6, 0.6, 1.0)):
+        _poner(no, (_seno(70, 0.4) + 0.4 * _filtro(r.standard_normal(int(SR * 0.4)), 60, 400)) * _decae(0.4, 0.12), 0.22 * k, g)
+    for f0 in (293.7, 440.0, 587.3, 740.0):
+        _poner(no, _filtro(_sierra(f0, 1.4), hi=3000) * np.minimum(1, _t(1.4) / 0.1) * np.exp(-_t(1.4) / 0.8), 0.9, 0.25)
+    S["tele_noticias"] = _norm(_bordes(no, 20), 0.55)
+    r = np.random.default_rng(9407)                              # fanfarria del concurso: unas notas alegres que suben y aplausos
+    co = np.zeros(int(SR * 2.2))
+    for k, f0 in enumerate((523.3, 659.3, 784.0, 1046.5, 784.0, 1046.5)):
+        _poner(co, _nota(f0, 0.35, 0.15, (1, 0.6, 0.3, 0.2)), 0.12 * k, 0.6)
+    ap = np.zeros(int(SR * 1.4))
+    for _ in range(90):
+        _poner(ap, _filtro(r.standard_normal(int(SR * 0.02)), 700, 6000) * _decae(0.02, 0.005), r.random() * 1.35, 0.25)
+    _poner(co, ap * np.linspace(1, 0.2, len(ap)), 0.75)
+    S["tele_concurso"] = _norm(_bordes(co, 20), 0.55)
+    r = np.random.default_rng(9408)                              # acierto: dos notas limpias que suben
+    ac = _sec([880.0, 1318.5], 0.09, 0.3, 0.12, (1, 0.5, 0.2))
+    S["concurso_acierto"] = _norm(_bordes(ac + 0.002 * r.standard_normal(len(ac)), 10), 0.45)
+    r = np.random.default_rng(9409)                              # fallo: un zumbador grave y áspero
+    fa = _cuadrada(110, 0.55) + 0.6 * _cuadrada(116, 0.55) + 0.05 * r.standard_normal(int(SR * 0.55))
+    S["concurso_fallo"] = _norm(_bordes(_filtro(fa, hi=1800) * _decae(0.55, 0.4, 0.01), 15), 0.45)
+    r = np.random.default_rng(9410)                              # película: cuerdas graves que crecen y un golpe de timbal
+    pe = np.zeros(int(SR * 2.6))
+    tp = _t(2.2)
+    for f0 in (110.0, 164.8, 220.0):
+        _poner(pe, _filtro(_sierra(f0 * (1 + 0.003 * r.standard_normal()), 2.2), hi=1500) * (tp / 2.2) ** 2, 0.0, 0.25)
+    _poner(pe, (_seno(55, 0.8) + 0.5 * _filtro(r.standard_normal(int(SR * 0.8)), 40, 300)) * _decae(0.8, 0.3), 2.0, 0.9)
+    S["tele_pelicula"] = _norm(_bordes(pe, 25), 0.55)
+    r = np.random.default_rng(9411)                              # la consola arranca: un acorde de ocho bits que sube y un brillo
+    ce = np.zeros(int(SR * 1.3))
+    for k, f0 in enumerate((392.0, 523.3, 659.3, 1046.5)):
+        _poner(ce, _cuadrada(f0, 0.25) * _decae(0.25, 0.12), 0.09 * k, 0.3)
+    _poner(ce, _seno(2093, 0.6) * _decae(0.6, 0.25) + 0.002 * r.standard_normal(int(SR * 0.6)), 0.4, 0.3)
+    S["consola_encender"] = _norm(_bordes(ce, 15), 0.45)
+    r = np.random.default_rng(9412)                              # la nota del juego: un toque de onda cuadrada corto; el juego le cambia el tono y el lado
+    S["consola_nota"] = _norm(_bordes(_filtro(_cuadrada(660, 0.14) + 0.01 * r.standard_normal(int(SR * 0.14)), hi=5000) * _decae(0.14, 0.06), 8), 0.4)
+    r = np.random.default_rng(9413)                              # choque: un ruido de ocho bits que cae
+    ch = _barrido(400, 60, 0.45, "cuadrada") * 0.5 + _filtro(r.standard_normal(int(SR * 0.45)), 100, 2000) * 0.6
+    S["consola_choque"] = _norm(_bordes(ch * _decae(0.45, 0.18), 10), 0.45)
+    r = np.random.default_rng(9414)                              # fin de la partida: una melodía corta de ocho bits que acaba arriba
+    vi = np.zeros(int(SR * 1.6))
+    for k, f0 in enumerate((523.3, 523.3, 659.3, 784.0, 659.3, 1046.5)):
+        _poner(vi, _cuadrada(f0, 0.22) * _decae(0.22, 0.12 if k < 5 else 0.4), 0.13 * k, 0.3)
+    _poner(vi, 0.002 * r.standard_normal(int(SR * 0.2)), 0.0)
+    S["consola_victoria"] = _norm(_bordes(vi, 15), 0.45)
+    r = np.random.default_rng(9415)                              # notificación de la red social: una gota de agua y dos notas de marimba
+    rn = np.zeros(int(SR * 0.7))
+    _poner(rn, _barrido(900, 1700, 0.06) * _decae(0.06, 0.02), 0.0, 0.5)
+    _poner(rn, _nota(1174.7, 0.3, 0.08, (1, 0.1, 0.3)), 0.08, 0.5)
+    _poner(rn, _nota(1567.98, 0.35, 0.1, (1, 0.1, 0.3)) + 0.001 * r.standard_normal(int(SR * 0.35)), 0.2, 0.45)
+    S["red_notificacion"] = _norm(_bordes(rn, 8), 0.4)
+    r = np.random.default_rng(9416)                              # publicar: un soplido que se va hacia arriba y un toque
+    rp = np.zeros(int(SR * 0.8))
+    tw = _t(0.45)
+    _poner(rp, _filtro(r.standard_normal(len(tw)), 1500, 7000) * np.sin(np.pi * tw / 0.45) ** 2 * 0.5, 0.0)
+    _poner(rp, _barrido(600, 1800, 0.35) * np.sin(np.pi * _t(0.35) / 0.35) * 0.3, 0.05)
+    _poner(rp, _nota(1760, 0.3, 0.08, (1, 0.3)), 0.42, 0.4)
+    S["red_publicar"] = _norm(_bordes(rp, 8), 0.4)
+    r = np.random.default_rng(9417)                              # coincidencia en las citas: un latido doble y tres notas dulces que suben
+    cm = np.zeros(int(SR * 1.4))
+    for t0 in (0.0, 0.22):
+        _poner(cm, (_seno(60, 0.15) + 0.3 * _filtro(r.standard_normal(int(SR * 0.15)), 30, 200)) * _decae(0.15, 0.05), t0, 0.8)
+    for k, f0 in enumerate((659.3, 830.6, 987.8)):
+        _poner(cm, _nota(f0, 0.6, 0.3, (1, 0.2, 0.1)), 0.55 + 0.15 * k, 0.4)
+    S["citas_match"] = _norm(_bordes(cm, 15), 0.45)
+    r = np.random.default_rng(9418)                              # deslizar: el dedo que roza el cristal, de un lado a otro
+    tw = _t(0.25)
+    S["citas_deslizar"] = _norm(_bordes(_filtro(r.standard_normal(len(tw)), 2500, 8000) * np.sin(np.pi * tw / 0.25) ** 2, 8), 0.3)
+    r = np.random.default_rng(9419)                              # báscula: el golpe al subirse, el muelle que tiembla y dos pitidos
+    ba = np.zeros(int(SR * 1.3))
+    _poner(ba, _filtro(r.standard_normal(int(SR * 0.08)), 100, 1500) * _decae(0.08, 0.02), 0.0, 0.9)
+    _poner(ba, _seno(180, 0.4) * np.exp(-_t(0.4) / 0.12) * (1 + 0.5 * np.sin(PI2 * 14 * _t(0.4))), 0.03, 0.4)
+    for t0 in (0.8, 0.95):
+        _poner(ba, _seno(2400, 0.08) * _decae(0.08, 0.03), t0, 0.35)
+    S["bascula"] = _norm(_bordes(ba, 10), 0.45)
+    r = np.random.default_rng(9420)                              # cambio de protagonista: un barrido de aire que pasa de un lado a otro y un golpe grave
+    cp = np.zeros(int(SR * 1.5))
+    tw = _t(1.0)
+    _poner(cp, _filtro(r.standard_normal(len(tw)), 300, 5000) * np.sin(np.pi * tw / 1.0) ** 2 * 0.5, 0.0)
+    _poner(cp, _barrido(200, 1200, 1.0) * np.sin(np.pi * tw / 1.0) * 0.25, 0.0)
+    _poner(cp, (_seno(55, 0.5) + 0.4 * _seno(82.4, 0.5)) * _decae(0.5, 0.18), 0.95, 0.8)
+    S["cambio_protagonista"] = _norm(_bordes(cp, 20), 0.55)
 
 def _sonidos_acustica(S):
     """Las capas del sonido del mundo (1.7.8): cambio de marcha, suspensión, suelas, lluvia según dónde caiga,

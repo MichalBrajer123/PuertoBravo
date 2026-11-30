@@ -215,6 +215,14 @@ TECLAS_OCIO = {
 }
 # Las teclas de las ceremonias de la iglesia (1.8.1): la misa, la confesión, la boda, la procesión, el ensayo del coro, los
 # bautizos y los funerales (menus_iglesia.py). Los momentos en que se participa son un menú pequeño, con sus teclas de siempre.
+# Las teclas de los juegos de la consola de casa (issue 60, menus_vida_prot.py): el de ritmo y el de esquivar.
+TECLAS_CONSOLA = [
+    (tr("Flechas izquierda, arriba y derecha"), tr("en el de ritmo, el lado de la nota que acaba de sonar: izquierda, centro o derecha")),
+    (tr("Flechas izquierda y derecha"), tr("en el de esquivar, cambiar de carril; arriba o abajo dice en qué carril vas")),
+    (tr("Tabulador"), tr("la ronda y los puntos que llevas")),
+    ("F1", tr("estas teclas")),
+    (tr("Escape"), tr("dejar la partida")),
+]
 TECLAS_CEREMONIA = [
     (tr("Intro"), tr("pasar al momento siguiente sin esperar")),
     ("N", tr("repetir lo último que se ha dicho")),

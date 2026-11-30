@@ -87,6 +87,7 @@ class Necesidades:
 
     def ha_comido(self, cuanto=45.0):
         j = self.j
+        self.vp_comer(cuanto)                                    # lo que comes cuenta para tu peso (vida_protagonista.py)
         if self.vida_realista() and j.hambre > 0:
             j.hambre = max(0.0, j.hambre - cuanto)
         if self.vida_realista():
@@ -94,6 +95,7 @@ class Necesidades:
 
     def tomar(self, hambre=0.0, sed=0.0):
         """Comer o beber algo que dice en los datos cuánto quita de hambre y de sed (las cartas de los locales)."""
+        self.vp_comer(hambre)
         if self.vida_realista():
             self.j.hambre = max(0.0, self.j.hambre - float(hambre or 0))
             self.j.sed = max(0.0, self.j.sed - float(sed or 0))
