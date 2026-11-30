@@ -311,7 +311,8 @@ def llamar(p):
     p.banda_ligar()                                              # cada uno es alguien de tu gente, con su nombre
     p.son("notificacion", cat="interfaz", vol=0.5)
     resto = len(libres) - faltan
-    return faltan, tr('{v} {faltan} de {banda_nombre} y se {v2} a tu lado.').format(v=(tr('Llega') if faltan == 1 else tr('Llegan')), faltan=(faltan), banda_nombre=(j.banda_nombre), v2=(tr('pone') if faltan == 1 else tr('ponen'))) \
+    comenta = p.vp_comentario("banda", libres[0]["n"])           # lo primero que ven es tu aspecto nuevo (vida_protagonista.py)
+    return faltan, (comenta + " " if comenta else "") + tr('{v} {faltan} de {banda_nombre} y se {v2} a tu lado.').format(v=(tr('Llega') if faltan == 1 else tr('Llegan')), faltan=(faltan), banda_nombre=(j.banda_nombre), v2=(tr('pone') if faltan == 1 else tr('ponen'))) \
         + (tr(' Los otros {n} se quedan esperando: más a la vez no caben en la calle.').format(n=resto) if resto else "") \
         + (tr(' Otros {n} siguen con sus tareas.').format(n=ocupados) if ocupados else "")
 
@@ -577,29 +578,41 @@ class Interior:
         if que == "salir":
             app.son("puerta_entrar")
             app.cerrar(self)
-        elif que == "salon":
-            p.pasar_horas(1)
-            p.cambiar_animo(8 if "sofa" in self.muebles else 4)
-            app.son("pasan_horas")
-            app.decir(tr('Te {v} a ver la tele. Te sube el ánimo. Son las {hora_txt}.').format(v=(tr('hundes en el sofá') if 'sofa' in self.muebles else tr('sientas un rato')), hora_txt=(p.hora_txt())), True)
+        elif que == "salon":                                     # la tele por canales y la consola (menus_vida_prot.py)
+            from . import menus_vida_prot
+            menus_vida_prot.salon(p, self)
         elif que == "cocina":
             from . import menus_cocina                           # con algo en la despensa o comida encima, el menú de la cocina; sin nada, lo de siempre
             menus_cocina.usar_cocina(p, self.l, self._picar_algo)
-        elif que == "bano":
-            app.son("salpicadura", vol=0.5)
-            p.ha_duchado()
-            p.ha_bebido(100)
-            if "banera" in self.muebles:
-                p.cambiar_animo(5)
-                j.salud = min(j.salud_max, j.salud + 10)
-                app.decir(tr("Un baño largo, con el agua bien caliente. Sales como nuev[o|a]."), True)
-            else:
-                p.cambiar_animo(2)
-                app.decir(tr("Una ducha caliente. Sales como nuev[o|a]."), True)
+        elif que == "bano":                                      # la ducha, y afeitarte, el espejo y la báscula (menus_vida_prot.py)
+            from . import menus_vida_prot
+            menus_vida_prot.bano(p, self)
         elif que == "dormitorio":
             self.acciones["descansar"]()
         elif que == "garaje":
             self.acciones["garaje"]()
+
+    def _tele(self):
+        """Ver la tele un rato, de canal en canal: una hora y algo de ánimo, el doble con un buen sofá."""
+        p, app = self.p, self.app
+        p.pasar_horas(1)
+        p.cambiar_animo(8 if "sofa" in self.muebles else 4)
+        app.son("tele_encender", vol=0.6)
+        app.son("pasan_horas")
+        app.decir(tr('Te {v} a ver la tele. Te sube el ánimo. Son las {hora_txt}.').format(v=(tr('hundes en el sofá') if 'sofa' in self.muebles else tr('sientas un rato')), hora_txt=(p.hora_txt())), True)
+
+    def _ducha(self):
+        p, j, app = self.p, self.p.j, self.app
+        app.son("salpicadura", vol=0.5)
+        p.ha_duchado()
+        p.ha_bebido(100)
+        if "banera" in self.muebles:
+            p.cambiar_animo(5)
+            j.salud = min(j.salud_max, j.salud + 10)
+            app.decir(tr("Un baño largo, con el agua bien caliente. Sales como nuev[o|a]."), True)
+        else:
+            p.cambiar_animo(2)
+            app.decir(tr("Una ducha caliente. Sales como nuev[o|a]."), True)
 
     def _picar_algo(self, extra=""):
         """Lo de siempre en la cocina: una vez al día, comer algo de lo que haya por casa. No gasta nada de la despensa."""

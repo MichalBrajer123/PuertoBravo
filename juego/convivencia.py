@@ -215,6 +215,9 @@ class Convivencia:
         juntos = getattr(self, "_llegais_juntos", None) == j.convive      # habéis llegado los dos: nada de «te oye llegar» (issue 29)
         self._llegais_juntos = None
         texto = AJ.frase("frases_llegais" if juntos else "frases_recibe", n=n)
+        comenta = self.vp_comentario("pareja", n, pers)          # si te has cambiado algo, lo nota (vida_protagonista.py)
+        if comenta:
+            texto += " " + comenta
         pet = self._peticion_nueva(pers) if primera else ""
         return texto + (" " + pet if pet else "")
 

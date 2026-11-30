@@ -158,6 +158,8 @@ class Adultos:
 
     def cambiar_reputacion(self, n):
         antes = self.reputacion_txt()
+        if n > 0:
+            n *= self.vp_factor_fama()                           # tu imagen impone, o da risa (vida_protagonista.py)
         self.j.reputacion = max(0.0, self.j.reputacion + n)
         if self.reputacion_txt() != antes:
             self.son("fama", cat="interfaz")
@@ -172,7 +174,7 @@ class Adultos:
         return m
 
     def mod_velocidad(self):
-        m = 0.9 if self.j.animo <= 25 else 1.0
+        m = (0.9 if self.j.animo <= 25 else 1.0) * self.vp_factor_velocidad()      # con kilos de más, más lento; en forma, más rápido
         for e in self.j.efectos:
             m *= e.get("velocidad", 1.0)
         return m

@@ -34,6 +34,10 @@ POR_DEFECTO = {
     "limpieza_agua": True,         # el agua limpia (issue 67): la basura que pescas va a una bolsa, el trabajo de limpieza y el agua que mejora o empeora
     "contaminadores": True,
     "mercado_negro": True,         # el mercado negro (1.8.1, tactica.py): encargos de suministro, receptadores de coches y reventa por barrio
+    "aspecto_personal": True,      # la vida del protagonista (1.8.2): peluquería, barbería y tatuajes, el pelo que crece y lo que comenta la gente
+    "cuerpo_cambia": False,        # el cuerpo cambia (1.8.2): comer mucho engorda y te hace más lento; entrenar te pone en forma y pega más
+    "red_social_movil": True,      # la red social El Muelle y la aplicación de citas Brava Cita en el móvil (1.8.2)
+    "varios_protagonistas": True,  # hasta tres protagonistas en la misma partida, cada uno con su dinero, sus casas y su historia (1.8.2)
     "coches_a_la_vista": True,     # coches aparcados con algo de valor a la vista, sin el seguro echado o con algún golpe (tactica.py)        # a veces un barco o un camión tira basura cerca del agua donde estás: denunciarlo o encargarte tú
     "sucesos_apagados": [],        # los sucesos callejeros que no quieres que salgan, por su id (Opciones, La calle)
     "servidores": [],

@@ -124,6 +124,10 @@ SECCIONES_TALLERES = ("talleres", "talleres_mapa", "averias_taller", "herramient
 SECCIONES_TACTICA = ("tactica", "a_la_vista", "mercancias", "contactos_suministro", "mercado_barrios")
 # Tu banda como organización (banda_propia.json, banda_propia.py, issue 73): los números y las frases, los rangos y las sedes
 SECCIONES_BANDA_PROPIA = ("banda_propia", "rangos_banda", "sedes_banda")
+# La vida del protagonista (vida_protagonista.json, vida_protagonista.py, issue 60): los números y las frases, los cortes, las
+# barbas, los tatuajes y sus zonas, los estudios, la tele, la consola, los sucesos, la red social, las citas y los trabajos a dos
+SECCIONES_VIDA_PROT = ("vida_protagonista", "peinados", "barbas", "tatuajes", "zonas_tatuaje", "estudios_imagen", "canales_tele", "programas_tele",
+                       "preguntas_concurso", "juegos_consola", "sucesos_vida", "publicaciones_red", "perfiles_citas", "trabajos_juntos")
 SECCIONES_OCIO = ("ocio", "juegos_ocio", "rivales_ocio", "zonas_dardos", "palos_golf", "hoyos_golf", "mesas_poquer", "caballos", "presas_caza",
                   "licencias_ocio", "pruebas_deportivas")
 # Contenido para adultos de la noche con alguien: cada archivo y sus secciones. Los mods las suman o las sustituyen por id.
@@ -295,6 +299,13 @@ def cargar_datos(con_mods=True, traducir=True):
     for clave in SECCIONES_BANDA_PROPIA:
         v = bpr.get(clave, [])
         d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
+    try:
+        vpr = _leer_json(os.path.join(rutas.DATOS, "vida_protagonista.json"))
+    except (OSError, ValueError):
+        vpr = {}                                               # unos datos antiguos, sin el archivo: la vida del protagonista vale lo de serie
+    for clave in SECCIONES_VIDA_PROT:
+        v = vpr.get(clave, [])
+        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
     from . import gente
     try:
         gen = _leer_json(os.path.join(rutas.DATOS, "gente.json"))
@@ -336,7 +347,7 @@ def cargar_datos(con_mods=True, traducir=True):
                 apuntar_sin_conexion(d, mod)
             for nuevo in mod.get("gente", []) if isinstance(mod.get("gente", []), list) else []:      # las listas de la gente se suman, o se sustituyen si el mod lo pide
                 d["gente"] = [gente.fusionar_gente(d["gente"][0] if d["gente"] else {}, nuevo)]
-            for clave in ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO + SECCIONES_ACUSTICA + SECCIONES_LIMPIEZA + SECCIONES_IGLESIAS + SECCIONES_ESTADIO + SECCIONES_TRABAJOS_MUNDO + SECCIONES_MUSEOS + SECCIONES_JUSTICIA + SECCIONES_TALLERES + SECCIONES_TACTICA + SECCIONES_BANDA_PROPIA + SECCIONES_VEHICULOS_CALLE:
+            for clave in ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO + SECCIONES_ACUSTICA + SECCIONES_LIMPIEZA + SECCIONES_IGLESIAS + SECCIONES_ESTADIO + SECCIONES_TRABAJOS_MUNDO + SECCIONES_MUSEOS + SECCIONES_JUSTICIA + SECCIONES_TALLERES + SECCIONES_TACTICA + SECCIONES_BANDA_PROPIA + SECCIONES_VEHICULOS_CALLE + SECCIONES_VIDA_PROT:
                 for nuevo in mod.get(clave, []):
                     lista = d[clave]
                     ident = nuevo.get("id")
@@ -416,6 +427,7 @@ def cargar_datos(con_mods=True, traducir=True):
     from . import taller_red                                   # noqa: F401  (los mecánicos entre jugadores: apunta sus ajustes al cargarse)
     from . import tactica                                      # noqa: F401  (apunta sus ajustes al cargarse)
     from . import banda_propia                                 # noqa: F401  (apunta sus ajustes al cargarse)
+    from . import vida_protagonista                            # noqa: F401  (apunta sus ajustes al cargarse)
     from . import agente, ajustes, alquiler, atracos, bolsa, capo, compra, contratos, convivencia, dependiente, desguace, domicilio, encuentros, escolta, honrado, locales, mochila, necesidades, ocio, pactos, persecucion, reacciones, recompensas, reconquista, vestuario      # noqa: F401  (cada uno apunta sus ajustes al cargarse)
     from . import defensa                                      # noqa: F401  (el gas pimienta: apunta sus ajustes al cargarse)
     ajustes.configurar_todos(d)
@@ -433,6 +445,7 @@ def cargar_datos(con_mods=True, traducir=True):
     talleres.configurar(d)                                     # los talleres, las averías, las herramientas, las piezas y los clientes (issue 72)
     tactica.configurar(d)                                      # lo que se ve en los coches, las mercancías, los contactos y los barrios (1.8.1)
     banda_propia.configurar(d)                                 # los rangos y las sedes de tu banda (issue 73)
+    vida_protagonista.configurar(d)                            # cortes, tatuajes, estudios, la tele, la consola, la red, las citas y los trabajos a dos (issue 60)
     return d
 
 

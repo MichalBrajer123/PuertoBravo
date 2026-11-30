@@ -342,7 +342,7 @@ class Combate:
             if not fuego:
                 self.son(a["sonido"], xy=(o.x, o.y), ref=6)
             self.ganar_xp("punteria", 4)
-            self.danar_persona(o, a["dano"])
+            self.danar_persona(o, a["dano"] * (self.vp_fuerza() if not fuego else 1.0))      # cuerpo a cuerpo pega más quien está en forma
 
     def _lanzar_explosivo(self, a, x, y):
         j = self.j

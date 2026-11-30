@@ -527,6 +527,10 @@ def ayuda_teclas(app, contexto):
         ops += [Opcion(tr("En el juicio y en las escenas de la cárcel. {tecla}: {que}.").format(tecla=tecla, que=que),
                        ayuda=tr("El juez de guardia, el juicio, el ingreso, las peleas, las visitas y la fuga. Dentro, F1 dice estas teclas. La vida en la cárcel es un menú, con sus teclas de siempre."))
                 for tecla, que in ayuda.TECLAS_JUSTICIA]
+    if contexto == "todo":                                       # los juegos de la consola de casa (issue 60)
+        ops += [Opcion(tr("En un juego de la consola. {tecla}: {que}.").format(tecla=tecla, que=que),
+                       ayuda=tr("La consola se compra desde el salón de casa. Dentro de cada juego, F1 dice estas teclas."))
+                for tecla, que in ayuda.TECLAS_CONSOLA]
     if contexto == "todo":                                       # las ceremonias de la iglesia (1.8.1): la misa, la confesión, la boda...
         ops += [Opcion(tr("En una ceremonia de la iglesia. {tecla}: {que}.").format(tecla=tecla, que=que),
                        ayuda=tr("La misa, la confesión, la boda, la procesión, el coro, los bautizos y los funerales. Dentro, F1 dice estas teclas. Con el mando, A o Equis es Intro y B o Círculo, Escape."))
@@ -1179,6 +1183,24 @@ def opciones(app):
                      "el local que la guarda, si la compras o si la produces en un sitio tuyo, y la entregas en persona. Tras unos cuantos coches robados te llaman los receptadores: "
                      "cada desguace busca hoy unos modelos y paga una prima por ellos. Y lo que se paga por la mercancía cambia cada día y en cada barrio, también lo de las sustancias "
                      "con el contenido para adultos. Con no, nada de esto aparece y los precios son los de siempre. En un servidor en línea no hay mercado negro: el dinero lo arbitra el servidor.")),
+            si_no("aspecto_personal", tr("Tu aspecto: peluquería, barbería y tatuajes"),
+                  tr("Con sí, que es lo de serie, en las tiendas de ropa te cortan el pelo y te arreglan la barba, en los bazares de la playa y oriental te tatúas (por zonas, "
+                     "con su dolor, y para siempre salvo con el láser de la Clínica La Colina), y el pelo y la barba crecen con los días. La gente lo nota: los peatones, tu "
+                     "pareja, tu banda y quien te entrevista para un contrato fijo lo comentan; según el estilo, impones más en la calle o das mejor o peor impresión en la "
+                     "entrevista. En el baño de casa te afeitas y te miras al espejo. Con no, nada de esto. En un servidor en línea se hace igual, y los demás oyen tu aspecto con Mayúsculas J.")),
+            si_no("cuerpo_cambia", tr("Un cuerpo que cambia: peso y forma física"),
+                  tr("Con sí, comer mucho y moverte poco te hace ganar peso, más lento a pie y más cansado en el agua; andar, nadar y el gimnasio te ponen en forma, más rápido y "
+                     "con más pegada en los golpes. La ropa te aprieta o te queda holgada, la gente lo comenta y en casa te pesas en la báscula. Con no, que es lo de serie, "
+                     "el cuerpo no cambia. En un servidor en línea el cuerpo cambia, pero no la velocidad ni los golpes, para que sea justo.")),
+            si_no("red_social_movil", tr("La red social y la aplicación de citas del móvil"),
+                  tr("Con sí, que es lo de serie, en el móvil está El Muelle, la red social de la ciudad: cotilleos, pistas de lo que pasa de verdad y lo que se dice de lo que has hecho; "
+                     "publicas, ganas seguidores, fama o prestigio, y presumir de un delito lo lee también la policía. Y Brava Cita, para conocer gente: perfiles, coincidencias, "
+                     "chat y quedar, que acaba en tu vida social (solo si hay relaciones, y lo atrevido solo con el contenido para adultos). Con no, nada de esto. En un servidor "
+                     "en línea El Muelle solo se lee y no hay aplicación de citas.")),
+            si_no("varios_protagonistas", tr("Varios protagonistas en la misma partida"),
+                  tr("Con sí, que es lo de serie, desde el móvil, en Protagonistas, puedes empezar hasta dos vidas más en la misma partida, cada una con su dinero, sus casas, sus "
+                     "vehículos y su historia, y cambiar de una a otra. El reloj, el día y la ciudad son los mismos: a las que no llevas te las encuentras por la calle, les hablas con la J, "
+                     "os pasáis dinero y hacéis algún trabajo juntos. Con no, solo llevas una y las demás quedan guardadas. En un servidor en línea no se cambia de protagonista.")),
             si_no("coches_a_la_vista", tr("Coches aparcados con algo dentro"),
                   tr("Con sí, que es lo de serie, en algunos coches aparcados se ve algo de valor desde la ventanilla, como un portátil o una cámara, que te llevas si robas el coche "
                      "o rompiendo la ventanilla; alguno tiene la puerta sin el seguro echado, y otros algún golpe. Cada plaza cambia cada día. Mirar por la ventanilla, con Mayúsculas I, "
@@ -1728,7 +1750,7 @@ def movil(p):
                                "las carreras aéreas y lo que has sacado de los pecios.")),
                   ] + ([Opcion(lambda: p.limpieza_txt(), lambda: menu_agua(p),
                                ayuda=tr("Cómo está el agua de cada zona, lo que has sacado de cada una y lo que llevas en la bolsa de basura."))] if p.cfg["limpieza_agua"] else []) + \
-                  __import__("juego.ciudad_viva", fromlist=["x"]).opciones_movil(p, Opcion) +                   __import__("juego.tactica", fromlist=["x"]).opciones_movil(p, Opcion) + [
+                  __import__("juego.ciudad_viva", fromlist=["x"]).opciones_movil(p, Opcion) +                   __import__("juego.tactica", fromlist=["x"]).opciones_movil(p, Opcion) +                   __import__("juego.menus_vida_prot", fromlist=["x"]).opciones_movil(p, Opcion) + [
                   Opcion(tr("Estadísticas"), estadisticas, ayuda=tr("Las cifras de tu partida: misiones, dinero, tiempo jugado, lugares visitados, distancias y más."))]
         return lista
     def ops_y_llamada():
@@ -1906,6 +1928,8 @@ def lugar(p, l):
         locales.opciones_lugar(p, l, app.pila[-1])               # trabajar de dependiente, y tomar un local o llevarlo (issue 55)
         from . import tactica
         tactica.opciones_lugar(p, l, app.pila[-1])               # el encargo de suministro: entregar, comprar, asaltar o producir (tactica.py)
+        from . import menus_vida_prot
+        menus_vida_prot.opciones_lugar(p, l, app.pila[-1])       # la peluquería, la barbería, los tatuajes y el láser (issue 60)
     # el menú del local: lo de abajo se le añade solo si sigue arriba (una cita interactiva abre el suyo encima)
     menu_local = app.pila[-1] if not en_coche and app.pila and isinstance(app.pila[-1], Menu) and app.pila[-1] is not p else None
     if p.acompanante:
@@ -2125,6 +2149,13 @@ def _casa(p, l):
                         + ([Opcion(tr('Comprársela por {oferta} euros').format(oferta=(oferta)), lambda: p.red.enviar({"t": "prop_adquirir", "lugar": l.id}),
                                    ayuda=tr("Se lo pides al servidor: si tienes el dinero y sigue en venta, la vivienda pasa a ser tuya."))] if oferta else [])
                         + [Opcion(tr("Descripción"), lambda: app.decir(l.desc, True), ayuda=tr("Dice cómo es este sitio."))])
+            return
+
+        otro = p.vp_dueno_casa(l)                            # es de otro de tus protagonistas (vida_protagonista.py)
+        if otro:
+            _menu_lugar(p, l, [Opcion(tr("Esta casa es de {n}, otro de tus protagonistas. No está en venta.").format(n=otro),
+                                      ayuda=tr("Para entrar en ella, cambia a su vida desde el móvil, en Protagonistas.")),
+                               Opcion(tr("Descripción"), lambda: app.decir(l.desc, True), ayuda=tr("Dice cómo es este sitio."))])
             return
 
         def comprar():

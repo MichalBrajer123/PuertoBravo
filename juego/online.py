@@ -206,8 +206,9 @@ class Online:
     # ------------------------------------------------------- cómo va vestido cada uno
     def aspecto_corto(self):
         """Lo que llevas puesto, para contárselo a los demás: «cazadora de cuero, con gafas de sol y cadena de oro»."""
-        t = self.aspecto_txt()
-        return t.split(": ", 1)[-1].rstrip(".")[:200]
+        t = self.aspecto_txt().split(": ", 1)[-1].rstrip(".")
+        extra = self.vp_aspecto_corto()                          # el pelo, la barba, los tatuajes que se ven y el cuerpo (vida_protagonista.py)
+        return (t + ("; " + extra if extra else ""))[:200]
 
     def _contar_aspecto(self, dt):
         """Tu juego cuenta lo que llevas solo al entrar, cuando te cambias y cuando llega alguien nuevo: no en cada envío."""

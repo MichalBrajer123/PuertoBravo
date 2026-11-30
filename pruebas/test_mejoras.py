@@ -424,7 +424,7 @@ def test_pack_envolvente(app):
     assert meta["nombre"] == "Envolvente" and meta["ambientes_en_estereo"] == 11 and "CC0" in meta["licencia"]
     nombres = {os.path.splitext(f)[0] for f in os.listdir(carpeta) if f.endswith((".wav", ".ogg", ".flac", ".mp3"))}
     realista = {os.path.splitext(f)[0] for f in os.listdir(os.path.join(os.path.dirname(carpeta), "realista")) if f.endswith(".flac")}
-    assert nombres == realista and len(nombres) == 516          # los mismos archivos que los demás packs
+    assert nombres == realista and len(nombres) == 536          # los mismos archivos que los demás packs
     serie = os.path.join(os.path.dirname(carpeta), "por_defecto")
     vistos = 0
     for n in nombres:                                   # los de orientación son, byte a byte, los de serie
@@ -668,8 +668,9 @@ def test_recorrer_la_casa(robot):
     robot.tecla(pygame.K_RIGHT)
     assert robot.app.voz.registro[-1].startswith("El salón.")
     animo = j.animo
+    robot.tecla(pygame.K_RETURN)                           # el salón da a elegir (issue 60): ver un rato es la primera opción
     robot.tecla(pygame.K_RETURN)
-    assert j.animo > animo
+    assert j.animo > animo and robot.app.pila[-1] is inte
     robot.tecla(pygame.K_RIGHT)
     j.salud = 40
     robot.tecla(pygame.K_RETURN)
@@ -677,7 +678,9 @@ def test_recorrer_la_casa(robot):
     robot.tecla(pygame.K_RETURN)
     assert j.salud == 65 and "Mañana habrá más" in robot.app.voz.registro[-1]      # una vez al día
     robot.tecla(pygame.K_RIGHT)
-    robot.tecla(pygame.K_RETURN)                           # baño
+    robot.tecla(pygame.K_RETURN)                           # baño: el menú del baño (issue 60), ducharte es la primera opción
+    robot.tecla(pygame.K_RETURN)
+    assert robot.app.pila[-1] is inte
     robot.tecla(pygame.K_RIGHT)
     dia, hora = p.dia, p.reloj
     robot.tecla(pygame.K_RETURN)                           # dormitorio: dormir

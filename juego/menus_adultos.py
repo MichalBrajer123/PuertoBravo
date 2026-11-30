@@ -90,6 +90,10 @@ def vida_social(p, directo=None):
             if cara:
                 p.sumar_afinidad(pid, 3)
                 p.cambiar_animo(2)
+                comenta = p.vp_comentario("pareja" if j.pareja == pid else "calle", pers["nombre"], pers)      # tu aspecto nuevo (vida_protagonista.py)
+                if comenta:
+                    app.decir(comenta, True)
+                    return
                 app.decir(tr('Charláis un rato. {choice} Ahora {afinidad_txt}.').format(choice=(random.choice([tr('Te cuenta cómo le ha ido el día.'), tr('Os reís de una tontería.'), tr('Te pregunta por tu vida.'), tr('Te habla de sus planes.')])), afinidad_txt=(p.afinidad_txt(r))), True)
                 return
             p.son("movil", cat="interfaz", vol=0.6)

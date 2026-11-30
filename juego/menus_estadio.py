@@ -31,7 +31,7 @@ def _cronologia(p, k, a, b):
     return sorted(ev, key=lambda e: (e[0], e[1] != "gol")), rng
 
 
-def partido(p, l, k, a, b, compania=None, radio=False, cita=None):
+def partido(p, l, k, a, b, compania=None, radio=False, cita=None, tele=False):
     """Un partido del Atlético Bravo, por partes y con su sonido. compania: [{"tipo", "nombre", "pid" o "ficha"}].
     cita: (persona, plan) si es el plan de Vida social de ir al fútbol: al acabar cuenta como una cita (encuentros.vivir_cita)."""
     compania = compania or []
@@ -44,20 +44,22 @@ def partido(p, l, k, a, b, compania=None, radio=False, cita=None):
     marcador = {"p": 0, "r": 0}
     estado = {"celebrado": False, "salido": False}
     n_comp = compania[0]["nombre"] if compania else ""
-    titulo = (tr("Partido por la radio: {local} contra {visitante}") if radio else tr("Partido en el Estadio Municipal: {local} contra {visitante}")).format(local=local, visitante=visitante)
+    titulo = (tr("Partido en la tele: {local} contra {visitante}") if tele else tr("Partido por la radio: {local} contra {visitante}") if radio
+              else tr("Partido en el Estadio Municipal: {local} contra {visitante}")).format(local=local, visitante=visitante)      # en la tele, desde el sofá de casa (issue 60)
 
     def marcador_txt():
         ga, gb = (marcador["p"], marcador["r"]) if a == 0 else (marcador["r"], marcador["p"])
         return p.est_marcador(a, b, ga, gb)
 
     def comp(clave):
-        if n_comp and not radio:
+        if n_comp and (not radio or tele):
             c.decir(c.ultimo + " " + AJ.frase(clave, n=n_comp))
 
     def fin():
         j = p.j
         p.pasar_horas(AJ("partido_horas"))
-        j.stats["partidos_vistos" if not radio else "partidos_radio"] = j.stats.get("partidos_vistos" if not radio else "partidos_radio", 0) + 1
+        clave_st = "partidos_tele" if tele else "partidos_vistos" if not radio else "partidos_radio"
+        j.stats[clave_st] = j.stats.get(clave_st, 0) + 1
         st = p.est()
         clave = f"{st['temporada']}:{k}"
         if clave not in st["vistos"]:
@@ -81,7 +83,7 @@ def partido(p, l, k, a, b, compania=None, radio=False, cita=None):
         tabla = p.est_clasificacion()
         puesto = p.est_puesto(tabla)
         partes = [AJ.frase("frases_clasificacion", puesto=puesto_txt(puesto), total=len(tabla), puntos=tabla[puesto - 1]["pts"])] + dicho
-        if compania and not radio:
+        if compania and (not radio or tele):
             partes.insert(0, AJ.frase("frases_comp_final", n=n_comp))
         c.final = " ".join(x for x in partes if x)
         if cita is not None:                                     # el plan de ir al fútbol: cuenta como una cita, con lo que pasa al final
@@ -96,7 +98,9 @@ def partido(p, l, k, a, b, compania=None, radio=False, cita=None):
     c.al_salir = lambda: (antes(), setattr(c, "final", tr("Te vas antes de que acabe. El resultado lo sabrás por la radio o en el móvil.")))
     c.bucle("estadio_publico", 0.12 if radio else 0.3)
 
-    if radio:
+    if tele:
+        c.paso(0.5, tr("la previa"), lambda: (c.son("tele_encender", vol=0.5), c.decir(tr("La tele conecta con el estadio: {local} contra {visitante}. Se oye a la grada desde el sofá.").format(local=local, visitante=visitante))))
+    elif radio:
         c.paso(0.5, tr("la previa"), lambda: (c.son("megafonia_estadio", vol=0.4), c.decir(AJ.frase("frases_radio_inicio", local=local, visitante=visitante))))
     else:
         c.paso(0.5, tr("la previa"), lambda: (c.son("megafonia_estadio", vol=0.8), c.decir(AJ.frase("frases_megafonia", local=local, visitante=visitante, rival=rival))))

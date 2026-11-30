@@ -69,6 +69,7 @@ from .talleres import Talleres
 from .taller_red import TallerRed
 from .banda_propia import BandaPropia
 from .vehiculos_calle import VehiculosCalle
+from .vida_protagonista import VidaProtagonista
 
 UMBRAL_ESTRELLAS = [1, 4, 8, 13, 20]
 
@@ -113,7 +114,7 @@ def migrar(d):
 
 class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3, Adultos, Vida, Online, EnLinea, Charla, Intimidad, Necesidades, Azar, Combustible, Realismo, MisVehiculos, Calle, Guerra,
               Domicilio, Atracos, Golpes, Vuelo, Pactos, Contratos, Reacciones, Convivencia, Agente, Compra, Reconquista, Escolta, Destinos, Honrado,
-              Alquiler, Mochila, Bolsa, Capo, Imperio, Persecucion, Recompensas, Tuneo, Acrobacias, Escuelas, Pecios, Limpieza, Tactica, Defensa, Iglesias, Estadio, Universidad, Biblioteca, TrabajosMundo, Museos, Justicia, Talleres, TallerRed, BandaPropia, VehiculosCalle):
+              Alquiler, Mochila, Bolsa, Capo, Imperio, Persecucion, Recompensas, Tuneo, Acrobacias, Escuelas, Pecios, Limpieza, Tactica, Defensa, Iglesias, Estadio, Universidad, Biblioteca, TrabajosMundo, Museos, Justicia, Talleres, TallerRed, BandaPropia, VehiculosCalle, VidaProtagonista):
     pausa_mundo = False
 
     def __init__(self, app, guardado=None, personaje=None):
@@ -241,6 +242,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.justicia_iniciar()          # el juicio y la cárcel: el ambiente de la galería y el menú de la cárcel (justicia.py)
         self.talleres_iniciar()          # el oficio de mecánico y tu taller (talleres.py)
         self.banda_propia_iniciar()      # tu banda como organización: rangos, tareas, sede, caja y disolverla (banda_propia.py)
+        self.vida_prot_iniciar()         # tu aspecto, tu cuerpo, la tele, el móvil y tus otros protagonistas (vida_protagonista.py)
         if guardado:
             self.cargar_dict(guardado)
         else:
@@ -571,6 +573,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
                 d["veh"]["mio"] = int(getattr(v, "mio_n", 0)) or 1
         u = self.tu_vehiculo()
         self.mis_a_dict(d, u)
+        self.vp_a_dict(d)                                        # tus otros protagonistas, si los hay (vida_protagonista.py)
         if not v and u is not None and not self.es_mio(u):
             d["veh_fuera"] = self._veh_fuera_dict(u)
         elif self.veh_fuera and self.veh_fuera.get("mapa") != self.mundo.id:
@@ -618,6 +621,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.veh_guardado = d.get("veh")
         self.veh_fuera = d.get("veh_fuera")
         self.mis_cargar(d)
+        self.vp_cargar(d)                                        # tus otros protagonistas; una partida anterior no tiene (vida_protagonista.py)
         self.atracadas = dict(d.get("atracadas", {}))
         self.reloj = float(d.get("reloj", 540))
         self.dia = int(d.get("dia", 1))
@@ -1135,11 +1139,11 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.propulsor_sonido(se_mueve)                          # el zumbido del propulsor, buceando con el equipo (pecios.py)
         if self.con_propulsor():
             from . import pecios
-            self.aguante -= (1.1 if se_mueve else 0.35) * dt * pecios.AJ("cansancio") / 100.0
+            self.aguante -= (1.1 if se_mueve else 0.35) * dt * pecios.AJ("cansancio") / 100.0 * self.vp_factor_aguante()
             self.aire -= dt * 100.0 / max(30.0, pecios.AJ("aire_segundos"))
             self.pecios_paso(dt)
         else:
-            self.aguante -= (1.1 if se_mueve else 0.35) * dt
+            self.aguante -= (1.1 if se_mueve else 0.35) * dt * self.vp_factor_aguante()      # con kilos de más te cansas antes (vida_protagonista.py)
         if self.buceando:
             if not self.con_propulsor():
                 self.aire -= dt * 100.0 / 30.0
@@ -2213,6 +2217,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.actualizar_vehiculos_calle(dt)                      # lesiones, fuegos, bomberos, manguera, grúa y coches parados (vehiculos_calle.py)
         self.actualizar_defensa(dt)                              # el gas pimienta: quien lo ha recibido tose hasta que se le pasa (defensa.py)
         self.actualizar_iglesias(dt)                             # las campanas de misa y la banda de la procesión (iglesias.py)
+        self.actualizar_vida_prot(dt)                            # lo que comenta la gente de tu aspecto y tus otros protagonistas en la calle
         self.actualizar_estadio(dt)                              # el público del Municipal cuando juega en casa el Atlético (estadio.py)
         self.actualizar_adultos(dt)
         self.actualizar_calle(dt)
@@ -2319,6 +2324,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.dia_limpieza()                                      # el agua que nadie limpia se ensucia un poco (limpieza.py)
         self.dia_tactica()                                       # un encargo de suministro que pasa la gracia se pierde (tactica.py)
         self.dia_iglesias()                                      # los cepillos y la boda a la que no fuiste (iglesias.py)
+        self.dia_vida_prot()                                     # el pelo y la barba crecen, y el cuerpo hace cuentas (vida_protagonista.py)
         self.dia_estadio()                                       # las apuestas al fútbol y el final de la temporada (estadio.py)
         self.dia_biblioteca()                                    # los préstamos que vencen y los que van con retraso (biblioteca.py)
         self.dia_trabajos_mundo()                                # la parcela del campo: el agua, las hierbas y la cosecha (trabajos_mundo.py)

@@ -135,6 +135,8 @@ def test_amueblar_la_casa(robot):
     app.abrir(interior)
     j.animo = 40.0
     interior.i = next(k for k, h in enumerate(interior.habitaciones) if h[2] == "salon")
+    robot.tecla(pygame.K_RETURN)                                  # el salón da a elegir canal (issue 60): ver un rato es la primera
+    assert app.pila[-1].opciones[0].texto == "Ver un rato lo que echen"
     robot.tecla(pygame.K_RETURN)
     assert j.animo == 48.0                                        # el doble que sin sofá
     j.salud = 20.0
