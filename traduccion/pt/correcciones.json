@@ -11922,5 +11922,19 @@
  "¡Alguien ha llamado a la policía! Despístala para quedarte la mercancía.": "Alguém chamou a polícia! Despiste-a para ficar com a mercadoria.",
  "¡La puerta no tiene el seguro echado!": "A porta está destravada!",
  "«Ya era hora». {contacto} recoge {cantidad} {unidades} de {mercancia} y te paga solo {paga} euros por el retraso.": "«Até que enfim». {contacto} recolhe {cantidad} {unidades} de {mercancia} e paga só {paga} euros por causa do atraso.",
- "y está parada": "e está parada"
+ "y está parada": "e está parada",
+ "guarda el arma que llevas en la mano y te quedas con los puños, sin perderla: así nadie te pregunta por ella al hablar. Otra pulsación la vuelve a sacar": "guarda a arma que você tem na mão e fica com os punhos, sem perdê-la: assim ninguém pergunta por ela quando você conversa. Outra pressão a saca de novo",
+ "Guardas {nombre}. Vas con los puños: nadie ve que vas armad[o|a]. El {tecla} la vuelve a sacar.": "Você guarda {nombre}. Está com os punhos: ninguém vê que você está armad[o|a]. {tecla} a saca de novo.",
+ "Ya vas con los puños y no tienes ningún arma guardada.": "Você já está com os punhos e não tem nenhuma arma guardada.",
+ "El motor ya está en marcha. Si quieres apagarlo, pulsa {tecla} otra vez.": "O motor já está ligado. Se quiser desligá-lo, pressione {tecla} outra vez.",
+ "Motor apagado y sin llave: {tecla} le hace el puente.": "Motor desligado e sem chave: {tecla} faz a ligação direta.",
+ " Lleva en la mano: {arma}.": " Tem na mão: {arma}.",
+ "{nombre}, bajada, sin apuntar a nadie: no hace falta comentarlo": "{nombre}, abaixada, sem apontar para ninguém: não precisa comentar",
+ "{nombre}, y la acaba de usar": "{nombre}, e acabou de usá-la",
+ "Guardar el arma, o volver a sacarla": "Guardar a arma, ou sacá-la de novo",
+ "Te quedas con los puños sin perderla, para que nadie te pregunte por ella al hablar. Otra vez, la vuelves a sacar.": "Você fica com os punhos sem perdê-la, para que ninguém pergunte por ela quando você conversa. De novo, você a saca.",
+ "Llevas un arma en la mano y se ve. Si no quieres que te pregunten por ella, guárdala con el {tecla} y vas con los puños; la misma tecla la vuelve a sacar.": "Você tem uma arma na mão e dá para ver. Se não quer que perguntem por ela, guarde-a com {tecla} e fique com os punhos; a mesma tecla a saca de novo.",
+ "La voz con la que hablas tú en las escenas de la historia. Hay cuatro de hombre y cuatro de mujer; suena la que corresponde a cómo te hablan. Izquierda y derecha para cambiar. ": "A voz com que você fala nas cenas da história. Há quatro de homem e quatro de mulher; toca a que corresponde a como falam com você. Esquerda e direita para mudar. ",
+ "Se guarda con la partida y vale para toda la historia. Tus frases vienen grabadas con esa voz, y las que dicen tu nombre se generan en tu equipo con la misma voz. Si cambias a mano un archivo de voz del generador, en la carpeta data, phonon, solo se oirá en esas frases generadas y en las pruebas de este menú: las grabadas siguen con la voz de serie. Para poner grabaciones tuyas, déjalas en data, voces, propias, con el nombre de cada frase, que te da el guion de voces del editor de mods.": "Fica salva com o jogo e vale para toda a história. Suas falas vêm gravadas com essa voz, e as que dizem seu nome são geradas no seu computador com a mesma voz. Se você trocar à mão um arquivo de voz do gerador, na pasta data, phonon, ele só será ouvido nessas falas geradas e nos testes deste menu: as gravadas continuam com a voz original. Para usar gravações suas, coloque-as em data, voces, propias, com o nome de cada fala, que o roteiro de vozes do editor de mods indica.",
+ "Suena una frase tuya de la historia tal como se oirá en la partida, con la voz elegida. Si no hay grabaciones, la genera, y tarda un momento.": "Toca uma fala sua da história tal como será ouvida no jogo, com a voz escolhida. Se não houver gravações, ela é gerada, e demora um momento."
 }

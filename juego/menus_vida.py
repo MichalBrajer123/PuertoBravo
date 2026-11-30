@@ -48,10 +48,35 @@ def elegir_personaje(app):
     app.abrir(m)
 
 
+AYUDA_VOZ = tr("Se guarda con la partida y vale para toda la historia. Tus frases vienen grabadas con esa voz, y las que dicen tu nombre se generan "
+               "en tu equipo con la misma voz. Si cambias a mano un archivo de voz del generador, en la carpeta data, phonon, solo se oirá en esas frases "
+               "generadas y en las pruebas de este menú: las grabadas siguen con la voz de serie. Para poner grabaciones tuyas, déjalas en data, voces, propias, "
+               "con el nombre de cada frase, que te da el guion de voces del editor de mods.")
+
+
 AYUDA_HAB = {"conduccion": tr("Con más nivel el vehículo corre algo más y se daña menos en los golpes."),
              "punteria": tr("Con más nivel aciertas más a menudo."),
              "resistencia": tr("Con más nivel corres más deprisa y te hacen algo menos de daño."),
              "pesca": tr("Con más nivel pican antes y el pescado vale más.")}
+
+
+def frase_grabada(app, voz, gen):
+    """Una frase corta del protagonista, ya grabada con esa voz y ese trato, de las que no dicen su nombre: (ruta, texto),
+    o None si no hay grabaciones. Es lo que suena en la partida, así que es lo que hay que oír al elegir la voz."""
+    from . import voces
+    for m in app.datos.get("misiones", []):
+        for k, paso in enumerate(m.get("pasos", [])):
+            if paso.get("tipo") != "dialogo":
+                continue
+            for n, linea in enumerate(paso.get("lineas", [])):
+                quien, texto = (linea.get("quien"), linea.get("texto")) if isinstance(linea, dict) else (linea[0], linea[1])
+                if quien != voces.PROTA or not isinstance(texto, str) or len(texto) > 140 or voces.depende(quien, texto)[0]:
+                    continue
+                forma = voces.forma(quien, texto, "propio", gen, voz)
+                ruta = voces.buscar(m.get("id"), k, n, forma) if forma is not None else None
+                if ruta and (forma or (voz, gen) == ("dani", "h")):
+                    return ruta, texto
+    return None
 
 
 def crear_personaje(app):
@@ -71,7 +96,15 @@ def crear_personaje(app):
         vozgen.probar(app, quien, pj.texto(tr("¡Dani! ¡Pero mírate! Te lo dije: Dani Roca siempre vuelve.")))
 
     def oir_voz():
-        pj = vozgen.Personaje(e["nombre"] or tr("Dani"), e["apellido"], e["genero"], vozgen.VOCES_PROTA[e["voz"]], e["dicho"])
+        voz_elegida = vozgen.VOCES_PROTA[e["voz"]]
+        grabada = frase_grabada(app, voz_elegida, e["genero"])
+        if grabada:                                      # lo que de verdad sonará en la historia: una frase tuya ya grabada
+            from . import voces
+            ruta, texto = grabada
+            if voces.sonar(app, ruta) is not None:
+                app.voz.mostrar(texto)
+                return
+        pj = vozgen.Personaje(e["nombre"] or tr("Dani"), e["apellido"], e["genero"], voz_elegida, e["dicho"])
         archivo = vozgen.reparto()["protagonista"].get(f"{pj.voz}_{pj.genero}")
         vozgen.probar(app, archivo, pj.texto(tr("Me llamo Dani Roca. He salido esta mañana y no tengo ni para un café.")))
 
@@ -130,12 +163,13 @@ def crear_personaje(app):
                  Opcion(lambda: tr('Apellido: {v}').format(v=(e['apellido'] or tr('sin poner'))), pedir("apellido", tr("Apellido")), ayuda=tr("Intro para escribirlo. Puedes dejarlo vacío.")),
                  Opcion(lambda: tr('Te hablan {v}').format(v=(TRATO[e['genero']])), ajuste=trato, ayuda=AYUDA_TRATO + tr(" Izquierda, derecha o Intro para cambiar.")),
                  Opcion(lambda: tr('Tu voz en las escenas: {v}, {v2}').format(v=(vozgen.NOMBRE_VOZ[vozgen.VOCES_PROTA[e['voz']]]), v2=(TRATO[e['genero']])), ajuste=voz,
-                        ayuda=tr("La voz con la que hablas tú en las escenas de la historia. Hay cuatro de hombre y cuatro de mujer; suena la que corresponde a cómo te hablan. Izquierda y derecha para cambiar."))]
+                        ayuda=tr("La voz con la que hablas tú en las escenas de la historia. Hay cuatro de hombre y cuatro de mujer; suena la que corresponde a cómo te hablan. Izquierda y derecha para cambiar. ") + AYUDA_VOZ)]
         if vozgen.disponible() or vozgen.probando():      # mientras el motor se comprueba, las opciones ya están: si se pulsan, lo dicen
             lista += [Opcion(lambda: tr('Cómo se pronuncia tu nombre: {v}').format(v=(e['dicho'] or tr('igual que se escribe'))), pedir("dicho", tr("Cómo se pronuncia tu nombre")),
                              ayuda=tr("Si al escuchar tu nombre no suena bien, escríbelo aquí como se pronuncia, por ejemplo Yónatan en vez de Jonathan. En pantalla y en braille sigue saliendo como lo escribiste arriba. Puedes dejarlo vacío.")),
-                      Opcion(tr("Escuchar cómo te llamarán"), oir_nombre, ayuda=tr("Genera una frase con tu nombre, dicha por un personaje de la historia. Tarda un momento.")),
-                      Opcion(tr("Escuchar tu voz"), oir_voz, ayuda=tr("Genera una frase dicha por ti, con la voz elegida. Tarda un momento."))]
+                      Opcion(tr("Escuchar cómo te llamarán"), oir_nombre, ayuda=tr("Genera una frase con tu nombre, dicha por un personaje de la historia. Tarda un momento."))]
+        if vozgen.disponible() or vozgen.probando() or frase_grabada(app, vozgen.VOCES_PROTA[e["voz"]], e["genero"]):
+            lista += [Opcion(tr("Escuchar tu voz"), oir_voz, ayuda=tr("Suena una frase tuya de la historia tal como se oirá en la partida, con la voz elegida. Si no hay grabaciones, la genera, y tarda un momento."))]
         for h, nombre in HAB_NOMBRE.items():
             lista.append(Opcion((lambda h=h, nombre=nombre: tr('{capitalize}: nivel {v}. Quedan {quedan} por repartir').format(capitalize=(nombre.capitalize()), v=(e['niveles'][h]), quedan=(quedan()))), ajuste=nivel(h),
                                 ayuda=tr('{get} Derecha sube e izquierda baja. Tienes {PUNTOS} niveles para repartir y como mucho {MAX_NIVEL} en cada habilidad. Después se sigue subiendo con la práctica y en las academias, hasta el diez.').format(get=(AYUDA_HAB.get(h, '')), PUNTOS=(PUNTOS), MAX_NIVEL=(MAX_NIVEL))))

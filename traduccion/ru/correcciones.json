@@ -11871,5 +11871,19 @@
   "¡Alguien ha llamado a la policía! Despístala para quedarte la mercancía.": "Кто-то вызвал полицию! Оторвитесь от неё, чтобы оставить товар себе.",
   "¡La puerta no tiene el seguro echado!": "Дверь не заперта!",
   "«Ya era hora». {contacto} recoge {cantidad} {unidades} de {mercancia} y te paga solo {paga} euros por el retraso.": "«Наконец-то». {contacto} забирает {cantidad} {unidades}, {mercancia}, и из-за опоздания платит вам всего {paga} евро.",
-  "y está parada": "и стоит на месте"
+  "y está parada": "и стоит на месте",
+  "guarda el arma que llevas en la mano y te quedas con los puños, sin perderla: así nadie te pregunta por ella al hablar. Otra pulsación la vuelve a sacar": "убирает оружие из руки, и вы остаётесь с кулаками, не теряя его: так никто не спрашивает о нём при разговоре. Ещё одно нажатие снова достаёт его",
+  "Guardas {nombre}. Vas con los puños: nadie ve que vas armad[o|a]. El {tecla} la vuelve a sacar.": "Вы убираете {nombre}. Вы с кулаками: никто не видит, что вы [вооружён|вооружена]. {tecla} снова достаёт его.",
+  "Ya vas con los puños y no tienes ningún arma guardada.": "Вы и так с кулаками, и убранного оружия у вас нет.",
+  "El motor ya está en marcha. Si quieres apagarlo, pulsa {tecla} otra vez.": "Мотор уже работает. Если хотите его заглушить, нажмите {tecla} ещё раз.",
+  "Motor apagado y sin llave: {tecla} le hace el puente.": "Мотор заглушён, ключа нет: {tecla} заводит напрямую.",
+  " Lleva en la mano: {arma}.": " В руке: {arma}.",
+  "{nombre}, bajada, sin apuntar a nadie: no hace falta comentarlo": "{nombre}, опущено, ни в кого не направлено: об этом не нужно говорить",
+  "{nombre}, y la acaba de usar": "{nombre}, и только что пускал его в ход",
+  "Guardar el arma, o volver a sacarla": "Убрать оружие или снова достать его",
+  "Te quedas con los puños sin perderla, para que nadie te pregunte por ella al hablar. Otra vez, la vuelves a sacar.": "Вы остаётесь с кулаками, не теряя оружия, чтобы никто не спрашивал о нём при разговоре. Ещё раз — снова достаёте его.",
+  "Llevas un arma en la mano y se ve. Si no quieres que te pregunten por ella, guárdala con el {tecla} y vas con los puños; la misma tecla la vuelve a sacar.": "У вас в руке оружие, и это видно. Если не хотите, чтобы о нём спрашивали, уберите его клавишей {tecla} и оставайтесь с кулаками; та же клавиша снова достаёт его.",
+  "La voz con la que hablas tú en las escenas de la historia. Hay cuatro de hombre y cuatro de mujer; suena la que corresponde a cómo te hablan. Izquierda y derecha para cambiar. ": "Голос, которым вы говорите в сценах истории. Есть четыре мужских и четыре женских; звучит тот, что соответствует тому, как к вам обращаются. Влево и вправо, чтобы сменить. ",
+  "Se guarda con la partida y vale para toda la historia. Tus frases vienen grabadas con esa voz, y las que dicen tu nombre se generan en tu equipo con la misma voz. Si cambias a mano un archivo de voz del generador, en la carpeta data, phonon, solo se oirá en esas frases generadas y en las pruebas de este menú: las grabadas siguen con la voz de serie. Para poner grabaciones tuyas, déjalas en data, voces, propias, con el nombre de cada frase, que te da el guion de voces del editor de mods.": "Сохраняется вместе с игрой и действует во всей истории. Ваши реплики записаны этим голосом, а те, где звучит ваше имя, создаются на вашем компьютере тем же голосом. Если вы вручную замените файл голоса генератора в папке data, phonon, он будет слышен только в этих созданных репликах и в пробах этого меню: записанные останутся со стандартным голосом. Чтобы поставить свои записи, положите их в data, voces, propias, с именем каждой реплики, которое даёт сценарий озвучки в редакторе модов.",
+  "Suena una frase tuya de la historia tal como se oirá en la partida, con la voz elegida. Si no hay grabaciones, la genera, y tarda un momento.": "Звучит ваша реплика из истории так, как она прозвучит в игре, выбранным голосом. Если записей нет, она создаётся, и это займёт немного времени."
 }

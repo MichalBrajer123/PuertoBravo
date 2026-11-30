@@ -506,11 +506,11 @@
 " Llegas en el aire, volando bajo sobre la localidad, y te posas donde quieras.": [
 "juego/vuelo_pantalla.py"
 ],
+" Lleva en la mano: {arma}.": [
+"juego/ia.py"
+],
 " Lleva refuerzos: blindaje {tope}.": [
 "juego/vestuario.py"
-],
-" Lleva un arma en la mano.": [
-"juego/ia.py"
 ],
 " Lleva {aspecto}.": [
 "juego/online.py"
@@ -24152,6 +24152,9 @@
 "juego/trabajos_mundo.py",
 "data/datos/trabajos_mundo.json"
 ],
+"El motor ya está en marcha. Si quieres apagarlo, pulsa {tecla} otra vez.": [
+"juego/conduccion.py"
+],
 "El mueble Cocina equipada y nevera grande.": [
 "editor/esquema.py"
 ],
@@ -27486,6 +27489,7 @@
 "data/datos/estadio_universidad.json"
 ],
 "En un combate del gimnasio solo valen los puños.": [
+"juego/combate.py",
 "juego/combate.py"
 ],
 "En un espray de defensa, las pulverizaciones que trae: se repone comprando otro.": [
@@ -33363,9 +33367,6 @@
 "Genera una frase con tu nombre, dicha por un personaje de la historia. Tarda un momento.": [
 "juego/menus_vida.py"
 ],
-"Genera una frase dicha por ti, con la voz elegida. Tarda un momento.": [
-"juego/menus_vida.py"
-],
 "General": [
 "editor/esquema_golpes.py",
 "editor/esquema_golpes.py",
@@ -34143,6 +34144,9 @@
 "Guardar cada tantos minutos": [
 "servidor/opciones.py"
 ],
+"Guardar el arma, o volver a sacarla": [
+"juego/mando.py"
+],
 "Guardar el registro": [
 "panel_servidor/ventana.py"
 ],
@@ -34215,6 +34219,9 @@
 ],
 "Guardas {_cuantos}: lo fresco a la nevera y lo demás a la despensa. ": [
 "juego/menus_cocina.py"
+],
+"Guardas {nombre}. Vas con los puños: nadie ve que vas armad[o|a]. El {tecla} la vuelve a sacar.": [
+"juego/combate.py"
 ],
 "Guardia corrupto": [
 "data/datos/misiones_extra2.json"
@@ -41441,7 +41448,7 @@
 "La voz busca la Osa Mayor y, siguiendo sus dos últimas estrellas, la Polar: la que usaban los marineros, y el Tuerto, para volver a casa.": [
 "data/datos/museos.json"
 ],
-"La voz con la que hablas tú en las escenas de la historia. Hay cuatro de hombre y cuatro de mujer; suena la que corresponde a cómo te hablan. Izquierda y derecha para cambiar.": [
+"La voz con la que hablas tú en las escenas de la historia. Hay cuatro de hombre y cuatro de mujer; suena la que corresponde a cómo te hablan. Izquierda y derecha para cambiar. ": [
 "juego/menus_vida.py"
 ],
 "La vuelta al islote de las Gaviotas": [
@@ -43833,6 +43840,9 @@
 ],
 "Llevas un aparato secuestrado. ": [
 "juego/vuelo.py"
+],
+"Llevas un arma en la mano y se ve. Si no quieres que te pregunten por ella, guárdala con el {tecla} y vas con los puños; la misma tecla la vuelve a sacar.": [
+"juego/menus_charla.py"
 ],
 "Llevas {_cuantos} sin pagar, {_euros}": [
 "juego/compra.py"
@@ -50312,6 +50322,9 @@
 "Motor Sierra": [
 "data/datos/mapas/monteferro.json"
 ],
+"Motor apagado y sin llave: {tecla} le hace el puente.": [
+"juego/conduccion.py"
+],
 "Motor apagado.": [
 "juego/conduccion.py"
 ],
@@ -52191,6 +52204,7 @@
 "juego/combate.py"
 ],
 "No hay llave: le haces el puente. Tarda un momento.": [
+"juego/conduccion.py",
 "juego/conduccion.py"
 ],
 "No hay lugares junto a este punto.": [
@@ -65209,6 +65223,9 @@
 "Se gasta una unidad de cada uno, de lo guardado en la casa o de lo que el jugador lleva encima.": [
 "editor/esquema.py"
 ],
+"Se guarda con la partida y vale para toda la historia. Tus frases vienen grabadas con esa voz, y las que dicen tu nombre se generan en tu equipo con la misma voz. Si cambias a mano un archivo de voz del generador, en la carpeta data, phonon, solo se oirá en esas frases generadas y en las pruebas de este menú: las grabadas siguen con la voz de serie. Para poner grabaciones tuyas, déjalas en data, voces, propias, con el nombre de cada frase, que te da el guion de voces del editor de mods.": [
+"juego/menus_vida.py"
+],
 "Se guarda en la configuración y, si el servidor está en marcha, lo oyen también los que están dentro.": [
 "panel_servidor/ventana.py"
 ],
@@ -69048,6 +69065,9 @@
 "Suena una canción que os gusta a los dos y ya no paráis.": [
 "data/datos/adultos.json"
 ],
+"Suena una frase tuya de la historia tal como se oirá en la partida, con la voz elegida. Si no hay grabaciones, la genera, y tarda un momento.": [
+"juego/menus_vida.py"
+],
 "Suenan como un tintineo que sube y baja. Si oyes algo así, acércate y pulsa Intro. Y si te aburres, en la bodega La Cepa se contratan guardaespaldas.": [
 "data/datos/misiones_extra.json"
 ],
@@ -71035,6 +71055,9 @@
 ],
 "Te quedas con lo que tienes. La banca saca cartas hasta llegar a 17 o más, y gana quien se acerque más a 21 sin pasarse.": [
 "juego/menus_juego.py"
+],
+"Te quedas con los puños sin perderla, para que nadie te pregunte por ella al hablar. Otra vez, la vuelves a sacar.": [
+"juego/mando.py"
 ],
 "Te quedas corto": [
 "editor/esquema_tren.py"
@@ -81556,6 +81579,9 @@
 "Ya van demasiados: recoges la bola.": [
 "juego/ocio_juegos.py"
 ],
+"Ya vas con los puños y no tienes ningún arma guardada.": [
+"juego/combate.py"
+],
 "Ya vas con {nombre}.": [
 "juego/sistemas.py"
 ],
@@ -85500,6 +85526,9 @@
 "data/datos/vida.json"
 ],
 "gritar para espantar a los peatones. De servicio como policía, da el alto a los sospechosos; y a quien buscas por una recompensa, también": [
+"juego/ayuda.py"
+],
+"guarda el arma que llevas en la mano y te quedas con los puños, sin perderla: así nadie te pregunta por ella al hablar. Otra pulsación la vuelve a sacar": [
 "juego/ayuda.py"
 ],
 "guarda todo ahora": [
@@ -92840,6 +92869,9 @@
 "{nombre}, aquí mismo": [
 "juego/partida.py"
 ],
+"{nombre}, bajada, sin apuntar a nadie: no hace falta comentarlo": [
+"juego/ia.py"
+],
 "{nombre}, comprado. Llevas encima {_cuantos} de {entero}. Te quedan {dinero} euros.": [
 "juego/menus_cocina.py"
 ],
@@ -92938,6 +92970,9 @@
 ],
 "{nombre}, todavía sin situar": [
 "juego/online.py"
+],
+"{nombre}, y la acaba de usar": [
+"juego/ia.py"
 ],
 "{nombre}, {alias}": [
 "juego/recompensas.py"

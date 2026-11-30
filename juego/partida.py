@@ -1036,6 +1036,8 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
                 j.agachado = not j.agachado
                 self.son("agacharse" if j.agachado else "levantarse")
                 self.decir(tr("Te agachas.") if j.agachado else tr("Te levantas."), True)
+        elif k == pygame.K_0:
+            self.enfundar_arma()
         elif pygame.K_1 <= k <= pygame.K_9:
             self.elegir_arma(k - pygame.K_1)
         elif k == pygame.K_COMMA:

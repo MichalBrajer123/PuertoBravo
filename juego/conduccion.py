@@ -110,6 +110,11 @@ class Conduccion:
             if abs(v.vel) > AJ["parado"]:
                 self.son("error", cat="interfaz")
                 return self.decir(tr("Para el vehículo antes de apagar el motor."), True)
+            if getattr(v, "robado", False) and self.t - getattr(v, "t_arrancado", -99.0) < 5.0:
+                # uno robado, recién arrancado: quien pulsa ahora suele querer hacerle el puente, no apagarlo
+                v.t_arrancado = -99.0
+                self.son("menu_borde", cat="interfaz")
+                return self.decir(tr('El motor ya está en marcha. Si quieres apagarlo, pulsa {tecla} otra vez.').format(tecla=self.tecla_motor_txt()), True)
             v.motor_apagado = True
             v.vel = 0.0
             if v.canal:
@@ -137,6 +142,7 @@ class Conduccion:
         v.arranque_hasta = None
         v.puente = False
         v.motor_apagado = False
+        v.t_arrancado = self.t
         self.son("arranque", vol=0.6)
         self._motor(v, True)
         self.decir(tr("Motor en marcha."), True)
@@ -363,6 +369,8 @@ class Conduccion:
                              "canal": self.son("ganzua", bucle=True, vol=0.7)}
             self.decir(tr('Fuerzas la cerradura de {nombre}').format(nombre=(v.nombre)) + (tr(" con la ganzúa.") if con_ganzua else tr(". No te muevas.")), True)
             return
+        if v.ia == "aparcado" and not getattr(v, "propio", False) and not getattr(v, "en_marcha", False):
+            v.puente = True                                      # aparcado y sin cerrar, pero la llave no está puesta: también hay que hacerle el puente
         self._subir(v, v.ia == "policia" or not getattr(v, "propio", False))
 
     def _tuyo_para_subir(self, v):
@@ -449,16 +457,27 @@ class Conduccion:
         en_marcha = bool(getattr(v, "en_marcha", False))
         dejado_apagado = bool(getattr(v, "motor_apagado", False)) and not en_marcha
         arranca = sin_motor or en_marcha or (self.cfg["motor_al_subir"] and not dejado_apagado)
+        # Robado aparcado: sin llave no arranca solo, ni con «Arrancar el motor al subir». Antes la opción lo arrancaba al
+        # momento y el puente quedaba pendiente para la siguiente vez (una grúa robada, por ejemplo, salía andando).
+        sin_llave = not sin_motor and not en_marcha and bool(getattr(v, "puente", False)) and _ajustes_motor(self.datos)["puente"] > 0
+        if sin_llave:
+            arranca = False
         if arranca:
             if not sin_motor and not en_marcha:
                 self.son("arranque", vol=0.6)
             v.motor_apagado = False
+            v.t_arrancado = self.t
             self._motor(v, True)
         else:
             v.motor_apagado = True
         v.en_marcha = False
         v.marcha_audio = 1
         v.arranque_hasta = None
+        puente_solo = sin_llave and self.cfg["motor_al_subir"] and not dejado_apagado
+        if puente_solo:                                          # con «Arrancar el motor al subir», el puente se empieza solo
+            v.puente = False
+            v.arranque_hasta = self.t + _ajustes_motor(self.datos)["puente"]
+            self.son("ganzua", vol=0.5)
         self.piloto_en_pausa = False
         self.rodadura = self.son("rodadura", bucle=True, vol=0.0)
         self.preparar_conduccion()
@@ -478,7 +497,11 @@ class Conduccion:
             return
         suyo = tr(', tu {nombre}').format(nombre=(v.modelo['nombre'])) if v.nombre != v.modelo["nombre"] and getattr(v, "mio", False) else ""      # con nombre propio: se dice también qué es
         txt = tr('Subes a {nombre}{suyo}. Estado {int} por ciento. Miras al {cardinal}.').format(nombre=(v.nombre), suyo=(suyo), int=(int(100 * v.salud / v.salud_max)), cardinal=(M.cardinal(v.rumbo)))
-        if not arranca:
+        if puente_solo:
+            txt += " " + tr("No hay llave: le haces el puente. Tarda un momento.")
+        elif sin_llave:
+            txt += " " + tr('Motor apagado y sin llave: {tecla} le hace el puente.').format(tecla=self.tecla_motor_txt())
+        elif not arranca:
             txt += " " + tr('Motor apagado. {tecla} lo arranca.').format(tecla=self.tecla_motor_txt())
         if v.modelo.get("trabajo"):
             txt += tr(" Pulsa J para trabajar con este vehículo.")
@@ -818,6 +841,15 @@ class Conduccion:
             if self.t - getattr(self, "t_aviso_rojo", -99) > 20:
                 self.t_aviso_rojo = self.t
                 self.decir(tr('Semáforo en rojo. {quien} espera.').format(quien=(quien)))
+        if estilo != "temerario":                                 # el temerario no mira a nadie: por eso choca
+            hasta_paso = self._piloto_cede(v, freno)
+            gente = self._piloto_gente(v)
+            if gente is not None:
+                hasta_paso = gente if hasta_paso is None else min(hasta_paso, gente)
+            if hasta_paso is not None:
+                objetivo = min(objetivo, math.sqrt(2.0 * max(1.0, freno * 0.8) * max(0.0, hasta_paso - 0.6)))
+                if objetivo < 0.8:
+                    objetivo = 0.0
         if v.vel < objetivo:
             v.vel = min(objetivo, v.vel + mo["acel"] * sistemas.factor_aceleracion(v) * 0.8 * dt)     # el motor mejorado también acelera más
         elif v.vel > objetivo:
@@ -943,7 +975,8 @@ class Conduccion:
         mejor = None
         for o in self.vehiculos:
             # las patrullas que te persiguen no cuentan; las que van de ronda son un coche más, y se frena tras ellas
-            if o is v or o.muerto or o.tag == "objetivo" or o.ia == "huida" or (o.ia == "policia" and self.j.estrellas > 0) or getattr(o, "volando", False):
+            # una patrulla parada con los agentes fuera sí es un obstáculo, te busquen o no: antes el piloto la embestía una y otra vez
+            if o is v or o.muerto or o.tag == "objetivo" or o.ia == "huida" or (o.ia == "policia" and self.j.estrellas > 0 and not o.desplegado) or getattr(o, "volando", False):
                 continue
             a = (o.x - v.x) * dx + (o.y - v.y) * dy
             lat = abs((o.x - v.x) * dy - (o.y - v.y) * dx)
@@ -1100,6 +1133,9 @@ class Conduccion:
                 imp = abs(rel)
                 if imp < 1.5:
                     continue
+                delante = (o.x - v.x) * math.sin(rad) + (o.y - v.y) * math.cos(rad)
+                if (delante > 0.3 and rel < 0) or (delante < -0.3 and rel > 0):
+                    continue                                     # se están separando: el de delante va más rápido, o tú dejas atrás al de detrás
                 v.t_choque = self.t + 0.6
                 fg = self._golpe(v)
                 self.son("choque" if imp > 8 else "choque_leve", xy=(o.x, o.y), ref=10, vol=0.5 + 0.5 * fg, tono=0.8 + 0.2 * fg)
@@ -1116,7 +1152,7 @@ class Conduccion:
                     o.vel = max(o.vel, min(o.vel + imp * 0.4, 30)) if o.ia == "huida" else o.vel * 0.6
                 if o.ia == "trafico":
                     self.son(o.modelo.get("claxon", "claxon"), xy=(o.x, o.y))
-                if o.ia == "policia":
+                if o.ia == "policia" and (delante > 0.3 or o.vel < 0.5):       # si es la patrulla la que te da por detrás, no es culpa tuya
                     self.delito(1, tr("chocar contra un coche patrulla"), siempre=True)
                 return
         if abs(v.vel) > 3:
@@ -1143,6 +1179,22 @@ class Conduccion:
             lat = abs((cx - v.x) * dy - (cy - v.y) * dx)
             if 0.5 < a < alcance and lat < ancho:
                 return True
+        jv = j.veh
+        if jv is not None and v is not jv and jv.dir % 2 != v.dir % 2 and not jv.modelo.get("vuela") and not jv.modelo.get("barco"):
+            # Tú estás cruzando el cruce al que llega: espera a que salgas, aunque ya tenga el verde. El semáforo cambia sin
+            # ámbar, y antes arrancaba con el coche del jugador (o su piloto) todavía en medio, de lado.
+            m = self.mundo
+            a = v.y if dx == 0 else v.x
+            s = dy if dx == 0 else dx
+            idx = math.floor(a / M.B) + 1 if s > 0 else math.ceil(a / M.B) - 1
+            d = abs(idx * M.B - a)
+            if 2.5 < d < 20.0:
+                cx, cy = (m._idx(v.x, m.NX) * M.B, idx * M.B) if dx == 0 else (idx * M.B, m._idx(v.y, m.NY) * M.B)
+                jdx, jdy = M.DIRS[jv.dir]
+                falta = (cx - jv.x) * jdx + (cy - jv.y) * jdy          # lo que te queda hasta el centro del cruce (negativo: ya pasado)
+                lado = abs((cx - jv.x) * jdy - (cy - jv.y) * jdx)
+                if lado < 10.0 and -10.0 < falta < 10.0 + max(0.0, jv.vel) * 0.8:   # dentro, o entrando lanzado
+                    return True
         return False
 
     def _piloto_curva(self, v, freno):
@@ -1224,11 +1276,94 @@ class Conduccion:
             verde = not m.verde_vertical(idx, m._idx(v.y, m.NY), self.t)
         if not verde:
             return max(0.0, linea) if linea > 0.5 or vel < 3 else None      # ya en la línea y lanzado: mejor despejar el cruce
-        if vel < 1 or linea <= parar + 1.0:
-            return None                                          # verde y sin sitio para parar con suavidad: pasa
         falta = 14.0 - ((self.t + getattr(m, "desfase_luces", 0.0)) % 14.0)
+        if vel < 1:
+            # Parado ante un verde que se acaba: si no le da tiempo a cruzar entero, espera al siguiente. Antes arrancaba
+            # con el último segundo de verde y se quedaba en medio del cruce cuando los de la otra calle ya tenían el suyo.
+            acel = max(1.0, v.modelo.get("acel", 4.0) * 0.8)
+            if math.sqrt(2.0 * (d + 9.0) / acel) + 0.5 > falta:
+                return max(0.0, linea)
+            return None
+        if linea <= parar + 1.0:
+            return None                                          # verde y sin sitio para parar con suavidad: pasa
         if (d + 9.0) / vel > falta:                              # se pondrá en rojo antes de cruzarlo: se queda
             return linea
+        return None
+
+    def _piloto_gente(self, v):
+        """Alguien a pie en tu carril, por delante (un agente que se ha bajado de su patrulla, quien cruza la calle): los
+        metros que quedan para parar tres metros antes, o None. El piloto no frenaba por la gente y se llevaba a un agente."""
+        dx, dy = M.DIRS[v.dir]
+        mejor = None
+        for q in self.personas:
+            if q.muerto or abs(q.x - v.x) > 30 or abs(q.y - v.y) > 30:
+                continue
+            a = (q.x - v.x) * dx + (q.y - v.y) * dy
+            lat = abs((q.x - v.x) * dy - (q.y - v.y) * dx)
+            if 0.5 < a < 25.0 and lat < 2.0 and (mejor is None or a < mejor):
+                mejor = a
+        return None if mejor is None else max(0.0, mejor - 3.0)
+
+    def _piloto_cede(self, v, freno):
+        """El piloto mira a los lados antes de meterse en un cruce o en las vías: los metros que le quedan para parar si
+        alguien se le va a cruzar, o None si el paso está libre. Los golpes del piloto en modo normal venían de aquí: el
+        semáforo cambia sin ámbar, y el que entró con el verde todavía está cruzando cuando tú arrancas; una patrulla de
+        ronda o un coche que gira no miran por ti; y el tranvía se te echaba encima en las vías. Se prevén las posiciones
+        de los próximos segundos, cada uno siguiendo recto a su velocidad, y si alguno pasa a menos de cuatro metros y
+        medio de por donde vas a pasar tú, se cede el paso."""
+        m = self.mundo
+        dx, dy = M.DIRS[v.dir]
+        a = v.y if dx == 0 else v.x
+        s = dy if dx == 0 else dx
+        idx = math.floor(a / M.B) + 1 if s > 0 else math.ceil(a / M.B) - 1
+        d = abs(idx * M.B - a)
+        linea = d - 8.0                                          # la misma línea de parada que en el semáforo
+        vel = max(v.vel, 4.0)                                    # parado, cuenta con lo que tardará en arrancar
+        horizonte = 5.0                                           # lo que tarda en cruzar, con margen para quien viene lanzado
+        otros = []                                               # (x, y, vx, vy, distancia que cuenta como golpe)
+        if linea > -0.5 and d < 30.0:                            # antes de un cruce: los que lo cruzan de lado
+            for o in self.vehiculos:
+                if o is v or o.muerto or getattr(o, "volando", False) or o.ia in ("aparcado", None) or o.dir % 2 == v.dir % 2:
+                    continue
+                if abs(o.x - v.x) > 90 or abs(o.y - v.y) > 90:
+                    continue
+                cx, cy = (m._idx(v.x, m.NX) * M.B, idx * M.B) if dx == 0 else (idx * M.B, m._idx(v.y, m.NY) * M.B)
+                if abs(o.vel) < 0.5 and not (abs(o.x - cx) < 9 and abs(o.y - cy) < 9):
+                    continue                                     # parado fuera del cruce no estorba; parado dentro, sí
+                if o.ia == "trafico" and self._semaforo_rojo(o):      # el que tiene el rojo va a parar en su línea
+                    continue
+                odx, ody = M.DIRS[o.dir]
+                otros.append((o.x, o.y, odx * o.vel, ody * o.vel, 4.5, True))
+        if getattr(m, "via_largo", 0):
+            from . import transporte
+            for t in getattr(self, "tranvias", []):
+                if t.get("a_bordo"):
+                    continue
+                tx, ty = m.via_punto(t["s"])
+                if abs(tx - v.x) > 50 or abs(ty - v.y) > 50:
+                    continue
+                anda = t.get("espera", 0) <= 0
+                for k in range(0, 13, 3):                        # el tranvía es largo: su morro y lo que lleva detrás
+                    px, py = m.via_punto((t["s"] - k) % m.via_largo)
+                    if anda:
+                        qx, qy = m.via_punto((t["s"] - k + transporte.VELOCIDAD) % m.via_largo)
+                        otros.append((px, py, qx - px, qy - py, 5.0, False))
+                    else:
+                        otros.append((px, py, 0.0, 0.0, 5.0, False))
+        if not otros:
+            return None
+        paso = 0.2
+        for n in range(int(horizonte / paso) + 1):
+            t = n * paso
+            mx, my = v.x + dx * vel * t, v.y + dy * vel * t
+            for ox, oy, vx, vy, lejos, de_lado in otros:
+                if math.hypot(ox + vx * t - mx, oy + vy * t - my) < lejos:
+                    hasta = vel * t - 5.0                        # para cinco metros antes de donde se cruzarían
+                    if de_lado and linea > 0.5:
+                        hasta = min(hasta, linea) if hasta > 0 else linea
+                    if de_lado and hasta < 0 and v.vel > 3:      # ya encima y lanzado: frenar ahí le dejaría en medio del cruce
+                        return None
+                    return max(0.0, hasta)
         return None
 
     def _semaforo_rojo(self, v):

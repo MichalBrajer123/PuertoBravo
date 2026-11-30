@@ -164,6 +164,7 @@ class Jugador:
         self.bolsa_golpes = {}       # lo que has hecho hoy contra cada empresa: {empresa: [día, veces]} (bolsa.py)
         self.caza = None             # el encargo de cazarrecompensas en curso: a quién buscas, dónde y lo que pagan (recompensas.py)
         self.caza_hechos = {}        # los buscados que ya has entregado: {id: día}, para que no vuelvan enseguida al tablón
+        self.arma_guardada = ""      # la que guardaste con la tecla 0 para ir con los puños (combate.enfundar_arma)
         self.ocio = {}               # el tiempo libre: licencias, caza sin vender, récords y partidas (ocio.py)
         self.stats = {"muertes": 0, "detenciones": 0, "enemigos": 0, "vehiculos_robados": 0,
                       "metros_pie": 0.0, "metros_coche": 0.0, "dinero_ganado": 0, "misiones": 0,

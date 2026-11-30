@@ -12171,5 +12171,19 @@
   "¡Alguien ha llamado a la policía! Despístala para quedarte la mercancía.": "Ktoś zadzwonił na policję! Zgub ją, żeby zatrzymać towar.",
   "¡La puerta no tiene el seguro echado!": "Drzwi nie są zablokowane!",
   "«Ya era hora». {contacto} recoge {cantidad} {unidades} de {mercancia} y te paga solo {paga} euros por el retraso.": "„Najwyższy czas”. {contacto} odbiera towar: {mercancia}, {unidades}: {cantidad}, i płaci ci tylko {paga} euro za spóźnienie.",
-  "y está parada": "i stoi w miejscu"
+  "y está parada": "i stoi w miejscu",
+  "guarda el arma que llevas en la mano y te quedas con los puños, sin perderla: así nadie te pregunta por ella al hablar. Otra pulsación la vuelve a sacar": "chowa broń, którą trzymasz w ręce, i zostajesz z pięściami, nie tracąc jej: dzięki temu nikt nie pyta o nią podczas rozmowy. Kolejne naciśnięcie znów ją wyciąga",
+  "Guardas {nombre}. Vas con los puños: nadie ve que vas armad[o|a]. El {tecla} la vuelve a sacar.": "Chowasz {nombre}. Masz pięści: nikt nie widzi, że jesteś [uzbrojony|uzbrojona]. {tecla} znów ją wyciąga.",
+  "Ya vas con los puños y no tienes ningún arma guardada.": "Już masz pięści i nie masz schowanej żadnej broni.",
+  "El motor ya está en marcha. Si quieres apagarlo, pulsa {tecla} otra vez.": "Silnik już pracuje. Jeśli chcesz go wyłączyć, naciśnij {tecla} jeszcze raz.",
+  "Motor apagado y sin llave: {tecla} le hace el puente.": "Silnik wyłączony, brak kluczyka: {tecla} odpala go na krótko.",
+  " Lleva en la mano: {arma}.": " Trzyma w ręce: {arma}.",
+  "{nombre}, bajada, sin apuntar a nadie: no hace falta comentarlo": "{nombre}, opuszczona, w nikogo niewycelowana: nie trzeba o tym mówić",
+  "{nombre}, y la acaba de usar": "{nombre}, i właśnie jej użył",
+  "Guardar el arma, o volver a sacarla": "Schowaj broń albo wyciągnij ją z powrotem",
+  "Te quedas con los puños sin perderla, para que nadie te pregunte por ella al hablar. Otra vez, la vuelves a sacar.": "Zostajesz z pięściami, nie tracąc broni, żeby nikt o nią nie pytał podczas rozmowy. Jeszcze raz — wyciągasz ją.",
+  "Llevas un arma en la mano y se ve. Si no quieres que te pregunten por ella, guárdala con el {tecla} y vas con los puños; la misma tecla la vuelve a sacar.": "Masz broń w ręce i to widać. Jeśli nie chcesz, żeby o nią pytano, schowaj ją klawiszem {tecla} i zostań z pięściami; ten sam klawisz znów ją wyciąga.",
+  "La voz con la que hablas tú en las escenas de la historia. Hay cuatro de hombre y cuatro de mujer; suena la que corresponde a cómo te hablan. Izquierda y derecha para cambiar. ": "Głos, którym mówisz w scenach historii. Są cztery męskie i cztery żeńskie; brzmi ten, który pasuje do tego, jak się do ciebie zwracają. Lewo i prawo, aby zmienić. ",
+  "Se guarda con la partida y vale para toda la historia. Tus frases vienen grabadas con esa voz, y las que dicen tu nombre se generan en tu equipo con la misma voz. Si cambias a mano un archivo de voz del generador, en la carpeta data, phonon, solo se oirá en esas frases generadas y en las pruebas de este menú: las grabadas siguen con la voz de serie. Para poner grabaciones tuyas, déjalas en data, voces, propias, con el nombre de cada frase, que te da el guion de voces del editor de mods.": "Zapisuje się razem z grą i obowiązuje w całej historii. Twoje kwestie są nagrane tym głosem, a te, w których pada twoje imię, powstają na twoim komputerze tym samym głosem. Jeśli ręcznie podmienisz plik głosu generatora w folderze data, phonon, usłyszysz go tylko w tych wygenerowanych kwestiach i w próbach w tym menu: nagrane zostają ze standardowym głosem. Aby wstawić własne nagrania, umieść je w data, voces, propias, z nazwą każdej kwestii podaną w scenariuszu głosów w edytorze modów.",
+  "Suena una frase tuya de la historia tal como se oirá en la partida, con la voz elegida. Si no hay grabaciones, la genera, y tarda un momento.": "Odtwarza twoją kwestię z historii dokładnie tak, jak zabrzmi w grze, wybranym głosem. Jeśli nie ma nagrań, generuje ją, co chwilę potrwa."
 }

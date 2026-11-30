@@ -262,6 +262,8 @@ class Calle:
                 if self._obstaculo(v) or self._semaforo_rojo(v):
                     return 0.0, self._decidir_trafico
                 return v.vel_obj, self._decidir_trafico
+            if self._obstaculo(v) or self._semaforo_rojo(v):     # sin ronda ni aviso, también para en rojo y tras el de delante:
+                return 0.0, self._decidir_trafico               # antes cruzaba en rojo y se llevaba al piloto del GPS por delante
             return 11.0, self._decidir_trafico
         px, py = self.pos()
         hay = bool(self._agresores(v.x, v.y, 70) or self._agresores(px, py, 60))
