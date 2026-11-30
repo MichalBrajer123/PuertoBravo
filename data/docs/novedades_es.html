@@ -92,6 +92,41 @@ li { margin-bottom: .3em; }
 <li>La grúa trae coches averiados de la carretera: se arreglan allí o se remolcan al taller.</li>
 <li>Tu propio taller: el dinero es tuyo, con mecánicos, máquinas, piezas, precios y fama; tus mejoras de tuneo montadas por ti; coches del desguace restaurados; y, de noche, el desguace clandestino con su riesgo de redada.</li>
 <li>Opción El oficio de mecánico y tu taller; veintidós sonidos nuevos; en un servidor en línea se trabaja de mecánico con su nómina, y tu taller es solo sin conexión. Gracias a una propuesta enviada en GitHub.</li>
+<li>En un servidor en línea, quien está de turno de mecánico en un taller puede reparar el coche de otro jugador: el cliente lo deja en la puerta, el mecánico lo diagnostica de oído y lo repara paso a paso, y el cliente oye cómo va (la espera, la avería encontrada, cada paso y las llaves).</li>
+<li>El servidor pone el precio según el daño, lo cobra al coger el coche, paga al mecánico y deja el coche arreglado; comprueba que todos estén en el mismo taller, que el coche sea del cliente y que la reparación esté entera. Mientras nadie lo ha cogido, el cliente se lo lleva sin pagar.</li>
+<li>Avisos de avería desde el móvil (Servicios, Pedir un mecánico): les llegan con su sonido a quienes están de mecánico en la localidad; quien lo acepta va guiado por el GPS y lo arregla allí o lo remolca a un taller. Si nadie lo acepta a tiempo, viene la grúa de siempre.</li>
+<li>Trabajar juntos: con la J, otro mecánico de turno se une a una reparación grande; el servidor reparte los pasos y la paga según lo que hace cada uno.</li>
+<li>Sin mecánicos jugadores, el taller repara como siempre y el menú lo dice; con un servidor anterior no aparece nada de esto.</li>
+<li>Opción nueva en el juego (Avisos de avería de otros jugadores) y cuatro opciones del servidor (mecánicos entre jugadores, precio en por ciento, precio máximo y espera de los avisos); cifras y frases en talleres.json y en el editor de mods.</li>
+<li>Cuatro sonidos nuevos: el aviso de avería, la petición aceptada, el coche de otro jugador que llega y tu coche listo. Gracias a una propuesta enviada en GitHub.</li>
+<li>Tu banda puede crecer hasta 60 personas (antes, 10): el cupo sale de tus barrios, de una sede que se compra y se amplía en cuatro escalones y de tu fama. Al llamarlos, te acompañan como mucho ocho a la vez.</li>
+<li>Jerarquía: novato, soldado, capo y lugarteniente, con su paga y su rendimiento. Se asciende con méritos y lealtad; quien lo merece y no asciende se queja, y degradar duele. Tú y tus mandos solo podéis ocuparos de unos cuantos: los que se quedan sin nadie se enfrían.</li>
+<li>Tareas que pasan aunque no estés: vigilar un barrio, defenderlo y cobrar protección, con heridos, bajas y detenciones. La caja de la banda recibe la protección y paga primero los sueldos y la sede.</li>
+<li>Con fama, gente de la calle pide entrar en tu banda: la aceptas o la rechazas.</li>
+<li>Nueva opción Disolver la banda (issue 73): los tuyos se despiden, los barrios vuelven a su banda de antes o quedan libres, te quedas la caja y una parte de lo invertido, y las bandas enemigas tardan unos días en olvidarte. Después se puede fundar otra.</li>
+<li>En un servidor, el dueño puede poner un tope de miembros por banda. Todo está en los datos y en el editor de mods, con seis sonidos nuevos. Gracias a una propuesta enviada en GitHub.</li>
+<li>El piloto del GPS ya no choca en modo normal: mira a los lados antes de entrar en un cruce o en las vías y cede el paso al que aún está cruzando, a una patrulla de ronda, a un coche que gira o al tranvía.</li>
+<li>Parado ante un verde que se acaba, el piloto espera al siguiente en vez de quedarse en medio del cruce; y el tráfico no se mete en un cruce mientras lo estás cruzando tú.</li>
+<li>El piloto rodea las rampas escondidas: antes las pisaba despacio y se llevaba el golpe del salto corto.</li>
+<li>Un vehículo aparcado robado, también una grúa o uno de servicio, ya no arranca sin hacerle el puente: con Arrancar el motor al subir, el puente se empieza solo; sin ella, lo hace Mayúsculas E.</li>
+<li>Mayúsculas E con un vehículo robado recién arrancado dice que ya está en marcha, y a la segunda lo apaga.</li>
+<li>Nueva tecla 0: guarda el arma que llevas y te deja con los puños, sin perderla; otra pulsación la vuelve a sacar. Al hablar con alguien con un arma en la mano, el juego lo recuerda una vez.</li>
+<li>Con el modo IA, la persona sabe si llevas el arma bajada o si la acabas de usar, y ya no te pregunta a cada frase qué haces con ella.</li>
+<li>Al crear tu personaje, Escuchar tu voz hace sonar una frase tuya grabada, tal como se oirá en la partida, y la ayuda explica dónde va la voz y que se guarda con la partida. Gracias a una propuesta del foro.</li>
+<li>Información táctica con Mayúsculas T: el semáforo más cercano hacia donde vas, su color para ti y los segundos que le faltan; y si te busca la policía, la patrulla más cercana, si viene hacia ti y cuánto te falta para perderla.</li>
+<li>Mirar por la ventanilla de un coche aparcado con Mayúsculas I: modelo, color, cómo está, alarma, seguro de la puerta y lo que se ve dentro, que te llevas al robarlo o rompiendo la ventanilla.</li>
+<li>Mercado negro en el móvil: encargos de suministro con plazo que consigues asaltando el almacén que la guarda, comprándola o produciéndola en un sitio tuyo, y que entregas en persona.</li>
+<li>Receptadores: tras unos cuantos coches robados, cada desguace dice qué modelos busca hoy y paga una prima por ellos.</li>
+<li>Reventa por barrio: lo que se paga por la mercancía cambia cada día y en cada barrio, también lo de las sustancias con el contenido para adultos.</li>
+<li>Las casas amuebladas se alquilan por más, según lo que valen los muebles.</li>
+<li>Tres superdeportivos nuevos, con su propio motor: Zafiro Relámpago, Quimera Doce y Tormenta Ónice, en Autos Platino. Gracias a una propuesta del foro.</li>
+<li>Nueva expansión de serie, Rocaviva: Deudas de Sangre: una ciudad minera de la sierra, al norte de Puerto Bravo, con ocho barrios, cada uno con su ambiente propio, junto al embalse de Peñanegra y un puerto fluvial.</li>
+<li>Tres bandas propias con su territorio (Los Canteros, Los del Horno y Los Ribereños) y todo lo de Puerto Bravo: tiendas, tabernas con encargos, hospital, comisaría, taller con turno de mecánico, banco, casas, negocios, trabajos, iglesia con misas, pesca, tesoros y carreras.</li>
+<li>Se llega por la carretera de la sierra (salida noroeste), en autobús, en tren (con su línea regional y de mercancías), en avioneta o por mar, río arriba.</li>
+<li>Una historia de treinta y cinco misiones con voces en español y en inglés: conducir, perseguir, pelear, sigilo y negociar, tres bandos, traiciones, tramas que vuelven a Puerto Bravo y cinco finales.</li>
+<li>Cinco vehículos (entre ellos un volquete de cantera y una barcaza de río), tres armas, un personaje para elegir y seis sonidos nuevos en todos los packs.</li>
+<li>Solo se juega sin conexión: en un servidor no se puede ir y el juego lo dice. Los mods tienen una casilla nueva en el editor, Solo se juega sin conexión.</li>
+<li>También como componente aparte, con sus voces y sus traducciones a inglés, portugués, ruso, vietnamita y polaco.</li>
 </ul>
 <h3>Corregido</h3>
 <ul>
