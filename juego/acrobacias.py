@@ -259,7 +259,7 @@ class Acrobacias:
             aviso = AJ.frase("frases_gps_piloto", nombre=g["nombre"])
         else:
             aviso = AJ.frase("frases_gps", nombre=g["nombre"])
-        self.decir(aviso + " " + texto)
+        self.decir(aviso + (" " + texto if self.cfg["gps_voz"] else ""))     # sin la voz del GPS, solo el aviso
 
     def _salto_limpio(self, r, metros):
         j = self.j

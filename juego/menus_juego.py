@@ -1199,11 +1199,13 @@ def opciones(app):
                      "el local que la guarda, si la compras o si la produces en un sitio tuyo, y la entregas en persona. Tras unos cuantos coches robados te llaman los receptadores: "
                      "cada desguace busca hoy unos modelos y paga una prima por ellos. Y lo que se paga por la mercancía cambia cada día y en cada barrio, también lo de las sustancias "
                      "con el contenido para adultos. Con no, nada de esto aparece y los precios son los de siempre. En un servidor en línea no hay mercado negro: el dinero lo arbitra el servidor.")),
-            si_no("aspecto_personal", tr("Tu aspecto: peluquería, barbería y tatuajes"),
+            si_no("aspecto_personal", tr("Tu aspecto: peluquería, barbería, estética y tatuajes"),
                   tr("Con sí, que es lo de serie, en las tiendas de ropa te cortan el pelo y te arreglan la barba, en los bazares de la playa y oriental te tatúas (por zonas, "
-                     "con su dolor, y para siempre salvo con el láser de la Clínica La Colina), y el pelo y la barba crecen con los días. La gente lo nota: los peatones, tu "
+                     "con su dolor, y para siempre salvo con el láser de la Clínica La Colina), y el pelo y la barba crecen con los días. La estética es para todos: "
+                     "depilación, uñas y maquillaje en el salón de belleza de Las Torres, en la peluquería de Modas Carmela y en la clínica, o gratis en casa; el vello vuelve "
+                     "con los días como la barba crece (en las protagonistas, como la barba en los protagonistas), las uñas se estropean y el maquillaje dura el día. La gente lo nota: los peatones, tu "
                      "pareja, tu banda y quien te entrevista para un contrato fijo lo comentan; según el estilo, impones más en la calle o das mejor o peor impresión en la "
-                     "entrevista. En el baño de casa te afeitas y te miras al espejo. Con no, nada de esto. En un servidor en línea se hace igual, y los demás oyen tu aspecto con Mayúsculas J.")),
+                     "entrevista. En el baño de casa te afeitas, te depilas, te arreglas las uñas, te maquillas y te miras al espejo. Con no, nada de esto. En un servidor en línea se hace igual, y los demás oyen tu aspecto con Mayúsculas J.")),
             si_no("cuerpo_cambia", tr("Un cuerpo que cambia: peso y forma física"),
                   tr("Con sí, comer mucho y moverte poco te hace ganar peso, más lento a pie y más cansado en el agua; andar, nadar y el gimnasio te ponen en forma, más rápido y "
                      "con más pegada en los golpes. La ropa te aprieta o te queda holgada, la gente lo comenta y en casa te pesas en la báscula. Con no, que es lo de serie, "
