@@ -26,6 +26,7 @@ AJ = Ajustes("policia_oficio", {
     "llegada_base": 70, "llegada_por_metro": 0.25, "rendicion_salud": 45, "alto_prob": 45, "alto_arma": 20, "pelea_alto_prob": 60,
     "temerario_obedece": 70, "temerario_segundos": 3, "persecucion_salud": 55, "multa_importe": 120, "multa_comision": 25,
     "apercibimientos": 3, "expulsion_dias": 7, "bono_rapidez": 40, "radio_fuerza": 120, "radio_fuerza_vehiculo": 300, "abandono_metros": 170,
+    "temerario_metros": 35, "alto_pie_metros": 18, "alto_pie_vel": 6, "guia_segundos": 8,
 }, {
     "rangos": [tr("agente en prácticas"), tr("agente de policía"), tr("oficial de policía"), tr("subinspector[|a]"), tr("inspector[|a]"), tr("comisari[o|a]")],
     "frases_ingreso": [tr("Firmas, juras y te dan una placa que pesa más de lo que parece. Ya eres agente en prácticas."),
@@ -57,6 +58,21 @@ AJ = Ajustes("policia_oficio", {
     "frases_apercibimiento": [tr("Apercibimiento: {motivo}, estando de servicio. Llevas {n} de {tope}."), tr("La central toma nota: {motivo}. Apercibimiento {n} de {tope}.")],
     "frases_expulsion": [tr("Asuntos internos te quita la placa: {motivo}. Estás fuera del cuerpo."), tr("Se acabó: {motivo}. Entregas la placa y vacías la taquilla.")],
     "frases_ascenso": [tr("¡Ascenso! Desde hoy eres {rango}: cobras un {extra} por ciento más por aviso."), tr("El comisario te llama al despacho: te ascienden a {rango}.")],
+    # 1.8.3: lo que se dice mientras sigues al conductor temerario, para que se sepa en todo momento cómo va
+    "frases_detras": [tr("Estás pegad[o|a] a él con la sirena. Aguanta así unos {segundos} segundos, sin embestirle."),
+                      tr("Le llevas detrás con la sirena. No te separes de él: unos {segundos} segundos.")],
+    "frases_retrovisor": [tr("El conductor te ha visto por el retrovisor y empieza a frenar."), tr("Se le encienden las luces de freno: se está dando cuenta.")],
+    "frases_se_aleja": [tr("Se te aleja: va a {metros} metros. Acércate a menos de {radio} con la sirena."), tr("Te has quedado atrás: {metros} metros. Pégate a él, a menos de {radio}.")],
+    "frases_alto_pie_para": [tr("Le haces señas con la mano: el conductor frena y se arrima a la acera. Acércate y pulsa Intro."),
+                             tr("El conductor te ve con la placa en alto y para el motor. Acércate y pulsa Intro.")],
+    "frases_demasiado_deprisa": [tr("Va demasiado deprisa para oírte. Síguele en el coche con la sirena, o espera a que pare en un semáforo."),
+                                 tr("A esa velocidad no te oye. Súbete al coche patrulla y ponte detrás de él con la sirena.")],
+    "frases_no_dispares": [tr("Central: no dispare ni embista a un conductor que solo conduce mal. Póngase detrás con la sirena hasta que pare; solo si huye, puede usar la fuerza."),
+                           tr("Central: ese conductor no ha huido. Nada de golpes ni de tiros: sirena y detrás de él. Si le para a la fuerza, se lo apuntarán.")],
+    "frases_ya_parado": [tr("Ha parado: {situar}. Para tú también a su lado y pulsa Intro, en el coche o a pie."),
+                         tr("El conductor te espera parado: {situar}. Arrímate y pulsa Intro.")],
+    "frases_a_su_lado": [tr("Estás a su lado. Pulsa Intro para ponerle la multa, dejarlo en un aviso o detenerle."),
+                         tr("Ya puedes hablar con el conductor: pulsa Intro.")],
 }, cero=("bono_rapidez", "alto_arma", "multa_comision", "rango_extra", "llegada_por_metro"))
 
 AVISOS = [
@@ -291,6 +307,8 @@ class Agente:
         if not self.de_servicio() or not a:
             return False
         j = self.j
+        if self._alto_a_pie_vehiculo(a):
+            return True
         cerca = [s for s in a.get("sospechosos", []) if not s.muerto and not getattr(s, "rendido", False) and s.dist(j.x, j.y) < 18]
         if not cerca and not (a["tipo"] == "pelea" and a.get("fase") == "pelea" and a["lugar_xy"] and math.hypot(a["lugar_xy"][0] - j.x, a["lugar_xy"][1] - j.y) < 20):
             return False
@@ -312,6 +330,40 @@ class Agente:
             else:
                 self.decir(AJ.frase("frases_no_obedece", nombre=s.nombre))
         return True
+
+    def _alto_a_pie_vehiculo(self, a):
+        """La H a pie junto al coche del conductor temerario (1.8.3): si va despacio o está parado, en un semáforo o en
+        un atasco, te ve y para, como con la sirena; si no, sigue y se convierte en una persecución. Si va deprisa, no te
+        oye, y se dice qué hacer. Devuelve True si el alto era para él."""
+        v = a.get("veh")
+        j = self.j
+        if j.veh or a["tipo"] != "temerario" or a.get("fase") != "seguir" or a.get("huyo") or v is None or v.muerto:
+            return False
+        d = v.dist(j.x, j.y)
+        if d > AJ("alto_pie_metros") * 2.5:
+            return False
+        if d > AJ("alto_pie_metros") or abs(v.vel) > AJ("alto_pie_vel"):
+            self.decir(AJ.frase("frases_demasiado_deprisa"), True)
+            return True
+        self.decir(AJ.frase("frases_alto"), True)
+        if self.t - self.t_alto < 4.0:
+            return True
+        self.t_alto = self.t
+        if random.random() * 100 < AJ("temerario_obedece") and v.salud > v.salud_max * 0.5:
+            self._parar_vehiculo(a, AJ.frase("frases_alto_pie_para"))
+        else:
+            self._temerario_huye(a, v)
+        return True
+
+    def _temerario_huye(self, a, v):
+        """El conductor temerario no para: ahora es una persecución, y pararle a golpes es lo que toca."""
+        a["huyo"] = True
+        v.hostil = True
+        v.no_embestir = False
+        v.vel_obj = min(v.modelo["vel_max"] * 0.62, 21.0)
+        a["limite"] = max(a["limite"], 160.0)
+        self.decir(AJ.frase("frases_no_para"))
+        self.agente_como_parar()
 
     # ------------------------------------------------------------------ los avisos
     def _sospechoso(self, clase, x, y, nombre):
@@ -358,6 +410,8 @@ class Agente:
         else:
             self.gps_a_lugar(l, auto=True, callar=True)
         self.decir(texto + tr(' {situar}. Tienes {int} segundos para llegar.').format(situar=(self.situar(l.x, l.y, tr('Está'))), int=(int(a['limite']))))
+        if d["tipo"] == "temerario":
+            self.agente_como_temerario()
         if self.gps:
             self.repetir_gps_suave()
 
@@ -369,8 +423,10 @@ class Agente:
         v = self.crear_vehiculo(mo["id"], x, y, d, "huida", f"{mo['nombre']} {tr('a la fuga') if a['tipo'] == 'persecucion' else tr('del conductor temerario')}", "objetivo")
         v.ocupado = True
         v.hostil = a["tipo"] == "persecucion"
+        v.no_embestir = a["tipo"] != "persecucion"               # solo conduce mal: el piloto y la frenada automática no se le echan encima (1.8.3)
         v.vel_obj = min(mo["vel_max"] * (0.6 if a["tipo"] == "persecucion" else 0.45), 20.0 if a["tipo"] == "persecucion" else 15.0)
         a["veh"], a["fase"], a["t_detras"] = v, "seguir", 0.0
+        a["salud_ref"], a["t_guia"] = v.salud, 0.0
         a["limite"] = a["plazo"] = max(a["limite"], 150.0)
         self.objetivo = v
         self.fijar_gps(v.x, v.y, v.nombre, sigue=v, auto=True, callar=True)
@@ -649,6 +705,15 @@ class Agente:
                 return
             if v.ardiendo >= 0:                                  # está ardiendo: ya no hay nada que hacer hasta que reviente
                 return
+            if a["tipo"] == "temerario" and not a.get("huyo") and v.salud < a.get("salud_ref", v.salud) - 0.5:
+                a["salud_ref"] = v.salud                         # le has dado sin que huyera: se dice, una vez, que así no (1.8.3)
+                if not a.get("dicho_fuerza"):
+                    a["dicho_fuerza"] = True
+                    self.son("emisora", cat="interfaz", vol=0.7)
+                    self.decir(AJ.frase("frases_no_dispares"))
+        if a["fase"] == "parado":
+            self._parado_guia(a, v, x, y, dt)
+            return
         if a["fase"] == "seguir":
             d = v.dist(x, y)
             if d > 520:
@@ -657,21 +722,19 @@ class Agente:
             if j.veh and self.gps is None:
                 self.fijar_gps(v.x, v.y, v.nombre, sigue=v, auto=True, callar=True)
             if a["tipo"] == "temerario" and not a.get("huyo"):
-                detras = d < 30 and j.veh is not None and self.sirena_propia is not None
+                radio = AJ("temerario_metros")
+                detras = d < radio and j.veh is not None and self.sirena_propia is not None
+                antes = a["t_detras"]
                 a["t_detras"] = a["t_detras"] + dt if detras else max(0.0, a["t_detras"] - dt)
-                if d < 30 and j.veh is not None and self.sirena_propia is None and not a.get("dicho_sirena"):
+                if d < radio and j.veh is not None and self.sirena_propia is None and not a.get("dicho_sirena"):
                     a["dicho_sirena"] = True
                     self.decir(tr("Lo tienes delante. Enciende la sirena con la P y mantente detrás."))
+                self._temerario_guia(a, v, d, dt, detras, antes)
                 if a["t_detras"] >= AJ("temerario_segundos"):
                     if random.random() * 100 < AJ("temerario_obedece") and v.salud > v.salud_max * 0.5:
                         self._parar_vehiculo(a, AJ.frase("frases_para"))
                     else:
-                        a["huyo"] = True
-                        v.hostil = True
-                        v.vel_obj = min(v.modelo["vel_max"] * 0.62, 21.0)
-                        a["limite"] = max(a["limite"], 160.0)
-                        self.decir(AJ.frase("frases_no_para"))
-                        self.agente_como_parar()
+                        self._temerario_huye(a, v)
                     return
             if v.salud <= v.salud_max * AJ("persecucion_salud") / 100.0 and (a["tipo"] == "persecucion" or a.get("huyo") or v.salud <= v.salud_max * 0.5):
                 if a["tipo"] == "temerario" and not a.get("huyo"):
@@ -694,6 +757,96 @@ class Agente:
         if a["fase"] == "actuar":
             self._aviso_a_pie(a, x, y, dt)
 
+    # ------------------------------------------------------------------ la guía al parar a un conductor (1.8.3)
+    def policia_guia(self):
+        return bool(self.cfg["policia_guia"])
+
+    def rastro_en(self, x, y, dt, alcance=140.0):
+        """El pitido del rastro: suena desde lo que buscas (el coche que sigues de servicio, o el sitio donde se esconde
+        quien buscas por una recompensa), más deprisa y más agudo cuanto más cerca. Lo usa también recompensas.py."""
+        d = math.hypot(x - self.pos()[0], y - self.pos()[1])
+        a = getattr(self, "_t_rastro", 0.0) - dt
+        self._t_rastro = a
+        if a > 0 or d > alcance:
+            return
+        self._t_rastro = max(0.3, 1.5 * d / alcance)
+        self.son("rastro_objetivo", xy=(x, y), ref=12, maxd=alcance + 40, vol=0.55, tono=1.0 + 0.35 * (1.0 - d / alcance), cat="interfaz")
+
+    def _temerario_guia(self, a, v, d, dt, detras, antes):
+        """Lo que se dice y se oye mientras sigues al conductor temerario: a cuántos metros va, si ya le llevas detrás
+        con la sirena, que se está dando cuenta y, si te separas, que se te aleja. La O lo repite cuando quieras."""
+        t = self.trabajo
+        radio = AJ.entero("temerario_metros")
+        segundos = AJ.entero("temerario_segundos")
+        sirena = self.sirena_propia is not None
+        situ = self.situar(v.x, v.y, v.nombre)
+        if detras:
+            t["texto"] = tr('Conductor temerario: {situar}. Le llevas detrás con la sirena: aguanta así, sin embestirle.').format(situar=situ)
+        else:
+            falta = [tr("acércate a menos de {radio} metros").format(radio=radio)] if d >= radio else []
+            if not self.j.veh:
+                falta.insert(0, tr("súbete al coche patrulla"))
+            if not sirena:
+                falta.append(tr("enciende la sirena con la P"))
+            t["texto"] = tr('Conductor temerario: {situar}. Para que pare: {pasos}, y aguanta detrás de él unos {segundos} segundos. El GPS lo sigue.').format(
+                situar=situ, pasos=", ".join(falta) or tr("mantente detrás"), segundos=segundos)
+        if not self.policia_guia():
+            return
+        if self.j.veh:
+            self.rastro_en(v.x, v.y, dt)
+        if detras and antes <= 0 and self.t - a.get("t_dicho_detras", -99.0) > 6:
+            a["t_dicho_detras"] = self.t
+            self.decir(AJ.frase("frases_detras", segundos=segundos))
+        elif detras and antes < segundos * 0.5 <= a["t_detras"]:
+            self.decir(AJ.frase("frases_retrovisor"))
+        if a.get("era_detras") and not detras and d >= radio and self.t - a.get("t_dicho_aleja", -99.0) > 5:
+            a["t_dicho_aleja"] = self.t
+            self.decir(AJ.frase("frases_se_aleja", metros=int(d), radio=radio))
+        a["era_detras"] = detras
+        a["t_guia"] = a.get("t_guia", 0.0) - dt
+        if not detras and self.j.veh and a["t_guia"] <= 0:
+            a["t_guia"] = AJ("guia_segundos")
+            if d < radio * 4:                                    # lejos ya habla el GPS; cerca, lo que falta
+                self.decir(tr('El temerario va a {metros} metros.').format(metros=int(d)) + ("" if sirena else tr(" Enciende la sirena con la P.")))
+
+    def _parado_guia(self, a, v, x, y, dt):
+        """El conductor ha parado: dónde está, y cuándo estás ya a su lado para pulsar Intro."""
+        j = self.j
+        t = self.trabajo
+        d = v.dist(x, y)
+        cerca = d < (14 if j.veh else 8) and (not j.veh or abs(j.veh.vel) < 3)
+        t["texto"] = (tr("El conductor ha parado y estás a su lado: pulsa Intro.") if cerca
+                      else tr('El conductor ha parado: {situar}. Para a su lado y pulsa Intro, en el coche o a pie.').format(situar=self.situar(v.x, v.y, v.nombre)))
+        if j.veh and self.gps is None and d > 14:
+            self.fijar_gps(v.x, v.y, v.nombre, auto=True, callar=True, radio=10)
+        if not self.policia_guia():
+            return
+        if cerca:
+            if not a.get("dicho_lado"):
+                a["dicho_lado"] = True
+                self.son("notificacion", cat="interfaz", vol=0.6)
+                self.decir(AJ.frase("frases_a_su_lado"))
+            return
+        if j.veh:
+            self.rastro_en(v.x, v.y, dt)
+        a["t_guia"] = a.get("t_guia", 0.0) - dt
+        if a["t_guia"] <= 0:
+            a["t_guia"] = AJ("guia_segundos") * 1.5
+            if a.get("t_parado_dicho"):
+                self.decir(AJ.frase("frases_ya_parado", situar=self.situar(v.x, v.y, v.nombre)))
+            a["t_parado_dicho"] = True
+
+    def agente_como_temerario(self):
+        """El primer conductor temerario: cómo se le para, paso a paso (1.8.3). Luego, la O lo repite cuando quieras."""
+        if "agente_temerario" in self.j.recordado:
+            return
+        self.j.recordado.append("agente_temerario")
+        self.decir(tr('Cómo parar a un conductor temerario: el GPS ya lo sigue, y con el piloto, la Y, el coche patrulla va tras él y guarda la distancia. '
+                      'Enciende la sirena con la P y ponte detrás, a menos de {metros} metros, unos {segundos} segundos; un pitido sale de su coche, más rápido cuanto más cerca. '
+                      'Casi siempre para: entonces arrímate y pulsa Intro para multarle. No le dispares ni le embistas, que solo conduce mal y te lo apuntarían. '
+                      'Si va despacio o está parado, también puedes bajarte y darle el alto con la H. Si no para, es una persecución, y entonces sí. La O te dice cómo vas.').format(
+            metros=AJ.entero("temerario_metros"), segundos=AJ.entero("temerario_segundos")))
+
     def agente_como_parar(self):
         """La primera persecución en coche de servicio: cómo se para a quien huye sin que el delito sea tuyo."""
         if "agente_persecucion" in self.j.recordado:
@@ -704,6 +857,8 @@ class Agente:
     def _parar_vehiculo(self, a, frase):
         v = a["veh"]
         v.ia, v.vel, v.hostil = "aparcado", 0.0, False
+        v.no_embestir = True                                     # ya ha parado: el piloto se queda detrás, no le embiste hasta reventarlo (1.8.3)
+        a["t_guia"], a["dicho_lado"] = 0.0, False
         if v.canal:
             v.canal.parar()
             v.canal = None
@@ -741,6 +896,7 @@ def opciones_comisaria(p, l, Menu, Opcion, refrescar=None):
     else:
         ops.append(Opcion(tr("Empezar el turno"), lambda: p.empezar_turno(l),
                           ayuda=tr("Te dan un coche patrulla, que te espera en la puerta. La emisora te pasa avisos: acude antes de que se acabe el tiempo. A pie, la H da el alto; "
-                                "a quien se resista, redúcele sin matarle, y cuando se rinda, Intro para detenerle. Al conductor temerario se le para poniéndose detrás con la sirena, que es la P.")))
+                                "a quien se resista, redúcele sin matarle, y cuando se rinda, Intro para detenerle. Al conductor temerario se le para poniéndose detrás con la sirena, que es la P, "
+                                "unos segundos y sin embestirle; cuando para, Intro a su lado para multarle. La O dice en todo momento cómo vas.")))
     ops.append(Opcion(tr("Dejar la policía"), dejar, ayuda=tr("Cuelgas la placa por tu cuenta, sin castigo. Antes te pide que lo confirmes. Para volver, hay que pagar otra vez el curso.")))
     return ops

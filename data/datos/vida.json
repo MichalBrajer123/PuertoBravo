@@ -1044,6 +1044,10 @@
      "radio_fuerza": 120,
      "radio_fuerza_vehiculo": 300,
      "abandono_metros": 170,
+     "temerario_metros": 35,
+     "alto_pie_metros": 18,
+     "alto_pie_vel": 6,
+     "guia_segundos": 8,
      "rangos": ["agente en prácticas", "agente de policía", "oficial de policía", "subinspector[|a]", "inspector[|a]", "comisari[o|a]"],
      "frases_ingreso": ["Firmas, juras y te dan una placa que pesa más de lo que parece. Ya eres agente en prácticas.", "Ocho horas de teoría, tiro y normas. Al salir llevas placa y un número de agente."],
      "frases_turno": ["Central a todas las unidades: {nombre} entra de servicio. Buen turno.", "Fichas, coges las llaves y la emisora cruje: estás de servicio.", "El sargento te tira las llaves: «El de la puerta es el tuyo. Y devuélvelo entero»."],
@@ -1067,7 +1071,15 @@
      "frases_aviso": ["Le dejas ir con un aviso. Te da las gracias tres veces.", "Por esta vez, un aviso. Arranca despacio, como si llevara huevos."],
      "frases_apercibimiento": ["Apercibimiento: {motivo}, estando de servicio. Llevas {n} de {tope}.", "La central toma nota: {motivo}. Apercibimiento {n} de {tope}."],
      "frases_expulsion": ["Asuntos internos te quita la placa: {motivo}. Estás fuera del cuerpo.", "Se acabó: {motivo}. Entregas la placa y vacías la taquilla."],
-     "frases_ascenso": ["¡Ascenso! Desde hoy eres {rango}: cobras un {extra} por ciento más por aviso.", "El comisario te llama al despacho: te ascienden a {rango}."]}
+     "frases_ascenso": ["¡Ascenso! Desde hoy eres {rango}: cobras un {extra} por ciento más por aviso.", "El comisario te llama al despacho: te ascienden a {rango}."],
+     "frases_detras": ["Estás pegad[o|a] a él con la sirena. Aguanta así unos {segundos} segundos, sin embestirle.", "Le llevas detrás con la sirena. No te separes de él: unos {segundos} segundos."],
+     "frases_retrovisor": ["El conductor te ha visto por el retrovisor y empieza a frenar.", "Se le encienden las luces de freno: se está dando cuenta."],
+     "frases_se_aleja": ["Se te aleja: va a {metros} metros. Acércate a menos de {radio} con la sirena.", "Te has quedado atrás: {metros} metros. Pégate a él, a menos de {radio}."],
+     "frases_alto_pie_para": ["Le haces señas con la mano: el conductor frena y se arrima a la acera. Acércate y pulsa Intro.", "El conductor te ve con la placa en alto y para el motor. Acércate y pulsa Intro."],
+     "frases_demasiado_deprisa": ["Va demasiado deprisa para oírte. Síguele en el coche con la sirena, o espera a que pare en un semáforo.", "A esa velocidad no te oye. Súbete al coche patrulla y ponte detrás de él con la sirena."],
+     "frases_no_dispares": ["Central: no dispare ni embista a un conductor que solo conduce mal. Póngase detrás con la sirena hasta que pare; solo si huye, puede usar la fuerza.", "Central: ese conductor no ha huido. Nada de golpes ni de tiros: sirena y detrás de él. Si le para a la fuerza, se lo apuntarán."],
+     "frases_ya_parado": ["Ha parado: {situar}. Para tú también a su lado y pulsa Intro, en el coche o a pie.", "El conductor te espera parado: {situar}. Arrímate y pulsa Intro."],
+     "frases_a_su_lado": ["Estás a su lado. Pulsa Intro para ponerle la multa, dejarlo en un aviso o detenerle.", "Ya puedes hablar con el conductor: pulsa Intro."]}
   ],
   "avisos_policia": [
     {"id": "robo_local", "tipo": "robo", "nombre": "Robo en un local", "peso": 3, "paga": 160, "sospechoso": "atracador", "n_min": 1, "n_max": 2, "frases": ["Central a patrulla: alarma de robo en {lugar}. Acuda.", "Central: nos avisan de un atraco en curso en {lugar}. Unidad más cercana, acuda."]},
@@ -1624,6 +1636,11 @@
      "ciudadania_vivo": 2,
      "ciudadania_muerto": 3,
      "reputacion_muerto": 2,
+     "zona_inicial": 130,
+     "zona_minima": 35,
+     "zona_reduce": 50,
+     "pista_segundos": 25,
+     "radio_cerca": 140,
      "frases_acepta": ["Arrancas el papel de {alias} del tablón. El GPS te lleva a {barrio}, donde le vieron por última vez. Tienes hasta pasado mañana.", "El agente de guardia te da una copia de la ficha de {alias}: «Se le vio por {barrio}. Vivo vale más». El GPS te lleva allí."],
      "frases_zona": ["Estás en {barrio}, donde se vio a {alias}. Busca a alguien así: {desc}", "Esto es {barrio}: por aquí anda {alias}. {desc}"],
      "frases_visto": ["¡Ahí está! Alguien que encaja con la descripción de {alias}: {situar}. Pulsa Q para fijarlo.", "Lo tienes: {alias}, {situar}. Está tal como dice la ficha. Q para fijarlo."],
@@ -1636,7 +1653,12 @@
      "frases_escapa": ["{alias} se te ha escapado. Habrá que esperar a que vuelva a salir en el tablón.", "Le has perdido la pista a {alias}: el encargo se acaba."],
      "frases_caduca": ["El encargo de {alias} ha caducado: otro cazarrecompensas se te ha adelantado.", "Se acaba el plazo de {alias}. La recompensa ya no es para ti."],
      "frases_dejar": ["Devuelves la ficha de {alias} al tablón.", "Dejas el encargo de {alias}. Otro se encargará."],
-     "frases_buscado": ["El agente de guardia te mira la cara y luego mira un cartel: «Con lo que tienes encima, ¿vienes a cobrar recompensas?». Primero que dejen de buscarte.", "Con la policía buscándote, aquí no te dan trabajo. Vuelve cuando te hayan perdido."]}
+     "frases_buscado": ["El agente de guardia te mira la cara y luego mira un cartel: «Con lo que tienes encima, ¿vienes a cobrar recompensas?». Primero que dejen de buscarte.", "Con la policía buscándote, aquí no te dan trabajo. Vuelve cuando te hayan perdido."],
+     "frases_pista": ["Una vecina se te acerca: «¿Es por {alias}? Le he visto hace un rato {donde}». La zona se estrecha: unos {radio} metros a la redonda. El GPS te lleva.", "Un chaval te tira de la manga: «A ese le he visto {donde}». Te lo apuntas: ahora la zona es de unos {radio} metros. El GPS te lleva.", "El del quiosco baja la voz: «{alias} anda {donde}, no se lo digas a nadie». La zona se queda en unos {radio} metros. El GPS te lleva."],
+     "frases_pregunta_si": ["«¿{alias}? Sí, hace nada estaba {donde}». La zona se estrecha: unos {radio} metros a la redonda. El GPS te lleva.", "Mira a los lados antes de contestar: «Le he visto {donde}». Ahora la zona es de unos {radio} metros. El GPS te lleva."],
+     "frases_pregunta_lejos": ["«¿{alias}? Por aquí no. Dicen que anda por {barrio}».", "«Ni idea. Pero esa gente se mueve por {barrio}»."],
+     "frases_pregunta_ya": ["«Ya te he dicho lo que sé».", "«No sé nada más, de verdad»."],
+     "frases_cerca": ["Estás muy cerca de donde se esconde {alias}: a menos de {metros} metros. Escucha su rastro y busca a alguien que encaje con la ficha.", "{alias} tiene que estar por aquí, a menos de {metros} metros. Sigue el pitido del rastro."]}
   ],
   "buscados": [
     {"id": "el_tuerto", "nombre": "Rufino Calvo", "alias": "el Tuerto", "genero": "h", "delito": "atracos a gasolineras", "peligro": 2, "arma": "pistola", "salud": 80, "vivo": 1800, "muerto": 900, "desc": "Un hombre de unos cincuenta años, calvo, con un parche en el ojo izquierdo y una cazadora de cuero gastada."},

@@ -314,6 +314,9 @@ SONIDOS = {
         ("pinchos", tr("Banda de pinchos"), tr("Una patrulla tira una banda de pinchos en tu carril: suena desde donde ha caído. Si la pisas, revienta una rueda.")),
         ("guardacostas", tr("Patrullera de los guardacostas"), tr("Llevas contrabando por mar y te han visto: el motor de la patrullera y su sirena, en el sitio por donde viene. Aléjate hasta dejar de oírla.")),
         ("redada", tr("Redada"), tr("La policía ha entrado en uno de tus negocios del crimen: golpes de ariete contra la puerta y una sirena.")),
+        ("rastro_objetivo", tr("Rastro de lo que buscas"), tr("Dos pitidos cortos que suben. De servicio como policía, suenan desde el coche del conductor al que sigues; como cazarrecompensas, desde donde se esconde quien buscas. "
+                                                             "Cuanto más cerca, más deprisa y más agudos.")),
+        ("caza_pista", tr("Una pista"), tr("La hoja de una libreta, un lápiz que apunta y dos notas que suben: un vecino te ha dado una pista de quien buscas por una recompensa, y la zona del GPS se estrecha.")),
     ],
     "gente": [
         ("paso_npc", tr("Pasos de otra persona"), tr("Alguien camina cerca de ti.")),

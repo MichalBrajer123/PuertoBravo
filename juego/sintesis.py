@@ -10,7 +10,7 @@ import os
 import numpy as np
 
 SR = 44100
-VERSION_CACHE = 45
+VERSION_CACHE = 46
 PI2 = 2 * np.pi
 
 
@@ -1469,6 +1469,7 @@ def _ocio():
     _sonidos_igualdad(S)
     _sonidos_foro_183(S)
     _sonidos_aliento_motos(S)
+    _sonidos_foro_183_policia(S)
     return S
 
 
@@ -3055,6 +3056,30 @@ def _sonidos_igualdad(S):
         _poner(br, barrido, 0.05 + 0.42 * k, 0.35)
     _poner(br, _filtro(r.standard_normal(int(SR * 0.04)), 400, 3500) * _decae(0.04, 0.008) + 0.4 * _seno(900, 0.04) * _decae(0.04, 0.01), 1.45, 0.6)
     S["maquillaje_brocha"] = _norm(_bordes(br, 8), 0.45)
+
+
+def _sonidos_foro_183_policia(S):
+    """La 1.8.3, policía y cazarrecompensas: el rastro de lo que buscas (un ping corto que sube, como un localizador,
+    que suena desde el coche que sigues de servicio o desde el escondite de quien buscas por una recompensa) y la pista
+    de un vecino (la libreta que se abre, el lápiz que apunta y dos notas que suben). Semillas 9950 y 9951."""
+    r = np.random.default_rng(9950)                              # el rastro: dos pips que suben, limpios y cortos, distintos del sensor de proximidad
+    ra = np.zeros(int(SR * 0.26))
+    for k, (f0, f1) in enumerate(((1180.0, 1420.0), (1520.0, 1760.0))):
+        d = 0.075
+        pip = (_barrido(f0, f1, d) + 0.25 * _barrido(f0 * 2, f1 * 2, d)) * _decae(d, 0.03, 0.002)
+        _poner(ra, pip, 0.0 + 0.1 * k, 0.9 - 0.2 * k)
+    ra += 0.02 * _filtro(r.standard_normal(len(ra)), 2000, 6000) * _decae(len(ra) / SR, 0.05)
+    S["rastro_objetivo"] = _norm(_bordes(ra, 4), 0.5)
+    r = np.random.default_rng(9951)                              # la pista: la hoja de la libreta, el lápiz que raspa y dos notas que suben
+    pi = np.zeros(int(SR * 0.9))
+    th = _t(0.18)
+    _poner(pi, _filtro(r.standard_normal(len(th)), 1500, 7000) * np.sin(np.pi * th / 0.18) ** 2, 0.0, 0.35)
+    tl = _t(0.3)
+    lapiz = _filtro(r.standard_normal(len(tl)), 2500, 9000) * (0.5 + 0.5 * np.abs(np.sin(PI2 * 11 * tl))) * np.sin(np.pi * tl / 0.3)
+    _poner(pi, lapiz, 0.2, 0.25)
+    _poner(pi, _nota(784.0, 0.3, 0.12), 0.52, 0.45)
+    _poner(pi, _nota(1046.5, 0.35, 0.15), 0.64, 0.5)
+    S["caza_pista"] = _norm(_bordes(pi, 6), 0.55)
 
 
 def _sonidos_aliento_motos(S):

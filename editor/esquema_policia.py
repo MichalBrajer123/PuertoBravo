@@ -147,6 +147,11 @@ _NUMEROS_CAZA = {
     "ciudadania_vivo": (tr("Prestigio entre los vecinos que ganas entregándole vivo"), tr("Atraparle"), "", 0, 50),
     "ciudadania_muerto": (tr("Prestigio que pierdes si cae"), tr("Atraparle"), "", 0, 50),
     "reputacion_muerto": (tr("Fama en la calle que ganas si cae"), tr("Atraparle"), "", 0, 50),
+    "zona_inicial": (tr("Metros a la redonda de la zona de búsqueda que marca el GPS al aceptar"), tr("Encontrarle"), tr("La zona contiene su escondite; las pistas la estrechan."), 30, 1000),
+    "zona_minima": (tr("Metros a la redonda a los que se queda la zona, como poco"), tr("Encontrarle"), tr("Conviene que sea menos que los metros a los que aparece."), 10, 500),
+    "zona_reduce": (tr("Tanto por ciento que queda de la zona con cada pista"), tr("Encontrarle"), tr("Con 50, cada pista la deja en la mitad."), 10, 95),
+    "pista_segundos": (tr("Segundos entre una pista y otra mientras buscas por la zona"), tr("Encontrarle"), tr("Si llegas al centro de la zona y no está, la pista llega enseguida. Preguntando a la gente, al momento."), 5, 600),
+    "radio_cerca": (tr("Metros a los que oyes su rastro y te avisan de que está cerca"), tr("Encontrarle"), "", 10, 1000),
 }
 _ENTEROS_CAZA = {"por_dia", "plazo_dias", "vuelve_dias", "escoltas_por_peligro"}
 _FRASES_CAZA = {
@@ -155,6 +160,9 @@ _FRASES_CAZA = {
     "frases_rinde": (tr("Se rinde"), "{alias}"), "frases_no_obedece": (tr("No obedece al alto"), "{alias}"), "frases_esposas": (tr("Le esposas"), "{alias}, {euros}"),
     "frases_muerto": (tr("Cae"), "{alias}, {euros}"), "frases_escapa": (tr("Se te escapa"), "{alias}"), "frases_caduca": (tr("Se pasa el plazo"), "{alias}"),
     "frases_dejar": (tr("Dejas el encargo"), "{alias}"), "frases_buscado": (tr("Te buscan a ti"), ""),
+    "frases_pista": (tr("Un vecino te da una pista"), "{alias}, {donde}, {radio}"), "frases_pregunta_si": (tr("Preguntas a alguien en su zona"), "{alias}, {donde}, {radio}"),
+    "frases_pregunta_lejos": (tr("Preguntas a alguien lejos de su zona"), "{alias}, {barrio}"), "frases_pregunta_ya": (tr("Vuelves a preguntar a la misma persona"), ""),
+    "frases_cerca": (tr("Estás muy cerca de su escondite"), "{alias}, {metros}"),
 }
 
 
