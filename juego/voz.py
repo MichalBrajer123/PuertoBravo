@@ -49,12 +49,22 @@ class Voz:
                 self.sapi = True
                 self.ajustar_sapi(*self._ajustes)
             else:
-                from accessible_output2.outputs.auto import Auto
-                self.salida = Auto()
+                # Con su propia caché de COM y sin rendirse si JAWS falla: prueba NVDA, SAPI... (juego/lector.py)
+                from . import lector
+                self.salida = lector.crear_salida(avisar=lambda nombre, mensaje, e: registro.aviso(
+                    "voz", "Salida de voz %s: %s" % (nombre, mensaje), error="%s: %s" % (type(e).__name__, e)))
                 self.sapi = False
+                if not self.salida.outputs:
+                    registro.aviso("voz", "Ningún lector de pantalla disponible; se usa la voz de Windows")
+                    self._iniciar(True)
         except Exception:
             registro.excepcion("voz", "No se pudo abrir la salida de voz")
             self.salida = None
+            if not sapi:
+                try:                             # último recurso: la voz de Windows
+                    self._iniciar(True)
+                except Exception:
+                    pass
 
     def cambiar(self, sapi):
         self._iniciar(sapi)

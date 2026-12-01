@@ -886,7 +886,7 @@ def test_el_servidor_tiene_su_opcion_y_la_manda_a_los_juegos():
     o = next(o for o in opciones.OPCIONES if o.clave == "permitir_trucos")
     assert o.defecto == "no"
     with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "servidor", "nucleo.py"), encoding="utf-8") as f:
-        assert '"trucos": si(self.cfg["permitir_trucos"])' in f.read()
+        assert '"trucos_nivel"' in f.read()                         # 1.8.3: con su nivel (test_183_foro_fallos.py)
 
 
 def test_con_amigos_solo_si_quien_abre_lo_permite(robot):

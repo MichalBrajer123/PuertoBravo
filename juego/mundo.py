@@ -167,6 +167,89 @@ def apuntar_sin_conexion(d, mod):
                 fuera["lugares"].append(str(l["id"]))
 
 
+# Las manzanas que no son edificios (campo «bloques» de una localidad). Los nombres que puede escribir alguien a mano, en
+# español o en inglés, se entienden como el tipo de suelo del juego (1.8.3: un mod escrito a mano con «césped» o con las
+# manzanas en una lista no cambiaba de suelo, y nadie se lo decía).
+TIPOS_BLOQUE = ("pared", "plaza", "hierba", "arena", "muelle")
+SINONIMOS_BLOQUE = {"cesped": "hierba", "césped": "hierba", "parque": "hierba", "campo": "hierba", "jardin": "hierba", "jardín": "hierba",
+                    "grass": "hierba", "park": "hierba", "playa": "arena", "sand": "arena", "beach": "arena", "plazoleta": "plaza",
+                    "square": "plaza", "embarcadero": "muelle", "pier": "muelle", "dock": "muelle", "edificio": "pared",
+                    "edificios": "pared", "building": "pared", "wall": "pared"}
+
+
+def normalizar_bloques(v, errores=None, donde=""):
+    """Las manzanas de una localidad, en la forma que lee el juego: {"i,j": tipo}, con i la avenida desde el oeste y j la
+    calle desde el sur, empezando en cero. Acepta también lo que se escribe a mano: una lista de {"i", "j", "tipo"} (como
+    las enseña el editor) o de [i, j, tipo], claves con punto y coma o espacios, y los tipos por su nombre. Lo que no se
+    entiende se apunta en errores, en vez de perderse sin decir nada."""
+    import re
+    pares = []
+    if isinstance(v, dict):
+        pares = list(v.items())
+    elif isinstance(v, list):
+        for x in v:
+            if isinstance(x, dict):
+                pares.append(((x.get("i"), x.get("j")), x.get("tipo", x.get("suelo", "plaza"))))
+            elif isinstance(x, (list, tuple)) and len(x) >= 3:
+                pares.append(((x[0], x[1]), x[2]))
+            elif errores is not None:
+                errores.append(tr('{donde}: no se entiende la manzana {x}.').format(donde=donde, x=x))
+    elif v not in (None, "", {}) and errores is not None:
+        errores.append(tr('{donde}: las manzanas que no son edificios tienen que ir como "avenida,calle": "tipo".').format(donde=donde))
+    out = {}
+    for clave, tipo in pares:
+        try:
+            if isinstance(clave, (list, tuple)):
+                i, j = int(clave[0]), int(clave[1])
+            else:
+                i, j = (int(n) for n in re.findall(r"-?\d+", str(clave))[:2])
+        except (TypeError, ValueError):
+            if errores is not None:
+                errores.append(tr('{donde}: la manzana «{clave}» no se entiende: se escribe con la avenida y la calle, por ejemplo "2,3".').format(donde=donde, clave=clave))
+            continue
+        t = str(tipo or "").strip().lower()
+        t = SINONIMOS_BLOQUE.get(t, t)
+        if t not in TIPOS_BLOQUE:
+            if errores is not None:
+                errores.append(tr('{donde}: la manzana {i},{j} tiene un suelo que el juego no conoce, «{tipo}». Vale plaza, hierba, arena, muelle o pared.').format(
+                    donde=donde, i=i, j=j, tipo=tipo))
+            continue
+        out[f"{i},{j}"] = t
+    return out
+
+
+def revisar_bloques(c, errores, donde):
+    """Avisa de las manzanas que caen fuera de la localidad: se quedarían en nada sin que nadie lo supiera."""
+    nx, ny = len(c.get("avenidas") or []), len(c.get("calles") or [])
+    for clave in list((c.get("bloques") or {}).keys()):
+        i, j = (int(n) for n in clave.split(","))
+        if not (0 <= i < nx - 1 and 0 <= j < ny - 1):
+            errores.append(tr('{donde}: la manzana {i},{j} no existe en la localidad: hay {a} de oeste a este (de 0 a {a1}) y {b} de sur a norte (de 0 a {b1}).').format(
+                donde=donde, i=i, j=j, a=max(0, nx - 1), a1=max(0, nx - 2), b=max(0, ny - 1), b1=max(0, ny - 2)))
+
+
+def mezclar_mapa(base, nuevo):
+    """Un mod que cambia una localidad que ya existe sin traerla entera (sin avenidas ni calles): lo que trae sustituye a lo
+    de la localidad, y sus manzanas se suman a las que ya había. Así un mod puede poner césped en dos manzanas de Puerto
+    Bravo sin copiar el mapa entero. Si la trae entera, la sustituye, como siempre."""
+    out = dict(base)
+    for k, v in nuevo.items():
+        if k == "bloques":
+            out["bloques"] = dict(base.get("bloques") or {}, **v)
+        elif k == "lugares":
+            lista = list(base.get("lugares") or [])
+            for l in v:
+                pos = next((n for n, x in enumerate(lista) if isinstance(x, dict) and x.get("id") == l.get("id")), None)
+                if pos is None:
+                    lista.append(l)
+                else:
+                    lista[pos] = l
+            out["lugares"] = lista
+        else:
+            out[k] = v
+    return out
+
+
 def solo_sin_conexion(datos, clave):
     """Los identificadores de esa clase (mapas, lugares, misiones, armas o vehiculos) que solo valen sin conexión."""
     return set((datos.get("solo_sin_conexion") or {}).get(clave) or ())
@@ -351,12 +434,28 @@ def cargar_datos(con_mods=True, traducir=True):
             d["misiones"] += ex.get("misiones", [])
             d["capitulos"].update(ex.get("capitulos", {}))
     pendientes = []                                              # lugares de los mods, que se colocan cuando ya están todas las localidades
+    for c in d["mapas"]:
+        if isinstance(c, dict) and "bloques" in c:
+            c["bloques"] = normalizar_bloques(c["bloques"], d["errores_mods"], c.get("id", "?"))
     if con_mods and os.path.isdir(rutas.MODS):
         from . import cifrado
-        for nombre in sorted(os.listdir(rutas.MODS)):
+        nombres = sorted(os.listdir(rutas.MODS))
+        for nombre in nombres:
             if not nombre.lower().endswith((".json", rutas.EXT_MOD)):
                 continue
             ruta_mod = os.path.join(rutas.MODS, nombre)
+            base_nombre, ext = os.path.splitext(nombre)
+            gemelo = base_nombre + (rutas.EXT_MOD if ext.lower() == ".json" else ".json")
+            if gemelo in nombres:
+                # El mismo mod dos veces, escrito a mano (.json) y guardado con el editor (.pbm): antes se cargaban los dos y
+                # ganaba siempre el .pbm, aunque lo último que tocaste fuera el .json. Vale el más reciente, y se dice.
+                try:
+                    mas_nuevo = os.path.getmtime(ruta_mod) >= os.path.getmtime(os.path.join(rutas.MODS, gemelo))
+                except OSError:
+                    mas_nuevo = True
+                if not mas_nuevo:
+                    d["errores_mods"].append(tr('{nombre} y {gemelo} son el mismo mod: se usa {gemelo}, que es el más reciente. Borra o aparta el otro.').format(nombre=nombre, gemelo=gemelo))
+                    continue
             if cifrado.COMPILADO and not cifrado.esta_cifrado(ruta_mod):
                 # en el juego que se reparte solo valen los mods guardados con el editor
                 d["errores_mods"].append(tr('{nombre} está escrito a mano y no se ha cargado. Ábrelo con el editor de mods y guárdalo: el editor lo deja protegido y listo para usar').format(nombre=(nombre)))
@@ -390,10 +489,16 @@ def cargar_datos(con_mods=True, traducir=True):
             for nuevo in mod.get("peces", []):
                 d["peces"].append(nuevo)
             for nuevo in mod.get("mapas", []):
+                if not isinstance(nuevo, dict):
+                    continue
                 nuevo.setdefault("lugares", [])
+                if "bloques" in nuevo:
+                    nuevo["bloques"] = normalizar_bloques(nuevo["bloques"], d["errores_mods"], tr('{nombre}, localidad {mapa}').format(nombre=nombre, mapa=nuevo.get("id", "?")))
                 pos = next((k for k, x in enumerate(d["mapas"]) if x.get("id") == nuevo.get("id")), None)
                 if pos is None:
                     d["mapas"].append(nuevo)
+                elif "avenidas" not in nuevo and "islas" not in nuevo:
+                    d["mapas"][pos] = mezclar_mapa(d["mapas"][pos], nuevo)      # solo trae cambios: se mezclan
                 else:
                     d["mapas"][pos] = nuevo
             for nuevo in mod.get("lugares", []):
@@ -405,13 +510,17 @@ def cargar_datos(con_mods=True, traducir=True):
                 if nuevo.get("mapa") not in (None, "", "puerto_bravo"):
                     d["errores_mods"].append(tr('{nombre}: el lugar {lugar} es de la localidad {mapa}, que no está en ningún mod activo. Se ha puesto en Puerto Bravo.').format(
                         nombre=nombre, lugar=nuevo.get("nombre", nuevo.get("id")), mapa=nuevo.get("mapa")))
-                destino = d["ciudad"]
-            lista = destino["lugares"]
+                # Puerto Bravo, tal como esté ahora: si un mod la ha cambiado, la suya (antes iba a la de serie, que ya no se usa)
+                destino = next((x for x in d["mapas"] if x.get("id") == "puerto_bravo"), d["ciudad"])
+            lista = destino.setdefault("lugares", [])
             pos = next((k for k, x in enumerate(lista) if x["id"] == nuevo["id"]), None)
             if pos is None:
                 lista.append(nuevo)
             else:
                 lista[pos] = nuevo
+    for c in d["mapas"]:
+        if isinstance(c, dict) and c.get("tipo") != "mar" and c.get("bloques"):
+            revisar_bloques(c, d["errores_mods"], tr('Localidad {mapa}').format(mapa=c.get("nombre") or c.get("id", "?")))
     if traducir:
         from . import i18n
         i18n.traducir_datos(d)
@@ -676,7 +785,7 @@ class Mundo:
         for b in self.barrios:                     # una isla sin coches puede venir sin la lista
             b.setdefault("vehiculos", [])
         self.bloques = {}
-        for k, v in c.get("bloques", {}).items():
+        for k, v in normalizar_bloques(c.get("bloques", {})).items():
             i, j = k.split(",")
             self.bloques[(int(i), int(j))] = v
         self._barrio_de = {}

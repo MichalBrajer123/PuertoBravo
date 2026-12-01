@@ -104,7 +104,8 @@ def _campos_ajuste():
 
 
 DONDE = [("solo", tr("Solo sin conexión")), ("amigos", tr("También con amigos, si quien abre la partida lo permite")),
-         ("servidor", tr("También en un servidor que lo permita"))]
+         ("personaje", tr("También en un servidor que deje los que solo afectan a tu personaje")),
+         ("servidor", tr("También en cualquier servidor que permita trucos: no da ninguna ventaja"))]
 IDS = [(k, k) for k in sorted(trucos.TIPOS)]
 CLASES_ARMA = [("mina", tr("Mina incendiaria")), ("lanzallamas", tr("Lanzallamas")), ("extintor", tr("Extintor"))]
 

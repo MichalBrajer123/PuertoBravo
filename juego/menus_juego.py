@@ -919,6 +919,10 @@ def opciones(app):
         seccion(tr("Movimiento y conducción"), [
             lista("movimiento", tr("Movimiento a pie"), tr("En modo brújula el oído mira siempre al norte. Con giros, el sonido gira contigo.")),
             lista("conduccion", tr("Conducción"), tr("También se cambia durante el juego con F2.")),
+            si_no("paseo_esperar", tr("Caminando solo, esperar a que pasen los vehículos y el tren"),
+                  tr("Con sí, que es lo de serie, cuando caminas solo con la U hasta el destino del GPS, antes de cruzar una calzada o una vía te paras en la acera "
+                  "a que pase el coche o el tren que viene, y sigues cuando no hay peligro. Nunca te para encima de una vía ni en medio de la calzada: si ya estás en ella, terminas de cruzar. "
+                  "Si te busca la policía, no se para nunca. Con no, sigues andando sin esperar, y tienes que estar atent[o|a] tú al tráfico.")),
             si_no("correr_alternar", tr("Correr con una pulsación, sin mantener la tecla"),
                   tr("Con sí, una pulsación de Mayúsculas te pone a correr y otra te devuelve al paso, sin tener que mantenerla. Con no, corres mientras la mantienes pulsada.")),
             si_no("frenada_auto", tr("Frenada automática ante el tráfico"), tr("En conducción asistida, el coche frena solo para no chocar con el vehículo de delante. Mantén A para adelantarlo.")),
@@ -944,6 +948,10 @@ def opciones(app):
                   tr("Con sí, que es lo de serie, trabajando de taxista, en la ambulancia, en el autobús, en la grúa o de reparto, cuando el piloto del GPS llega y el trabajo marca el destino siguiente, "
                   "por ejemplo adonde quiere ir el cliente que acaba de subir, el piloto sigue solo hasta allí, y al llegar cobras. Con no, se para y espera a que pulses la Y, como al acabar un paso de una misión. "
                   "En las carreras el piloto nunca se para en los puntos de control.")),
+            si_no("piloto_carreras_sin_parar", tr("En las carreras, el piloto no para en los semáforos"),
+                  tr("Con sí, que es lo de serie, cuando corres una carrera, de una misión o en el sitio de carreras, el piloto del GPS va a toda velocidad y no espera en rojo, "
+                  "como los rivales, aunque lo tengas en modo normal; lo dice al empezar. Con no, en las carreras también manda el modo que elijas con Mayúsculas Y, "
+                  "y en normal o con prisa para en los semáforos, aunque así es más fácil perder. Fuera de las carreras manda siempre tu modo, también en las misiones contra el reloj.")),
             si_no("sonar", tr("Sensor de proximidad al volante"), tr("Al volante, pita cuando tienes un obstáculo cerca: más agudo cuanto más cerca, y por el lado en que está. Al activarlo se oye una muestra."),
                   al_cambiar=lambda: cfg["sonar"] and app.mez.sonar("sonar", cat="interfaz", vol=0.6)),
         ], tr("Cómo caminas y cómo conduces.")),

@@ -32,6 +32,12 @@ class Ajustes:
         for k, serie in self._l.items():
             v = c.get(k)
             self.l[k] = [str(x) for x in v if str(x).strip()] if isinstance(v, list) and any(str(x).strip() for x in v) else list(serie)
+        # Los lugares que son el estadio, la universidad o la biblioteca: un mod que trae su propia entrada (con otro
+        # identificador) suma los suyos a los de serie, sin tener que copiar y sustituir la de serie (1.8.3).
+        if "lugares" in self._l:
+            for otro in datos.get(self.seccion, []):
+                if isinstance(otro, dict) and otro is not c and isinstance(otro.get("lugares"), list):
+                    self.l["lugares"] += [str(x) for x in otro["lugares"] if str(x).strip() and str(x) not in self.l["lugares"]]
 
     def __call__(self, k):
         return self.n[k]

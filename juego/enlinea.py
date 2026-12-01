@@ -1136,7 +1136,10 @@ class EnLinea:
             self.plazas_usadas.clear()
             self._cobrar_negocios()
             self.sortear_dia()
-        self.reloj = reloj
+        desfase = float(getattr(self, "tr_hora_desfase", 0.0) or 0.0)
+        if desfase and not self.truco_vale_aqui("poner_hora"):
+            self.tr_hora_desfase = desfase = 0.0                 # el servidor ya no lo deja: vuelves a su hora
+        self.reloj = (reloj + desfase) % 1440.0 if desfase else reloj      # la hora para ti, con el truco (trucos.py)
         if "luces" in h:                                         # los semáforos, iguales para todos
             for mapa in self.mapas.values():
                 mapa.desfase_luces = float(h["luces"]) - self.t

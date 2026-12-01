@@ -34,13 +34,12 @@ def desempaquetar(nombre_esq, crudo):
                 a, b = cp["como_pares"]
                 v = [{a: x[0], b: x[1]} for x in (v or []) if isinstance(x, (list, tuple)) and len(x) >= 2]
             elif cp.get("como_bloques"):
+                # lo mismo que entiende el juego (mundo.normalizar_bloques): un mod escrito a mano con las manzanas en una
+                # lista, o con «césped», se abre bien en vez de perder las manzanas al guardarlo
                 lista = []
-                for kk, vv in (v or {}).items():
-                    try:
-                        i, j = kk.split(",")
-                        lista.append({"i": int(i), "j": int(j), "tipo": vv})
-                    except ValueError:
-                        pass
+                for kk, vv in M.normalizar_bloques(v).items():
+                    i, j = kk.split(",")
+                    lista.append({"i": int(i), "j": int(j), "tipo": vv})
                 v = lista
             else:
                 v = [desempaquetar(sub, x) for x in (v or []) if isinstance(x, dict)]
@@ -495,6 +494,9 @@ def comprobar(mod, cat):
         donde = tr('Localidades y mapas, «{get}»').format(get=(m.get('id', tr('sin nombre'))))
         crudo = empaquetar("mapa", m)
         crudo.setdefault("lugares", [])
+        base = next((copy.deepcopy(x) for x in cat.base["mapas"] if x.get("id") == crudo.get("id")), None)
+        if base is not None and not crudo.get("avenidas") and not crudo.get("islas"):
+            crudo = M.mezclar_mapa(base, crudo)                  # solo trae cambios de una localidad del juego: se miran ya mezclados
         try:
             if crudo.get("tipo") == "mar":
                 M.Mar(crudo)
@@ -506,6 +508,21 @@ def comprobar(mod, cat):
                     errores.append(tr('{donde}: hace falta al menos un barrio.').format(donde=(donde)))
                     continue
                 mm = M.Mundo(dict(crudo, transporte=False, lugares=list(crudo["lugares"])))      # al revisar no se añade nada: se mira lo que hay
+                # las manzanas que no son edificios: que existan y que sean de un barrio (1.8.3)
+                fuera = []
+                M.revisar_bloques(crudo, fuera, donde)
+                errores.extend(fuera)
+                for clave in sorted((crudo.get("bloques") or {}).keys()):
+                    bi, bj = (int(n) for n in clave.split(","))
+                    if 0 <= bi < mm.NX - 1 and 0 <= bj < mm.NY - 1 and (bi, bj) not in mm._barrio_de:
+                        avisos.append(tr('{donde}: la manzana {bi}, {bj}, que has puesto como {tipo}, no está dentro de ningún barrio. Amplía un barrio para que la cubra.').format(
+                            donde=donde, bi=bi, bj=bj, tipo=crudo["bloques"][clave]))
+                vistas = set()
+                for b in m.get("bloques") or []:
+                    par = (b.get("i"), b.get("j"))
+                    if par in vistas:
+                        avisos.append(tr('{donde}: la manzana {bi}, {bj} está dos veces; vale la última.').format(donde=donde, bi=par[0], bj=par[1]))
+                    vistas.add(par)
                 for bi in range(mm.NX - 1):
                     for bj in range(mm.NY - 1):
                         if (bi, bj) not in mm._barrio_de:

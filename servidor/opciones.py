@@ -141,12 +141,16 @@ OPCIONES = (
     _o("inactividad_minutos", "acceso", tr("Expulsar por inactividad, en minutos"),
        tr("Minutos sin moverse ni hacer nada tras los que se saca a un jugador, para dejar sitio. Con 0, nunca. "
        "A los administradores no se les saca."), ENTERO, 0, 0, 1440),
-    _o("permitir_trucos", "acceso", tr("Permitir los trucos que no dan ventaja"),
-       tr("Con no, que es lo de serie, quien entra no puede usar los trucos del juego: la sección Trucos del móvil dice que aquí "
-       "no hay. Con si, cada jugador que los tenga permitidos en sus opciones puede usar solo los que no dan ventaja sobre los "
-       "demás ni crean dinero: curarse, quitarse el hambre y el sueño, reparar y llenar su vehículo, el combustible infinito, ir "
-       "al momento a un sitio, entrar en los sitios sin bajarse, los pilotos del GPS para barcos y aviones y elegir qué fija la "
-       "Q. El dinero sigue siendo cosa del servidor."), SINO, "no"),
+    _o("permitir_trucos", "acceso", tr("Qué trucos se pueden usar"),
+       tr("Los trucos del juego, para quien los tenga permitidos en sus opciones. Con no, que es lo de serie, ninguno: la sección "
+       "Trucos del móvil dice que aquí no hay. Con si, solo los que no dan ventaja sobre los demás ni crean dinero: curarse, "
+       "quitarse el hambre y el sueño, reparar y llenar su vehículo, el combustible infinito, ir al momento a un sitio, entrar en "
+       "los sitios sin bajarse, los pilotos del GPS para barcos y aviones y elegir qué fija la Q. Con personaje, además los que "
+       "solo afectan a su propio personaje: la munición infinita y llenar la munición, no recibir daño, la mochila sin límite, "
+       "el vehículo que no se rompe y poner la hora solo para él. Nunca valen los que crean dinero u objetos de la nada, los que "
+       "dañan a otros jugadores ni los que cambian el mundo de todos. El dinero sigue siendo cosa del servidor."),
+       ELECCION, "no", valores=(("no", tr("ningún truco")), ("si", tr("solo los que no dan ventaja")),
+                                ("personaje", tr("también los que solo afectan a tu personaje")))),
     _o("varias_sesiones", "acceso", tr("Permitir dos sesiones con la misma identidad"),
        tr("Solo para pruebas. De serie, no: si alguien entra con su personaje desde otro sitio, la sesión anterior se cierra."), SINO, "no"),
     # ---------------------------------------------------------------- versiones
@@ -390,6 +394,10 @@ def validar_valor(clave, valor):
         return None, tr("tiene que ser si o no")
     if o.tipo == ELECCION:
         bajo = texto.lower().replace("ó", "o").replace("í", "i")
+        if "si" in o.permitidos() and bajo in _VERDADERO:        # una opción que antes era si o no (permitir_trucos, 1.8.3)
+            bajo = "si"
+        elif "no" in o.permitidos() and bajo in _FALSO:
+            bajo = "no"
         if bajo in o.permitidos():
             return bajo, None
         return None, tr("tiene que ser uno de estos valores: ") + ", ".join(o.permitidos())

@@ -23,7 +23,8 @@ from . import registro
 from .menus import EntradaTexto, Menu, Opcion
 
 AJUSTES = {"tope_calle": 6, "chofer_espera_min": 25, "chofer_espera_max": 75, "chofer_busqueda_max": 2,
-           "seguro_cuota": 12, "seguro_franquicia_pct": 10, "seguro_franquicia_min": 150}
+           "seguro_cuota": 12, "seguro_franquicia_pct": 10, "seguro_franquicia_min": 150,
+           "seguro_dias": 1, "seguro_mejoras": True}
 _MINIMOS = {"chofer_busqueda_max": 0, "seguro_cuota": 0, "seguro_franquicia_pct": 0, "seguro_franquicia_min": 0}
 _LISTAS = {
     "chofer_modelos": ["sedan", "todoterreno", "utilitario"],
@@ -44,11 +45,12 @@ def configurar(datos):
     """El tope de vehículos en la calle y lo del chófer salen de los datos (vida.json, vehiculos_propios), que un mod puede cambiar."""
     c = next((x for x in datos.get("vehiculos_propios", []) if isinstance(x, dict)), {})
     for k, serie in (("tope_calle", 6), ("chofer_espera_min", 25), ("chofer_espera_max", 75), ("chofer_busqueda_max", 2),
-                     ("seguro_cuota", 12), ("seguro_franquicia_pct", 10), ("seguro_franquicia_min", 150)):
+                     ("seguro_cuota", 12), ("seguro_franquicia_pct", 10), ("seguro_franquicia_min", 150), ("seguro_dias", 1)):
         try:
             AJUSTES[k] = max(_MINIMOS.get(k, 1), int(c.get(k, serie)))
         except (TypeError, ValueError):
             AJUSTES[k] = serie
+    AJUSTES["seguro_mejoras"] = bool(c.get("seguro_mejoras", True))       # ¿la póliza cubre las mejoras del taller? (1.8.3)
     for k, serie in _LISTAS.items():
         v = c.get(k)
         LISTAS[k] = [str(x) for x in v if str(x).strip()] if isinstance(v, list) and any(str(x).strip() for x in v) else list(serie)
@@ -56,6 +58,15 @@ def configurar(datos):
 
 def tope():
     return AJUSTES["tope_calle"]
+
+
+def seguro_poliza_txt():
+    """Lo que cubre la póliza, según los datos: en cuántos días te lo devuelven y si es con las mejoras del taller."""
+    dias = max(1, int(AJUSTES["seguro_dias"]))
+    cuando = tr("al día siguiente") if dias == 1 else tr("a los {n} días").format(n=dias)
+    if AJUSTES["seguro_mejoras"]:
+        return tr("Si uno explota, te lo devuelven reparado {cuando}, con sus mejoras del taller, pagando la franquicia.").format(cuando=cuando)
+    return tr("Si uno explota, te lo devuelven reparado {cuando}, pagando la franquicia, pero de serie: esta póliza no cubre las mejoras del taller.").format(cuando=cuando)
 
 
 def nombres_propuestos(n=6, rng=random):
@@ -137,7 +148,7 @@ class MisVehiculos:
 
     def mis_vivos(self):
         """Tus vehículos que están en la calle de esta localidad (también el que llevas)."""
-        return sorted((v for v in self.vehiculos if self.es_mio(v) and not v.muerto), key=lambda v: getattr(v, "mio_n", 0))
+        return sorted((v for v in self.vehiculos if self.es_mio(v) and not v.muerto and not getattr(v, "siniestro", False)), key=lambda v: getattr(v, "mio_n", 0))
 
     def mis_en_calle(self):
         """Cuántos vehículos tuyos hay fuera de los garajes, en todas las localidades."""
@@ -212,27 +223,61 @@ class MisVehiculos:
         self.son("menu_ok", cat="interfaz")
         if si:
             j.seguro_desde = self.dia + 1
-            self.decir(tr('Seguro contratado. Cubre a todos tus vehículos de tierra desde mañana. Cada medianoche se cobran {seguro_cuota} euros por cada uno que tengas en la calle; los del garaje no pagan. Si uno explota, te lo devuelven reparado y con sus mejoras al día siguiente, pagando la franquicia.').format(seguro_cuota=(AJUSTES['seguro_cuota'])), True)
+            self.decir(tr('Seguro contratado. Cubre a todos tus vehículos de tierra desde mañana. Cada medianoche se cobran {seguro_cuota} euros por cada uno que tengas en la calle; los del garaje no pagan.').format(seguro_cuota=(AJUSTES['seguro_cuota']))
+                       + " " + seguro_poliza_txt(), True)
         else:
             j.seguro_desde = 0
             self.decir(tr("Seguro dado de baja. Lo que esté ya en manos del seguro te lo devuelven igual."), True)
         return True
 
     def seguro_siniestro(self, v):
-        """Un vehículo tuyo ha explotado. Con seguro, la grúa se lo lleva; sin él, se pierde, y se dice que el seguro existe."""
-        if getattr(self, "en_servidor", False) or v.modelo.get("vuela"):
+        """Un vehículo tuyo ha explotado (o se ha quemado mientras no estabas). Con seguro, la grúa se lo lleva y te lo
+        devuelven en los días que digan los datos, con sus mejoras si la póliza las cubre; sin él, se pierde y se dice
+        claro. Vale una sola vez por vehículo: si al explotar te llevan al hospital de otra localidad, no se cuenta dos veces."""
+        if getattr(self, "en_servidor", False) or v.modelo.get("vuela") or getattr(v, "siniestro", False):
             return False
+        v.siniestro = True
         if not self.seguro_cubre():
-            self.decir(tr('{nombre} se ha perdido con todas sus mejoras. Con el seguro de tus vehículos, que se contrata en el móvil, en Mis vehículos, te lo habrían devuelto.').format(nombre=(v.nombre)))
+            self.son("error", cat="interfaz", vol=0.5)
+            if int(getattr(self.j, "seguro_desde", 0) or 0) > self.dia:
+                self.decir(tr('{nombre} se ha perdido con todas sus mejoras: tu seguro no empieza a cubrir hasta mañana.').format(nombre=v.nombre))
+            else:
+                self.decir(tr('{nombre} no tenía seguro: se ha perdido con todas sus mejoras, para siempre. Con el seguro de tus vehículos, que se contrata en el móvil, en Mis vehículos, te lo habrían devuelto.').format(nombre=(v.nombre)))
+            registro.info("seguro", "Vehículo perdido sin seguro", modelo=v.modelo["id"])
             return False
         ficha = self._ficha_garaje(v)
         ficha["salud"] = float(v.salud_max)
         ficha.pop("pinchada", None)
         ficha.pop("pinchos", None)
-        pend = {"ficha": ficha, "dia": self.dia + 1, "franquicia": self.seguro_franquicia(v.modelo["id"])}
+        mejoras = any((ficha.get("mejoras") or {}).values())
+        if mejoras and not AJUSTES["seguro_mejoras"]:
+            ficha["mejoras"] = {}                                # la póliza no cubre lo del taller: vuelve de serie
+        dias = max(1, int(AJUSTES["seguro_dias"]))
+        pend = {"ficha": ficha, "dia": self.dia + dias, "franquicia": self.seguro_franquicia(v.modelo["id"]),
+                "sin_mejoras": bool(mejoras and not AJUSTES["seguro_mejoras"])}
         self.j.seguro_pend = list(getattr(self.j, "seguro_pend", None) or []) + [pend]
-        self.decir(tr('La grúa de tu seguro se lleva lo que queda de {nombre}. Mañana te lo devuelven reparado, con sus mejoras, por {franquicia} euros de franquicia.').format(nombre=(v.nombre), franquicia=(pend['franquicia'])))
+        registro.info("seguro", "Siniestro cubierto", modelo=v.modelo["id"], dias=dias, franquicia=pend["franquicia"])
+        cuando = tr("Mañana") if dias == 1 else tr("Dentro de {n} días").format(n=dias)
+        con = tr("con sus mejoras") if not pend["sin_mejoras"] else tr("pero sin las mejoras del taller, que tu póliza no cubre")
+        self.son("movil", cat="interfaz", vol=0.6)
+        self.decir(tr('Mensaje de tu aseguradora: la grúa de tu seguro se lleva lo que queda de {nombre}. {cuando} te lo devuelven reparado, {con}, por {franquicia} euros de franquicia.').format(
+            nombre=(v.nombre), cuando=cuando, con=con, franquicia=(pend['franquicia'])))
         return True
+
+    def seguro_ardiendo_al_irte(self):
+        """Te vas de la localidad (o te llevan al hospital) con un vehículo tuyo ardiendo: explota sin ti. Antes se quedaba
+        apuntado como un vehículo sin vida que no volvía a arder, y el seguro no se enteraba nunca."""
+        for v in list(self.mis_vivos()):
+            if v is self.j.veh or v.ardiendo < 0:
+                continue
+            if v.fuego:
+                try:
+                    v.fuego.parar()
+                except Exception:
+                    pass
+            self.seguro_siniestro(v)
+            v.muerto = True
+            self.quitar_vehiculo(v)
 
     def _seguro_cobrar(self, n):
         """Cobra del bolsillo y, si no llega, del banco. False si entre los dos no hay bastante."""
@@ -268,16 +313,19 @@ class MisVehiculos:
                 continue                                         # en mitad del mar no te lo pueden dejar: mañana
             franquicia = int(pend.get("franquicia", 0))
             if not self._seguro_cobrar(franquicia):
-                if not pend.get("avisado"):
-                    pend["avisado"] = True
-                    self.decir(tr('El seguro ya tiene {nombre} reparado, pero te faltan los {franquicia} euros de la franquicia. Te lo guardan hasta que los tengas.').format(nombre=(nombre), franquicia=(franquicia)))
+                if pend.get("avisado") != self.dia:              # se recuerda cada día, por el móvil, hasta que lo pagues
+                    pend["avisado"] = self.dia
+                    self.son("movil", cat="interfaz", vol=0.6)
+                    self.decir(tr('Mensaje de tu aseguradora: tenemos {nombre} reparado, pero te faltan los {franquicia} euros de la franquicia, entre el bolsillo y el banco. Te lo guardamos hasta que los tengas.').format(nombre=(nombre), franquicia=(franquicia)))
                 continue
             j.seguro_pend.remove(pend)
             j.stats["seguro_pagado"] = j.stats.get("seguro_pagado", 0) + franquicia
-            self.son("notificacion", cat="interfaz", vol=0.6)
+            self.son("movil", cat="interfaz", vol=0.6)
+            sin = (" " + tr("Vuelve sin las mejoras del taller: tu póliza no las cubre.")) if pend.get("sin_mejoras") else ""
+            registro.info("seguro", "Vehículo repuesto", modelo=ficha.get("modelo"))
             if casa is not None:
                 j.garajes.setdefault(casa.id, []).append(ficha)
-                self.decir(tr('Pagas {franquicia} euros de franquicia y el seguro te deja {nombre} reparado en el garaje de {nombre_lugar}.').format(franquicia=(franquicia), nombre=(nombre), nombre_lugar=(self.nombre_lugar(casa))))
+                self.decir(tr('Mensaje de tu aseguradora: pagas {franquicia} euros de franquicia y te dejamos {nombre} reparado en el garaje de {nombre_lugar}.').format(franquicia=(franquicia), nombre=(nombre), nombre_lugar=(self.nombre_lugar(casa))) + sin)
                 continue
             talleres = [l for l in self.mundo.lugares.values() if l.tipo == "taller"]
             x0, y0 = self.pos()
@@ -290,7 +338,7 @@ class MisVehiculos:
                 donde = tr("aparcado a tu lado")
             v = self._veh_de_dict(dict(ficha, rumbo=d * 90.0), x, y)
             self.hacer_mio(v, callar=True)
-            self.decir(tr('Pagas {franquicia} euros de franquicia y el seguro te deja {nombre} reparado {donde}, porque no tenías sitio en tus garajes.').format(franquicia=(franquicia), nombre=(nombre), donde=(donde)))
+            self.decir(tr('Mensaje de tu aseguradora: pagas {franquicia} euros de franquicia y te dejamos {nombre} reparado {donde}, porque no tenías sitio en tus garajes.').format(franquicia=(franquicia), nombre=(nombre), donde=(donde)) + sin)
 
     def seguro_txt(self):
         j = self.j
@@ -317,6 +365,10 @@ class MisVehiculos:
         if "litros" in d:
             v.litros = float(d["litros"])
         self.averias_de_dict(v, d)
+        if d.get("ardiendo") or (v.salud <= 0 and d.get("mapa")):     # se guardó ardiendo (o sin vida): arde y explota, y el seguro lo repone
+            v.salud = 0
+            v.ardiendo = 4.5
+            v.fuego = self.son("fuego", bucle=True, xy=(v.x, v.y), ref=8, maxd=90)
         return v
 
     def mis_a_dict(self, d, ultimo=None):
@@ -330,6 +382,8 @@ class MisVehiculos:
             f = dict(self._veh_fuera_dict(v), n=int(getattr(v, "mio_n", 0)))
             if v is ultimo:
                 f["ultimo"] = True
+            if v.ardiendo >= 0 or v.salud <= 0:
+                f["ardiendo"] = True                             # guardada con él ardiendo: al cargar vuelve a arder y explota
             lista.append(f)
         lista += [dict(x) for x in self.mis_lejos]
         if lista:
@@ -371,6 +425,7 @@ class MisVehiculos:
         """Antes de dejar una localidad: tus vehículos aparcados en ella se quedan apuntados, y allí estarán al volver."""
         if getattr(self, "en_servidor", False):
             return
+        self.seguro_ardiendo_al_irte()                          # el que arde explota sin ti: el seguro se entera (1.8.3)
         if ultimo is not None:                                   # el último que has usado es uno de aquí: los de antes ya no lo son
             for d in self.mis_lejos:
                 d.pop("ultimo", None)
@@ -1303,7 +1358,8 @@ def menu_mis_vehiculos(p):
                                 ayuda=tr("Cuando tengas alguno, aparece aquí y lo puedes marcar en el GPS, pedir que te lo traigan o mandarlo a un garaje.")))
         if not servidor:
             lista.append(Opcion(p.seguro_txt(), seguro, ayuda=(
-                tr('Intro lo contrata o lo da de baja. Cubre a todos tus vehículos de tierra desde el día siguiente a contratarlo, no a las aeronaves. Cada medianoche cobra {seguro_cuota} euros por cada vehículo tuyo en la calle, del bolsillo o del banco; los del garaje no pagan. Si uno explota, al día siguiente te lo devuelven reparado y con sus mejoras, en un garaje tuyo con sitio o a la puerta de un taller, pagando una franquicia: el {seguro_franquicia_pct} por ciento de lo que cuesta el modelo, y como poco {seguro_franquicia_min} euros.').format(seguro_cuota=(AJUSTES['seguro_cuota']), seguro_franquicia_pct=(AJUSTES['seguro_franquicia_pct']), seguro_franquicia_min=(AJUSTES['seguro_franquicia_min'])))))
+                tr('Intro lo contrata o lo da de baja. Cubre a todos tus vehículos de tierra desde el día siguiente a contratarlo, no a las aeronaves. Cada medianoche cobra {seguro_cuota} euros por cada vehículo tuyo en la calle, del bolsillo o del banco; los del garaje no pagan. Si uno explota, te lo devuelven reparado en un garaje tuyo con sitio o a la puerta de un taller, pagando una franquicia: el {seguro_franquicia_pct} por ciento de lo que cuesta el modelo, y como poco {seguro_franquicia_min} euros.').format(seguro_cuota=(AJUSTES['seguro_cuota']), seguro_franquicia_pct=(AJUSTES['seguro_franquicia_pct']), seguro_franquicia_min=(AJUSTES['seguro_franquicia_min']))
+                + " " + seguro_poliza_txt() + " " + tr("Te avisa por el móvil cuando se lleva uno, cuando lo tiene listo y si te falta para la franquicia. Sin seguro, un vehículo que explota se pierde para siempre."))))
         if servidor:
             lista.append(Opcion(tr("En un servidor, los vehículos de la calle los guarda el servidor"),
                                 ayuda=tr("El servidor recuerda los últimos vehículos que has dejado en la calle, hasta el máximo por jugador que tenga puesto, y durante las horas que tenga puestas. "

@@ -117,9 +117,11 @@ def _obtener_salida():
 		if not _salida_intentada:
 			_salida_intentada = True
 			try:
-				from accessible_output2.outputs.auto import Auto
+				# Con la caché de COM propia del juego y sin quedarse mudo si JAWS falla (juego/lector.py)
+				from juego import lector
 
-				_salida = Auto()
+				_salida = lector.crear_salida(avisar=lambda nombre, mensaje, e: log.warning(
+					"Salida de voz %s: %s (%s: %s)", nombre, mensaje, type(e).__name__, e))
 				log.info("Salida de voz inicializada (accessible_output2).")
 			except Exception:
 				log.warning("accessible_output2 no está disponible; los anuncios irán al registro.", exc_info=True)

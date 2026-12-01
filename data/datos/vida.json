@@ -276,6 +276,8 @@
      "seguro_cuota": 12,
      "seguro_franquicia_pct": 10,
      "seguro_franquicia_min": 150,
+     "seguro_dias": 1,
+     "seguro_mejoras": true,
      "chofer_modelos": ["sedan", "todoterreno", "utilitario"],
      "chofer_frases_sale": ["Voy para allá. Dame un minuto.", "Arranco ahora mismo. No te muevas de ahí.", "Hecho. Salgo ya.", "Cojo las llaves y voy."],
      "chofer_frases_llega": ["Ya estoy aquí. Sube cuando quieras.", "Tu coche, jef[e|a]. Sube.", "Aquí me tienes. ¿Nos vamos?"],

@@ -648,6 +648,10 @@ class Combate:
         x, y = v.x, v.y
         self.son("explosion", xy=(x, y), ref=30, maxd=400)
         self.app.vibrar(1.0, 1.0, 600)
+        if self.es_mio(v):
+            # Antes de nada: si la explosión te deja en el hospital de otra localidad, el coche ya no cuenta como aparcado
+            # allí (volvía como un vehículo sin vida) y el seguro no lo pierde de vista (misvehiculos.py).
+            self.seguro_siniestro(v)
         if v is j.veh:
             self.salir_vehiculo(forzado=True)
             self.danar_jugador(95, (x, y))
@@ -668,8 +672,6 @@ class Combate:
         if v.tag == "objetivo" and self.mision:
             self.mision["restos"] = (x, y)
         self.vc_restos(v)                                        # sus restos arden un rato y acuden los bomberos (vehiculos_calle.py)
-        if self.es_mio(v):
-            self.seguro_siniestro(v)                             # con seguro, te lo devuelven; sin él, se pierde (misvehiculos.py)
         if v.modelo["id"] == "blindado" and not v.tag:
             o = Objeto("dinero", tr("Sacas de dinero del furgón"), *self.mundo.punto_libre(x, y))
             o.valor = random.randint(3000, 6000)

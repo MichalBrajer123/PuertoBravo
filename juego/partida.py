@@ -95,6 +95,9 @@ def _a_formato_3(d):
 CONVERSIONES = {2: _a_formato_3}
 
 
+# Caminando solo (la U), a cuántos metros de la vía del tren ya no se para uno a esperar.
+PASEO_MARGEN_VIA = M.CALZADA - 1.6 + 0.2       # toda la calzada por la que va la vía: se espera en la acera
+
 class PartidaMasNueva(ValueError):
     """La partida se guardó con una versión del juego posterior a esta."""
 
@@ -1869,24 +1872,47 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
                 self.app.son("menu_atras")
                 self.decir(mensaje, True)
 
+    def paseo_puede_esperar(self):
+        """Caminando solo, ¿se puede parar aquí a esperar? Solo con la opción puesta (paseo_esperar), sin que te busque la
+        policía, y nunca encima de la vía del tren, pegad[o|a] a ella ni en medio de la calzada: si ya estás ahí, se termina
+        de cruzar (foro, 1.8.2: el paseo se paraba sobre las vías a esperar a un coche y lo arrollaba el tren)."""
+        m, j = self.mundo, self.j
+        if not self.cfg["paseo_esperar"] or j.estrellas or m.tipo == "mar":
+            return False
+        if self.paseo_junto_a_via(j.x, j.y) or m.superficie(j.x, j.y) == "calzada":
+            return False
+        return True
+
+    def paseo_junto_a_via(self, x, y, margen=PASEO_MARGEN_VIA):
+        """¿Está el punto sobre la vía del tren o a menos de margen metros de ella (donde el tren te alcanza)?"""
+        m = self.mundo
+        eje = getattr(m, "tren_eje", None)
+        if eje is None:
+            return False
+        from .mundo import B
+        if m.en_via_tren(x, y):
+            return True
+        return abs((y if eje == "H" else x) - m.tren_n * B) <= 1.6 + margen
+
     def paseo_espera_tren(self, nx, ny):
-        """Caminando solo, ¿hay que esperar antes de pisar la vía del tren? Sí si el paso siguiente entra en ella y el tren
-        viene por ese lado, o está parado al lado. Con los atropellos realistas, un tren mata: el paseo no se le echa encima."""
+        """Caminando solo, ¿hay que esperar antes de acercarse a la vía del tren? Sí si el paso siguiente entra en ella (o
+        se pega a ella) y el tren viene por ese lado, o está parado al lado. Con los atropellos realistas, un tren mata: el
+        paseo no se le echa encima. Nunca se espera ya en la vía: desde ahí se sigue hasta salir."""
         tren = getattr(self, "tren", None)
         m = self.mundo
-        if not tren or getattr(m, "tren_eje", None) is None or not m.en_via_tren(nx, ny) or m.en_via_tren(self.j.x, self.j.y):
+        if not tren or getattr(m, "tren_eje", None) is None or not self.paseo_junto_a_via(nx, ny) or not self.paseo_puede_esperar():
             return False
         pos = nx if m.tren_eje == "H" else ny
         if tren.get("parado"):
             return abs(pos - tren["s"]) < 60
-        return 0 < (pos - tren["s"]) * tren["sentido"] < 200
+        return -10 < (pos - tren["s"]) * tren["sentido"] < 200
 
     def paseo_espera_trafico(self, nx, ny):
         """Caminando solo, ¿hay que esperar en el bordillo? Sí si el paso siguiente baja a la calzada y viene un vehículo
         por ella que llegaría en pocos segundos. Con los atropellos realistas un camión o un tractor matan: el paseo mira
-        antes de cruzar, como haría cualquiera."""
+        antes de cruzar, como haría cualquiera. Solo se espera en la acera, nunca en la calzada ni en la vía."""
         m = self.mundo
-        if m.tipo == "mar" or m.superficie(nx, ny) != "calzada" or m.superficie(self.j.x, self.j.y) == "calzada":
+        if m.tipo == "mar" or m.superficie(nx, ny) != "calzada" or not self.paseo_puede_esperar():
             self.paseo_vistos = {}
             return False
         # Lo que de verdad viene llega en unos segundos y pasa. Se mira lo que el vehículo avanza de verdad, no solo la
@@ -1942,8 +1968,16 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
                 ruta = self.gps["ruta"]
                 bx, by = ruta[0]
                 if len(ruta) > 1:                   # en los cruces intermedios va por la esquina de la acera, no por el centro
-                    bx += 7.5 if j.x >= bx else -7.5
-                    by += 7.5 if j.y >= by else -7.5
+                    # La esquina se elige una vez por cruce: si estabas justo en el eje de la calle (al bajar de un coche, o
+                    # sobre la vía del tren, que va por el centro), antes la esquina cambiaba de lado a cada paso y te
+                    # quedabas temblando en medio, encima de la vía (foro, 1.8.2).
+                    lado = getattr(self, "paseo_esquina", None)
+                    if not lado or lado[0] != (bx, by):
+                        sx = (1 if j.x >= bx else -1) if abs(j.x - bx) > 1.0 else (1 if ruta[1][0] >= bx else -1)
+                        sy = (1 if j.y >= by else -1) if abs(j.y - by) > 1.0 else (1 if ruta[1][1] >= by else -1)
+                        lado = self.paseo_esquina = ((bx, by), sx, sy)
+                    bx += 7.5 * lado[1]
+                    by += 7.5 * lado[2]
                 ddx, ddy = bx - j.x, by - j.y
                 n = math.hypot(ddx, ddy)
                 if n > 0.3:

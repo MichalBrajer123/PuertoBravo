@@ -586,6 +586,12 @@ ESQUEMAS = {
         c("seguro_franquicia_min", tr("Franquicia mínima, en euros"), "entero",
           tr("La franquicia nunca baja de esto. Es la que pagan los vehículos que no se venden, como un taxi o una ambulancia que hayas hecho tuyos."),
           minimo=0, maximo=100000, defecto=150, grupo=tr("Seguro")),
+        c("seguro_dias", tr("Días que tarda el seguro en devolver un vehículo"), "entero",
+          tr("Cuando explota un vehículo asegurado, la grúa se lo lleva y lo devuelve reparado pasados estos días, a medianoche, en un garaje del jugador con sitio o a la puerta de un taller. "
+          "Como poco, uno."), minimo=1, maximo=60, defecto=1, grupo=tr("Seguro")),
+        c("seguro_mejoras", tr("La póliza cubre las mejoras del taller"), "si_no",
+          tr("Con sí, que es lo de serie, el vehículo vuelve con todas sus mejoras del taller. Con no, vuelve de serie, sin ellas, y el juego lo dice al contratar el seguro, al llevarse el vehículo y al devolverlo."),
+          defecto=True, grupo=tr("Seguro")),
         c("chofer_modelos", tr("Vehículos de la banda con los que puede venir"), "refs", tr("Viene con uno de ellos, al azar, cuando no le pides uno de tu garaje."), ref="modelo", grupo=tr("Chófer")),
         c("chofer_frases_sale", tr("Lo que dice al salir"), "textos", tr("Una frase por línea; dice una al azar. Lo que cambie según el protagonista sea él o ella va entre corchetes: jef[e|a]."), grupo=tr("Frases")),
         c("chofer_frases_llega", tr("Lo que dice al llegar"), "textos", tr("Una por línea."), grupo=tr("Frases")),

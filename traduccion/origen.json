@@ -11562,6 +11562,9 @@
 "Camello detenido": [
 "editor/esquema.py"
 ],
+"Caminando solo, esperar a que pasen los vehículos y el tren": [
+"juego/menus_juego.py"
+],
 "Caminante": [
 "juego/extras2.py"
 ],
@@ -12189,6 +12192,9 @@
 ],
 "Carrera {n}, a las {h}: {k} caballos. Favorito: {f}, {c}": [
 "juego/ocio.py"
+],
+"Carrera: {v} va a toda velocidad y no para en los semáforos, como los rivales. Puedes quitarlo en Opciones, Movimiento y conducción.": [
+"juego/conduccion.py"
 ],
 "Carreras": [
 "editor/esquema.py"
@@ -15815,6 +15821,9 @@
 "Con la salud máxima a tope, empujas eso de más.": [
 "editor/esquema_ocio.py"
 ],
+"Con la sirena puesta, {v} corre más y no espera en los semáforos.": [
+"juego/conduccion.py"
+],
 "Con la tecla J haces la línea: cinco paradas, cuanto más puntual, mejor te pagan.": [
 "data/datos/vehiculos.json"
 ],
@@ -16019,9 +16028,6 @@
 ],
 "Con no, que es lo de serie, no hay trucos y el juego es como siempre. Con sí, aparece en el móvil, la M, la sección Trucos: interruptores que se quedan puestos en la partida, como la munición infinita o que la policía no te busque, y acciones al momento, como dar dinero, curarte, reparar el vehículo o ir al destino del GPS. Cada truco explica con F1 lo que hace. La partida en la que uses uno queda marcada con trucos y ya no gana logros; se avisa antes. En un servidor en línea solo valen si su dueño los permite, y nunca los que dan dinero ni ventaja.": [
 "juego/menus_trucos.py"
-],
-"Con no, que es lo de serie, quien entra no puede usar los trucos del juego: la sección Trucos del móvil dice que aquí no hay. Con si, cada jugador que los tenga permitidos en sus opciones puede usar solo los que no dan ventaja sobre los demás ni crean dinero: curarse, quitarse el hambre y el sueño, reparar y llenar su vehículo, el combustible infinito, ir al momento a un sitio, entrar en los sitios sin bajarse, los pilotos del GPS para barcos y aviones y elegir qué fija la Q. El dinero sigue siendo cosa del servidor.": [
-"servidor/opciones.py"
 ],
 "Con no, que es lo de siempre, los barrios se conquistan y se defienden desde el móvil, en Territorios. Con sí, cada barrio de las ciudades es de una banda y los suyos andan por sus calles. Un barrio se conquista yendo allí: al tumbar a dos de los suyos, o plantándoles cara desde el móvil cuando ya estás dentro, la banda viene a por ti en tres oleadas. Tu propia banda acude a ayudarte. No hay que salir del barrio hasta acabar. Y cuando ataquen un barrio tuyo, lo defiendes entrando en él. En un servidor en línea no cuenta: allí los barrios son de las bandas de los jugadores.": [
 "juego/menus_juego.py"
@@ -16353,6 +16359,12 @@
 "Con sí, que es lo de serie, al nivel más alto llegan furgones blindados con agentes muy armados, en el mar te persiguen lanchas de la policía, y la policía corta con controles las carreteras que salen de la localidad: para salir hay que romperlos o despistarlos antes. Con no, el nivel más alto es como antes. En un servidor con policía común no sale.": [
 "juego/menus_juego.py"
 ],
+"Con sí, que es lo de serie, cuando caminas solo con la U hasta el destino del GPS, antes de cruzar una calzada o una vía te paras en la acera a que pase el coche o el tren que viene, y sigues cuando no hay peligro. Nunca te para encima de una vía ni en medio de la calzada: si ya estás en ella, terminas de cruzar. Si te busca la policía, no se para nunca. Con no, sigues andando sin esperar, y tienes que estar atent[o|a] tú al tráfico.": [
+"juego/menus_juego.py"
+],
+"Con sí, que es lo de serie, cuando corres una carrera, de una misión o en el sitio de carreras, el piloto del GPS va a toda velocidad y no espera en rojo, como los rivales, aunque lo tengas en modo normal; lo dice al empezar. Con no, en las carreras también manda el modo que elijas con Mayúsculas Y, y en normal o con prisa para en los semáforos, aunque así es más fácil perder. Fuera de las carreras manda siempre tu modo, también en las misiones contra el reloj.": [
+"juego/menus_juego.py"
+],
 "Con sí, que es lo de serie, cuando te buscan mucho y vas en un vehículo la policía se adelanta mirando hacia dónde vas: corta la calle por delante con patrullas cruzadas, y lo avisa el juego con los metros y el nombre de la calle; el control suena desde donde está. Puedes desviarte antes de llegar o romperlo a toda velocidad, pero te hace daño y sube la búsqueda. Otras veces una patrulla tira una banda de pinchos en tu carril: cámbiate de carril o gira; si la pisas, revienta una rueda, el coche frena peor y no pasa de media velocidad. Los neumáticos reforzados del taller aguantan mejor. Con no, nada de esto. En un servidor con policía común no sale.": [
 "juego/menus_juego.py"
 ],
@@ -16370,6 +16382,9 @@
 ],
 "Con sí, que es lo de serie, el Museo del Mar y el Museo de la Ciencia se visitan sala por sala con su audioguía, con el planetario y con quien vaya contigo, como una cita; en la sala del pirata Tuerto hay pistas de su tesoro; se puede trabajar de conservador, con visitas guiadas, conservación, guardias de noche, exposiciones, tasaciones y ascensos; lo que encuentras buceando se dona o se vende al museo; y en el Cementerio de la Alameda está la tumba de tu padre, con sus flores y sus recuerdos, que llegan según avanza la historia. Para quien va por el lado oscuro, un golpe al museo con ayuda desde dentro. Con no, son monumentos, como antes. En un servidor en línea se visitan sin pagar; en uno de la versión 1.8.1 o posterior se trabaja de conservador y se vende al museo, pero el golpe es solo sin conexión.": [
 "juego/menus_juego.py"
+],
+"Con sí, que es lo de serie, el vehículo vuelve con todas sus mejoras del taller. Con no, vuelve de serie, sin ellas, y el juego lo dice al contratar el seguro, al llevarse el vehículo y al devolverlo.": [
+"editor/esquema.py"
 ],
 "Con sí, que es lo de serie, en algunos coches aparcados se ve algo de valor desde la ventanilla, como un portátil o una cámara, que te llevas si robas el coche o rompiendo la ventanilla; alguno tiene la puerta sin el seguro echado, y otros algún golpe. Cada plaza cambia cada día. Mirar por la ventanilla, con Mayúsculas I, dice además el modelo, el color, cómo está y si tiene alarma, con esta opción o sin ella. Con no, los coches aparcados son como antes. En un servidor en línea no hay nada que coger dentro.": [
 "juego/menus_juego.py"
@@ -17939,6 +17954,9 @@
 ],
 "Cuando estés en el sitio donde suele estar, abre su ficha desde Vida social y os presentáis. Hasta entonces no podéis hacer nada juntos.": [
 "juego/menus_adultos.py"
+],
+"Cuando explota un vehículo asegurado, la grúa se lo lleva y lo devuelve reparado pasados estos días, a medianoche, en un garaje del jugador con sitio o a la puerta de un taller. Como poco, uno.": [
+"editor/esquema.py"
 ],
 "Cuando hay operación salida, de aquí no se puede ni salir ni entrar.": [
 "juego/respuestas_datos1.py"
@@ -21005,6 +21023,9 @@
 "juego/honrado.py",
 "data/datos/vida.json"
 ],
+"Dentro de {n} días": [
+"juego/misvehiculos.py"
+],
 "Dentro de él suena el toque doble. Más grande, más fácil.": [
 "editor/esquema_ocio.py"
 ],
@@ -23535,6 +23556,9 @@
 "editor/esquema_honrado.py"
 ],
 "Días que tarda el gestor en ingresarlo": [
+"editor/esquema.py"
+],
+"Días que tarda el seguro en devolver un vehículo": [
 "editor/esquema.py"
 ],
 "Días que tarda en abrir un balneario después de su misión": [
@@ -27644,9 +27668,6 @@
 "El seguro de los vehículos se contrata en el móvil, en Mis vehículos. Cada medianoche cobra esto por cada vehículo de tierra del jugador que esté en la calle; los del garaje no pagan. Con cero, el seguro sale gratis.": [
 "editor/esquema.py"
 ],
-"El seguro ya tiene {nombre} reparado, pero te faltan los {franquicia} euros de la franquicia. Te lo guardan hasta que los tengas.": [
-"juego/misvehiculos.py"
-],
 "El semáforo de delante": [
 "editor/esquema_tactica.py"
 ],
@@ -30157,6 +30178,9 @@
 "En las armerías": [
 "editor/esquema.py",
 "editor/esquema_defensa.py"
+],
+"En las carreras, el piloto no para en los semáforos": [
+"juego/menus_juego.py"
 ],
 "En las casas de empeños": [
 "editor/esquema.py",
@@ -33724,9 +33748,13 @@
 "juego/ferrocarril.py"
 ],
 "Este truco cambia el mundo de todos: jugando con amigos no se puede usar.": [
+"juego/trucos.py",
 "juego/trucos.py"
 ],
-"Este truco no se puede usar en un servidor: daría ventaja sobre los demás o crearía dinero de la nada.": [
+"Este truco no se puede usar en un servidor: daría ventaja sobre los demás, crearía dinero de la nada o cambiaría el mundo de todos.": [
+"juego/trucos.py"
+],
+"Este truco solo afecta a tu personaje, pero en este servidor su dueño deja únicamente los que no dan ninguna ventaja.": [
 "juego/trucos.py"
 ],
 "Este vehículo no está apuntado en el servidor.": [
@@ -41816,7 +41844,7 @@
 "Intro lo acepta. Luego eliges cómo conseguirla: asaltando a quien la guarda, comprándola o produciéndola en un sitio tuyo.": [
 "juego/tactica.py"
 ],
-"Intro lo contrata o lo da de baja. Cubre a todos tus vehículos de tierra desde el día siguiente a contratarlo, no a las aeronaves. Cada medianoche cobra {seguro_cuota} euros por cada vehículo tuyo en la calle, del bolsillo o del banco; los del garaje no pagan. Si uno explota, al día siguiente te lo devuelven reparado y con sus mejoras, en un garaje tuyo con sitio o a la puerta de un taller, pagando una franquicia: el {seguro_franquicia_pct} por ciento de lo que cuesta el modelo, y como poco {seguro_franquicia_min} euros.": [
+"Intro lo contrata o lo da de baja. Cubre a todos tus vehículos de tierra desde el día siguiente a contratarlo, no a las aeronaves. Cada medianoche cobra {seguro_cuota} euros por cada vehículo tuyo en la calle, del bolsillo o del banco; los del garaje no pagan. Si uno explota, te lo devuelven reparado en un garaje tuyo con sitio o a la puerta de un taller, pagando una franquicia: el {seguro_franquicia_pct} por ciento de lo que cuesta el modelo, y como poco {seguro_franquicia_min} euros.": [
 "juego/misvehiculos.py"
 ],
 "Intro lo contrata o lo despide. El encargado lleva el negocio por ti: no hace falta que pases ni que eches horas, nunca se da por abandonado y su nombre sube solo hasta un {entero} sobre 100. Cobra al día un {entero2} por ciento de lo que da el negocio de base. Cómo va cada negocio lo ves en el móvil, en Vida, reputación y consecuencias, Negocios.": [
@@ -44472,9 +44500,6 @@
 "La grúa de siempre": [
 "editor/esquema_talleres.py"
 ],
-"La grúa de tu seguro se lleva lo que queda de {nombre}. Mañana te lo devuelven reparado, con sus mejoras, por {franquicia} euros de franquicia.": [
-"juego/misvehiculos.py"
-],
 "La grúa llega a un coche averiado": [
 "editor/esquema_talleres.py"
 ],
@@ -45589,6 +45614,9 @@
 "La pátina es irregular, de muchos años de mar.": [
 "juego/museos.py",
 "data/datos/museos.json"
+],
+"La póliza cubre las mejoras del taller": [
+"editor/esquema.py"
 ],
 "La que dice cada calzado en su campo Suela.": [
 "editor/esquema_acustica.py"
@@ -51331,6 +51359,9 @@
 "Localidad o mapa": [
 "editor/esquema.py"
 ],
+"Localidad {mapa}": [
+"juego/mundo.py"
+],
 "Localidades y mapas": [
 "editor/esquema.py"
 ],
@@ -52382,6 +52413,9 @@
 ],
 "Los trucos": [
 "juego/catalogo_sonidos.py"
+],
+"Los trucos del juego, para quien los tenga permitidos en sus opciones. Con no, que es lo de serie, ninguno: la sección Trucos del móvil dice que aquí no hay. Con si, solo los que no dan ventaja sobre los demás ni crean dinero: curarse, quitarse el hambre y el sueño, reparar y llenar su vehículo, el combustible infinito, ir al momento a un sitio, entrar en los sitios sin bajarse, los pilotos del GPS para barcos y aviones y elegir qué fija la Q. Con personaje, además los que solo afectan a su propio personaje: la munición infinita y llenar la munición, no recibir daño, la mochila sin límite, el vehículo que no se rompe y poner la hora solo para él. Nunca valen los que crean dinero u objetos de la nada, los que dañan a otros jugadores ni los que cambian el mundo de todos. El dinero sigue siendo cosa del servidor.": [
+"servidor/opciones.py"
 ],
 "Los trucos están apagados. Se activan en Opciones, Trucos, Permitir trucos.": [
 "juego/trucos.py"
@@ -53612,7 +53646,8 @@
 ],
 "Mayúsculas Y": [
 "juego/ayuda.py",
-"juego/ayuda.py"
+"juego/ayuda.py",
+"juego/conduccion.py"
 ],
 "Mayúsculas izquierda": [
 "juego/teclado.py"
@@ -53622,7 +53657,8 @@
 ],
 "Mañana": [
 "juego/encuentros.py",
-"juego/encuentros.py"
+"juego/encuentros.py",
+"juego/misvehiculos.py"
 ],
 "Mañana a las {hora} tienes juicio en {juzgado}. Si no vas, el juzgado dictará orden de busca.": [
 "juego/justicia.py",
@@ -54136,6 +54172,18 @@
 ],
 "Mensaje anterior de los jugadores y del servidor": [
 "juego/mando.py"
+],
+"Mensaje de tu aseguradora: la grúa de tu seguro se lleva lo que queda de {nombre}. {cuando} te lo devuelven reparado, {con}, por {franquicia} euros de franquicia.": [
+"juego/misvehiculos.py"
+],
+"Mensaje de tu aseguradora: pagas {franquicia} euros de franquicia y te dejamos {nombre} reparado en el garaje de {nombre_lugar}.": [
+"juego/misvehiculos.py"
+],
+"Mensaje de tu aseguradora: pagas {franquicia} euros de franquicia y te dejamos {nombre} reparado {donde}, porque no tenías sitio en tus garajes.": [
+"juego/misvehiculos.py"
+],
+"Mensaje de tu aseguradora: tenemos {nombre} reparado, pero te faltan los {franquicia} euros de la franquicia, entre el bolsillo y el banco. Te lo guardamos hasta que los tengas.": [
+"juego/misvehiculos.py"
 ],
 "Mensaje del &día, el aviso que oye cada jugador al entrar. Vacío, ninguno:": [
 "panel_servidor/ventana.py"
@@ -61677,12 +61725,6 @@
 "juego/pactos.py",
 "data/datos/vida.json"
 ],
-"Pagas {franquicia} euros de franquicia y el seguro te deja {nombre} reparado en el garaje de {nombre_lugar}.": [
-"juego/misvehiculos.py"
-],
-"Pagas {franquicia} euros de franquicia y el seguro te deja {nombre} reparado {donde}, porque no tenías sitio en tus garajes.": [
-"juego/misvehiculos.py"
-],
 "Pagas {multa} euros de multa. El agente te deja ir y ya no te buscan. Conservas tus armas.": [
 "juego/combate.py"
 ],
@@ -63972,9 +64014,6 @@
 ],
 "Permitir los trucos en tus partidas y en la que abres a tus amigos.": [
 "juego/menus_trucos.py"
-],
-"Permitir los trucos que no dan ventaja": [
-"servidor/opciones.py"
 ],
 "Permitir trucos": [
 "juego/menus_trucos.py"
@@ -68301,6 +68340,9 @@
 "Quita el marcador que guardaste el último. Los demás se quedan como están.": [
 "juego/menus_extra.py"
 ],
+"Quita la hora que te pusiste con el truco: vuelves a tener la misma que los demás jugadores.": [
+"juego/menus_trucos.py"
+],
 "Quita la sed y anima un poco.": [
 "juego/compra.py",
 "data/datos/vida.json"
@@ -68810,6 +68852,9 @@
 ],
 "Qué trae esta versión del mod respecto a la anterior. Si el mod se publica como componente, el juego lo dice antes de instalarlo y en Opciones, Actualizaciones, Novedades de los componentes. Vacío: no se dice nada propio.": [
 "editor/esquema.py"
+],
+"Qué trucos se pueden usar": [
+"servidor/opciones.py"
 ],
 "Qué vende además de comida": [
 "editor/esquema.py"
@@ -74296,9 +74341,11 @@
 "Seguro": [
 "editor/esquema.py",
 "editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
 "editor/esquema.py"
 ],
-"Seguro contratado. Cubre a todos tus vehículos de tierra desde mañana. Cada medianoche se cobran {seguro_cuota} euros por cada uno que tengas en la calle; los del garaje no pagan. Si uno explota, te lo devuelven reparado y con sus mejoras al día siguiente, pagando la franquicia.": [
+"Seguro contratado. Cubre a todos tus vehículos de tierra desde mañana. Cada medianoche se cobran {seguro_cuota} euros por cada uno que tengas en la calle; los del garaje no pagan.": [
 "juego/misvehiculos.py"
 ],
 "Seguro dado de baja. Lo que esté ya en manos del seguro te lo devuelven igual.": [
@@ -75247,6 +75294,12 @@
 ],
 "Si una empresa tiene beneficios pero no tiene dinero en caja, ¿qué le falta?": [
 "data/datos/estadio_universidad.json"
+],
+"Si uno explota, te lo devuelven reparado {cuando}, con sus mejoras del taller, pagando la franquicia.": [
+"juego/misvehiculos.py"
+],
+"Si uno explota, te lo devuelven reparado {cuando}, pagando la franquicia, pero de serie: esta póliza no cubre las mejoras del taller.": [
+"juego/misvehiculos.py"
 ],
 "Si vas lejos, mejor en autobús que conduciendo. Te ahorras el susto.": [
 "juego/respuestas_datos1.py"
@@ -76377,6 +76430,9 @@
 "juego/ferrocarril.py",
 "juego/ferrocarril.py",
 "juego/menus_trabajos_mundo.py"
+],
+"Son las {hora} para ti; en el servidor siguen con su hora.": [
+"juego/menus_trucos.py"
 ],
 "Son las {hora}, {fecha}.": [
 "juego/menus_justicia.py"
@@ -77744,10 +77800,13 @@
 "También decide cuántas veces le hace gracia.": [
 "editor/esquema.py"
 ],
+"También en cualquier servidor que permita trucos: no da ninguna ventaja": [
+"editor/esquema_trucos.py"
+],
 "También en el campo, al varear o cortar.": [
 "editor/esquema_trabajos_mundo.py"
 ],
-"También en un servidor que lo permita": [
+"También en un servidor que deje los que solo afectan a tu personaje": [
 "editor/esquema_trucos.py"
 ],
 "También encaja lo donado por los buceadores": [
@@ -78191,6 +78250,9 @@
 ],
 "Te atropellan": [
 "editor/esquema_vehiculos_calle.py"
+],
+"Te avisa por el móvil cuando se lleva uno, cuando lo tiene listo y si te falta para la franquicia. Sin seguro, un vehículo que explota se pierde para siempre.": [
+"juego/misvehiculos.py"
 ],
 "Te avisan de que {banda} quiere devolverle {local} a {dueno}. Ve antes de mañana a medianoche, o lo perderás.": [
 "data/datos/vida.json"
@@ -88558,6 +88620,9 @@
 "Vas con todo: {n}": [
 "juego/ocio_poquer.py"
 ],
+"Vas contra el reloj, pero {v} va en modo normal y para en los semáforos. Con {tecla} lo cambias.": [
+"juego/conduccion.py"
+],
 "Vas de camino a {destino}. Quedan unos {max} segundos. Intro para llegar ya.": [
 "juego/pantallas.py"
 ],
@@ -90176,6 +90241,9 @@
 "Volver a la celda": [
 "juego/menus_justicia.py"
 ],
+"Volver a la hora del servidor": [
+"juego/menus_trucos.py"
+],
 "Volver al objetivo de la misión: GPS y radar": [
 "juego/mando.py"
 ],
@@ -90544,6 +90612,9 @@
 "Vuelve cuando tengas experiencia.": [
 "juego/respuestas_datos2.py"
 ],
+"Vuelve sin las mejoras del taller: tu póliza no las cubre.": [
+"juego/misvehiculos.py"
+],
 "Vuelve sin llamar la atención: a oscuras y despacio te ven menos los guardacostas. Si te ven, huye de su patrullera hasta que te pierdan.": [
 "juego/imperio.py"
 ],
@@ -90583,6 +90654,9 @@
 ],
 "Vuelves a la entrada del cementerio.": [
 "juego/menus_museo.py"
+],
+"Vuelves a la hora del servidor: son las {hora}.": [
+"juego/menus_trucos.py"
 ],
 "Vuelves a la iglesia.": [
 "juego/menus_iglesia.py"
@@ -92196,6 +92270,9 @@
 "a las {h}, {estado}": [
 "juego/menus_taller.py"
 ],
+"a los {n} días": [
+"juego/misvehiculos.py"
+],
 "a media distancia": [
 "juego/ocio_juegos.py"
 ],
@@ -92380,6 +92457,9 @@
 "al ": [
 "juego/partida.py",
 "juego/partida.py"
+],
+"al día siguiente": [
+"juego/misvehiculos.py"
 ],
 "al par": [
 "juego/ocio_juegos.py"
@@ -93334,6 +93414,9 @@
 "con sueño": [
 "juego/ia.py",
 "juego/necesidades.py"
+],
+"con sus mejoras": [
+"juego/misvehiculos.py"
 ],
 "con timidez": [
 "juego/gente.py",
@@ -98256,6 +98339,9 @@
 "ningún lugar cerca": [
 "juego/pantallas.py"
 ],
+"ningún truco": [
+"servidor/opciones.py"
+],
 "nitro, si tu vehículo lo lleva: un empujón corto, con su sonido, que gasta una carga. Las cargas se montan y se recargan en un taller": [
 "juego/ayuda.py"
 ],
@@ -98743,6 +98829,9 @@
 ],
 "perforar y picar en la mina, varear o cortar el racimo, echarte un saco al hombro, trincar los coches y lanzar la estacha en el ferry. Con grisú, nunca": [
 "juego/ayuda.py"
+],
+"pero sin las mejoras del taller, que tu póliza no cubre": [
+"juego/misvehiculos.py"
 ],
 "persona": [
 "juego/atracos.py"
@@ -99716,6 +99805,9 @@
 "solo la velocidad y el límite": [
 "juego/ayuda.py"
 ],
+"solo los que no dan ventaja": [
+"servidor/opciones.py"
+],
 "solo lugares": [
 "juego/partida.py"
 ],
@@ -99869,6 +99961,9 @@
 ],
 "taller_armas=Los Calaveras": [
 "data/datos/mejoras_foro.json"
+],
+"también los que solo afectan a tu personaje": [
+"servidor/opciones.py"
 ],
 "tanda": [
 "juego/laboratorio.py"
@@ -102460,11 +102555,26 @@
 "{donde}: indica la fachada o una posición interior.": [
 "editor/modelo.py"
 ],
+"{donde}: la manzana {bi}, {bj} está dos veces; vale la última.": [
+"editor/modelo.py"
+],
 "{donde}: la manzana {bi}, {bj} no existe en {nombre}. Hay {v} de oeste a este y {v2} de sur a norte.": [
 "editor/modelo.py"
 ],
 "{donde}: la manzana {bi}, {bj} no pertenece a ningún barrio; usará el primero.": [
 "editor/modelo.py"
+],
+"{donde}: la manzana {bi}, {bj}, que has puesto como {tipo}, no está dentro de ningún barrio. Amplía un barrio para que la cubra.": [
+"editor/modelo.py"
+],
+"{donde}: la manzana {i},{j} no existe en la localidad: hay {a} de oeste a este (de 0 a {a1}) y {b} de sur a norte (de 0 a {b1}).": [
+"juego/mundo.py"
+],
+"{donde}: la manzana {i},{j} tiene un suelo que el juego no conoce, «{tipo}». Vale plaza, hierba, arena, muelle o pared.": [
+"juego/mundo.py"
+],
+"{donde}: la manzana «{clave}» no se entiende: se escribe con la avenida y la calle, por ejemplo \"2,3\".": [
+"juego/mundo.py"
 ],
 "{donde}: la parada «{nombre}» queda a {int} metros de las vías; el tranvía parará lejos de ella.": [
 "editor/modelo.py"
@@ -102478,8 +102588,14 @@
 "{donde}: la vía del tren va por una {v} que no existe. Tiene que ser un número de 0 a {tope}.": [
 "editor/modelo.py"
 ],
+"{donde}: las manzanas que no son edificios tienen que ir como \"avenida,calle\": \"tipo\".": [
+"juego/mundo.py"
+],
 "{donde}: no puede exigirse a sí misma.": [
 "editor/modelo.py"
+],
+"{donde}: no se entiende la manzana {x}.": [
+"juego/mundo.py"
 ],
 "{donde}: no se puede construir el mapa: {e}": [
 "editor/modelo.py"
@@ -103683,6 +103799,9 @@
 "{nombre} no se acerca: te tiene miedo. Haz las paces con caricias o comida, con Mayúsculas Y.": [
 "juego/extras3.py"
 ],
+"{nombre} no tenía seguro: se ha perdido con todas sus mejoras, para siempre. Con el seguro de tus vehículos, que se contrata en el móvil, en Mis vehículos, te lo habrían devuelto.": [
+"juego/misvehiculos.py"
+],
 "{nombre} no tiene fuerzas para buscar. Dale de comer, con Mayúsculas Y.": [
 "juego/extras3.py"
 ],
@@ -103799,7 +103918,7 @@
 "juego/online.py",
 "juego/online.py"
 ],
-"{nombre} se ha perdido con todas sus mejoras. Con el seguro de tus vehículos, que se contrata en el móvil, en Mis vehículos, te lo habrían devuelto.": [
+"{nombre} se ha perdido con todas sus mejoras: tu seguro no empieza a cubrir hasta mañana.": [
 "juego/misvehiculos.py"
 ],
 "{nombre} se ha perdido de vista.": [
@@ -103991,6 +104110,9 @@
 "editor/esquema_vehiculos.py",
 "editor/esquema_vehiculos.py"
 ],
+"{nombre} y {gemelo} son el mismo mod: se usa {gemelo}, que es el más reciente. Borra o aparta el otro.": [
+"juego/mundo.py"
+],
 "{nombre} ya es de {nombre2}: se te ha adelantado. Te devuelven los {precio} euros.": [
 "juego/enlinea.py"
 ],
@@ -104117,6 +104239,9 @@
 ],
 "{nombre}, la de esta partida": [
 "juego/menus_juego.py"
+],
+"{nombre}, localidad {mapa}": [
+"juego/mundo.py"
 ],
 "{nombre}, para {para}": [
 "juego/menus_taller.py"

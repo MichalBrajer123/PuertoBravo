@@ -828,10 +828,14 @@ a { color: #9fd0ff; }
 <li>Default: <code>0</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
-<h4>Allow cheats that don&#x27;t give an advantage: <code>permitir_trucos</code></h4>
-<p>With no, which is the default, players who join can&#x27;t use the game&#x27;s cheats: the phone&#x27;s Cheats section says there are none here. With yes, each player who has them allowed in their options can use only the ones that don&#x27;t give an advantage over others or create money: healing, getting rid of hunger and sleepiness, repairing and refueling their vehicle, infinite fuel, going somewhere instantly, entering places without getting out, the GPS autopilots for boats and planes and choosing what Q locks on. Money is still up to the server.</p>
+<h4>Which cheats can be used: <code>permitir_trucos</code></h4>
+<p>The game&#x27;s cheats, for whoever has them allowed in their options. With no, the default, none: the Cheats section of the phone says there are none here. With si, only those that give no advantage over others and don&#x27;t create money: healing, getting rid of hunger and sleepiness, repairing and filling their vehicle, infinite fuel, going to a place instantly, entering places without getting out, the GPS autopilots for boats and planes and choosing what Q locks onto. With personaje, also those that only affect their own character: infinite ammo and filling ammo, taking no damage, the unlimited backpack, the vehicle that doesn&#x27;t break and setting the time just for them. Those that create money or items out of thin air, harm other players or change everyone&#x27;s world are never allowed. Money is still the server&#x27;s business.</p>
 <ul>
-<li>Values: si or no.</li>
+<li>Values:<ul>
+<li><code>no</code>: no cheats.</li>
+<li><code>si</code>: only those that give no advantage.</li>
+<li><code>personaje</code>: also those that only affect your character.</li>
+</ul></li>
 <li>Default: <code>no</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>

@@ -557,10 +557,28 @@ def _poner_hora(p, t):
         p.app.decir("{h}:00".format(h=estado["h"]), True)
 
     def poner():
-        p.reloj = estado["h"] * 60.0
-        p.truco_hecho(tr("Son las {hora}.").format(hora=p.hora_txt()))
+        if getattr(p, "en_servidor", False):
+            # En un servidor el reloj es de todos: la hora cambia solo para ti, con un desfase sobre la del servidor que se
+            # mantiene cuando el servidor manda la suya (enlinea.py). Los demás siguen con la de siempre (1.8.3).
+            servidor = (p.reloj - float(getattr(p, "tr_hora_desfase", 0.0))) % 1440.0
+            p.tr_hora_desfase = (estado["h"] * 60.0 - servidor) % 1440.0
+            p.reloj = estado["h"] * 60.0
+            p.truco_hecho(tr("Son las {hora} para ti; en el servidor siguen con su hora.").format(hora=p.hora_txt()))
+        else:
+            p.reloj = estado["h"] * 60.0
+            p.truco_hecho(tr("Son las {hora}.").format(hora=p.hora_txt()))
         p.app.cerrar(m)
-    m = _lista(p, tr("Poner la hora"), [Opcion(lambda: tr("Hora: {h}:00. Intro la pone").format(h=estado["h"]), poner, ajuste=aj, ayuda=t.get("ayuda", ""), callado=True)])
+
+    def volver():
+        p.reloj = (p.reloj - float(getattr(p, "tr_hora_desfase", 0.0))) % 1440.0
+        p.tr_hora_desfase = 0.0
+        p.app.son("menu_ok")
+        p.decir(tr("Vuelves a la hora del servidor: son las {hora}.").format(hora=p.hora_txt()), True)
+        p.app.cerrar(m)
+    ops = [Opcion(lambda: tr("Hora: {h}:00. Intro la pone").format(h=estado["h"]), poner, ajuste=aj, ayuda=t.get("ayuda", ""), callado=True)]
+    if getattr(p, "en_servidor", False) and getattr(p, "tr_hora_desfase", 0.0):
+        ops.append(Opcion(tr("Volver a la hora del servidor"), volver, ayuda=tr("Quita la hora que te pusiste con el truco: vuelves a tener la misma que los demás jugadores.")))
+    m = _lista(p, tr("Poner la hora"), ops)
 
 
 def _pasar_horas(p, t):

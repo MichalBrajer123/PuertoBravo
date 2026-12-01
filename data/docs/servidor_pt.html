@@ -827,10 +827,14 @@ a { color: #9fd0ff; }
 <li>Padrão: <code>0</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
-<h4>Permitir os truques que não dão vantagem: <code>permitir_trucos</code></h4>
-<p>Com não, que é o padrão, quem entra não pode usar os truques do jogo: a seção Truques do telefone diz que aqui não há. Com sim, cada jogador que os tiver permitidos nas suas opções pode usar só os que não dão vantagem sobre os demais nem criam dinheiro: curar-se, tirar a fome e o sono, consertar e abastecer o veículo, o combustível infinito, ir na hora a um lugar, entrar nos lugares sem descer, os pilotos automáticos do GPS para barcos e aviões e escolher o que o Q trava. O dinheiro continua sendo assunto do servidor.</p>
+<h4>Que truques podem ser usados: <code>permitir_trucos</code></h4>
+<p>Os truques do jogo, para quem os tiver permitidos nas suas opções. Com no, o padrão, nenhum: a seção Truques do celular diz que aqui não há. Com si, só os que não dão vantagem sobre os outros nem criam dinheiro: curar-se, tirar a fome e o sono, consertar e encher o veículo, o combustível infinito, ir na hora a um lugar, entrar nos lugares sem descer, os pilotos do GPS para barcos e aviões e escolher o que a Q fixa. Com personaje, também os que só afetam o próprio personagem: munição infinita e encher a munição, não receber dano, a mochila sem limite, o veículo que não quebra e pôr a hora só para ele. Nunca valem os que criam dinheiro ou objetos do nada, os que causam dano a outros jogadores nem os que mudam o mundo de todos. O dinheiro continua sendo coisa do servidor.</p>
 <ul>
-<li>Valores: sim ou não.</li>
+<li>Valores:<ul>
+<li><code>no</code>: nenhum truque.</li>
+<li><code>si</code>: só os que não dão vantagem.</li>
+<li><code>personaje</code>: também os que só afetam o seu personagem.</li>
+</ul></li>
 <li>Padrão: <code>no</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>

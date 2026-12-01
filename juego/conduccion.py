@@ -793,6 +793,14 @@ class Conduccion:
         t = self.trabajo
         return bool(t and self.cfg["piloto_trabajos"] and t.get("veh") is not None and t.get("veh") is self.j.veh)
 
+    def piloto_ritmo(self):
+        """(prisa, salta los semáforos, carrera sin parar) del piloto ahora: manda el estilo que elige el jugador; solo la
+        sirena propia y las carreras (si la opción lo deja) van sin parar en rojo. Ver _pilotar."""
+        estilo = self.estilo_piloto()
+        carrera_sin_parar = self.piloto_en_carrera() and bool(self.cfg["piloto_carreras_sin_parar"])
+        salta = bool(self.sirena_propia) or estilo in ("mucha_prisa", "temerario") or carrera_sin_parar
+        return salta or estilo == "prisa", salta, carrera_sin_parar
+
     def _llegado_a(self, g):
         """¿Está el vehículo en el destino g, o casi?"""
         v = self.j.veh
@@ -807,28 +815,37 @@ class Conduccion:
             return
         dx, dy = self.gps["dest"]
         dist = math.hypot(dx - v.x, dy - v.y)
-        # Con prisa (la sirena puesta, o una misión o un trabajo contra el reloj) el piloto corre más. Solo se salta los
-        # semáforos con la sirena o en una misión: en un trabajo (el autobús, el taxi, el reparto) te costaría multas y
-        # puntos del carné, así que espera en rojo como cualquiera, aunque vaya más deprisa.
-        # El estilo que eliges manda además: con prisa corre como en un trabajo contra el reloj y espera en rojo; con mucha
-        # prisa va a todo lo que da el vehículo y no para en los semáforos, para huir de la policía o llegar a tiempo; y el
-        # temerario, además, va al cien por cien y no frena por el de delante (ver conducir). Todos frenan para las curvas.
+        # El estilo que eliges (Opciones, o Mayúsculas Y al volante) manda siempre: normal va a velocidad de ciudad y para en
+        # rojo aunque la misión o el trabajo vayan contra el reloj (antes, en una misión con tiempo, el piloto decía que iba
+        # con prisa y se saltaba los semáforos aunque lo tuvieras en normal; foro, 1.8.2). Con prisa corre más y espera en
+        # rojo; con mucha prisa va a todo lo que da el vehículo y no para en los semáforos; el temerario, además, no frena por
+        # el de delante (ver conducir). Todos frenan para las curvas.
+        # Solo hay dos excepciones, y las dos se dicen: con tu sirena puesta, y en una carrera si en Opciones lo tienes
+        # puesto (piloto_carreras_sin_parar, de serie sí), porque los rivales no esperan en rojo.
         estilo = self.estilo_piloto()
-        salta = bool(self.sirena_propia) or bool(self.mision and self.mision.get("limite") is not None) or estilo in ("mucha_prisa", "temerario") \
-            or self.piloto_en_carrera()                          # en una carrera los rivales no esperan en rojo
-
-        prisa = salta or bool(self.trabajo and self.trabajo.get("limite") is not None) or estilo == "prisa"
+        prisa, salta, carrera_sin_parar = self.piloto_ritmo()
         # lo que da de verdad el vehículo: con sus mejoras, sus averías, su estado y tu habilidad, lo mismo que cuando conduces tú
         from . import sistemas
         tope = self.velocidad_maxima(v)
-        if estilo in ("mucha_prisa", "temerario"):               # a toda velocidad; el temerario, además, sin la frenada automática (ver conducir)
+        if estilo in ("mucha_prisa", "temerario") or carrera_sin_parar:     # a toda velocidad; el temerario, además, sin la frenada automática (ver conducir)
             objetivo = tope
         else:
             objetivo = min(mo["vel_max"] * 0.85, 21.0) if prisa else min(mo["vel_max"] * 0.6, 14.0)
         quien = self.chofer["nombre"].split(",")[0] if self.chofer_conduce() else tr("El piloto")
-        estado = (prisa, salta)
+        el_piloto = tr('el piloto') if quien in ('El piloto', tr('El piloto')) else quien
+        estado = (prisa, salta, carrera_sin_parar)
         if prisa and getattr(self, "_piloto_prisa", None) != estado:
-            self.decir(tr('Vas con prisa: {v} corre más').format(v=(tr('el piloto') if quien in ('El piloto', tr('El piloto')) else quien)) + (tr(" y no espera en los semáforos.") if salta else tr(", pero espera en los semáforos.")))
+            if carrera_sin_parar and estilo not in ("mucha_prisa", "temerario"):
+                self.decir(tr('Carrera: {v} va a toda velocidad y no para en los semáforos, como los rivales. Puedes quitarlo en Opciones, Movimiento y conducción.').format(v=el_piloto))
+            elif self.sirena_propia and estilo not in ("mucha_prisa", "temerario"):
+                self.decir(tr('Con la sirena puesta, {v} corre más y no espera en los semáforos.').format(v=el_piloto))
+            else:
+                self.decir(tr('Vas con prisa: {v} corre más').format(v=el_piloto) + (tr(" y no espera en los semáforos.") if salta else tr(", pero espera en los semáforos.")))
+        elif not prisa and getattr(self, "_piloto_reloj", None) is not self.mision and self.mision and self.mision.get("limite") is not None:
+            self._piloto_reloj = self.mision                     # una vez por misión: va contra el reloj, pero manda tu estilo
+            from . import teclado
+            self.decir(tr('Vas contra el reloj, pero {v} va en modo normal y para en los semáforos. Con {tecla} lo cambias.').format(
+                v=el_piloto, tecla=teclado.textos(self.cfg, tr("Mayúsculas Y"))))
         self._piloto_prisa = estado if prisa else None
         objetivo = min(objetivo, self._piloto_curva(v, freno))
         ruta = self.gps.get("ruta") or []

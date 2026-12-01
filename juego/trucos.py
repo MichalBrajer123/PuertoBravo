@@ -14,9 +14,12 @@ Cómo funciona:
   ("disponible": false), cambiar cantidades, textos y categorías, o hacer que un truco valga en menos sitios, pero no
   añadir código: un truco cuyo id no conoce el juego se ignora, y el juego decide de qué clase es cada uno y hasta dónde
   puede llegar (TIPOS).
-- En un servidor en línea no hay trucos, salvo que su dueño lo permita (opción «permitir_trucos» del servidor), y aun
-  así solo los que no dan ventaja sobre los demás ni crean dinero de la nada (los de "donde": "servidor"). Jugando con
-  amigos, solo si quien abre la partida lo permite (Opciones, Trucos), y solo los que no cambian el mundo de todos.
+- En un servidor en línea no hay trucos, salvo que su dueño lo permita (opción «permitir_trucos» del servidor), con
+  dos niveles (1.8.3): «si», solo los que no dan ventaja sobre los demás ni crean dinero de la nada (los de "donde":
+  "servidor"); y «personaje», además los que solo afectan a tu personaje, como la munición infinita, no recibir daño,
+  el vehículo que no se rompe o la hora para ti (los de "donde": "personaje"). Nunca dinero creado de la nada ni lo que
+  daña a otros jugadores o cambia el mundo de todos. Jugando con amigos, solo si quien abre la partida lo permite
+  (Opciones, Trucos), y solo los que no cambian el mundo de todos.
 
 Cada interruptor se engancha en su punto concreto del juego con self.truco("id") (la munición en combate.py, la mochila
 en mochila.py, la búsqueda en combate.py, el combustible en combustible.py...). Lo que se mueve solo (recoger, enemigos
@@ -63,17 +66,18 @@ AJ = Ajustes("ajustes_trucos", {
 
 # El código que hay en el juego para cada truco: (clase, hasta dónde puede llegar). La clase la decide el código y no los
 # datos. «donde» va de menos a más: solo (sin conexión), amigos (también en una partida con amigos si quien la abre lo
-# permite), servidor (también en un servidor que lo permita). Los datos pueden bajarlo, nunca subirlo.
+# permite), personaje (también en un servidor que deja los que solo afectan a tu personaje), servidor (también en un
+# servidor que deja solo los que no dan ventaja). Los datos pueden bajarlo, nunca subirlo.
 I, A, M = "interruptor", "accion", "menu"
 TIPOS = {
     # dinero y objetos
     "dar_dinero": (A, "amigos"), "dar_banco": (A, "amigos"), "soltar_maletin": (A, "amigos"), "dar_arma": (M, "amigos"),
-    "todas_las_armas": (A, "amigos"), "llenar_municion": (A, "amigos"), "dar_botiquines": (A, "amigos"), "dar_ganzuas": (A, "amigos"),
+    "todas_las_armas": (A, "amigos"), "llenar_municion": (A, "personaje"), "dar_botiquines": (A, "amigos"), "dar_ganzuas": (A, "amigos"),
     "dar_chaleco": (A, "amigos"), "mochila_grande": (A, "amigos"), "dar_objeto_valor": (M, "amigos"), "dar_sustancias": (M, "amigos"),
-    "limpiar_robados": (A, "amigos"), "municion_infinita": (I, "amigos"), "explosivos_infinitos": (I, "amigos"),
-    "municion_a_dinero": (I, "amigos"), "mochila_ilimitada": (I, "amigos"), "recoger_todo": (I, "amigos"), "conservar_inventario": (I, "amigos"),
+    "limpiar_robados": (A, "amigos"), "municion_infinita": (I, "personaje"), "explosivos_infinitos": (I, "amigos"),
+    "municion_a_dinero": (I, "amigos"), "mochila_ilimitada": (I, "personaje"), "recoger_todo": (I, "amigos"), "conservar_inventario": (I, "amigos"),
     # salud, cuerpo y habilidades
-    "curar": (A, "servidor"), "llenar_necesidades": (A, "servidor"), "invencible": (I, "amigos"), "sin_necesidades": (I, "servidor"),
+    "curar": (A, "servidor"), "llenar_necesidades": (A, "servidor"), "invencible": (I, "personaje"), "sin_necesidades": (I, "servidor"),
     "concentracion_infinita": (I, "solo"), "espiritu_vampiro": (I, "amigos"), "espiritu_letal": (I, "amigos"), "crecer_con_bajas": (I, "amigos"),
     "comer_saciado": (I, "amigos"), "max_habilidades": (A, "amigos"), "habilidades": (M, "amigos"), "estadisticas": (M, "amigos"),
     "adoptar_perro": (A, "amigos"), "guardaespaldas": (M, "amigos"),
@@ -90,11 +94,11 @@ TIPOS = {
     # vehículos
     "reparar_vehiculo": (A, "servidor"), "llenar_combustible": (A, "servidor"), "quitar_averias": (A, "servidor"), "mejoras_al_maximo": (A, "amigos"),
     "traer_vehiculo": (M, "amigos"), "vehiculos_cercanos": (M, "solo"), "ajustar_vehiculo": (M, "amigos"), "hacer_mio": (A, "amigos"),
-    "explotar_fijado": (A, "solo"), "limpiar_trafico": (A, "solo"), "vender_vehiculo": (A, "solo"), "vehiculo_indestructible": (I, "amigos"),
+    "explotar_fijado": (A, "solo"), "limpiar_trafico": (A, "solo"), "vender_vehiculo": (A, "solo"), "vehiculo_indestructible": (I, "personaje"),
     "combustible_infinito": (I, "servidor"), "volar_con_cualquiera": (I, "solo"), "entrar_en_cualquiera": (I, "solo"),
     "edificios_desde_vehiculo": (I, "servidor"), "piloto_barcos": (I, "servidor"), "piloto_aviones": (I, "servidor"), "mercado_vehiculos": (I, "solo"),
     # mundo y tiempo
-    "ir_al_gps": (A, "servidor"), "ir_a_lugar": (M, "servidor"), "teletransporte_u": (I, "servidor"), "poner_hora": (M, "solo"),
+    "ir_al_gps": (A, "servidor"), "ir_a_lugar": (M, "servidor"), "teletransporte_u": (I, "servidor"), "poner_hora": (M, "personaje"),
     "pasar_horas": (M, "solo"), "cambiar_lluvia": (A, "solo"), "tipo_de_dia": (M, "solo"), "velocidad_mundo": (I, "solo"),
     "ajustar_velocidad": (M, "solo"), "provocar_suceso": (M, "solo"),
     # propiedades, negocios y bandas
@@ -108,7 +112,19 @@ TIPOS = {
     "noticias_mundo": (I, "solo"), "mis_periodicos": (M, "solo"), "helicopteros_prensa": (I, "solo"), "helicopteros_medicos": (I, "solo"),
     "fuego_propagable": (I, "solo"), "vida_personajes": (I, "solo"), "negocios_personajes": (I, "solo"), "vida_conocidos": (M, "solo"),
 }
-DONDE = ("solo", "amigos", "servidor")
+DONDE = ("solo", "amigos", "personaje", "servidor")
+# Los niveles de trucos que puede dejar un servidor (su opción permitir_trucos) y los «donde» que valen con cada uno.
+NIVELES_SERVIDOR = {"no": (), "si": ("servidor",), "personaje": ("personaje", "servidor")}
+
+
+def nivel_servidor(info):
+    """El nivel de trucos que anuncia un servidor: no, si (los que no dan ventaja) o personaje. Un servidor de la 1.8.2
+    solo dice si los deja o no: eso es «si»."""
+    info = info or {}
+    n = info.get("trucos_nivel")
+    if n in NIVELES_SERVIDOR:
+        return n
+    return "si" if info.get("trucos") else "no"
 
 CATEGORIAS = []        # [{"id", "nombre", "ayuda"}]
 TRUCOS = []            # los trucos que valen: con código en el juego y disponibles, en el orden de los datos
@@ -214,16 +230,21 @@ class Trucos:
         if getattr(self.app, "enlace", None) is not None:
             return tr("Mientras se entra en un servidor no hay trucos.")
         if getattr(self, "en_servidor", False):
-            if not bool((getattr(self, "sv", None) or {}).get("info", {}).get("trucos")):
+            nivel = nivel_servidor((getattr(self, "sv", None) or {}).get("info", {}))
+            if nivel == "no":
                 return tr("En este servidor no hay trucos: su dueño no los permite.")
-            if t is not None and t.get("donde") != "servidor":
-                return tr("Este truco no se puede usar en un servidor: daría ventaja sobre los demás o crearía dinero de la nada.")
+            if t is not None and t.get("donde") not in NIVELES_SERVIDOR[nivel]:
+                if nivel == "si" and t.get("donde") == "personaje":
+                    return tr("Este truco solo afecta a tu personaje, pero en este servidor su dueño deja únicamente los que no dan ninguna ventaja.")
+                return tr("Este truco no se puede usar en un servidor: daría ventaja sobre los demás, crearía dinero de la nada o cambiaría el mundo de todos.")
             return ""
         if self.es_anfitrion() or self.online_activo():
             permitido = bool(self.cfg["trucos_amigos"]) if self.es_anfitrion() else bool(getattr(self, "_trucos_anfitrion", False))
             if not permitido:
                 return tr("Jugando con amigos, los trucos solo valen si quien abre la partida los permite.")
             if t is not None and t.get("donde") == "solo":
+                return tr("Este truco cambia el mundo de todos: jugando con amigos no se puede usar.")
+            if t is not None and t.get("id") == "poner_hora":         # con amigos la hora es la de quien abre la partida, para todos
                 return tr("Este truco cambia el mundo de todos: jugando con amigos no se puede usar.")
         return ""
 
@@ -232,6 +253,11 @@ class Trucos:
         d = getattr(self.j, "trucos", None)
         if not d or ident not in d.get("activos", ()):
             return False
+        t = POR_ID.get(ident)
+        return t is not None and not self.trucos_motivo(t)
+
+    def truco_vale_aqui(self, ident):
+        """¿Se puede usar ese truco aquí y ahora (opción puesta, nivel del servidor o de la partida con amigos)?"""
         t = POR_ID.get(ident)
         return t is not None and not self.trucos_motivo(t)
 

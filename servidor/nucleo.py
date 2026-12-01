@@ -1211,8 +1211,10 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres):
                          "nominas": self._nominas() is not None, "trato_prestigio": si(self.cfg["trato_prestigio"]),
                          # lo de la 1.8.1: la liga del Atlético y sus apuestas, y si en las escenas se queda a salvo
                          "liga": self.liga_def() is not None, "apuesta_max": int(self.cfg["apuesta_max"]), "escenas": si(self.cfg["escenas_a_salvo"]),
-                         # lo de la 1.8.2: si el dueño deja usar los trucos que no dan ventaja (trucos.py, "donde": "servidor")
-                         "trucos": si(self.cfg["permitir_trucos"]),
+                         # lo de la 1.8.2: si el dueño deja usar los trucos que no dan ventaja (trucos.py, "donde": "servidor");
+                         # y lo de la 1.8.3: el nivel, si o personaje (también los que solo afectan a tu personaje)
+                         "trucos": str(self.cfg["permitir_trucos"]) in ("si", "personaje"),
+                         "trucos_nivel": str(self.cfg["permitir_trucos"]) if str(self.cfg["permitir_trucos"]) in ("si", "personaje") else "no",
                          "talleres": self.tl_def() is not None,
                          # lo de la 1.8.2: ceder un negocio (sin dinero; el juego calcula el prestigio con lo que dice el servidor)
                          "ceder": True,
