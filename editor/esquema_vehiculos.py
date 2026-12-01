@@ -59,7 +59,9 @@ _SALTOS_N = {
 _SALTOS_F = {"frases_alineado": (tr("Alineado con una rampa"), tr("{metros} y {velocidad}")), "frases_cerca": (tr("Una rampa cerca"), "{donde}"),
              "frases_corto": (tr("Sin velocidad"), "{velocidad}"), "frases_despegue": (tr("Al despegar"), ""), "frases_limpio": (tr("Salto limpio"), "{metros}"),
              "frases_sucio": (tr("Salto torcido"), ""), "frases_mal": (tr("Caer contra algo"), ""), "frases_nuevo": (tr("Salto nuevo en la lista"), tr("{nombre}, {n} y {total}")),
-             "frases_todos": (tr("Todos hechos"), "")}
+             "frases_todos": (tr("Todos hechos"), ""),
+             "frases_gps": (tr("Tras caer, el GPS sigue con la ruta"), "{nombre}"), "frases_gps_piloto": (tr("Tras caer, el piloto sigue con la ruta"), "{nombre}"),
+             "frases_gps_fuera": (tr("Tras caer fuera de la calzada, con el GPS marcado"), "{nombre}")}
 _PARA_N = {
     "precio": (tr("Precio de un paracaídas"), "", 0, 1000000),
     "gravedad": (tr("Aceleración de la caída libre"), "", 1, 30), "terminal": (tr("Velocidad máxima de caída libre, en metros por segundo"), "", 5, 100),

@@ -17,6 +17,7 @@
     {"id": "traje", "nombre": "Traje elegante", "precio": 400, "estilo": "elegante", "desc": "Chaqueta y pantalón a juego, camisa planchada."},
     {"id": "tres_piezas", "nombre": "Traje de tres piezas", "precio": 900, "estilo": "elegante", "desc": "Con chaleco. De los que se hacen a medida."},
     {"id": "americana", "nombre": "Americana y pantalón de pinzas", "precio": 260, "estilo": "elegante", "desc": "Arreglado sin pasarse: vale para una entrevista y para una cena."},
+    {"id": "falda_lapiz", "nombre": "Falda lápiz y blusa", "precio": 240, "estilo": "elegante", "desc": "Arreglada sin pasarse, como la americana: vale para una entrevista y para una cena."},
     {"id": "coctel", "nombre": "Vestido de cóctel", "precio": 380, "estilo": "elegante", "desc": "Corto, sencillo y con mucho estilo."},
     {"id": "noche", "nombre": "Vestido de noche largo", "precio": 1100, "estilo": "elegante", "desc": "Para una gala o una cena de las que no se olvidan."},
     {"id": "esmoquin", "nombre": "Esmoquin", "precio": 1200, "estilo": "elegante", "desc": "Pajarita, solapas de raso y zapatos que brillan."},
@@ -29,6 +30,7 @@
     {"id": "cuero_fiesta", "nombre": "Pantalón de cuero y camiseta negra", "precio": 240, "estilo": "fiesta", "desc": "Para salir de noche y volver de día."},
     {"id": "lentejuelas", "nombre": "Top de lentejuelas y falda corta", "precio": 190, "estilo": "fiesta", "desc": "Imposible pasar desapercibido en la pista."},
     {"id": "playa", "nombre": "Ropa de playa", "precio": 60, "estilo": "playa", "desc": "Bañador, camiseta y gorra."},
+    {"id": "bikini", "nombre": "Bikini y pareo", "precio": 55, "estilo": "playa", "desc": "Lo justo para la arena, y el pareo para el chiringuito."},
     {"id": "tirantes", "nombre": "Bañador y camiseta de tirantes", "precio": 35, "estilo": "playa", "desc": "Lo justo para el chiringuito."},
     {"id": "lino", "nombre": "Lino blanco de verano", "precio": 150, "estilo": "playa", "desc": "Fresco y elegante a la vez, como en las películas de la costa."},
     {"id": "abrigo_pano", "nombre": "Abrigo largo de paño", "precio": 280, "estilo": "abrigo", "desc": "Para las tardes frías de la sierra."},
@@ -41,6 +43,7 @@
   "calzado": [
     {"id": "zap_calle", "nombre": "Zapatillas de calle", "precio": 45, "estilo": "calle", "animo": 1, "desc": "Las de todos los días."},
     {"id": "zap_marca", "nombre": "Zapatillas de marca", "precio": 180, "estilo": "calle", "animo": 3, "desc": "Blancas, impecables y caras."},
+    {"id": "bailarinas", "nombre": "Bailarinas", "precio": 50, "estilo": "calle", "animo": 2, "desc": "Planas, cómodas y con un lazo pequeño. Para andar todo el día."},
     {"id": "zap_correr", "nombre": "Zapatillas de correr", "precio": 120, "estilo": "deporte", "animo": 2, "desc": "Ligeras, con buena suela."},
     {"id": "botas_montana", "nombre": "Botas de montaña", "precio": 140, "estilo": "abrigo", "animo": 2, "suela": "bota", "desc": "Impermeables y con agarre. Para la sierra."},
     {"id": "botas_agua", "nombre": "Botas de agua", "precio": 30, "estilo": "abrigo", "animo": 1, "suela": "bota", "desc": "De goma. Los charcos ya no son problema."},
@@ -48,6 +51,7 @@
     {"id": "zuecos", "nombre": "Zuecos de trabajo", "precio": 40, "estilo": "trabajo", "animo": 1, "suela": "dura", "desc": "Los de la cocina y el hospital."},
     {"id": "zapatos_vestir", "nombre": "Zapatos de vestir", "precio": 160, "estilo": "elegante", "animo": 3, "suela": "dura", "desc": "Negros, de cordones, bien lustrados."},
     {"id": "mocasines", "nombre": "Mocasines de piel", "precio": 210, "estilo": "elegante", "animo": 3, "suela": "dura", "desc": "Sin cordones, suaves y caros."},
+    {"id": "zapatos_salon", "nombre": "Zapatos de salón", "precio": 170, "estilo": "elegante", "animo": 3, "suela": "dura", "desc": "Cerrados, de tacón medio y piel brillante. Los de las ocasiones."},
     {"id": "tacones", "nombre": "Zapatos de tacón", "precio": 150, "estilo": "fiesta", "animo": 3, "suela": "dura", "desc": "Altos. Suenan al andar."},
     {"id": "botines", "nombre": "Botines de cuero", "precio": 190, "estilo": "fiesta", "animo": 3, "suela": "dura", "desc": "Negros, con un poco de tacón."},
     {"id": "sandalias", "nombre": "Sandalias", "precio": 35, "estilo": "playa", "animo": 1, "desc": "Para el paseo marítimo."},
@@ -69,6 +73,9 @@
     {"id": "gorra", "clase": "gorra", "nombre": "Gorra", "precio": 35, "animo": 1},
     {"id": "sombrero", "clase": "gorra", "nombre": "Sombrero de ala", "precio": 140, "animo": 3},
     {"id": "pendiente", "clase": "pendiente", "nombre": "Pendiente de brillante", "precio": 950, "animo": 5},
+    {"id": "aros", "clase": "pendiente", "nombre": "Pendientes de aro", "precio": 140, "animo": 3},
+    {"id": "perlas", "clase": "collar", "nombre": "Collar de perlas", "precio": 620, "animo": 4},
+    {"id": "gemelos", "clase": "gemelos", "nombre": "Gemelos de plata", "precio": 180, "animo": 3},
     {"id": "gafas_graduadas", "clase": "gafas", "nombre": "Gafas graduadas de pasta", "precio": 150, "animo": 2},
     {"id": "reloj_inteligente", "clase": "reloj", "nombre": "Reloj inteligente", "precio": 260, "animo": 3},
     {"id": "gorro_lana", "clase": "gorra", "nombre": "Gorro de lana", "precio": 20, "animo": 1},
@@ -1656,7 +1663,7 @@
     {"id": "bici", "nombre": "Timbre de bicicleta", "sonido": "claxon_bici", "precio": 40, "desc": "Ring, ring. Discreto, por no decir ridículo."}
   ],
   "saltos": [
-    {"id": "general", "aviso": 90, "cerca": 25, "angulo": 20, "ancho": 5.5, "limpio": 8, "repite": 0.5, "premio_repetido": 0, "dano_corto": 6, "dano_mal": 25, "frases_alineado": ["Rampa delante, a {metros}. Hace falta ir a {velocidad} por hora.", "Vas derecho a una rampa, a {metros}: pide {velocidad} por hora."], "frases_cerca": ["Notas una rampa cerca, {donde}. Ponte en su vía y entra recto."], "frases_corto": ["Subes la rampa sin velocidad y caes al otro lado sin despegar. Hacía falta ir a {velocidad} por hora."], "frases_despegue": ["¡Al aire!", "¡Despegas!"], "frases_limpio": ["¡Salto limpio! {metros} por el aire.", "¡Qué salto! {metros} y caes de pie."], "frases_sucio": ["Caes torcido: el salto no cuenta como limpio. Entra recto la próxima vez."], "frases_mal": ["¡Caes contra algo! El coche se resiente."], "frases_nuevo": ["Salto nuevo en tu lista: {nombre}. Llevas {n} de {total}."], "frases_todos": ["¡Has hecho todos los saltos de la comarca!"]}
+    {"id": "general", "aviso": 90, "cerca": 25, "angulo": 20, "ancho": 5.5, "limpio": 8, "repite": 0.5, "premio_repetido": 0, "dano_corto": 6, "dano_mal": 25, "frases_alineado": ["Rampa delante, a {metros}. Hace falta ir a {velocidad} por hora.", "Vas derecho a una rampa, a {metros}: pide {velocidad} por hora."], "frases_cerca": ["Notas una rampa cerca, {donde}. Ponte en su vía y entra recto."], "frases_corto": ["Subes la rampa sin velocidad y caes al otro lado sin despegar. Hacía falta ir a {velocidad} por hora."], "frases_despegue": ["¡Al aire!", "¡Despegas!"], "frases_limpio": ["¡Salto limpio! {metros} por el aire.", "¡Qué salto! {metros} y caes de pie."], "frases_sucio": ["Caes torcido: el salto no cuenta como limpio. Entra recto la próxima vez."], "frases_mal": ["¡Caes contra algo! El coche se resiente."], "frases_nuevo": ["Salto nuevo en tu lista: {nombre}. Llevas {n} de {total}."], "frases_todos": ["¡Has hecho todos los saltos de la comarca!"], "frases_gps": ["El GPS sigue con tu ruta a {nombre}, desde donde has caído.", "Ruta recalculada desde donde has caído: sigues hacia {nombre}."], "frases_gps_piloto": ["El piloto sigue con la ruta a {nombre} en cuanto sueltes el acelerador."], "frases_gps_fuera": ["Has caído fuera de la calzada: el GPS sigue con {nombre}. Vuelve a una calle y te guía desde allí."]}
   ],
   "rampas": [
     {"id": "rampa_contenedores", "nombre": "Los contenedores del Paseo Marítimo", "mapa": "puerto_bravo", "cruce": [2, 1], "hacia": "O", "metros": 30, "velocidad": 70, "largo": 28, "premio": 400, "pista": "En El Puerto, por el Paseo Marítimo hacia el oeste, entre las pilas de contenedores."},

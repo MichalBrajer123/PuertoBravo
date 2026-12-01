@@ -662,6 +662,7 @@
   {
    "id": "nn_dario",
    "nombre": "Darío",
+   "genero": "h",
    "edad": 41,
    "lugar": "nn_luna",
    "gustos": [
@@ -674,6 +675,7 @@
   {
    "id": "nn_irene",
    "nombre": "Irene",
+   "genero": "m",
    "edad": 30,
    "lugar": "nn_luna",
    "gustos": [

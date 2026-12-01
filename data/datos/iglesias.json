@@ -186,7 +186,7 @@
         "Dices que no has hecho nada malo. Al otro lado, un silencio largo. «Si algún día quieres hablar de verdad, aquí estaré»."
       ],
       "frases_confesion_calla": [
-        "«Lo que no estés listo para contar, ya lo contarás. Nadie te obliga»."
+        "«Lo que no estés list[o|a] para contar, ya lo contarás. Nadie te obliga»."
       ],
       "frases_confesion_absolucion": [
         "{cura} reza en voz baja y traza una cruz: «Yo te absuelvo de tus pecados. Vete en paz»."

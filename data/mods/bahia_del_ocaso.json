@@ -3645,6 +3645,7 @@
   {
    "id": "oc_jimena",
    "nombre": "Jimena",
+   "genero": "m",
    "edad": 36,
    "lugar": "oc_club",
    "gustos": [
@@ -3657,6 +3658,7 @@
   {
    "id": "oc_elias",
    "nombre": "Elías",
+   "genero": "h",
    "edad": 29,
    "lugar": "oc_club",
    "gustos": [

@@ -1110,6 +1110,7 @@
   {
    "id": "pa_olalla",
    "nombre": "Olalla",
+   "genero": "m",
    "edad": 37,
    "lugar": "pa_lumbre",
    "gustos": [
@@ -1118,6 +1119,19 @@
    ],
    "regalo": "pa_manta",
    "desc": "Volvió de la ciudad para llevar el bar de su padre. Destila su propio licor, lee en la barra cuando no hay nadie y dice las cosas una sola vez."
+  },
+  {
+   "id": "pa_bruno",
+   "nombre": "Bruno",
+   "genero": "h",
+   "edad": 39,
+   "lugar": "pa_lumbre",
+   "gustos": [
+    "pa_lago_noche",
+    "paseo"
+   ],
+   "regalo": "pa_manta",
+   "desc": "Guarda forestal del valle. Baja al bar de Olalla cuando acaba la ronda, pide lo de siempre y cuenta qué animales ha visto como quien da las noticias."
   }
  ],
  "sustancias": [

@@ -102,7 +102,7 @@ AJ = Ajustes("vida_iglesia", {
                                      )],
     "frases_confesion_mientes": [tr("Dices que no has hecho nada malo. Al otro lado, un silencio largo. «Si algún día quieres hablar de verdad, aquí estaré»."
                                     )],
-    "frases_confesion_calla": [tr("«Lo que no estés listo para contar, ya lo contarás. Nadie te obliga»."
+    "frases_confesion_calla": [tr("«Lo que no estés list[o|a] para contar, ya lo contarás. Nadie te obliga»."
                                   )],
     "frases_confesion_absolucion": [tr("{cura} reza en voz baja y traza una cruz: «Yo te absuelvo de tus pecados. Vete en paz».")],
     "frases_confesion_secreto": [tr("«Lo que se dice aquí no sale de aquí. Ni a la policía, ni a nadie. Eso ya lo sabes»."

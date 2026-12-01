@@ -1288,12 +1288,17 @@ def opciones(app):
         seccion(tr("Contenido para adultos"), [
             Opcion(lambda: tr('Contenido para mayores de 18 años: {v}').format(v=(tr('activado') if cfg['adultos'] else tr('desactivado'))), ajuste=adultos,
                    ayuda=tr("Añade relaciones sentimentales y sexuales, ligar con cualquiera, aventuras, compañía de pago, drogas y trapicheo, contado de forma sensual pero sin escenas explícitas. Todo tiene consecuencias en el ánimo, la salud, la reputación y las relaciones. Desactivado, nada de eso aparece en el juego.")),
-            lista("atraccion", tr("Me atraen"), tr("Con quién puedes coquetear. A quien no te atrae se le trata como amistad: podéis quedar, tomar algo o salir, pero sin coqueteo.")),
+            lista("atraccion", tr("Me atraen"), tr("Con quién puedes coquetear, sea cual sea tu protagonista: no depende de si juegas con un hombre o con una mujer. "
+                                                   "Con «hombres», en Vida social, en Brava Cita, en la calle y en la pista del club te salen hombres para ligar, tantos como mujeres con «mujeres»; "
+                                                   "con «todos», unos y otras. A quien no te atrae se le trata como amistad: podéis quedar, tomar algo o salir, pero sin coqueteo. "
+                                                   "Si con una protagonista quieres ligar con hombres, pon aquí «hombres» o «todos».")),
             si_no("social_solo_atrae", tr("En Vida social, solo quien me atrae"),
                   tr("Con no, que es lo de serie, en Vida social sale todo el mundo y quien no te atrae es una amistad, para tomar algo o salir. "
                   "Con sí, solo sale quien te atrae según Me atraen: a quien no, ni se le ve, ni te llama ni te invita, aunque ya os conocierais. Tu pareja y quien vive contigo salen siempre. "
                   "A quien no te interese también lo puedes quitar de tu móvil, sea quien sea.")),
-            lista("mi_genero", tr("Soy"), tr("Sirve para saber a quién le puedes gustar. Si prefieres no decirlo, le puedes gustar a cualquiera.")),
+            lista("mi_genero", tr("Soy"), tr("Sirve para saber a quién le puedes gustar: a la gente de la calle y de la pista del club le gustan unos los hombres, otros las mujeres y otros los dos, "
+                                             "y en Brava Cita cada perfil dice a quién busca. Si prefieres no decirlo, en la calle le puedes gustar a cualquiera, y en Brava Cita cuenta "
+                                             "el de tu protagonista. No cambia quién te atrae a ti: eso es Me atraen.")),
             si_no("noche_por_pasos", tr("La noche con alguien, paso a paso"),
                   tr("Con sí, cuando pasas la noche con alguien decides tú qué haces en cada momento y la otra persona responde. Fijarte en lo que quiere, y parar si te lo pide, es lo que hace que salga bien. "
                   "Se sigue contando de forma sensual, sin escenas explícitas. Con no, la noche se cuenta en un par de frases, como antes.")),

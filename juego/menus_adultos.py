@@ -553,6 +553,12 @@ def vida_social(p, directo=None):
     app.abrir(m_social)
 
 
+def genero_que_atrae(p, rng=random):
+    """El género de alguien que te atrae, según Me atraen: con «todos», cualquiera de los dos, a partes iguales."""
+    pref = p.cfg["atraccion"]
+    return "m" if pref == "mujeres" else "h" if pref == "hombres" else rng.choice("hm")
+
+
 def te_atrae(p, pers):
     """¿Te puede atraer esa persona, según la opción Me atraen? Sin género en sus datos (un mod antiguo), sí."""
     g = pers.get("genero")
@@ -671,6 +677,8 @@ def club(p, l):
             x, y = p.mundo.punto_libre(j.x + random.uniform(-3, 3), j.y + random.uniform(-3, 3))
             q = Persona("civil", x, y)
             q.estado = "quieto"
+            g = genero_que_atrae(p)                              # quien te mira es de quien te atrae (antes, al azar: la mitad no)
+            q.tono = random.uniform(1.22, 1.42) if g == "m" else random.uniform(0.80, 0.98)
             f = ficha(q)
             f["confianza"], f["disponible"] = 25, True
             if p.cfg["mi_genero"] != "x" and p.cfg["mi_genero"] not in f["le_atraen"]:

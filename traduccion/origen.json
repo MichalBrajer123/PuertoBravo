@@ -1347,6 +1347,7 @@
 "juego/actualizador.py",
 "juego/actualizador.py",
 "juego/capo.py",
+"juego/ceder.py",
 "juego/combate.py",
 "juego/compra.py",
 "juego/dependiente.py",
@@ -1363,6 +1364,7 @@
 "juego/menus_honrado.py",
 "juego/menus_honrado.py",
 "juego/menus_honrado.py",
+"juego/menus_vida_prot.py",
 "juego/misvehiculos.py",
 "juego/mochila.py",
 "juego/reconquista.py",
@@ -2262,6 +2264,9 @@
 "juego/vestuario.py",
 "juego/vestuario.py"
 ],
+", lo que llevas": [
+"juego/menus_vida_prot.py"
+],
 ", mañana": [
 "juego/menus_justicia.py"
 ],
@@ -2339,6 +2344,7 @@
 "juego/universidad.py"
 ],
 ", que ya pide un repaso": [
+"juego/vida_protagonista.py",
 "juego/vida_protagonista.py"
 ],
 ", quedan {n}": [
@@ -3294,6 +3300,9 @@
 "A media película {n} te coge la mano y ya no la suelta.": [
 "juego/convivencia.py",
 "data/datos/vida.json"
+],
+"A medianoche, Rubén canta mientras friega dos copas en tu cocina. Se sabe todos los boleros de su abuela, pero cambia las palabras por ingredientes: «Bésame, bésame mucho, como si fuera esta noche el último sofrito». Le pasas el trapo y él te pasa la canción entera, de memoria.": [
+"data/datos/relatos_privados.json"
 ],
 "A medianoche, dos coches patrulla cortan la carretera de La Solana. Rufino no llega a sacar la escopeta.": [
 "data/mods/rocaviva.json"
@@ -4783,9 +4792,11 @@
 "juego/divorcio.py"
 ],
 "Ahora estás con una misión.": [
-"juego/ceder.py",
 "juego/locales.py",
 "juego/talleres.py"
+],
+"Ahora estás con «{titulo}», que no es de este negocio: termínala o abandónala antes. Si la reintentaras, el negocio volvería a ser tuyo.": [
+"juego/ceder.py"
 ],
 "Ahora la fuerza: el tono sube y baja; pulsa Intro cuando suene el toque doble.": [
 "juego/ocio_juegos.py"
@@ -5099,6 +5110,13 @@
 ],
 "Al casino. Lo sospechaba. Gracias, Dani: esto te lo pago bien.": [
 "data/datos/misiones_extra2.json"
+],
+"Al ceder: lo que se ha cancelado": [
+"editor/esquema_mejoras.py"
+],
+"Al cederlo se cancela lo que tenías en marcha allí: {lista}.": [
+"juego/ceder.py",
+"data/datos/mejoras_foro.json"
 ],
 "Al cerrar, las cuentas no cuadran: faltan cuarenta euros.": [
 "data/datos/vida.json"
@@ -6391,6 +6409,9 @@
 "juego/trabajos_mundo.py",
 "data/datos/trabajos_mundo.json"
 ],
+"Antes de confirmar: lo que se cancela": [
+"editor/esquema_mejoras.py"
+],
 "Antes de decidir, habláis de lo que os apetece, de vuestros límites y de protección.": [
 "juego/escenas_privadas.py"
 ],
@@ -7386,6 +7407,9 @@
 "Arregla veinte coches bien arreglados en un taller y restaura un coche del desguace.": [
 "juego/extras2.py"
 ],
+"Arreglada sin pasarse, como la americana: vale para una entrevista y para una cena.": [
+"data/datos/vida.json"
+],
 "Arreglado sin pasarse: vale para una entrevista y para una cena.": [
 "data/datos/vida.json"
 ],
@@ -7425,7 +7449,7 @@
 "editor/accesibilidad/revision_teclado.py",
 "editor/accesibilidad/revision_teclado.py"
 ],
-"Arriba de la boutique: caro, pero sales como de revista.": [
+"Arriba de la boutique: peluquería, barbería y centro de estética. Caro, pero sales como de revista.": [
 "data/datos/vida_protagonista.json"
 ],
 "Arriba esa cara. Llorando no se arregla nada.": [
@@ -8612,6 +8636,9 @@
 "Bailar juntos": [
 "juego/intimidad.py"
 ],
+"Bailarinas": [
+"data/datos/vida.json"
+],
 "Bailas en la fiesta": [
 "editor/esquema_estadio_universidad.py"
 ],
@@ -9459,6 +9486,9 @@
 "Bigote clásico": [
 "data/datos/vida_protagonista.json"
 ],
+"Bikini y pareo": [
+"data/datos/vida.json"
+],
 "Billar": [
 "juego/ayuda.py",
 "editor/esquema_ocio.py",
@@ -10020,7 +10050,8 @@
 "Bruno": [
 "juego/persecucion.py",
 "data/datos/gente.json",
-"data/datos/vida.json"
+"data/datos/vida.json",
+"data/mods/penas_altas.json"
 ],
 "Brígida": [
 "data/mods/rocaviva.json",
@@ -12714,6 +12745,9 @@
 "Cedes un negocio comprado": [
 "editor/esquema_mejoras.py"
 ],
+"Cejas con hilo y depilación de la cara": [
+"data/datos/vida_protagonista.json"
+],
 "Celebrar vuestra boda: {n} euros": [
 "juego/menus_iglesia.py"
 ],
@@ -12919,6 +12953,12 @@
 "juego/compra.py",
 "data/datos/vida.json"
 ],
+"Cera tibia y un tirón seco por zona. Escuece un momento, pero dura semanas.": [
+"data/datos/vida_protagonista.json"
+],
+"Cera tibia, una tira de tela y un tirón seco. Otro. Escuece un segundo y se pasa.": [
+"juego/menus_vida_prot.py"
+],
 "Cerca... prefiero no decir dónde.": [
 "juego/respuestas_datos2.py"
 ],
@@ -12934,6 +12974,9 @@
 ],
 "Cerrado al público: es de noche": [
 "juego/menus_museo.py"
+],
+"Cerrados, de tacón medio y piel brillante. Los de las ocasiones.": [
+"data/datos/vida.json"
 ],
 "Cerrajería Hermanos Olmo": [
 "data/datos/ciudad.json"
@@ -14184,12 +14227,18 @@
 "Colegiata de la Virgen de la Roca": [
 "data/mods/rocaviva.json"
 ],
+"Coleta alta pulida": [
+"data/datos/vida_protagonista.json"
+],
 "Colgar": [
 "juego/encuentros.py",
 "juego/menus.py"
 ],
 "Colgarlo de sus gomas": [
 "data/datos/talleres.json"
+],
+"Collar de perlas": [
+"data/datos/vida.json"
 ],
 "Colmado Anselma": [
 "data/datos/mapas/villaseca.json"
@@ -14491,6 +14540,9 @@
 "Como enemigos, vehiculos_robados o atracos: lo que ha subido desde tu última confesión.": [
 "editor/esquema_iglesias.py"
 ],
+"Como la barba: en quien tiene el vello en la lista de géneros con vello que se nota (de serie, las protagonistas).": [
+"editor/esquema_vida_protagonista.py"
+],
 "Como la venda o las esposas: se compra una vez y vale para siempre.": [
 "editor/esquema_noches.py"
 ],
@@ -14607,6 +14659,9 @@
 ],
 "Como un rey. ¿No se me nota?": [
 "juego/respuestas_datos1.py"
+],
+"Como una barba descuidada: en una entrevista resta. Las uñas pintadas, por ejemplo.": [
+"editor/esquema_vida_protagonista.py"
 ],
 "Como una ermita.": [
 "editor/esquema_iglesias.py"
@@ -15128,6 +15183,9 @@
 "Con cebolla. Cuatro raciones, y fría está igual de buena.": [
 "juego/compra.py",
 "data/datos/vida.json"
+],
+"Con cera, con hilo o con láser, para quien quiera. El vello vuelve con los días, como crece la barba: en casa te depilas gratis.": [
+"juego/menus_vida_prot.py"
 ],
 "Con cero no hay ninguna.": [
 "editor/esquema.py"
@@ -16037,7 +16095,7 @@
 "Con quién juegas. Elige abajo a alguien del local, a un amigo que te haya dado su número o a quien va contigo.": [
 "juego/ocio.py"
 ],
-"Con quién puedes coquetear. A quien no te atrae se le trata como amistad: podéis quedar, tomar algo o salir, pero sin coqueteo.": [
+"Con quién puedes coquetear, sea cual sea tu protagonista: no depende de si juegas con un hombre o con una mujer. Con «hombres», en Vida social, en Brava Cita, en la calle y en la pista del club te salen hombres para ligar, tantos como mujeres con «mujeres»; con «todos», unos y otras. A quien no te atrae se le trata como amistad: podéis quedar, tomar algo o salir, pero sin coqueteo. Si con una protagonista quieres ligar con hombres, pon aquí «hombres» o «todos».": [
 "juego/menus_juego.py"
 ],
 "Con qué tiempo": [
@@ -17535,6 +17593,9 @@
 "Cortar la chapa podrida": [
 "data/datos/talleres.json"
 ],
+"Cortarlas, limarlas y una capa de brillo. Lo básico, en casa.": [
+"data/datos/vida_protagonista.json"
+],
 "Cortarle con amabilidad": [
 "juego/dependiente.py"
 ],
@@ -17940,6 +18001,9 @@
 "Cuando se hace el silencio, Íñigo firma con la mano temblando y Salcedo sonríe. Por la ventana se ve el embalse, quieto, verde, esperando.": [
 "data/mods/rocaviva.json"
 ],
+"Cuando se pasa, se nota el descuido": [
+"editor/esquema_vida_protagonista.py"
+],
 "Cuando se pelean entre ellos, lo pagamos los vecinos.": [
 "juego/respuestas_datos1.py"
 ],
@@ -18220,6 +18284,9 @@
 "Cueva del Tuerto": [
 "data/datos/mapas/isla_tortuga.json"
 ],
+"Cuidado de estética": [
+"editor/esquema_vida_protagonista.py"
+],
 "Cuidado por ahí, que andan robando.": [
 "servidor/bots.py",
 "data/datos/gente.json"
@@ -18403,6 +18470,9 @@
 ],
 "Custodia.": [
 "data/mods/bahia_del_ocaso.json"
+],
+"Cutículas, lima y dos capas de esmalte del color que elijas. Manos de anuncio.": [
+"data/datos/vida_protagonista.json"
 ],
 "Cuál de los juegos del tiempo libre es. Con el identificador de uno del juego, tu mod lo cambia: dónde se juega, lo que cuesta y las apuestas.": [
 "editor/esquema_ocio.py"
@@ -18988,6 +19058,9 @@
 "Cómo se dice detrás del tatuaje": [
 "editor/esquema_vida_protagonista.py"
 ],
+"Cómo se dice el descuido de cada cuidado": [
+"editor/esquema_vida_protagonista.py"
+],
 "Cómo se dice la marca, de peor a mejor": [
 "editor/esquema_mejoras.py"
 ],
@@ -19149,6 +19222,7 @@
 "juego/locales.py"
 ],
 "Cómo vas ahora: ": [
+"juego/menus_vida_prot.py",
 "juego/menus_vida_prot.py"
 ],
 "Cómo vas vestido ahora mismo.": [
@@ -19160,7 +19234,7 @@
 "Cómo vas: el pelo, la barba, los tatuajes y el cuerpo, lo que suman en la calle y en una entrevista, y dónde arreglarte.": [
 "juego/menus_vida_prot.py"
 ],
-"Cómo vas: la ropa, el pelo, la barba, los tatuajes y el cuerpo.": [
+"Cómo vas: la ropa, el pelo, la barba si la tienes, la estética, los tatuajes y el cuerpo.": [
 "juego/menus_vida_prot.py"
 ],
 "Cómo vas: {deterioro_txt}": [
@@ -20978,6 +21052,29 @@
 "Dependencia: ": [
 "juego/menus_adultos.py"
 ],
+"Depilación": [
+"juego/catalogo_sonidos.py",
+"editor/esquema_vida_protagonista.py"
+],
+"Depilación con cera": [
+"data/datos/vida_protagonista.json"
+],
+"Depilación con cuchilla": [
+"data/datos/vida_protagonista.json"
+],
+"Depilación láser": [
+"data/datos/vida_protagonista.json"
+],
+"Depilación, uñas y maquillaje, para quien quiera, con su precio y su estilo. Como la barba, el vello vuelve y las uñas se estropean con los días; el maquillaje dura el día. La gente lo nota, y cuenta en la calle y en una entrevista de trabajo.": [
+"juego/menus_vida_prot.py"
+],
+"Depilarte": [
+"juego/menus_vida_prot.py"
+],
+"Depilarte, arreglarte las uñas o maquillarte": [
+"juego/menus_vida_prot.py",
+"juego/menus_vida_prot.py"
+],
 "Deportes Bravo": [
 "data/datos/vida_protagonista.json"
 ],
@@ -22772,6 +22869,9 @@
 "Dos notas graves y largas: el ferry zarpa, llega o avisa a un velero.": [
 "juego/catalogo_sonidos.py"
 ],
+"Dos notas que bajan y un tachón: al ceder un negocio se cancela lo que tenías en marcha en él, como un encargo suyo o la extorsión de una banda.": [
+"juego/catalogo_sonidos.py"
+],
 "Dos notas que bajan, suaves: has suspendido un examen. Se puede repetir.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -22958,6 +23058,12 @@
 ],
 "Duquesa": [
 "data/datos/ocio.json"
+],
+"Dura el día.": [
+"juego/menus_vida_prot.py"
+],
+"Dura unos {d} días; luego pide un repaso.": [
+"juego/menus_vida_prot.py"
 ],
 "Dura {dias}.": [
 "juego/imperio.py"
@@ -23336,6 +23442,7 @@
 "Días que dura": [
 "editor/esquema_imperio.py",
 "editor/esquema_vida_protagonista.py",
+"editor/esquema_vida_protagonista.py",
 "editor/esquema_vida_protagonista.py"
 ],
 "Días que dura un afeitado antes de que asome la barba": [
@@ -23345,6 +23452,9 @@
 "editor/esquema_honrado.py"
 ],
 "Días que dura un corte que no dice los suyos": [
+"editor/esquema_vida_protagonista.py"
+],
+"Días que dura un cuidado de estética que no dice los suyos": [
 "editor/esquema_vida_protagonista.py"
 ],
 "Días que dura un pedido": [
@@ -23463,6 +23573,9 @@
 "Días sin atenderlo tras los que se resiente": [
 "editor/esquema_locales.py"
 ],
+"Días sin depilar hasta que el vello se ve sin arreglar": [
+"editor/esquema_vida_protagonista.py"
+],
 "Días sin entrar para perder las propiedades": [
 "servidor/opciones.py"
 ],
@@ -23561,6 +23674,9 @@
 ],
 "Dónde se guarda todo, cada cuánto y cuántas copias se conservan.": [
 "servidor/opciones.py"
+],
+"Dónde se hace": [
+"editor/esquema_vida_protagonista.py"
 ],
 "Dónde se le entrega": [
 "editor/esquema_tactica.py"
@@ -23989,6 +24105,13 @@
 ],
 "El Fogón de Lola": [
 "juego/domicilio.py",
+"data/datos/vida.json"
+],
+"El GPS recalcula": [
+"juego/catalogo_sonidos.py"
+],
+"El GPS sigue con tu ruta a {nombre}, desde donde has caído.": [
+"juego/acrobacias.py",
 "data/datos/vida.json"
 ],
 "El GPS te guiará hasta la carretera, la estación o el embarcadero que lleva allí": [
@@ -27063,6 +27186,10 @@
 "El piloto se para aquí. El siguiente destino es {nombre}: {tecla} sigue con el piloto, o conduce tú.": [
 "juego/conduccion.py"
 ],
+"El piloto sigue con la ruta a {nombre} en cuanto sueltes el acelerador.": [
+"juego/acrobacias.py",
+"data/datos/vida.json"
+],
 "El piloto sigue hacia {nombre}.": [
 "juego/conduccion.py"
 ],
@@ -28164,6 +28291,12 @@
 "juego/trabajos_mundo.py",
 "data/datos/trabajos_mundo.json"
 ],
+"El vello ha vuelto y las cejas ya no tienen forma. Un repaso en casa o en el salón de belleza, y como nuev[o|a].": [
+"data/datos/vida_protagonista.json"
+],
+"El vello ha vuelto y se nota": [
+"editor/esquema_vida_protagonista.py"
+],
 "El verano es para los de fuera. Los de aquí trabajamos.": [
 "juego/respuestas_datos1.py"
 ],
@@ -29083,6 +29216,9 @@
 "editor/esquema.py",
 "editor/esquema.py"
 ],
+"En casa es gratis. F1 dice cuánto dura y qué efecto tiene": [
+"juego/menus_vida_prot.py"
+],
 "En casa no hay nadie. {n} anda con sus cosas: luego vuelve.": [
 "juego/convivencia.py",
 "data/datos/vida.json"
@@ -29090,6 +29226,9 @@
 "En casa no hay nadie: {n} está en {lugar}.": [
 "juego/convivencia.py",
 "data/datos/vida.json"
+],
+"En casa se hace gratis, en el baño.": [
+"editor/esquema_vida_protagonista.py"
 ],
 "En casa tiene comida y agua, y se le pasa el miedo. Desde aquí lo llamas para que vuelva contigo.": [
 "juego/menus_extra.py"
@@ -29232,6 +29371,13 @@
 "En el barrio, {ciudadania_txt}": [
 "juego/menus_vida.py",
 "juego/menus_vida.py"
+],
+"En el baño de casa, gratis": [
+"editor/esquema_vida_protagonista.py"
+],
+"En el baño, frente al espejo, con calma: {que}. Lo justo y sin gastar.": [
+"juego/vida_protagonista.py",
+"data/datos/vida_protagonista.json"
 ],
 "En el billar, los dardos, los bolos, el golf y la caza: suena del lado hacia el que tienes que girar, más agudo cuanto más cerca. En el barrido de la fuerza, sube y baja.": [
 "juego/catalogo_sonidos.py"
@@ -29426,6 +29572,7 @@
 "juego/menus_iglesia.py"
 ],
 "En el sillón de {n}": [
+"juego/menus_vida_prot.py",
 "juego/menus_vida_prot.py"
 ],
 "En el taller de costura se cosen bolsas de tela. El encargado pasa y te corrige la puntada sin enfadarse.": [
@@ -29696,6 +29843,9 @@
 ],
 "En la Taberna El Ancla, Amparo necesita a alguien que no sea del pueblo.": [
 "data/mods/costa_dorada.json"
+],
+"En la Taberna La Sirena hay un señor que pide la misma canción todos los viernes y se va antes de que acabe. Teo lleva dos años tocándola entera de todos modos, por si un día se queda. Te la toca ahora, sin público, con el volumen de las tres de la mañana.": [
+"data/datos/relatos_privados.json"
 ],
 "En la academia dan cursos. Nunca es tarde para aprender.": [
 "juego/respuestas_datos1.py"
@@ -30047,6 +30197,9 @@
 "En los de mercancías": [
 "editor/esquema_tren.py"
 ],
+"En los dos sitios": [
+"editor/esquema_vida_protagonista.py"
+],
 "En los hoyos con agua.": [
 "editor/esquema_ocio.py"
 ],
@@ -30396,6 +30549,9 @@
 ],
 "En un camión de bomberos abre o cierra la manguera; en una grúa engancha el coche parado de delante o de detrás, y otra vez lo suelta.": [
 "juego/mando.py"
+],
+"En un centro de estética": [
+"editor/esquema_vida_protagonista.py"
 ],
 "En un combate del gimnasio solo valen los puños.": [
 "juego/combate.py",
@@ -32817,6 +32973,9 @@
 "Eslalon entre las torres": [
 "data/datos/vida.json"
 ],
+"Esmalte negro brillante. En la calle impone; en una oficina, no tanto.": [
+"data/datos/vida_protagonista.json"
+],
 "Esmoquin": [
 "data/datos/vida.json"
 ],
@@ -33148,6 +33307,9 @@
 "juego/vida_protagonista.py",
 "data/datos/vida_protagonista.json"
 ],
+"Espuma, cuchilla y agua tibia: piernas, axilas o pecho, lo que quieras. Rápido, pero el vello vuelve enseguida.": [
+"data/datos/vida_protagonista.json"
+],
 "Espíritu a cien: derribar de un golpe": [
 "data/datos/trucos.json"
 ],
@@ -33271,6 +33433,9 @@
 ],
 "Esta versión no trae notas.": [
 "juego/menus_actualizar.py"
+],
+"Esta vez alguien se queda hasta el final. Teo apoya la guitarra en el respaldo y dice que la próxima la eliges tú, pero que antes toca un aplauso como es debido. Se lo das, de cerca.": [
+"data/datos/relatos_privados.json"
 ],
 "Esta vez vamos todos: los Aljibes, la Peña y los Vigías. Tú entras el primero, que para eso tienes la llave.": [
 "data/mods/bahia_del_ocaso.json"
@@ -34333,6 +34498,10 @@
 "Estás {v}. Fuerzas {int} por ciento, aire {int2}. ": [
 "juego/partida.py"
 ],
+"Estética: depilación, uñas y maquillaje": [
+"editor/esquema_vida_protagonista.py",
+"editor/esquema_vida_protagonista.py"
+],
 "Euforia durante un rato largo. El bajón de después hunde el ánimo.": [
 "data/datos/adultos.json"
 ],
@@ -34667,6 +34836,9 @@
 "F1 dice cómo queda y qué efecto tiene. Tienes {d} euros": [
 "juego/menus_vida_prot.py"
 ],
+"F1 dice cómo queda, cuánto dura y qué efecto tiene. Tienes {d} euros": [
+"juego/menus_vida_prot.py"
+],
 "F1 dice todas las teclas en cualquier momento, y en el menú principal está Aprender los sonidos del juego, para oír qué significa cada uno.": [
 "data/datos/misiones.json"
 ],
@@ -34792,6 +34964,9 @@
 ],
 "Faenas del campo": [
 "editor/esquema_trabajos_mundo.py"
+],
+"Falda lápiz y blusa": [
+"data/datos/vida.json"
 ],
 "Fallas el diagnóstico": [
 "editor/esquema_talleres.py"
@@ -36863,6 +37038,12 @@
 "Gaviotas, en la playa y en el puerto.": [
 "juego/catalogo_sonidos.py"
 ],
+"Gel endurecido con lámpara y un dibujo en cada uña. Aguantan semanas.": [
+"data/datos/vida_protagonista.json"
+],
+"Gemelos de plata": [
+"data/datos/vida.json"
+],
 "Gemidos graves que suben y bajan bajo el agua: el canto de una ballena.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -37461,6 +37642,9 @@
 "Gratificación o descuento por cómo ha ido el vuelo, por ciento": [
 "editor/esquema_vuelo.py"
 ],
+"Gratis, para quien quiera. El vello vuelve con los días, como la barba; las uñas se estropean; el maquillaje dura el día. En un centro de estética dura más y luce más.": [
+"juego/menus_vida_prot.py"
+],
 "Gratis, pero Salcedo tiene guardaespaldas y la policía de Puerto Bravo está a dos calles.": [
 "data/mods/rocaviva.json"
 ],
@@ -37651,6 +37835,9 @@
 ],
 "Guarda eso, que no estamos para sustos.": [
 "juego/respuestas_datos2.py"
+],
+"Guarda forestal del valle. Baja al bar de Olalla cuando acaba la ronda, pide lo de siempre y cuenta qué animales ha visto como quien da las noticias.": [
+"data/mods/penas_altas.json"
 ],
 "Guarda la información en un archivo.": [
 "editor/accesibilidad/ayuda.py"
@@ -37942,6 +38129,9 @@
 "editor/esquema_locales.py"
 ],
 "Géneros con barba": [
+"editor/esquema_vida_protagonista.py"
+],
+"Géneros en los que el vello vuelve y se nota, como la barba": [
 "editor/esquema_vida_protagonista.py"
 ],
 "Gómez Requena": [
@@ -38395,6 +38585,9 @@
 "Hacerlo tuyo": [
 "juego/menus_trucos.py"
 ],
+"Hacerte las uñas": [
+"juego/menus_vida_prot.py"
+],
 "Haces facturas de exportación por": [
 "juego/menus_imperio.py"
 ],
@@ -38612,6 +38805,10 @@
 ],
 "Has caído ante {get}. Se lleva {n} euros de lo que llevabas encima.": [
 "juego/enlinea.py"
+],
+"Has caído fuera de la calzada: el GPS sigue con {nombre}. Vuelve a una calle y te guía desde allí.": [
+"juego/acrobacias.py",
+"data/datos/vida.json"
 ],
 "Has cedido un negocio": [
 "juego/ceder.py"
@@ -40356,7 +40553,7 @@
 "Hoy los de fuera pagan al {pct} por ciento": [
 "juego/menus_imperio.py"
 ],
-"Hoy mandas tú en la oficina imaginaria. {n} asiente a todo, y a cada «sí, jefe» se le escapa la sonrisa.": [
+"Hoy mandas tú en la oficina imaginaria. {n} asiente a todo, y a cada «sí, jef[e|a]» se le escapa la sonrisa.": [
 "data/datos/noches.json"
 ],
 "Hoy me he torcido el tobillo. Los termos aguantan calientes cinco minutos, ni uno más.": [
@@ -42131,6 +42328,9 @@
 "Je... gracias.": [
 "juego/respuestas_datos2.py"
 ],
+"Jefe de cocina del Restaurante Sibarita. Perfeccionista, canta mientras emplata y prueba todo dos veces. Habla de salsas como otros hablan de amores.": [
+"data/datos/adultos.json"
+],
 "Jefe de escoltas de Íñigo": [
 "data/mods/rocaviva.json"
 ],
@@ -43791,6 +43991,9 @@
 "La denuncia sale mal": [
 "editor/esquema_limpieza.py"
 ],
+"La depilación vuelve con los días como la barba; las uñas se estropean; el maquillaje dura el día.": [
+"editor/esquema_vida_protagonista.py"
+],
 "La desaladora": [
 "data/mods/bahia_del_ocaso.json"
 ],
@@ -44379,6 +44582,9 @@
 "juego/actualizador.py",
 "juego/actualizador.py"
 ],
+"La inspección pendiente no se cancela: la sanción es tuya, no del negocio.": [
+"juego/ceder.py"
+],
 "La inspectora": [
 "data/datos/misiones_extra2.json",
 "data/datos/misiones_extra2.json",
@@ -44463,6 +44669,9 @@
 ],
 "La liga del Atlético Bravo con sus apuestas, y quedar a salvo en las escenas por partes.": [
 "servidor/opciones.py"
+],
+"La lima va y viene, luego el pincel: una capa, se seca, otra capa.": [
+"juego/menus_vida_prot.py"
 ],
 "La limpieza de la habitación": [
 "data/datos/estadio_universidad.json"
@@ -45046,7 +45255,7 @@
 "La peluquería de Modas Carmela": [
 "data/datos/vida_protagonista.json"
 ],
-"La peluquería y el estudio de tatuajes, la tele y la consola de casa, la red social y la aplicación de citas, la báscula y el cambio de protagonista. La aguja del tatuaje se repite sin corte: el final debe empalmar con el principio.": [
+"La peluquería, la estética y el estudio de tatuajes, la tele y la consola de casa, la red social y la aplicación de citas, la báscula y el cambio de protagonista. La aguja del tatuaje se repite sin corte: el final debe empalmar con el principio.": [
 "juego/catalogo_sonidos.py"
 ],
 "La penitencia será devolver: dejar dinero para los pobres.": [
@@ -45210,6 +45419,9 @@
 ],
 "La policía te pasa por alto parte de las faltas": [
 "juego/honrado.py"
+],
+"La policía tiene precintado tu taller: hasta que lo abran, dentro de {n} días, no se puede traspasar.": [
+"juego/ceder.py"
 ],
 "La policía ya sabe que hay dueño nuevo. Despístala.": [
 "data/datos/misiones_extra2.json"
@@ -45866,7 +46078,7 @@
 "editor/esquema.py",
 "editor/esquema.py"
 ],
-"La vida del protagonista (issue 60, 1.8.2): números y frases, cortes de pelo, barbas, tatuajes y sus zonas, los estudios en lugares que ya existen, los canales de la tele, los programas, las preguntas del concurso, los juegos de la consola, los sucesos que cuentan la tele y la red, lo que se puede publicar, los perfiles de la aplicación de citas y los trabajos a dos entre tus protagonistas. Los mods se mezclan por id.": [
+"La vida del protagonista (issue 60, 1.8.2): números y frases, cortes de pelo, barbas, la estética (depilación, uñas y maquillaje, para todos), tatuajes y sus zonas, los estudios en lugares que ya existen, los canales de la tele, los programas, las preguntas del concurso, los juegos de la consola, los sucesos que cuentan la tele y la red, lo que se puede publicar, los perfiles de la aplicación de citas y los trabajos a dos entre tus protagonistas. Los mods se mezclan por id.": [
 "data/datos/vida_protagonista.json"
 ],
 "La vida del protagonista: números y frases": [
@@ -46285,6 +46497,9 @@
 "Las consecuencias están apagadas: el prestigio solo cuenta en la paga, el banco y la policía, como antes": [
 "juego/honrado.py"
 ],
+"Las copas se quedan a medio secar en el escurridor. El último estribillo te lo canta muy bajo, al oído, y esa vez no cambia ni una palabra.": [
+"data/datos/relatos_privados.json"
+],
 "Las coplas de siempre.": [
 "juego/menus_iglesia.py"
 ],
@@ -46662,6 +46877,13 @@
 "juego/museos.py",
 "data/datos/museos.json"
 ],
+"Las uñas se han estropeado": [
+"editor/esquema_vida_protagonista.py"
+],
+"Las uñas ya no son lo que eran: el esmalte se ha saltado y se nota. Arréglatelas en casa o en un centro de estética.": [
+"juego/vida_protagonista.py",
+"data/datos/vida_protagonista.json"
+],
 "Las velas en una romántica, el aceite en una tranquila...": [
 "editor/esquema_noches.py"
 ],
@@ -46716,6 +46938,9 @@
 ],
 "Le atienden en la estación": [
 "editor/esquema_tren.py"
+],
+"Le besas la media luna. Rubén se ríe por lo bajo, dice que eso no estaba en la carta y te pide que repitas el plato.": [
+"data/datos/relatos_privados.json"
 ],
 "Le cierras la cartera con la mano. En la lonja se va a saber.": [
 "data/datos/misiones.json"
@@ -47201,8 +47426,14 @@
 "Le preguntas antes": [
 "editor/esquema_noches.py"
 ],
+"Le prometes avisar la próxima vez. No lo haces. Teo tampoco protesta, y la postal acaba siendo lo de menos.": [
+"data/datos/relatos_privados.json"
+],
 "Le quitas el rango de mano derecha, si lo tenía: ya no podrá invitar, sacar de la caja, reclamar barrios ni declarar guerras.": [
 "juego/menus_enlinea.py"
+],
+"Le quitas la libreta de las manos y la dejas en la mesa. Esta noche, le dices, se cocina sin receta. Rubén obedece y, por una vez, no mira el reloj.": [
+"data/datos/relatos_privados.json"
 ],
 "Le quitas los galones a {n}: vuelve a ser {rango}. No te lo va a perdonar fácil.": [
 "juego/banda_propia.py",
@@ -47624,6 +47855,9 @@
 "Lijarlo entero": [
 "data/datos/talleres.json"
 ],
+"Lima de uñas": [
+"juego/catalogo_sonidos.py"
+],
 "Limonada": [
 "data/datos/vida.json"
 ],
@@ -47749,6 +47983,7 @@
 "editor/ventana.py"
 ],
 "Listo: {c}. Pagas {e}. {a}": [
+"juego/menus_vida_prot.py",
 "juego/menus_vida_prot.py"
 ],
 "Literas, mantas gordas y una chimenea que no se apaga.": [
@@ -49095,6 +49330,9 @@
 "editor/esquema_banda_propia.py"
 ],
 "Lo justo para el chiringuito.": [
+"data/datos/vida.json"
+],
+"Lo justo para la arena, y el pareo para el chiringuito.": [
 "data/datos/vida.json"
 ],
 "Lo justo, sin adornos.": [
@@ -50851,6 +51089,10 @@
 "Lo que tienes en el cuerpo, si está subiendo, en lo más fuerte o bajando, y los segundos que le quedan a cada efecto. Detrás de algunos llega un bajón.": [
 "juego/menus_adultos.py"
 ],
+"Lo que tienes en marcha en {local} se cancela al momento si lo cedes: {lista}.": [
+"juego/ceder.py",
+"data/datos/mejoras_foro.json"
+],
 "Lo que tienes guardado en la cocina de esa casa. Para cocinar, comer o guardar la compra hay que ir allí.": [
 "juego/menus_cocina.py"
 ],
@@ -52032,6 +52274,9 @@
 "Los rivales": [
 "editor/esquema_estadio_universidad.py"
 ],
+"Los rizos de siempre, cortados en seco y con espuma para que no se encrespen.": [
+"data/datos/vida_protagonista.json"
+],
 "Los saltos con rampa que llevas hechos y los que te faltan, con una pista de dónde están; tus medallas de las escuelas, tus marcas con el paracaídas, las carreras aéreas y lo que has sacado de los pecios.": [
 "juego/menus_juego.py"
 ],
@@ -52398,6 +52643,12 @@
 "Luego pide un repaso, y al doble ya está sin arreglar.": [
 "editor/esquema_vida_protagonista.py"
 ],
+"Luego pide un repaso, y al doble ya no se nota.": [
+"editor/esquema_vida_protagonista.py"
+],
+"Luego pide un repaso, y al doble ya no se nota. El maquillaje, medio día: lo que queda de hoy.": [
+"editor/esquema_vida_protagonista.py"
+],
 "Luego se pasa sola, sin castigo.": [
 "editor/esquema_iglesias.py"
 ],
@@ -52527,10 +52778,13 @@
 "Lámpara de minero": [
 "data/mods/penas_altas.json"
 ],
+"Lápiz negro difuminado y labios granate. Da miedo y gusta a partes iguales. Dura el día.": [
+"data/datos/vida_protagonista.json"
+],
 "Láser": [
 "juego/catalogo_sonidos.py"
 ],
-"Láser médico: más caro, más seguro.": [
+"Láser médico, para quitar tatuajes o para la depilación: más caro, más seguro.": [
 "data/datos/vida_protagonista.json"
 ],
 "Lázaro": [
@@ -52803,6 +53057,9 @@
 "Mangueras fuera. Aguanta junto al fuego unos segundos.": [
 "juego/trabajos.py"
 ],
+"Manicura con esmalte": [
+"data/datos/vida_protagonista.json"
+],
 "Mano con la mecánica desde la que las pruebas dicen a qué te suena": [
 "editor/esquema_talleres.py"
 ],
@@ -52874,6 +53131,19 @@
 ],
 "Maquetas de barcos, un esqueleto de ballena y la historia del pirata Tuerto, que escondió su tesoro en Isla Tortuga.": [
 "data/datos/ciudad.json"
+],
+"Maquillaje": [
+"juego/catalogo_sonidos.py",
+"editor/esquema_vida_protagonista.py"
+],
+"Maquillaje de noche": [
+"data/datos/vida_protagonista.json"
+],
+"Maquillaje natural": [
+"data/datos/vida_protagonista.json"
+],
+"Maquillarte": [
+"juego/menus_vida_prot.py"
 ],
 "Maquinilla": [
 "juego/catalogo_sonidos.py"
@@ -53594,6 +53864,9 @@
 "juego/misvehiculos.py",
 "data/datos/vida.json"
 ],
+"Mechas de color": [
+"data/datos/vida_protagonista.json"
+],
 "Mecánica": [
 "data/datos/estadio_universidad.json"
 ],
@@ -53639,6 +53912,9 @@
 ],
 "Media hora.": [
 "data/datos/vida.json"
+],
+"Media melena recta": [
+"data/datos/vida_protagonista.json"
 ],
 "Media vuelta. Ahora vas hacia el {v}.": [
 "juego/conduccion.py"
@@ -57291,6 +57567,9 @@
 "Nico": [
 "data/datos/vida_protagonista.json"
 ],
+"Nicolás": [
+"data/mods/costa_dorada.json"
+],
 "Niebla": [
 "juego/persecucion.py",
 "data/datos/vida.json"
@@ -60565,6 +60844,12 @@
 "Ojo: dicen que el del atraco de hoy es {tu}. Yo no me cruzaría con él.": [
 "data/datos/vida_protagonista.json"
 ],
+"Ojos ahumados y labios oscuros": [
+"data/datos/vida_protagonista.json"
+],
+"Ojos marcados, piel luminosa y labios con color. Para salir y que te miren. Dura el día.": [
+"data/datos/vida_protagonista.json"
+],
 "Ola de robos de vehículos: ya van {vehiculos_robados} denuncias. La policía busca a un único sospechoso.": [
 "juego/extras2.py"
 ],
@@ -61716,6 +62001,9 @@
 "Para el dinero que no puedes justificar: compras fichas, juegas un poco y cobras como premio. Se pierde algo, y hay tope al día.": [
 "juego/menus_capo.py"
 ],
+"Para el día o para la noche. Dura lo que queda del día; en casa también te maquillas, gratis.": [
+"juego/menus_vida_prot.py"
+],
 "Para el paseo marítimo.": [
 "data/datos/vida.json"
 ],
@@ -62719,6 +63007,9 @@
 "Pasada la medianoche, entre dos golpes de mar, se oyó una voz débil: «Punta Gris, Punta Gris, vemos la luz». Rosario se agarró a la mesa. Les fue cantando las rocas una a una, como quien guía a un ciego por su propia casa.": [
 "data/datos/estadio_universidad.json"
 ],
+"Pasadas de lima, de ida y vuelta, y el clic del bote de esmalte: te arreglas las uñas.": [
+"juego/catalogo_sonidos.py"
+],
 "Pasadas esas victorias, el premio y la dureza del rival ya no suben más. De serie, 10.": [
 "editor/esquema.py"
 ],
@@ -63522,7 +63813,7 @@
 "Pelota, pesas de hierro fundido y combates en fiestas.": [
 "data/mods/penas_altas.json"
 ],
-"Peluquería o estudio de tatuajes": [
+"Peluquería, centro de estética o estudio de tatuajes": [
 "editor/esquema_vida_protagonista.py"
 ],
 "Peluquerías y estudios de tatuajes": [
@@ -63543,6 +63834,9 @@
 "juego/menus_vida_prot.py"
 ],
 "Pendiente de brillante": [
+"data/datos/vida.json"
+],
+"Pendientes de aro": [
 "data/datos/vida.json"
 ],
 "Penitencia": [
@@ -64407,6 +64701,9 @@
 "Plan para una cita": [
 "editor/esquema.py"
 ],
+"Planas, cómodas y con un lazo pequeño. Para andar todo el día.": [
+"data/datos/vida.json"
+],
 "Planchas calientes y sin una arruga. A las seis está en todos los quioscos.": [
 "data/mods/bahia_del_ocaso.json"
 ],
@@ -65057,6 +65354,9 @@
 ],
 "Por el eco de sus propios gritos.": [
 "data/datos/museos.json"
+],
+"Por encima de los hombros, recta y con las puntas igualadas. Va con todo.": [
+"data/datos/vida_protagonista.json"
 ],
 "Por encima del puente": [
 "editor/esquema_vehiculos.py"
@@ -68315,7 +68615,8 @@
 "editor/esquema.py",
 "editor/esquema_banda_propia.py",
 "editor/esquema_imperio.py",
-"editor/esquema_trucos.py"
+"editor/esquema_trucos.py",
+"editor/esquema_vida_protagonista.py"
 ],
 "Qué es este programa.": [
 "panel_servidor/ventana.py"
@@ -68331,6 +68632,9 @@
 ],
 "Qué es. Un atraco de los de siempre, a un banco, a un local con caja o a un proveedor, lo puedes preparar antes si tienes a gente de tu banda al lado. No es obligatorio: sin prepararlo, el atraco es el de siempre.": [
 "juego/golpes.py"
+],
+"Qué estética hace, si no es toda": [
+"editor/esquema_vida_protagonista.py"
 ],
 "Qué ha traído cada versión de cada componente publicado, lo tengas o no: un idioma, unas voces, un pack de sonidos o un mod. Intro abre uno y lees sus versiones, de la más nueva a la más antigua. Hace falta conexión.": [
 "juego/menus_actualizar.py"
@@ -69819,7 +70123,7 @@
 "Renunciar al encargo": [
 "juego/tactica.py"
 ],
-"Renuncias a él sin desmantelarlo: su gente sigue en sus puestos, lo que da sigue igual y tus mejoras se quedan. Tú dejas de cobrarlo y de pagar impuestos por él, y vuelves a entrar como un cliente más. A cambio, el barrio te lo agradece, en la calle te respetan más, la gente lo recuerda y, si lo llevaste el tiempo suficiente, te pagan por la marca que dejaste. Antes de confirmar se dice todo.": [
+"Renuncias a él sin desmantelarlo: su gente sigue en sus puestos, lo que da sigue igual y tus mejoras se quedan. Tú dejas de cobrarlo y de pagar impuestos por él, y vuelves a entrar como un cliente más. A cambio, el barrio te lo agradece, en la calle te respetan más, la gente lo recuerda y, si lo llevaste el tiempo suficiente, te pagan por la marca que dejaste. Lo que tengas en marcha en ese negocio (un encargo o un pedido suyo, la extorsión de una banda, los coches de tu taller) no lo impide: se cancela al momento al cederlo. Antes de confirmar se dice todo, también qué se cancela.": [
 "juego/menus_mejoras.py"
 ],
 "Renuncias al encargo": [
@@ -70398,6 +70702,9 @@
 "Rivales en la mesa": [
 "editor/esquema_ocio.py"
 ],
+"Rizos definidos": [
+"data/datos/vida_protagonista.json"
+],
 "Riñonera": [
 "data/datos/vida.json"
 ],
@@ -70735,6 +71042,7 @@
 "data/datos/misiones_extra2.json"
 ],
 "Rubén": [
+"data/datos/adultos.json",
 "data/datos/vida_protagonista.json"
 ],
 "Rubén Saldaña": [
@@ -70742,6 +71050,18 @@
 ],
 "Rubén Saldaña. Trabajaba para mí y vendía mis nombres a quien pagase más.": [
 "data/mods/el_diablo.json"
+],
+"Rubén apunta en una libreta con manchas de aceite los platos que nunca ha servido. Hay uno con tu nombre, tachado tres veces. Le preguntas por qué. «Porque cada vez que lo pruebo me sale distinto, según cómo me hayas mirado ese día.» Cierra la libreta de golpe, como si hubiera hablado de más.": [
+"data/datos/relatos_privados.json"
+],
+"Rubén se queda mirando el techo con un brazo bajo la nuca. «Mañana tengo cuarenta cubiertos y no me acuerdo de ninguno», murmura. Te busca la mano a ciegas y la encuentra a la primera.": [
+"data/datos/adultos.json"
+],
+"Rubén tiene una quemadura vieja en el dorso de la mano, con forma de media luna. La ganó la noche que abrió el Sibarita, sacando una bandeja del horno sin trapo porque el jefe de sala gritaba que la mesa seis se iba. En la mesa seis estaban sus padres. No se fueron. Pidieron dos postres.": [
+"data/datos/relatos_privados.json"
+],
+"Rubén trae en un táper la salsa que ha descartado hoy. Según él le falta algo, y no sabe qué. Te da a probar con una cucharilla y espera tu veredicto con los brazos cruzados, como si fueras de la guía. Le dices que le falta un poco de paciencia. Se queda mirándote, ofendido y encantado a la vez.": [
+"data/datos/relatos_privados.json"
 ],
 "Rueda cambiada. Vuelve a rodar bien.": [
 "juego/menus_juego.py"
@@ -70855,6 +71175,9 @@
 ],
 "Ruta de contrabando": [
 "editor/esquema_imperio.py"
+],
+"Ruta recalculada desde donde has caído: sigues hacia {nombre}.": [
+"data/datos/vida.json"
 ],
 "Rutas de contrabando": [
 "editor/esquema_imperio.py"
@@ -72279,6 +72602,9 @@
 "Se alegra de oírte.": [
 "juego/menus_adultos.py"
 ],
+"Se alisa la tira y un tirón seco que rasga: te depilas, con cera en un centro de estética o en casa.": [
+"juego/catalogo_sonidos.py"
+],
 "Se apaga la luz. Lo que pasa después es solo vuestro.": [
 "juego/laboratorio.py"
 ],
@@ -72355,6 +72681,9 @@
 ],
 "Se cambia en Opciones, en Vida, reputación y consecuencias. Apagado deja el juego como en versiones anteriores; suave es lo de serie.": [
 "juego/menus_honrado.py"
+],
+"Se cancela lo que tenías en marcha": [
+"juego/catalogo_sonidos.py"
 ],
 "Se cansa": [
 "editor/esquema_policia.py"
@@ -72628,7 +72957,7 @@
 "Se ha perdido la conexión con la partida de tu amigo. ": [
 "juego/online.py"
 ],
-"Se hace al momento y no se puede deshacer.": [
+"Se hace al momento y no se puede deshacer. Lo que tengas en marcha en ese negocio, dicho en el título, se cancela a la vez.": [
 "juego/menus_mejoras.py"
 ],
 "Se hace con maquinilla": [
@@ -75432,7 +75761,7 @@
 "Sirenas en el paseo": [
 "data/mods/costa_dorada.json"
 ],
-"Sirve para saber a quién le puedes gustar. Si prefieres no decirlo, le puedes gustar a cualquiera.": [
+"Sirve para saber a quién le puedes gustar: a la gente de la calle y de la pista del club le gustan unos los hombres, otros las mujeres y otros los dos, y en Brava Cita cada perfil dice a quién busca. Si prefieres no decirlo, en la calle le puedes gustar a cualquiera, y en Brava Cita cuenta el de tu protagonista. No cambia quién te atrae a ti: eso es Me atraen.": [
 "juego/menus_juego.py"
 ],
 "Sisa": [
@@ -75541,6 +75870,9 @@
 ],
 "Socorrismo, ambulancia, bomberos y vigilancia. Empleo de confianza: piden la ficha limpia.": [
 "data/datos/vida.json"
+],
+"Socorrista en verano y camarero de la Sala Marejada en invierno. Nada cada mañana hasta la boya, llueva o no, y se ríe con todo el cuerpo.": [
+"data/mods/costa_dorada.json"
 ],
 "Sois pareja": [
 "juego/menus_adultos.py"
@@ -78364,6 +78696,10 @@
 "Te ha visto una patrulla.": [
 "juego/enlinea.py"
 ],
+"Te ha vuelto a salir el vello y las cejas piden un repaso: ya se nota. Depílate en casa o pásate por un centro de estética.": [
+"juego/vida_protagonista.py",
+"data/datos/vida_protagonista.json"
+],
 "Te habla de su perro, de su nieto y de su espalda.": [
 "data/datos/vida.json"
 ],
@@ -78390,6 +78726,9 @@
 ],
 "Te haces agente. Hace falta que los vecinos te aprecien algo y que no te busque nadie. Después, en cualquier comisaría empiezas el turno: te dan un coche patrulla y la emisora te pasa avisos. Cada aviso resuelto se paga, y con ellos asciendes. Si delinques, te quitan la placa.": [
 "juego/agente.py"
+],
+"Te haces algo de estética en casa": [
+"editor/esquema_vida_protagonista.py"
 ],
 "Te haces la prueba. Todo está bien.": [
 "juego/intimidad.py"
@@ -78597,6 +78936,9 @@
 "Te levantas antes de que acabe: el corte se queda a medio repasar.": [
 "juego/menus_vida_prot.py"
 ],
+"Te levantas antes de que acabe: se queda a medias y durará menos.": [
+"juego/menus_vida_prot.py"
+],
 "Te levantas con {f} fichas: {r}. Tienes {v}.": [
 "juego/ocio_poquer.py"
 ],
@@ -78784,6 +79126,10 @@
 ],
 "Te lo guardas todo. Ya habrá tiempo de ser generoso.": [
 "data/datos/misiones_extra.json"
+],
+"Te lo haces tú en casa: {que}. No es como en el salón, pero apaña.": [
+"juego/vida_protagonista.py",
+"data/datos/vida_protagonista.json"
 ],
 "Te lo ingresan en el banco": [
 "juego/extras3.py"
@@ -78976,6 +79322,9 @@
 ],
 "Te pone el nivel de búsqueda más alto y llega el helicóptero, para practicar a esconderte de él.": [
 "data/datos/trucos.json"
+],
+"Te ponen el espejo delante para que lo veas. {d}": [
+"juego/menus_vida_prot.py"
 ],
 "Te ponen el espejo detrás para que lo veas. {d}": [
 "juego/menus_vida_prot.py"
@@ -79269,6 +79618,9 @@
 "data/datos/museos.json"
 ],
 "Te sientas en el sillón y te ponen la capa. Pides: {c}.": [
+"juego/menus_vida_prot.py"
+],
+"Te sientas en el sillón. Pides: {c}.": [
 "juego/menus_vida_prot.py"
 ],
 "Te sientas en la mesa y cada apuesta te cuesta {a} euros. Lo que ganas depende de a qué apuestes.": [
@@ -79710,7 +80062,20 @@
 "data/datos/museos.json"
 ],
 "Teo": [
+"data/datos/adultos.json",
 "data/datos/gente.json"
+],
+"Teo afina la guitarra de oído con el pitido del microondas. Jura que da un la perfecto. Te hace callar con un dedo, calienta un vaso de leche que nadie se va a beber y gira la clavija hasta que las dos notas se abrazan. «Ya está. Ahora esta guitarra sabe dónde vives.»": [
+"data/datos/relatos_privados.json"
+],
+"Teo reparte el correo del puerto y sabe quién espera cartas y quién las teme. A una vecina le lleva cada semana una postal que se escribe ella misma: lo sabe por la letra, y nunca se lo ha dicho. Le dices que es lo más bonito que has oído en días. Se queda tan desarmado que tropieza con su propia funda. «Avísame antes de decir esas cosas. Tengo el corazón muy poco ensayado.»": [
+"data/datos/relatos_privados.json"
+],
+"Teo tararea algo con los ojos cerrados, tan bajo que casi no se oye. Cuando le preguntas qué es, se encoge de hombros. «Todavía no tiene nombre. Ha empezado esta noche.»": [
+"data/datos/adultos.json"
+],
+"Teo tiene las yemas de la mano izquierda duras como el cuero de tanto pisar cuerdas. Te deja tocarlas y te reta a adivinar cuál es la más vieja. Aciertas por la forma en que aparta la mano: el meñique, el que aprendió con una guitarra de cuerdas de pescar porque en casa no había para otras.": [
+"data/datos/relatos_privados.json"
 ],
 "Tercer anillo, en metros": [
 "editor/esquema_vehiculos.py"
@@ -80560,11 +80925,17 @@
 "Toca encontrar la avería.": [
 "juego/menus_taller.py"
 ],
+"Toca la guitarra en la Taberna La Sirena los viernes y reparte el correo del puerto el resto de la semana. Tímido hasta que sube al escenario; después, no hay quien lo calle.": [
+"data/datos/adultos.json"
+],
 "Toca mirar las fechas en {seccion}: algo va a caducar.": [
 "data/datos/vida.json"
 ],
 "Toca recoger las herramientas": [
 "editor/esquema_talleres.py"
+],
+"Toca tres acordes y se le olvida el resto de la canción en cuanto te sientas a su lado. Deja la guitarra en el suelo con mucho cuidado, como quien acuesta a un niño, y te dedica la parte que faltaba sin necesidad de cuerdas.": [
+"data/datos/relatos_privados.json"
 ],
 "Tocas el claxon, o te lo toca otro conductor. Tu chófer lo toca dos veces al llegar, y tu mecánico cuando te deja un vehículo.": [
 "juego/catalogo_sonidos.py"
@@ -80745,6 +81116,9 @@
 ],
 "Todo el mundo te cae bien y la música se mete en el cuerpo. Tienes ganas de contarle a alguien lo que sientes.": [
 "data/datos/sustancias.json"
+],
+"Todo el pelo atrás, tirante y brillante. Práctica y con carácter.": [
+"data/datos/vida_protagonista.json"
 ],
 "Todo el pleno te mira. ¿Cómo hablas?": [
 "data/datos/misiones_honrada.json"
@@ -81533,6 +81907,15 @@
 "Tranvía, dentro de una ciudad": [
 "editor/esquema_tren.py"
 ],
+"Tras caer fuera de la calzada, con el GPS marcado": [
+"editor/esquema_vehiculos.py"
+],
+"Tras caer, el GPS sigue con la ruta": [
+"editor/esquema_vehiculos.py"
+],
+"Tras caer, el piloto sigue con la ruta": [
+"editor/esquema_vehiculos.py"
+],
 "Tras disolver tu banda, las bandas aún se acuerdan de ti: unos {d} días más.": [
 "juego/banda_propia.py"
 ],
@@ -81708,6 +82091,9 @@
 "Tres años. Tres años por una nota.": [
 "data/datos/misiones_extra2.json"
 ],
+"Tres barridos suaves de brocha y una polvera que se cierra: te maquillas.": [
+"juego/catalogo_sonidos.py"
+],
 "Tres cajas: una al Mesón, otra a la Posada y otra a la Despensa de la Parroquia, que esa va de regalo.": [
 "data/mods/valdeolmos.json"
 ],
@@ -81767,6 +82153,9 @@
 "data/datos/museos.json"
 ],
 "Tres pitidos agudos y cortos: la mina ya está armada.": [
+"juego/catalogo_sonidos.py"
+],
+"Tres pitidos cortos que suben y un acorde suave: el GPS calcula de nuevo la ruta desde donde estás, por ejemplo al caer de un salto con rampa, y sigue guiándote.": [
 "juego/catalogo_sonidos.py"
 ],
 "Tres pitidos electrónicos, el último largo: la máquina ha leído el coche y da su código.": [
@@ -82525,6 +82914,9 @@
 ],
 "Tu pedido de {local} llega a {donde} en unos {falta} minutos.": [
 "juego/domicilio.py"
+],
+"Tu pelo, tu barba si la tienes, la estética, tus tatuajes y, si está activado, tu cuerpo.": [
+"juego/menus_vida_prot.py"
 ],
 "Tu pelo, tu barba, tus tatuajes y, si está activado, tu cuerpo.": [
 "juego/menus_vida_prot.py"
@@ -84094,6 +84486,9 @@
 "Un hilo que abrió un jugador en el foro internacional de audiojuegos.": [
 "data/datos/comunidad.json"
 ],
+"Un hilo que va y viene y deja las cejas con forma, y la cara limpia. Se nota en la mirada.": [
+"data/datos/vida_protagonista.json"
+],
 "Un hombre": [
 "juego/calle.py",
 "editor/esquema_policia.py"
@@ -84595,6 +84990,9 @@
 "Un pleno suma {a} de más y un semipleno, {b}. Pulsa Intro para coger la bola y apuntar.": [
 "juego/ocio_juegos.py"
 ],
+"Un poco de base, las pestañas y un tono suave en los labios. Buena cara sin que se note. Dura el día.": [
+"data/datos/vida_protagonista.json"
+],
 "Un prado escondido en Fuentefría, al final del valle. Lejos y vigilado: vuela bajo o arriesga la carretera.": [
 "data/datos/vida.json"
 ],
@@ -84753,7 +85151,7 @@
 "Un señor mayor, bajito y con gafas de pasta, traje gris y un maletín que no suelta nunca. Habla muy educado.": [
 "data/datos/vida.json"
 ],
-"Un sillón al fondo de la tienda. Carmela corta y su sobrino afeita.": [
+"Un sillón al fondo de la tienda. Carmela corta, su sobrino afeita y su sobrina se encarga de la depilación, las uñas y el maquillaje.": [
 "data/datos/vida_protagonista.json"
 ],
 "Un sitio donde guardar cajas del contrabando y armas del taller, a salvo de las redadas de allí. Aquí solo puede haber redada si hay redada en la discoteca.": [
@@ -85249,6 +85647,9 @@
 ],
 "Una botica pequeña con olor a eucalipto.": [
 "data/mods/penas_altas.json"
+],
+"Una brocha suave por la cara, el lápiz en los ojos y un toque de color en los labios.": [
+"juego/menus_vida_prot.py"
 ],
 "Una brújula": [
 "data/datos/vida_protagonista.json"
@@ -85814,6 +86215,9 @@
 ],
 "Una línea del resumen de tu vida en la partida. Con flecha abajo pasas a la siguiente.": [
 "juego/menus_vida.py"
+],
+"Una manicura, uñas de gel o pintadas. Con los días el esmalte se salta y se nota: en casa te las arreglas gratis.": [
+"juego/menus_vida_prot.py"
 ],
 "Una mano iba hacia el botón de la alarma. No ha llegado.": [
 "juego/golpes.py",
@@ -87114,6 +87518,9 @@
 "juego/imperio.py",
 "data/datos/vida.json"
 ],
+"Unas mechas de color vivo sobre tu pelo de siempre. Se ven desde la otra acera.": [
+"data/datos/vida_protagonista.json"
+],
 "Unas monedas caen en una caja de madera y tintinean entre ellas: das en la colecta o en el cepillo, o alguien lo vacía.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -87447,6 +87854,9 @@
 "Uno por línea: comisaria, hospital, hotel, bar, taberna...": [
 "editor/esquema_defensa.py"
 ],
+"Uno por línea: depilacion, unas o maquillaje. Sin valor, todo.": [
+"editor/esquema_vida_protagonista.py"
+],
 "Uno por línea: el estilo, un signo igual y el número.": [
 "editor/esquema_vida_protagonista.py"
 ],
@@ -87467,6 +87877,9 @@
 ],
 "Uno por línea: el principio del nombre de los sonidos, como disparo_ o motor_. Las señales de orientación nunca entran en un grupo.": [
 "editor/esquema_acustica.py"
+],
+"Uno por línea: el tipo (depilacion, unas o maquillaje), un signo igual y cómo se dice.": [
+"editor/esquema_vida_protagonista.py"
 ],
 "Uno por línea: modelo=euros, por ejemplo autobus=1800. Vale para los modelos que no tienen valor de mercado.": [
 "editor/esquema.py"
@@ -87526,6 +87939,9 @@
 ],
 "Unos días después de prometeros. Una ceremonia sencilla con la familia y los amigos. Los vecinos lo ven con buenos ojos.": [
 "juego/menus_adultos.py"
+],
+"Unos fogonazos de luz que pican como gomas elásticas. Cara, pero el vello tarda meses en volver.": [
+"data/datos/vida_protagonista.json"
 ],
 "Unos matones molestan al proveedor de Encarna en la lonja.": [
 "data/datos/misiones.json"
@@ -87627,6 +88043,18 @@
 ],
 "Uy, si te contara lo que me hizo ayer el pequeño...": [
 "juego/respuestas_datos1.py"
+],
+"Uñas": [
+"editor/esquema_vida_protagonista.py"
+],
+"Uñas de gel decoradas": [
+"data/datos/vida_protagonista.json"
+],
+"Uñas limadas y esmalte transparente": [
+"data/datos/vida_protagonista.json"
+],
+"Uñas pintadas de negro": [
+"data/datos/vida_protagonista.json"
 ],
 "Va a la mochila al robar el coche o al romper la ventanilla, y se vende en una casa de empeños.": [
 "editor/esquema_tactica.py"
@@ -91596,6 +92024,9 @@
 "Zapatillas, botas, zapatos de vestir, tacones, sandalias... Si va con el estilo de la ropa, vas conjuntado.": [
 "juego/vestuario.py"
 ],
+"Zapatos de salón": [
+"data/datos/vida.json"
+],
 "Zapatos de tacón": [
 "data/datos/vida.json"
 ],
@@ -92670,6 +93101,9 @@
 "coacciones a un comerciante": [
 "juego/locales.py"
 ],
+"cobrar como dueño el remolque que llevas: se cobra como en cualquier taller": [
+"juego/ceder.py"
+],
 "cobrarles un tributo": [
 "juego/pactos.py"
 ],
@@ -93332,6 +93766,13 @@
 "dependiente de tienda de ropa": [
 "data/datos/vida.json"
 ],
+"depilacion=el vello sin arreglar": [
+"juego/vida_protagonista.py",
+"data/datos/vida_protagonista.json"
+],
+"depilación": [
+"juego/menus_vida_prot.py"
+],
 "deporte=deportivo": [
 "juego/vestuario.py"
 ],
@@ -93807,6 +94248,9 @@
 "el archivo {archivo}": [
 "juego/actualizador.py"
 ],
+"el arreglo descuidado": [
+"juego/vida_protagonista.py"
+],
 "el asalto": [
 "juego/menus_adultos.py"
 ],
@@ -93945,6 +94389,9 @@
 "el cobrador": [
 "data/mods/noches_de_neon.json"
 ],
+"el coche a medio restaurar": [
+"juego/ceder.py"
+],
 "el coche de Rufino": [
 "data/mods/rocaviva.json"
 ],
@@ -93964,9 +94411,15 @@
 "juego/gente.py",
 "data/datos/gente.json"
 ],
+"el coche remolcado que espera: lo arregla su gente": [
+"juego/ceder.py"
+],
 "el coche rojo": [
 "juego/gente.py",
 "data/datos/gente.json"
+],
+"el coche ya restaurado: te lo quedas, aparcado en la puerta": [
+"juego/ceder.py"
 ],
 "el colegio|la escuela|los estudios|estudias|has estudiado|la universidad|los profesores|los deberes|aprender|un curso|la academia": [
 "juego/respuestas_datos1.py"
@@ -94108,6 +94561,7 @@
 "juego/menus_iglesia.py"
 ],
 "el espejo": [
+"juego/menus_vida_prot.py",
 "juego/menus_vida_prot.py"
 ],
 "el estado": [
@@ -94572,6 +95026,9 @@
 "el todoterreno del ingeniero": [
 "data/mods/penas_altas.json"
 ],
+"el trabajo": [
+"juego/menus_vida_prot.py"
+],
 "el tractor con remolque": [
 "data/mods/valdeolmos.json"
 ],
@@ -94608,6 +95065,9 @@
 ],
 "el veinte": [
 "data/datos/ocio.json"
+],
+"el vello empieza a asomar": [
+"juego/vida_protagonista.py"
 ],
 "el vendedor": [
 "juego/menus_museo.py"
@@ -95019,13 +95479,28 @@
 "esa barba larga": [
 "data/datos/vida_protagonista.json"
 ],
+"esa coleta": [
+"data/datos/vida_protagonista.json"
+],
+"esa manicura": [
+"data/datos/vida_protagonista.json"
+],
+"esa media melena": [
+"data/datos/vida_protagonista.json"
+],
 "esa melena": [
 "data/datos/vida_protagonista.json"
 ],
 "esa perilla": [
 "data/datos/vida_protagonista.json"
 ],
+"esas mechas": [
+"data/datos/vida_protagonista.json"
+],
 "esas trenzas": [
+"data/datos/vida_protagonista.json"
+],
+"esas uñas de gel": [
 "data/datos/vida_protagonista.json"
 ],
 "escalera": [
@@ -95067,6 +95542,12 @@
 "ese degradado": [
 "data/datos/vida_protagonista.json"
 ],
+"ese maquillaje": [
+"data/datos/vida_protagonista.json"
+],
+"ese maquillaje de noche": [
+"data/datos/vida_protagonista.json"
+],
 "ese rapado": [
 "data/datos/vida_protagonista.json"
 ],
@@ -95078,6 +95559,12 @@
 ],
 "esloveno": [
 "juego/i18n.py"
+],
+"esos ojos ahumados": [
+"data/datos/vida_protagonista.json"
+],
+"esos rizos": [
+"data/datos/vida_protagonista.json"
 ],
 "español": [
 "juego/i18n.py"
@@ -95459,6 +95946,9 @@
 "juego/persecucion.py",
 "juego/tactica.py"
 ],
+"gratis": [
+"juego/menus_vida_prot.py"
+],
 "griego": [
 "juego/i18n.py"
 ],
@@ -95503,6 +95993,9 @@
 "juego/menus.py"
 ],
 "h, hombre; m, mujer. Uno por línea.": [
+"editor/esquema_vida_protagonista.py"
+],
+"h, hombre; m, mujer. Uno por línea. Los demás también se pueden depilar.": [
 "editor/esquema_vida_protagonista.py"
 ],
 "ha": [
@@ -96036,6 +96529,9 @@
 "data/datos/limpieza.json"
 ],
 "la banda": [
+"juego/ceder.py",
+"juego/ceder.py",
+"juego/ceder.py",
 "juego/honrado.py"
 ],
 "la banda de antes": [
@@ -96071,6 +96567,9 @@
 ],
 "la boya roja": [
 "data/datos/vida.json"
+],
+"la brocha": [
+"juego/menus_vida_prot.py"
 ],
 "la cafetera y los refrescos": [
 "data/datos/vida.json"
@@ -96143,6 +96642,9 @@
 ],
 "la cepa": [
 "data/datos/trabajos_mundo.json"
+],
+"la cera": [
+"juego/menus_vida_prot.py"
 ],
 "la ceremonia": [
 "juego/universidad.py"
@@ -96228,6 +96730,18 @@
 ],
 "la defensa": [
 "juego/menus_justicia.py"
+],
+"la defensa del local contra {banda}": [
+"juego/ceder.py"
+],
+"la depilación": [
+"data/datos/vida_protagonista.json"
+],
+"la depilación a la cera": [
+"data/datos/vida_protagonista.json"
+],
+"la depilación láser": [
+"data/datos/vida_protagonista.json"
 ],
 "la despedida": [
 "juego/menus_iglesia.py"
@@ -96385,6 +96899,9 @@
 "la libreta de cobros": [
 "data/mods/noches_de_neon.json"
 ],
+"la lima": [
+"juego/menus_vida_prot.py"
+],
 "la limusina alquilada": [
 "data/mods/noches_de_neon.json"
 ],
@@ -96441,6 +96958,9 @@
 "la mesa del vendedor": [
 "juego/sistemas.py"
 ],
+"la misión": [
+"juego/ceder.py"
+],
 "la mitad de la mercancía": [
 "juego/capo.py"
 ],
@@ -96476,6 +96996,9 @@
 "juego/menus_museo.py",
 "juego/menus_museo.py",
 "juego/menus_museo.py"
+],
+"la oferta de {dueno} para recuperarlo": [
+"juego/ceder.py"
 ],
 "la oficina": [
 "juego/sistemas.py",
@@ -96589,6 +97112,9 @@
 ],
 "la profesora Valcárcel": [
 "data/datos/estadio_universidad.json"
+],
+"la promoción que pagaste para la discoteca": [
+"juego/ceder.py"
 ],
 "la provocación": [
 "juego/menus_justicia.py",
@@ -96826,6 +97352,9 @@
 "juego/menus_iglesia.py",
 "juego/menus_iglesia.py"
 ],
+"las cejas arregladas": [
+"data/datos/vida_protagonista.json"
+],
 "las cinco cifras: el bote": [
 "juego/loteria.py"
 ],
@@ -96902,6 +97431,9 @@
 "juego/menus_justicia.py",
 "juego/menus_justicia.py"
 ],
+"las restauraciones a medias: los coches se quedan en el taller y te pagan parte de lo que costaron": [
+"juego/ceder.py"
+],
 "las sustancias, al {pct} por ciento de su precio en la calle": [
 "juego/tactica.py"
 ],
@@ -96917,6 +97449,12 @@
 "las tuercas de las ruedas": [
 "juego/talleres.py",
 "data/datos/talleres.json"
+],
+"las uñas arregladas": [
+"data/datos/vida_protagonista.json"
+],
+"las uñas negras": [
+"data/datos/vida_protagonista.json"
 ],
 "las vitrinas": [
 "juego/sistemas.py"
@@ -97096,6 +97634,9 @@
 "lo que quieras": [
 "juego/escuelas.py"
 ],
+"lo que te pide {banda} por «proteger» el negocio": [
+"juego/ceder.py"
+],
 "lo que toca: el coche siguiente, el presupuesto, el paso siguiente de desmontar o de montar, probarlo y entregarlo, o la tarea de entre coches": [
 "juego/ayuda.py"
 ],
@@ -97140,6 +97681,9 @@
 ],
 "los cargos": [
 "juego/menus_justicia.py"
+],
+"los coches ya restaurados: te los quedas, aparcados en la puerta": [
+"juego/ceder.py"
 ],
 "los colegios": [
 "juego/menus_museo.py"
@@ -97186,6 +97730,9 @@
 ],
 "los muelles de la suspensión": [
 "data/datos/talleres.json"
+],
+"los pagos a {banda}: era tu último negocio": [
+"juego/ceder.py"
 ],
 "los pantalones": [
 "data/datos/vida.json"
@@ -97248,10 +97795,16 @@
 "los {cargos} helicópteros": [
 "juego/combate.py"
 ],
+"los {n} coches a medio restaurar": [
+"juego/ceder.py"
+],
 "los {n} coches de la exposición": [
 "juego/ceder.py"
 ],
 "los {n} coches de la nave": [
+"juego/ceder.py"
+],
+"los {n} coches remolcados que esperan: los arregla su gente": [
 "juego/ceder.py"
 ],
 "los {robados} objetos robados de la mochila": [
@@ -97298,6 +97851,13 @@
 ],
 "mapa {get}: {e}": [
 "juego/mundo.py"
+],
+"maquillaje": [
+"juego/menus_vida_prot.py"
+],
+"maquillaje=el maquillaje corrido": [
+"juego/vida_protagonista.py",
+"data/datos/vida_protagonista.json"
 ],
 "maquinista": [
 "juego/ferrocarril.py"
@@ -99151,6 +99711,7 @@
 ],
 "su dueño": [
 "juego/ceder.py",
+"juego/ceder.py",
 "juego/enlinea.py",
 "juego/locales.py",
 "juego/menus_mejoras.py"
@@ -99371,6 +99932,7 @@
 "juego/menus_justicia.py"
 ],
 "te sientas": [
+"juego/menus_vida_prot.py",
 "juego/menus_vida_prot.py"
 ],
 "te sientas un rato": [
@@ -99696,6 +100258,9 @@
 ],
 "tu objetivo": [
 "juego/misiones.py"
+],
+"tu oferta de venta a otros jugadores por {euros} euros": [
+"juego/ceder.py"
 ],
 "tu otro protagonista": [
 "juego/vida_protagonista.py"
@@ -100412,6 +100977,9 @@
 "juego/ceder.py",
 "data/datos/mejoras_foro.json"
 ],
+"una misión": [
+"juego/ceder.py"
+],
 "una morena": [
 "data/mods/isla_de_los_vientos.json"
 ],
@@ -100548,6 +101116,10 @@
 "juego/convivencia.py",
 "data/datos/vida.json"
 ],
+"unas=las uñas estropeadas": [
+"juego/vida_protagonista.py",
+"data/datos/vida_protagonista.json"
+],
 "unidad": [
 "juego/tactica.py"
 ],
@@ -100600,6 +101172,9 @@
 ],
 "uso indebido de la fuerza": [
 "juego/agente.py"
+],
+"uñas": [
+"juego/menus_vida_prot.py"
 ],
 "va al volante": [
 "juego/misvehiculos.py"
@@ -102433,7 +103008,7 @@
 "juego/trabajos_mundo.py",
 "data/datos/trabajos_mundo.json"
 ],
-"{jefe} pesa tu cosecha y te paga {euros} euros por {kg} kilos de {cultivo}. «No está mal para uno de la capital».": [
+"{jefe} pesa tu cosecha y te paga {euros} euros por {kg} kilos de {cultivo}. «No está mal para un[o|a] de la capital».": [
 "juego/trabajos_mundo.py",
 "data/datos/trabajos_mundo.json"
 ],
@@ -102602,6 +103177,9 @@
 ],
 "{local} vuelve a ser un local limpio.": [
 "juego/locales.py"
+],
+"{local} y {lista}: lo que tienes en marcha en ese negocio (un encargo, la extorsión, las restauraciones...)": [
+"editor/esquema_mejoras.py"
 ],
 "{local} {ga}, {visitante} {gb}": [
 "juego/estadio.py"
@@ -105686,6 +106264,7 @@
 "editor/esquema_tren.py"
 ],
 "{n}. Tienes {d} euros": [
+"juego/menus_vida_prot.py",
 "juego/menus_vida_prot.py"
 ],
 "{n}. Tienes {f} fichas": [
@@ -105768,7 +106347,7 @@
 "juego/vida_protagonista.py",
 "data/datos/vida_protagonista.json"
 ],
-"{n}: Jefe, con {que} das miedo. Así me gusta.": [
+"{n}: Jef[e|a], con {que} das miedo. Así me gusta.": [
 "juego/vida_protagonista.py",
 "data/datos/vida_protagonista.json"
 ],
@@ -105883,6 +106462,9 @@
 "{n}: en {t}": [
 "editor/esquema_ocio.py"
 ],
+"{n}: estética, {que}": [
+"juego/menus_vida_prot.py"
+],
 "{n}: hacerte un tatuaje": [
 "juego/menus_vida_prot.py"
 ],
@@ -105929,9 +106511,11 @@
 "juego/menus_vida_prot.py"
 ],
 "{n}: {euros}": [
+"juego/menus_vida_prot.py",
 "juego/menus_vida_prot.py"
 ],
 "{n}: {e} euros": [
+"editor/esquema_vida_protagonista.py",
 "editor/esquema_vida_protagonista.py",
 "editor/esquema_vida_protagonista.py",
 "editor/esquema_vida_protagonista.py"
@@ -108023,6 +108607,9 @@
 "«Come aunque no tengas hambre y duerme aunque no tengas sueño. Lo demás, poco a poco».": [
 "data/datos/justicia.json"
 ],
+"«Con este no se toca bien», confiesa. Te lo pone en el labio para que lo compruebes. Al final tocáis los dos con todos los dedos, y ninguno desafina.": [
+"data/datos/relatos_privados.json"
+],
 "«Cuando salgamos, te presento a gente. Gente que paga».": [
 "data/datos/justicia.json"
 ],
@@ -108119,6 +108706,9 @@
 ],
 "«Eso es muy grave, y lo sabes, porque has venido. La vida de cada persona es sagrada. Pide perdón a Dios y, si puedes, a quien dejaste herido o a los suyos».": [
 "data/datos/iglesias.json"
+],
+"«Eso no se echa con cucharilla», protesta. Deja el táper a un lado y te demuestra, sin ninguna prisa, que la paciencia también se aprende.": [
+"data/datos/relatos_privados.json"
 ],
 "«Eso sí que lo recuerdo», dice cuando le recuerdas cómo se buscaron vuestras manos hace un rato. Os quedáis así, con los dedos enlazados. Esta vez nadie abre ningún caramelo.": [
 "data/datos/relatos_privados.json"
@@ -108293,7 +108883,7 @@
 "«Lo que más me apetece ahora mismo es un masaje largo. Con aceite. Y sin prisas por acabarlo.»": [
 "data/datos/noches.json"
 ],
-"«Lo que no estés listo para contar, ya lo contarás. Nadie te obliga».": [
+"«Lo que no estés list[o|a] para contar, ya lo contarás. Nadie te obliga».": [
 "juego/iglesias.py",
 "data/datos/iglesias.json"
 ],
@@ -108717,6 +109307,9 @@
 "juego/museos.py",
 "data/datos/museos.json"
 ],
+"«{titulo}», que estás haciendo ahora": [
+"juego/ceder.py"
+],
 "«¡Eh! ¡Que os estoy viendo!». Salen corriendo sin mirar atrás.": [
 "data/datos/vida.json"
 ],
@@ -108935,6 +109528,9 @@
 "¿Cómo se orientan los murciélagos?": [
 "data/datos/museos.json"
 ],
+"¿Cómo te hacemos las uñas?": [
+"juego/menus_vida_prot.py"
+],
 "¿De cuál pides las llaves? Cuanto más caro, con más ganas te busca la policía": [
 "juego/menus_lugares.py"
 ],
@@ -109127,6 +109723,9 @@
 "¿Qué decides?": [
 "juego/menus_museo.py"
 ],
+"¿Qué depilamos?": [
+"juego/menus_vida_prot.py"
+],
 "¿Qué dice la copla?": [
 "data/datos/museos.json"
 ],
@@ -109217,6 +109816,9 @@
 ],
 "¿Qué llevaban las ánforas?": [
 "data/datos/museos.json"
+],
+"¿Qué maquillaje te ponemos?": [
+"juego/menus_vida_prot.py"
 ],
 "¿Qué número de teléfono se llama ante una emergencia en Europa?": [
 "data/datos/estadio_universidad.json"

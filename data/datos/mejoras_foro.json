@@ -72,6 +72,12 @@
    "frases_servidor_sin": [
     "{local} vuelve a estar en venta, pero no deja marca: al servidor no le consta que lo pagaras aquí, o no ha sido tuyo el tiempo suficiente."
    ],
+   "frases_tareas": [
+    "Lo que tienes en marcha en {local} se cancela al momento si lo cedes: {lista}."
+   ],
+   "frases_cancelado": [
+    "Al cederlo se cancela lo que tenías en marcha allí: {lista}."
+   ],
    "marcas": [
     "una marca modesta",
     "una marca conocida",

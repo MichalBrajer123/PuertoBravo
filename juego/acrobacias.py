@@ -35,6 +35,9 @@ AJ = Ajustes("saltos", {
     "frases_mal": [tr("¡Caes contra algo! El coche se resiente.")],
     "frases_nuevo": [tr("Salto nuevo en tu lista: {nombre}. Llevas {n} de {total}.")],
     "frases_todos": [tr("¡Has hecho todos los saltos de la comarca!")],
+    "frases_gps": [tr("El GPS sigue con tu ruta a {nombre}, desde donde has caído.")],
+    "frases_gps_piloto": [tr("El piloto sigue con la ruta a {nombre} en cuanto sueltes el acelerador.")],
+    "frases_gps_fuera": [tr("Has caído fuera de la calzada: el GPS sigue con {nombre}. Vuelve a una calle y te guía desde allí.")],
 }, cero=("premio_repetido", "dano_corto"))
 
 AJP = Ajustes("paracaidas", {
@@ -163,8 +166,8 @@ class Acrobacias:
                 self._rampa_avisada.pop(r["id"] + ":cerca", None)
                 continue
             if alineado and a0 < 0 <= a and v.vel > 0:
-                if getattr(self, "_pilotando", False) and self.piloto_completo():
-                    continue                                     # el piloto del GPS rodea la rampa: saltar es cosa tuya
+                if getattr(self, "_pilotando", False) and self.piloto_completo() and pygame.K_UP not in self.app.teclas:
+                    continue                                     # el piloto del GPS rodea la rampa: saltar es cosa tuya (con el acelerador pisado, conduces tú)
                 return self._despegar(v, r, desv, lat)
             if alineado and -AJ("aviso") <= a < 0 and v.vel > 1:
                 if r["id"] not in self._rampa_avisada:
@@ -227,7 +230,36 @@ class Acrobacias:
         if self.modo_asistido() and self.mundo.via_cercana(v.x, v.y)[2] <= M.CALZADA:
             self._alinear(v)
             v.aviso_cruce = None
+        self._gps_tras_salto(v)
         return False
+
+    def _gps_tras_salto(self, v):
+        """Tras caer de un salto con un destino marcado, el GPS no se pierde (foro, 1.8.3): la ruta se calcula de nuevo
+        desde donde has caído, sin quedarse con la de antes del salto (que pasaba por el cruce que acabas de sobrevolar), y
+        la instrucción se dice al momento, después de lo del salto. Antes, el «¡Al aire!» cortaba la instrucción que se
+        estaba diciendo y, como el cruce siguiente no cambiaba, el GPS no la repetía hasta el siguiente: con el lector de
+        pantalla parecía que se había perdido. Con el piloto puesto se dice que sigue en cuanto sueltas el acelerador; si
+        has caído fuera de la calzada, que te guía en cuanto vuelvas a una calle."""
+        g = self.gps
+        if not g:
+            return
+        if g.get("sigue") is None:
+            g["ruta"] = []                                       # nada de quedarse con la ruta de antes del salto
+        self._recalcular_gps()
+        g = self.gps
+        if not g:
+            return
+        clave, texto = self._instruccion()
+        g["clave"], g["recordado"] = clave, None
+        self.t_gps = 0.7
+        self.son("gps_recalcula", cat="interfaz", vol=0.7)
+        if self.mundo.via_cercana(v.x, v.y)[2] > M.ACERA + 2:
+            aviso = AJ.frase("frases_gps_fuera", nombre=g["nombre"])
+        elif self.piloto_completo():
+            aviso = AJ.frase("frases_gps_piloto", nombre=g["nombre"])
+        else:
+            aviso = AJ.frase("frases_gps", nombre=g["nombre"])
+        self.decir(aviso + " " + texto)
 
     def _salto_limpio(self, r, metros):
         j = self.j

@@ -1,4 +1,5 @@
-"""Las pantallas de la vida del protagonista (issue 60, versión 1.8.2): la peluquería y el estudio de tatuajes, el salón
+"""Las pantallas de la vida del protagonista (issue 60, versión 1.8.2): la peluquería, el centro de estética (1.8.3:
+depilación, uñas y maquillaje, para cualquier protagonista) y el estudio de tatuajes, el salón
 y el baño de casa, la tele por canales, la consola y sus dos juegos de oído, el móvil (tu aspecto, la red social El
 Muelle, la aplicación Brava Cita y tus protagonistas) y lo que se habla con otro de tus protagonistas en la calle.
 
@@ -78,6 +79,10 @@ def opciones_lugar(p, l, menu):
         if "pelo" in serv or "barba" in serv:
             ops.append(Opcion(tr("{n}: cortarte el pelo{b}").format(n=nombre, b=tr(" o arreglarte la barba") if "barba" in serv and p.vp_puede_barba() else ""),
                               lambda e=e: menu_peluqueria(p, l, e), ayuda=e.get("desc") or tr("Cortes de pelo y barbas con su precio y su estilo. La gente lo nota.")))
+        if "estetica" in serv and tipos_estetica(e):
+            ops.append(Opcion(tr("{n}: estética, {que}").format(n=nombre, que=_tipos_txt(tipos_estetica(e))), lambda e=e: menu_estetica(p, l, e),
+                              ayuda=tr("Depilación, uñas y maquillaje, para quien quiera, con su precio y su estilo. Como la barba, el vello vuelve y las uñas se estropean con los días; "
+                                       "el maquillaje dura el día. La gente lo nota, y cuenta en la calle y en una entrevista de trabajo.")))
         if "tatuaje" in serv:
             ops.append(Opcion(tr("{n}: hacerte un tatuaje").format(n=nombre), lambda e=e: menu_tatuajes(p, l, e),
                               ayuda=e.get("desc") or tr("Un tatuaje en la zona que elijas. Es para siempre, salvo con láser, y según la zona duele más o menos.")))
@@ -144,6 +149,102 @@ def sesion_pelo(p, l, est, cosa, tipo):
     c.paso(AJ("seg_corto"), tr("el espejo"), lambda: c.decir(tr("Te ponen el espejo detrás para que lo veas. {d}").format(d=cosa.get("desc", "")).strip()))
     c.final = lambda: tr("Listo: {c}. Pagas {e}. {a}").format(c=cosa["nombre"].lower(), e=_euros(precio), a=_efecto_txt(cosa)).strip()
     p.app.abrir(c)
+
+
+# ====================================================================== el centro de estética (1.8.3)
+_NOMBRE_TIPO = {"depilacion": tr("depilación"), "unas": tr("uñas"), "maquillaje": tr("maquillaje")}
+_SONIDO_TIPO = {"depilacion": "depilacion_cera", "unas": "lima_unas", "maquillaje": "maquillaje_brocha"}
+
+
+def tipos_estetica(est):
+    """Los tipos de estética de un estudio que tienen algo que hacer allí: los que dice el estudio, o todos."""
+    pedidos = [t for t in (est.get("cuidados") or V.TIPOS_CUIDADO) if t in V.TIPOS_CUIDADO]
+    return [t for t in pedidos if V.cuidados_de(t, "salon")]
+
+
+def _tipos_txt(tipos):
+    nombres = [_NOMBRE_TIPO.get(t, t) for t in tipos]
+    return nombres[0] if len(nombres) == 1 else ", ".join(nombres[:-1]) + tr(" y ") + nombres[-1]
+
+
+def _cuidado_txt(p, cu, est=None):
+    actual = p.vp_cuidado(cu["tipo"])
+    precio = tr("gratis") if est is None else _euros(V.precio_de(cu, est))
+    return tr("{n}: {euros}").format(n=cu["nombre"], euros=precio) + (tr(", lo que llevas") if actual is cu and p.vp_cuidado_fase(cu["tipo"]) < 2 else "")
+
+
+def _cuidado_ayuda(cu):
+    dura = V._num(cu.get("dura"), AJ("cuidado_dura"))
+    cuanto = tr("Dura el día.") if dura < 1 else tr("Dura unos {d} días; luego pide un repaso.").format(d=int(dura))
+    return " ".join(x for x in (cu.get("desc", ""), cuanto, _efecto_txt(cu)) if x).strip()
+
+
+def menu_estetica(p, l, est):
+    app = p.app
+
+    def elegir(tipo):
+        def abrir():
+            def hacer(cu):
+                def f():
+                    app.cerrar(m)
+                    sesion_cuidado(p, l, est, cu)
+                return f
+            ops = [Opcion(_cuidado_txt(p, cu, est), hacer(cu), ayuda=_cuidado_ayuda(cu)) for cu in V.cuidados_de(tipo, "salon")]
+            m = Menu(app, {"depilacion": tr("¿Qué depilamos?"), "unas": tr("¿Cómo te hacemos las uñas?"), "maquillaje": tr("¿Qué maquillaje te ponemos?")}.get(tipo, tipo),
+                     ops, intro=tr("F1 dice cómo queda, cuánto dura y qué efecto tiene. Tienes {d} euros").format(d=p.j.dinero))
+            app.abrir(m)
+        return abrir
+    ayudas = {"depilacion": tr("Con cera, con hilo o con láser, para quien quiera. El vello vuelve con los días, como crece la barba: en casa te depilas gratis."),
+              "unas": tr("Una manicura, uñas de gel o pintadas. Con los días el esmalte se salta y se nota: en casa te las arreglas gratis."),
+              "maquillaje": tr("Para el día o para la noche. Dura lo que queda del día; en casa también te maquillas, gratis.")}
+    ops = [Opcion({"depilacion": tr("Depilarte"), "unas": tr("Hacerte las uñas"), "maquillaje": tr("Maquillarte")}[t], elegir(t), ayuda=ayudas[t]) for t in tipos_estetica(est)]
+    ops.append(Opcion(lambda: tr("Cómo vas ahora: ") + p.vp_aspecto_txt(), ayuda=tr("Tu pelo, tu barba si la tienes, la estética, tus tatuajes y, si está activado, tu cuerpo.")))
+    m = Menu(app, lambda: tr("{n}. Tienes {d} euros").format(n=est.get("nombre") or l.nombre, d=p.j.dinero), ops)
+    app.abrir(m)
+
+
+def sesion_cuidado(p, l, est, cu):
+    """En el sillón del centro de estética: una escena corta, como el corte de pelo."""
+    precio = V.precio_de(cu, est)
+    if not p.pagar(precio):
+        return
+    hecho = {"ya": False}
+    tipo = cu["tipo"]
+
+    def fin(a_medias=False):
+        if hecho["ya"]:
+            return
+        hecho["ya"] = True
+        p.vp_hacer_cuidado(cu)
+        if a_medias:                                             # lo que se deja a medias dura la mitad
+            p.vp()["cuidados"][tipo]["dia"] = p.dia - int(V._num(cu.get("dura"), AJ("cuidado_dura")) // 2)
+        p.pasar_horas(0.5 * (0.5 if a_medias else 1.0))
+        p.cambiar_animo(2)
+    c = Escena(p, tr("En el sillón de {n}").format(n=est.get("nombre") or l.nombre), al_acabar=fin)
+    c.al_salir = lambda: (fin(True), setattr(c, "final", tr("Te levantas antes de que acabe: se queda a medias y durará menos.")))
+    c.paso(0.3, tr("te sientas"), lambda: (c.son("puerta_entrar", vol=0.4), c.decir(tr("Te sientas en el sillón. Pides: {c}.").format(c=cu["nombre"].lower()))))
+    textos = {"depilacion": (tr("la cera"), tr("Cera tibia, una tira de tela y un tirón seco. Otro. Escuece un segundo y se pasa.")),
+              "unas": (tr("la lima"), tr("La lima va y viene, luego el pincel: una capa, se seca, otra capa.")),
+              "maquillaje": (tr("la brocha"), tr("Una brocha suave por la cara, el lápiz en los ojos y un toque de color en los labios."))}
+    momento, texto = textos.get(tipo, (tr("el trabajo"), ""))
+    c.paso(AJ("seg_medio"), momento, lambda: (c.son(_SONIDO_TIPO.get(tipo, "lima_unas")), c.decir(texto)))
+    c.paso(AJ("seg_corto"), tr("el espejo"), lambda: c.decir(tr("Te ponen el espejo delante para que lo veas. {d}").format(d=cu.get("desc", "")).strip()))
+    c.final = lambda: tr("Listo: {c}. Pagas {e}. {a}").format(c=cu["nombre"].lower(), e=_euros(precio), a=_efecto_txt(cu)).strip()
+    p.app.abrir(c)
+
+
+def menu_cuidados_casa(p):
+    """En el baño de casa: depilarte, arreglarte las uñas o maquillarte, gratis."""
+    app = p.app
+
+    def hacer(cu):
+        def f():
+            app.cerrar(m)
+            app.decir(p.vp_cuidado_en_casa(cu), True)
+        return f
+    ops = [Opcion(_cuidado_txt(p, cu), hacer(cu), ayuda=_cuidado_ayuda(cu)) for t in V.TIPOS_CUIDADO for cu in V.cuidados_de(t, "casa")]
+    m = Menu(app, tr("Depilarte, arreglarte las uñas o maquillarte"), ops, intro=tr("En casa es gratis. F1 dice cuánto dura y qué efecto tiene"))
+    app.abrir(m)
 
 
 def menu_tatuajes(p, l, est):
@@ -272,14 +373,17 @@ def menu_laser(p, l, est):
 
 # ====================================================================== el baño y el salón de casa
 def bano(p, interior):
-    """El baño: la ducha de siempre, afeitarte, mirarte al espejo y la báscula."""
+    """El baño: la ducha de siempre, afeitarte, depilarte, las uñas y el maquillaje, mirarte al espejo y la báscula."""
     app = p.app
     ops = [Opcion(tr("Ducharte"), lambda: (app.cerrar(m), interior._ducha()), ayuda=tr("Te deja limpio, como siempre. Con bañera, sube más el ánimo."))]
     if p.vp_aspecto_activo() and p.vp_puede_barba():
         ops.append(Opcion(tr("Afeitarte"), lambda: app.decir(p.vp_afeitarse(), True), ayuda=tr("Gratis. La barba deja de estar descuidada; si llevas una barba arreglada, te la recortas.")))
+    if p.vp_aspecto_activo() and any(V.cuidados_de(t, "casa") for t in V.TIPOS_CUIDADO):
+        ops.append(Opcion(tr("Depilarte, arreglarte las uñas o maquillarte"), lambda: menu_cuidados_casa(p),
+                          ayuda=tr("Gratis, para quien quiera. El vello vuelve con los días, como la barba; las uñas se estropean; el maquillaje dura el día. En un centro de estética dura más y luce más.")))
     if p.vp_aspecto_activo() or p.vp_cuerpo_activo():
         ops.append(Opcion(tr("Mirarte al espejo"), lambda: app.decir(p.aspecto_txt() + " " + _con_mayuscula(p.vp_aspecto_txt()) + ".", True),
-                          ayuda=tr("Cómo vas: la ropa, el pelo, la barba, los tatuajes y el cuerpo.")))
+                          ayuda=tr("Cómo vas: la ropa, el pelo, la barba si la tienes, la estética, los tatuajes y el cuerpo.")))
     if p.vp_cuerpo_activo():
         def pesarse():
             p.son("bascula", cat="interfaz")
