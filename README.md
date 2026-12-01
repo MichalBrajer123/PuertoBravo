@@ -1,17 +1,19 @@
 # Puerto Bravo: Ley del Asfalto
 
-**Idioma de este documento:** Español · [English](README_en.md) · [Tiếng Việt](README_vi.md) · [Português do Brasil](README_pt.md)
+**Idioma de este documento:** Español · [English](README_en.md) · [Tiếng Việt](README_vi.md) · [Português do Brasil](README_pt.md) · [Русский](README_ru.txt) · [Polski](README_pl.txt)
+
+**Resumen breve en texto, el que va con el juego:** [Español](LEEME.txt) · [English](README_en.txt) · [Tiếng Việt](README_vi.txt) · [Português do Brasil](README_pt.txt) · [Русский](README_ru.txt) · [Polski](README_pl.txt)
 
 > *This README is also available in English: [read it in English](README_en.md).*
 
-Audiojuego de mundo abierto, en español, en inglés y en vietnamita, y totalmente accesible. Se juega solo con el oído: con teclado o con mando de Xbox o de PlayStation, y con lector de pantalla (NVDA, JAWS o la voz de Windows). No hace falta ver la pantalla para nada.
+Audiojuego de mundo abierto, en español, en inglés, en portugués de Brasil, en ruso, en vietnamita y en polaco, y totalmente accesible. Se juega solo con el oído: con teclado o con mando de Xbox o de PlayStation, y con lector de pantalla (NVDA, JAWS o la voz de Windows). No hace falta ver la pantalla para nada. La versión publicada es la 1.8.2.
 
 Es un juego original. Su ciudad, su historia, sus personajes y su música son propios.
 
-Este documento tiene cuatro partes:
+Este documento tiene cuatro partes, y al final los colaboradores y la licencia:
 
 1. [Para quien quiere jugar](#1-para-quien-quiere-jugar): qué es el juego y qué te vas a encontrar.
-2. [Para desarrolladores](#2-para-desarrolladores): preparar el entorno, probar, compilar y publicar.
+2. [Para desarrolladores](#2-para-desarrolladores): preparar el entorno, cómo está hecho, traducir, probar, compilar y publicar.
 3. [Crear mods](#3-crear-mods): ampliar el juego con contenido propio.
 4. [Packs de sonidos y de música](#4-packs-de-sonidos-y-de-música): cambiar cómo suena.
 
@@ -20,6 +22,8 @@ Este documento tiene cuatro partes:
 ## Una nota sobre los sonidos
 
 Quiero ser sincero con quien llegue hasta aquí: como desarrollador, el sonido no es lo mío. Por falta de tiempo y de conocimientos, los sonidos del juego son, en su mayoría, generados por el propio programa o recogidos de páginas web de grabaciones libres de derechos. Sé que no están a la altura, y que en un audiojuego el sonido lo es casi todo: con sonidos buenos, elegidos por gente que entiende de esto y que conoce el juego, Puerto Bravo ganaría muchísimo.
+
+Hoy el juego tiene 549 sonidos. Además de los de serie vienen cuatro packs (Realista, Alternativo, Retro y Envolvente), y el pack Genny, todo sintetizado, se descarga como componente desde el propio juego.
 
 Por eso estoy abierto a cualquier colaboración con packs de sonidos, completos o de unos pocos sonidos. Si te animas:
 
@@ -31,7 +35,7 @@ Cualquier ayuda, por pequeña que sea, será muy bien recibida. Y gracias de ant
 
 ## Este documento en otros idiomas
 
-Cada idioma tiene su propio archivo junto a este, con el código de dos letras del idioma al final del nombre, igual que las guías del juego: `README_en.md` es el inglés, y un `README_it.md` sería el italiano. Si traduces el README a otro idioma, añade el enlace a la línea de idiomas del principio de todos los README que haya.
+Cada idioma tiene su propio archivo junto a este, con el código de dos letras del idioma al final del nombre, igual que las guías del juego: `README_en.md` es el inglés, y un `README_it.md` sería el italiano. El ruso y el polaco están, de momento, como texto (`README_ru.txt`, `README_pl.txt`), y cada idioma tiene además un resumen breve en texto que va con el juego (`LEEME.txt` en español, `README_<código>.txt` en los demás). Si traduces el README a otro idioma, añade el enlace a la línea de idiomas del principio de todos los README que haya.
 
 ---
 
@@ -39,7 +43,7 @@ Cada idioma tiene su propio archivo junto a este, con el código de dos letras d
 
 ### La historia
 
-Eliges personaje, o te creas el tuyo con su nombre, sus habilidades y su ventaja de salida, y decides si te hablan en masculino o en femenino. Con el primero te llamas Dani Roca y acabas de salir de la cárcel tras cumplir tres años por un robo que no cometiste. Vuelves a tu ciudad, Puerto Bravo, que ahora controla el empresario Octavio Belmonte. A partir de ahí, haz lo que quieras: sigue la historia, gánate la vida honradamente, hazte un nombre en la calle o dedícate a pescar. El juego no te obliga a nada.
+Eliges entre cuatro personajes, o te creas el tuyo con su nombre, sus habilidades, su ventaja de salida y su voz en las escenas, y decides si te hablan en masculino o en femenino. Con el primero te llamas Dani Roca y acabas de salir de la cárcel tras cumplir tres años por un robo que no cometiste. Vuelves a tu ciudad, Puerto Bravo, que ahora controla el empresario Octavio Belmonte. A partir de ahí, haz lo que quieras: sigue la historia, gánate la vida honradamente, hazte un nombre en la calle o dedícate a pescar. El juego no te obliga a nada.
 
 ### Cómo se juega sin ver
 
@@ -50,38 +54,54 @@ Todo lo que ocurre tiene su sonido, colocado a tu alrededor: lo que suena a la d
 - Un radar que recorre lo que hay cerca, con distancia y dirección, haciendo sonar cada cosa desde su sitio.
 - GPS hablado, con una baliza sonora que marca el camino, hasta cualquier lugar de cualquier localidad.
 - Un explorador de mapa para aprenderte las calles sin mover al personaje.
-- Caminar solo y piloto del GPS: el personaje o el coche siguen la ruta mientras tú escuchas.
-- Conducción asistida: el coche sigue su carril; tú decides la velocidad y dónde girar.
+- Caminar solo y piloto del GPS: el personaje o el coche siguen la ruta mientras tú escuchas. Caminando solo, el personaje espera en el bordillo si viene un coche y ante la vía si pasa el tren; el piloto mira a los lados en los cruces y cede el paso.
+- Conducción asistida: el coche sigue su carril; tú decides la velocidad y dónde girar. El juego dice el semáforo del próximo cruce.
+- Información táctica con una tecla: el semáforo hacia donde vas y los segundos que le faltan, y, si te buscan, la patrulla más cercana.
 - Semáforos acústicos, pasos que suenan distinto en cada suelo y un sonido propio para cada tipo de lugar.
+- Aprender los sonidos: todos los sonidos del juego, por grupos y con un buscador, para oír cada uno y saber qué significa.
 - Dos asistencias para explorar sin presión: no recibir daño y jugar sin policía.
 
 ### Qué hay en el mundo
 
-- Nueve mapas de serie: las ciudades de Puerto Bravo, San Lucero y Monteferro; los pueblos de Villaseca, Cala Brava y Fuentefría; Isla Tortuga, la Plataforma Neptuno y el Mar de Poniente, navegable. Con los mods incluidos se suman tres pueblos y una isla más.
-- Más de 300 lugares de serie: casas, comercios, bancos, talleres, casinos, gimnasios, cines, hospitales, embarcaderos, helipuertos, paradas de tranvía, estaciones de tren, aeropuertos y monumentos, cada uno con su sonido y su descripción. Casi todos los locales y las casas se recorren por dentro, sala por sala.
-- 75 misiones de serie entre la historia principal, las secundarias y cinco tutoriales jugables, y encargos que se repiten sin fin. Los mods añaden casi setenta. Hay misiones que se juegan de oído (seguir a alguien por sus pasos, vigilar, entrar sin hacer ruido, carreras con rivales) y decisiones que cambian lo que viene después: cuatro abren ramas distintas, con diez finales.
-- 39 vehículos: coches, motos, bicicleta, camiones, vehículos de emergencias, barcos, un helicóptero y una avioneta. 22 armas, con silenciador y cargador ampliado.
-- Transporte público: tranvía con paradas en todos los barrios de las ciudades y vías que se cruzan a pie, tren entre localidades, autobús, taxi y aviones de pasajeros, todos con trayecto.
-- El mar se navega, y también se nada y se bucea.
-- Policía con cinco niveles de búsqueda, día y noche, lluvia, tráfico con semáforos y peatones.
+- Nueve mapas de serie: las ciudades de Puerto Bravo, San Lucero y Monteferro; los pueblos de Villaseca, Cala Brava y Fuentefría; Isla Tortuga, la Plataforma Neptuno y el Mar de Poniente, navegable. Con los mods que vienen con el juego se suman seis localidades más: las ciudades de Bahía del Ocaso y Rocaviva, los pueblos de Costa Dorada, Valdeolmos y Peñas Altas, y la Isla de los Vientos. Aparte, el pabellón de los combates y la galería del club de tiro son recintos cerrados donde se juega lo suyo.
+- 327 lugares de serie, y 601 con los mods incluidos: casas, comercios, bancos, talleres, casinos, gimnasios, cines, hospitales, iglesias, el estadio, la universidad, la biblioteca, museos, el cementerio, la mina, embarcaderos, helipuertos, paradas de tranvía, estaciones de tren, aeropuertos y monumentos, cada uno con su sonido y su descripción. Casi todos los locales y las casas se recorren por dentro, sala por sala.
+- 101 misiones de serie entre la historia principal, las secundarias, la historia del buen camino y cinco tutoriales jugables, y encargos que se repiten sin fin. Los mods incluidos añaden 108 más. Hay misiones que se juegan de oído (seguir a alguien por sus pasos, vigilar, entrar sin hacer ruido, carreras con rivales) y decisiones que cambian lo que viene después: hay ramas que se cruzan entre sí, cada una con su final, la historia del buen camino tiene cuatro y Rocaviva cinco.
+- 43 vehículos de serie (72 con los mods): coches, superdeportivos, motos, bicicleta, camiones, vehículos de emergencias, grúa, barcos, un helicóptero y una avioneta; y el tren y el tranvía, que también se conducen. 29 armas de serie (48 con los mods), de los puños al lanzagranadas, con silenciador, cargador ampliado y un espray de gas pimienta, legal, para defenderte.
+- Transporte público: tranvía con paradas en todos los barrios de las ciudades y vías que se cruzan a pie, tren entre localidades, autobús, taxi, aviones de pasajeros y el ferry a Isla Tortuga, todos con trayecto.
+- El mar se navega, y también se nada y se bucea, con pecios en el fondo.
+- Policía con cinco niveles de búsqueda, controles de carretera, bandas de pinchos, perros, unidades especiales, lanchas y su propia radio, que puedes escuchar con un escáner. Día y noche, lluvia, tráfico con semáforos y peatones.
+- Un mundo que suena como es: los edificios tapan lo que hay detrás y el sonido llega por las esquinas, los disparos tienen el eco de cada sitio, la lluvia suena distinta dentro del coche o bajo techo, y tus pasos llevan la capa de tu calzado. Las señales para orientarse suenan siempre igual: nada las tapa.
 
 ### Qué puedes hacer
 
-- Vida honrada: oficina de empleo, oficios con ascensos (taxista, conductor de ambulancia y de autobús, bombero, gruista, mensajero, transportista, heladero, pescador), cursos, voluntariado y negocios propios.
-- Vida delictiva: la historia, contratos, encargos de coches, atracos y guerras de territorio.
-- Ocio: carreras y regatas, casino, bingo, lotería, siete y media, dominó, los chinos, boxeo, galería de tiro, pesca, búsqueda de tesoros, cine, recreativos y bolsa.
-- Casas con garaje, un perro que te acompaña y busca objetos, guardaespaldas, banda propia, barrios que hay que defender, mejoras de vehículos en el taller, logros y habilidades que suben con la práctica.
-- Hablar con cualquier persona de la calle: cada una tiene su nombre, su oficio y su carácter. Puedes preguntar, invitar a un café, hacer amigos o escribir lo que quieras decirle. Un modo opcional hace que contesten interpretadas por una inteligencia artificial: un modelo local gratuito y sin internet, Google AI Studio, OpenAI, Anthropic u otro servicio compatible. El juego elige solo el modelo más barato.
-- Voces en las escenas: cada personaje de la historia y de los mods incluidos tiene su propia voz, generada por ordenador. Te llaman por el nombre del personaje con el que juegas y te hablan en masculino o en femenino; con un personaje creado por ti, las frases que dicen tu nombre se generan en tu equipo. Cualquiera puede poner sus propias grabaciones. Se quitan en las opciones.
-- Dos motores de sonido: el clásico y uno envolvente, binaural, con eco distinto en cada sitio.
+- Vida honrada: oficina de empleo, oficios con ascensos (taxista, conductor de ambulancia y de autobús, bombero, gruista, mensajero, transportista, heladero, pescador, maquinista y conductor de tranvía, dependiente, mecánico, minero, jornalero del campo, marinero o patrón del ferry, conservador de museo, policía), contratos fijos con nómina, cursos y títulos, la Universidad de San Lucero con cinco carreras, la Biblioteca Municipal con audiolibros, voluntariado y negocios propios que puedes llevar en persona detrás del mostrador. Tu propio taller, y la limpieza del mar, que mejora o empeora según lo cuides.
+- Vida delictiva: la historia, contratos, encargos de coches, atracos, golpes preparados con tu banda, guerras de territorio y la reconquista de barrios. Tu banda es una organización de verdad, de hasta sesenta personas con rangos, tareas y sede, y se puede disolver para volver a ir por libre. Negocios del crimen: exportar coches, contrabando por mar y aire, un taller de armas, discotecas, el mercado negro y una bolsa que reacciona a lo que haces.
+- Las consecuencias, si quieres: antecedentes, rumores, impuestos, el juicio y la cárcel jugados por partes (con abogado, fianza, testigos, sentencia, la vida en prisión y la fuga), y negocios que se pueden ceder devolviéndolos a como estaban.
+- Tiempo libre: carreras y regatas, casino, bingo, lotería, siete y media, dominó, los chinos, póquer, billar, dardos, pulsos, bolos, golf, tenis, caballos, caza con licencia y temporada, boxeo, galería de tiro, pesca de mar, de río y de lago, búsqueda de tesoros, cine, recreativos y el Atlético Bravo, con su liga, sus partidos en el estadio y sus apuestas. En casa, la tele con un informativo que cuenta tu partida y una consola.
+- Vehículos: tuneo (nitro, turbo, escape, claxon, neumáticos a prueba de balas), saltos con rampa, paracaídas, escuelas de vuelo y de navegación con retos de medalla, carreras aéreas, buceo con propulsor y pecios, atropellos realistas, la manguera de los bomberos y la grúa que remolca. Una ficha técnica para comparar antes de comprar, y el motor se arranca y se apaga a mano.
+- Las iglesias: misas por partes, confesión de lo que de verdad has hecho, procesiones, bautizos, funerales y la boda por la iglesia. Los museos con audioguía, y la tumba de tu padre en el cementerio.
+- La vida del protagonista: peluquería, barbería y tatuajes, un cuerpo que cambia con lo que comes y lo que te mueves, la red social de la ciudad y una aplicación de citas en el móvil, y hasta tres protagonistas en la misma partida. Casas con garaje que se amueblan y se alquilan, la compra y la cocina, un perro que te acompaña y busca objetos, guardaespaldas, chófer, pareja con la que convivir y, si sale mal, separación y divorcio. Logros y habilidades que suben con la práctica.
+- Hablar con cualquier persona de la calle: cada una tiene su nombre, su oficio y su carácter. Puedes preguntar, invitar a un café, hacer amigos, intercambiar el número o escribir lo que quieras decirle. Un modo opcional hace que contesten interpretadas por una inteligencia artificial: un modelo local gratuito y sin internet, Google AI Studio, OpenAI, Anthropic u otro servicio compatible. El juego elige solo el modelo más barato.
 - Sin inteligencia artificial, una base de más de mil cien frases en casi setenta temas (`juego/respuestas.py`) contesta a lo que escribas, según el carácter de cada persona.
+- Voces en las escenas: cada personaje de la historia y de los mods incluidos tiene su propia voz, generada por ordenador, en español y en inglés (y en polaco en casi todas las historias). Te llaman por el nombre del personaje con el que juegas y te hablan en masculino o en femenino; con un personaje creado por ti, eliges la voz con la que hablas en las escenas, entre cuatro de hombre y cuatro de mujer, y las frases que dicen tu nombre, o que no estén grabadas con tu voz, se generan en tu equipo con Phonon. Cualquiera puede poner sus propias grabaciones. Se quitan en las opciones.
+- Dos motores de sonido: el clásico y uno envolvente, binaural, con eco distinto en cada sitio.
 - Una ciudad que no se repite: cada día viene distinto (rebajas, mercado, fiesta, huelga, operación salida) y cambian los precios, la gente y el tráfico. Ninguna partida es igual a otra.
-- Realismo a tu medida, todo opcional: hambre, sed, sueño e higiene; combustible con gasolineras; averías, pinchazos y revisiones; y normas de tráfico con multas y carné por puntos.
-- Jugar en un servidor: un mundo que sigue vivo con jugadores de verdad, bandas, territorios, casas y negocios, y con el tráfico, la gente y la policía iguales para todos. Cualquiera puede montar el suyo: el servidor viene con el juego, con un panel accesible para llevarlo y una guía paso a paso.
-- La radio se queda en pausa al bajarte y sigue donde quedó; con un reproductor con auriculares la oyes también a pie, y en los locales suena de fondo.
+- Realismo a tu medida, todo opcional: hambre, sed, sueño e higiene; combustible con gasolineras; averías, pinchazos y revisiones; normas de tráfico con multas y carné por puntos; y horarios de la gente y de los locales.
+- Trucos, si los quieres: en Opciones, Trucos, «Permitir trucos» (apagado de serie) abre en el móvil la sección Trucos, por categorías y con su ayuda, también con mando. La partida que los usa queda marcada y no gana logros.
+- Jugar en un servidor: un mundo que sigue vivo con jugadores de verdad, bandas, territorios, casas, negocios, la misma liga del Atlético para todos y mecánicos que reparan el coche de otro jugador, con el tráfico, la gente y la policía iguales para todos. Cualquiera puede montar el suyo: el servidor viene con el juego, con un panel accesible para llevarlo y una guía paso a paso.
 - Jugar con amigos, sin servidores de nadie: tu propio juego abre la partida, con o sin contraseña, y les das una dirección. Os oís, os encontráis con el radar y el GPS, os escribís, vais en el mismo coche, hacéis carreras con apuesta y repartos en equipo.
-- Siete emisoras de radio con música original, una de noticias que comenta lo que haces y otra con tu propia música. Música de ambiente que cambia con la situación.
+- Siete emisoras de radio con música original, una de noticias que comenta lo que haces y otra con tu propia música. La radio se queda en pausa al bajarte y sigue donde quedó; con un reproductor con auriculares la oyes también a pie, y en los locales suena de fondo. Música de ambiente que cambia con la situación.
 - Un modo opcional para mayores de 18 años, desactivado de serie: relaciones, vida nocturna, sustancias y sus consecuencias, contado sin escenas explícitas.
+
+Las novedades de cada versión, con todo lo que trae, están en `data\docs\novedades_es.html`, y el manual lo explica todo.
+
+### Componentes: lo que llega sin esperar a una versión
+
+Los idiomas, las voces, la documentación, los packs de sonidos y los mods se publican también como componentes sueltos, cada uno con su número de versión. Están en Opciones, Actualizaciones, Componentes: se instalan y se ponen al día desde el juego, F1 sobre cada uno dice lo que trae, y Novedades de los componentes cuenta lo nuevo. Así llegan, por ejemplo, el pack de sonidos Genny, el mod Marisma Negra (un pueblo de marisma con su historia, que no viene de serie) o una traducción corregida.
+
+### Comunidad de jugadores
+
+En el menú principal, Comunidad de jugadores reúne lo que crean y llevan los propios jugadores, sin ser oficial: los grupos de Telegram en español y en inglés, los hilos de los foros, los servidores para jugar en línea y Aprender a jugar, con tutoriales, manuales, vídeos y pódcast por idiomas. Intro abre cada uno. La lista se pone al día sola, sin esperar a una versión nueva; para apuntar algo, la [issue 25](https://github.com/hxebolax/PuertoBravo/issues/25) de GitHub.
 
 ### Requisitos y arranque
 
@@ -89,11 +109,11 @@ Todo lo que ocurre tiene su sonido, colocado a tu alrededor: lo que suena a la d
 - Auriculares estéreo.
 - Un lector de pantalla abierto, como NVDA o JAWS. Si no hay ninguno, el juego habla con la voz de Windows.
 
-Descarga la última versión, descomprime la carpeta donde quieras y ejecuta `PuertoBravo.exe`. No instala nada: es portable. Dentro del juego, `F1` dice las teclas en cualquier momento, y el menú principal abre el manual completo, que está en `data\docs\manual_es.html` (y en inglés, `manual_en.html`) y se navega por encabezados. El juego va en el idioma de Windows, en español, en inglés, en vietnamita, en portugués de Brasil, en ruso o en polaco, y se puede elegir en Opciones, Idioma. Las novedades de cada versión se escriben en español y en inglés: con el juego en español se leen en español, y con cualquier otro idioma, en inglés.
+Descarga la última versión, descomprime la carpeta donde quieras y ejecuta `PuertoBravo.exe`. No instala nada: es portable. Dentro del juego, `F1` dice las teclas en cualquier momento y explica cada opción de cada menú, y el menú principal abre el manual completo, que está en `data\docs\manual_es.html` (y en cada idioma, `manual_<código>.html`) y se navega por encabezados. El juego va en el idioma de Windows, en español, en inglés, en vietnamita, en portugués de Brasil, en ruso o en polaco, y se puede elegir en Opciones, Idioma; tus partidas valen en cualquier idioma. Las novedades de cada versión se escriben en español y en inglés: con el juego en español se leen en español, y con cualquier otro idioma, en inglés.
 
 Si algo falla, el juego deja un registro de cada sesión en `data\logs`, sin datos personales: comprimes la carpeta de la sesión y la adjuntas a una [incidencia](https://github.com/hxebolax/PuertoBravo/issues), o la envías por Mastodon a [@HXeBoLaX](https://comunidad.nvda.es/@HXeBoLaX). El manual explica cómo.
 
-El juego se actualiza desde sus propias opciones. Puedes elegir de dónde: el servidor del juego, GitHub, los dos o una dirección tuya. Tus partidas, tus opciones, tu música y tus mods no se tocan.
+El juego se actualiza desde sus propias opciones. Puedes elegir de dónde: el servidor del juego, GitHub, los dos o una dirección tuya, y si quieres que la versión nueva y los componentes se instalen solos al arrancar. Tus partidas, tus opciones, tu música y tus mods no se tocan.
 
 ---
 
@@ -109,32 +129,77 @@ El juego se actualiza desde sus propias opciones. Puedes elegir de dónde: el se
 Todo se hace con los `.bat` de la raíz:
 
 ```bat
-entorno.bat    :: crea el entorno virtual .venv e instala las dependencias
-jugar.bat      :: abre el juego desde el código fuente
-editor.bat     :: abre el editor de mods
-probar.bat     :: ejecuta las pruebas automáticas
-compilar.bat   :: genera dist\PuertoBravo, portable y listo para repartir
-publicar.bat   :: comprime, firma y publica la versión compilada
+entorno.bat         :: crea el entorno virtual .venv e instala las dependencias
+jugar.bat           :: abre el juego desde el código fuente
+editor.bat          :: abre el editor de mods
+servidor.bat        :: arranca el servidor en línea, en consola
+servidor_panel.bat  :: abre el panel del servidor
+probar.bat          :: ejecuta las pruebas automáticas
+probar_openal.bat   :: prueba el motor de sonido envolvente con la tarjeta de sonido
+compilar.bat        :: genera dist\PuertoBravo, portable y listo para repartir
+publicar.bat        :: comprime, firma y publica la versión compilada
 ```
 
-Dependencias (`requirements.txt`): pygame-ce, numpy, sounddevice, soundfile, accessible-output2, wxPython, cx_Freeze y pytest. El modo IA no necesita ningún paquete: habla con los servicios por HTTPS con la biblioteca estándar (`juego/ia.py`), pregunta a cada uno su lista de modelos y elige el de la gama barata.
+Dependencias (`requirements.txt`): pygame-ce, numpy, sounddevice, soundfile, ptts (el motor de Phonon), accessible-output2, wxPython, cx_Freeze y pytest. El modo IA no necesita ningún paquete: habla con los servicios por HTTPS con la biblioteca estándar (`juego/ia.py`), pregunta a cada uno su lista de modelos y elige el de la gama barata.
 
 El repositorio incluye el audio: los sonidos por defecto y los cuatro packs en `data/sonidos` (el pack Envolvente se monta con `herramientas/crear_pack_envolvente.py`), la música de la radio en `data/radio` y la de ambiente en `data/musica`. Si falta algún sonido por defecto, el juego lo vuelve a generar al arrancar.
 
+Para colaborar, lee también `CONTRIBUTING.md` (en portugués, `CONTRIBUTING_pt.md`) y, para el sistema de trucos, `docs/trucos_para_colaboradores.md` (en inglés, `docs/trucos_for_contributors.md`).
+
 ### Estructura
 
-- `juego/`: el código del juego. `app.py` es el bucle y la pila de pantallas; `partida.py` reúne la partida a partir de módulos por tema (conducción, combate, misiones, trabajos, vida honrada, conversación, juego en red, azar diario...); `sintesis.py` genera los sonidos por defecto; `audio.py` es el mezclador con sonido posicional.
-- `editor/`: el editor de mods, con wxPython.
-- `herramientas/`: generación de sonidos y guías, protección y comprobación de la compilación, montaje de packs, mods de serie y publicación.
+- `juego/`: el código del juego. `app.py` es el bucle y la pila de pantallas; `partida.py` reúne la partida a partir de módulos por tema, cada uno un mixin de `Partida` o un módulo con sus menús (conducción, combate, misiones, trabajos, vida honrada, conversación, juego en red, azar diario, ferrocarril, ocio, talleres, justicia, trucos...); `mundo.py` carga los datos y los mapas; `sintesis.py` genera los sonidos por defecto; `audio.py` y `audio_al.py` son los dos mezcladores con sonido posicional; `i18n.py` traduce; `componentes.py` y `comunidad.py` traen lo que se publica aparte del juego.
+- `editor/`: el editor de mods, con wxPython. `esquema.py` y los `esquema_*.py` describen cada sección; de ahí salen los formularios, la validación y la ayuda de `Control+H`.
+- `servidor/` y `panel_servidor/`: el servidor en línea y su panel.
+- `herramientas/`: generación de sonidos y guías, protección y comprobación de la compilación, montaje de packs, mods de serie, traducción (`herramientas/i18n`) y publicación.
+- `traduccion/`: el trabajo de traducción de cada idioma (lotes, correcciones y glosarios).
+- `componentes_extra/`: los componentes que no salen de la compilación tal cual: el pack Genny y los mods Marisma Negra, El Diablo y Rocaviva con sus voces.
 - `pruebas/`: pruebas automáticas con pytest.
-- `data/datos/`: mapas, lugares, misiones, armas, vehículos, personajes y la gente de la calle con sus enemigos, en JSON.
+- `data/datos/`: todo el contenido del juego, en JSON (ver el apartado siguiente).
+- `data/idiomas/`: los catálogos de cada idioma (`textos.json` y `palabras.json`).
 - `data/mods/`: los mods de serie, en JSON legible.
-- `data/docs/`: la documentación que se reparte con el juego, pensada solo para quien juega.
-- `desarrollo/`: documentación técnica que no se reparte, como el formato de los archivos de mods.
+- `data/docs/`: la documentación que se reparte con el juego, pensada solo para quien juega, en cada idioma.
+- `desarrollo/` y `docs/`: documentación técnica que no se reparte, como el formato de los archivos de mods y la guía de los trucos.
+
+### Los datos, los ajustes y el editor
+
+La regla del proyecto es que el contenido está en los JSON y la lógica en el código. `mundo.cargar_datos(con_mods, traducir)` lee `data/datos`: `ciudad.json` y `mapas/` (las localidades), `armas.json`, `vehiculos.json`, los `misiones*.json`, `personajes.json`, `gente.json`, `vida.json` y un archivo por cada parte grande del juego (`ferrocarril.json`, `ocio.json`, `acustica.json`, `limpieza.json`, `vehiculos_calle.json`, `iglesias.json`, `estadio_universidad.json`, `trabajos_mundo.json`, `museos.json`, `justicia.json`, `talleres.json`, `tactica.json`, `banda_propia.json`, `vida_protagonista.json`, `mejoras_foro.json`, `trucos.json`, y lo del contenido para adultos). Cada archivo tiene sus secciones (`SECCIONES_*` en `juego/mundo.py`); si falta un archivo en unos datos antiguos, vale lo de serie. Al final, `configurar_modulos(d)` y `ajustes.configurar_todos(d)` ponen al día cada parte del juego.
+
+Los números y las frases sueltas de cada parte son una sección de un solo elemento que lee `juego/ajustes.py` (la clase `Ajustes`, explicada más abajo, en «Domicilio, atracos...»); las listas (rangos de la banda, sermones, cultivos, abogados...) son secciones normales. Todo se puede cambiar en el editor de mods: cada sección tiene su `esquema_*.py` en `editor/`. Al añadir algo nuevo, ponlo en los datos, en su sección de `mundo.py` y en el esquema del editor, con su manual y su guía en todos los idiomas.
+
+Los mods se mezclan encima por identificador: un elemento con un `id` que ya existe sustituye al de serie y uno nuevo se añade; los mapas, igual; los lugares se colocan al final, cuando ya están todas las localidades. Un mod con `"info": {"sin_conexion": true}` (en el editor, Solo se juega sin conexión), como Rocaviva, apunta sus mapas, lugares, misiones, armas y vehículos en `solo_sin_conexion`: no se mandan al servidor ni entran en la huella del mundo, y en un servidor no se puede ir a ellos. Lo mismo pasa con las armas de los trucos.
+
+### Traducir el juego
+
+Todo texto que oye el jugador se escribe en español dentro de `tr("...")` (o `es("...")` en lo que dice el servidor), con huecos con nombre (`tr("Tienes {dinero} euros").format(dinero=...)`); nunca textos dobles en el código. Los datos se escriben en español y `i18n.traducir_datos` los traduce al cargarlos. Cada idioma es una carpeta en `data/idiomas` con `textos.json` (el catálogo: frase española, traducción) y `palabras.json` (plurales, la hora, los nombres...). El flujo:
+
+1. `herramientas\i18n\extraer.py --idioma <código>` saca los textos del código, de los datos y de los mods a `traduccion\origen.json` y deja en `traduccion\<código>\pendientes` los lotes por traducir.
+2. Se traducen los lotes a `traduccion\<código>\hechos`. Lo corregido a mano va en `traduccion\<código>\correcciones.json`, que manda sobre los lotes.
+3. `herramientas\i18n\fusionar.py --idioma <código> --instalar` comprueba cada traducción (los mismos huecos, los espacios, sin marcas de género del español) y la copia a `data\idiomas`; lo que falla va a `revisar.json`.
+4. Las guías se traducen a trozos y se juntan con `herramientas\i18n\juntar_docs.py`; `herramientas\i18n\fugas.py` busca español colado en un texto traducido, y `herramientas\i18n\marcar.py` envuelve en `tr()` los textos de un módulo nuevo.
+
+Nunca se traducen las órdenes de Windows (las líneas de un `.bat`): en la 1.7.3 el instalador de las actualizaciones dejó de funcionar en ruso por eso.
+
+### Lo añadido de la 1.7.2 a la 1.8.2
+
+Cada parte nueva es un módulo de `juego/` con su archivo de datos y su esquema del editor. El docstring de cada módulo explica cómo funciona; aquí, solo dónde está cada cosa:
+
+- Ferrocarril (`ferrocarril.py`, `ferrocarril.json`): conducir el tren y el tranvía, mercancías y el robo. Dependiente y locales propios (`dependiente.py`, `locales.py`). Negocios del crimen (`imperio.py`, `bolsa.py`, `capo.py`).
+- Tiempo libre (`ocio.py`, `ocio_juegos.py` con la puntería por tono, `ocio_poquer.py`; `ocio.json`). Tuneo, saltos, paracaídas, escuelas y pecios (`tuneo.py`, `acrobacias.py`, `escuelas.py`, `pecios.py`).
+- Persecuciones, controles, pinchos, perros y radio de la policía (`persecucion.py`). Información táctica, ventanilla y mercado negro (`tactica.py`). Atropellos, bomberos y grúa (`vehiculos_calle.py`). Gas pimienta (`defensa.py`). El agua limpia (`limpieza.py`).
+- Iglesias (`iglesias.py`); estadio, universidad y biblioteca (`estadio.py`, `universidad.py`, `biblioteca.py`, `ciudad_viva.py`); la mina, el campo y el ferry (`trabajos_mundo.py`, `faenas.py`); museos y cementerio (`museos.py`); el juicio y la cárcel (`justicia.py`); el oficio de mecánico y tu taller (`talleres.py`, y entre jugadores `taller_red.py` con `servidor/talleres.py`).
+- Tu banda como organización (`banda_propia.py`). La vida del protagonista (`vida_protagonista.py`). Ceder negocios, separación y divorcio, y los guardias que reaccionan al robo (`ceder.py`, `divorcio.py`, `robo_guardias.py`, en `mejoras_foro.json`).
+- Los trucos (`trucos.py`, `trucos_mundo.py`, `menus_trucos.py`, `trucos.json`): todo apagado de serie, la partida marcada, y en red solo lo que permita quien abre la partida o el dueño del servidor. Cómo añadir uno: `docs/trucos_para_colaboradores.md`.
+- Cómo suena el mundo (`acustica.py`, `acustica.json`): oclusión, esquinas, ecos, lluvia, suelas, locales y grupos de volumen. La salida de sonido en caliente (`salidas.py`).
+- Componentes (`componentes.py`, `menus_componentes.py`, `menus_actualizar.py`) y Comunidad de jugadores (`comunidad.py`, `data/datos/comunidad.json`).
 
 ### El servidor en línea
 
-El servidor (`servidor/`) solo usa la biblioteca de serie de Python y funciona sin el juego, en Windows, Linux, Mac, un NAS o Docker. No trae el contenido: los lugares, las armas, los vehículos y las misiones se los da el juego del primero que entra con cada versión, firmados por quien publica, y en un mismo servidor conviven versiones distintas. Sus opciones están descritas en un solo sitio, `servidor/opciones.py`, del que salen el archivo de ejemplo, la validación, el diálogo de configuración del panel y la guía. El panel (`panel_servidor/`, `servidor_panel.py`) es una ventana wxPython que reutiliza la accesibilidad del editor de mods. Se arranca en desarrollo con `servidor.bat` o `servidor_panel.bat`. La guía de quien lo monta es `data\docs\servidor.html`. `herramientas\prueba_servidor_real.py` arranca un servidor de verdad como proceso aparte y le conecta diez clientes por la red.
+El servidor (`servidor/`) solo usa la biblioteca de serie de Python y funciona sin el juego, en Windows, Linux, Mac, un NAS o Docker. No trae el contenido: los lugares, las armas, los vehículos y las misiones se los da el juego del primero que entra con cada versión, firmados por quien publica, y en un mismo servidor conviven versiones distintas. Sus opciones están descritas en un solo sitio, `servidor/opciones.py`, del que salen el archivo de ejemplo, la validación, el diálogo de configuración del panel y la guía. El panel (`panel_servidor/`, `servidor_panel.py`) es una ventana wxPython que reutiliza la accesibilidad del editor de mods. Se arranca en desarrollo con `servidor.bat` o `servidor_panel.bat`. La guía de quien lo monta es `data\docs\servidor_es.html` (en cada idioma, `servidor_<código>.html`), y `servidor/despliegue` tiene los textos para montarlo en otros sistemas. `herramientas\prueba_servidor_real.py` arranca un servidor de verdad como proceso aparte y le conecta diez clientes por la red, y `herramientas\copia_pruebas_servidor.py` prepara una copia del juego que se abre varias veces para probarlo.
+
+Al cambiar armas, vehículos, localidades, lugares o misiones hay que regenerar `servidor/mundo.json` con `herramientas\exportar_mundo_servidor.py`, que escribe también la huella del mundo (`enlinea.huella_datos`): la huella solo cubre identificadores y las cifras de las armas, y deja fuera los recintos y lo que es solo sin conexión.
+
+Los apartados que siguen describen el protocolo tal como quedó en la 1.7.1, que sigue siendo la base. Después, sin cambiar la versión del protocolo, se han añadido de la misma manera (una palabra en `hola.sabe` y en `ok.funciones`) `ciudad` (1.8.1: la liga del Atlético Bravo y sus apuestas, la nómina de los museos y quedar a salvo en las escenas por partes) y `talleres` (1.8.1: el oficio de mecánico entre jugadores, `servidor/talleres.py`). Lo que cambia en cada versión para quien lleva un servidor está en las novedades.
 
 #### Protocolo: lo añadido en la 1.7.1
 
@@ -192,7 +257,7 @@ Principio: dos personas con versiones distintas del juego tienen que poder jugar
 
 **Nóminas** (`_m_contrato`, `cuentas.contrato`). Mensaje `contrato` con `que`: `firmar` (`empleo`, `puesto` 0 o 1), `turno`, `cobrar` (`buena`, `mala`), `ascenso` y `dejar`. El servidor contesta `contrato` (`que`: `firmado`, `turno`, `puesto` o `no`, y `c` con `empleo`, `puesto`, `turnos`, `fin`, `periodo`, `tope`, `turnos_dia`) o `nomina` (`n`, `turnos`, `cupo`, `faltan`). El dinero de `nomina` se apunta como crédito justificado (`_enviar`), igual que `dinero`. Lo que decide el servidor: turnos por día (`nomina_turnos_dia`), el día de cobro (`fin`, en días del servidor), la cifra (el sueldo del puesto en `mundo["empleos"]`, en proporción a los turnos, más la prima si hay cupo y evaluación buena, con el tope `nomina_max`) y que solo se suba un puesto tras un periodo con el cupo cumplido. El juego (`honrado.py`: `_hon_sv_contrato`, `_hon_nomina`, `hon_sv_al_entrar`, `_svm_contrato`, `_svm_nomina`) vive el contrato como sin conexión y solo deja el dinero en manos del servidor. `ok.servidor.nominas` y `ok.servidor.trato_prestigio` dicen si ese servidor lleva nóminas y si las tiendas tratan según el prestigio; `Partida.sv_honrado(que)` lo consulta.
 
-**Opciones nuevas del servidor**: `mundo_distinto` (`admitir`), `nominas` (`si`), `nomina_max` (1500), `nomina_turnos_dia` (3) y `trato_prestigio` (`si`).
+**Opciones nuevas del servidor**: `mundo_distinto` (`admitir`), `nominas` (`si`), `nomina_max` (1500 en la 1.7.1; 2000 de serie desde la 1.8.1), `nomina_turnos_dia` (3) y `trato_prestigio` (`si`).
 
 **Al publicar una versión que cambie armas o vehículos**, apunta el catálogo de la versión que queda atrás en `compat.CATALOGOS`: `.venv\Scripts\python.exe herramientas\exportar_mundo_servidor.py --catalogo` escribe la entrada del mundo de ahora, lista para pegar. Así los servidores nuevos conocen esa versión sin tener que pedirle nada.
 
@@ -225,7 +290,7 @@ Lo que no se recompone: ir de pasajero (te quedas a pie), un atraco a un negocio
 
 Límites que se quedan: en un servidor los enemigos de las misiones llegan a pie aunque su tipo vaya en vehículo, y la policía común va siempre en coche patrulla; de la tabla de la policía toma el arma, la salud y cuántos agentes.
 
-Todo el contenido y todos los precios del juego están en los JSON de `data\datos` (lo más nuevo, en `vida.json`), y el editor de mods tiene una sección para cada cosa.
+Todo el contenido y todos los precios del juego están en los JSON de `data\datos` (cada parte en su archivo, como se explica en «Los datos, los ajustes y el editor»), y el editor de mods tiene una sección para cada cosa.
 
 ### Gente, enemigos, policía y cajas
 
@@ -320,7 +385,7 @@ Ocho módulos de la 1.7.1, cada uno un mixin de `Partida` salvo `ajustes.py`:
 - Números y frases: `data/datos/vida.json`, secciones `vida_honrada` (`honrado.AJ`), `titulos`, `empleos_fijos`, `mejoras_negocio`, `incidencias_trabajo` y `buenas_acciones`; esquema del editor en `editor/esquema_honrado.py`.
 - Sonidos: `despido`, `inspeccion`, `factura` y `titulo` (`VERSION_CACHE` 24).
 - Pruebas: `pruebas/test_171_honrado.py`, con la campaña entera sin delitos y tres simulaciones de sesenta días (honrado, delincuente y doble vida).
-- Servidor: nada de esto llega al servidor todavía; los campos nuevos del jugador y los ingresos y gastos nuevos están descritos en las notas de la versión para cuando se lleve.
+- Servidor: de todo esto, el servidor solo lleva las nóminas de los contratos fijos (ver «Versiones distintas en el mismo servidor»); lo demás no funciona en línea (`hon_nivel()` es 0 en un servidor).
 
 ### La compra, la despensa y la cocina
 
@@ -340,11 +405,11 @@ Ocho módulos de la 1.7.1, cada uno un mixin de `Partida` salvo `ajustes.py`:
 
 ### Pruebas
 
-`probar.bat` ejecuta toda la batería. Las pruebas manejan el juego como una persona, con teclas y fotogramas: juegan todas las misiones, recorren los mapas con el GPS, entran en todos los menús y lugares, juegan veinte días con el tiempo acelerado, conectan dos juegos entre sí, manejan un mando simulado y revisan la accesibilidad del editor. También fallan si se añade un sonido sin describir o una tecla sin documentar. No usan la red ni la tarjeta de sonido.
+`probar.bat` ejecuta toda la batería. Las pruebas manejan el juego como una persona, con teclas y fotogramas: juegan todas las misiones, recorren los mapas con el GPS, entran en todos los menús y lugares, juegan veinte días con el tiempo acelerado, conectan dos juegos entre sí, manejan un mando simulado y revisan la accesibilidad del editor. También fallan si se añade un sonido sin describir, una tecla sin documentar o un texto sin traducir. No usan la red ni la tarjeta de sonido.
 
 ### Compilar
 
-`compilar.bat` usa cx_Freeze y deja en `dist\PuertoBravo` una carpeta portable con `PuertoBravo.exe` y `EditorMods.exe`. Antes regenera los mods de serie, los sonidos que falten y las guías. Al terminar:
+`compilar.bat` usa cx_Freeze y deja en `dist\PuertoBravo` una carpeta portable con `PuertoBravo.exe`, `EditorMods.exe` y los dos programas del servidor, `PuertoBravoServidor.exe` y `PuertoBravoServidorPanel.exe`. Antes regenera los mods de serie, los sonidos que falten y las guías (`herramientas\generar_datos.py`; con `docs`, solo la documentación), y apunta qué versión de cada componente trae el juego (`publicar_componentes.py de-serie`). Al terminar:
 
 - Protege los datos: cada JSON se comprime, se cifra y se firma, y cambia de extensión (`.pbd` datos, `.pbm` mods, `.pbs` partidas, `.pbc` opciones). El código lee las dos formas, así que en el código fuente todo sigue siendo JSON legible.
 - Comprueba sola que la carpeta está completa, protegida y limpia: sin partidas, opciones, registros, música personal ni documentación de desarrollo.
@@ -357,8 +422,10 @@ El juego se actualiza leyendo un archivo `version.json` firmado con Ed25519. La 
 
 1. Sube `VERSION` en `juego/__init__.py` y añade las novedades al principio de `data/docs/novedades_es.html` y de `data/docs/novedades_en.html`.
 2. Ejecuta `compilar.bat`.
-3. Ejecuta `publicar.bat`. Crea en `dist\publicar` el archivo `PuertoBravo_v<versión>.zip` y su `version.json` firmado, y los copia a la carpeta escrita en `publicar_destino.txt`, que es la carpeta web del servidor.
-4. Para GitHub, crea la release `v<versión>` y sube esos mismos dos archivos, con `notas_github.md` como notas: lo deja `publicar.bat` en `dist\publicar`, con lo nuevo de la versión en español y en inglés (`novedades_es.html` y `novedades_en.html`, las únicas que se escriben desde la 1.7.3), y dice la orden `gh release create` que lo hace. El `version.json` lleva también las novedades por idioma (`novedades_por_idioma`): desde la 1.7.3, con el juego en español se leen las españolas y con cualquier otro idioma las inglesas; los juegos anteriores siguen leyendo `novedades`, en español.
+3. Prueba la actualización antes de publicarla: `.venv\Scripts\python.exe herramientas\publicar.py prueba` la sube a la subcarpeta `pruebas` del servidor, sin tocar la versión publicada; `herramientas\apuntar_a_pruebas.py "carpeta de una copia"` hace que esa copia del juego se actualice desde allí (con `normal` al final, la devuelve), y `herramientas\probar_actualizacion.py` hace la prueba entera, de principio a fin, sobre un duplicado de una copia.
+4. Ejecuta `publicar.bat`. Crea en `dist\publicar` el archivo `PuertoBravo_v<versión>.zip` y su `version.json` firmado, y los copia a la carpeta escrita en `publicar_destino.txt`, que es la carpeta web del servidor.
+5. Para GitHub, crea la release `v<versión>` y sube esos mismos dos archivos, con `notas_github.md` como notas: lo deja `publicar.bat` en `dist\publicar`, con lo nuevo de la versión en español y en inglés (`novedades_es.html` y `novedades_en.html`, las únicas que se escriben desde la 1.7.3), y dice la orden `gh release create` que lo hace. El `version.json` lleva también las novedades por idioma (`novedades_por_idioma`): desde la 1.7.3, con el juego en español se leen las españolas y con cualquier otro idioma las inglesas; los juegos anteriores siguen leyendo `novedades`, en español.
+6. Publica los componentes que hayan cambiado: `herramientas\publicar_componentes.py` (con `lista` dice cuáles han cambiado, con `prueba` van a la subcarpeta de pruebas y con `github` además a la publicación «componentes» de GitHub). Las novedades de cada componente van en `herramientas\componentes_novedades.json`. La lista de la Comunidad de jugadores se publica igual, con `herramientas\publicar_comunidad.py`, subiendo antes su `revision` en `comunidad.json`.
 
 La clave se crea una sola vez con `.venv\Scripts\python.exe herramientas\publicar.py clave` y queda en `herramientas\claves`. Esa carpeta y `publicar_destino.txt` están en `.gitignore`: la clave privada no debe estar nunca en el repositorio ni en el servidor. Guarda una copia fuera del equipo. Si haces un fork y quieres publicar tus propias versiones, crea tu clave y cambia en `juego/actualizador.py` la clave pública, la dirección del servidor y el repositorio.
 
@@ -405,49 +472,56 @@ La accesibilidad es el requisito principal del proyecto. Todo lo que ocurre en e
 
 ## 3. Crear mods
 
-Un mod añade o cambia contenido sin tocar los datos originales: lugares, misiones con todos sus pasos, armas, vehículos, carreras, comidas, objetos, peces, personajes para elegir, capítulos, mapas enteros y, para el modo adulto, personas, planes, regalos y sustancias. Los mods están en `data\mods` y se cargan al arrancar. Una misión o un paso pueden depender de varias decisiones a la vez con `si_cruce` (`"concejal:1, trono:3"`), `si_cruce_min` y `si_cruce_max`, y una misión puede pedir una de cada rama con `requiere_alguna` (`"fd2 fd3 fd4; vd2 vd3"`). Cada mapa dice por dónde va la vía del tren con `tren_eje` y `tren_n`, y un lugar de tipo `aeropuerto` con `"aerodromo": true` es la pista corta de un pueblo. En cualquier texto, lo que cambia según el protagonista sea hombre o mujer se escribe entre corchetes, con la forma masculina, una barra y la femenina: `Bienvenid[o|a]`, `[el sobrino|la sobrina]`. Lo resuelve `juego/genero.py` justo antes de decir el texto.
+Un mod añade o cambia contenido sin tocar los datos originales: lugares, misiones con todos sus pasos, armas, vehículos, carreras, comidas, objetos, peces, personajes para elegir, capítulos, mapas enteros, cualquier sección de los datos (el tiempo libre, las iglesias, los talleres, los trucos, cómo suena el mundo...) y, para el modo adulto, personas, planes, regalos y sustancias. Los mods están en `data\mods` y se cargan al arrancar; en Opciones, Mods, se activan y se desactivan sin salir del juego. Lo que trae un mod se mezcla con lo de serie por identificador: con el mismo `id`, sustituye; con uno nuevo, se añade. Un mod marcado como Solo se juega sin conexión no se lleva a los servidores.
+
+Una misión o un paso pueden depender de varias decisiones a la vez con `si_cruce` (`"concejal:1, trono:3"`), `si_cruce_min` y `si_cruce_max`, y una misión puede pedir una de cada rama con `requiere_alguna` (`"fd2 fd3 fd4; vd2 vd3"`) o un número de contratos del tablón cumplidos. Cada mapa dice por dónde va la vía del tren con `tren_eje` y `tren_n`, y un lugar de tipo `aeropuerto` con `"aerodromo": true` es la pista corta de un pueblo. En cualquier texto, lo que cambia según el protagonista sea hombre o mujer se escribe entre corchetes, con la forma masculina, una barra y la femenina: `Bienvenid[o|a]`, `[el sobrino|la sobrina]`. Lo resuelve `juego/genero.py` justo antes de decir el texto.
 
 ### Con el editor
 
-La forma normal es `EditorMods.exe` (o `editor.bat` desde el código fuente). Es una aplicación accesible con lector de pantalla: cada cosa se crea rellenando un formulario, `Control+H` explica el campo en el que estás y `F1` abre su manual (`data\docs\editor_mods_es.html`). Antes de guardar comprueba que todo lo que cita el mod existe, y avisa de lo que falta.
+La forma normal es `EditorMods.exe` (o `editor.bat` desde el código fuente). Es una aplicación accesible con lector de pantalla, traducida a los mismos idiomas que el juego: cada cosa se crea rellenando un formulario, `Control+H` explica el campo en el que estás y `F1` abre su manual (`data\docs\editor_mods_es.html`, y en cada idioma `editor_mods_<código>.html`). Antes de guardar comprueba que todo lo que cita el mod existe, y avisa de lo que falta.
 
 El editor guarda siempre protegido, como `.pbm`, que es lo que carga el juego compilado, y abre tanto los `.pbm` como los `.json`.
 
 ### A mano
 
-Un mod también es un archivo JSON. El formato está explicado, con ejemplos, en `desarrollo/formato_de_los_mods.html`, y `desarrollo/ejemplo_mod.json` es un mod mínimo. Desde el código fuente, el juego carga directamente los `.json` de `data\mods`. El juego compilado no: avisa al arrancar y pide que el archivo se abra con el editor y se guarde, para que quede comprobado y protegido.
+Un mod también es un archivo JSON. El formato está explicado, con ejemplos, en `desarrollo/formato_de_los_mods.html` (en portugués, `formato_de_los_mods_pt.html`), y `desarrollo/ejemplo_mod.json` es un mod mínimo. Desde el código fuente, el juego carga directamente los `.json` de `data\mods`. El juego compilado no: avisa al arrancar y pide que el archivo se abra con el editor y se guarde, para que quede comprobado y protegido.
 
 ### Mods de serie
 
-Vienen ocho, ya activados, que además sirven de modelo. Se generan con `herramientas/crear_mods_ejemplo.py`, donde se puede leer cómo está hecho cada uno:
+Vienen diez, ya activados, que además sirven de modelo. Ocho se generan con `herramientas/crear_mods_ejemplo.py`, donde se puede leer cómo está hecho cada uno; Rocaviva se escribe con `componentes_extra/mod_rocaviva/crear.py`, y El Diablo llegó aportado en GitHub:
 
-- Bahía del Ocaso: una ciudad grande de costa, con seis barrios, tres bandas y una historia de veintiuna misiones (`herramientas/mod_bahia_ocaso.py`).
+- Bahía del Ocaso: una ciudad grande de costa, con seis barrios, tres bandas y una historia de treinta y cuatro misiones (`herramientas/mod_bahia_ocaso.py`).
 - Costa Dorada: un pueblo pesquero con su historia y un ejemplo de todo lo que admite un mod.
-- Valdeolmos: un pueblo de viñas, con un fraude de vino y una carrera de tractores.
-- Peñas Altas: un pueblo minero de montaña, con una mina que alguien explota de noche.
+- El Diablo: una agencia de sicarios en un bar del puerto de Puerto Bravo, con sus misiones y sus contratos.
 - Isla de los Vientos: una isla a la que se llega navegando, con raqueros y salinas.
+- Motor y asfalto: coches, una moto, carreras y misiones al volante.
 - Noches de neón: la noche de Puerto Bravo, sin mapa nuevo, con taxis nocturnos y vida social.
 - Oficios y recados: más vida honrada en Puerto Bravo.
-- Motor y asfalto: coches, una moto, carreras y misiones al volante.
+- Peñas Altas: un pueblo minero de montaña, con una mina que alguien explota de noche.
+- Rocaviva: Deudas de Sangre: la expansión de serie desde la 1.8.1, una ciudad minera de la sierra con ocho barrios, tres bandas, una historia ramificada de treinta y cinco misiones con voces y cinco finales. Solo se juega sin conexión.
+- Valdeolmos: un pueblo de viñas, con un fraude de vino y una carrera de tractores.
+
+Además, Marisma Negra, un pueblo de marisma con su propia historia, se descarga como componente (`componentes_extra/mod_marisma_negra`), y los mods de serie se publican también como componentes, con sus voces y sus traducciones, para ponerlos al día sin esperar a una versión.
 
 Para compartir un mod, pasa su archivo `.pbm`. Quien lo recibe lo copia en su `data\mods`.
 
-Las misiones pueden llevar voces grabadas (`juego/voces.py`): archivos de sonido en `data\voces`, uno por frase. Las frases que dependen del protagonista tienen varias formas, con una arroba detrás del nombre: `m01_1_1@alex`, `m01_1_1@m`, `m01_1_2@alex_m`. El editor escribe el guion con el nombre de cada archivo y sus formas. No se aceptan mods con material de otros juegos ni voces clonadas de personas reales.
+Las misiones pueden llevar voces grabadas (`juego/voces.py`): archivos de sonido en `data\voces`, una carpeta por historia e idioma (`historia_principal_es`, `rocaviva_en`...), un archivo por frase. Las frases que dependen del protagonista tienen varias formas, con una arroba detrás del nombre: `m01_1_1@alex`, `m01_1_1@m`, `m01_1_2@alex_m`. El editor escribe el guion con el nombre de cada archivo y sus formas. No se aceptan mods con material de otros juegos ni voces clonadas de personas reales.
 
-Las voces que trae el juego están generadas con Phonon 40m, un modelo de voz de [Gradium](https://gradium.ai/phonon) con licencia Creative Commons de reconocimiento y uso no comercial (CC BY-NC 4.0). El mismo modelo va con el juego, en `data\phonon`, para generar en el equipo de quien juega las frases que nombran a un personaje creado por él (`juego/vozgen.py`), con el paquete `ptts`, que es libre. El texto de la licencia está en `data\phonon\LICENCIA.txt`. El archivo del modelo, `model.q8.gguf`, pesa 95 megas y no está en este repositorio: `herramientas\preparar_phonon.py` lo copia de una carpeta con el modelo descargado de Hugging Face (`gradium/phonon-40m-multilingual`), y `compilar.bat` lo llama. Sin el modelo el juego funciona igual; esas frases las dice el lector de pantalla.
+Las voces que trae el juego están generadas con Phonon 40m, un modelo de voz de [Gradium](https://gradium.ai/phonon) con licencia Creative Commons de reconocimiento y uso no comercial (CC BY-NC 4.0). El mismo modelo va con el juego, en `data\phonon`, para generar en el equipo de quien juega las frases que nombran a un personaje creado por él y las de la voz que elige para él que no estén grabadas (`juego/vozgen.py`), con el paquete `ptts`, que es libre. El texto de la licencia está en `data\phonon\LICENCIA.txt`. El archivo del modelo, `model.q8.gguf`, pesa 95 megas y no está en este repositorio: `herramientas\preparar_phonon.py` lo copia de una carpeta con el modelo descargado de Hugging Face (`gradium/phonon-40m-multilingual`), y `compilar.bat` lo llama. Sin el modelo el juego funciona igual; esas frases las dice el lector de pantalla.
 
 ---
 
 ## 4. Packs de sonidos y de música
 
-La guía completa, con la descripción y la duración de cada uno de los 279 sonidos, es `data\docs\cambiar_sonidos_es.html` (en inglés, `cambiar_sonidos_en.html`). Resumen:
+La guía completa, con la descripción y la duración de cada uno de los 549 sonidos, es `data\docs\cambiar_sonidos_es.html` (en inglés, `cambiar_sonidos_en.html`). Resumen:
 
 ### Sonidos
 
 - Todos los efectos están en `data\sonidos`, en subcarpetas. `por_defecto` tiene los de serie, un archivo por sonido; si borras alguno, el juego lo vuelve a crear. Cada una de las demás subcarpetas es un pack.
 - El pack se elige dentro del juego, en Opciones, Sonido y música, y se oye al momento.
 - Vienen cuatro packs completos: Realista y Alternativo, con grabaciones reales de dominio público; Retro, con sonido de consola antigua, y Envolvente, para el motor de sonido envolvente. Los cuatro conservan el original en los sonidos de orientación (balizas, tonos, semáforos, radar y sonidos de los lugares), porque de ellos depende moverse por el juego.
-- Para hacer el tuyo, crea una carpeta en `data\sonidos` y copia dentro tus grabaciones con el nombre exacto del sonido que sustituyen: `claxon.wav`, `paso_acera0.ogg`. Los sonidos del juego están en FLAC, sin pérdida; los tuyos pueden ser WAV, OGG, FLAC o MP3. No hace falta traerlos todos: lo que falte suena con el original. Se admiten WAV, OGG, FLAC y MP3.
+- Un quinto pack, Genny, se instala como componente desde Opciones, Actualizaciones, Componentes: los 549 sonidos, todos sintetizados con [genny](https://github.com/ogomez92/genny), sin grabaciones, siguiendo la lógica del juego (lo bueno sube, lo malo baja y las señales de orientación son cortas y claras). Se monta con `herramientas/pack_genny.py` (`recetas`, `genny render` y `montar`) y su componente está en `componentes_extra/sonidos_genny`.
+- Para hacer el tuyo, crea una carpeta en `data\sonidos` y copia dentro tus grabaciones con el nombre exacto del sonido que sustituyen: `claxon.wav`, `paso_acera0.ogg`. Los sonidos del juego están en FLAC, sin pérdida; los tuyos pueden ser WAV, OGG, FLAC o MP3. No hace falta traerlos todos: lo que falte suena con el original.
 - Un archivo `pack.json` opcional da al pack su nombre, autor, licencia y retoques de volumen por sonido.
 - El volumen se iguala solo: cada sonido cambiado se lleva al nivel del original, y el jugador puede subir o bajar cualquiera por separado desde Opciones.
 
@@ -469,7 +543,8 @@ Reglas de los packs, con sus pruebas vigilantes en `pruebas/test_171_sonidos.py`
 - Recortes de `crear_packs.py`: además de `dur`, `golpe`, `bucle` y `desde`, admite `entrada` y `fundido` (segundos de fundido al principio y al final, para ruidos continuos que se cortan) y `veces` (la misma toma repetida en esos instantes).
 - `chat_personaje`, `chat_fuera`, `chat_accion` y `espera_servidor` son en todos los packs el sonido de serie: son un código de tonos, no el ruido de una cosa.
 - Los sonidos de orientación de los packs son los de `por_defecto`, byte a byte en lo que importa: la prueba compara las muestras.
-- La clasificación de los sonidos es una sola y está en `juego/catalogo_sonidos.py`: `GRUPOS` (título, consejo para la guía y clave, en el orden en que se enseñan) y `SONIDOS` (por cada grupo, archivo, nombre que se dice y explicación de lo que significa oírlo). De ahí salen, con los mismos grupos, nombres y orden, Aprender los sonidos (`menus_juego.sonidos`), Opciones, Ajustar el volumen de cada sonido (`menus_juego.volumen_sonidos`), la guía de sonidos y la lista para packs (`generar_datos.py`); todos pasan por `catalogo_sonidos.clasificar`, que ordena cada grupo alfabéticamente por el nombre hablado (`orden`: sin tildes y con la eñe tras la ene). Los grupos son 20, por lo que se hace en el juego: orientación y GPS; sonidos de los lugares; moverse a pie y nadar; vehículos y conducción; averías, taller, gasolina y robo de vehículos; barcos, helicópteros, tren, tranvía y avión; armas, el disparo de cada una; combate, puntería y heridas; policía y emergencias; gente de la calle y animales; casa, cocina y comida; tiendas, dinero y objetos; menús, móvil y avisos del juego; misiones, trabajo, reputación y ánimo; territorios y bandas; jugar en línea y rol; pesca, casino y juegos; ambientes y clima; relaciones, solo con el contenido para adultos; sustancias y trapicheo, solo con el contenido para adultos. Ninguno puede caer en «Otros sonidos», que solo existe para un archivo añadido a mano.
+- Los sonidos de serie los genera `sintesis.generar()` con una semilla fija, así que salen siempre iguales; cada grupo de sonidos nuevos lleva su propia semilla para no cambiar los de antes. `VERSION_CACHE` (hoy 42) se sube al añadir o cambiar sonidos: con ella el juego sabe que tiene que volver a generar los que falten y recalcular los niveles de los packs.
+- La clasificación de los sonidos es una sola y está en `juego/catalogo_sonidos.py`: `GRUPOS` (título, consejo para la guía y clave, en el orden en que se enseñan) y `SONIDOS` (por cada grupo, archivo, nombre que se dice y explicación de lo que significa oírlo). De ahí salen, con los mismos grupos, nombres y orden, Aprender los sonidos (`menus_juego.sonidos`), Opciones, Ajustar el volumen de cada sonido (`menus_juego.volumen_sonidos`), la guía de sonidos y la lista para packs (`generar_datos.py`); todos pasan por `catalogo_sonidos.clasificar`, que ordena cada grupo alfabéticamente por el nombre hablado (`orden`: sin tildes y con la eñe tras la ene). Los grupos son 29, por lo que se hace en el juego: orientación y GPS; sonidos de los lugares; moverse a pie y nadar; vehículos y conducción; averías, taller, gasolina y robo de vehículos; barcos, helicópteros, tren, tranvía y avión; tuneo, saltos, paracaídas y buceo; armas, el disparo de cada una; combate, puntería y heridas; policía y emergencias; gente de la calle y animales; casa, cocina y comida; tiendas, dinero y objetos; menús, móvil y avisos del juego; misiones, trabajo, reputación y ánimo; territorios y bandas; jugar en línea y rol; pesca, casino y juegos; iglesias, misa, fiestas y bodas; estadio, universidad y biblioteca; la mina, el campo y el ferry; museos y cementerio; el juicio y la cárcel; el taller del mecánico; tu imagen, la tele, la consola y el móvil; los trucos; ambientes y clima; relaciones, solo con el contenido para adultos; sustancias y trapicheo, solo con el contenido para adultos. Ninguno puede caer en «Otros sonidos», que solo existe para un archivo añadido a mano.
 - `IMPORTANTES` es el orden del grupo «Los más importantes» y el glosario `ayuda.SONIDOS` se deriva de él. `es_orientacion` dice qué sonidos conservan los packs (no depende de los grupos). `buscar` es el buscador de los dos menús (`menus_juego.buscar_sonido`): todas las palabras, en nombre, explicación, grupo o nombre de archivo, sin tildes ni mayúsculas.
 - El volumen por sonido se guarda en `vol_sonidos` por nombre de archivo, así que reclasificar no pierde nada. `packs.factor`, `packs.cambiado` y `packs.restablecer` dan el ajuste que de verdad se aplica, si está cambiado y lo devuelven al de serie; el menú (`MenuVolumenes`) añade Suprimir, la lista «Sonidos cambiados» y restablecer un grupo.
 
@@ -479,7 +554,7 @@ Gracias a todas las personas que han ayudado a mejorar Puerto Bravo desde GitHub
 
 ### Con código, traducciones y mods
 
-- [patricus3](https://github.com/patricus3): el estilo temerario del piloto automático del GPS y el mod El Diablo, una agencia de sicarios con sus misiones y sus contratos. Además, sus avisos y propuestas trajeron las novedades en inglés y los estilos de conducción con prisa, la compilación en cualquier Windows, el arreglo de pruebas que fallaban, que cada partida guarde en su propia ranura, que el desguace pague las mejoras de tus vehículos, la lista de lugares de más cerca a más lejos, el arreglo de la comprobación de la compilación, el laboratorio sin su minijuego, que el juego diga por qué sube el nivel de búsqueda, que el piloto con mucha prisa vaya a toda velocidad que una misión pueda pedir contratos del tablón cumplidos que tus explosivos no hieran a quien va contigo en el coche y que los combates del gimnasio se peleen en su propio pabellón. Además, creó el grupo de Telegram de la comunidad en inglés y lleva el servidor de jugadores Patricus productions.
+- [patricus3](https://github.com/patricus3): el estilo temerario del piloto automático del GPS y el mod El Diablo, una agencia de sicarios con sus misiones y sus contratos. Además, sus avisos y propuestas trajeron las novedades en inglés y los estilos de conducción con prisa, la compilación en cualquier Windows, el arreglo de pruebas que fallaban, que cada partida guarde en su propia ranura, que el desguace pague las mejoras de tus vehículos, la lista de lugares de más cerca a más lejos, el arreglo de la comprobación de la compilación, el laboratorio sin su minijuego, que el juego diga por qué sube el nivel de búsqueda, que el piloto con mucha prisa vaya a toda velocidad, que una misión pueda pedir contratos del tablón cumplidos, que tus explosivos no hieran a quien va contigo en el coche y que los combates del gimnasio se peleen en su propio pabellón. Además, creó el grupo de Telegram de la comunidad en inglés y lleva el servidor de jugadores Patricus productions.
 - [Daoductrung](https://github.com/Daoductrung): la traducción al vietnamita del juego, de toda su documentación y del mod Marisma Negra, y el arreglo para que la ficha de los mods y las mejoras del taller salgan en el idioma del juego.
 - [leoguimaoficial](https://github.com/leoguimaoficial): la traducción completa al portugués de Brasil y sus correcciones.
 - [dimasya34](https://github.com/dimasya34): la traducción al ruso del juego, su README y sus correcciones, el arreglo del instalador de las actualizaciones, que con el juego en ruso no se podía ejecutar, y los nombres del mando en ruso.
