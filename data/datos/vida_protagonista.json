@@ -350,6 +350,14 @@
    "frases_pide_dinero_no": [
     "{n}: Ahora mismo no tengo ni para mí. Lo siento."
    ],
+   "frases_quitar_prot": [
+    "{n} hace las maletas, devuelve las llaves y se va de Puerto Bravo para no volver. Esa vida ya no está en esta partida.",
+    "{n} se despide de la ciudad con un mensaje corto y un billete de ida. Esa vida se cierra aquí."
+   ],
+   "frases_retoque_prot": [
+    "Desde hoy, en la ciudad, se le conoce como {n}.",
+    "Papeles nuevos y la vida de siempre: ahora es {n}."
+   ],
    "casas_iniciales": [
     "piso_playa",
     "piso_centro",

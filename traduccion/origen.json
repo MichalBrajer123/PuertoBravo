@@ -4850,6 +4850,7 @@
 "juego/menus_vida_prot.py"
 ],
 "Ahora eres {n}": [
+"juego/menus_vida_prot.py",
 "juego/menus_vida_prot.py"
 ],
 "Ahora es tuyo: {nombre}. Está amarrado en {nombre_lugar}.": [
@@ -7584,6 +7585,9 @@
 ],
 "Arriba esa cara. Llorando no se arregla nada.": [
 "juego/respuestas_datos2.py"
+],
+"Arriba y abajo para recorrer los datos. Intro para escribir el nombre; izquierda y derecha para cambiar la voz": [
+"juego/menus_vida.py"
 ],
 "Arriba y abajo para recorrer los datos. Intro para escribir el nombre; izquierda y derecha para cambiar lo demás": [
 "juego/menus_vida.py"
@@ -11614,7 +11618,7 @@
 "Cambiar de destino. El primero es el más cercano": [
 "juego/vuelo_pantalla.py"
 ],
-"Cambiar de protagonista o empezar otra vida nunca guarda tu partida por su cuenta. Con sí, que es lo de serie, antes de cambiar el juego te dice cuándo guardaste por última vez y te pregunta si cambias sin guardar, si guardas antes en la ranura de la partida, con lo que había quedando como copia anterior que se recupera en Cargar partida, o si lo dejas. Con no, cambias al momento sin guardar, y el juego te dice igualmente lo que queda sin guardar. En un servidor en línea no se cambia de protagonista.": [
+"Cambiar de protagonista o empezar otra vida nunca guarda tu partida por su cuenta. Con sí, que es lo de serie, antes de cambiar el juego te dice cuándo guardaste por última vez y te pregunta si cambias sin guardar, si guardas antes en la ranura de la partida, con lo que había quedando como copia anterior que se recupera en Cargar partida, o si lo dejas. Con no, cambias al momento sin guardar, y el juego te dice igualmente lo que queda sin guardar. Al quitar una vida de la partida, que siempre se confirma, con sí también puedes elegir guardar ya sin ella; con no, se quita sin guardar. En un servidor en línea no se cambia de protagonista.": [
 "juego/menus_juego.py"
 ],
 "Cambiar el filtro del radar": [
@@ -11628,6 +11632,9 @@
 ],
 "Cambiar el nombre de la banda": [
 "juego/sistemas.py"
+],
+"Cambiar el nombre y la voz de {n}": [
+"juego/menus_vida.py"
 ],
 "Cambiar el tipo de día": [
 "juego/menus_trucos.py",
@@ -11646,6 +11653,12 @@
 "juego/menus_juego.py"
 ],
 "Cambiar sin guardar": [
+"juego/menus_vida_prot.py"
+],
+"Cambiar su nombre y su voz": [
+"juego/menus_vida_prot.py"
+],
+"Cambiar tu nombre y tu voz": [
 "juego/menus_vida_prot.py"
 ],
 "Cambiar tus estadísticas": [
@@ -11671,6 +11684,9 @@
 "Cambias de vida. Ahora eres {n}.": [
 "juego/vida_protagonista.py",
 "data/datos/vida_protagonista.json"
+],
+"Cambias el nombre o la voz de un protagonista": [
+"editor/esquema_vida_protagonista.py"
 ],
 "Cambias el valor de una opción con izquierda o derecha.": [
 "juego/catalogo_sonidos.py"
@@ -15620,6 +15636,9 @@
 "Con el contrato de los talleres no se cobra: lo paga la nómina.": [
 "editor/esquema_talleres.py"
 ],
+"Con el creador del personaje: nombre, apellido, cómo se pronuncia y la voz de las escenas. El trato, las habilidades, lo que tiene y su historia no cambian.": [
+"juego/menus_vida_prot.py"
+],
 "Con el cuaderno en manos de la inspectora, Nieves quiere contarlo en directo, con Telmo al micrófono.": [
 "data/mods/rocaviva.json"
 ],
@@ -15672,6 +15691,9 @@
 "Con el mando: {a}, Intro; {b}, Escape; {x}, el Tabulador; {y}, la N; y {back}, esta ayuda.": [
 "juego/ciudad_viva.py",
 "juego/menus_iglesia.py"
+],
+"Con el mismo creador del principio de la partida: nombre y apellido, si te hablan en masculino o en femenino, la voz y cómo se pronuncia su nombre, las habilidades y la ventaja de salida. Empieza sin historia y con una casa libre si queda alguna. No guarda tu partida.": [
+"juego/menus_vida_prot.py"
 ],
 "Con el modo IA activado en Opciones, la persona contesta con total libertad a lo que escribas.": [
 "juego/menus_charla.py"
@@ -16658,7 +16680,7 @@
 "Con sí, que es lo de serie, cuenta qué te arrolla y a qué velocidad. Un tren, un tranvía, un camión o un autobús lanzados te matan casi siempre; un coche rápido puede matarte; una moto o una bicicleta te dejan malherido. Puedes quedarte con una pierna rota, que te hace cojear y no te deja correr, un brazo roto, que te hace apuntar peor, costillas rotas o una herida que sangra hasta que la taponas con un botiquín. Todo se cura solo con los días, o en un hospital pagando. La tecla V dice lo que tienes. Con no, un atropello solo quita algo de salud, como antes. Los números, las clases de vehículo y las lesiones están en los datos y en el editor de mods.": [
 "juego/menus_juego.py"
 ],
-"Con sí, que es lo de serie, desde el móvil, en Protagonistas, puedes empezar hasta dos vidas más en la misma partida, cada una con su dinero, sus casas, sus vehículos y su historia, y cambiar de una a otra. El reloj, el día y la ciudad son los mismos: a las que no llevas te las encuentras por la calle, les hablas con la J, os pasáis dinero y hacéis algún trabajo juntos. Con no, solo llevas una y las demás quedan guardadas. En un servidor en línea no se cambia de protagonista.": [
+"Con sí, que es lo de serie, desde el móvil, en Protagonistas, puedes empezar hasta dos vidas más en la misma partida, cada una con su dinero, sus casas, sus vehículos y su historia, y cambiar de una a otra. El reloj, el día y la ciudad son los mismos: a las que no llevas te las encuentras por la calle, les hablas con la J, os pasáis dinero y hacéis algún trabajo juntos. Cada vida nueva se hace a tu gusto con el creador del principio o es un personaje de la lista; a una hecha a tu gusto le cambias después el nombre y la voz, y una vida que no es la primera se puede quitar de la partida. Con no, solo llevas una y las demás quedan guardadas. En un servidor en línea no se cambia de protagonista.": [
 "juego/menus_juego.py"
 ],
 "Con sí, que es lo de serie, el Atlético Bravo juega su liga: una jornada cada pocos días, con su clasificación, y al final de la temporada los primeros suben de categoría y los últimos bajan. Los partidos de casa se viven en el Estadio Municipal, por partes y con su sonido (el público, los cánticos, el silbato y los goles), solo o con tu pareja o un amigo; los de fuera se oyen por la radio en una casa de apuestas. Se apuesta al resultado en la taquilla o en una casa de apuestas, y la radio y el periódico cuentan cómo va el equipo. Con no, el estadio es un monumento, como antes. En un servidor en línea de la versión 1.8.1 o posterior la temporada la lleva el servidor, la misma para todos, y las apuestas las cobra y las paga él; en uno anterior la entrada es gratis y no se apuesta.": [
@@ -18034,6 +18056,9 @@
 ],
 "Coto del Bosque Alto": [
 "data/datos/mapas/fuentefria.json"
+],
+"Crea otro protagonista": [
+"juego/menus_vida.py"
 ],
 "Crea tu personaje": [
 "juego/menus_vida.py"
@@ -21881,6 +21906,10 @@
 ],
 "Desde hoy, en la calle eres {t}. Los tuyos te llamarán así.": [
 "juego/sistemas.py"
+],
+"Desde hoy, en la ciudad, se le conoce como {n}.": [
+"juego/vida_protagonista.py",
+"data/datos/vida_protagonista.json"
 ],
 "Desde hoy, esto te cuesta {v} euros cada medianoche.": [
 "juego/misiones.py"
@@ -29414,6 +29443,9 @@
 "Empezar el turno": [
 "juego/agente.py"
 ],
+"Empezar esta vida": [
+"juego/menus_vida.py"
+],
 "Empezar la misión": [
 "juego/honrado.py"
 ],
@@ -31313,7 +31345,11 @@
 "En un servidor en línea es distinto: los barrios son de las bandas de los jugadores, y se disputan entre bandas desde el menú del servidor. Lo de este menú es para jugar sin conexión.": [
 "juego/menus_extra.py"
 ],
+"En un servidor en línea juegas con un solo personaje, el que lleva el servidor: no hay otras vidas que quitar.": [
+"juego/vida_protagonista.py"
+],
 "En un servidor en línea juegas con un solo personaje, el que lleva el servidor: no se cambia de protagonista.": [
+"juego/vida_protagonista.py",
 "juego/vida_protagonista.py",
 "juego/vida_protagonista.py"
 ],
@@ -31594,6 +31630,9 @@
 ],
 "En una travesía en vuelo: cruceta arriba y abajo, altitud; cruceta izquierda y derecha, rumbo; X o Cuadrado, piloto automático; A o Equis, cómo va el vuelo; Y o Triángulo, acelerar; LB o L1, repetir a la torre; RB o R1, o B o Círculo, el menú de vuelo; y el botón Vista, Crear o Share, la ayuda": [
 "juego/mando.py"
+],
+"En una vida ya empezada el trato no cambia: es parte de su historia.": [
+"juego/menus_vida.py"
 ],
 "En unidades de la mira.": [
 "editor/esquema_ocio.py"
@@ -32785,6 +32824,9 @@
 "Es la misión que estás haciendo. Intro vuelve a su objetivo de ahora: lo marca en el GPS, dejando cualquier desvío, y si está cerca lo deja elegido en el radar. Fuera del móvil se hace con Mayúsculas O.": [
 "juego/menus_juego.py"
 ],
+"Es la vida que llevas ahora. Cambia antes a otro de tus protagonistas y quítala desde su ficha, en Protagonistas.": [
+"juego/vida_protagonista.py"
+],
 "Es la única casa que te queda para vivir: necesitas al menos otra libre.": [
 "juego/alquiler.py"
 ],
@@ -32847,6 +32889,13 @@
 ],
 "Es tu parte, ganada a pulso.": [
 "data/datos/misiones_extra.json"
+],
+"Es tu primer protagonista, el del principio de la partida: esa vida no se puede quitar nunca.": [
+"juego/vida_protagonista.py",
+"juego/vida_protagonista.py"
+],
+"Es tu primer protagonista: su vida no se puede quitar": [
+"juego/menus_vida_prot.py"
 ],
 "Es tuya para siempre: no paga alquiler.": [
 "juego/vuelo_pantalla.py"
@@ -33418,6 +33467,9 @@
 "Escuchar el capítulo {n} de {total}: {titulo}": [
 "juego/biblioteca.py"
 ],
+"Escuchar otra vez lo que se pierde": [
+"juego/menus_vida_prot.py"
+],
 "Escuchar tu voz": [
 "juego/menus_vida.py"
 ],
@@ -33613,6 +33665,7 @@
 ],
 "Ese protagonista ya no está en esta partida.": [
 "juego/menus_vida_prot.py",
+"juego/vida_protagonista.py",
 "juego/vida_protagonista.py"
 ],
 "Ese turno ya ha empezado hace rato y el siguiente es muy tarde. Elige otro.": [
@@ -34146,6 +34199,9 @@
 ],
 "Esta vez vamos todos: los Aljibes, la Peña y los Vigías. Tú entras el primero, que para eso tienes la llave.": [
 "data/mods/bahia_del_ocaso.json"
+],
+"Esta vida empieza en la misma ciudad, a la misma hora, sin historia y con una casa libre si queda alguna. Sigues con la vida que llevas: cambias a ella cuando quieras. No guarda tu partida.": [
+"juego/menus_vida.py"
 ],
 "Esta vivienda es de {dueno}, otro jugador. ": [
 "juego/menus_juego.py"
@@ -35721,6 +35777,9 @@
 ],
 "Falta dinero en la caja": [
 "editor/esquema_locales.py"
+],
+"Falta el nombre.": [
+"juego/vida_protagonista.py"
 ],
 "Falta el nombre. Es la primera opción.": [
 "juego/menus_vida.py"
@@ -38722,6 +38781,9 @@
 ],
 "Guardar lo que llevas encima: {_cuantos}": [
 "juego/menus_cocina.py"
+],
+"Guardar los cambios": [
+"juego/menus_vida.py"
 ],
 "Guardar mod": [
 "editor/ventana.py"
@@ -42848,7 +42910,7 @@
 "Intro, y después pulsa la tecla que quieres usar. Las dos teclas se intercambian, así que ninguna función se queda sin tecla.": [
 "juego/menus_juego.py"
 ],
-"Intro: cambiar a su vida, llamarle o buscarle.": [
+"Intro: cambiar a su vida, llamarle, buscarle, cambiarle el nombre y la voz si la hiciste a tu gusto, o quitar esa vida de la partida.": [
 "juego/menus_vida_prot.py"
 ],
 "Intro: curarla, traerla, que te ataque, que se calme, derribarla o que se vaya.": [
@@ -46484,6 +46546,9 @@
 "editor/esquema.py",
 "editor/esquema.py"
 ],
+"La primera opción la haces a tu gusto; las demás son los personajes de la lista que no llevas ya": [
+"juego/menus_vida_prot.py"
+],
 "La primera vez en cada asalto: nadie pierde un barrio por dormir una noche.": [
 "editor/esquema.py"
 ],
@@ -47109,6 +47174,9 @@
 "editor/esquema.py",
 "editor/esquema.py"
 ],
+"La vida del principio de la partida se queda siempre. Las demás sí se pueden quitar.": [
+"juego/menus_vida_prot.py"
+],
 "La vida del protagonista (issue 60, 1.8.2): números y frases, cortes de pelo, barbas, la estética (depilación, uñas y maquillaje, para todos), tatuajes y sus zonas, los estudios en lugares que ya existen, los canales de la tele, los programas, las preguntas del concurso, los juegos de la consola, los sucesos que cuentan la tele y la red, lo que se puede publicar, los perfiles de la aplicación de citas y los trabajos a dos entre tus protagonistas. Los mods se mezclan por id.": [
 "data/datos/vida_protagonista.json"
 ],
@@ -47130,6 +47198,9 @@
 "editor/esquema_iglesias.py"
 ],
 "La vida que llevas ahora.": [
+"juego/menus_vida_prot.py"
+],
+"La vida que llevas ahora. Intro: cambiarle el nombre y la voz si la hiciste a tu gusto.": [
 "juego/menus_vida_prot.py"
 ],
 "La vida realista está desactivada: no pasas hambre, sed ni sueño. Se activa en Opciones, Combate y dificultad.": [
@@ -48489,6 +48560,9 @@
 ],
 "Le plantas cara. Saca la navaja.": [
 "juego/capo.py"
+],
+"Le pone el nombre, el apellido, la pronunciación y la voz tal como están. Lo que tiene, sus habilidades y su historia no cambian. No guarda tu partida.": [
+"juego/menus_vida.py"
 ],
 "Le pones el nombre que quieras, de hasta veinte letras. Tabulador propone nombres de perro. Lo que escribas no se anota en el registro del juego.": [
 "juego/menus_extra.py"
@@ -59491,6 +59565,9 @@
 "No gasta combustible.": [
 "juego/ficha_vehiculo.py"
 ],
+"No guarda tu partida: el cambio queda en ella cuando la guardes.": [
+"juego/vida_protagonista.py"
+],
 "No ha contestado ningún servicio. ": [
 "juego/ia.py"
 ],
@@ -60365,9 +60442,6 @@
 "No quedan perfiles por hoy": [
 "juego/menus_vida_prot.py"
 ],
-"No quedan personajes libres para otra vida.": [
-"juego/menus_vida_prot.py"
-],
 "No quiere darte el número": [
 "editor/esquema.py"
 ],
@@ -60457,6 +60531,9 @@
 ],
 "No se ha encontrado ningún problema. El mod está listo para probarlo en el juego.": [
 "editor/ventana.py"
+],
+"No se ha guardado nada: si sales sin guardar, esa vida sigue en tu partida guardada.": [
+"juego/vida_protagonista.py"
 ],
 "No se ha instalado nada.": [
 "juego/menus_componentes.py"
@@ -60623,6 +60700,9 @@
 "No se pudo guardar la partida.": [
 "juego/menus_juego.py"
 ],
+"No se pudo guardar la partida: guárdala tú cuando puedas.": [
+"juego/vida_protagonista.py"
+],
 "No se pudo guardar la partida: no se ha cambiado de protagonista.": [
 "juego/vida_protagonista.py"
 ],
@@ -60659,6 +60739,9 @@
 ],
 "No se puede volar más bajo: {int} metros.": [
 "juego/vuelo_pantalla.py"
+],
+"No se quita nada ni se guarda nada.": [
+"juego/menus_vida_prot.py"
 ],
 "No se sabe en qué comisaría está.": [
 "juego/detenidos.py"
@@ -61260,6 +61343,9 @@
 ],
 "No, que siga alquilada": [
 "juego/alquiler.py"
+],
+"No, que siga en la partida": [
+"juego/menus_vida_prot.py"
 ],
 "No, seguir con esta vida": [
 "juego/menus_vida_prot.py"
@@ -62708,7 +62794,7 @@
 "Otro mecánico se une a tu reparación": [
 "editor/esquema_talleres.py"
 ],
-"Otro protagonista en la misma ciudad, con su dinero, su casa y su historia. Ni crearlo ni cambiar a su vida guardan tu partida por su cuenta.": [
+"Otro protagonista en la misma ciudad, con su dinero, su casa y su historia: a tu gusto, con el creador del principio, o uno de la lista. Ni crearlo ni cambiar a su vida guardan tu partida por su cuenta.": [
 "juego/menus_vida_prot.py"
 ],
 "Otro servicio compatible": [
@@ -63312,6 +63398,10 @@
 "Papeles del divorcio": [
 "juego/catalogo_sonidos.py"
 ],
+"Papeles nuevos y la vida de siempre: ahora es {n}.": [
+"juego/vida_protagonista.py",
+"data/datos/vida_protagonista.json"
+],
 "Paquete de Encarna": [
 "data/datos/misiones.json"
 ],
@@ -63878,6 +63968,9 @@
 ],
 "Para seguir, {n}.": [
 "juego/ocio_poquer.py"
+],
+"Para siempre: se pierden su dinero, su historia y sus vehículos, y sus casas y negocios vuelven a estar en venta. Antes te dice todo lo que se pierde y pide confirmación. La vida que llevas ahora no se puede quitar: cambia antes a otra.": [
+"juego/menus_vida_prot.py"
 ],
 "Para su voz.": [
 "editor/esquema_policia.py"
@@ -69859,6 +69952,9 @@
 "Quitar a {nombre} de tu móvil": [
 "juego/menus_adultos.py"
 ],
+"Quitar a {n} de la partida es para siempre. Se pierden {lista}. No se puede deshacer, salvo cargando una partida guardada antes de quitarla. Tus demás protagonistas no pierden nada y queda un hueco libre para empezar otra vida.": [
+"juego/vida_protagonista.py"
+],
 "Quitar de en medio": [
 "juego/contratos.py",
 "data/datos/vida.json"
@@ -69892,6 +69988,9 @@
 ],
 "Quitar el tapón del cárter": [
 "data/datos/talleres.json"
+],
+"Quitar esta vida de la partida": [
+"juego/menus_vida_prot.py"
 ],
 "Quitar la cinta y pulir": [
 "data/datos/talleres.json"
@@ -69960,6 +70059,9 @@
 "Quitas las hojas secas y pasas un trapo por la lápida hasta que se lee bien su nombre.": [
 "juego/museos.py",
 "data/datos/museos.json"
+],
+"Quitas una vida de la partida": [
+"editor/esquema_vida_protagonista.py"
 ],
 "Quitas {lower} del pedido. Llevas {len}.": [
 "juego/domicilio.py"
@@ -71867,6 +71969,9 @@
 ],
 "Repite lo que quiere el cliente y lo que llevas.": [
 "juego/dependiente.py"
+],
+"Repite todo lo que se va con esa vida y cuándo guardaste por última vez.": [
+"juego/menus_vida_prot.py"
 ],
 "Repiten la canción del muelle y toda la sala la canta con ellos.": [
 "data/datos/foro_183.json"
@@ -75016,6 +75121,12 @@
 "Se quedan contigo {_cuantos}, que no caben. ": [
 "juego/menus_cocina.py"
 ],
+"Se quita ahora de esta partida. No se guarda nada: si sales sin guardar, tu partida guardada la conserva. El próximo guardado, también el automático, ya no la tendrá.": [
+"juego/menus_vida_prot.py"
+],
+"Se quita y se guarda al momento la partida ya sin esa vida. Lo que había en la ranura queda como copia anterior y se recupera en Cargar partida.": [
+"juego/menus_vida_prot.py"
+],
 "Se recluta gente en Territorios, Tu banda. Hace falta tener al menos un territorio.": [
 "juego/golpes.py"
 ],
@@ -77955,6 +78066,9 @@
 "Solo se alquilan las viviendas tuyas.": [
 "juego/alquiler.py"
 ],
+"Solo se cambian el nombre y la voz de un protagonista hecho a tu gusto.": [
+"juego/vida_protagonista.py"
+],
 "Solo se cede un negocio. Una casa se vende.": [
 "servidor/nucleo.py"
 ],
@@ -79260,6 +79374,12 @@
 ],
 "Sí, presentar la dimisión": [
 "juego/menus_honrado.py"
+],
+"Sí, quitar a {n} sin guardar": [
+"juego/menus_vida_prot.py"
+],
+"Sí, quitar a {n} y guardar la partida en {donde}": [
+"juego/menus_vida_prot.py"
 ],
 "Sí, quitarlo": [
 "juego/menus_charla.py"
@@ -82457,6 +82577,9 @@
 "juego/menus_iglesia.py",
 "juego/menus_museo.py"
 ],
+"Tienes {d} euros y llevas esta vida.": [
+"juego/menus_vida_prot.py"
+],
 "Tienes {f} fichas.": [
 "juego/ocio_poquer.py"
 ],
@@ -83074,6 +83197,9 @@
 ],
 "Todo se juega de oído, con tu lector de pantalla o con la voz de Windows, y con el teclado o con un mando.": [
 "juego/menus_juego.py"
+],
+"Todo se queda como estaba. También sirve Escape.": [
+"juego/menus_vida.py"
 ],
 "Todo se vuelve negro. Horas después despiertas en {nombre}, {nombre2}, con un vendaje nuevo y {coste} euros menos. Son las {hora_txt}.": [
 "juego/combate.py"
@@ -84843,6 +84969,9 @@
 ],
 "Tu partida se ha guardado automáticamente. ": [
 "juego/app.py"
+],
+"Tu partida se ha guardado ya sin esa vida en {donde}; lo que había queda como copia anterior y se recupera en Cargar partida.": [
+"juego/vida_protagonista.py"
 ],
 "Tu pedido de {local} llega a {donde} en unos {falta} minutos.": [
 "juego/domicilio.py"
@@ -86997,6 +87126,9 @@
 ],
 "Un presupuesto y una lista de tareas": [
 "data/datos/estadio_universidad.json"
+],
+"Un protagonista a tu gusto": [
+"juego/menus_vida_prot.py"
 ],
 "Un pueblo de viñas al norte de Puerto Bravo: tres misiones sobre un fraude de vino, un encargo honrado, una carrera de tractores, pesca de río, una escopeta de caza, una hoz, un tractor con remolque, un todoterreno de campo y un personaje.": [
 "data/mods/valdeolmos.json"
@@ -92322,6 +92454,9 @@
 "Volver cuando los dos estéis listos": [
 "juego/escenas_privadas.py",
 "juego/laboratorio.py"
+],
+"Volver sin cambiar nada": [
+"juego/menus_vida.py"
 ],
 "Volvió de la ciudad para llevar el bar de su padre. Destila su propio licor, lee en la barra cuando no hay nadie y dice las cosas una sola vez.": [
 "data/mods/penas_altas.json"
@@ -100709,6 +100844,12 @@
 "no tener antecedentes penales en vigor": [
 "juego/honrado.py"
 ],
+"no tiene casas ni negocios": [
+"juego/vida_protagonista.py"
+],
+"no tiene vehículos propios": [
+"juego/vida_protagonista.py"
+],
 "no tienes pareja": [
 "juego/vida_protagonista.py"
 ],
@@ -102074,6 +102215,9 @@
 "soy nuevo|soy nueva|acabo de llegar|no soy de aqui|vengo de fuera|he vuelto|acabo de volver|no conozco esto|estoy perdido|estoy perdida|me he perdido": [
 "juego/respuestas_datos2.py"
 ],
+"su dinero: {d} euros encima y {b} en el banco": [
+"juego/vida_protagonista.py"
+],
 "su dueño": [
 "juego/ceder.py",
 "juego/ceder.py",
@@ -102084,6 +102228,9 @@
 "su encargado y sus empleados": [
 "juego/ceder.py",
 "data/datos/mejoras_foro.json"
+],
+"su historia: {m} misiones hechas, sus decisiones y sus contactos": [
+"juego/vida_protagonista.py"
 ],
 "su sitio": [
 "juego/encuentros.py",
@@ -102145,6 +102292,12 @@
 ],
 "suroeste": [
 "juego/mundo.py"
+],
+"sus propiedades ({lista}), que vuelven a estar en venta y las puede comprar cualquiera de tus protagonistas": [
+"juego/vida_protagonista.py"
+],
+"sus vehículos propios, {v} entre la calle y sus garajes, que desaparecen con esa vida": [
+"juego/vida_protagonista.py"
 ],
 "sábado": [
 "juego/partida.py"
@@ -103736,6 +103889,9 @@
 ],
 "y se aleja": [
 "juego/tactica.py"
+],
+"y sus créditos e hipotecas, que se cancelan con ella": [
+"juego/vida_protagonista.py"
 ],
 "y viene hacia ti": [
 "juego/tactica.py"
@@ -107638,6 +107794,10 @@
 "juego/justicia.py",
 "data/datos/justicia.json"
 ],
+"{n} hace las maletas, devuelve las llaves y se va de Puerto Bravo para no volver. Esa vida ya no está en esta partida.": [
+"juego/vida_protagonista.py",
+"data/datos/vida_protagonista.json"
+],
 "{n} iba a cocinar en {casa}, pero allí ya no tienes laboratorio. Se queda sin tarea hasta que le des otra desde su ficha.": [
 "juego/capo.py",
 "data/datos/vida.json"
@@ -108067,6 +108227,10 @@
 ],
 "{n} se cubre la cara.": [
 "juego/menus_justicia.py"
+],
+"{n} se despide de la ciudad con un mensaje corto y un billete de ida. Esa vida se cierra aquí.": [
+"juego/vida_protagonista.py",
+"data/datos/vida_protagonista.json"
 ],
 "{n} se despista y el laboratorio de {casa} se quema. Se ha perdido.": [
 "juego/capo.py",
@@ -112261,6 +112425,9 @@
 ],
 "¿Quieres que robe la furgoneta de los helados?": [
 "data/datos/misiones_extra2.json"
+],
+"¿Quitar a {n} de esta partida?": [
+"juego/menus_vida_prot.py"
 ],
 "¿Quién donó el cofre?": [
 "data/datos/museos.json"

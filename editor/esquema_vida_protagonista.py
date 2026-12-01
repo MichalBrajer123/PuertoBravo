@@ -146,6 +146,7 @@ _FRASES = {
     "frases_charla_prot": (tr("Charlas con otro de tus protagonistas"), "{n} y {dinero}"), "frases_cambio": (tr("Cambias de protagonista"), "{n}"),
     "frases_llamada_prot": (tr("Llamas a otro de tus protagonistas"), "{n} y {donde}"), "frases_pide_dinero_si": (tr("Te deja dinero"), "{n} y {euros}"),
     "frases_pide_dinero_no": (tr("No te puede dejar dinero"), "{n}"),
+    "frases_quitar_prot": (tr("Quitas una vida de la partida"), "{n}"), "frases_retoque_prot": (tr("Cambias el nombre o la voz de un protagonista"), "{n}"),
     "casas_iniciales": (tr("Casas donde empieza a vivir un protagonista nuevo, por orden"), tr("El identificador de cada lugar, uno por línea: la primera que no sea de otro.")),
 }
 
