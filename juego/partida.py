@@ -1932,7 +1932,8 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
             if v is self.j.veh or abs(getattr(v, "vel", 0.0)) < 1.0:
                 continue
             rx, ry = nx - v.x, ny - v.y
-            if rx * rx + ry * ry > 60 * 60:
+            alcance = max(60.0, abs(v.vel) * 5.0)                  # uno muy rápido (una moto deportiva) llega desde más lejos
+            if rx * rx + ry * ry > alcance * alcance:
                 continue
             x0, y0, t0, real = vistos.get(id(v)) or (v.x, v.y, ahora, abs(v.vel))
             if ahora - t0 >= 0.5:                                # cada medio segundo, cuánto ha avanzado de verdad
