@@ -178,6 +178,8 @@ _NUM_CON = {
     "prueba_riesgo": (tr("Probabilidad de un golpe en la prueba, por ciento"), tr("Pruebas y robados"), "", 0, 100),
     "prueba_dano": (tr("Lo que pierde de valor con el golpe, por ciento"), tr("Pruebas y robados"), "", 0, 100),
     "robado_venta_pct": (tr("Lo que se paga por uno robado, por ciento de su precio"), tr("Pruebas y robados"), "", 1, 100),
+    "radio_robado": (tr("Metros desde la puerta a los que vale el coche robado que traes"), tr("Pruebas y robados"),
+                     tr("El que hayas robado y aparcado así de cerca se puede meter en la exposición; si está más lejos, el juego dice a cuántos metros."), 5, 200),
     "robado_riesgo": (tr("Probabilidad de que descubran que era robado, por ciento"), tr("Pruebas y robados"), "", 0, 100),
     "robado_delito": (tr("Puntos de búsqueda si lo descubren"), tr("Pruebas y robados"), "", 0, 20),
 }

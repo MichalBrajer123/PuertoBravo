@@ -15317,5 +15317,13 @@
  "Una ambulancia viene a donde estás.": "An ambulance comes to where you are.",
  "Una banda viene a por ti para pelear.": "A gang comes for you to fight.",
  "Unos atracadores cerca de ti; si los paras, hay premio.": "Robbers near you; if you stop them, there is a reward.",
- "Viandantes normales alrededor de ti.": "Ordinary passers-by around you."
+ "Viandantes normales alrededor de ti.": "Ordinary passers-by around you.",
+ "El que hayas robado y aparcado así de cerca se puede meter en la exposición; si está más lejos, el juego dice a cuántos metros.": "A car you stole and parked this close can go into the showroom; if it's further away, the game says how many metres.",
+ "Metros desde la puerta a los que vale el coche robado que traes": "Metres from the door within which the stolen car you bring counts",
+ "El coche robado que has traído está lejos de aquí. Tráelo y apárcalo junto a la puerta.": "The stolen car you brought is far from here. Bring it and park it by the door.",
+ "El {coche} es de un trabajo o de un servicio: aquí no se puede exponer.": "The {coche} belongs to a job or a service: it can't be shown here.",
+ "El {coche} es tuyo, con papeles: aquí solo se exponen los coches que compras para la exposición y los robados. El tuyo se vende en el desguace.": "The {coche} is yours, with papers: only cars you buy for the showroom and stolen ones go on display here. Yours can be sold at the scrapyard.",
+ "El {coche} no se vende en un concesionario.": "The {coche} isn't sold at a dealership.",
+ "El {coche} que has traído está aparcado a {metros} metros de la puerta: acércalo a menos de {radio}.": "The {coche} you brought is parked {metros} metres from the door: bring it within {radio}.",
+ "No hay ningún coche robado tuyo por aquí. Roba uno, tráelo y apárcalo junto a la puerta.": "There's no stolen car of yours around here. Steal one, bring it and park it by the door."
 }

@@ -15533,5 +15533,13 @@
   "Una ambulancia viene a donde estás.": "Một xe cứu thương đến chỗ bạn.",
   "Una banda viene a por ti para pelear.": "Một băng đảng tìm đến bạn để đánh nhau.",
   "Unos atracadores cerca de ti; si los paras, hay premio.": "Bọn cướp gần bạn; nếu bạn ngăn được chúng, sẽ có phần thưởng.",
-  "Viandantes normales alrededor de ti.": "Người đi đường bình thường xung quanh bạn."
+  "Viandantes normales alrededor de ti.": "Người đi đường bình thường xung quanh bạn.",
+  "El que hayas robado y aparcado así de cerca se puede meter en la exposición; si está más lejos, el juego dice a cuántos metros.": "Chiếc xe bạn trộm và đỗ trong khoảng này có thể đưa vào phòng trưng bày; nếu xa hơn, trò chơi sẽ nói cách bao nhiêu mét.",
+  "Metros desde la puerta a los que vale el coche robado que traes": "Số mét tính từ cửa mà chiếc xe trộm bạn mang tới vẫn được tính",
+  "El coche robado que has traído está lejos de aquí. Tráelo y apárcalo junto a la puerta.": "Chiếc xe trộm bạn mang tới đang ở xa đây. Hãy đưa nó đến và đỗ cạnh cửa.",
+  "El {coche} es de un trabajo o de un servicio: aquí no se puede exponer.": "{coche} là xe của một công việc hoặc dịch vụ: không thể trưng bày ở đây.",
+  "El {coche} es tuyo, con papeles: aquí solo se exponen los coches que compras para la exposición y los robados. El tuyo se vende en el desguace.": "{coche} là của bạn, có giấy tờ: ở đây chỉ trưng bày xe bạn mua cho phòng trưng bày và xe trộm. Xe của bạn thì bán ở bãi phế liệu.",
+  "El {coche} no se vende en un concesionario.": "{coche} không được bán ở đại lý xe.",
+  "El {coche} que has traído está aparcado a {metros} metros de la puerta: acércalo a menos de {radio}.": "{coche} bạn mang tới đang đỗ cách cửa {metros} mét: hãy đưa lại gần, dưới {radio} mét.",
+  "No hay ningún coche robado tuyo por aquí. Roba uno, tráelo y apárcalo junto a la puerta.": "Quanh đây không có chiếc xe trộm nào của bạn. Hãy trộm một chiếc, mang tới và đỗ cạnh cửa."
 }

@@ -69,7 +69,7 @@ AJ = Ajustes("tomar_locales", {
 AJC = Ajustes("concesionario_propio", {
     "compra_pct": 80, "exposicion_max": 6, "clientes_min": 2, "clientes_max": 4, "margen_bajo": 5, "margen_normal": 15, "margen_alto": 30,
     "regateo_baja": 6, "contraoferta_prob": 55, "prueba_bono": 25, "prueba_riesgo": 8, "prueba_dano": 10, "robado_riesgo": 20, "robado_delito": 3,
-    "robado_venta_pct": 70, "presupuesto_holgura": 10, "horas": 8,
+    "robado_venta_pct": 70, "presupuesto_holgura": 10, "horas": 8, "radio_robado": 25,
 }, {
     "frases_inicio": [tr("Abres {lugar}. A esperar clientes.")],
     "frases_sin_coches": [tr("La exposición está vacía: sin coches no hay nada que vender.")],
@@ -885,23 +885,56 @@ def comprar_coche(p, l, mo):
     return True
 
 
-def robado_cerca(p, l):
-    """El vehículo robado que has traído y está junto al concesionario, o None."""
-    v = getattr(p, "ultimo_veh", None)
-    if v is None or getattr(v, "muerto", False) or getattr(v, "propio", False) or v is p.j.veh:
-        return None
+def _motivo_robado(p, v):
+    """Por qué este vehículo no puede ir a la exposición, o None si puede. (Issue 77: antes se miraba `propio`, que el
+    juego pone en todo vehículo al que te subes, también al robado: el coche que traías no valía nunca.)"""
     mo = v.modelo
-    if not mo.get("precio") or mo.get("barco") or mo.get("vuela") or mo.get("trabajo") or v.ia == "policia":
+    if p.es_mio(v):
+        return tr("El {coche} es tuyo, con papeles: aquí solo se exponen los coches que compras para la exposición y los robados. El tuyo se vende en el desguace.").format(coche=v.nombre)
+    if v.tag or mo.get("trabajo") or v.ia == "policia" or getattr(v, "servicio", None):
+        return tr("El {coche} es de un trabajo o de un servicio: aquí no se puede exponer.").format(coche=v.nombre)
+    if mo.get("barco") or mo.get("vuela") or not mo.get("precio"):
+        return tr("El {coche} no se vende en un concesionario.").format(coche=v.nombre)
+    return None
+
+
+def robado_cerca(p, l, motivo=False):
+    """El vehículo robado que has traído y está aparcado junto al concesionario, o None. Vale el último del que te has
+    bajado o cualquiera que hayas robado tú (`robado`) dentro del radio de los datos, medido desde la puerta. Con
+    `motivo`, devuelve (vehículo, por qué no vale): así el juego dice si está lejos, si no es robado o si es de un trabajo."""
+    radio = AJC("radio_robado")
+    cands = []
+    u = getattr(p, "ultimo_veh", None)
+    if u is not None:
+        cands.append(u)
+    cands += [v for v in p.vehiculos if getattr(v, "robado", False) and v not in cands]
+    cands = [v for v in cands if v in p.vehiculos and not getattr(v, "muerto", False) and v is not p.j.veh and getattr(v, "ardiendo", -1) < 0]
+    if not cands:
+        return (None, tr("No hay ningún coche robado tuyo por aquí. Roba uno, tráelo y apárcalo junto a la puerta.")) if motivo else None
+    validos = [v for v in cands if _motivo_robado(p, v) is None]
+    cerca = [v for v in validos if v.dist(l.x, l.y) <= radio]
+    if cerca:
+        v = min(cerca, key=lambda v: v.dist(l.x, l.y))
+        return (v, None) if motivo else v
+    if not motivo:
         return None
-    return v if v.dist(l.x, l.y) < 30 else None
+    if validos:
+        v = min(validos, key=lambda v: v.dist(l.x, l.y))
+        d = v.dist(l.x, l.y)
+        if d < 400:
+            return None, tr("El {coche} que has traído está aparcado a {metros} metros de la puerta: acércalo a menos de {radio}.").format(
+                coche=v.nombre, metros=int(round(d)), radio=int(radio))
+        return None, tr("El coche robado que has traído está lejos de aquí. Tráelo y apárcalo junto a la puerta.")
+    v = min(cands, key=lambda v: v.dist(l.x, l.y))
+    return None, _motivo_robado(p, v)
 
 
 def traer_robado(p, l):
     e = estado(p, l)
-    v = robado_cerca(p, l)
+    v, por_que = robado_cerca(p, l, motivo=True)
     if v is None:
         p.app.son("error")
-        return p.decir(tr("No hay ningún coche robado tuyo aparcado en la puerta. Trae uno y aparca junto al concesionario."), True)
+        return p.decir(por_que, True)
     if len(e.setdefault("coches", [])) >= AJC.entero("exposicion_max"):
         p.app.son("error")
         return p.decir(tr("La exposición está llena."), True)

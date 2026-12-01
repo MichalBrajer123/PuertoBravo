@@ -2985,7 +2985,6 @@
  "No hay nada que mover, o el sótano está lleno.": "Não há nada para mover, ou o porão está cheio.",
  "No hay nadie en el mostrador. Quedan {n} clientes por llegar.": "Não há ninguém no balcão. Faltam chegar {n} clientes.",
  "No hay ningún coche en la nave para embarcar.": "Não há nenhum carro no galpão para embarcar.",
- "No hay ningún coche robado tuyo aparcado en la puerta. Trae uno y aparca junto al concesionario.": "Não há nenhum carro roubado seu estacionado na porta. Traga um e estacione junto à concessionária.",
  "No hay pecios": "Não há naufrágios",
  "No hay retos": "Não há desafios",
  "No hay saltos": "Não há saltos",
@@ -15468,5 +15467,13 @@
  "Una ambulancia viene a donde estás.": "Uma ambulância vem até onde você está.",
  "Una banda viene a por ti para pelear.": "Uma gangue vem atrás de você para brigar.",
  "Unos atracadores cerca de ti; si los paras, hay premio.": "Assaltantes perto de você; se você os parar, há prêmio.",
- "Viandantes normales alrededor de ti.": "Pedestres comuns ao seu redor."
+ "Viandantes normales alrededor de ti.": "Pedestres comuns ao seu redor.",
+ "El que hayas robado y aparcado así de cerca se puede meter en la exposición; si está más lejos, el juego dice a cuántos metros.": "O carro que você roubou e estacionou até essa distância pode ir para a exposição; se estiver mais longe, o jogo diz a quantos metros.",
+ "Metros desde la puerta a los que vale el coche robado que traes": "Metros desde a porta até onde vale o carro roubado que você traz",
+ "El coche robado que has traído está lejos de aquí. Tráelo y apárcalo junto a la puerta.": "O carro roubado que você trouxe está longe daqui. Traga-o e estacione junto à porta.",
+ "El {coche} es de un trabajo o de un servicio: aquí no se puede exponer.": "O {coche} é de um trabalho ou de um serviço: não pode ser exposto aqui.",
+ "El {coche} es tuyo, con papeles: aquí solo se exponen los coches que compras para la exposición y los robados. El tuyo se vende en el desguace.": "O {coche} é seu, com documentos: aqui só se expõem os carros que você compra para a exposição e os roubados. O seu se vende no ferro-velho.",
+ "El {coche} no se vende en un concesionario.": "O {coche} não se vende numa concessionária.",
+ "El {coche} que has traído está aparcado a {metros} metros de la puerta: acércalo a menos de {radio}.": "O {coche} que você trouxe está estacionado a {metros} metros da porta: aproxime-o a menos de {radio}.",
+ "No hay ningún coche robado tuyo por aquí. Roba uno, tráelo y apárcalo junto a la puerta.": "Não há nenhum carro roubado seu por aqui. Roube um, traga-o e estacione junto à porta."
 }

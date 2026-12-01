@@ -3235,7 +3235,6 @@
   "No hay nada que mover, o el sótano está lleno.": "Nie ma czego przenosić albo piwnica jest pełna.",
   "No hay nadie en el mostrador. Quedan {n} clientes por llegar.": "Przy ladzie nikogo nie ma. Zostało klientów do przyjścia: {n}.",
   "No hay ningún coche en la nave para embarcar.": "W hali nie ma żadnego samochodu do załadunku.",
-  "No hay ningún coche robado tuyo aparcado en la puerta. Trae uno y aparca junto al concesionario.": "Przed wejściem nie stoi żaden twój kradziony samochód. Przywieź jakiś i zaparkuj przy salonie.",
   "No hay pecios": "Brak wraków",
   "No hay retos": "Brak wyzwań",
   "No hay saltos": "Brak skoków",
@@ -15718,5 +15717,13 @@
   "Una ambulancia viene a donde estás.": "Karetka przyjeżdża tam, gdzie jesteś.",
   "Una banda viene a por ti para pelear.": "Gang przychodzi do ciebie, żeby się bić.",
   "Unos atracadores cerca de ti; si los paras, hay premio.": "Rabusie obok ciebie; jeśli ich powstrzymasz, jest nagroda.",
-  "Viandantes normales alrededor de ti.": "Zwykli przechodnie wokół ciebie."
+  "Viandantes normales alrededor de ti.": "Zwykli przechodnie wokół ciebie.",
+  "El que hayas robado y aparcado así de cerca se puede meter en la exposición; si está más lejos, el juego dice a cuántos metros.": "Samochód, który ukradłeś i zaparkowałeś tak blisko, można wstawić do salonu; jeśli stoi dalej, gra powie, ile metrów brakuje.",
+  "Metros desde la puerta a los que vale el coche robado que traes": "Na ile metrów od drzwi liczy się przyprowadzony kradziony samochód",
+  "El coche robado que has traído está lejos de aquí. Tráelo y apárcalo junto a la puerta.": "Kradziony samochód, który przyprowadziłeś, jest daleko stąd. Przyprowadź go i zaparkuj przy drzwiach.",
+  "El {coche} es de un trabajo o de un servicio: aquí no se puede exponer.": "{coche} należy do pracy lub służby: nie można go tu wystawić.",
+  "El {coche} es tuyo, con papeles: aquí solo se exponen los coches que compras para la exposición y los robados. El tuyo se vende en el desguace.": "{coche} jest twój, z dokumentami: tu wystawia się tylko samochody kupione do salonu i kradzione. Swój sprzedasz na złomowisku.",
+  "El {coche} no se vende en un concesionario.": "{coche} nie jest sprzedawany w salonie.",
+  "El {coche} que has traído está aparcado a {metros} metros de la puerta: acércalo a menos de {radio}.": "{coche}, który przyprowadziłeś, stoi {metros} metrów od drzwi: podjedź bliżej niż {radio}.",
+  "No hay ningún coche robado tuyo por aquí. Roba uno, tráelo y apárcalo junto a la puerta.": "W pobliżu nie ma żadnego twojego kradzionego samochodu. Ukradnij jakiś, przyprowadź i zaparkuj przy drzwiach."
 }

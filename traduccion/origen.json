@@ -25048,6 +25048,9 @@
 "El coche que piden": [
 "editor/esquema_imperio.py"
 ],
+"El coche robado que has traído está lejos de aquí. Tráelo y apárcalo junto a la puerta.": [
+"juego/locales.py"
+],
 "El coche rueda y, al frenar, chirría metal contra metal: las pastillas de freno están gastadas.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -27296,6 +27299,9 @@
 "El que firma los pedidos paga bien por callar, y ahora quiere que le hagas un favor.": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"El que hayas robado y aparcado así de cerca se puede meter en la exposición; si está más lejos, el juego dice a cuántos metros.": [
+"editor/esquema_locales.py"
+],
 "El que lo quiere barato": [
 "data/datos/talleres.json"
 ],
@@ -28232,9 +28238,21 @@
 "El {coche} de {cliente}, otro jugador, ya está dentro: {dano} por ciento de daño.": [
 "juego/menus_taller.py"
 ],
+"El {coche} es de un trabajo o de un servicio: aquí no se puede exponer.": [
+"juego/locales.py"
+],
+"El {coche} es tuyo, con papeles: aquí solo se exponen los coches que compras para la exposición y los robados. El tuyo se vende en el desguace.": [
+"juego/locales.py"
+],
 "El {coche} está restaurado: parece recién salido de fábrica.": [
 "juego/talleres.py",
 "data/datos/talleres.json"
+],
+"El {coche} no se vende en un concesionario.": [
+"juego/locales.py"
+],
+"El {coche} que has traído está aparcado a {metros} metros de la puerta: acércalo a menos de {radio}.": [
+"juego/locales.py"
 ],
 "El {coche} que remolcaste con tu grúa está en la puerta. Su dueño llama por teléfono:": [
 "juego/menus_taller.py"
@@ -54542,6 +54560,9 @@
 "Metros desde la esquina oeste o sur de la manzana, de 0 a 72.": [
 "editor/esquema.py"
 ],
+"Metros desde la puerta a los que vale el coche robado que traes": [
+"editor/esquema_locales.py"
+],
 "Metros desde la puerta a los que vale un vehículo aparcado": [
 "editor/esquema.py"
 ],
@@ -58154,7 +58175,7 @@
 "No hay ningún coche que subir.": [
 "juego/menus_taller.py"
 ],
-"No hay ningún coche robado tuyo aparcado en la puerta. Trae uno y aparca junto al concesionario.": [
+"No hay ningún coche robado tuyo por aquí. Roba uno, tráelo y apárcalo junto a la puerta.": [
 "juego/locales.py"
 ],
 "No hay ningún control con el foco.": [
@@ -66704,6 +66725,7 @@
 "editor/esquema_talleres.py"
 ],
 "Pruebas y robados": [
+"editor/esquema_locales.py",
 "editor/esquema_locales.py",
 "editor/esquema_locales.py",
 "editor/esquema_locales.py",

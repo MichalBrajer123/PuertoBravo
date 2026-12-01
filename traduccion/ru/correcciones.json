@@ -2916,7 +2916,6 @@
   "No hay nada que mover, o el sótano está lleno.": "Нечего переносить, или подвал полон.",
   "No hay nadie en el mostrador. Quedan {n} clientes por llegar.": "У прилавка никого нет. Покупателей ещё придёт: {n}.",
   "No hay ningún coche en la nave para embarcar.": "В ангаре нет ни одной машины для погрузки.",
-  "No hay ningún coche robado tuyo aparcado en la puerta. Trae uno y aparca junto al concesionario.": "У дверей не стоит ни одной вашей угнанной машины. Пригоните одну и припаркуйте у автосалона.",
   "No hay pecios": "Затонувших судов нет",
   "No hay retos": "Испытаний нет",
   "No hay saltos": "Прыжков нет",
@@ -15418,5 +15417,13 @@
   "Una ambulancia viene a donde estás.": "Скорая помощь едет туда, где вы находитесь.",
   "Una banda viene a por ti para pelear.": "Банда идёт на вас, чтобы подраться.",
   "Unos atracadores cerca de ti; si los paras, hay premio.": "Грабители рядом с вами; если остановите их, будет награда.",
-  "Viandantes normales alrededor de ti.": "Обычные прохожие вокруг вас."
+  "Viandantes normales alrededor de ti.": "Обычные прохожие вокруг вас.",
+  "El que hayas robado y aparcado así de cerca se puede meter en la exposición; si está más lejos, el juego dice a cuántos metros.": "Угнанную тобой машину, припаркованную так близко, можно поставить в салон; если она дальше, игра скажет, на сколько метров.",
+  "Metros desde la puerta a los que vale el coche robado que traes": "На скольких метрах от двери засчитывается угнанная машина, которую ты пригнал",
+  "El coche robado que has traído está lejos de aquí. Tráelo y apárcalo junto a la puerta.": "Угнанная машина, которую ты пригнал, далеко отсюда. Пригони её и припаркуй у двери.",
+  "El {coche} es de un trabajo o de un servicio: aquí no se puede exponer.": "{coche} — служебная или рабочая машина: здесь её не выставить.",
+  "El {coche} es tuyo, con papeles: aquí solo se exponen los coches que compras para la exposición y los robados. El tuyo se vende en el desguace.": "{coche} твой, с документами: здесь выставляют только машины, купленные для салона, и угнанные. Свою можно продать на разборке.",
+  "El {coche} no se vende en un concesionario.": "{coche} не продаётся в автосалоне.",
+  "El {coche} que has traído está aparcado a {metros} metros de la puerta: acércalo a menos de {radio}.": "{coche}, который ты пригнал, стоит в {metros} м от двери: подгони его ближе, чем на {radio}.",
+  "No hay ningún coche robado tuyo por aquí. Roba uno, tráelo y apárcalo junto a la puerta.": "Здесь нет угнанной тобой машины. Угони одну, пригони и припаркуй у двери."
 }
