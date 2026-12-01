@@ -343,7 +343,7 @@ class Adultos:
                     j.animo += 3
                     if random.random() < 0.12:
                         self.dar_dinero(random.randint(20, 80), tr('{nombre} te ha dejado un detalle en casa').format(nombre=(p['nombre'])))
-                if r["afinidad"] < 30:
+                if r["afinidad"] < 30 and not self.sep_separar(pid, "desgaste"):      # casados: os separáis (divorcio.py)
                     self.marcar_ruptura(r)
                     r.pop("compromiso", None)
                     j.pareja = ""
@@ -417,6 +417,8 @@ class Adultos:
             if reincide:
                 r["afinidad"] = min(r["afinidad"], 25)
             if r["afinidad"] < 30:
+                if self.sep_separar(j.pareja, "infidelidad"):    # casados y con la opción: separación, no un matrimonio borrado (divorcio.py)
+                    return True
                 self.son("ruptura", cat="interfaz")
                 self.marcar_ruptura(r)
                 j.pareja = ""

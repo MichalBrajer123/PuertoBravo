@@ -99,7 +99,9 @@ AJ_DIS = Ajustes("discoteca", {
     "frases_noche": [tr("Noche en {lugar}: {gente}. La caja suma {euros} euros.")],
     "frases_incidente": [tr("Pelea en la pista de {lugar}. Sin seguridad, acaba en la calle y en boca de todos.")],
     "frases_incidente_parado": [tr("Los de seguridad de {lugar} sacan a un borracho antes de que monte un lío.")],
-    "frases_moda": [tr("Esta semana lo que se lleva es {musica}.")],
+    "frases_moda": [tr("Cambia la moda de la noche: esta semana, lo que más se baila en la ciudad es {musica}.")],
+    "frases_moda_tuya": [tr("{lugar} sigue con {tuya}, la música que elegiste; esta semana se lleva {musica}. Tu música no cambia: solo te pierdes el público extra de la moda.")],
+    "frases_moda_coincide": [tr("{lugar} ya pone {musica}, justo lo que se lleva esta semana: viene un {pct} por ciento más de gente.")],
     "frases_promo": [tr("Empieza la promoción de {lugar}: {promo}.")],
     "frases_redada": [tr("Redada antidroga en {lugar}: cierran la noche, multa de {multa} euros, y miran el sótano.")],
 }, cero=("fama_decae", "ingreso_fama", "moda_pct", "incidente_prob", "incidente_fama", "redada_prob", "redada_multa", "prestigio_redada",
@@ -770,8 +772,21 @@ class Imperio:
             m["musica"] = random.choice(musicas)["id"] if musicas else ""
             m["hasta"] = self.dia + max(1, AJ_DIS.entero("moda_dias")) - 1
             if self.discos_tuyas() and m["musica"]:
-                self.decir(AJ_DIS.frase("frases_moda", musica=opcion_disco(m["musica"])["nombre"]))
+                self.decir(self.disco_moda_txt(m["musica"]))
         return m["musica"]
+
+    def disco_moda_txt(self, moda):
+        """El aviso de la moda nueva: qué se lleva entre la gente y, para cada discoteca tuya, que su música sigue siendo la
+        que elegiste (antes parecía que el juego no hacía caso a la elegida) y si coincide o no con la moda."""
+        nombre = opcion_disco(moda)["nombre"]
+        partes = [AJ_DIS.frase("frases_moda", musica=nombre)]
+        for l in self.discos_tuyas():
+            tuya = opcion_disco(self.disco(l)["musica"])
+            if tuya and tuya["id"] == moda:
+                partes.append(AJ_DIS.frase("frases_moda_coincide", lugar=l.nombre, musica=nombre, pct=AJ_DIS.entero("moda_pct")))
+            elif tuya:
+                partes.append(AJ_DIS.frase("frases_moda_tuya", lugar=l.nombre, tuya=tuya["nombre"], musica=nombre))
+        return " ".join(x for x in partes if x)
 
     def disco_poner(self, l, tipo, ident):
         """Contratar un DJ o una seguridad, o elegir la música. Con ident vacío, se quita (la música no se puede quitar)."""
@@ -783,7 +798,12 @@ class Imperio:
         if not o:
             return tr("Sin nadie: te ahorras su sueldo.") if tipo != "musica" else ""
         if tipo == "musica":
-            return tr('Ahora suena {musica} en {lugar}.').format(musica=o["nombre"], lugar=l.nombre) + (tr(" Justo lo que se lleva esta semana.") if o["id"] == self.disco_moda() else "")
+            moda = self.disco_moda()
+            if o["id"] == moda:
+                return tr('Ahora suena {musica} en {lugar}.').format(musica=o["nombre"], lugar=l.nombre) + tr(" Justo lo que se lleva esta semana: viene un {pct} por ciento más de gente.").format(pct=AJ_DIS.entero("moda_pct"))
+            return tr('Ahora suena {musica} en {lugar}, y así se queda.').format(musica=o["nombre"], lugar=l.nombre) + (
+                tr(" La moda de esta semana entre la gente es {moda}: con esa vendría un {pct} por ciento más de público, pero en tu discoteca manda la música que eliges tú.").format(
+                    moda=opcion_disco(moda)["nombre"], pct=AJ_DIS.entero("moda_pct")) if opcion_disco(moda) else "")
         return tr('Contratas a {nombre}: cobra {coste} euros cada noche.').format(nombre=o["nombre"], coste=o["coste"])
 
     def disco_promocionar(self, l, ident):

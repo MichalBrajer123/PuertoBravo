@@ -322,20 +322,32 @@ def opciones_discoteca(p, l, refrescar):
 
     promo_txt = lambda: (tr('Promoción en marcha: {nombre}, {dias} más').format(nombre=I.opcion_disco(d["promo"])["nombre"], dias=I._dias(int(d["promo_hasta"]) - p.dia + 1))
                          if int(d.get("promo_hasta", -1)) >= p.dia and I.opcion_disco(d["promo"]) else tr("Promocionar la discoteca"))
-    moda = I.opcion_disco(p.disco_moda())
     return [
-        Opcion(lambda: tr('Discoteca. Fama: {fama} sobre 100{moda}. {noche}').format(fama=int(d["fama"]), moda=tr('. Esta semana se lleva {m}').format(m=moda["nombre"]) if moda else "",
-                                                                                      noche=d["noche"] or tr("Aún no ha abierto contigo")),
-               ayuda=tr("Cuánta gente viene depende de su fama. Cada noche baja un poco si no la cuidas: un buen DJ, la música de moda y las promociones la suben, y las peleas la hunden.")),
+        Opcion(lambda: tr('Discoteca. Fama: {fama} sobre 100. {moda}{noche}').format(fama=int(d["fama"]), moda=_moda_txt(p, d), noche=d["noche"] or tr("Aún no ha abierto contigo")),
+               ayuda=tr("Cuánta gente viene depende de su fama. Cada noche baja un poco si no la cuidas: un buen DJ, la música de moda y las promociones la suben, y las peleas la hunden. "
+                        "La moda de la semana es lo que más se baila en la ciudad, no lo que suena en tu discoteca: aquí suena siempre la música que tú eliges.")),
         Opcion(lambda: tr('DJ: {nombre}').format(nombre=nombre("dj")), elegir("dj", tr("Contratar un DJ"), tr("Cobra cada noche. Sube la fama, y más si pincha la música que tienes puesta.")),
                ayuda=tr("Intro elige el DJ entre los que hay, con lo que cobra cada noche, o te quedas sin ninguno.")),
         Opcion(lambda: tr('Seguridad: {nombre}').format(nombre=nombre("seg")), elegir("seguridad", tr("Contratar seguridad"), tr("Cobra cada noche. Para las peleas, y hace menos probable una redada.")),
                ayuda=tr("Intro elige quién lleva la puerta, con lo que cobra cada noche, o te quedas sin nadie.")),
-        Opcion(lambda: tr('Música: {nombre}').format(nombre=nombre("musica")), elegir("musica", tr("Elegir la música"), tr("Cada música trae su público. La de moda, más."), con_nadie=False),
-               ayuda=tr("Intro elige lo que suena. Cada música trae su público, y la que se lleva esta semana trae más.")),
+        Opcion(lambda: tr('Música: {nombre}').format(nombre=nombre("musica")), elegir("musica", tr("Elegir la música"), tr("Cada música trae su público. La que está de moda esta semana, más."), con_nadie=False),
+               ayuda=tr("Intro elige lo que suena, y se queda así hasta que tú la cambies: la moda de cada semana no la toca. Cada música trae su público; si coincide con la que se lleva esta semana, viene más gente.")),
         Opcion(promo_txt, promo, ayuda=tr("Carteles, anuncios o un famoso invitado: sube la fama unos días.")),
         Opcion(tr("El sótano"), sotano, ayuda=tr("Un sitio donde guardar cajas del contrabando y armas del taller, a salvo de las redadas de allí. Aquí solo puede haber redada si hay redada en la discoteca."))] \
         + _blanquear(p, l, I.AJ_DIS, factor=lambda: p.disco_blanqueo_factor(l), como=tr("Haces pasar por la caja de la noche"))
+
+
+def _moda_txt(p, d):
+    """Tu música y la moda de la semana, dichas aparte para que no se confundan."""
+    moda = I.opcion_disco(p.disco_moda())
+    tuya = I.opcion_disco(d["musica"])
+    if not moda:
+        return ""
+    if tuya and tuya["id"] == moda["id"]:
+        return tr("Pones {m}, que es justo lo que se lleva esta semana. ").format(m=moda["nombre"])
+    if tuya:
+        return tr("Tu música sigue siendo {t}; esta semana, entre la gente, se lleva {m}. ").format(t=tuya["nombre"], m=moda["nombre"])
+    return tr("Esta semana, entre la gente, se lleva {m}. ").format(m=moda["nombre"])
 
 
 # ====================================================================== sabotaje: lo que se añade al menú de un local de una empresa

@@ -300,6 +300,9 @@ def vida_social(p, directo=None):
 
         def romper():
             r = p.relacion(pid)
+            if p.sep_separar(pid, "tu"):                         # casados y con la opción: os separáis, sin borrar la boda (divorcio.py)
+                app.cerrar()
+                return
             p.marcar_ruptura(r)
             r["afinidad"] = max(0, r["afinidad"] - 40)
             r.pop("compromiso", None)
@@ -370,6 +373,8 @@ def vida_social(p, directo=None):
                 estado += tr(", y aún no quiere saber nada de ti: se le pasará en un día") if d == 1 else tr(', y aún no quiere saber nada de ti: se le pasará en unos {d} días').format(d=(d))
             if r["estado"] == "pareja" and r.get("compromiso"):
                 estado = tr("Estáis prometidos") if r["compromiso"] == "prometidos" else tr("Estáis casados") if r["compromiso"] == "casados" else tr("Estáis ") + r["compromiso"]
+            if r.get("sep"):                                     # separados, pero aún casados (divorcio.py)
+                estado = p.sep_estado_txt(r)
             herida = encuentros.desconfianza(p, pid) if j.pareja == pid else 0
             lista.append(Opcion(lambda: tr('{estado}. {capitalize}. Habéis tenido {get} citas').format(estado=(estado), capitalize=(p.afinidad_txt(p.relacion(pid)).capitalize()), get=(p.relacion(pid).get('citas', 0)))
                                 + (". " + encuentros.AJ.frase("frases_desconfia", d=encuentros.desconfianza(p, pid)) if j.pareja == pid and encuentros.desconfianza(p, pid) else ""),
@@ -446,13 +451,19 @@ def vida_social(p, directo=None):
                     from . import menus_iglesia
                     lista += menus_iglesia.opcion_boda_pareja(p, pers)     # o por la iglesia, con el sacerdote (iglesias.py)
                 else:
+                    from . import divorcio, menus_mejoras
                     lista.append(Opcion(tr('Estáis casados desde el día {get}').format(get=(p.relacion(pid).get('boda_dia', p.dia))),
-                                        ayuda=tr("Es el último paso de la relación. Si rompéis, se acaba también el matrimonio.")))
+                                        ayuda=tr("Es el último paso de la relación. Si rompéis, os separáis y seguís casados hasta que se firme el divorcio.") if divorcio.activo(p)
+                                        else tr("Es el último paso de la relación. Si rompéis, se acaba también el matrimonio.")))
+                    lista += menus_mejoras.opciones_casados(p, pers, lambda: mf.refrescar(False))
                 lista.append(Opcion(tr("Romper la relación"), romper,
                                     ayuda=tr("Lo dejáis al momento, sin pedir confirmación. La relación cae mucho, tu ánimo baja y, si vivíais juntos, se va de casa.")))
+            elif r.get("sep"):                                   # separados: reconciliarse o divorciarse (divorcio.py)
+                from . import menus_mejoras
+                lista += menus_mejoras.opciones_separados(p, pers, lambda: mf.refrescar(False))
             elif atrae:
                 lista.append(Opcion(tr("Pedirle que sea tu pareja"), pedir, ayuda=tr("Hace falta mucha química. Tener pareja sube tu ánimo cada día, pero hay que cuidarla.")))
-            if j.pareja != pid:
+            if j.pareja != pid and not r.get("sep"):
                 lista.append(Opcion(tr('Quitar a {nombre} de tu móvil').format(nombre=pers["nombre"]), lambda: quitar_del_movil(pers),
                                     ayuda=tr("Deja de salir en Vida social. No se pierde lo que habéis vivido: al final de la lista, en Personas que has quitado, la puedes recuperar.")))
             lista.append(Opcion(tr("Volver"), lambda: app.cerrar()))

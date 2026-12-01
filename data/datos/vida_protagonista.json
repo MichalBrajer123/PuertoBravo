@@ -1029,6 +1029,18 @@
  ],
  "sucesos_vida": [
   {
+   "id": "negocio_cedido",
+   "stat": "negocios_cedidos",
+   "noticias": [
+    "Un negocio de la ciudad cambia de manos sin cerrar ni un día: {tu} lo ha cedido a quienes lo llevan, con todos sus empleados.",
+    "Los comerciantes del barrio reconocen a {tu}, que ha dejado en manos de su gente un negocio que funcionaba."
+   ],
+   "red": [
+    "{tu} ha soltado el negocio y no ha echado a nadie. Eso no lo hace cualquiera.",
+    "Hoy he comprado donde siempre y me han contado que {tu} les ha dejado el local. Siguen todos."
+   ]
+  },
+  {
    "id": "mision",
    "stat": "misiones",
    "noticias": [

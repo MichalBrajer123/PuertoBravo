@@ -1,0 +1,235 @@
+{
+ "nota": "Las mejoras del foro de la 1.8.2: ceder un negocio y devolverlo a como estaba (issue 74, juego/ceder.py), los guardias que reaccionan al robo (juego/robo_guardias.py) y la separación y el divorcio (juego/divorcio.py). Se cambia con el editor de mods.",
+ "ceder_negocio": [
+  {
+   "id": "general",
+   "dias_minimos": 14,
+   "dias_marca": 120,
+   "peso_dias": 35,
+   "peso_fama": 40,
+   "peso_ingresos": 25,
+   "ingresos_ref": 1500,
+   "dias_recompensa": 20,
+   "tope_pct": 40,
+   "factor_comprado": 100,
+   "factor_tomado": 50,
+   "factor_crimen": 80,
+   "existencias_pct": 50,
+   "valor_arma": 250,
+   "prestigio_base": 3,
+   "prestigio_marca": 12,
+   "prestigio_tomado": 4,
+   "prestigio_crimen": 1,
+   "fama_base": 4,
+   "fama_marca": 16,
+   "animo": 10,
+   "servidor_horas_min": 24,
+   "servidor_horas_marca": 240,
+   "servidor_prestigio": 10,
+   "servidor_fama": 12,
+   "bandas_crimen": [
+    "exportacion=Los Tiburones",
+    "contrabando=Los Tiburones",
+    "taller_armas=Los Calaveras"
+   ],
+   "gente_negocio": [
+    "su encargado y sus empleados"
+   ],
+   "frases_comprado": [
+    "Firmas los papeles en la trastienda. {local} queda en manos de {gente}, como cooperativa del barrio: nadie pierde su puesto y todo sigue como lo dejaste. Desde hoy entras como un cliente más."
+   ],
+   "frases_tomado": [
+    "Le devuelves {local} a {dueno}, tal como está: con su gente, sus mejoras y la caja en orden. {dueno} no se lo esperaba. Desde hoy entras como un cliente más."
+   ],
+   "frases_crimen": [
+    "Le pasas {local} a {banda} con todo lo que hay dentro. No se habla de papeles: un apretón de manos y las llaves. Desde hoy ese negocio no es asunto tuyo."
+   ],
+   "frases_recompensa": [
+    "La asociación de comerciantes te entrega {euros} euros por la marca que dejaste: {marca}."
+   ],
+   "frases_recompensa_tomado": [
+    "{dueno} te da {euros} euros por cómo le devuelves el negocio: {marca}."
+   ],
+   "frases_recompensa_crimen": [
+    "{banda} te paga {euros} euros en efectivo, sin factura: por la marca que dejaste, {marca}, y por lo que había dentro."
+   ],
+   "frases_sin_recompensa": [
+    "No ha sido tuyo el tiempo suficiente para dejar marca: {dias} días de {minimo}. Te quedan el agradecimiento del barrio y tu nombre."
+   ],
+   "frases_barrio": [
+    "En el barrio se habla bien de ti: quien suelta un negocio que va bien, sin desmantelarlo, no es como los demás."
+   ],
+   "frases_bandas": [
+    "En la calle también se comenta: quien suelta un negocio así no necesita nada de nadie. Las bandas toman nota."
+   ],
+   "frases_recuerdo": [
+    "{gente} te reconoce al entrar: «Esto sigue en pie gracias a ti.»",
+    "En {local} te saludan como a uno de la casa: aún se acuerdan de cuando era tuyo."
+   ],
+   "frases_servidor": [
+    "{local} vuelve a estar en venta para cualquiera. Su gente sigue en sus puestos, y en el barrio se acuerdan de quién lo levantó."
+   ],
+   "frases_servidor_sin": [
+    "{local} vuelve a estar en venta, pero no deja marca: al servidor no le consta que lo pagaras aquí, o no ha sido tuyo el tiempo suficiente."
+   ],
+   "marcas": [
+    "una marca modesta",
+    "una marca conocida",
+    "una marca querida en el barrio",
+    "una marca que ya es de la ciudad"
+   ]
+  }
+ ],
+ "robo_guardias": [
+  {
+   "id": "general",
+   "huida_metros": 45,
+   "salud_pct": 100,
+   "aviso_segundos": 5,
+   "radio_aparecer": 4,
+   "clase": [
+    "vigilante"
+   ],
+   "frases_alarma": [
+    "¡Eh! ¡Que se lleva {objeto}! Suena una alarma y los vigilantes dejan su ronda: vienen a por ti. Aléjate {metros} metros de todos o acaba con ellos."
+   ],
+   "frases_cerca": [
+    "Te persiguen {n}. El más cercano, a {metros} metros."
+   ],
+   "frases_escapas": [
+    "Les has dado esquinazo: los vigilantes se quedan atrás, buscándote donde ya no estás."
+   ],
+   "frases_ninguno": [
+    "No queda ningún vigilante en pie. Nadie te sigue."
+   ]
+  }
+ ],
+ "separacion": [
+  {
+   "id": "general",
+   "afinidad_separacion": 20,
+   "animo_separacion": -20,
+   "reconciliar_dias": 3,
+   "reconciliar_afinidad": 45,
+   "reconciliar_prob": 55,
+   "infidelidad_pena": 30,
+   "reconciliar_fallo": 3,
+   "reconciliar_queda": 45,
+   "abogado_mutuo": 900,
+   "abogado_contencioso": 3500,
+   "tramite_mutuo_dias": 7,
+   "tramite_contencioso_dias": 21,
+   "mutuo_afinidad": 20,
+   "abogado_rebaja": 40,
+   "pareja_inicia_dias": 30,
+   "firma_plazo_dias": 7,
+   "rebeldia_pct": 20,
+   "mutuo_reparto_pct": 80,
+   "sin_dato_pct": 20,
+   "pension_semana": 150,
+   "pension_semanas": 12,
+   "pension_mutuo": 0,
+   "cuota_dias": 7,
+   "capitulaciones_coste": 600,
+   "animo_divorcio": -8,
+   "prestigio_divorcio": 1,
+   "regimen_serie": [
+    "gananciales"
+   ],
+   "frases_separacion_infidelidad": [
+    "{n} se ha enterado de todo. Hace una maleta sin decir palabra y se va. Seguís casados, pero cada uno en su casa: o hay reconciliación, o habrá divorcio."
+   ],
+   "frases_separacion_tu": [
+    "Le dices a {n} que se acabó. No hay gritos, solo silencio. Os separáis, pero seguís casados hasta que se firme el divorcio."
+   ],
+   "frases_separacion_desgaste": [
+    "{n} te dice que así no puede seguir y que necesita estar sin ti. Os separáis: seguís casados, cada uno por su lado."
+   ],
+   "frases_reconcilia_ok": [
+    "{n} se queda un rato en silencio y al final te coge la mano: «Vamos a intentarlo otra vez.» Volvéis a estar juntos."
+   ],
+   "frases_reconcilia_mal": [
+    "{n} te escucha, pero niega con la cabeza: «Todavía no.»"
+   ],
+   "frases_tramite": [
+    "{abogado} prepara la demanda de divorcio. Estará lista para firmar en unos {dias} días; te avisarán."
+   ],
+   "frases_pareja_inicia": [
+    "Te llega una carta del juzgado: {n} ha pedido el divorcio. Será contencioso; tendrás que firmar en los juzgados cuando esté listo."
+   ],
+   "frases_firma_lista": [
+    "El juzgado ha fijado la firma de tu divorcio con {n}. Ve a {juzgado} antes de {dias} días, o se firmará sin ti."
+   ],
+   "frases_firma": [
+    "En una sala pequeña de {juzgado}, {abogado} lee el convenio en voz baja. {n} firma sin mirarte; luego firmas tú. Un sello, otro, y ya está: estáis divorciados."
+   ],
+   "frases_rebeldia": [
+    "No fuiste a firmar: el juzgado ha dictado el divorcio con {n} sin ti, y el reparto no te favorece."
+   ],
+   "frases_pension": [
+    "Pagas {euros} euros de pensión a {n}. Quedan {quedan}."
+   ],
+   "frases_pension_fin": [
+    "Has pagado la última pensión a {n}. Esa etapa queda cerrada."
+   ],
+   "frases_regimen": [
+    "Firmáis ante notario: desde hoy vuestro régimen es de {regimen}."
+   ]
+  }
+ ],
+ "regimenes_matrimonio": [
+  {
+   "id": "gananciales",
+   "nombre": "bienes gananciales",
+   "reparto_pct": 50,
+   "casa_pct": 25,
+   "pension": true,
+   "desc": "Lo ganado durante el matrimonio es de los dos: al divorciaros se reparte a medias, y la casa en la que vivíais se compensa. Es el de serie."
+  },
+  {
+   "id": "participacion",
+   "nombre": "participación en las ganancias",
+   "reparto_pct": 25,
+   "casa_pct": 10,
+   "pension": true,
+   "desc": "Cada uno administra lo suyo, pero al divorciaros se comparte una parte de lo ganado."
+  },
+  {
+   "id": "separacion_bienes",
+   "nombre": "separación de bienes",
+   "reparto_pct": 0,
+   "casa_pct": 0,
+   "pension": false,
+   "desc": "Lo de cada uno es de cada uno: no se reparte nada ni hay pensión."
+  }
+ ],
+ "abogados_divorcio": [
+  {
+   "id": "oficio",
+   "nombre": "un abogado de oficio",
+   "coste_pct": 40,
+   "dias_pct": 150,
+   "reparto_pct": 10,
+   "pension_pct": 100,
+   "desc": "Barato y lento, y no se pelea mucho el reparto."
+  },
+  {
+   "id": "bufete",
+   "nombre": "el Bufete Salgado y Ruiz",
+   "coste_pct": 100,
+   "dias_pct": 100,
+   "reparto_pct": 0,
+   "pension_pct": 100,
+   "desc": "Un despacho de barrio, serio y sin sorpresas."
+  },
+  {
+   "id": "altamira",
+   "nombre": "el Despacho Altamira",
+   "coste_pct": 250,
+   "dias_pct": 70,
+   "reparto_pct": -25,
+   "pension_pct": 70,
+   "desc": "Caro y rápido. Pelea cada euro del reparto y de la pensión."
+  }
+ ]
+}

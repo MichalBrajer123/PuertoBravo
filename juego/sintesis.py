@@ -10,7 +10,7 @@ import os
 import numpy as np
 
 SR = 44100
-VERSION_CACHE = 41
+VERSION_CACHE = 42
 PI2 = 2 * np.pi
 
 
@@ -1464,6 +1464,7 @@ def _ocio():
     _sonidos_rocaviva(S)
     _sonidos_vehiculos_calle(S)
     _sonidos_vida_protagonista(S)
+    _sonidos_mejoras_foro(S)
     return S
 
 
@@ -2957,6 +2958,52 @@ def _sonidos_vida_protagonista(S):
     _poner(cp, _barrido(200, 1200, 1.0) * np.sin(np.pi * tw / 1.0) * 0.25, 0.0)
     _poner(cp, (_seno(55, 0.5) + 0.4 * _seno(82.4, 0.5)) * _decae(0.5, 0.18), 0.95, 0.8)
     S["cambio_protagonista"] = _norm(_bordes(cp, 20), 0.55)
+
+
+def _sonidos_mejoras_foro(S):
+    """Las mejoras del foro de la 1.8.2: ceder un negocio (unas llaves que pasan de mano y un aplauso corto), la alarma del
+    robo vigilado (el silbato del vigilante y un timbre), la separación (la cremallera de una maleta y un portazo) y la firma
+    del divorcio (la pluma sobre el papel y dos sellos). Cada uno con su semilla (9550 a 9553), para no cambiar ningún otro."""
+    r = np.random.default_rng(9550)                              # ceder: un manojo de llaves que tintinea al pasar de mano y unas palmas
+    ce = np.zeros(int(SR * 2.2))
+    for k in range(7):
+        f = r.uniform(2600, 4800)
+        _poner(ce, (_seno(f, 0.18) + 0.4 * _seno(f * 1.53, 0.18)) * _decae(0.18, 0.04, 0.001), 0.05 + 0.06 * k + 0.02 * r.random(), r.uniform(0.3, 0.6))
+    _poner(ce, _filtro(r.standard_normal(int(SR * 0.08)), 200, 2000) * _decae(0.08, 0.02), 0.5, 0.4)
+    for _ in range(46):
+        _poner(ce, _filtro(r.standard_normal(int(SR * 0.03)), 700, 5000) * _decae(0.03, 0.007), r.uniform(0.8, 1.9), r.uniform(0.25, 0.55))
+    for k, f in enumerate((523.3, 659.3, 784.0)):
+        _poner(ce, _nota(f, 0.5, 0.2, (1, 0.3, 0.1)), 0.75 + 0.12 * k, 0.25)
+    S["ceder_llaves"] = _norm(_bordes(ce, 15), 0.5)
+    r = np.random.default_rng(9551)                              # la alarma del robo: dos silbatazos con su trino y un timbre que suena tres veces
+    al = np.zeros(int(SR * 2.4))
+    for t0, dd in ((0.0, 0.45), (0.6, 0.7)):
+        tt = _t(dd)
+        trino = 1 + 0.08 * np.sign(np.sin(PI2 * 28 * tt))
+        silbato = np.sin(PI2 * np.cumsum(2950.0 * trino) / SR) + 0.3 * _filtro(r.standard_normal(len(tt)), 2000, 7000)
+        _poner(al, silbato * np.minimum(1.0, tt / 0.02) * np.minimum(1.0, (dd - tt) / 0.04), t0, 0.7)
+    for k in range(3):
+        tt = _t(0.3)
+        _poner(al, (_cuadrada(880, 0.3) * 0.5 + _seno(1320, 0.3) * 0.3) * (0.5 + 0.5 * np.sign(np.sin(PI2 * 25 * tt))) * np.minimum(1.0, (0.3 - tt) / 0.03), 1.45 + 0.32 * k, 0.4)
+    S["alarma_robo"] = _norm(_filtro(al, 200, 8000), 0.6)
+    r = np.random.default_rng(9552)                              # la separación: la cremallera de una maleta, unos pasos y un portazo que retumba
+    se = np.zeros(int(SR * 2.6))
+    tz = _t(0.9)
+    dientes = 0.5 + 0.5 * np.sign(np.sin(PI2 * (60 + 40 * tz) * tz))
+    _poner(se, _filtro(r.standard_normal(len(tz)), 1800, 7000) * dientes * np.minimum(1.0, tz / 0.05) * np.minimum(1.0, (0.9 - tz) / 0.05), 0.0, 0.45)
+    for k in range(3):
+        _poner(se, _filtro(r.standard_normal(int(SR * 0.05)), 300, 3000) * _decae(0.05, 0.012), 1.05 + 0.32 * k, 0.4)
+    _poner(se, _filtro(r.standard_normal(int(SR * 0.4)), 40, 400) * _decae(0.4, 0.1) + 0.8 * _seno(70, 0.4) * _decae(0.4, 0.12), 2.05, 1.0)
+    _poner(se, _filtro(r.standard_normal(int(SR * 0.05)), 1500, 5000) * _decae(0.05, 0.01), 2.08, 0.3)
+    S["separacion_maleta"] = _norm(_bordes(se, 15), 0.6)
+    r = np.random.default_rng(9553)                              # la firma: la pluma que rasca el papel, una rúbrica, y dos sellos que golpean la mesa
+    fi = np.zeros(int(SR * 2.2))
+    tf = _t(1.1)
+    trazo = 0.4 + 0.6 * np.abs(np.sin(PI2 * 3.5 * tf)) * (0.6 + 0.4 * np.sin(PI2 * 1.3 * tf))
+    _poner(fi, _filtro(r.standard_normal(len(tf)), 2500, 9000) * trazo * np.minimum(1.0, tf / 0.03) * np.minimum(1.0, (1.1 - tf) / 0.08), 0.0, 0.35)
+    for t0 in (1.35, 1.75):
+        _poner(fi, _filtro(r.standard_normal(int(SR * 0.12)), 60, 900) * _decae(0.12, 0.03) + 0.6 * _seno(140, 0.12) * _decae(0.12, 0.035), t0, 1.0)
+    S["firma_divorcio"] = _norm(_bordes(fi, 12), 0.55)
 
 def _sonidos_acustica(S):
     """Las capas del sonido del mundo (1.7.8): cambio de marcha, suspensión, suelas, lluvia según dónde caiga,

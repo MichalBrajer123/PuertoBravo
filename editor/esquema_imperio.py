@@ -126,6 +126,8 @@ FRASES = {
                      "frases_suelto": (tr("Vendes armas sueltas"), "{n}, {euros}")},
     "discoteca": {"frases_noche": (tr("Cómo ha ido la noche"), "{lugar}, {gente}, {euros}"), "frases_incidente": (tr("Una pelea sin seguridad"), "{lugar}"),
                   "frases_incidente_parado": (tr("La seguridad para una pelea"), "{lugar}"), "frases_moda": (tr("La música de moda"), "{musica}"),
+                  "frases_moda_tuya": (tr("Tu discoteca sigue con tu música, distinta de la moda"), "{lugar}, {tuya}, {musica}"),
+                  "frases_moda_coincide": (tr("Tu discoteca ya pone la música de moda"), "{lugar}, {musica}, {pct}"),
                   "frases_promo": (tr("Empieza una promoción"), "{lugar}, {promo}"), "frases_redada": (tr("Redada en la discoteca"), "{lugar}, {multa}")},
 }
 TITULOS = {"exportacion": tr("Exportar coches: la nave del puerto"), "contrabando": tr("Contrabando por mar y aire: números y frases"),
