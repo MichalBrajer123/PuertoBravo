@@ -593,7 +593,12 @@ class Trucos:
         """La U a pie con el truco del teletransporte. Devuelve True si se ha encargado."""
         if not self.truco("teletransporte_u") or self.j.veh:
             return False
-        texto = _ir_al_objetivo(self)
+        try:
+            texto = _ir_al_objetivo(self)
+        except _NoSePuede as e:                                  # sin nada fijado ni destino: se dice, no se cierra el juego (foro, 1.8.2)
+            self.app.son("error")
+            self.decir(str(e), True)
+            return True
         self.trucos_usar()
         self.decir(texto, True)
         return True

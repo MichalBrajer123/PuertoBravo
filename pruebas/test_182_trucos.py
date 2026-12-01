@@ -941,3 +941,14 @@ def test_en_ingles_el_menu_de_trucos_sale_traducido(robot):
     for cod, sale in (("en", "Allow cheats"), ("ru", "Разрешить читы")):
         assert i18n.en_idioma("Permitir trucos", cod) == sale
     assert i18n.en_idioma("Trucos", "en") == "Cheats"
+
+
+def test_la_u_sin_nada_fijado_ni_gps_lo_dice_y_no_cierra_el_juego(robot):
+    """Foro, 1.8.2: con el truco de la U y sin nada fijado con la Q ni destino en el GPS, el juego se cerraba."""
+    p = _partida(robot)
+    _poner(p, "teletransporte_u")
+    p.objetivo = None
+    p.gps = None
+    assert p.truco("teletransporte_u")
+    assert p.truco_u() is True
+    assert "No tienes nada fijado" in robot.dicho()

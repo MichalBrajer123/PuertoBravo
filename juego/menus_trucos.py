@@ -358,7 +358,12 @@ def _hacer_aparecer(p, t):
             n = estado["n"]
             x, y = p.pos()
             if modo == "perro":
-                T._a_adoptar_perro(p, t)
+                try:
+                    T._a_adoptar_perro(p, t)
+                except T._NoSePuede as e:                        # lo que no se puede se dice, nunca cierra el juego
+                    p.app.son("error")
+                    p.app.decir(str(e), True)
+                    return
                 p.truco_hecho(tr("Tu perro viene a tu lado."))
                 return
             if modo == "aliado":
