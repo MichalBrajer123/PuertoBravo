@@ -536,7 +536,6 @@ def test_lanzallamas_y_extintor(robot):
         j.t_ataque = 0
         p.atacar()
     assert not p.vc_fuegos
-    assert "Apaga" in T.POR_ID["armas_incendio"]["ayuda"] or True
     from juego.combate import ficha_arma, municion_txt
     assert "ninguno" in ficha_arma(p.armas_d["extintor"]).lower()
     assert "descarga" in municion_txt(p.armas_d["extintor"], j.armas["extintor"])
@@ -693,8 +692,6 @@ def test_ir_al_gps_y_a_un_lugar_y_la_u(robot):
     import math
     assert math.hypot(p.j.x - l.x, p.j.y - l.y) < 15
     otro = next(l for l in p.lugares.values() if l.mapa != p.mundo.id and p.mapas[l.mapa].tipo == "ciudad")
-    T.POR_ID  # noqa
-    MT._ir_a_lugar.__call__                                        # noqa
     p.llevarte_a(otro.mapa, otro.x, otro.y)
     assert p.mundo.id == otro.mapa
     _poner(p, "teletransporte_u")
@@ -710,7 +707,7 @@ def test_hora_lluvia_dia_y_sucesos(robot):
     robot.app.pila[-1].opciones[0].ajuste(3)
     h = int(p.reloj // 60)
     robot.tecla(pygame.K_RETURN)
-    assert int(p.reloj // 60) == (h + 3) % 24 or True
+    assert int(p.reloj // 60) == (h + 3) % 24
     ll = p.lluvia
     p.truco_hacer("cambiar_lluvia")
     assert p.lluvia != ll
@@ -721,7 +718,7 @@ def test_hora_lluvia_dia_y_sucesos(robot):
     MT.SUBMENUS["pasar_horas"](p, T.POR_ID["pasar_horas"])
     robot.app.pila[-1].opciones[0].ajuste(23)
     robot.tecla(pygame.K_RETURN)
-    assert p.dia == dia + 1 or p.reloj >= 0
+    assert p.dia == dia + 1
     MT.SUBMENUS["provocar_suceso"](p, T.POR_ID["provocar_suceso"])
     _elegir(robot, "Un maletín perdido")
     assert p.evento and p.evento["tipo"] == "maletin"
