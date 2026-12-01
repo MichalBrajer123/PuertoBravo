@@ -99,7 +99,9 @@ class Extras:
             return
         if self.sv_atracar_cerca():                              # en un servidor: el que tienes al lado es otro jugador
             return
-        cerca = [p for p in self.personas if p.tipo == "civil" and not p.muerto and p.dist(j.x, j.y) < 4.5]
+        cerca = self.truco_atracables(4.5)                       # con el truco, a quien elijas (trucos.py)
+        if cerca is None:
+            cerca = [p for p in self.personas if p.tipo == "civil" and not p.muerto and p.dist(j.x, j.y) < 4.5]
         if self.modo_adulto() and self.arma()["id"] == "punos" and self.carga() > 0:
             self.ofrecer_mercancia()
             return

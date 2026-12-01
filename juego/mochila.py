@@ -95,7 +95,8 @@ class Mochila:
 
     # ------------------------------------------------------------------ sitio
     def moc_capacidad(self):
-        return AJ.entero("capacidad_grande") if getattr(self.j, "mochila_grande", False) else AJ.entero("capacidad")
+        base = AJ.entero("capacidad_grande") if getattr(self.j, "mochila_grande", False) else AJ.entero("capacidad")
+        return self.truco_capacidad(base)                        # con el truco, sin límite (trucos.py)
 
     def moc_huecos_mercancia(self):
         return int(math.ceil(self.carga() / max(1, AJ.entero("unidades_por_hueco")))) if self.carga() > 0 else 0

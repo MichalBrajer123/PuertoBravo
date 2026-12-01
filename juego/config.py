@@ -39,6 +39,8 @@ POR_DEFECTO = {
     "cuerpo_cambia": False,        # el cuerpo cambia (1.8.2): comer mucho engorda y te hace más lento; entrenar te pone en forma y pega más
     "red_social_movil": True,      # la red social El Muelle y la aplicación de citas Brava Cita en el móvil (1.8.2)
     "varios_protagonistas": True,  # hasta tres protagonistas en la misma partida, cada uno con su dinero, sus casas y su historia (1.8.2)
+    "permitir_trucos": False,      # los trucos (1.8.2): la sección Trucos del móvil; la partida que los usa no gana logros (trucos.py)
+    "trucos_amigos": False,        # dejar usar trucos en la partida que abres a tus amigos (trucos.py)
     "coches_a_la_vista": True,     # coches aparcados con algo de valor a la vista, sin el seguro echado o con algún golpe (tactica.py)        # a veces un barco o un camión tira basura cerca del agua donde estás: denunciarlo o encargarte tú
     "sucesos_apagados": [],        # los sucesos callejeros que no quieres que salgan, por su id (Opciones, La calle)
     "servidores": [],

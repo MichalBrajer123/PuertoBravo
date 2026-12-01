@@ -73,6 +73,7 @@ from .vida_protagonista import VidaProtagonista
 from .ceder import Ceder
 from .divorcio import Divorcio
 from .robo_guardias import RoboGuardias
+from .trucos import Trucos
 
 UMBRAL_ESTRELLAS = [1, 4, 8, 13, 20]
 
@@ -118,7 +119,7 @@ def migrar(d):
 class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3, Adultos, Vida, Online, EnLinea, Charla, Intimidad, Necesidades, Azar, Combustible, Realismo, MisVehiculos, Calle, Guerra,
               Domicilio, Atracos, Golpes, Vuelo, Pactos, Contratos, Reacciones, Convivencia, Agente, Compra, Reconquista, Escolta, Destinos, Honrado,
               Alquiler, Mochila, Bolsa, Capo, Imperio, Persecucion, Recompensas, Tuneo, Acrobacias, Escuelas, Pecios, Limpieza, Tactica, Defensa, Iglesias, Estadio, Universidad, Biblioteca, TrabajosMundo, Museos, Justicia, Talleres, TallerRed, BandaPropia, VehiculosCalle, VidaProtagonista,
-              Ceder, Divorcio, RoboGuardias):
+              Ceder, Divorcio, RoboGuardias, Trucos):
     pausa_mundo = False
 
     def __init__(self, app, guardado=None, personaje=None):
@@ -247,6 +248,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.talleres_iniciar()          # el oficio de mecánico y tu taller (talleres.py)
         self.banda_propia_iniciar()      # tu banda como organización: rangos, tareas, sede, caja y disolverla (banda_propia.py)
         self.vida_prot_iniciar()         # tu aspecto, tu cuerpo, la tele, el móvil y tus otros protagonistas (vida_protagonista.py)
+        self.trucos_iniciar()            # los trucos: sus armas y lo que se mueve solo (trucos.py)
         if guardado:
             self.cargar_dict(guardado)
         else:
@@ -1213,6 +1215,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
     def _paso_lento(self, dt):
         """Gasta o recupera la concentración. Devuelve el tiempo de mundo que corresponde a este fotograma."""
         j = self.j
+        dt = self.truco_tiempo(dt)                               # la concentración infinita y la velocidad del mundo (trucos.py)
         if not self.lento:
             j.foco = min(100.0, j.foco + 3.0 * dt)
             return dt
@@ -1302,7 +1305,8 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
             else:
                 self.perro_busca()
         elif k == pygame.K_u:
-            self.alternar_paseo()
+            if not self.truco_u():                               # con el truco, la U te lleva al momento (trucos.py)
+                self.alternar_paseo()
         elif k == pygame.K_j:
             if mayus:
                 self.mirar_jugador()
@@ -1367,6 +1371,8 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
             t += tr(" Tienes síndrome de abstinencia.")
         t += self.necesidades_txt()
         t += self.vc_estado_txt()                                # una pierna rota, una herida que sangra (vehiculos_calle.py)
+        if self.truco_espiritu_txt():                            # el Espíritu de los trucos (trucos.py)
+            t += " " + self.truco_espiritu_txt()
         if self.modo_adulto() and self.estado_intimo_txt():
             t += " " + self.estado_intimo_txt()
         if j.veh:
@@ -2252,6 +2258,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.actualizar_defensa(dt)                              # el gas pimienta: quien lo ha recibido tose hasta que se le pasa (defensa.py)
         self.actualizar_iglesias(dt)                             # las campanas de misa y la banda de la procesión (iglesias.py)
         self.actualizar_vida_prot(dt)                            # lo que comenta la gente de tu aspecto y tus otros protagonistas en la calle
+        self.actualizar_trucos(dt)                               # lo que se mueve solo con los trucos puestos (trucos_mundo.py)
         self.actualizar_estadio(dt)                              # el público del Municipal cuando juega en casa el Atlético (estadio.py)
         self.actualizar_adultos(dt)
         self.actualizar_calle(dt)
@@ -2358,6 +2365,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.dia_limpieza()                                      # el agua que nadie limpia se ensucia un poco (limpieza.py)
         self.dia_tactica()                                       # un encargo de suministro que pasa la gracia se pierde (tactica.py)
         self.dia_iglesias()                                      # los cepillos y la boda a la que no fuiste (iglesias.py)
+        self.dia_trucos()                                        # los negocios a plazos, el personal, las mejoras, tus conocidos y el mercado (trucos_mundo.py)
         self.dia_vida_prot()                                     # el pelo y la barba crecen, y el cuerpo hace cuentas (vida_protagonista.py)
         self.dia_estadio()                                       # las apuestas al fútbol y el final de la temporada (estadio.py)
         self.dia_biblioteca()                                    # los préstamos que vencen y los que van con retraso (biblioteca.py)

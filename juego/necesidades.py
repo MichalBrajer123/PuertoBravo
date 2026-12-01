@@ -48,6 +48,10 @@ class Necesidades:
         if not self.vida_realista() or minutos <= 0:
             return
         j = self.j
+        if self.truco("sin_necesidades"):                       # con el truco, ni hambre, ni sed, ni sueño (trucos.py)
+            j.hambre = j.sed = j.sueno = 0.0
+            j.suciedad = min(100.0, j.suciedad + minutos * 100.0 / (realismo.aj("higiene_horas") * 60))
+            return
         h0, s0 = j.hambre, j.sueno
         d0, c0 = j.sed, j.suciedad
         j.sed = min(100.0, j.sed + minutos * 100.0 / (realismo.aj("sed_horas") * 60) * (0.4 if durmiendo else 1.0))
@@ -87,6 +91,7 @@ class Necesidades:
 
     def ha_comido(self, cuanto=45.0):
         j = self.j
+        self.truco_comida()                                      # comer sin hambre te hace crecer, con el truco (trucos.py)
         self.vp_comer(cuanto)                                    # lo que comes cuenta para tu peso (vida_protagonista.py)
         if self.vida_realista() and j.hambre > 0:
             j.hambre = max(0.0, j.hambre - cuanto)
@@ -95,6 +100,8 @@ class Necesidades:
 
     def tomar(self, hambre=0.0, sed=0.0):
         """Comer o beber algo que dice en los datos cuánto quita de hambre y de sed (las cartas de los locales)."""
+        if float(hambre or 0) > 0:
+            self.truco_comida()
         self.vp_comer(hambre)
         if self.vida_realista():
             self.j.hambre = max(0.0, self.j.hambre - float(hambre or 0))

@@ -39,6 +39,8 @@ def ficha_arma(a):
     """Daño, alcance, cadencia y precisión de un arma, con palabras y con cifras. Sale de los datos del arma, así que vale para las de los mods."""
     dano, alcance, cad, prec = float(a.get("dano", 0)), float(a.get("alcance", 0)), float(a.get("cadencia", 1) or 1), float(a.get("precision", 1))
     tipo = a.get("tipo")
+    if a.get("truco") == "extintor":                            # el extintor de los trucos: no hace daño
+        return tr('Daño: ninguno. Apaga los fuegos y los vehículos que arden a {n} metros. Trae {c} descargas; cuando se acaba, se compra otro.').format(n=_num(alcance), c=int(a.get('cargador', 20)))
     if tipo == "defensa":
         from .defensa import aturde, cargas
         return " ".join((tr('Daño: ninguno, es un espray de defensa. A quien le da en la cara le deja tosiendo, sin ver y sin poder atacar unos {n} segundos.').format(n=_num(aturde(a))),
@@ -83,6 +85,8 @@ def unidad(a, n):
 
 def municion_txt(a, m):
     """La munición de un arma tuya, con su unidad: «12 balas y 30 de reserva», «1 granada y 2 de reserva». Un espray, sus pulverizaciones."""
+    if a.get("tipo") == "defensa" and a.get("unidad"):         # el extintor de los trucos: sus descargas
+        return tr('quedan {n} {unidad}').format(n=m['cargador'], unidad=unidad(a, m['cargador'])) if m['cargador'] > 0 else tr("vacío")
     if a.get("tipo") == "defensa":
         from .defensa import carga_txt
         return tr('quedan {v}').format(v=carga_txt(m['cargador'])) if m['cargador'] > 0 else tr("vacío")
@@ -111,7 +115,7 @@ class Combate:
 
     def elegir_arma(self, idx, paso=1):
         j = self.j
-        if self.mision and self.mision["def"].get("solo_punos") and idx != "punos":
+        if self.mision and self.mision["def"].get("solo_punos") and idx != "punos" and not self.truco_gimnasio():
             self.app.son("error")                                # en el ring y en la jaula, solo los puños: ni katana ni nada
             self.decir(tr("En un combate del gimnasio solo valen los puños."), True)
             return
@@ -155,7 +159,7 @@ class Combate:
             return self.decir(tr('Guardas {nombre}. Vas con los puños: nadie ve que vas armad[o|a]. El {tecla} la vuelve a sacar.').format(nombre=nombre, tecla=self.tecla_enfundar_txt()), True)
         guardada = getattr(j, "arma_guardada", "") or ""
         if guardada in j.armas and guardada != "punos":
-            if self.mision and self.mision["def"].get("solo_punos"):
+            if self.mision and self.mision["def"].get("solo_punos") and not self.truco_gimnasio():
                 self.app.son("error")
                 return self.decir(tr("En un combate del gimnasio solo valen los puños."), True)
             return self.elegir_arma(guardada)
@@ -232,7 +236,11 @@ class Combate:
             self.decir(tr("Tienes enemigos cerca y vas al volante. ") + self.DISPARO_VEH)
 
     def fijar(self, any_=False, callar=False):
-        lista = self._objetivos(any_)
+        if self.truco_fijar_objeto():                           # la Q con la categoría de objetos: al GPS (trucos.py)
+            return None
+        lista = self.truco_objetivos(any_)                      # la Q recorre la categoría elegida (trucos.py)
+        if lista is None:
+            lista = self._objetivos(any_)
         if not lista:
             self.objetivo = None
             if not callar:
@@ -259,18 +267,22 @@ class Combate:
         a = self.arma()
         x, y = self.pos()
         fuego = a["tipo"] == "fuego"
+        if a.get("truco") and self.truco_usar_arma(a):            # la mina, el lanzallamas y el extintor (trucos_mundo.py)
+            return
         if a["tipo"] == "explosivo":
             self._lanzar_explosivo(a, x, y)
             return
         if a["tipo"] == "defensa":                               # el espray de gas pimienta (defensa.py)
             self.rociar(a)
             return
-        if j.veh and not fuego:
+        if j.veh and not fuego and not self.truco_puede_arma_veh(a):
             self.decir(tr("Desde el vehículo solo puedes usar armas de fuego: pulsa I para elegir una, Q para fijar a quien tengas cerca y Control para disparar."), True)
             j.t_ataque = 0.5
             return
         if fuego:
             m = j.armas[j.arma]
+            if m["cargador"] <= 0 and self.truco_municion(a):       # munición infinita (trucos.py)
+                m["cargador"] = max(1, self.capacidad(j.arma))
             if m["cargador"] <= 0:
                 self.son("sin_balas")
                 j.t_ataque = 0.3
@@ -279,7 +291,8 @@ class Combate:
                 else:
                     self.decir(tr("Sin munición."), True)
                 return
-            m["cargador"] -= 1
+            if not self.truco_municion(a):
+                m["cargador"] -= 1
             self.app.vibrar(0.35, 0.1, 70)                       # el retroceso en el mando, se acierte o no
             if m.get("silenciador"):                             # con silenciador: un chasquido seco, y nadie se entera
                 self.son(a["sonido"], vol=0.3, tono=random.uniform(1.5, 1.6))
@@ -347,6 +360,10 @@ class Combate:
     def _lanzar_explosivo(self, a, x, y):
         j = self.j
         m = j.armas[j.arma]
+        antes = dict(m) if self.truco_municion(a) else None       # explosivos infinitos (trucos.py)
+        if antes is not None and m["cargador"] <= 0:
+            m["cargador"] = 1
+            antes["cargador"] = max(1, antes["cargador"])
         if m["cargador"] <= 0:
             if m["reserva"] > 0:
                 m["reserva"] -= 1
@@ -360,6 +377,8 @@ class Combate:
         if m["reserva"] > 0 and a.get("cargador", 1) == 1:
             m["reserva"] -= 1
             m["cargador"] = 1
+        if antes is not None:
+            m.update(antes)
         j.t_ataque = a["cadencia"]
         o = self.objetivo
         if o is None or o.muerto or o.dist(x, y) > a["alcance"]:
@@ -399,6 +418,7 @@ class Combate:
             return
         self.son("explosion", xy=(x, y), ref=30, maxd=400)
         self.sv_explosion(x, y, e.get("arma"))
+        __import__("juego.trucos_mundo", fromlist=["x"]).explosion(self, x, y)      # con el truco, prende fuego (trucos_mundo.py)
         self.delito(3, tr("uso de explosivos"), siempre=self.mundo.policia and random.random() < 0.5)
         for p in list(self.personas):
             if self._va_contigo(p):                              # va de copiloto: el vehículo le protege, como a ti
@@ -502,6 +522,7 @@ class Combate:
         self.sv_golpe_policia(p, dano)                           # y si es un agente que persigue a otro jugador, le llega a su juego
         self.sv_golpe_peaton(p, dano)                            # y si es alguien de la calle, que es de todos, también
         self.sv_golpe_agente(p, dano)                            # o un agente de los que lleva el servidor
+        dano = self.truco_golpe(p, dano, atropello)              # crecer, el Espíritu y los atropellos de los trucos (trucos.py)
         if self.se_rinde_con(p, dano):                           # uno al que hay que asustar o detener: se rinde en vez de caer
             return
         p.activo = True                                          # quien recibe un disparo deja de esperar: va a por ti
@@ -530,6 +551,7 @@ class Combate:
                 return
             else:
                 j.stats["enemigos"] += 1
+                self.truco_baja(p)                               # crecer con cada baja (trucos.py)
                 banda = getattr(p, "banda", None) or (tr("Los Calaveras") if p.tipo == "banda" else G.banda_en(p.nombre))
                 defensa = self.es_agresor(p) and not getattr(p, "provocado", False) and p.tag in (None, "evento")
                 self.decir(tr('{nombre} abatido.').format(nombre=(p.nombre)))
@@ -567,7 +589,7 @@ class Combate:
 
     def danar_jugador(self, dano, origen):
         j = self.j
-        if self.transicion or dano <= 0 or self.cfg["invulnerable"]:
+        if self.transicion or dano <= 0 or self.cfg["invulnerable"] or self.truco("invencible"):
             return
         dano *= self.dificultad() * (1 - 0.02 * self.nivel("resistencia")) * self.mod_dano()
         if getattr(self, "cubierto", None):
@@ -597,7 +619,7 @@ class Combate:
     def danar_vehiculo(self, v, dano):
         if self.sv_dano_copia(v, dano):                          # un vehículo aparcado de otro jugador: lo lleva el servidor
             return
-        if v.muerto or v.ardiendo >= 0:
+        if v.muerto or v.ardiendo >= 0 or self.truco_veh_intacto(v):      # tu vehículo no se rompe con el truco (trucos.py)
             return
         if getattr(v, "volando", False):                         # el helicóptero de la policía: solo le hacen daño las armas pesadas
             return self.heli_danado(v, dano)
@@ -662,7 +684,7 @@ class Combate:
         """Un delito que suma «puntos» de búsqueda si alguien lo ve. Con «tope», no deja la cuenta por encima de él: un
         delito menor no sube la búsqueda pasado cierto nivel."""
         j = self.j
-        if self.cfg["sin_policia"]:
+        if self.cfg["sin_policia"] or self.truco_sin_busqueda():
             return
         if self.mision and self.mision["def"].get("tutorial"):        # en un tutorial no viene la policía
             return
@@ -697,7 +719,7 @@ class Combate:
         self.jus_apuntar(texto, puntos)                          # por si te detienen estos días, va a la causa (justicia.py)
 
     def poner_busqueda(self, nivel):
-        if self.cfg["sin_policia"]:
+        if self.cfg["sin_policia"] or self.truco_sin_busqueda():
             return
         self.j.puntos_busqueda = max(self.j.puntos_busqueda, UMBRAL[max(0, min(4, nivel - 1))])
         self.sv_busqueda(nivel)
@@ -1018,6 +1040,8 @@ class Combate:
                 j.recordado.append("disparo_veh")
                 self.son("notificacion", cat="interfaz")
                 self.decir(tr("¡Te disparan! ") + self.DISPARO_VEH)
+            if self.truco_devolver(p, a):                        # con el truco, el disparo vuelve al tirador (trucos.py)
+                continue
             prob = getattr(p, "punteria", G.PUNTERIA) * (1.0 - 0.6 * d / alcance)
             if j.agachado:
                 prob *= 0.45
@@ -1152,6 +1176,8 @@ class Combate:
             return
         j = self.j
         self.rendido = None
+        if self.truco_no_detienen():                             # con el truco, se le escapa a la policía (trucos.py)
+            return
         nivel = j.estrellas
         if not sin_trato and self.cfg["multas"] and 1 <= j.estrellas <= 2 and j.dinero >= self.coste_multa() and not self.mision and not self.jus_buscado():
             self._trato_policia()                                # con poca búsqueda y dinero en el bolsillo, se puede arreglar
@@ -1175,16 +1201,17 @@ class Combate:
         if juez:
             multa = 0                                            # no hay multa en comisaría: lo que toque, lo dirá la sentencia
         j.dinero -= multa
-        quitadas = [a for a in j.armas if a in self.armas_d and (self.armas_d[a]["tipo"] in ("fuego", "explosivo") or (todas and a != "punos" and self.armas_d[a]["tipo"] != "defensa"))]
+        conserva = self.truco_conserva()                          # con el truco, no te quitan nada (trucos.py)
+        quitadas = [] if conserva else [a for a in j.armas if a in self.armas_d and (self.armas_d[a]["tipo"] in ("fuego", "explosivo") or (todas and a != "punos" and self.armas_d[a]["tipo"] != "defensa"))]
         for ident in quitadas:
             del j.armas[ident]
-        if todas:
+        if todas and not conserva:
             j.blindaje = 0.0
         j.arma = "punos"
         j.animo = max(0.0, j.animo - 15)
         j.reputacion = max(0.0, j.reputacion - 3)
         j.efectos = []
-        a_salvo = self.oculto_esconde()                          # escondido en el compartimento oculto de tu vehículo, no te lo quitan (tuneo.py)
+        a_salvo = self.oculto_esconde() or conserva              # escondido en el compartimento oculto de tu vehículo, no te lo quitan (tuneo.py)
         requisado = 0 if a_salvo else self.perder_mercancia()
         if requisado and not juez:
             multa_extra = min(j.dinero, requisado * self.precio("multa_mercancia", 20))

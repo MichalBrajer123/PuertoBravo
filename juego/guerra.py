@@ -357,6 +357,7 @@ class Guerra:
         g = self.guerra
         if not g:
             return
+        self.truco_guerra_se_va()                                # con el truco, la guerra queda pendiente para cuando vuelvas (trucos.py)
         self.guerra = None
         self.t_guerra_enfria = self.t + 40.0
         for e in g["vivos"]:

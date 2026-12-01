@@ -35,6 +35,10 @@ Abre una incidencia y adjunta la carpeta de la sesión en la que falló, comprim
 - Lo que maneje datos del jugador no debe llegar al registro: usa `registro.privado()` o `registro.ocultar()`.
 - El README explica la estructura, la compilación y la publicación.
 
+## Trucos
+
+El sistema de trucos (1.8.2) está pensado para crecer con PR pequeñas: un truco, su entrada en los datos, su enganche, su traducción y su prueba. Cómo está hecho y cómo añadir uno: `docs/trucos_para_colaboradores.md` (en inglés, `docs/trucos_for_contributors.md`).
+
 ## Qué falta
 
 En `README.md` y en las incidencias abiertas está lo pendiente. Lo más valioso ahora: sonido, traducción al inglés y jugar en línea sin abrir puertos.

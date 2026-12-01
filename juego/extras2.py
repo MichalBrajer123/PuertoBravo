@@ -129,6 +129,8 @@ class Extras2:
 
     # ------------------------------------------------------------------- logros
     def comprobar_logros(self):
+        if self.trucos_marcada():                                # una partida con trucos no gana logros (trucos.py)
+            return
         for ident, nombre, desc, cond in LOGROS:
             if ident in self.j.logros:
                 continue
@@ -196,6 +198,7 @@ class Extras2:
         if agua:
             botas = tr("Los pescadores de Cala Brava denuncian que cada vez hay más botas viejas en el mar.")
             ops = [o for o in ops if o != botas] + agua          # la queja de siempre la dice ya la zona, si está sucia
+        ops += self.trucos_noticias()                            # lo que ha pasado en tu partida, con el truco de las noticias (trucos.py)
         return random.choice(ops)
 
     # --------------------------------------------------------- sucesos callejeros

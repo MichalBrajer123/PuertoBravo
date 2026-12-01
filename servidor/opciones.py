@@ -141,6 +141,12 @@ OPCIONES = (
     _o("inactividad_minutos", "acceso", tr("Expulsar por inactividad, en minutos"),
        tr("Minutos sin moverse ni hacer nada tras los que se saca a un jugador, para dejar sitio. Con 0, nunca. "
        "A los administradores no se les saca."), ENTERO, 0, 0, 1440),
+    _o("permitir_trucos", "acceso", tr("Permitir los trucos que no dan ventaja"),
+       tr("Con no, que es lo de serie, quien entra no puede usar los trucos del juego: la sección Trucos del móvil dice que aquí "
+       "no hay. Con si, cada jugador que los tenga permitidos en sus opciones puede usar solo los que no dan ventaja sobre los "
+       "demás ni crean dinero: curarse, quitarse el hambre y el sueño, reparar y llenar su vehículo, el combustible infinito, ir "
+       "al momento a un sitio, entrar en los sitios sin bajarse, los pilotos del GPS para barcos y aviones y elegir qué fija la "
+       "Q. El dinero sigue siendo cosa del servidor."), SINO, "no"),
     _o("varias_sesiones", "acceso", tr("Permitir dos sesiones con la misma identidad"),
        tr("Solo para pruebas. De serie, no: si alguien entra con su personaje desde otro sitio, la sesión anterior se cierra."), SINO, "no"),
     # ---------------------------------------------------------------- versiones

@@ -749,7 +749,7 @@ class VidaProtagonista:
             lista = [t for t in (su.get("noticias") or []) if isinstance(t, str) and t.strip()]
             if lista:
                 out.append(random.choice(lista).replace("{tu}", self._vp_tu(su)).replace("{n}", str(int(_num(h.get("n"), 1)))))
-        for f in (getattr(self, "est_noticias", None), getattr(self, "limpieza_noticias", None), getattr(self, "igl_anuncio_dia", None)):
+        for f in (getattr(self, "trucos_noticias", None), getattr(self, "est_noticias", None), getattr(self, "limpieza_noticias", None), getattr(self, "igl_anuncio_dia", None)):
             try:
                 out += list(f() or []) if f else []
             except Exception:

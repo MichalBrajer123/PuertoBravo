@@ -204,13 +204,13 @@ class Universidad:
 
     def uni_una_vez(self, que):
         hoy = self.uni()["hoy"]
-        if hoy.get(que) == self.dia:
+        if hoy.get(que) == self.dia and not self.truco_estudiar():
             return False
         hoy[que] = self.dia
         return True
 
     def uni_hecho_hoy(self, que):
-        return self.uni()["hoy"].get(que) == self.dia
+        return self.uni()["hoy"].get(que) == self.dia and not self.truco_estudiar()      # con el truco, sin esperar (trucos.py)
 
     def uni_motivo(self):
         if self.en_servidor and not self.sv_ciudad():

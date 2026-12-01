@@ -271,7 +271,7 @@ class Biblioteca:
         return int(h[1]) if isinstance(h, list) and len(h) == 2 and h[0] == self.dia else 0
 
     def bib_motivo_leer(self, b):
-        if b["tipo"] == "estudio" and self.bib_lecciones_hoy() >= AJ.entero("lecciones_dia"):
+        if b["tipo"] == "estudio" and self.bib_lecciones_hoy() >= AJ.entero("lecciones_dia") and not self.truco_estudiar():
             return tr("Hoy ya has estudiado {n} lecciones. La cabeza no da para más: mañana sigues.").format(n=AJ.entero("lecciones_dia"))
         return ""
 

@@ -486,6 +486,8 @@ class Calle:
             num = self.orden_armas.index(a["id"]) + 1
             self.decir(tr('Recoges del suelo: {nombre}').format(nombre=(a['nombre'])) + (tr(", con una bala") if n == 1 else tr(', con {n} balas').format(n=(n)) if n else "") + "."
                        + (tr(' Es el arma número {num}.').format(num=(num)) if num <= 9 else tr(" Elígela con la coma o con la tecla I.")))
+        elif n and self.truco_botin(a, n):                       # con la munición infinita, se cobra en dinero (trucos.py)
+            return
         elif n:
             m = j.armas[a["id"]]
             m["reserva"] += n
@@ -509,6 +511,7 @@ class Calle:
     # ------------------------------------------------------------------ 6. ambulancias
     def aviso_ambulancia(self, x, y):
         """Ha caído alguien: al rato acude una ambulancia, atiende y se va. Solo ambiente; una cada vez."""
+        __import__("juego.trucos_mundo", fromlist=["x"]).medico_aviso(self, x, y)      # y con el truco, a veces un helicóptero médico
         if not self.cfg["ambulancias"] or self.en_servidor or self.ambulancia or self.t < self.t_ambulancia or self.mundo.tipo == "mar":
             return
         if "ambulancia" not in self.modelos or (self.mision and self.mision["def"].get("tutorial")) or random.random() >= aj("ambulancia_prob") / 100.0:

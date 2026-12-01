@@ -78,6 +78,7 @@ class Online:
         if not ok:
             srv.detener()
             return False, r
+        srv.trucos = bool(self.cfg["trucos_amigos"])               # si dejas usar trucos a quien entra (trucos.py)
         self.servidor, self.red = srv, cli
         self.remotos = {}
         if self.cfg["red_nombre"]:
@@ -114,6 +115,7 @@ class Online:
         if not ok:
             return False, r
         self.red = cli
+        self._trucos_anfitrion = bool(r.get("trucos"))      # si quien abre la partida deja usar trucos (trucos.py)
         self._red_union = (d[0], d[1], clave)        # para volver a entrar solo si se corta
         self.remotos = {}
         for j in r.get("jugadores", []):
