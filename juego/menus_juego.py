@@ -1199,11 +1199,13 @@ def opciones(app):
                      "el local que la guarda, si la compras o si la produces en un sitio tuyo, y la entregas en persona. Tras unos cuantos coches robados te llaman los receptadores: "
                      "cada desguace busca hoy unos modelos y paga una prima por ellos. Y lo que se paga por la mercancía cambia cada día y en cada barrio, también lo de las sustancias "
                      "con el contenido para adultos. Con no, nada de esto aparece y los precios son los de siempre. En un servidor en línea no hay mercado negro: el dinero lo arbitra el servidor.")),
-            si_no("aspecto_personal", tr("Tu aspecto: peluquería, barbería y tatuajes"),
+            si_no("aspecto_personal", tr("Tu aspecto: peluquería, barbería, estética y tatuajes"),
                   tr("Con sí, que es lo de serie, en las tiendas de ropa te cortan el pelo y te arreglan la barba, en los bazares de la playa y oriental te tatúas (por zonas, "
-                     "con su dolor, y para siempre salvo con el láser de la Clínica La Colina), y el pelo y la barba crecen con los días. La gente lo nota: los peatones, tu "
+                     "con su dolor, y para siempre salvo con el láser de la Clínica La Colina), y el pelo y la barba crecen con los días. La estética es para todos: "
+                     "depilación, uñas y maquillaje en el salón de belleza de Las Torres, en la peluquería de Modas Carmela y en la clínica, o gratis en casa; el vello vuelve "
+                     "con los días como la barba crece (en las protagonistas, como la barba en los protagonistas), las uñas se estropean y el maquillaje dura el día. La gente lo nota: los peatones, tu "
                      "pareja, tu banda y quien te entrevista para un contrato fijo lo comentan; según el estilo, impones más en la calle o das mejor o peor impresión en la "
-                     "entrevista. En el baño de casa te afeitas y te miras al espejo. Con no, nada de esto. En un servidor en línea se hace igual, y los demás oyen tu aspecto con Mayúsculas J.")),
+                     "entrevista. En el baño de casa te afeitas, te depilas, te arreglas las uñas, te maquillas y te miras al espejo. Con no, nada de esto. En un servidor en línea se hace igual, y los demás oyen tu aspecto con Mayúsculas J.")),
             si_no("cuerpo_cambia", tr("Un cuerpo que cambia: peso y forma física"),
                   tr("Con sí, comer mucho y moverte poco te hace ganar peso, más lento a pie y más cansado en el agua; andar, nadar y el gimnasio te ponen en forma, más rápido y "
                      "con más pegada en los golpes. La ropa te aprieta o te queda holgada, la gente lo comenta y en casa te pesas en la báscula. Con no, que es lo de serie, "
@@ -1288,12 +1290,17 @@ def opciones(app):
         seccion(tr("Contenido para adultos"), [
             Opcion(lambda: tr('Contenido para mayores de 18 años: {v}').format(v=(tr('activado') if cfg['adultos'] else tr('desactivado'))), ajuste=adultos,
                    ayuda=tr("Añade relaciones sentimentales y sexuales, ligar con cualquiera, aventuras, compañía de pago, drogas y trapicheo, contado de forma sensual pero sin escenas explícitas. Todo tiene consecuencias en el ánimo, la salud, la reputación y las relaciones. Desactivado, nada de eso aparece en el juego.")),
-            lista("atraccion", tr("Me atraen"), tr("Con quién puedes coquetear. A quien no te atrae se le trata como amistad: podéis quedar, tomar algo o salir, pero sin coqueteo.")),
+            lista("atraccion", tr("Me atraen"), tr("Con quién puedes coquetear, sea cual sea tu protagonista: no depende de si juegas con un hombre o con una mujer. "
+                                                   "Con «hombres», en Vida social, en Brava Cita, en la calle y en la pista del club te salen hombres para ligar, tantos como mujeres con «mujeres»; "
+                                                   "con «todos», unos y otras. A quien no te atrae se le trata como amistad: podéis quedar, tomar algo o salir, pero sin coqueteo. "
+                                                   "Si con una protagonista quieres ligar con hombres, pon aquí «hombres» o «todos».")),
             si_no("social_solo_atrae", tr("En Vida social, solo quien me atrae"),
                   tr("Con no, que es lo de serie, en Vida social sale todo el mundo y quien no te atrae es una amistad, para tomar algo o salir. "
                   "Con sí, solo sale quien te atrae según Me atraen: a quien no, ni se le ve, ni te llama ni te invita, aunque ya os conocierais. Tu pareja y quien vive contigo salen siempre. "
                   "A quien no te interese también lo puedes quitar de tu móvil, sea quien sea.")),
-            lista("mi_genero", tr("Soy"), tr("Sirve para saber a quién le puedes gustar. Si prefieres no decirlo, le puedes gustar a cualquiera.")),
+            lista("mi_genero", tr("Soy"), tr("Sirve para saber a quién le puedes gustar: a la gente de la calle y de la pista del club le gustan unos los hombres, otros las mujeres y otros los dos, "
+                                             "y en Brava Cita cada perfil dice a quién busca. Si prefieres no decirlo, en la calle le puedes gustar a cualquiera, y en Brava Cita cuenta "
+                                             "el de tu protagonista. No cambia quién te atrae a ti: eso es Me atraen.")),
             si_no("noche_por_pasos", tr("La noche con alguien, paso a paso"),
                   tr("Con sí, cuando pasas la noche con alguien decides tú qué haces en cada momento y la otra persona responde. Fijarte en lo que quiere, y parar si te lo pide, es lo que hace que salga bien. "
                   "Se sigue contando de forma sensual, sin escenas explícitas. Con no, la noche se cuenta en un par de frases, como antes.")),

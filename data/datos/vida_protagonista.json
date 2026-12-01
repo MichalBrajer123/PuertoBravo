@@ -1,5 +1,5 @@
 {
- "nota": "La vida del protagonista (issue 60, 1.8.2): números y frases, cortes de pelo, barbas, tatuajes y sus zonas, los estudios en lugares que ya existen, los canales de la tele, los programas, las preguntas del concurso, los juegos de la consola, los sucesos que cuentan la tele y la red, lo que se puede publicar, los perfiles de la aplicación de citas y los trabajos a dos entre tus protagonistas. Los mods se mezclan por id.",
+ "nota": "La vida del protagonista (issue 60, 1.8.2): números y frases, cortes de pelo, barbas, la estética (depilación, uñas y maquillaje, para todos), tatuajes y sus zonas, los estudios en lugares que ya existen, los canales de la tele, los programas, las preguntas del concurso, los juegos de la consola, los sucesos que cuentan la tele y la red, lo que se puede publicar, los perfiles de la aplicación de citas y los trabajos a dos entre tus protagonistas. Los mods se mezclan por id.",
  "vida_protagonista": [
   {
    "id": "general",
@@ -9,6 +9,8 @@
    "afeitado_dura": 2,
    "barba_natural_dias": 12,
    "novedad_dias": 4,
+   "vello_natural_dias": 14,
+   "cuidado_dura": 10,
    "comentario_pct": 40,
    "comentario_calle_cada": 300,
    "comentario_calle_pct": 25,
@@ -93,6 +95,9 @@
    "barba_generos": [
     "h"
    ],
+   "vello_generos": [
+    "m"
+   ],
    "estilos_imagen": [
     "clasico=clásico",
     "moderno=moderno",
@@ -155,7 +160,7 @@
     "{n}: Estás cogiendo peso, ¿eh? Mañana salimos a andar juntos."
    ],
    "frases_banda_bien": [
-    "{n}: Jefe, con {que} das miedo. Así me gusta.",
+    "{n}: Jef[e|a], con {que} das miedo. Así me gusta.",
     "{n} silba al verte: «Eso es imagen, {que}. En la calle se va a notar».",
     "{n}: Con {que} ya nadie duda de quién manda."
    ],
@@ -184,6 +189,22 @@
    "frases_afeitarte": [
     "Te afeitas con calma frente al espejo. La cara, como nueva.",
     "Espuma, cuchilla y agua fría. Afeitad[o|a] y list[o|a]."
+   ],
+   "frases_vello_crece": [
+    "Te ha vuelto a salir el vello y las cejas piden un repaso: ya se nota. Depílate en casa o pásate por un centro de estética.",
+    "El vello ha vuelto y las cejas ya no tienen forma. Un repaso en casa o en el salón de belleza, y como nuev[o|a]."
+   ],
+   "frases_unas_crecen": [
+    "Las uñas ya no son lo que eran: el esmalte se ha saltado y se nota. Arréglatelas en casa o en un centro de estética."
+   ],
+   "frases_cuidado_casa": [
+    "En el baño, frente al espejo, con calma: {que}. Lo justo y sin gastar.",
+    "Te lo haces tú en casa: {que}. No es como en el salón, pero apaña."
+   ],
+   "descuidos": [
+    "depilacion=el vello sin arreglar",
+    "unas=las uñas estropeadas",
+    "maquillaje=el maquillaje corrido"
    ],
    "frases_peso_sube": [
     "Te miras al pasar por un escaparate: has cogido peso. La ropa empieza a apretarte."
@@ -430,6 +451,50 @@
    "entrevista": 1,
    "dura": 15,
    "desc": "Un moño bajo, bien sujeto. Para ir de punta en blanco."
+  },
+  {
+   "id": "media_melena",
+   "nombre": "Media melena recta",
+   "dicho": "esa media melena",
+   "precio": 26,
+   "estilo": "clasico",
+   "calle": 0,
+   "entrevista": 1,
+   "dura": 30,
+   "desc": "Por encima de los hombros, recta y con las puntas igualadas. Va con todo."
+  },
+  {
+   "id": "rizos",
+   "nombre": "Rizos definidos",
+   "dicho": "esos rizos",
+   "precio": 32,
+   "estilo": "moderno",
+   "calle": 1,
+   "entrevista": 0,
+   "dura": 25,
+   "desc": "Los rizos de siempre, cortados en seco y con espuma para que no se encrespen."
+  },
+  {
+   "id": "mechas",
+   "nombre": "Mechas de color",
+   "dicho": "esas mechas",
+   "precio": 55,
+   "estilo": "rebelde",
+   "calle": 1,
+   "entrevista": -1,
+   "dura": 35,
+   "desc": "Unas mechas de color vivo sobre tu pelo de siempre. Se ven desde la otra acera."
+  },
+  {
+   "id": "coleta",
+   "nombre": "Coleta alta pulida",
+   "dicho": "esa coleta",
+   "precio": 16,
+   "estilo": "deportivo",
+   "calle": 0,
+   "entrevista": 1,
+   "dura": 12,
+   "desc": "Todo el pelo atrás, tirante y brillante. Práctica y con carácter."
   }
  ],
  "barbas": [
@@ -488,6 +553,162 @@
    "entrevista": 0,
    "dura": 14,
    "desc": "Un bigote bien recortado, de los de antes."
+  }
+ ],
+ "cuidados": [
+  {
+   "id": "cuchilla",
+   "tipo": "depilacion",
+   "nombre": "Depilación con cuchilla",
+   "dicho": "la depilación",
+   "precio": 0,
+   "estilo": "deportivo",
+   "calle": 0,
+   "entrevista": 0,
+   "dura": 4,
+   "donde": "casa",
+   "descuida": false,
+   "desc": "Espuma, cuchilla y agua tibia: piernas, axilas o pecho, lo que quieras. Rápido, pero el vello vuelve enseguida."
+  },
+  {
+   "id": "cera",
+   "tipo": "depilacion",
+   "nombre": "Depilación con cera",
+   "dicho": "la depilación a la cera",
+   "precio": 25,
+   "estilo": "clasico",
+   "calle": 0,
+   "entrevista": 1,
+   "dura": 18,
+   "donde": "salon",
+   "descuida": false,
+   "desc": "Cera tibia y un tirón seco por zona. Escuece un momento, pero dura semanas."
+  },
+  {
+   "id": "cejas",
+   "tipo": "depilacion",
+   "nombre": "Cejas con hilo y depilación de la cara",
+   "dicho": "las cejas arregladas",
+   "precio": 12,
+   "estilo": "moderno",
+   "calle": 1,
+   "entrevista": 1,
+   "dura": 12,
+   "donde": "salon",
+   "descuida": true,
+   "desc": "Un hilo que va y viene y deja las cejas con forma, y la cara limpia. Se nota en la mirada."
+  },
+  {
+   "id": "laser_vello",
+   "tipo": "depilacion",
+   "nombre": "Depilación láser",
+   "dicho": "la depilación láser",
+   "precio": 160,
+   "estilo": "moderno",
+   "calle": 0,
+   "entrevista": 1,
+   "dura": 70,
+   "donde": "salon",
+   "descuida": false,
+   "desc": "Unos fogonazos de luz que pican como gomas elásticas. Cara, pero el vello tarda meses en volver."
+  },
+  {
+   "id": "unas_casa",
+   "tipo": "unas",
+   "nombre": "Uñas limadas y esmalte transparente",
+   "dicho": "las uñas arregladas",
+   "precio": 0,
+   "estilo": "clasico",
+   "calle": 0,
+   "entrevista": 0,
+   "dura": 5,
+   "donde": "casa",
+   "descuida": false,
+   "desc": "Cortarlas, limarlas y una capa de brillo. Lo básico, en casa."
+  },
+  {
+   "id": "manicura",
+   "tipo": "unas",
+   "nombre": "Manicura con esmalte",
+   "dicho": "esa manicura",
+   "precio": 18,
+   "estilo": "clasico",
+   "calle": 0,
+   "entrevista": 1,
+   "dura": 9,
+   "donde": "salon",
+   "descuida": true,
+   "desc": "Cutículas, lima y dos capas de esmalte del color que elijas. Manos de anuncio."
+  },
+  {
+   "id": "unas_gel",
+   "tipo": "unas",
+   "nombre": "Uñas de gel decoradas",
+   "dicho": "esas uñas de gel",
+   "precio": 38,
+   "estilo": "moderno",
+   "calle": 1,
+   "entrevista": 0,
+   "dura": 20,
+   "donde": "salon",
+   "descuida": true,
+   "desc": "Gel endurecido con lámpara y un dibujo en cada uña. Aguantan semanas."
+  },
+  {
+   "id": "unas_negras",
+   "tipo": "unas",
+   "nombre": "Uñas pintadas de negro",
+   "dicho": "las uñas negras",
+   "precio": 14,
+   "estilo": "rebelde",
+   "calle": 1,
+   "entrevista": -1,
+   "dura": 9,
+   "donde": "los_dos",
+   "descuida": true,
+   "desc": "Esmalte negro brillante. En la calle impone; en una oficina, no tanto."
+  },
+  {
+   "id": "maquillaje_natural",
+   "tipo": "maquillaje",
+   "nombre": "Maquillaje natural",
+   "dicho": "ese maquillaje",
+   "precio": 0,
+   "estilo": "clasico",
+   "calle": 0,
+   "entrevista": 1,
+   "dura": 0.5,
+   "donde": "casa",
+   "descuida": false,
+   "desc": "Un poco de base, las pestañas y un tono suave en los labios. Buena cara sin que se note. Dura el día."
+  },
+  {
+   "id": "maquillaje_noche",
+   "tipo": "maquillaje",
+   "nombre": "Maquillaje de noche",
+   "dicho": "ese maquillaje de noche",
+   "precio": 30,
+   "estilo": "moderno",
+   "calle": 1,
+   "entrevista": -1,
+   "dura": 0.5,
+   "donde": "salon",
+   "descuida": false,
+   "desc": "Ojos marcados, piel luminosa y labios con color. Para salir y que te miren. Dura el día."
+  },
+  {
+   "id": "ojos_ahumados",
+   "tipo": "maquillaje",
+   "nombre": "Ojos ahumados y labios oscuros",
+   "dicho": "esos ojos ahumados",
+   "precio": 0,
+   "estilo": "rebelde",
+   "calle": 1,
+   "entrevista": -2,
+   "dura": 0.5,
+   "donde": "casa",
+   "descuida": false,
+   "desc": "Lápiz negro difuminado y labios granate. Da miedo y gusta a partes iguales. Dura el día."
   }
  ],
  "tatuajes": [
@@ -685,10 +906,11 @@
    "nombre": "La peluquería de Modas Carmela",
    "servicios": [
     "pelo",
-    "barba"
+    "barba",
+    "estetica"
    ],
    "precio_factor": 1.0,
-   "desc": "Un sillón al fondo de la tienda. Carmela corta y su sobrino afeita."
+   "desc": "Un sillón al fondo de la tienda. Carmela corta, su sobrino afeita y su sobrina se encarga de la depilación, las uñas y el maquillaje."
   },
   {
    "id": "salon_torres",
@@ -696,10 +918,11 @@
    "nombre": "El salón de belleza de Las Torres",
    "servicios": [
     "pelo",
-    "barba"
+    "barba",
+    "estetica"
    ],
    "precio_factor": 1.8,
-   "desc": "Arriba de la boutique: caro, pero sales como de revista."
+   "desc": "Arriba de la boutique: peluquería, barbería y centro de estética. Caro, pero sales como de revista."
   },
   {
    "id": "barberia_sierra",
@@ -749,10 +972,14 @@
    "lugar": "clinica",
    "nombre": "La consulta de dermatología de la Clínica La Colina",
    "servicios": [
-    "laser"
+    "laser",
+    "estetica"
    ],
    "precio_factor": 1.3,
-   "desc": "Láser médico: más caro, más seguro."
+   "desc": "Láser médico, para quitar tatuajes o para la depilación: más caro, más seguro.",
+   "cuidados": [
+    "depilacion"
+   ]
   }
  ],
  "canales_tele": [

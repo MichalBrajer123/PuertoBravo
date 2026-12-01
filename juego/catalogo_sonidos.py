@@ -44,7 +44,7 @@ GRUPOS = [
      "La galería y la sala se repiten sin corte: el final debe empalmar con el principio."), "justicia"),
     (tr("El taller del mecánico"), tr("Lo que suena en un turno de mecánico y en tu taller: cada avería que se encuentra de oído, las herramientas, el elevador, la máquina de diagnosis, la pintura y la grúa. "
      "La radio y el ambiente del taller se repiten sin corte: el final debe empalmar con el principio."), "mecanico"),
-    (tr("Tu imagen, la tele, la consola y el móvil"), tr("La peluquería y el estudio de tatuajes, la tele y la consola de casa, la red social y la aplicación de citas, la báscula y el cambio de protagonista. "
+    (tr("Tu imagen, la tele, la consola y el móvil"), tr("La peluquería, la estética y el estudio de tatuajes, la tele y la consola de casa, la red social y la aplicación de citas, la báscula y el cambio de protagonista. "
      "La aguja del tatuaje se repite sin corte: el final debe empalmar con el principio."), "vida_prot"),
     (tr("Los trucos"), tr("Poner y quitar un truco, las acciones al momento y lo que traen los trucos: aparecer en otro sitio, el extintor, el lanzallamas, las minas y el fuego que se extiende."), "trucos"),
     (tr("Ambientes y clima"), tr("Bucles largos que suenan de fondo en cada barrio, con la lluvia y de noche, y sonidos sueltos que aparecen de vez en cuando alrededor."), "ambientes"),
@@ -58,6 +58,7 @@ SONIDOS = {
     "orientacion": [
         ("baliza", tr("Baliza del GPS"), tr("Suena en la dirección del siguiente punto de la ruta. Cuanto más cerca estás, más rápido se repite.")),
         ("baliza_destino", tr("Baliza de destino"), tr("La baliza del GPS cambia a este sonido cuando lo siguiente ya es tu destino. También es el tono que marca el norte.")),
+        ("gps_recalcula", tr("El GPS recalcula"), tr("Tres pitidos cortos que suben y un acorde suave: el GPS calcula de nuevo la ruta desde donde estás, por ejemplo al caer de un salto con rampa, y sigue guiándote.")),
         ("llegada", tr("Llegada"), tr("Has llegado al destino o has completado un paso de la misión.")),
         ("cruce", tr("Cruce"), tr("Entras en un cruce de calles, o te acercas a uno al volante.")),
         ("radar", tr("Radar"), tr("Suena desde la posición de lo que acaba de anunciar el radar.")),
@@ -373,6 +374,7 @@ SONIDOS = {
         ("cliente_enfadado", tr("Cliente enfadado"), tr("Detrás del mostrador, un cliente se va enfadado o sin comprar: un gruñido grave que baja.")),
         ("ascenso", tr("Ascenso"), tr("Subes de rango en un oficio y cobras más, o te ascienden de puesto en tu contrato fijo.")),
         ("ceder_llaves", tr("Ceder un negocio"), tr("Unas llaves que pasan de mano y un aplauso corto: cedes un negocio tuyo y lo dejas como estaba, con su gente.")),
+        ("tarea_cancelada", tr("Se cancela lo que tenías en marcha"), tr("Dos notas que bajan y un tachón: al ceder un negocio se cancela lo que tenías en marcha en él, como un encargo suyo o la extorsión de una banda.")),
         ("separacion_maleta", tr("Separación"), tr("La cremallera de una maleta, unos pasos y un portazo: tu matrimonio se rompe y os separáis, aunque seguís casados.")),
         ("firma_divorcio", tr("Papeles del divorcio"), tr("Una pluma que rasca el papel y dos sellos: se firma el divorcio, empiezan sus trámites o cambiáis de régimen ante notario.")),
         ("despido", tr("Despido"), tr("Te han despedido de tu empleo fijo: un portazo y tres notas que bajan.")),
@@ -577,6 +579,9 @@ SONIDOS = {
         ("maquinilla_pelo", tr("Maquinilla"), tr("El zumbido de una maquinilla eléctrica: un rapado, un degradado o la barba.")),
         ("aguja_tatuaje", tr("Aguja de tatuar"), tr("El zumbido a golpes de la máquina de tatuar, mientras dura el tatuaje.")),
         ("laser_tatuaje", tr("Láser"), tr("Chasquidos secos, uno tras otro: el láser que borra un tatuaje.")),
+        ("depilacion_cera", tr("Depilación"), tr("Se alisa la tira y un tirón seco que rasga: te depilas, con cera en un centro de estética o en casa.")),
+        ("lima_unas", tr("Lima de uñas"), tr("Pasadas de lima, de ida y vuelta, y el clic del bote de esmalte: te arreglas las uñas.")),
+        ("maquillaje_brocha", tr("Maquillaje"), tr("Tres barridos suaves de brocha y una polvera que se cierra: te maquillas.")),
         ("tele_encender", tr("La tele se enciende"), tr("El botón, un silbido agudo y el rumor de la tele: enciendes la tele de casa.")),
         ("tele_noticias", tr("Sintonía del informativo"), tr("Timbales y un acorde de metal: empieza el informativo de la tele.")),
         ("tele_concurso", tr("Sintonía del concurso"), tr("Unas notas alegres y aplausos: empieza el concurso de la tele.")),

@@ -6,7 +6,12 @@ protagonistas.
   tatuajes; en la Clínica La Colina y en el Bazar Las Olas, el láser que los quita. Cortes, barbas y tatuajes salen de
   los datos (vida_protagonista.json) con su precio, su estilo y lo que cuentan en la calle y en una entrevista de
   trabajo. El tatuaje va en una zona del cuerpo, es para siempre salvo con láser y puede doler: se vive por partes y se
-  puede dejar a medias. El pelo y la barba crecen con los días. La gente lo nota y lo comenta: los peatones al saludarte
+  puede dejar a medias. El pelo y la barba crecen con los días. Lo mismo para las protagonistas y para quien quiera (1.8.3):
+  la estética (depilación, uñas y maquillaje, en el salón de belleza de Las Torres, la peluquería de Modas Carmela y la
+  clínica, o en casa) sale de los datos (cuidados) con el mismo peso que la barba: el vello vuelve con los días como la
+  barba crece (en las protagonistas, de serie, como la barba en los protagonistas; «vello_generos»), las uñas se estropean,
+  el maquillaje dura el día, y la gente, tu pareja, tu banda y la entrevista lo notan igual. Un protagonista también se
+  puede depilar, hacer las uñas o maquillar; una protagonista no tiene barba. La gente lo nota y lo comenta: los peatones al saludarte
   o al pasar, tu pareja, tu banda y quien te entrevista para un contrato fijo. La conversación con inteligencia
   artificial también sabe cómo vas, y en un servidor tu aspecto va con lo que cuentas a los demás.
 - Tu cuerpo (opcional, «Un cuerpo que cambia»): comer mucho sin moverte engorda; andar, nadar y el gimnasio queman y
@@ -36,6 +41,7 @@ from .ajustes import Ajustes
 AJ = Ajustes("vida_protagonista", {
     # el aspecto
     "pelo_dura": 21, "pelo_natural_dias": 45, "barba_dura": 10, "afeitado_dura": 2, "barba_natural_dias": 12, "novedad_dias": 4,
+    "vello_natural_dias": 14, "cuidado_dura": 10,
     "comentario_pct": 40, "comentario_calle_cada": 300, "comentario_calle_pct": 25, "fama_por_punto": 8, "trato_por_punto": 2,
     "entrevista_rechazo_pct": 20, "entrevista_merito": 1, "pareja_gusta": 3, "pareja_disgusta": 2, "banda_lealtad": 2,
     "laser_factor": 1.5, "dolor_animo": 1, "seg_corto": 3, "seg_medio": 5,
@@ -57,6 +63,7 @@ AJ = Ajustes("vida_protagonista", {
     "max_protagonistas": 3, "horas_cambio": 2, "cruce_metros": 45, "pedir_pct": 30, "trabajo_exito": 55, "trabajo_por_nivel": 3,
 }, {
     "barba_generos": ["h"],
+    "vello_generos": ["m"],
     "estilos_imagen": [tr("clasico=clásico"), tr("moderno=moderno"), tr("rebelde=rebelde"), tr("deportivo=deportivo")],
     "estilos_entrevista": ["elegante=1", "trabajo=1", "fiesta=-1", "playa=-1"],
     "frases_calle_bien": [tr("{n}: ¡Anda, {que}! Te queda de miedo."), tr("{n} se te queda mirando: «Me gusta {que}. Con eso no te tose nadie»."),
@@ -75,7 +82,7 @@ AJ = Ajustes("vida_protagonista", {
                          tr("{n}: Tú sabrás, pero {que}... yo te prefería como antes.")],
     "frases_pareja_neutro": [tr("{n} se fija en {que}: «Estás distint[o|a]. Me tengo que acostumbrar»."), tr("{n}: ¿{que}? Bueno, no está mal.")],
     "frases_pareja_cuerpo": [tr("{n} te abraza: «Se te nota el ejercicio. Me gusta»."), tr("{n}: Estás cogiendo peso, ¿eh? Mañana salimos a andar juntos.")],
-    "frases_banda_bien": [tr("{n}: Jefe, con {que} das miedo. Así me gusta."), tr("{n} silba al verte: «Eso es imagen, {que}. En la calle se va a notar»."),
+    "frases_banda_bien": [tr("{n}: Jef[e|a], con {que} das miedo. Así me gusta."), tr("{n} silba al verte: «Eso es imagen, {que}. En la calle se va a notar»."),
                           tr("{n}: Con {que} ya nadie duda de quién manda.")],
     "frases_banda_mal": [tr("{n} carraspea: «Con todo el respeto, {que} no da miedo a nadie»."), tr("{n}: ¿{que}? Si te ven los de las otras bandas, se ríen.")],
     "frases_entrevista_bien": [tr("Quien te entrevista se fija en tu aspecto y asiente: das buena impresión."), tr("La primera impresión es buena: vas cuidad[o|a] y se nota.")],
@@ -85,6 +92,10 @@ AJ = Ajustes("vida_protagonista", {
     "frases_pelo_crece": [tr("Te ha crecido el pelo: el corte ya no es lo que era. Una visita a la peluquería no te vendría mal.")],
     "frases_barba_crece": [tr("Te ha crecido la barba más de la cuenta: ya parece descuidada. Aféitate en casa o pásate por la barbería.")],
     "frases_afeitarte": [tr("Te afeitas con calma frente al espejo. La cara, como nueva."), tr("Espuma, cuchilla y agua fría. Afeitad[o|a] y list[o|a].")],
+    "frases_vello_crece": [tr("Te ha vuelto a salir el vello y las cejas piden un repaso: ya se nota. Depílate en casa o pásate por un centro de estética.")],
+    "frases_unas_crecen": [tr("Las uñas ya no son lo que eran: el esmalte se ha saltado y se nota. Arréglatelas en casa o en un centro de estética.")],
+    "frases_cuidado_casa": [tr("En el baño, frente al espejo, con calma: {que}. Lo justo y sin gastar."), tr("Te lo haces tú en casa: {que}. No es como en el salón, pero apaña.")],
+    "descuidos": [tr("depilacion=el vello sin arreglar"), tr("unas=las uñas estropeadas"), tr("maquillaje=el maquillaje corrido")],
     "frases_peso_sube": [tr("Te miras al pasar por un escaparate: has cogido peso. La ropa empieza a apretarte.")],
     "frases_peso_baja": [tr("Has perdido peso: lo notas al andar, más ligero, y en la ropa, que te queda holgada.")],
     "frases_forma_sube": [tr("Estás en mejor forma: subes las cuestas sin ahogarte y el brazo pega con más fuerza.")],
@@ -145,8 +156,11 @@ SUCESOS = []         # {"id", "stat", "noticias": [...], "red": [...], "delito":
 PUBLICACIONES = []   # {"id", "nombre", "texto", "requiere", "fama", "prestigio", "riesgo", "seguidores"}
 PERFILES = []        # {"id", "nombre", "edad", "genero", "le_gustan", "oficio", "caracter", "bio", "estilo", "adultos"}
 TRABAJOS = []        # {"id", "nombre", "desc", "pasos": [...], "habilidad", "pago", "delito", "horas", "exito"}
+CUIDADOS = []        # {"id", "tipo": depilacion, unas o maquillaje, "nombre", "dicho", "precio", "estilo", "calle", "entrevista", "dura",
+                     #  "donde": salon, casa o los dos, "descuida", "desc"} (1.8.3: la estética, para todos)
 
-TIPOS_SERVICIO = ("pelo", "barba", "tatuaje", "laser")
+TIPOS_SERVICIO = ("pelo", "barba", "tatuaje", "laser", "estetica")
+TIPOS_CUIDADO = ("depilacion", "unas", "maquillaje")
 TIPOS_CANAL = ("noticias", "concurso", "futbol", "cine")
 HISTORIA = ("completadas", "decisiones", "fallos", "saltadas")
 VEHICULOS = ("veh", "veh_fuera", "mis_vehiculos", "mio_sec")
@@ -179,6 +193,7 @@ def configurar(datos):
     PUBLICACIONES[:] = _lista(datos, "publicaciones_red", ("id", "nombre", "texto"))
     PERFILES[:] = [x for x in _lista(datos, "perfiles_citas", ("id", "nombre")) if int(_num(x.get("edad"), 18)) >= 18]
     TRABAJOS[:] = [x for x in _lista(datos, "trabajos_juntos", ("id", "nombre")) if isinstance(x.get("pasos"), list) and x["pasos"]]
+    CUIDADOS[:] = [x for x in _lista(datos, "cuidados", ("id", "nombre")) if x.get("tipo") in TIPOS_CUIDADO]
 
 
 def estilos():
@@ -197,6 +212,19 @@ def de_lista(lista, ident):
 
 def precio_de(cosa, estudio=None, factor=1.0):
     return max(0, int(round(_num(cosa.get("precio"), 0) * _num((estudio or {}).get("precio_factor"), 1.0) * factor)))
+
+
+def cuidados_de(tipo, donde=None):
+    """Los cuidados de un tipo (depilación, uñas, maquillaje) que se hacen en el salón («salon») o en casa («casa»)."""
+    return [x for x in CUIDADOS if x.get("tipo") == tipo and (donde is None or (x.get("donde") or "salon") in (donde, "los_dos"))]
+
+
+def descuido_txt(tipo):
+    for linea in AJ.lista("descuidos"):
+        k, _, v = str(linea).partition("=")
+        if k.strip() == tipo and v.strip():
+            return v.strip()
+    return tr("el arreglo descuidado")
 
 
 def estudio_de(p, l):
@@ -230,6 +258,12 @@ class VidaProtagonista:
         d.setdefault("pelo_dia", dia)
         d.setdefault("barba", "")
         d.setdefault("barba_dia", dia)
+        cu = d.get("cuidados")
+        if not isinstance(cu, dict):
+            cu = d["cuidados"] = {}
+        for t in TIPOS_CUIDADO:                                  # una partida anterior: sin nada hecho, el vello cuenta desde hoy
+            if not isinstance(cu.get(t), dict):
+                cu[t] = {"id": "", "dia": dia}
         if not isinstance(d.get("tatuajes"), list):
             d["tatuajes"] = []
         if not isinstance(d.get("novedad"), dict):
@@ -344,6 +378,7 @@ class VidaProtagonista:
                 partes.append(tr("barba descuidada") if bf == 2 else tr("barba de tres días") if bf == 1 else tr("recién afeitad[o|a]"))
             else:
                 partes.append(ba["nombre"].lower() + (tr(", ya descuidada") if bf == 2 else ""))
+        partes += self.vp_cuidados_txt()
         tats = self.vp_tatuajes()
         if tats:
             partes.append(tr("tatuajes: {lista}").format(lista=", ".join(self.vp_tatuaje_txt(ta, zo, f) for ta, zo, f in tats)))
@@ -368,6 +403,12 @@ class VidaProtagonista:
                 partes.append(ba["nombre"].lower())
             elif self.vp_barba_fase() == 2:
                 partes.append(tr("barba descuidada"))
+            for t in TIPOS_CUIDADO:
+                cu = self.vp_cuidado(t)
+                if cu is not None and self.vp_cuidado_fase(t) < 2 and (cu.get("donde") or "salon") != "casa":
+                    partes.append(cu["nombre"].lower())
+                elif self.vp_cuidado_descuidado(t):
+                    partes.append(descuido_txt(t))
             for ta, zo, f in self.vp_tatuajes():
                 if zo.get("visible", True):
                     partes.append(tr("tatuaje de {t}").format(t=self.vp_tatuaje_txt(ta, zo, f)))
@@ -394,6 +435,12 @@ class VidaProtagonista:
             cosas.append((int(_num(ba.get(contexto), 0)), ba.get("dicho") or ba["nombre"].lower()))
         if descuido and self.vp_barba_fase() == 2:
             cosas.append((-1 if contexto == "entrevista" else 0, tr("la barba descuidada")))
+        for t in TIPOS_CUIDADO:                                  # la estética, con el mismo peso que la barba (1.8.3)
+            cu = self.vp_cuidado(t)
+            if cu is not None and self.vp_cuidado_fase(t) < 2:
+                cosas.append((int(_num(cu.get(contexto), 0)), cu.get("dicho") or cu["nombre"].lower()))
+            if descuido and self.vp_cuidado_descuidado(t):
+                cosas.append((-1 if contexto == "entrevista" else 0, descuido_txt(t)))
         for ta, zo, f in self.vp_tatuajes():
             if contexto == "entrevista" and not zo.get("visible", True):
                 continue
@@ -455,6 +502,69 @@ class VidaProtagonista:
         self.son("maquinilla_pelo", cat="interfaz", vol=0.5)
         return AJ.frase("frases_afeitarte") + ("" if ba is None or ba.get("afeitado") else " " + tr("Te recortas {b} para que no se descuide.").format(b=ba["nombre"].lower()))
 
+    # ------------------------------------------------------------------ la estética: depilación, uñas y maquillaje (1.8.3)
+    def vp_vello_natural(self):
+        """¿El vello vuelve solo y se nota, como la barba en quien la tiene? De serie, en las protagonistas."""
+        return self.j.genero in AJ.lista("vello_generos")
+
+    def vp_cuidado(self, tipo):
+        x = self.vp()["cuidados"].get(tipo) or {}
+        return de_lista(CUIDADOS, x.get("id")) if x.get("id") else None
+
+    def vp_cuidado_dias(self, tipo):
+        x = self.vp()["cuidados"].get(tipo) or {}
+        return self.dia - int(_num(x.get("dia"), self.dia))
+
+    def vp_cuidado_fase(self, tipo):
+        """Como la barba: 0 recién hecho, 1 pide un repaso, 2 ya no se nota (o, con el vello, ha vuelto)."""
+        cu = self.vp_cuidado(tipo)
+        dias = self.vp_cuidado_dias(tipo)
+        if cu is None:
+            if tipo == "depilacion" and self.vp_vello_natural():
+                n = max(1.0, AJ("vello_natural_dias"))
+                return 0 if dias < n / 2.0 else 1 if dias < n else 2
+            return 0
+        dura = max(0.5, _num(cu.get("dura"), AJ("cuidado_dura")))
+        return 0 if dias < dura else 1 if dias < dura * 2 else 2
+
+    def vp_cuidado_descuidado(self, tipo):
+        """¿Se nota el descuido, como la barba descuidada? El vello que vuelve en quien lo tiene de serie, y lo que se
+        estropea a la vista (las uñas pintadas, la depilación de las cejas). El maquillaje, cuando se va, no se nota."""
+        if not self.vp_aspecto_activo() or self.vp_cuidado_fase(tipo) < 2:
+            return False
+        if tipo == "depilacion" and self.vp_vello_natural():
+            return True
+        cu = self.vp_cuidado(tipo)
+        return bool(cu and cu.get("descuida"))
+
+    def vp_cuidados_txt(self):
+        """Lo que se dice de la estética en «cómo vas»: [partes]."""
+        partes = []
+        for t in TIPOS_CUIDADO:
+            cu = self.vp_cuidado(t)
+            fase = self.vp_cuidado_fase(t)
+            if cu is not None and fase < 2:
+                partes.append(cu["nombre"].lower() + (tr(", que ya pide un repaso") if fase == 1 and t != "maquillaje" else ""))
+            elif self.vp_cuidado_descuidado(t):
+                partes.append(descuido_txt(t))
+            elif t == "depilacion" and self.vp_vello_natural() and fase == 1:
+                partes.append(tr("el vello empieza a asomar"))
+        return partes
+
+    def vp_hacer_cuidado(self, cu, en_casa=False):
+        """Te haces algo de estética: queda apuntado desde hoy y, si se ve, la gente lo comenta unos días."""
+        d = self.vp()
+        d["cuidados"][cu["tipo"]] = {"id": cu["id"], "dia": self.dia}
+        self.j.stats["cuidados_esteticos"] = self.j.stats.get("cuidados_esteticos", 0) + 1
+        if not en_casa or int(_num(cu.get("calle"), 0)) or int(_num(cu.get("entrevista"), 0)):
+            self.vp_cambiar("cuidado", cu["id"], cu.get("dicho") or cu["nombre"].lower())
+
+    def vp_cuidado_en_casa(self, cu):
+        """En el baño de casa: gratis. Devuelve la frase."""
+        self.vp_hacer_cuidado(cu, en_casa=True)
+        self.son({"depilacion": "depilacion_cera", "unas": "lima_unas", "maquillaje": "maquillaje_brocha"}.get(cu["tipo"], "lima_unas"), cat="interfaz", vol=0.5)
+        return AJ.frase("frases_cuidado_casa", que=(cu.get("dicho") or cu["nombre"].lower()))
+
     def vp_tatuar(self, ta, zo, medias=False):
         d = self.vp()
         previo = next((t for t in d["tatuajes"] if isinstance(t, dict) and t.get("t") == ta["id"] and t.get("z") == zo["id"]), None)
@@ -488,7 +598,7 @@ class VidaProtagonista:
         if quien == "pareja":
             self._vp_visto(nv, quien)
             gusto = self.vp_gusto_de(pers) if pers else ""
-            cosa = de_lista(PEINADOS if nv.get("que") == "pelo" else BARBAS if nv.get("que") == "barba" else TATUAJES, nv.get("id")) or {}
+            cosa = de_lista({"pelo": PEINADOS, "barba": BARBAS, "cuidado": CUIDADOS}.get(nv.get("que"), TATUAJES), nv.get("id")) or {}
             pid = (pers or {}).get("id")
             if gusto and cosa.get("estilo") == gusto:
                 if pid and AJ.entero("pareja_gusta"):
@@ -1241,7 +1351,7 @@ class VidaProtagonista:
         self._vp_cruces()
 
     def dia_vida_prot(self):
-        """Medianoche: el pelo y la barba crecen, el cuerpo hace cuentas y la red suma seguidores."""
+        """Medianoche: el pelo, la barba y el vello crecen, las uñas se estropean, el cuerpo hace cuentas y la red suma seguidores."""
         d = self.vp()
         textos = []
         if self.vp_aspecto_activo():
@@ -1251,6 +1361,11 @@ class VidaProtagonista:
             if self.vp_puede_barba() and self.vp_barba_fase() == 2 and d.get("aviso_barba") != d.get("barba_dia"):
                 d["aviso_barba"] = d.get("barba_dia")
                 textos.append(AJ.frase("frases_barba_crece"))
+            for t, clave in (("depilacion", "frases_vello_crece"), ("unas", "frases_unas_crecen")):      # lo mismo con la estética (1.8.3)
+                dia = (d["cuidados"].get(t) or {}).get("dia")
+                if self.vp_cuidado_descuidado(t) and d.get("aviso_" + t) != dia:
+                    d["aviso_" + t] = dia
+                    textos.append(AJ.frase(clave))
         cuerpo = self._vp_dia_cuerpo()
         if cuerpo:
             textos.append(cuerpo)

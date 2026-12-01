@@ -1245,6 +1245,7 @@
   {
    "id": "cd_marina",
    "nombre": "Marina",
+   "genero": "m",
    "edad": 33,
    "lugar": "cd_club",
    "gustos": [
@@ -1253,6 +1254,19 @@
    ],
    "regalo": "cd_perla",
    "desc": "Lleva la Sala Marejada desde que murió su tío. Seria de día, otra persona de noche. Conoce todos los secretos del pueblo y no cuenta ninguno."
+  },
+  {
+   "id": "cd_nicolas",
+   "nombre": "Nicolás",
+   "genero": "h",
+   "edad": 35,
+   "lugar": "cd_club",
+   "gustos": [
+    "cd_velada",
+    "cena"
+   ],
+   "regalo": "cd_perla",
+   "desc": "Socorrista en verano y camarero de la Sala Marejada en invierno. Nada cada mañana hasta la boya, llueva o no, y se ríe con todo el cuerpo."
   }
  ],
  "sustancias": [

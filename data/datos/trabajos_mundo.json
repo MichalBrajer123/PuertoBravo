@@ -285,7 +285,7 @@
         "Cosechas tu {cultivo}: {kg} kilos, guardados en el almacén de la cooperativa."
       ],
       "frases_parcela_venta": [
-        "{jefe} pesa tu cosecha y te paga {euros} euros por {kg} kilos de {cultivo}. «No está mal para uno de la capital»."
+        "{jefe} pesa tu cosecha y te paga {euros} euros por {kg} kilos de {cultivo}. «No está mal para un[o|a] de la capital»."
       ],
       "frases_parcela_vence": [
         "Mañana se acaba el alquiler de tu parcela de Villaseca. Si no lo renuevas en la cooperativa, la pierdes con lo que tenga."

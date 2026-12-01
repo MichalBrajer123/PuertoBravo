@@ -56,13 +56,14 @@ def opcion_ceder(p, l, al_ceder=None):
                 app.decir(texto, True)
         m = Menu(app, p.ced_resumen(l), [
             Opcion(tr("No, me lo quedo"), lambda: app.cerrar(m), ayuda=tr("Sigue siendo tuyo, como hasta ahora.")),
-            Opcion(tr("Sí, cederlo"), si, callado=True, ayuda=tr("Se hace al momento y no se puede deshacer."))],
+            Opcion(tr("Sí, cederlo"), si, callado=True, ayuda=tr("Se hace al momento y no se puede deshacer. Lo que tengas en marcha en ese negocio, dicho en el título, se cancela a la vez."))],
             intro=tr("Lo que pasa si lo cedes está en el título. F1 explica cada opción"))
         app.abrir(m)
     return Opcion(lambda: texto_ceder(p, l), confirmar,
                   ayuda=tr("Renuncias a él sin desmantelarlo: su gente sigue en sus puestos, lo que da sigue igual y tus mejoras se quedan. Tú dejas de cobrarlo y de pagar impuestos por él, "
                            "y vuelves a entrar como un cliente más. A cambio, el barrio te lo agradece, en la calle te respetan más, la gente lo recuerda y, si lo llevaste el tiempo "
-                           "suficiente, te pagan por la marca que dejaste. Antes de confirmar se dice todo."))
+                           "suficiente, te pagan por la marca que dejaste. Lo que tengas en marcha en ese negocio (un encargo o un pedido suyo, la extorsión de una banda, "
+                           "los coches de tu taller) no lo impide: se cancela al momento al cederlo. Antes de confirmar se dice todo, también qué se cancela."))
 
 
 def _insertar(menu, extra):

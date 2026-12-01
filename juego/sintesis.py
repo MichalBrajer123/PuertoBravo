@@ -10,7 +10,7 @@ import os
 import numpy as np
 
 SR = 44100
-VERSION_CACHE = 42
+VERSION_CACHE = 43
 PI2 = 2 * np.pi
 
 
@@ -1466,6 +1466,7 @@ def _ocio():
     _sonidos_vida_protagonista(S)
     _sonidos_mejoras_foro(S)
     _sonidos_trucos(S)
+    _sonidos_igualdad(S)
     return S
 
 
@@ -3005,6 +3006,55 @@ def _sonidos_mejoras_foro(S):
     for t0 in (1.35, 1.75):
         _poner(fi, _filtro(r.standard_normal(int(SR * 0.12)), 60, 900) * _decae(0.12, 0.03) + 0.6 * _seno(140, 0.12) * _decae(0.12, 0.035), t0, 1.0)
     S["firma_divorcio"] = _norm(_bordes(fi, 12), 0.55)
+def _sonidos_igualdad(S):
+    """La 1.8.3, igualdad y arreglos: lo que se cancela al ceder un negocio (dos notas que bajan y un tachón), el GPS que
+    recalcula la ruta tras un salto (tres pitidos que suben), y la estética para todos: el tirón de la cera, la lima de
+    las uñas y la brocha del maquillaje. Cada uno con su semilla (9700 a 9704), para no cambiar ningún otro."""
+    r = np.random.default_rng(9700)                              # lo que se cancela: dos notas que bajan y un tachón de bolígrafo
+    tc = np.zeros(int(SR * 0.9))
+    _poner(tc, _nota(784.0, 0.28, 0.12, (1, 0.3, 0.1)), 0.0, 0.45)
+    _poner(tc, _nota(523.3, 0.4, 0.16, (1, 0.3, 0.1)), 0.18, 0.45)
+    tt = _t(0.22)
+    _poner(tc, _filtro(r.standard_normal(len(tt)), 1500, 6000) * np.sin(np.pi * tt / 0.22) ** 2, 0.55, 0.35)
+    S["tarea_cancelada"] = _norm(_bordes(tc, 8), 0.5)
+    r = np.random.default_rng(9701)                              # el GPS recalcula: tres pitidos cortos que suben y un acorde suave
+    gp = np.zeros(int(SR * 0.9))
+    for k, fr in enumerate((880.0, 1108.7, 1318.5)):
+        _poner(gp, (_seno(fr, 0.09) + 0.25 * _seno(fr * 2, 0.09)) * _decae(0.09, 0.05, 0.002), 0.1 * k, 0.5)
+    _poner(gp, (_seno(659.3, 0.45) + _seno(880.0, 0.45) * 0.6) * _decae(0.45, 0.18), 0.34, 0.3)
+    _poner(gp, _filtro(r.standard_normal(int(SR * 0.04)), 3000, 8000) * _decae(0.04, 0.01), 0.0, 0.08)
+    S["gps_recalcula"] = _norm(_bordes(gp, 6), 0.5)
+    r = np.random.default_rng(9702)                              # la cera: se alisa la tira, un tirón seco que rasga, y otro
+    ce = np.zeros(int(SR * 1.5))
+    tl = _t(0.35)
+    _poner(ce, _filtro(r.standard_normal(len(tl)), 300, 1800) * np.sin(np.pi * tl / 0.35) * 0.4, 0.0, 0.5)
+    for t0 in (0.5, 1.05):
+        tr_ = _t(0.12)
+        rasgo = _filtro(r.standard_normal(len(tr_)), 900, 7000) * np.minimum(1.0, tr_ / 0.01) * np.exp(-tr_ / 0.05)
+        rasgo *= 0.6 + 0.4 * np.sign(np.sin(PI2 * 180 * tr_))
+        _poner(ce, rasgo, t0, 0.9)
+        _poner(ce, _filtro(r.standard_normal(int(SR * 0.03)), 80, 600) * _decae(0.03, 0.01), t0, 0.4)
+    S["depilacion_cera"] = _norm(_bordes(ce, 8), 0.55)
+    r = np.random.default_rng(9703)                              # la lima: pasadas que raspan, de ida y vuelta, y el clic del bote de esmalte
+    li = np.zeros(int(SR * 1.7))
+    for k in range(6):
+        dd = 0.16 if k % 2 == 0 else 0.13
+        tl = _t(dd)
+        pasada = _filtro(r.standard_normal(len(tl)), 2500 if k % 2 == 0 else 3200, 9000) * np.sin(np.pi * tl / dd) ** 1.5
+        pasada *= 0.7 + 0.3 * np.abs(np.sin(PI2 * 90 * tl))
+        _poner(li, pasada, 0.05 + 0.2 * k, 0.55)
+    _poner(li, (_seno(2400, 0.05) + _filtro(r.standard_normal(int(SR * 0.05)), 1500, 6000)) * _decae(0.05, 0.008), 1.4, 0.5)
+    S["lima_unas"] = _norm(_bordes(li, 8), 0.5)
+    r = np.random.default_rng(9704)                              # la brocha: tres barridos suaves por la piel y la polvera que se cierra
+    br = np.zeros(int(SR * 1.8))
+    for k in range(3):
+        tb = _t(0.38)
+        barrido = _filtro(r.standard_normal(len(tb)), 700 + 200 * k, 4200) * np.sin(np.pi * tb / 0.38) ** 2
+        _poner(br, barrido, 0.05 + 0.42 * k, 0.35)
+    _poner(br, _filtro(r.standard_normal(int(SR * 0.04)), 400, 3500) * _decae(0.04, 0.008) + 0.4 * _seno(900, 0.04) * _decae(0.04, 0.01), 1.45, 0.6)
+    S["maquillaje_brocha"] = _norm(_bordes(br, 8), 0.45)
+
+
 def _sonidos_trucos(S):
     """Los trucos (1.8.2): poner y quitar un truco, una acción al momento, aparecer en otro sitio, el extintor (sintetizado
     aquí, sin grabaciones de nadie), el lanzallamas, dejar una mina, la mina que se arma y el fuego que salta. Cada uno con

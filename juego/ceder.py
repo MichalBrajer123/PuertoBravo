@@ -11,6 +11,14 @@ un cliente más. A cambio:
 - y, si lo llevaste el tiempo suficiente, una recompensa por la marca que dejaste: según los días que fue tuyo, su fama
   y lo que daba. Con un tope, para que comprar y ceder no sea un negocio.
 
+Lo que tengas en marcha en ese negocio no lo impide (issue 76, 1.8.3): un encargo, un pedido o una defensa de ese negocio
+que estés haciendo, la extorsión de una banda a ese negocio, la defensa o la oferta pendientes de un local tomado, los
+coches a medio restaurar o esperando en tu taller, la promoción de tu discoteca o tu oferta de venta en un servidor. Antes
+de confirmar se dice qué se cancela, y al ceder se cancela al momento y limpio (la misión se cierra sin contar como fallo,
+sin GPS ni pasos colgados; los coches ya restaurados te los quedas en la puerta). Lo que es tuyo y no del negocio no se
+cancela: una inspección pendiente sigue siendo tuya. Una misión que no es de ese negocio sí lo impide (si la reintentaras,
+el negocio volvería a ser tuyo).
+
 A quién vuelve depende de qué es:
 - un negocio comprado (también una discoteca o un taller): queda en manos de su gente, como cooperativa del barrio, y la
   asociación de comerciantes te paga la recompensa. Lo de la caja te lo llevas; lo del sótano de la discoteca vuelve a tu
@@ -56,6 +64,8 @@ AJ = Ajustes("ceder_negocio", {
     "frases_recuerdo": [tr("{gente} te reconoce al entrar: «Esto sigue en pie gracias a ti.»"), tr("En {local} te saludan como a uno de la casa: aún se acuerdan de cuando era tuyo.")],
     "frases_servidor": [tr("{local} vuelve a estar en venta para cualquiera. Su gente sigue en sus puestos, y en el barrio se acuerdan de quién lo levantó.")],
     "frases_servidor_sin": [tr("{local} vuelve a estar en venta, pero no deja marca: al servidor no le consta que lo pagaras aquí, o no ha sido tuyo el tiempo suficiente.")],
+    "frases_tareas": [tr("Lo que tienes en marcha en {local} se cancela al momento si lo cedes: {lista}.")],
+    "frases_cancelado": [tr("Al cederlo se cancela lo que tenías en marcha allí: {lista}.")],
     "marcas": [tr("una marca modesta"), tr("una marca conocida"), tr("una marca querida en el barrio"), tr("una marca que ya es de la ciudad")],
 }, cero=("prestigio_tomado", "prestigio_crimen", "fama_base", "existencias_pct", "factor_tomado", "factor_crimen", "animo", "prestigio_base"))
 
@@ -164,14 +174,22 @@ class Ceder:
         return int(_n(l.get("ingresos"), 0) or _n(l.get("precio"), 0) / 40.0)
 
     def ced_existencias(self, l, tipo):
-        """Lo que se queda dentro y se paga en parte: (euros, texto)."""
-        if tipo == "tomado":
+        """Lo que se queda dentro y se paga en parte: (euros, texto). Los coches de la exposición (de un local tomado o de
+        un concesionario comprado) y los coches a medio restaurar de tu taller (issue 76)."""
+        if tipo in ("tomado", "comprado"):
             from . import locales
             e = locales.estado(self, l) or {}
+            euros, partes = 0, []
             coches = e.get("coches") or []
             if coches:
-                return sum(int(_n(c.get("coste"), 0)) for c in coches), tr("los {n} coches de la exposición").format(n=len(coches))
-            return 0, ""
+                euros += sum(int(_n(c.get("coste"), 0)) for c in coches)
+                partes.append(tr("los {n} coches de la exposición").format(n=len(coches)))
+            medias = self._ced_restauraciones(l)[1]
+            if medias:
+                from . import menus_taller
+                euros += sum(menus_taller.precio_chatarra(self.modelos.get(r.get("modelo")) or {"valor": 1000}) for r in medias)
+                partes.append(tr("los {n} coches a medio restaurar").format(n=len(medias)) if len(medias) != 1 else tr("el coche a medio restaurar"))
+            return euros, tr(" y ").join(partes)
         if tipo == "crimen" and not [x for x in self.imp_tuyos(l.tipo) if x.id != l.id]:      # el último de su clase se lleva lo que hay
             if l.tipo == "exportacion" and self.exp()["coches"]:
                 return int(self.exp_valor_carga()), tr("los {n} coches de la nave").format(n=len(self.exp()["coches"]))
@@ -198,8 +216,9 @@ class Ceder:
             return tr("Ceder negocios está desactivado. Se activa en Opciones, Vida, reputación y consecuencias.")
         if tipo is None:
             return tr("Esto no es un negocio tuyo.")
-        if self.mision:
-            return tr("Ahora estás con una misión.")
+        if self.mision and not self.ced_mision_ligada(l, tipo):
+            return tr("Ahora estás con «{titulo}», que no es de este negocio: termínala o abandónala antes. Si la reintentaras, el negocio volvería a ser tuyo.").format(
+                titulo=((self.mision.get("def") or {}).get("titulo") or tr("una misión")))
         if tipo == "servidor":
             if not ((getattr(self, "sv", None) or {}).get("info") or {}).get("ceder"):
                 return tr("Este servidor es de una versión anterior y no sabe ceder negocios. Puedes venderlo al mercado.")
@@ -208,11 +227,106 @@ class Ceder:
             return tr("Antes tienes que terminar de pagar su hipoteca: hasta entonces es del banco tanto como tuyo.")
         if tipo == "crimen" and self.imp_precintado(l):
             return tr("La policía lo tiene precintado: hasta que lo abran no se puede traspasar.")
+        if tipo in ("comprado", "tomado") and self._ced_taller(l) and self.tal_precintado(l):
+            return tr("La policía tiene precintado tu taller: hasta que lo abran, dentro de {n} días, no se puede traspasar.").format(n=self.tal_precintado(l))
         if tipo == "tomado":
             from . import locales
             if sum(((locales.estado(self, l) or {}).get("alijo") or {}).values()):
                 return tr("Antes saca la mercancía que escondiste en la trastienda.")
         return ""
+
+    # ------------------------------------------------------------------ lo que tienes en marcha allí (issue 76)
+    def ced_mision_ligada(self, l, tipo=None):
+        """¿La misión en curso es de este negocio? Un encargo, un pedido, una entrega o una defensa que empezó en él (o,
+        en un negocio del crimen, uno de su clase si es el último que tienes). Las de la historia nunca lo son."""
+        ms = self.mision
+        if not ms or l is None:
+            return False
+        m = ms.get("def") or {}
+        if not m.get("repetible"):
+            return False
+        if m.get("lugar") == l.id:
+            return True
+        tipo = tipo or self.ced_tipo(l)
+        return bool(tipo == "crimen" and m.get("imperio") == l.tipo and not [x for x in self.imp_tuyos(l.tipo) if x.id != l.id])
+
+    def _ced_taller(self, l):
+        """¿Es un taller que llevas tú (talleres.py)?"""
+        if not hasattr(self, "tal") or l is None:
+            return False
+        from . import talleres
+        return talleres.es_mio(self, l) or isinstance(self.tal()["mios"].get(l.id), dict)
+
+    def _ced_restauraciones(self, l):
+        """Los coches de tu taller en restauración: (restaurados, a medias)."""
+        if not self._ced_taller(l):
+            return [], []
+        e = self.tal()["mios"].get(l.id)
+        rs = [r for r in ((e or {}).get("restauraciones") or []) if isinstance(r, dict)]
+        return [r for r in rs if not r.get("fases")], [r for r in rs if r.get("fases")]
+
+    def ced_tareas(self, l, tipo=None):
+        """Lo que tienes en marcha en este negocio y se cancela al cederlo: [(texto, función que lo cancela o None si se
+        cancela solo al dejar de ser tuyo)]."""
+        tipo = tipo or self.ced_tipo(l)
+        out = []
+        if l is None or tipo is None:
+            return out
+        if self.ced_mision_ligada(l, tipo):
+            titulo = (self.mision.get("def") or {}).get("titulo") or tr("la misión")
+            out.append((tr("«{titulo}», que estás haciendo ahora").format(titulo=titulo), self._ced_cancelar_mision))
+        if tipo == "servidor":
+            if hasattr(self, "sv_oferta") and self.sv_oferta(l):
+                out.append((tr("tu oferta de venta a otros jugadores por {euros} euros").format(euros=self.sv_oferta(l)), None))
+            return out
+        h = self.hon() if hasattr(self, "hon") else {}
+        for a in [a for a in (h.get("asuntos") or []) if isinstance(a, dict) and a.get("tipo") == "extorsion" and a.get("lugar") == l.id]:
+            out.append((tr("lo que te pide {banda} por «proteger» el negocio").format(banda=a.get("banda") or tr("la banda")),
+                        lambda a=a: a in h["asuntos"] and h["asuntos"].remove(a)))
+        if isinstance(h.get("extorsion"), dict) and int(_n(h["extorsion"].get("quedan"), 0)) > 0 and tipo == "comprado" and \
+                not [x for x in self.negocios_tuyos() if x.id != l.id]:
+            out.append((tr("los pagos a {banda}: era tu último negocio").format(banda=h["extorsion"].get("banda") or tr("la banda")),
+                        lambda: h.pop("extorsion", None)))
+        if tipo == "tomado":
+            from . import locales
+            e = locales.estado(self, l) or {}
+            if e.get("amenaza"):
+                banda = e["amenaza"].get("banda") if isinstance(e["amenaza"], dict) else ""
+                out.append((tr("la defensa del local contra {banda}").format(banda=banda or tr("la banda")), None))
+            if e.get("oferta"):
+                out.append((tr("la oferta de {dueno} para recuperarlo").format(dueno=e.get("dueno") or tr("su dueño")), None))
+        if tipo == "comprado" and self.es_discoteca(l) and l.id in self.imp()["disco"] and int(_n(self.disco(l).get("promo_hasta"), -1)) >= self.dia:
+            out.append((tr("la promoción que pagaste para la discoteca"), None))
+        listos, medias = self._ced_restauraciones(l)
+        if listos:
+            out.append((tr("los coches ya restaurados: te los quedas, aparcados en la puerta") if len(listos) != 1
+                        else tr("el coche ya restaurado: te lo quedas, aparcado en la puerta"), lambda: self._ced_sacar_restaurados(l)))
+        if medias:
+            out.append((tr("las restauraciones a medias: los coches se quedan en el taller y te pagan parte de lo que costaron"), None))
+        if self._ced_taller(l):
+            cola = (self.tal()["mios"].get(l.id) or {}).get("cola") or []
+            if cola:
+                out.append((tr("los {n} coches remolcados que esperan: los arregla su gente").format(n=len(cola)) if len(cola) != 1
+                            else tr("el coche remolcado que espera: lo arregla su gente"), None))
+        t = self.trabajo or {}
+        if t.get("lugar") is l and t.get("tipo") == "grua":
+            out.append((tr("cobrar como dueño el remolque que llevas: se cobra como en cualquier taller"), None))
+        return out
+
+    def ced_tareas_txt(self, l, tipo=None):
+        return ", ".join(t for t, _ in self.ced_tareas(l, tipo))
+
+    def _ced_cancelar_mision(self):
+        """La misión del negocio se cierra al momento, sin contar como fallo: sin GPS, enemigos, vehículos ni pasos colgados."""
+        if not self.mision:
+            return
+        self._limpiar_mision()
+        self.sv_mision_fin(False)
+
+    def _ced_sacar_restaurados(self, l):
+        from . import menus_taller
+        for r in self._ced_restauraciones(l)[0]:
+            menus_taller.quedar_restaurado(self, l, r)
 
     def ced_calculo(self, l, tipo=None):
         tipo = tipo or self.ced_tipo(l)
@@ -243,6 +357,12 @@ class Ceder:
         c = self.ced_calculo(l)
         tipo = c["tipo"]
         partes = [tr("Ceder {local}: pasa a {destino} tal como está, con su gente, sus mejoras y lo que da.").format(local=l.nombre, destino=c["destino"])]
+        lista = self.ced_tareas_txt(l, tipo)
+        if lista:
+            partes.append(AJ.frase("frases_tareas", local=l.nombre, lista=lista))
+        if tipo != "servidor" and hasattr(self, "hon") and any(isinstance(a, dict) and a.get("tipo") == "inspeccion" and a.get("lugar") == l.id
+                                                              for a in self.hon().get("asuntos") or []):
+            partes.append(tr("La inspección pendiente no se cancela: la sanción es tuya, no del negocio."))
         if tipo == "servidor":
             partes.append(tr("Vuelve a estar en venta para cualquiera, sin dinero para ti. El servidor dirá cuánto tiempo fue tuyo: de eso salen el prestigio y la fama."))
             return " ".join(partes)
@@ -269,17 +389,26 @@ class Ceder:
         motivo = self.ced_motivo(l, tipo)
         if motivo:
             return False, motivo
+        c = self.ced_calculo(l, tipo) if tipo != "servidor" else None     # antes de cancelar nada: lo de dentro se paga
+        tareas = self.ced_tareas(l, tipo)
+        for _, cancelar in tareas:                               # lo que tenías en marcha allí, cancelado antes de nada (issue 76)
+            if cancelar is not None:
+                cancelar()
+        aviso = AJ.frase("frases_cancelado", local=l.nombre, lista=", ".join(t for t, _ in tareas)) if tareas else ""
+        if tareas:
+            self.son("tarea_cancelada", cat="interfaz")
         if tipo == "servidor":
             self.red.enviar({"t": "prop_ceder", "lugar": l.id})
-            return True, tr("Se lo dices al servidor.")
-        c = self.ced_calculo(l, tipo)
+            return True, " ".join(x for x in (aviso, tr("Se lo dices al servidor.")) if x)
         j = self.j
-        textos = []
+        textos = [aviso]
         if tipo == "comprado":
             textos.append(self._ced_comprado(l))
             textos.append(AJ.frase("frases_comprado", local=l.nombre, gente=c["destino"]))
         elif tipo == "tomado":
             j.locales.pop(l.id, None)
+            if hasattr(self, "tal"):
+                self.tal()["mios"].pop(l.id, None)                # un taller tomado: lo suyo se queda con el taller
             textos.append(AJ.frase("frases_tomado", local=l.nombre, dueno=c["destino"]))
         else:
             self._ced_crimen(l)

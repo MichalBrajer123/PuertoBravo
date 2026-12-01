@@ -471,9 +471,9 @@ def crear(ARMAS, VEHICULOS, SUSTANCIAS, clon):
             {"id": "oc_alondra", "nombre": "Alondra", "genero": "m", "apellido": "Cifuentes", "conduccion": 3, "punteria": 3, "reputacion": 25, "ganzuas": 3, "botiquines": 1,
              "desc": "Fue de Los Vigías hasta que se cansó de mirar. Empieza con conducción y puntería al nivel tres, fama en la calle y tres juegos de ganzúas."}],
         "personas": [
-            {"id": "oc_jimena", "nombre": "Jimena", "edad": 36, "lugar": "oc_club", "gustos": ["oc_atardecer", "cena"], "regalo": "oc_caracola",
+            {"id": "oc_jimena", "nombre": "Jimena", "genero": "m", "edad": 36, "lugar": "oc_club", "gustos": ["oc_atardecer", "cena"], "regalo": "oc_caracola",
              "desc": "Dueña de la Sala Crepúsculo. Voz ronca, risa fácil y una memoria prodigiosa para las deudas. Llegó a la ciudad con una maleta y no piensa irse."},
-            {"id": "oc_elias", "nombre": "Elías", "edad": 29, "lugar": "oc_club", "gustos": ["oc_atardecer", "paseo"], "regalo": "oc_caracola",
+            {"id": "oc_elias", "nombre": "Elías", "genero": "h", "edad": 29, "lugar": "oc_club", "gustos": ["oc_atardecer", "paseo"], "regalo": "oc_caracola",
              "desc": "Toca el piano en la Sala Crepúsculo y de día repara barcas en los astilleros. Callado, de manos grandes, y más listo de lo que deja ver."}],
         "actividades": [{"id": "oc_atardecer", "nombre": "Ver la puesta de sol desde el Mirador del Ocaso", "precio": 0, "horas": 2}],
         "regalos": [{"id": "oc_caracola", "nombre": "Una caracola de la rompiente", "precio": 60, "afinidad": 9}],

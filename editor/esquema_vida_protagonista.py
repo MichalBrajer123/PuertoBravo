@@ -1,5 +1,6 @@
 """Esquema del editor para la vida del protagonista (versión 1.8.2, issue 60; data/datos/vida_protagonista.json,
-juego/vida_protagonista.py): los números y las frases, los cortes de pelo, las barbas, los tatuajes y sus zonas, los
+juego/vida_protagonista.py): los números y las frases, los cortes de pelo, las barbas, la estética (depilación, uñas y
+maquillaje, 1.8.3), los tatuajes y sus zonas, los
 estudios en lugares que ya existen, los canales de la tele, los programas, las preguntas del concurso, los juegos de la
 consola, los sucesos que cuentan la tele y la red, lo que se puede publicar, los perfiles de la aplicación de citas y los
 trabajos a dos entre tus protagonistas."""
@@ -27,6 +28,9 @@ _NUMEROS = {
     "afeitado_dura": (tr("Días que dura un afeitado antes de que asome la barba"), _G_ASPECTO, "", 0, 60),
     "barba_natural_dias": (tr("Días sin afeitar hasta que la barba se ve descuidada"), _G_ASPECTO, "", 1, 365),
     "novedad_dias": (tr("Días que la gente comenta un cambio de aspecto"), _G_ASPECTO, "", 1, 60),
+    "vello_natural_dias": (tr("Días sin depilar hasta que el vello se ve sin arreglar"), _G_ASPECTO,
+                           tr("Como la barba: en quien tiene el vello en la lista de géneros con vello que se nota (de serie, las protagonistas)."), 1, 365),
+    "cuidado_dura": (tr("Días que dura un cuidado de estética que no dice los suyos"), _G_ASPECTO, tr("Luego pide un repaso, y al doble ya no se nota."), 0.5, 365),
     "comentario_pct": (tr("Probabilidad de que lo comente alguien al saludarte, por ciento"), _G_ASPECTO, "", 0, 100),
     "comentario_calle_cada": (tr("Segundos reales entre comentarios al pasar por la calle, como poco"), _G_ASPECTO, "", 10, 100000),
     "comentario_calle_pct": (tr("Probabilidad de un comentario al pasar, por ciento"), _G_ASPECTO, "", 0, 100),
@@ -111,6 +115,8 @@ _NUMEROS = {
 }
 _FRASES = {
     "barba_generos": (tr("Géneros con barba"), tr("h, hombre; m, mujer. Uno por línea.")),
+    "vello_generos": (tr("Géneros en los que el vello vuelve y se nota, como la barba"), tr("h, hombre; m, mujer. Uno por línea. Los demás también se pueden depilar.")),
+    "descuidos": (tr("Cómo se dice el descuido de cada cuidado"), tr("Uno por línea: el tipo (depilacion, unas o maquillaje), un signo igual y cómo se dice.")),
     "estilos_imagen": (tr("Estilos de imagen"), tr("Uno por línea: el identificador, un signo igual y cómo se dice.")),
     "estilos_entrevista": (tr("Lo que suma cada estilo de ropa en una entrevista"), tr("Uno por línea: el estilo, un signo igual y el número.")),
     "frases_calle_bien": (tr("La gente, de tu cambio, si impones"), "{n} y {que}"), "frases_calle_mal": (tr("La gente, de tu cambio, si da risa"), "{n} y {que}"),
@@ -122,6 +128,8 @@ _FRASES = {
     "frases_entrevista_bien": (tr("Entrevista: buena impresión"), "{que}"), "frases_entrevista_mal": (tr("Entrevista: mala impresión"), "{que}"),
     "frases_entrevista_rechazo": (tr("Entrevista: no te cogen"), "{que}"),
     "frases_pelo_crece": (tr("Te ha crecido el pelo"), ""), "frases_barba_crece": (tr("La barba está descuidada"), ""), "frases_afeitarte": (tr("Te afeitas en casa"), ""),
+    "frases_vello_crece": (tr("El vello ha vuelto y se nota"), ""), "frases_unas_crecen": (tr("Las uñas se han estropeado"), ""),
+    "frases_cuidado_casa": (tr("Te haces algo de estética en casa"), "{que}"),
     "frases_peso_sube": (tr("Has cogido peso"), ""), "frases_peso_baja": (tr("Has perdido peso"), ""), "frases_forma_sube": (tr("Estás en mejor forma"), ""),
     "frases_forma_baja": (tr("Pierdes forma"), ""), "frases_ropa_aprieta": (tr("La ropa aprieta"), ""), "frases_ropa_holgada": (tr("La ropa queda holgada"), ""),
     "frases_tele_encender": (tr("Enciendes la tele"), ""), "frases_noticias_entrada": (tr("Empieza el informativo"), ""), "frases_noticias_cierre": (tr("Acaba el informativo"), ""),
@@ -152,7 +160,7 @@ def _campos():
                         defecto=int(serie) if float(serie).is_integer() else serie))
     for k in aj._l:
         e, huecos = _FRASES[k]
-        ayuda = huecos if k in ("barba_generos", "estilos_imagen", "estilos_entrevista", "casas_iniciales") else \
+        ayuda = huecos if k in ("barba_generos", "vello_generos", "descuidos", "estilos_imagen", "estilos_entrevista", "casas_iniciales") else \
             (tr("Una por línea; se dice una al azar. ") + (tr("Huecos: ") + huecos + "." if huecos else "")).strip()
         campos.append(c(k, e, "textos", ayuda, grupo=tr("Frases y listas")))
     return campos
@@ -161,7 +169,10 @@ def _campos():
 ESTILOS = [("clasico", tr("clásico")), ("moderno", tr("moderno")), ("rebelde", tr("rebelde")), ("deportivo", tr("deportivo"))]
 ESTILOS_ROPA = [("calle", tr("de calle")), ("deporte", tr("deportivo")), ("elegante", tr("elegante")), ("trabajo", tr("de trabajo")), ("fiesta", tr("de fiesta")),
                 ("playa", tr("de playa")), ("abrigo", tr("abrigado")), ("tactica", tr("táctico"))]
-SERVICIOS = [("pelo", tr("Cortes de pelo")), ("barba", tr("Barbas y afeitados")), ("tatuaje", tr("Tatuajes")), ("laser", tr("Quitar tatuajes con láser"))]
+SERVICIOS = [("pelo", tr("Cortes de pelo")), ("barba", tr("Barbas y afeitados")), ("tatuaje", tr("Tatuajes")), ("laser", tr("Quitar tatuajes con láser")),
+             ("estetica", tr("Estética: depilación, uñas y maquillaje"))]
+TIPOS_CUIDADO = [("depilacion", tr("Depilación")), ("unas", tr("Uñas")), ("maquillaje", tr("Maquillaje"))]
+DONDE_CUIDADO = [("salon", tr("En un centro de estética")), ("casa", tr("En el baño de casa, gratis")), ("los_dos", tr("En los dos sitios"))]
 TIPOS_CANAL = [("noticias", tr("El informativo")), ("concurso", tr("Un concurso de preguntas")), ("futbol", tr("El fútbol del Atlético Bravo")), ("cine", tr("Películas y series"))]
 CARACTERES = [("amable", tr("amable")), ("hablador", tr("hablador")), ("chulo", tr("chulo")), ("timido", tr("tímido")), ("seco", tr("seco"))]
 REQUIERE = [("libre", tr("Nada: siempre")), ("aspecto", tr("Haberte cambiado el aspecto estos días")), ("pareja", tr("Tener pareja")),
@@ -189,6 +200,11 @@ ESQUEMAS = {
     "barba": {"titulo": tr("Barba"), "resumen": lambda d: tr("{n}: {e} euros").format(n=d.get("nombre", "?"), e=d.get("precio", 0)), "campos": _cosa_imagen([
         c("dura", tr("Días que dura"), "entero", minimo=1, maximo=365, defecto=10),
         c("afeitado", tr("Es un afeitado, sin barba"), "si_no", tr("El que se hace en casa al afeitarte es el primero así."))])},
+    "cuidado": {"titulo": tr("Cuidado de estética"), "resumen": lambda d: tr("{n}: {e} euros").format(n=d.get("nombre", "?"), e=d.get("precio", 0)), "campos": _cosa_imagen([
+        c("tipo", tr("Qué es"), "opcion", tr("La depilación vuelve con los días como la barba; las uñas se estropean; el maquillaje dura el día."), ops=TIPOS_CUIDADO, req=True, defecto="depilacion"),
+        c("dura", tr("Días que dura"), "decimal", tr("Luego pide un repaso, y al doble ya no se nota. El maquillaje, medio día: lo que queda de hoy."), minimo=0.5, maximo=365, defecto=10),
+        c("donde", tr("Dónde se hace"), "opcion", tr("En casa se hace gratis, en el baño."), ops=DONDE_CUIDADO, defecto="salon"),
+        c("descuida", tr("Cuando se pasa, se nota el descuido"), "si_no", tr("Como una barba descuidada: en una entrevista resta. Las uñas pintadas, por ejemplo."))])},
     "tatuaje": {"titulo": tr("Tatuaje"), "resumen": lambda d: tr("{n}: {e} euros").format(n=d.get("nombre", "?"), e=d.get("precio", 0)), "campos": _cosa_imagen([
         c("dolor", tr("Lo que duele"), "entero", tr("De 1 a 4. Se suma al de la zona."), minimo=0, maximo=4, defecto=1),
         c("horas", tr("Horas que lleva"), "decimal", minimo=0.25, maximo=12, defecto=1.5)])},
@@ -201,10 +217,11 @@ ESQUEMAS = {
         c("calle", tr("En la calle, además"), "entero", _EFECTOS, minimo=-3, maximo=3, defecto=0, grupo=_G_EFECTOS),
         c("entrevista", tr("En una entrevista, además"), "entero", _EFECTOS, minimo=-3, maximo=3, defecto=0, grupo=_G_EFECTOS),
         c("desc", tr("Qué hay que saber"), "largo")]},
-    "estudio_imagen": {"titulo": tr("Peluquería o estudio de tatuajes"), "resumen": lambda d: tr("{n}, en {l}").format(n=d.get("nombre", "?"), l=d.get("lugar", "?")), "campos": [
+    "estudio_imagen": {"titulo": tr("Peluquería, centro de estética o estudio de tatuajes"), "resumen": lambda d: tr("{n}, en {l}").format(n=d.get("nombre", "?"), l=d.get("lugar", "?")), "campos": [
         c("id", tr("Identificador"), req=True),
         c("lugar", tr("Lugar del mapa"), "ref", tr("Un lugar que ya está en el mapa: su menú tendrá estos servicios."), ref="lugar", req=True),
         c("nombre", tr("Nombre"), req=True), c("servicios", tr("Lo que se hace"), "refs", ref="servicio_imagen", req=True),
+        c("cuidados", tr("Qué estética hace, si no es toda"), "textos", tr("Uno por línea: depilacion, unas o maquillaje. Sin valor, todo.")),
         c("precio_factor", tr("Precios, veces los de serie"), "decimal", minimo=0.1, maximo=20, defecto=1.0),
         c("desc", tr("Cómo es"), "largo")]},
     "canal_tele": {"titulo": tr("Canal de la tele"), "resumen": lambda d: str(d.get("nombre", "?")), "campos": [
@@ -263,7 +280,7 @@ ESQUEMAS = {
         c("bien", tr("Si sale bien"), ayuda=tr("Huecos: {n} y {e}, lo ganado.")), c("mal", tr("Si sale mal"), ayuda=tr("Huecos: {n}."))]},
 }
 SECCIONES = [("vida_protagonista", tr("La vida del protagonista: números y frases"), "ajuste_vida_prot"), ("peinados", tr("Cortes de pelo"), "peinado"),
-             ("barbas", tr("Barbas"), "barba"), ("tatuajes", tr("Tatuajes"), "tatuaje"), ("zonas_tatuaje", tr("Zonas del cuerpo para tatuarse"), "zona_tatuaje"),
+             ("barbas", tr("Barbas"), "barba"), ("cuidados", tr("Estética: depilación, uñas y maquillaje"), "cuidado"), ("tatuajes", tr("Tatuajes"), "tatuaje"), ("zonas_tatuaje", tr("Zonas del cuerpo para tatuarse"), "zona_tatuaje"),
              ("estudios_imagen", tr("Peluquerías y estudios de tatuajes"), "estudio_imagen"), ("canales_tele", tr("Canales de la tele"), "canal_tele"),
              ("programas_tele", tr("Películas y series"), "programa_tele"), ("preguntas_concurso", tr("Preguntas del concurso"), "pregunta_concurso"),
              ("juegos_consola", tr("Juegos de la consola"), "juego_consola"), ("sucesos_vida", tr("Sucesos que cuentan la tele y la red"), "suceso_vida"),

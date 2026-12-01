@@ -99,6 +99,8 @@ _FRASES = {
         "frases_recuerdo": (tr("Su gente te saluda al volver"), "{local} y {gente}"),
         "frases_servidor": (tr("En un servidor: vuelve a estar en venta"), "{local}"),
         "frases_servidor_sin": (tr("En un servidor: sin marca"), "{local}"),
+        "frases_tareas": (tr("Antes de confirmar: lo que se cancela"), tr("{local} y {lista}: lo que tienes en marcha en ese negocio (un encargo, la extorsión, las restauraciones...)")),
+        "frases_cancelado": (tr("Al ceder: lo que se ha cancelado"), "{local} y {lista}"),
         "marcas": (tr("Cómo se dice la marca, de peor a mejor"), tr("Una por línea; la marca de 0 a 100 se reparte entre ellas")),
     },
     "robo_guardias": {

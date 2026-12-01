@@ -18,7 +18,13 @@
      "despedida": "Ibai roza tu muñeca con las yemas ásperas y se detiene. «¿Raspan?» Le vuelves la mano para besarle la palma. Afuera pasa un motor. Por una vez, ni siquiera intenta adivinar qué barco es."},
     {"id": "sole", "encanta": ["esposas", "striptease"], "curiosidad": ["tomar_control", "rol_jefe"], "no_quiere": ["masaje"], "ritmo": "intenso", "genero": "m", "estilo": "calle", "nombre": "Sole", "edad": 36, "lugar": "mf_taberna", "gustos": ["cine", "copas", "futbol"], "regalo": "bombones",
      "desc": "Soldadora y delegada del sindicato en Monteferro. Dura por fuera, leal hasta el final y la mejor bailando en las verbenas.",
-     "despedida": "Sole se aparta el pelo de la nuca para que quepa tu brazo. «Ven, que al taller ya voy yo sola.» Acomoda la cabeza en el hueco y por fin deja descansar los hombros."}
+     "despedida": "Sole se aparta el pelo de la nuca para que quepa tu brazo. «Ven, que al taller ya voy yo sola.» Acomoda la cabeza en el hueco y por fin deja descansar los hombros."},
+    {"id": "ruben", "encanta": ["dar_control", "rol_medico"], "curiosidad": ["masaje", "esposas"], "no_quiere": ["pies"], "ritmo": "intenso", "genero": "h", "estilo": "elegante", "nombre": "Rubén", "edad": 33, "lugar": "restaurante", "gustos": ["cena", "museo"], "regalo": "vino",
+     "desc": "Jefe de cocina del Restaurante Sibarita. Perfeccionista, canta mientras emplata y prueba todo dos veces. Habla de salsas como otros hablan de amores.",
+     "despedida": "Rubén se queda mirando el techo con un brazo bajo la nuca. «Mañana tengo cuarenta cubiertos y no me acuerdo de ninguno», murmura. Te busca la mano a ciegas y la encuentra a la primera."},
+    {"id": "teo", "encanta": ["juguete", "nuevo"], "curiosidad": ["rol_bar", "striptease"], "no_quiere": ["tomar_control"], "ritmo": "jugando", "genero": "h", "estilo": "calle", "nombre": "Teo", "edad": 28, "lugar": "taberna_puerto", "gustos": ["copas", "baile", "bolos"], "regalo": "libro",
+     "desc": "Toca la guitarra en la Taberna La Sirena los viernes y reparte el correo del puerto el resto de la semana. Tímido hasta que sube al escenario; después, no hay quien lo calle.",
+     "despedida": "Teo tararea algo con los ojos cerrados, tan bajo que casi no se oye. Cuando le preguntas qué es, se encoge de hombros. «Todavía no tiene nombre. Ha empezado esta noche.»"}
   ],
   "actividades": [
     {"id": "paseo", "nombre": "Dar un paseo", "precio": 0, "horas": 2, "cita_accion": "Pasear sin prisa", "cita_escenas": ["Os paráis un momento a escuchar el barrio.", "Camináis al mismo paso, sin mirar el reloj.", "{n} te coge del brazo para cruzar y ya no te suelta."]},

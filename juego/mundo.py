@@ -126,7 +126,7 @@ SECCIONES_TACTICA = ("tactica", "a_la_vista", "mercancias", "contactos_suministr
 SECCIONES_BANDA_PROPIA = ("banda_propia", "rangos_banda", "sedes_banda")
 # La vida del protagonista (vida_protagonista.json, vida_protagonista.py, issue 60): los números y las frases, los cortes, las
 # barbas, los tatuajes y sus zonas, los estudios, la tele, la consola, los sucesos, la red social, las citas y los trabajos a dos
-SECCIONES_VIDA_PROT = ("vida_protagonista", "peinados", "barbas", "tatuajes", "zonas_tatuaje", "estudios_imagen", "canales_tele", "programas_tele",
+SECCIONES_VIDA_PROT = ("vida_protagonista", "peinados", "barbas", "cuidados", "tatuajes", "zonas_tatuaje", "estudios_imagen", "canales_tele", "programas_tele",
                        "preguntas_concurso", "juegos_consola", "sucesos_vida", "publicaciones_red", "perfiles_citas", "trabajos_juntos")
 # Las mejoras del foro de la 1.8.2 (mejoras_foro.json): ceder un negocio (ceder.py), los guardias que reaccionan al robo
 # (robo_guardias.py) y la separación y el divorcio, con los regímenes del matrimonio y los abogados (divorcio.py)

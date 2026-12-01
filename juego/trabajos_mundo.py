@@ -121,7 +121,7 @@ AJ = Ajustes("trabajos_mundo", {
     "frases_parcela_seca": [tr("Tu parcela de Villaseca está seca: el {cultivo} se resiente. Hay que regar.")],
     "frases_parcela_pasada": [tr("Se te ha pasado la cosecha de la parcela: el {cultivo} se ha echado a perder en parte.")],
     "frases_parcela_cosecha": [tr("Cosechas tu {cultivo}: {kg} kilos, guardados en el almacén de la cooperativa.")],
-    "frases_parcela_venta": [tr("{jefe} pesa tu cosecha y te paga {euros} euros por {kg} kilos de {cultivo}. «No está mal para uno de la capital»."),],
+    "frases_parcela_venta": [tr("{jefe} pesa tu cosecha y te paga {euros} euros por {kg} kilos de {cultivo}. «No está mal para un[o|a] de la capital»."),],
     "frases_parcela_vence": [tr("Mañana se acaba el alquiler de tu parcela de Villaseca. Si no lo renuevas en la cooperativa, la pierdes con lo que tenga.")],
     "frases_parcela_perdida": [tr("Se ha acabado el alquiler de tu parcela de Villaseca y no lo has renovado: la cooperativa se la da a otro.")],
     # el ferry
