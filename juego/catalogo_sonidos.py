@@ -34,8 +34,8 @@ GRUPOS = [
     (tr("Pesca, casino y juegos"), tr("La pesca y los juegos del casino, de la feria y del gimnasio."), "juegos"),
     (tr("Iglesias, misa, fiestas y bodas"), tr("Lo que suena dentro de una iglesia y en sus ceremonias: la nave de piedra, las campanas, el órgano, el canto, la procesión por las calles y la boda. "
      "La nave y la banda de la procesión se repiten sin corte: el final debe empalmar con el principio."), "iglesia"),
-    (tr("Estadio, universidad y biblioteca"), tr("El fútbol en el Estadio Municipal, las clases y los exámenes de la universidad y la sala de la biblioteca. "
-     "El público del estadio, el aula y la sala de la biblioteca se repiten sin corte: el final debe empalmar con el principio."), "ciudad"),
+    (tr("Estadio, teatro, conciertos, universidad y biblioteca"), tr("El fútbol en el Estadio Municipal, el teatro y los conciertos, las clases y los exámenes de la universidad y la sala de la biblioteca. "
+     "El público del estadio y de la sala, el aula y la sala de la biblioteca se repiten sin corte: el final debe empalmar con el principio."), "ciudad"),
     (tr("La mina, el campo y el ferry"), tr("Los trabajos de la Mina La Esperanza, de la cooperativa de Villaseca y del ferry a las islas: lo que guía, lo que avisa de un peligro y lo que se oye al trabajar. "
      "La galería, la perforadora, el detector de grisú, el surco, el motor del ferry y las olas se repiten sin corte: el final debe empalmar con el principio."), "oficios"),
     (tr("Museos y cementerio"), tr("Lo que suena en los museos, en el planetario, en el trabajo de conservador y en el Cementerio de la Alameda. "
@@ -236,6 +236,12 @@ SONIDOS = {
         ("pecio_sonar", tr("Sonar de buceo"), tr("Bajo el agua, el ping del sonar con su eco largo, que te ayuda a encontrar un barco hundido.")),
         ("pecio_cruje", tr("Casco hundido"), tr("Estás junto a un barco hundido: su casco de madera y metal cruje bajo el agua.")),
         ("compartimento", tr("Compartimento oculto"), tr("El panel del compartimento oculto de tu vehículo se cierra: un chasquido y un deslizamiento.")),
+        ("astillero_ambiente", tr("El astillero"), tr("El agua contra el varadero, gaviotas, martillazos y una radial a lo lejos: estás en el astillero de una náutica.")),
+        ("casco_lijado", tr("Lijar el casco"), tr("Una lijadora que zumba y raspa la fibra: te refuerzan el casco del barco.")),
+        ("helice_montar", tr("Montar la hélice o el motor"), tr("Una llave que aprieta, el golpe del metal y un motor marino que arranca: una mejora nueva en tu barco.")),
+        ("ecosonda", tr("La ecosonda"), tr("Un pitido que sale, su eco del fondo y dos pitidos cortos: el sonar de tu barco ha encontrado peces.")),
+        ("foco_barco", tr("El foco del barco"), tr("Un interruptor grueso y el zumbido de la lámpara que se calienta: las luces de navegación de tu barco.")),
+        ("bodega_cierre", tr("La bodega con nevera"), tr("Hielo que cae y una escotilla que se cierra: la bodega de tu barco.")),
     ],
     "disparos": [
         ("disparo_pistola", tr("Disparo de pistola"), tr("Alguien dispara una pistola.")),
@@ -403,6 +409,8 @@ SONIDOS = {
         ("banda_sede", tr("Una sede nueva para tu banda"), tr("Un manojo de llaves, una persiana que sube y un acorde abierto: ahora cabe más gente.")),
         ("banda_disuelta", tr("Banda disuelta"), tr("Disuelves tu banda: una puerta de metal que se cierra, pasos que se alejan y tres notas graves que se apagan.")),
         ("banda_calma", tr("Las bandas te olvidan"), tr("Tras disolver tu banda, las que iban a por ti dejan de buscarte: la calle que se aleja y dos notas suaves que se resuelven.")),
+        ("calabozo_puerta", tr("La puerta del calabozo"), tr("Un cerrojo que corre, una reja que se abre y el golpe contra el tope: sale de los calabozos uno de los tuyos.")),
+        ("furgon_traslado", tr("El furgón del traslado"), tr("Un diésel grueso que pasa y las rejas de dentro que traquetean: el furgón que lleva a uno de los tuyos a la prisión.")),
     ],
     "linea": [
         ("amigo_entra", tr("Amigo que entra"), tr("Jugando con amigos, alguien se une a la partida, o te conectas tú. Tres notas que suben.")),
@@ -492,6 +500,16 @@ SONIDOS = {
         ("pasar_pagina", tr("Pasar una página"), tr("El papel que se levanta y cae: estudias una lección o pasas a la parte siguiente.")),
         ("sello_biblioteca", tr("Sello de la biblioteca"), tr("El pitido del lector de códigos y el golpe del sello: un préstamo, una devolución o una matrícula.")),
         ("audiolibro", tr("Audiolibro"), tr("El clic de los cascos y dos notas suaves de campanita: empieza o acaba un capítulo de un audiolibro.")),
+        ("publico_sala", tr("El público en la sala"), tr("Murmullo de butacas, toses y algún programa que se abre: esperas a que empiece la función. Se repite sin corte.")),
+        ("telon", tr("El telón"), tr("La tela pesada que roza, las cuerdas por la polea y el golpe contra el suelo: se abre o se cierra el telón.")),
+        ("aplausos_teatro", tr("Aplausos en el teatro"), tr("Una sala entera que aplaude: acaba una parte de la función, o saludan los artistas.")),
+        ("risas_publico", tr("Risas del público"), tr("Carcajadas que suben, se contagian y se apagan: una comedia.")),
+        ("afinar_orquesta", tr("La orquesta afina"), tr("El la del oboe y todos los instrumentos encima: va a empezar un concierto o un musical.")),
+        ("concierto_rock", tr("Un concierto de rock"), tr("Batería, bajo y una guitarra distorsionada: suena el rock.")),
+        ("concierto_pop", tr("Un concierto de pop"), tr("Un ritmo de baile, acordes de teclado y una melodía pegadiza: suena el pop, o un musical.")),
+        ("flamenco_palmas", tr("Flamenco"), tr("Rasgueos de guitarra, palmas a compás y un golpe de cajón: suena el flamenco.")),
+        ("musica_clasica", tr("Música clásica"), tr("Cuerdas que tocan una frase en un salón con eco: un concierto de música clásica.")),
+        ("opera_aria", tr("Ópera"), tr("Una voz de soprano que sostiene una nota sobre la orquesta: una ópera.")),
     ],
     "oficios": [
         ("jaula_mina", tr("La jaula de la mina"), tr("Bajas o subes por el pozo de la mina: el cable que chirría, la reja, el traqueteo y el viento del pozo.")),
@@ -532,6 +550,8 @@ SONIDOS = {
         ("cementerio", tr("Cementerio"), tr("El viento entre los cipreses y un pájaro lejano: estás en el Cementerio de la Alameda.")),
         ("flores_tumba", tr("Flores en la tumba"), tr("El papel de envolver que cruje y un ramo que se deja en el jarrón.")),
         ("grava_pasos", tr("Pasos en la grava"), tr("Las piedrecitas que crujen bajo cada pisada: caminas por los paseos del cementerio.")),
+        ("coche_funebre", tr("El coche fúnebre"), tr("Un motor grande al ralentí, la grava bajo las ruedas y la puerta de atrás: empieza el entierro de uno de los tuyos.")),
+        ("tierra_pala", tr("La tierra sobre el ataúd"), tr("Tres paladas que caen sobre la madera, cada vez más sordas: el final de un entierro.")),
     ],
     "justicia": [
         ("carcel_ambiente", tr("La galería de la cárcel"), tr("Estás en la Prisión de Monteferro: el zumbido de la ventilación, puertas de metal que se cierran a lo lejos y voces que no se entienden, todo con el eco del hormigón.")),

@@ -74,6 +74,10 @@ from .ceder import Ceder
 from .divorcio import Divorcio
 from .robo_guardias import RoboGuardias
 from .trucos import Trucos
+from .detenidos import Detenidos
+from .astillero import Astillero
+from .espectaculos import Espectaculos
+from .funeraria import Funeraria
 
 UMBRAL_ESTRELLAS = [1, 4, 8, 13, 20]
 
@@ -122,7 +126,7 @@ def migrar(d):
 class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3, Adultos, Vida, Online, EnLinea, Charla, Intimidad, Necesidades, Azar, Combustible, Realismo, MisVehiculos, Calle, Guerra,
               Domicilio, Atracos, Golpes, Vuelo, Pactos, Contratos, Reacciones, Convivencia, Agente, Compra, Reconquista, Escolta, Destinos, Honrado,
               Alquiler, Mochila, Bolsa, Capo, Imperio, Persecucion, Recompensas, Tuneo, Acrobacias, Escuelas, Pecios, Limpieza, Tactica, Defensa, Iglesias, Estadio, Universidad, Biblioteca, TrabajosMundo, Museos, Justicia, Talleres, TallerRed, BandaPropia, VehiculosCalle, VidaProtagonista,
-              Ceder, Divorcio, RoboGuardias, Trucos):
+              Ceder, Divorcio, RoboGuardias, Trucos, Detenidos, Astillero, Espectaculos, Funeraria):
     pausa_mundo = False
 
     def __init__(self, app, guardado=None, personaje=None):
@@ -2421,6 +2425,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.dia_justicia()                                      # la conducta y la redención dentro, y los contactos de la cárcel fuera (justicia.py)
         self.dia_talleres()                                      # tus talleres: los mecánicos, la fama y el calor del desguace clandestino (talleres.py)
         self.dia_banda_propia()                                  # tu banda: tareas, mando, candidatos, sede y la calma tras disolverla (banda_propia.py)
+        self.dia_funeraria()                                     # los tuyos que cayeron y nadie despidió (funeraria.py, 1.8.3)
         self.dia_ceder()                                         # desde cuándo es tuyo cada negocio, para la marca al cederlo (ceder.py)
         self.dia_divorcio()                                      # los trámites del divorcio, la firma y la pensión (divorcio.py)
         from . import sistemas
@@ -2529,7 +2534,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
             d = math.hypot(l.x - x, l.y - y)
             if d <= radio and (mejor is None or d < mejor[0]):
                 mejor = (d, l)
-            alc = 160 if self.mundo.tipo == "mar" else 48
+            alc = 160 * self.ast_alcance_mar() if self.mundo.tipo == "mar" else 48      # de noche, con las luces del astillero, más lejos
             if d < alc + 7 and self.cfg["localizador"]:
                 activos.add(l.id)
                 if l.id not in self.canales_lugar:

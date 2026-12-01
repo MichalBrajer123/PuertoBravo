@@ -785,6 +785,38 @@ def opciones(app):
                                "y sin frenar por el que va delante, así que choca a menudo; solo frena para las curvas. Si no te busca la policía, correr así te puede costar multas. "
                                "Al volante se cambia también con Mayúsculas Y."))
 
+    def idioma_voces():
+        """Idioma de las voces grabadas (1.8.3): automático o uno fijo de los que haya grabados."""
+        from . import i18n, voces
+
+        def ops():
+            return [voces.AUTO] + voces.idiomas_grabados()
+
+        def aj(d):
+            lista_ = ops()
+            actual = cfg["voces_idioma"] if cfg["voces_idioma"] in lista_ else voces.AUTO
+            cfg["voces_idioma"] = lista_[(lista_.index(actual) + d) % len(lista_)]
+            voces.refrescar()
+            if getattr(app, "partida", None) is not None:      # con un personaje propio, sus frases en el idioma nuevo
+                try:
+                    __import__("juego.vozgen", fromlist=["x"]).al_jugar(app.partida)
+                except Exception:
+                    pass
+
+        def texto():
+            v = cfg["voces_idioma"]
+            if v == voces.AUTO or v not in ops():
+                que = tr("automático, el del juego y, si no hay, el inglés")
+            else:
+                que = i18n.nombre_en(v)
+            return tr("Idioma de las voces grabadas") + ": " + que
+        return Opcion(texto, ajuste=aj,
+                      ayuda=tr("Las voces de las escenas están grabadas en unos pocos idiomas: español, inglés y polaco en casi todas las historias. "
+                               "Con automático, que es lo de serie, suenan en el idioma del juego y, si una historia no lo tiene grabado, en inglés, y si tampoco, en español. "
+                               "O elige uno fijo de los que hay: cada historia y cada mod suena en ese idioma si lo tiene, y si no, en el siguiente que tenga (el del juego, el inglés o el español). "
+                               "El texto en pantalla y lo que lee tu lector siguen en el idioma del juego. Las frases que se generan para tu propio personaje van en el mismo idioma, si el generador lo tiene. "
+                               "Cámbialo con las flechas izquierda y derecha."))
+
     def seccion(titulo, ops, ayuda_=None):
         def abrir():
             m = Menu(app, titulo, ops + [Opcion(tr("Volver"), lambda: app.cerrar(m), ayuda=tr("Vuelve al menú de opciones. También sirve Escape."))],
@@ -1034,6 +1066,13 @@ def opciones(app):
                   tr("Cada coche, moto o camión tiene su depósito y gasta al rodar, más cuanto más deprisa. Avisa al entrar en reserva; con el depósito vacío, el motor se para. "
                   "Se reposta en las gasolineras sin bajarte del vehículo, con un bidón comprado en ellas o llamando a la asistencia en carretera desde el móvil, en Servicios. "
                   "La tecla V te dice cuánto queda. No cuenta en los barcos, en lo que vuela, en las bicicletas ni en los vehículos de las misiones.")),
+            si_no("astillero", tr("El astillero: mejoras para tu barco"),
+                  tr("Con sí, que es lo de serie, en las náuticas de Puerto Bravo, San Lucero y Cala Brava hay astillero: a tu barco, amarrado en esa localidad, le montas casco "
+                  "reforzado (aguanta más golpes), motor (más velocidad y aceleración), hélice (acelera mucho mejor), depósito mayor, sonar (pescando desde tu barco, pican antes "
+                  "y salen peces mejores), luces (de noche, las balizas del mar se oyen desde más lejos) y bodega con nevera (el pescado vale más). Cada mejora tiene su precio y su "
+                  "sonido, va con el barco y sale en su ficha técnica. Si además juegas con combustible, tu barco gasta gasóleo en el mar: se llena en el astillero, se reposta en "
+                  "los muelles y, si te quedas seco, Salvamento te remolca desde el móvil, en Servicios, la asistencia. Con no, los barcos van de serie, como antes, y no gastan. "
+                  "En un servidor en línea no hay astillero.")),
         ], tr("Dificultad, puntería y asistencias.")),
         seccion(tr("La calle: gente, policía y bandas"), [
             si_no("defensa_propia", tr("Defensa propia: defenderte de quien te ataca primero no es delito"),
@@ -1119,6 +1158,16 @@ def opciones(app):
             si_no("contaminadores", tr("Gente que tira basura al agua"),
                   tr("Con sí, que es lo de serie, a veces un barco o un camión tira basura cerca del agua donde estás: lo puedes denunciar a la policía, por una recompensa, o encargarte tú. "
                   "Va con los sucesos callejeros y con el agua limpia: si quitas uno de los dos, no sale. Solo jugando en solitario: en un servidor en línea y con amigos no ocurre.")),
+            si_no("detenidos_banda", tr("Sacar a los tuyos cuando los detienen"),
+                  tr("Con sí, que es lo de serie, cuando detienen a uno de tu banda te llega un aviso al móvil con la comisaría, la fianza y el día del traslado a Monteferro. "
+                  "En Tu banda, en los tuyos detenidos, decides: pagar la fianza en persona en el mostrador de esa comisaría, mandarle un abogado (el de pago le saca al día "
+                  "siguiente; el de oficio, gratis, acorta la espera), esperar a que salga solo, o ir a por él: el día del traslado, cortarle el paso al furgón; antes, entrar en "
+                  "la comisaría. Son misiones jugadas, con agentes armados y la policía detrás. Sacarle sube su lealtad y la de toda la banda, más a tiros; dejarle tirado las "
+                  "baja, y quien sale muy quemado se va. Con no, una detención es unos días fuera y vuelve solo, como antes. En un servidor en línea, la banda la lleva el servidor.")),
+            si_no("funerales_banda", tr("Despedir a los tuyos que caen"),
+                  tr("Con sí, que es lo de serie, cuando cae uno de tu banda (defendiendo un barrio, en una pelea o en un asalto), en el cementerio la funeraria le organiza el "
+                  "entierro: el coche fúnebre, las campanas, los tuyos, unas palabras que eliges, las flores y la tierra, por partes y con sonido. Despedirle sube tu ánimo y la "
+                  "lealtad de la banda; si pasan los días y nadie le despide, la banda lo nota. Con no, quien cae se va sin más, como antes. En un servidor en línea no hay.")),
         ], tr("Cómo reacciona la gente, qué hace la policía cuando no te busca, cómo se pelea por los barrios y el oficio de policía.")),
         seccion(tr("Vida, reputación y consecuencias"), [
             lista_c("consecuencias", tr("Nivel de consecuencias"),
@@ -1177,6 +1226,13 @@ def opciones(app):
                   "velas, rezos y donativos; las fiestas del patrón con su procesión por las calles; el coro; los bautizos y funerales de los vecinos; y la boda por la iglesia "
                   "si estáis prometidos. Para quien va por el lado oscuro, forzar el cepillo y una congregación de puerta abierta que blanquea donativos. "
                   "Con no, las iglesias son monumentos con su campana, como antes. En un servidor en línea no hay colecta, donativos, boda, cepillo ni congregación.")),
+            si_no("espectaculos", tr("Teatro y conciertos"),
+                  tr("Con sí, que es lo de serie, en el Teatro Principal de San Lucero, el Cine Avenida, el Cine de verano, el Cine Minero y la Taberna La Sirena hay cartelera: "
+                  "comedia, drama y musical; conciertos de pop, rock, flamenco, música clásica y ópera, cada uno sus días y a su hora. En la taquilla compras la entrada para ti o también para tu "
+                  "pareja, quien va contigo o un amigo, y la función se vive por partes y con sonido: el público, el telón o la orquesta que afina, cada parte con su música, las "
+                  "risas o los aplausos, el intermedio y el final, con la ovación y a veces un bis. Intro adelanta, N repite, Tabulador dice el momento y Escape sale. Sube el ánimo "
+                  "y acerca a quien va contigo. Ir al teatro y a un concierto son además planes de Vida social: se queda para una función de la cartelera y cuenta como una cita. "
+                  "Con no, los cines ponen su película como siempre. En un servidor en línea la entrada es gratis.")),
             si_no("vida_estadio", tr("El estadio y el Atlético Bravo"),
                   tr("Con sí, que es lo de serie, el Atlético Bravo juega su liga: una jornada cada pocos días, con su clasificación, y al final de la temporada los primeros "
                      "suben de categoría y los últimos bajan. Los partidos de casa se viven en el Estadio Municipal, por partes y con su sonido (el público, los cánticos, "
@@ -1281,6 +1337,7 @@ def opciones(app):
                   ayuda_=tr("Con sí, las escenas de las misiones suenan con una voz distinta para cada personaje, en lugar de leerlas tu lector de pantalla, y el texto sigue saliendo en braille. "
                          "Te llaman por el nombre del personaje con el que juegas y te hablan en masculino o en femenino, según hayas elegido. La frase que no tenga voz la dice tu lector. "
                          "Con no, todo lo dice tu lector de pantalla o, si no usas lector, la voz de Windows.")),
+            idioma_voces(),
             si_no("voces_propias", tr("Generar las voces de tu propio personaje"),
                   ayuda_=tr("Solo cuenta si juegas con un personaje hecho por ti. Con sí, las frases de la historia que dicen tu nombre se generan en tu ordenador, con las voces de los personajes, la primera vez que juegas con ese nombre: "
                          "unos segundos de espera al empezar y el resto mientras juegas. Con no, o si tu equipo no puede con el generador, esas frases las dice tu lector de pantalla. ") + __import__("juego.vozgen", fromlist=["x"]).motivo()),
@@ -2652,6 +2709,7 @@ def _comisaria(p, l):
                                    Opcion(lambda: tr("Antecedentes penales. ") + p.hon_antecedentes_txt(), lambda: __import__("juego.menus_honrado", fromlist=["x"]).menu_antecedentes(p, l),
                                           ayuda=tr("Lo que consta en tu ficha, cuándo caduca y cómo atenuarlo: servicios a la comunidad o un abogado."))] + agente.opciones_comisaria(p, l, Menu, Opcion, lambda: m.refrescar(False))
                     + recompensas.opciones_comisaria(p, l, Menu, Opcion, lambda: m.refrescar(False))
+                    + __import__("juego.detenidos", fromlist=["x"]).opciones_comisaria(p, l, Menu, Opcion, lambda: m.refrescar(False))
                     + __import__("juego.trucos_mundo", fromlist=["x"]).opciones_comisaria(p, Opcion, lambda: m.refrescar(False)))
 
 

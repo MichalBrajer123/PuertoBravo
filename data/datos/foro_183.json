@@ -1,0 +1,611 @@
+{
+ "detenidos_banda": [
+  {
+   "id": "general",
+   "espera_min": 6,
+   "espera_max": 10,
+   "traslado_dias": 2,
+   "fianza_base": 600,
+   "fianza_nivel": 400,
+   "fianza_pct_prision": 150,
+   "abogado_pct": 100,
+   "oficio_pct": 50,
+   "libera_lealtad": 20,
+   "libera_banda": 3,
+   "rescate_lealtad": 30,
+   "rescate_banda": 6,
+   "abandono_lealtad": 15,
+   "abandono_banda": 2,
+   "se_va_lealtad": 20,
+   "furgon_agentes": 3,
+   "furgon_busqueda": 3,
+   "furgon_minutos": 4,
+   "comisaria_agentes": 5,
+   "comisaria_busqueda": 4,
+   "rescate_fama": 3,
+   "frases_aviso": [
+    "Te llama un abogado del barrio: han detenido a {n} y está en el calabozo de {comisaria}. El juez pide {fianza} de fianza. Si nadie hace nada, el día {traslado} lo trasladan a la Prisión de Monteferro. Lo tienes en Tu banda, en los tuyos detenidos.",
+    "Un mensaje corto al móvil: «{n} está en {comisaria}. Fianza: {fianza}. Traslado a Monteferro el día {traslado}». Lo tienes en Tu banda, en los tuyos detenidos."
+   ],
+   "frases_traslado_hoy": [
+    "Hoy trasladan a {n} de {comisaria} a la Prisión de Monteferro. Si vas a hacer algo con el furgón, es hoy.",
+    "Te avisan de que el furgón que lleva a {n} a Monteferro sale hoy de {comisaria}."
+   ],
+   "frases_trasladado": [
+    "{n} ya está en la Prisión de Monteferro. Desde allí, o un abogado o esperar.",
+    "Han trasladado a {n} a Monteferro. Ahora solo un abogado le saca antes de tiempo."
+   ],
+   "frases_fianza": [
+    "Pagas la fianza en el mostrador. Al rato se abre la puerta de los calabozos y sale {n}, frotándose las muñecas: «Sabía que vendrías».",
+    "Firmas, pagas y esperas en el banco del pasillo. {n} sale con una bolsa de plástico con sus cosas y te da un abrazo que no se acaba."
+   ],
+   "frases_abogado": [
+    "{abogado} se pone con lo de {n}. Mañana estará en la calle.",
+    "{abogado} coge el caso de {n}: «Mañana lo tienes fuera, déjamelo a mí»."
+   ],
+   "frases_oficio": [
+    "La abogada de oficio coge el caso de {n}, entre otros veinte. Saldrá antes, pero no mañana."
+   ],
+   "frases_sale_espera": [
+    "{n} ha salido por su cuenta, sin que nadie fuera a buscarle. Se le nota dolido: «Ya veo lo que valgo para ti».",
+    "Sueltan a {n}. Vuelve a la banda sin decir mucho, y los demás toman nota de que nadie movió un dedo por él."
+   ],
+   "frases_sale_ayuda": [
+    "{n} vuelve a la banda. Ya está libre."
+   ],
+   "frases_se_va": [
+    "{n} no vuelve: dice que con quien deja tirados a los suyos no quiere saber nada. Se va de la banda.",
+    "{n} sale de la cárcel y se va con otros. Contigo, dice, se acabó."
+   ],
+   "frases_furgon": [
+    "El furgón que lleva a {n} sale de {comisaria} hacia Monteferro. Llega a {lugar} antes que él, en {minutos} minutos, y córtale el paso."
+   ],
+   "frases_furgon_para": [
+    "El furgón frena en seco: le habéis cortado el paso. Los agentes del traslado se bajan con las armas en la mano."
+   ],
+   "frases_comisaria": [
+    "Vas a por {n} a {comisaria}. Dentro hay agentes armados: acaba con ellos y abre los calabozos."
+   ],
+   "frases_rescate": [
+    "Abres la puerta y sale {n}, esposado todavía, con una sonrisa de oreja a oreja: «¡Esto no se me olvida en la vida!». La banda entera lo va a contar durante años.",
+    "{n} salta afuera: «¡Sabía que no me dejarías ahí!». Ahora, a correr: toda la policía viene a por vosotros."
+   ],
+   "frases_banda_alegra": [
+    "Los tuyos lo celebran: con un jefe así, se juegan el cuello a gusto."
+   ],
+   "frases_banda_dolida": [
+    "En la banda se comenta que dejaste tirado a {n}. No sienta bien."
+   ]
+  }
+ ],
+ "funeraria": [
+  {
+   "id": "general",
+   "precio": 1500,
+   "plazo_dias": 7,
+   "banda_lealtad": 4,
+   "olvido_lealtad": 3,
+   "animo": 6,
+   "venganza_fama": 2,
+   "horas": 2,
+   "seg_corto": 4,
+   "seg_medio": 7,
+   "seg_largo": 10,
+   "frases_cae": [
+    "{n} ha caído. Si quieres despedirle como merece, la funeraria del cementerio se encarga del entierro."
+   ],
+   "frases_coche": [
+    "El coche fúnebre entra despacio por la avenida de cipreses. Detrás, a pie, los tuyos.",
+    "Llega el coche fúnebre con el ataúd de {n}. Lo bajan entre cuatro de la banda."
+   ],
+   "frases_banda": [
+    "Vienen {cuantos} de los tuyos, con traje oscuro y gafas de sol. Nadie dice nada.",
+    "La banda entera está aquí: {cuantos}, en silencio, con las manos cruzadas."
+   ],
+   "frases_palabras": [
+    "Todos te miran: te toca decir unas palabras por {n}."
+   ],
+   "frases_recordar": [
+    "Hablas de {n}: de la primera vez que os visteis, de lo que se reía, de lo que hizo por los demás. Alguien deja escapar un sollozo."
+   ],
+   "frases_venganza": [
+    "«Esto no va a quedar así», dices. «Quien le hizo esto lo va a pagar». La banda asiente: lo han oído todos."
+   ],
+   "frases_callar": [
+    "No dices nada. Te quedas mirando el ataúd un buen rato. A veces el silencio lo dice todo."
+   ],
+   "frases_flores": [
+    "Cada uno deja una flor sobre el ataúd. La tuya, la última."
+   ],
+   "frases_tierra": [
+    "Bajan el ataúd. La primera palada de tierra suena hueca. Luego otra, y otra."
+   ],
+   "frases_fin": [
+    "Se acabó. Los tuyos se despiden de ti uno a uno, con un apretón de manos o un abrazo: hoy sois más banda que nunca."
+   ],
+   "frases_olvido": [
+    "Nadie ha despedido a {n}. En la banda se comenta que, si caes, aquí no te llora nadie."
+   ]
+  }
+ ],
+ "astillero": [
+  {
+   "id": "general",
+   "deposito_base": 40,
+   "deposito_por_salud": 0.4,
+   "precio_litro": 1.9,
+   "remolque_precio": 250,
+   "remolque_litros": 20,
+   "sonar_peces_pct": 60,
+   "obra_horas": 2,
+   "lugares": [
+    "nautica_pb",
+    "sl_nautica",
+    "cb_nautica"
+   ],
+   "frases_entrar": [
+    "El astillero huele a resina y a gasóleo. Se oyen lijadoras, martillos y el agua contra el varadero.",
+    "En el varadero hay un velero sobre caballetes y dos operarios lijando el casco. El encargado se limpia las manos para atenderte."
+   ],
+   "frases_montada": [
+    "Sacan {barco} del agua con la grúa y se ponen con {mejora}. A las {hora} está de vuelta en su amarre, con {mejora} de nivel {nivel}.",
+    "{mejora} de nivel {nivel} montado en {barco}. El encargado te da una palmada en el hombro: «Ahora sí que es un barco»."
+   ],
+   "frases_lleno": [
+    "Llenan el depósito de {barco}: {litros} litros de gasóleo, {euros}."
+   ],
+   "frases_seco": [
+    "El motor tose y se para: te has quedado sin gasóleo. Desde el móvil, en Servicios, pide un remolque."
+   ],
+   "frases_remolque": [
+    "Llega la lancha de Salvamento y te remolca hasta {lugar}. Te dejan el barco amarrado con {litros} litros para que no vuelva a pasar."
+   ],
+   "frases_sonar": [
+    "La ecosonda pita: hay un banco de peces justo debajo.",
+    "La ecosonda marca peces a poca profundidad."
+   ]
+  }
+ ],
+ "mejoras_barco": [
+  {
+   "id": "casco",
+   "nombre": "Casco reforzado",
+   "efecto": "blindaje",
+   "niveles": 3,
+   "por_nivel": 25,
+   "precio": 1500,
+   "sonido": "casco_lijado",
+   "desc": "Fibra y resina nuevas en el casco: aguanta más golpes contra las rocas, los muelles y otros barcos."
+  },
+  {
+   "id": "motor_barco",
+   "nombre": "Motor marino",
+   "efecto": "motor",
+   "niveles": 3,
+   "por_nivel": 8,
+   "precio": 2200,
+   "sonido": "helice_montar",
+   "desc": "Más caballos: más velocidad punta y más aceleración. Se oye: el motor suena más agudo."
+  },
+  {
+   "id": "helice",
+   "nombre": "Hélice de alto rendimiento",
+   "efecto": "turbo",
+   "niveles": 2,
+   "por_nivel": 12,
+   "precio": 1200,
+   "sonido": "helice_montar",
+   "desc": "Una hélice de palas mejor torneadas: arranca y acelera mucho mejor, y corre algo más."
+  },
+  {
+   "id": "deposito_barco",
+   "nombre": "Depósito mayor",
+   "efecto": "deposito",
+   "niveles": 2,
+   "por_nivel": 35,
+   "precio": 900,
+   "sonido": "helice_montar",
+   "desc": "Caben más litros de gasóleo: más millas sin repostar. Solo se nota jugando con combustible, que en tu barco se gasta en el mar."
+  },
+  {
+   "id": "sonar",
+   "nombre": "Sonar y ecosonda",
+   "efecto": "sonar",
+   "niveles": 2,
+   "por_nivel": 25,
+   "precio": 1800,
+   "sonido": "ecosonda",
+   "desc": "Pescando desde tu barco, la ecosonda pita cuando hay peces debajo: pican antes y salen peces mejores."
+  },
+  {
+   "id": "luces",
+   "nombre": "Luces de navegación y foco",
+   "efecto": "luces",
+   "niveles": 2,
+   "por_nivel": 50,
+   "precio": 700,
+   "sonido": "foco_barco",
+   "desc": "De noche, las balizas de los muelles y los lugares del mar se oyen desde más lejos: se navega mejor a oscuras."
+  },
+  {
+   "id": "bodega",
+   "nombre": "Bodega con nevera",
+   "efecto": "bodega",
+   "niveles": 2,
+   "por_nivel": 15,
+   "precio": 1100,
+   "sonido": "bodega_cierre",
+   "desc": "El pescado que sacas desde tu barco va en hielo: llega fresco a la lonja y vale más."
+  }
+ ],
+ "espectaculos": [
+  {
+   "id": "general",
+   "plan_dias": 7,
+   "cita_antes": 30,
+   "taquilla_antes": 120,
+   "tarde_max": 20,
+   "animo": 8,
+   "afinidad": 6,
+   "amistad": 6,
+   "viene_pct": 70,
+   "bar_precio": 6,
+   "bis_pct": 50,
+   "seg_corto": 4,
+   "seg_medio": 7,
+   "seg_largo": 10,
+   "frases_taquilla": [
+    "La taquilla de {sala}. Hoy: {funcion}, a las {hora}."
+   ],
+   "frases_publico": [
+    "Entras en {sala}. El público va ocupando las butacas entre murmullos, toses y algún móvil que alguien se apresura a silenciar.",
+    "{sala} está casi llena. Huele a madera vieja y a perfume. Encuentras tu butaca y te sientas."
+   ],
+   "frases_aire_libre": [
+    "{sala} se llena: sillas de tijera, la brisa del mar y gente con abanicos. Encuentras sitio y te sientas."
+   ],
+   "frases_luces": [
+    "Las luces de la sala se apagan poco a poco. Se hace el silencio.",
+    "Suena el tercer aviso y la sala se queda a oscuras."
+   ],
+   "frases_telon": [
+    "Se abre el telón.",
+    "El telón sube despacio."
+   ],
+   "frases_afinan": [
+    "Los músicos afinan sus instrumentos. Alguien prueba el micrófono: «Probando, probando».",
+    "Se oye afinar: una nota larga y, encima, todas las demás."
+   ],
+   "frases_salen": [
+    "{quien} sale al escenario y la sala estalla en aplausos.",
+    "Aparece {quien} entre los focos. La gente se pone en pie."
+   ],
+   "frases_intermedio": [
+    "Se encienden las luces: intermedio de quince minutos. ¿Qué haces?"
+   ],
+   "frases_bar": [
+    "Te tomas algo de pie en el bar del vestíbulo, entre comentarios sobre lo que acabáis de ver."
+   ],
+   "frases_vuelve": [
+    "Suena el aviso y todo el mundo vuelve a su butaca.",
+    "Las luces bajan otra vez: sigue la función."
+   ],
+   "frases_final": [
+    "Termina {funcion}. ¿Cómo lo celebras?"
+   ],
+   "frases_ovacion": [
+    "Te pones en pie y aplaudes a rabiar. Toda la sala te sigue: una ovación que dura minutos.",
+    "Gritas «¡bravo!» con el resto del público mientras saludan una y otra vez."
+   ],
+   "frases_aplauso": [
+    "Aplaudes con los demás mientras saludan.",
+    "Un aplauso largo y cálido. Saludan tres veces antes de que caiga el telón."
+   ],
+   "frases_bis": [
+    "¡Otra, otra! Vuelven a salir: {bis}"
+   ],
+   "frases_sales": [
+    "Sales de {sala} con la función todavía en la cabeza. Son las {hora}."
+   ],
+   "frases_sales_antes": [
+    "Te vas antes de que acabe. En la calle todavía se oye algún aplauso."
+   ],
+   "frases_comp": [
+    "{n} se inclina hacia ti y te susurra: «Esto me está encantando».",
+    "{n} te coge del brazo en el mejor momento y no te suelta hasta el final.",
+    "Notas que {n} se ríe a tu lado, igual que tú, en el mismo sitio."
+   ],
+   "frases_comp_final": [
+    "A la salida, {n} no para de hablar de la función: «Tenemos que repetir».",
+    "{n} sale tarareando y te da las gracias por la tarde."
+   ],
+   "frases_comp_no": [
+    "{n} no puede venir: le pilla en mal momento."
+   ],
+   "frases_comp_viene": [
+    "{n} se apunta: «Ahí estaré». Llega con el tiempo justo y os sentáis juntos."
+   ],
+   "frases_cita_puerta": [
+    "{n} te espera en la puerta de {sala}, con las entradas en la mano: «{funcion}. Empieza a las {hora}».",
+    "En la puerta de {sala} está {n}, que te saluda con la mano: «Venga, que empieza {funcion} a las {hora}»."
+   ],
+   "frases_sin_funcion": [
+    "Hoy no hay ninguna función de ese tipo que podáis ver juntos aquí. La próxima: {cuando}. Quedad para ese día."
+   ],
+   "frases_sin_cartelera": [
+    "En los próximos días no hay ninguna función de ese tipo en la cartelera."
+   ]
+  }
+ ],
+ "salas_espectaculo": [
+  {
+   "id": "teatro_principal",
+   "lugar": "sl_cine",
+   "nombre": "Teatro Principal",
+   "aire_libre": false
+  },
+  {
+   "id": "cine_avenida",
+   "lugar": "cine_pb",
+   "nombre": "Cine Avenida",
+   "aire_libre": false
+  },
+  {
+   "id": "cine_verano",
+   "lugar": "cine_playa",
+   "nombre": "Cine de verano",
+   "aire_libre": true
+  },
+  {
+   "id": "cine_minero",
+   "lugar": "mf_cine",
+   "nombre": "Cine Minero",
+   "aire_libre": false
+  },
+  {
+   "id": "taberna_sirena",
+   "lugar": "taberna_puerto",
+   "nombre": "Taberna La Sirena",
+   "aire_libre": false
+  }
+ ],
+ "funciones": [
+  {
+   "id": "cuatro_bodas",
+   "sala": "teatro_principal",
+   "tipo": "teatro",
+   "genero": "comedia",
+   "titulo": "Cuatro bodas y un notario",
+   "quien": "la compañía Los Cómicos del Muelle",
+   "dias": [
+    "jueves",
+    "viernes",
+    "sábado"
+   ],
+   "hora": "20:30",
+   "horas": 2,
+   "precio": 22,
+   "animo": 9,
+   "bis": "",
+   "desc": "Una comedia de enredo: un notario de pueblo tiene que leer el mismo testamento en cuatro bodas el mismo día.",
+   "partes": [
+    "El notario llega a la primera boda con el maletín equivocado. Lee en voz alta la lista de la compra de su suegra y la sala se viene abajo.",
+    "En la segunda boda, la novia descubre que el testamento le deja una vaca. La vaca, de cartón, entra en escena y no hay quien pare las risas.",
+    "La tercera boda es en un barco que no para de moverse. Los actores se tambalean de un lado a otro y alguien acaba con la tarta en la cabeza.",
+    "En la última boda todo se aclara: el muerto no estaba muerto y quería ver quién iba a su entierro. Final feliz y baile de todo el reparto."
+   ]
+  },
+  {
+   "id": "casa_mareas",
+   "sala": "teatro_principal",
+   "tipo": "teatro",
+   "genero": "drama",
+   "titulo": "La casa de las mareas",
+   "quien": "",
+   "dias": [
+    "martes",
+    "miércoles"
+   ],
+   "hora": "20:30",
+   "horas": 2.5,
+   "precio": 24,
+   "animo": 7,
+   "bis": "",
+   "desc": "Un drama de familia: tres hermanas vuelven a la casa del faro donde su padre desapareció hace veinte años.",
+   "partes": [
+    "Se oye el mar de fondo. Las tres hermanas abren las ventanas de la casa cerrada y el polvo baila en la luz del foco.",
+    "La mayor encuentra las cartas del padre en un baúl. Las lee en voz alta y a cada línea la sala está más callada.",
+    "La pequeña confiesa que vio salir la barca aquella noche y nunca lo dijo. Nadie en el patio de butacas se mueve.",
+    "Las tres encienden juntas la luz del faro, apagada desde entonces. Se hace la oscuridad y solo queda el sonido de las olas."
+   ]
+  },
+  {
+   "id": "puerto_luces",
+   "sala": "teatro_principal",
+   "tipo": "teatro",
+   "genero": "musical",
+   "titulo": "Puerto de Luces",
+   "quien": "la Compañía Lírica de San Lucero",
+   "dias": [
+    "sábado",
+    "domingo"
+   ],
+   "hora": "19:00",
+   "horas": 2.5,
+   "precio": 30,
+   "animo": 10,
+   "bis": "Repiten la canción del muelle y toda la sala la canta con ellos.",
+   "desc": "El musical de la temporada: una pescadera y un marinero, una verbena y una tormenta, con orquesta en directo.",
+   "partes": [
+    "La orquesta arranca con la obertura. Se abre el telón sobre un muelle lleno de redes, faroles y vendedores que cantan sus pregones.",
+    "Él canta desde la cubierta, ella le contesta desde el puesto de pescado. El público marca el ritmo con los pies.",
+    "Llega la tormenta: los tambores retumban, las luces parpadean y todo el reparto baila contra el viento.",
+    "La verbena final: farolillos, un pasodoble y la pareja que por fin se declara en lo alto de una escalera. La sala aplaude a compás."
+   ]
+  },
+  {
+   "id": "carmen",
+   "sala": "teatro_principal",
+   "tipo": "concierto",
+   "genero": "opera",
+   "titulo": "Carmen, de Bizet",
+   "quien": "la Ópera de Cámara del Sur",
+   "dias": [
+    "lunes"
+   ],
+   "hora": "20:00",
+   "horas": 3,
+   "precio": 45,
+   "animo": 10,
+   "bis": "",
+   "desc": "La ópera de siempre, en una versión de cámara: una cigarrera, un soldado y un torero.",
+   "partes": [
+    "Suena el preludio, rápido y alegre. Cuando entra el tema del destino, a más de uno se le pone la piel de gallina.",
+    "La mezzosoprano canta la habanera. Su voz llena el teatro entero sin ningún micrófono.",
+    "El torero hace su entrada con la canción que todo el mundo conoce. Alguien en el gallinero intenta seguirla en voz baja.",
+    "La escena final, a las puertas de la plaza: los dos cantan cada vez más fuerte hasta que todo se rompe. Silencio absoluto antes del aplauso."
+   ]
+  },
+  {
+   "id": "sinfonica",
+   "sala": "teatro_principal",
+   "tipo": "concierto",
+   "genero": "clasica",
+   "titulo": "Las cuatro estaciones",
+   "quien": "la Orquesta Sinfónica de San Lucero",
+   "dias": [
+    "domingo"
+   ],
+   "hora": "12:00",
+   "horas": 1.5,
+   "precio": 18,
+   "animo": 8,
+   "bis": "Tocan otra vez el último movimiento del verano, más rápido todavía.",
+   "desc": "El concierto matinal del domingo: violines, chelos y un clave, y el violín solista de la orquesta.",
+   "partes": [
+    "La primavera: los violines imitan los pájaros y un arroyo. Es como estar en el campo.",
+    "El verano: un calor pesado y, de repente, la tormenta. El arco del solista va tan deprisa que casi no se ve.",
+    "El otoño: una fiesta de vendimia, unos cuantos borrachos y una cacería. Alguien en la sala sonríe sin darse cuenta.",
+    "El invierno: notas cortas como dientes que castañetean y, luego, la lluvia contra la ventana mientras dentro arde el fuego."
+   ]
+  },
+  {
+   "id": "bolsillo",
+   "sala": "cine_avenida",
+   "tipo": "teatro",
+   "genero": "comedia",
+   "titulo": "Teatro de bolsillo: Vecinos de toda la vida",
+   "quien": "",
+   "dias": [
+    "viernes",
+    "sábado"
+   ],
+   "hora": "22:00",
+   "horas": 1.5,
+   "precio": 12,
+   "animo": 7,
+   "bis": "",
+   "desc": "Los viernes y los sábados por la noche, el Cine Avenida aparta la pantalla y hace sitio a una comedia de barrio con tres actores.",
+   "partes": [
+    "Una comunidad de vecinos se reúne en el portal para decidir quién paga la avería del ascensor. Nadie quiere pagar.",
+    "El del segundo propone poner un torno. La del cuarto, una polea. El presidente acaba atrapado en el ascensor.",
+    "Al final, el ascensor lo arregla la portera con una horquilla y todos aplauden como si fuera un milagro."
+   ]
+  },
+  {
+   "id": "medusas",
+   "sala": "cine_verano",
+   "tipo": "concierto",
+   "genero": "pop",
+   "titulo": "Las Medusas en directo",
+   "quien": "Las Medusas",
+   "dias": [
+    "viernes",
+    "sábado",
+    "domingo"
+   ],
+   "hora": "22:30",
+   "horas": 2,
+   "precio": 20,
+   "animo": 9,
+   "bis": "La canción del verano, la que suena en todos los chiringuitos, y la playa entera saltando.",
+   "desc": "El grupo de pop de la costa toca al aire libre en el Cine de verano, con el mar de fondo.",
+   "partes": [
+    "Empiezan con la más bailable y la gente se levanta de las sillas de tijera en cuanto suena la batería.",
+    "La cantante baja del escenario y canta entre el público. Alguien le pide una foto en mitad de la canción.",
+    "Una balada con la guitarra sola. Se encienden las linternas de los móviles como luciérnagas.",
+    "La última sube de ritmo hasta que todo el mundo está bailando y la brisa del mar se lleva las voces."
+   ]
+  },
+  {
+   "id": "noche_flamenca",
+   "sala": "cine_verano",
+   "tipo": "concierto",
+   "genero": "flamenco",
+   "titulo": "Noche flamenca",
+   "quien": "La Niña del Puerto",
+   "dias": [
+    "miércoles",
+    "jueves"
+   ],
+   "hora": "22:30",
+   "horas": 2,
+   "precio": 18,
+   "animo": 9,
+   "bis": "Una bulería improvisada, con todo el público tocando las palmas.",
+   "desc": "Cante, toque y baile al aire libre: guitarra, cajón, palmas y una cantaora del puerto.",
+   "partes": [
+    "El guitarrista abre con una soleá lenta. Nadie habla: solo se oyen las cuerdas y el mar.",
+    "La Niña del Puerto se arranca por alegrías y el cajón y las palmas la siguen. Se oyen los primeros «¡olé!».",
+    "Sale la bailaora. El taconeo retumba en las tablas como si fuera otro instrumento.",
+    "Acaban todos juntos por bulerías, cada vez más deprisa, hasta que el último golpe de tacón deja la noche en silencio."
+   ]
+  },
+  {
+   "id": "grisu",
+   "sala": "cine_minero",
+   "tipo": "concierto",
+   "genero": "rock",
+   "titulo": "Grisú en concierto",
+   "quien": "Grisú",
+   "dias": [
+    "viernes",
+    "sábado"
+   ],
+   "hora": "23:00",
+   "horas": 2,
+   "precio": 15,
+   "animo": 9,
+   "bis": "La canción de la mina, la que cantan los mineros a la salida del turno, con todo el cine coreándola.",
+   "desc": "La banda de rock de Monteferro toca en el Cine Minero: guitarras eléctricas, cascos de minero y canciones de la cuenca.",
+   "partes": [
+    "Se apagan las luces y suena un acople largo. Luego, la batería y las guitarras a todo volumen. El suelo vibra.",
+    "El cantante grita «¡Monteferro!» y el cine entero le contesta. Las primeras filas saltan como una sola persona.",
+    "Un solo de guitarra eterno, con el guitarrista de rodillas al borde del escenario.",
+    "Acaban con la más rápida. Cuando se apagan los amplificadores, a todo el mundo le pitan los oídos."
+   ]
+  },
+  {
+   "id": "teo_sirena",
+   "sala": "taberna_sirena",
+   "tipo": "concierto",
+   "genero": "flamenco",
+   "titulo": "Guitarra en La Sirena",
+   "quien": "Teo",
+   "dias": [
+    "viernes"
+   ],
+   "hora": "21:30",
+   "horas": 1.5,
+   "precio": 5,
+   "animo": 7,
+   "bis": "Una canción que todavía no tiene nombre, la que empezó a escribir esta semana.",
+   "desc": "Los viernes por la noche, Teo, el cartero del puerto, toca la guitarra en la Taberna La Sirena. La entrada es una consumición.",
+   "partes": [
+    "Teo se sienta en un taburete, afina sin prisa y pide silencio con una sonrisa tímida. Los marineros, por una vez, se callan.",
+    "Toca unas rumbas y medio bar acaba dando palmas. Alguien golpea la barra al compás.",
+    "Una canción lenta sobre un barco que no volvió. El tabernero deja de secar vasos."
+   ]
+  }
+ ]
+}

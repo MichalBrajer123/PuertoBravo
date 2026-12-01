@@ -307,6 +307,8 @@ def _zarpar(p, l, modelo, salud=None, nombre=None, propio=None):
     v.rumbo = M.rumbo_a(mar.ancho / 2 - x, mar.alto / 2 - y)
     v.propio = True
     j.barco_actual = propio
+    from . import astillero
+    astillero.al_zarpar(p, v, propio, salud)                     # las mejoras del astillero y el gasóleo que le quedaba (1.8.3)
     p._subir(v, False, callar=True)
     p.son("sirena_barco", cat="interfaz", vol=0.5)
     p.decir(tr('Sueltas amarras a bordo de {nombre} y sales a {nombre2}. Proa al {cardinal}. En el mar llevas el timón tú: izquierda y derecha giran, arriba acelera. Pulsa P para pescar, Tabulador para oír qué hay cerca y L para elegir un rumbo.').format(nombre=(v.nombre), nombre2=(mar.nombre), cardinal=(M.cardinal(v.rumbo))))
@@ -326,7 +328,7 @@ def embarcadero(p, l):
         def f():
             b = j.barcos.pop(k)
             app.cerrar(m)
-            _zarpar(p, l, b["modelo"], b.get("salud"), b.get("nombre"), {"modelo": b["modelo"], "nombre": b.get("nombre")})
+            _zarpar(p, l, b["modelo"], b.get("salud"), b.get("nombre"), {k: x for k, x in b.items() if k not in ("en", "salud")})
         return f
 
     def alquilar():
@@ -397,7 +399,8 @@ def muelle(p, l):
         app.cerrar(m)
         extra = ""
         if j.barco_actual:
-            j.barcos.append({"modelo": j.barco_actual["modelo"], "nombre": j.barco_actual.get("nombre"), "salud": v.salud, "en": dest.id})
+            from . import astillero
+            j.barcos.append(astillero.guardar(j.barco_actual, v, dest.id))      # con sus mejoras y su gasóleo
             extra = tr(' Tu barco queda amarrado en {nombre}.').format(nombre=(dest.nombre))
         j.barco_actual = None
         p.salir_vehiculo(forzado=True)
@@ -406,7 +409,9 @@ def muelle(p, l):
         p.cambiar_mapa(dest.mapa, dest.x, dest.y, None, tr('Atracas y saltas a tierra en {nombre}, {nombre2}.{extra}').format(nombre=(dest.nombre), nombre2=(p.mapas[dest.mapa].nombre), extra=(extra)))
         p.practica_evento("atracar")                             # el tutorial de navegar comprueba que has atracado de verdad
     from . import limpieza
-    m = _menu(p, l, lambda: [Opcion(tr('Atracar y desembarcar en {nombre}').format(nombre=(p.mapas[dest.mapa].nombre)), atracar, ayuda=l.desc)]
+    repostar = [Opcion(lambda: tr("Repostar gasóleo.") + p.combustible_txt(v), p.ast_repostar_mar, callado=True,
+                       ayuda=tr("Llenas el depósito de tu barco en el surtidor del muelle. Con el combustible activado, tu barco gasta en el mar."))] if p.gasta(v) and p.ast_mio(v) else []
+    m = _menu(p, l, lambda: [Opcion(tr('Atracar y desembarcar en {nombre}').format(nombre=(p.mapas[dest.mapa].nombre)), atracar, ayuda=l.desc)] + repostar
               + limpieza.opciones_lugar(p, l, lambda: m.refrescar(False)))      # el contenedor del puerto y la limpieza de la bahía (issue 67)
 
 
@@ -446,6 +451,10 @@ def nautica(p, l):
     ops = [Opcion(tr('{nombre}: {precio} euros').format(nombre=(mo['nombre']), precio=(mo['precio'])), comprar(mo), ayuda=ficha_vehiculo.ayuda_compra(p, mo)) for mo in p.datos["vehiculos"] if mo.get("barco") and mo.get("precio")]
     from . import pecios
     ops.append(pecios.opcion_nautica(p))                         # el equipo de buceo con propulsor (issue 58)
+    from . import astillero
+    ast = astillero.opcion_nautica(p, l, Menu, Opcion)           # el astillero: mejoras para tu barco (1.8.3)
+    if ast is not None:
+        ops.insert(0, ast)
     _menu(p, l, ops, tr("F1 dice cómo es cada embarcación, su ficha técnica y cómo queda frente a la tuya"))
 
 
@@ -707,7 +716,9 @@ def cine(p, l):
             p.j.salud = min(p.j.salud_max, p.j.salud + 10)
             p.son("lugar_cine", cat="interfaz")
             p.app.decir(tr('Hoy ponen {choice} Sales dos horas después, a las {hora_txt}.').format(choice=(random.choice(PELICULAS)), hora_txt=(p.hora_txt())), True)
-    _menu(p, l, [Opcion(tr('Ver la película de hoy: {precio} euros').format(precio=(p.precio('cine', 12))), ver, ayuda=tr("Pasan dos horas y recuperas un poco de salud."))])
+    from . import espectaculos                                   # el teatro y los conciertos de esta sala (1.8.3)
+    m = _menu(p, l, lambda: espectaculos.opciones_lugar(p, l, Menu, Opcion, lambda: m and p.app.cerrar(m))
+              + [Opcion(tr('Ver la película de hoy: {precio} euros').format(precio=(p.precio('cine', 12))), ver, ayuda=tr("Pasan dos horas y recuperas un poco de salud."))])
 
 
 def hotel(p, l):
@@ -794,4 +805,6 @@ def taberna(p, l):
                   "entrar a buscarle a un local, seguir a su recadero hasta la guarida, dar un escarmiento sin matar, recuperar algo robado o proteger a alguien. Cada contrato cumplido hace los siguientes más difíciles y mejor pagados."))]
     from . import loteria as lot
     ops.append(lot.opcion_en_local(p, l))
-    _menu(p, l, ops)
+    from . import espectaculos                                   # los conciertos de la taberna, si los tiene (1.8.3)
+    ops[0:0] = espectaculos.opciones_lugar(p, l, Menu, Opcion, lambda: p.app.cerrar(m))
+    m = _menu(p, l, ops)

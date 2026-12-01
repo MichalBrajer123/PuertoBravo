@@ -2093,6 +2093,9 @@
 ", con {n} balas": [
 "juego/calle.py"
 ],
+", con {quien}": [
+"juego/espectaculos.py"
+],
 ", contenido para adultos": [
 "juego/catalogo_sonidos.py"
 ],
@@ -2266,6 +2269,12 @@
 ],
 ", lo que llevas": [
 "juego/menus_vida_prot.py"
+],
+", lo trasladan el día {d}": [
+"juego/detenidos.py"
+],
+", lo trasladan hoy": [
+"juego/detenidos.py"
 ],
 ", mañana": [
 "juego/menus_justicia.py"
@@ -2914,8 +2923,12 @@
 "editor/esquema.py"
 ],
 "1 euro": [
+"juego/astillero.py",
 "juego/biblioteca.py",
+"juego/detenidos.py",
+"juego/espectaculos.py",
 "juego/estadio.py",
+"juego/funeraria.py",
 "juego/iglesias.py",
 "juego/justicia.py",
 "juego/ocio.py",
@@ -3254,6 +3267,10 @@
 "juego/iglesias.py",
 "data/datos/iglesias.json"
 ],
+"A la salida, {n} no para de hablar de la función: «Tenemos que repetir».": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
+],
 "A la sartén": [
 "editor/esquema.py"
 ],
@@ -3574,6 +3591,9 @@
 "A unos cuarenta kilómetros.": [
 "data/datos/museos.json"
 ],
+"A veces no hace falta decir nada.": [
+"juego/funeraria.py"
+],
 "A ver si arreglan de una vez el reloj de la plaza.": [
 "data/datos/gente.json"
 ],
@@ -3871,6 +3891,10 @@
 "Abres la persiana de {lugar}, cuentas la caja y esperas al primer cliente.": [
 "data/datos/vida.json"
 ],
+"Abres la puerta y sale {n}, esposado todavía, con una sonrisa de oreja a oreja: «¡Esto no se me olvida en la vida!». La banda entera lo va a contar durante años.": [
+"juego/detenidos.py",
+"data/datos/foro_183.json"
+],
 "Abres la puerta y {n} está en el salón. Os mira a los dos, recoge el bolso y sale sin decir palabra.": [
 "juego/convivencia.py",
 "data/datos/vida.json"
@@ -4028,8 +4052,14 @@
 "Acaban": [
 "editor/esquema_vuelo.py"
 ],
+"Acaban con la más rápida. Cuando se apagan los amplificadores, a todo el mundo le pitan los oídos.": [
+"data/datos/foro_183.json"
+],
 "Acaban de salir hacia Las Naves. Páralos como sea.": [
 "data/mods/bahia_del_ocaso.json"
+],
+"Acaban todos juntos por bulerías, cada vez más deprisa, hasta que el último golpe de tacón deja la noche en silencio.": [
+"data/datos/foro_183.json"
 ],
 "Acabar con quien lo guarda y recuperar un objeto": [
 "editor/esquema.py"
@@ -4646,14 +4676,29 @@
 "Agarrarle": [
 "juego/menus_justicia.py"
 ],
+"Agente con escopeta": [
+"juego/detenidos.py"
+],
+"Agente de guardia": [
+"juego/detenidos.py"
+],
 "Agente de la Unidad Borrasca": [
 "data/datos/gente.json"
 ],
 "Agente de la Unidad Especial": [
 "data/datos/gente.json"
 ],
+"Agente del traslado": [
+"juego/detenidos.py"
+],
+"Agentes de guardia en la comisaría": [
+"editor/esquema_foro_183.py"
+],
 "Agentes que aparecen cerca y se quedan quietos, sin buscarte.": [
 "juego/menus_trucos.py"
+],
+"Agentes que escoltan el furgón": [
+"editor/esquema_foro_183.py"
 ],
 "Agentes que salen del control": [
 "editor/esquema_policia.py"
@@ -4824,6 +4869,7 @@
 "juego/respuestas_datos1.py"
 ],
 "Ahora no": [
+"juego/espectaculos.py",
 "juego/honrado.py",
 "juego/menus.py",
 "juego/menus_actualizar.py",
@@ -5070,6 +5116,9 @@
 "Al aceptarlo": [
 "editor/esquema_vuelo.py"
 ],
+"Al aire libre": [
+"editor/esquema_foro_183.py"
+],
 "Al aire libre, sin policía detrás y a pie: descansar ocho horas, guardar la partida o abrir su armario.": [
 "data/datos/trucos.json"
 ],
@@ -5192,6 +5241,9 @@
 "Al entrar bajo techo, el helicóptero te pierde de vista.": [
 "juego/calle.py"
 ],
+"Al entrar en el astillero": [
+"editor/esquema_foro_183.py"
+],
 "Al entrar en el cementerio": [
 "editor/esquema_museos.py"
 ],
@@ -5216,6 +5268,9 @@
 ],
 "Al final te enseña el discurso en una servilleta llena de tachones.": [
 "data/datos/escenas_privadas.json"
+],
+"Al final, el ascensor lo arregla la portera con una horquilla y todos aplauden como si fuera un milagro.": [
+"data/datos/foro_183.json"
 ],
 "Al final, la Vía Láctea cruza la cúpula de lado a lado, con un murmullo grave que alguien de la fila de atrás confunde con su estómago.": [
 "data/datos/museos.json"
@@ -6186,6 +6241,9 @@
 "Amistad que da ir con un amigo": [
 "editor/esquema_estadio_universidad.py"
 ],
+"Amistad que gana un amigo": [
+"editor/esquema_foro_183.py"
+],
 "Amistad que hace falta para llamar a un amigo": [
 "editor/esquema_ocio.py"
 ],
@@ -6449,6 +6507,9 @@
 "Antes dejábamos la puerta abierta. Ahora, dos cerrojos.": [
 "juego/respuestas_datos1.py"
 ],
+"Antes del traslado. Más agentes y más búsqueda que el furgón, pero se puede hacer cualquier día.": [
+"juego/detenidos.py"
+],
 "Antes el puerto daba de comer a media ciudad.": [
 "juego/respuestas_datos1.py"
 ],
@@ -6610,6 +6671,10 @@
 "Aparece una diana: dispara hacia el lado por el que suena.": [
 "juego/catalogo_sonidos.py"
 ],
+"Aparece {quien} entre los focos. La gente se pone en pie.": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
+],
 "Aparecen al instante, sin esperar a que llegues": [
 "editor/esquema.py"
 ],
@@ -6661,8 +6726,18 @@
 "Aplaudes con los demás mientras los jugadores saludan.": [
 "juego/menus_estadio.py"
 ],
+"Aplaudes con los demás mientras saludan.": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
+],
 "Aplaudir a los jugadores": [
 "juego/menus_estadio.py"
+],
+"Aplaudir con los demás": [
+"juego/espectaculos.py"
+],
+"Aplausos en el teatro": [
+"juego/catalogo_sonidos.py"
 ],
 "Aplicado: %s.": [
 "servidor/nucleo.py"
@@ -7534,6 +7609,12 @@
 "Asaltar el almacén: {mercancia}, con {n} vigilantes": [
 "juego/tactica.py"
 ],
+"Asaltar el furgón del traslado": [
+"juego/detenidos.py"
+],
+"Asaltar la comisaría": [
+"juego/detenidos.py"
+],
 "Asaltar y producir": [
 "editor/esquema_tactica.py"
 ],
@@ -7832,6 +7913,9 @@
 ],
 "Atraca": [
 "juego/partida.py"
+],
+"Atraca tu barco en un muelle de aquí para traerlo al astillero. Los barcos se compran en la náutica.": [
+"juego/astillero.py"
 ],
 "Atraca un banco.": [
 "juego/extras2.py"
@@ -8703,6 +8787,10 @@
 "Bajada de bandera": [
 "data/mods/noches_de_neon.json"
 ],
+"Bajan el ataúd. La primera palada de tierra suena hueca. Luego otra, y otra.": [
+"juego/funeraria.py",
+"data/datos/foro_183.json"
+],
 "Bajan los puños. Les tomas el nombre y los mandas a casa.": [
 "juego/agente.py",
 "data/datos/vida.json"
@@ -9200,6 +9288,9 @@
 ],
 "Bate de béisbol": [
 "data/datos/armas.json"
+],
+"Batería, bajo y una guitarra distorsionada: suena el rock.": [
+"juego/catalogo_sonidos.py"
 ],
 "Bates el récord de una prueba": [
 "editor/esquema_ocio.py"
@@ -9732,6 +9823,13 @@
 ],
 "Bodega Villaseca": [
 "data/datos/mapas/villaseca.json"
+],
+"Bodega con nevera": [
+"juego/astillero.py",
+"data/datos/foro_183.json"
+],
+"Bodega: el pescado vale más": [
+"editor/esquema_foro_183.py"
 ],
 "Bodegas Hermanos Olmedo": [
 "data/mods/valdeolmos.json"
@@ -10270,6 +10368,9 @@
 "Buscar una versión nueva del juego e instalarla, y elegir de dónde se actualiza: el servidor del juego, GitHub, los dos o una dirección tuya.": [
 "juego/menus_juego.py"
 ],
+"Buscar vuestras butacas": [
+"data/datos/adultos.json"
+],
 "Buscas a {alias}, {nombre}, por {delito}. Se le vio por {donde}. {desc} Vivo, {vivo} euros; como sea, {muerto}. Tienes hasta el día {dia}.": [
 "juego/recompensas.py"
 ],
@@ -10413,6 +10514,10 @@
 ],
 "Caben la mitad más de balas, así que recargas menos veces. Se pierde con el arma si te detienen.": [
 "juego/menus_juego.py"
+],
+"Caben más litros de gasóleo: más millas sin repostar. Solo se nota jugando con combustible, que en tu barco se gasta en el mar.": [
+"juego/astillero.py",
+"data/datos/foro_183.json"
 ],
 "Caben más litros, así que repostas menos veces. Solo se nota jugando con combustible. Al llenarlo, el surtidor tarda más.": [
 "data/datos/vida.json"
@@ -10571,6 +10676,9 @@
 "Cada fase se trabaja como una reparación, paso a paso, y cuesta sus piezas.": [
 "juego/menus_taller.py"
 ],
+"Cada función puede decir el suyo.": [
+"editor/esquema_foro_183.py"
+],
 "Cada herramienta tiene su sitio.": [
 "juego/menus_taller.py"
 ],
@@ -10636,6 +10744,9 @@
 ],
 "Cada nivel cuesta este precio multiplicado por el número del nivel.": [
 "editor/esquema.py"
+],
+"Cada nivel cuesta lo de este por el número del nivel.": [
+"editor/esquema_foro_183.py"
 ],
 "Cada nivel hace que dé más.": [
 "juego/locales.py"
@@ -10812,6 +10923,10 @@
 "Cada uno corre la suya, con 50 euros de apuesta, y quien haga mejor tiempo se lleva el bote.": [
 "juego/ocio.py"
 ],
+"Cada uno deja una flor sobre el ataúd. La tuya, la última.": [
+"juego/funeraria.py",
+"data/datos/foro_183.json"
+],
 "Cada uno en su casa.": [
 "juego/respuestas_datos1.py"
 ],
@@ -10933,6 +11048,9 @@
 ],
 "Cae la tarde y se acaba la jornada.": [
 "juego/ocio_juegos.py"
+],
+"Cae uno de los tuyos": [
+"editor/esquema_foro_183.py"
 ],
 "Caer al agua": [
 "editor/esquema_vehiculos.py"
@@ -11381,6 +11499,9 @@
 ],
 "Cambia cómo percibes lo que te rodea y lo que sientes. Los sonidos se deforman, el tiempo se estira y las emociones se vuelven muy intensas, buenas o malas.": [
 "data/datos/sustancias.json"
+],
+"Cambia cómo se cuenta la llegada: sillas de tijera y la brisa del mar.": [
+"editor/esquema_foro_183.py"
 ],
 "Cambia cómo te hablan los demás y cómo te habla el juego: bienvenido o bienvenida, el sobrino o la sobrina de Encarna. La historia y todo lo demás son iguales.": [
 "juego/menus_vida.py"
@@ -11859,6 +11980,9 @@
 "Cantas las coplas con los vecinos, aunque no te sabes la letra entera.": [
 "juego/menus_iglesia.py"
 ],
+"Cante, toque y baile al aire libre: guitarra, cajón, palmas y una cantaora del puerto.": [
+"data/datos/foro_183.json"
+],
 "Cantera de San Fausto": [
 "data/mods/rocaviva.json"
 ],
@@ -11969,6 +12093,9 @@
 ],
 "Caracteres de los jefes": [
 "editor/esquema_honrado.py"
+],
+"Carcajadas que suben, se contagian y se apagan: una comedia.": [
+"juego/catalogo_sonidos.py"
 ],
 "Carga": [
 "editor/esquema_imperio.py",
@@ -12100,6 +12227,9 @@
 ],
 "Carmen Ríos": [
 "data/datos/justicia.json"
+],
+"Carmen, de Bizet": [
+"data/datos/foro_183.json"
 ],
 "Carne a la brasa para camioneros hambrientos.": [
 "data/datos/ciudad.json"
@@ -12328,6 +12458,9 @@
 "Cartas que se reparten": [
 "juego/catalogo_sonidos.py"
 ],
+"Cartelera de {sala}": [
+"juego/espectaculos.py"
+],
 "Carteles de personas buscadas y avisos. Intro para leerlo.": [
 "juego/sistemas.py"
 ],
@@ -12477,6 +12610,16 @@
 ],
 "Casco hundido": [
 "juego/catalogo_sonidos.py"
+],
+"Casco reforzado": [
+"juego/astillero.py",
+"data/datos/foro_183.json"
+],
+"Casco reforzado, motor, hélice, depósito mayor, sonar, luces y bodega con nevera, para tus barcos amarrados en esta localidad. Cada mejora tiene su precio y se nota al navegar.": [
+"juego/astillero.py"
+],
+"Casco: aguanta más golpes": [
+"editor/esquema_foro_183.py"
 ],
 "Casero": [
 "juego/extras2.py"
@@ -13516,9 +13659,11 @@
 ],
 "Cine Avenida": [
 "data/datos/ciudad.json",
+"data/datos/foro_183.json",
 "data/mods/rocaviva.json"
 ],
 "Cine Minero": [
+"data/datos/foro_183.json",
 "data/datos/mapas/monteferro.json"
 ],
 "Cine al aire libre con sillas de tijera y olor a mar.": [
@@ -13528,7 +13673,8 @@
 "data/mods/bahia_del_ocaso.json"
 ],
 "Cine de verano": [
-"data/datos/ciudad.json"
+"data/datos/ciudad.json",
+"data/datos/foro_183.json"
 ],
 "Cine en casa": [
 "data/datos/vida_protagonista.json"
@@ -14376,6 +14522,9 @@
 "Comentan que va a llover toda la semana.": [
 "juego/sistemas.py"
 ],
+"Comentar la función con {n}": [
+"juego/espectaculos.py"
+],
 "Comentáis la primera parte.": [
 "juego/menus_estadio.py"
 ],
@@ -14512,6 +14661,9 @@
 ],
 "Como 20:00.": [
 "editor/esquema_iglesias.py"
+],
+"Como 20:30.": [
+"editor/esquema_foro_183.py"
 ],
 "Como 23:30.": [
 "editor/esquema_tren.py"
@@ -14947,6 +15099,9 @@
 "Compras fichas con efectivo, juegas poco y cobras como premio. Se pierde un {entero} por ciento por el camino, y aquí no se blanquean más de {entero2} euros al día": [
 "juego/menus_capo.py"
 ],
+"Compras la entrada y eliges con quién vas. Si falta un rato, esperas en la sala.": [
+"juego/espectaculos.py"
+],
 "Compras las deudas de {dueno} al banco y a los proveedores. No puede pagarte: firma y {local} pasa a ser tuyo.": [
 "data/datos/vida.json"
 ],
@@ -15228,6 +15383,9 @@
 "Con cero, la fama no cuenta.": [
 "editor/esquema_banda_propia.py"
 ],
+"Con cero, nadie se va.": [
+"editor/esquema_foro_183.py"
+],
 "Con cero, nadie te invita.": [
 "editor/esquema.py"
 ],
@@ -15237,6 +15395,9 @@
 "Con cero, no es delito.": [
 "editor/esquema_vehiculos_calle.py",
 "editor/esquema_vida_protagonista.py"
+],
+"Con cero, no hay bar.": [
+"editor/esquema_foro_183.py"
 ],
 "Con cero, no hay premio.": [
 "editor/esquema_vida_protagonista.py"
@@ -15344,6 +15505,9 @@
 ],
 "Con el cielo despejado": [
 "editor/esquema_noches.py"
+],
+"Con el combustible activado, tu barco gasta gasóleo en el mar. Aquí se llena; en el mar, en los muelles.": [
+"juego/astillero.py"
 ],
 "Con el contenido para adultos activado": [
 "herramientas/generar_datos.py"
@@ -15614,6 +15778,9 @@
 "Con imagen negativa, de menos.": [
 "editor/esquema_vida_protagonista.py"
 ],
+"Con intermedio": [
+"editor/esquema_foro_183.py"
+],
 "Con izquierda y derecha pasas por los caballos. La cuota dice cuánto te pagan por cada euro: cuanto más alta, menos favorito.": [
 "juego/ocio.py"
 ],
@@ -15869,6 +16036,9 @@
 ],
 "Con las manos, que es un momento": [
 "juego/menus_museo.py"
+],
+"Con las mejoras del astillero que lleva.": [
+"juego/ficha_vehiculo.py"
 ],
 "Con las mejoras del taller que lleva.": [
 "juego/ficha_vehiculo.py"
@@ -16179,6 +16349,9 @@
 "Con si, quien trabaja de mecánico en un taller puede reparar el coche de otro jugador que llega a ese taller, atender los avisos de avería que piden los demás desde el móvil (arreglarlo en la carretera o remolcarlo a un taller) y unirse a otro mecánico en una reparación grande. El servidor pone el precio, cobra al cliente, paga a los mecánicos según lo que ha hecho cada uno y deja el coche arreglado; comprueba que todos estén en el mismo taller y que el trabajo esté hecho. Si no hay nadie de mecánico, los talleres reparan como siempre. Hace falta la versión 1.8.1 del juego o una posterior. Con no, todo sigue como antes.": [
 "servidor/opciones.py"
 ],
+"Con su artículo si lo lleva: la compañía Los Cómicos del Muelle. Vacío, nadie en particular.": [
+"editor/esquema_foro_183.py"
+],
 "Con su artículo si lo lleva: un abogado de oficio, el Despacho Altamira.": [
 "editor/esquema_mejoras.py"
 ],
@@ -16359,10 +16532,16 @@
 "Con sí, que es lo de serie, al nivel más alto llegan furgones blindados con agentes muy armados, en el mar te persiguen lanchas de la policía, y la policía corta con controles las carreteras que salen de la localidad: para salir hay que romperlos o despistarlos antes. Con no, el nivel más alto es como antes. En un servidor con policía común no sale.": [
 "juego/menus_juego.py"
 ],
+"Con sí, que es lo de serie, cuando cae uno de tu banda (defendiendo un barrio, en una pelea o en un asalto), en el cementerio la funeraria le organiza el entierro: el coche fúnebre, las campanas, los tuyos, unas palabras que eliges, las flores y la tierra, por partes y con sonido. Despedirle sube tu ánimo y la lealtad de la banda; si pasan los días y nadie le despide, la banda lo nota. Con no, quien cae se va sin más, como antes. En un servidor en línea no hay.": [
+"juego/menus_juego.py"
+],
 "Con sí, que es lo de serie, cuando caminas solo con la U hasta el destino del GPS, antes de cruzar una calzada o una vía te paras en la acera a que pase el coche o el tren que viene, y sigues cuando no hay peligro. Nunca te para encima de una vía ni en medio de la calzada: si ya estás en ella, terminas de cruzar. Si te busca la policía, no se para nunca. Con no, sigues andando sin esperar, y tienes que estar atent[o|a] tú al tráfico.": [
 "juego/menus_juego.py"
 ],
 "Con sí, que es lo de serie, cuando corres una carrera, de una misión o en el sitio de carreras, el piloto del GPS va a toda velocidad y no espera en rojo, como los rivales, aunque lo tengas en modo normal; lo dice al empezar. Con no, en las carreras también manda el modo que elijas con Mayúsculas Y, y en normal o con prisa para en los semáforos, aunque así es más fácil perder. Fuera de las carreras manda siempre tu modo, también en las misiones contra el reloj.": [
+"juego/menus_juego.py"
+],
+"Con sí, que es lo de serie, cuando detienen a uno de tu banda te llega un aviso al móvil con la comisaría, la fianza y el día del traslado a Monteferro. En Tu banda, en los tuyos detenidos, decides: pagar la fianza en persona en el mostrador de esa comisaría, mandarle un abogado (el de pago le saca al día siguiente; el de oficio, gratis, acorta la espera), esperar a que salga solo, o ir a por él: el día del traslado, cortarle el paso al furgón; antes, entrar en la comisaría. Son misiones jugadas, con agentes armados y la policía detrás. Sacarle sube su lealtad y la de toda la banda, más a tiros; dejarle tirado las baja, y quien sale muy quemado se va. Con no, una detención es unos días fuera y vuelve solo, como antes. En un servidor en línea, la banda la lleva el servidor.": [
 "juego/menus_juego.py"
 ],
 "Con sí, que es lo de serie, cuando te buscan mucho y vas en un vehículo la policía se adelanta mirando hacia dónde vas: corta la calle por delante con patrullas cruzadas, y lo avisa el juego con los metros y el nombre de la calle; el control suena desde donde está. Puedes desviarte antes de llegar o romperlo a toda velocidad, pero te hace daño y sube la búsqueda. Otras veces una patrulla tira una banda de pinchos en tu carril: cámbiate de carril o gira; si la pisas, revienta una rueda, el coche frena peor y no pasa de media velocidad. Los neumáticos reforzados del taller aguantan mejor. Con no, nada de esto. En un servidor con policía común no sale.": [
@@ -16389,6 +16568,9 @@
 "Con sí, que es lo de serie, en algunos coches aparcados se ve algo de valor desde la ventanilla, como un portátil o una cámara, que te llevas si robas el coche o rompiendo la ventanilla; alguno tiene la puerta sin el seguro echado, y otros algún golpe. Cada plaza cambia cada día. Mirar por la ventanilla, con Mayúsculas I, dice además el modelo, el color, cómo está y si tiene alarma, con esta opción o sin ella. Con no, los coches aparcados son como antes. En un servidor en línea no hay nada que coger dentro.": [
 "juego/menus_juego.py"
 ],
+"Con sí, que es lo de serie, en el Teatro Principal de San Lucero, el Cine Avenida, el Cine de verano, el Cine Minero y la Taberna La Sirena hay cartelera: comedia, drama y musical; conciertos de pop, rock, flamenco, música clásica y ópera, cada uno sus días y a su hora. En la taquilla compras la entrada para ti o también para tu pareja, quien va contigo o un amigo, y la función se vive por partes y con sonido: el público, el telón o la orquesta que afina, cada parte con su música, las risas o los aplausos, el intermedio y el final, con la ovación y a veces un bis. Intro adelanta, N repite, Tabulador dice el momento y Escape sale. Sube el ánimo y acerca a quien va contigo. Ir al teatro y a un concierto son además planes de Vida social: se queda para una función de la cartelera y cuenta como una cita. Con no, los cines ponen su película como siempre. En un servidor en línea la entrada es gratis.": [
+"juego/menus_juego.py"
+],
 "Con sí, que es lo de serie, en el menú de cada negocio tuyo (comprado, tomado o del crimen) aparece Ceder el negocio: renuncias a él sin desmantelarlo, con su gente en sus puestos y tus mejoras, y vuelve a su dueño de antes, a la banda de antes o a quienes lo llevan. Dejas de cobrarlo y de pagar impuestos por él; a cambio ganas prestigio y fama en la calle, la gente lo recuerda y, si lo llevaste el tiempo suficiente, te pagan por la marca que dejaste. En un servidor en línea vuelve a estar en venta, sin dinero, y el prestigio sale de cuánto tiempo fue tuyo allí. Con no, no aparece.": [
 "juego/menus_juego.py"
 ],
@@ -16405,6 +16587,9 @@
 "juego/menus_juego.py"
 ],
 "Con sí, que es lo de serie, en las iglesias se entra: la misa a sus horas, más los domingos, vivida por partes y con su sonido (las campanas, el órgano, las lecturas, la homilía, la colecta, la paz, la comunión y la bendición); la confesión, que cuenta lo que de verdad has hecho y nunca te denuncia; velas, rezos y donativos; las fiestas del patrón con su procesión por las calles; el coro; los bautizos y funerales de los vecinos; y la boda por la iglesia si estáis prometidos. Para quien va por el lado oscuro, forzar el cepillo y una congregación de puerta abierta que blanquea donativos. Con no, las iglesias son monumentos con su campana, como antes. En un servidor en línea no hay colecta, donativos, boda, cepillo ni congregación.": [
+"juego/menus_juego.py"
+],
+"Con sí, que es lo de serie, en las náuticas de Puerto Bravo, San Lucero y Cala Brava hay astillero: a tu barco, amarrado en esa localidad, le montas casco reforzado (aguanta más golpes), motor (más velocidad y aceleración), hélice (acelera mucho mejor), depósito mayor, sonar (pescando desde tu barco, pican antes y salen peces mejores), luces (de noche, las balizas del mar se oyen desde más lejos) y bodega con nevera (el pescado vale más). Cada mejora tiene su precio y su sonido, va con el barco y sale en su ficha técnica. Si además juegas con combustible, tu barco gasta gasóleo en el mar: se llena en el astillero, se reposta en los muelles y, si te quedas seco, Salvamento te remolca desde el móvil, en Servicios, la asistencia. Con no, los barcos van de serie, como antes, y no gastan. En un servidor en línea no hay astillero.": [
 "juego/menus_juego.py"
 ],
 "Con sí, que es lo de serie, en las tiendas de ropa te cortan el pelo y te arreglan la barba, en los bazares de la playa y oriental te tatúas (por zonas, con su dolor, y para siempre salvo con el láser de la Clínica La Colina), y el pelo y la barba crecen con los días. La estética es para todos: depilación, uñas y maquillaje en el salón de belleza de Las Torres, en la peluquería de Modas Carmela y en la clínica, o gratis en casa; el vello vuelve con los días como la barba crece (en las protagonistas, como la barba en los protagonistas), las uñas se estropean y el maquillaje dura el día. La gente lo nota: los peatones, tu pareja, tu banda y quien te entrevista para un contrato fijo lo comentan; según el estilo, impones más en la calle o das mejor o peor impresión en la entrevista. En el baño de casa te afeitas, te depilas, te arreglas las uñas, te maquillas y te miras al espejo. Con no, nada de esto. En un servidor en línea se hace igual, y los demás oyen tu aspecto con Mayúsculas J.": [
@@ -16500,6 +16685,9 @@
 "juego/misvehiculos.py",
 "juego/misvehiculos.py"
 ],
+"Con teatro o concierto, se queda para una función de la cartelera de ese tipo, en la puerta un rato antes, y se vive en la sala.": [
+"editor/esquema_foro_183.py"
+],
 "Con tener salud y a los míos cerca, ya está cumplido.": [
 "juego/respuestas_datos2.py"
 ],
@@ -16532,6 +16720,9 @@
 ],
 "Con tu pareja, {n}: dos entradas, {euros}": [
 "juego/menus_estadio.py"
+],
+"Con tu pareja, {n}: dos entradas, {e}": [
+"juego/espectaculos.py"
 ],
 "Con tu vehículo averiado o muy dañado, a tu lado. El aviso les llega a quienes están de mecánico en esta localidad; uno viene y te lo arregla allí o te lo remolca a un taller. El precio lo pone el servidor. Si nadie lo acepta a tiempo, viene la grúa de siempre.": [
 "juego/taller_red.py"
@@ -16644,6 +16835,9 @@
 "Con {n}, que va contigo: dos entradas, {euros}": [
 "juego/menus_estadio.py"
 ],
+"Con {n}, que va contigo: dos entradas, {e}": [
+"juego/espectaculos.py"
+],
 "Con {n}.": [
 "editor/esquema.py",
 "editor/esquema.py",
@@ -16715,6 +16909,12 @@
 ],
 "Concha nacarada": [
 "data/mods/isla_de_los_vientos.json"
+],
+"Concierto": [
+"editor/esquema_foro_183.py"
+],
+"Concierto en {sala}: {funcion}": [
+"juego/espectaculos.py"
 ],
 "Concurso: aciertas": [
 "editor/esquema_vida_protagonista.py"
@@ -17934,6 +18134,9 @@
 "Cuando cesan los tiros, Brígida lee los once nombres sin que le tiemble la voz. Rufino ya no está a su lado: ha cogido el coche y ha salido detrás de la Villa Ortigosa.": [
 "data/mods/rocaviva.json"
 ],
+"Cuando detengan a alguno, te llegará un aviso al móvil.": [
+"juego/detenidos.py"
+],
 "Cuando el cargador se vacía, la R recarga. La V te dice cuántas balas te quedan.": [
 "data/datos/misiones.json"
 ],
@@ -18115,6 +18318,9 @@
 "Cuatro amigos pasan la noche en una cabaña de Fuentefría. Algo ronda fuera.": [
 "data/datos/vida_protagonista.json"
 ],
+"Cuatro bodas y un notario": [
+"data/datos/foro_183.json"
+],
 "Cuatro bombeos con su crujido y el siseo del aceite: se sube algo pesado, una caja de cambios o un muelle.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -18279,6 +18485,9 @@
 "data/datos/vida.json"
 ],
 "Cuerdas graves que crecen y un golpe de timbal: empieza una película o una serie en la tele.": [
+"juego/catalogo_sonidos.py"
+],
+"Cuerdas que tocan una frase en un salón con eco: un concierto de música clásica.": [
 "juego/catalogo_sonidos.py"
 ],
 "Cuerno del Diablo": [
@@ -18568,6 +18777,9 @@
 "Cuánto da cada nivel, en tanto por ciento": [
 "editor/esquema.py"
 ],
+"Cuánto da cada nivel, por ciento": [
+"editor/esquema_foro_183.py"
+],
 "Cuánto da que hablar, en puntos de delito": [
 "editor/esquema_honrado.py"
 ],
@@ -18604,6 +18816,9 @@
 ],
 "Cuánto más cuenta un delito por cada punto de antecedentes, por ciento": [
 "editor/esquema_honrado.py"
+],
+"Cuánto más salen los peces de más valor con el sonar, por ciento": [
+"editor/esquema_foro_183.py"
 ],
 "Cuánto pagan hoy por la mercancía en cada barrio de esta localidad, y vender aquí lo que te sobra.": [
 "juego/tactica.py"
@@ -20140,6 +20355,10 @@
 "De noche, en el muelle. {n} vigila desde la esquina.": [
 "data/datos/vida_protagonista.json"
 ],
+"De noche, las balizas de los muelles y los lugares del mar se oyen desde más lejos: se navega mejor a oscuras.": [
+"juego/astillero.py",
+"data/datos/foro_183.json"
+],
 "De noche, quién va muy borracho o muy colocado, por ciento": [
 "editor/esquema_defensa.py"
 ],
@@ -20198,6 +20417,7 @@
 "De qué va": [
 "editor/esquema_estadio_universidad.py",
 "editor/esquema_estadio_universidad.py",
+"editor/esquema_foro_183.py",
 "editor/esquema_museos.py",
 "editor/esquema_vida_protagonista.py",
 "editor/esquema_vida_protagonista.py",
@@ -20344,6 +20564,9 @@
 ],
 "Decenas de perros esperando a alguien. Aquí puedes adoptar un compañero que te avise del peligro y encuentre objetos por el olfato.": [
 "data/datos/ciudad.json"
+],
+"Decide la música y el público que suenan en cada parte.": [
+"editor/esquema_foro_183.py"
 ],
 "Decide lo que se oye al cocinar. Lo que no lleva fuego no se quema.": [
 "editor/esquema.py"
@@ -21138,6 +21361,9 @@
 "Depósito de combustible mayor": [
 "data/datos/vida.json"
 ],
+"Depósito de gasóleo: {c} litros, {h}.": [
+"juego/astillero.py"
+],
 "Depósito lleno": [
 "editor/esquema_vehiculos_calle.py"
 ],
@@ -21150,6 +21376,10 @@
 "Depósito lleno. Te quedan {dinero} euros.": [
 "juego/vuelo.py"
 ],
+"Depósito mayor": [
+"juego/astillero.py",
+"data/datos/foro_183.json"
+],
 "Depósito municipal de cisternas": [
 "data/mods/bahia_del_ocaso.json"
 ],
@@ -21158,6 +21388,9 @@
 ],
 "Depósito: caben más litros de combustible": [
 "editor/esquema.py"
+],
+"Depósito: más litros de gasóleo": [
+"editor/esquema_foro_183.py"
 ],
 "Depósito: sacar un tren vacío": [
 "juego/ferrocarril.py"
@@ -21390,6 +21623,9 @@
 ],
 "Desde allí arriba se veía todo: las barcas que volvían a la lonja, las gaviotas peleándose por las tripas del pescado y, al fondo, la línea gris donde el cielo y el agua se confundían en los días malos.": [
 "data/datos/estadio_universidad.json"
+],
+"Desde aquí mismo. El de pago le saca mañana; el de oficio no cobra, pero solo acorta la espera.": [
+"juego/detenidos.py"
 ],
 "Desde aquí no sale ninguna carretera para los camiones.": [
 "juego/trabajos.py"
@@ -21665,6 +21901,9 @@
 ],
 "Despedir a los guardaespaldas": [
 "juego/menus_lugares.py"
+],
+"Despedir a los tuyos que caen": [
+"juego/menus_juego.py"
 ],
 "Despedir a tus guardaespaldas: llevas {sum}": [
 "juego/menus_extra.py"
@@ -22818,6 +23057,9 @@
 "Dos cortes secos y el racimo que cae en el cubo.": [
 "juego/catalogo_sonidos.py"
 ],
+"Dos de ellos, con escopeta.": [
+"editor/esquema_foro_183.py"
+],
 "Dos de {banda} han pasado por {negocio}: quieren {euros} euros cada semana «por protección». Tienes {dias} días para contestar; está en el móvil, en Vida, reputación y consecuencias, Asuntos pendientes.": [
 "juego/honrado.py",
 "data/datos/vida.json"
@@ -23175,6 +23417,7 @@
 "editor/esquema_banda_propia.py",
 "editor/esquema_defensa.py",
 "editor/esquema_estadio_universidad.py",
+"editor/esquema_foro_183.py",
 "editor/esquema_golpes.py",
 "editor/esquema_honrado.py",
 "editor/esquema_iglesias.py",
@@ -23304,6 +23547,9 @@
 "Días de gracia pasado el plazo": [
 "editor/esquema_tactica.py"
 ],
+"Días de la semana": [
+"editor/esquema_foro_183.py"
+],
 "Días de lo que da que vale una marca perfecta": [
 "editor/esquema_mejoras.py"
 ],
@@ -23403,6 +23649,9 @@
 "Días hasta que el pelo de siempre está sin arreglar": [
 "editor/esquema_vida_protagonista.py"
 ],
+"Días hasta que lo trasladan a la prisión": [
+"editor/esquema_foro_183.py"
+],
 "Días hasta que puedes volver a reclutar": [
 "editor/esquema_banda_propia.py"
 ],
@@ -23441,6 +23690,9 @@
 ],
 "Días por debajo de los cuales la pena es una multa": [
 "editor/esquema_justicia.py"
+],
+"Días por delante que se ven en la cartelera y se puede quedar": [
+"editor/esquema_foro_183.py"
 ],
 "Días que aguanta": [
 "editor/esquema.py"
@@ -23526,6 +23778,9 @@
 "Días que no quiere volver a quedar contigo tras un plantón": [
 "editor/esquema.py"
 ],
+"Días que pasa dentro si nadie hace nada, como poco": [
+"editor/esquema_foro_183.py"
+],
 "Días que pasa desmantelada, como poco": [
 "editor/esquema.py"
 ],
@@ -23572,6 +23827,9 @@
 ],
 "Días que te recuerda un local atracado, como poco": [
 "editor/esquema.py"
+],
+"Días que tiene la banda paciencia para que le despidas": [
+"editor/esquema_foro_183.py"
 ],
 "Días que tiene que haber sido tuyo para que haya recompensa": [
 "editor/esquema_mejoras.py"
@@ -24415,6 +24673,9 @@
 "El agua apaga {vehiculo} antes de que reviente.": [
 "data/datos/vehiculos_calle.json"
 ],
+"El agua contra el varadero, gaviotas, martillazos y una radial a lo lejos: estás en el astillero de una náutica.": [
+"juego/catalogo_sonidos.py"
+],
 "El agua de la manguera golpea a alguien y chorrea: lo has empapado.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -24626,6 +24887,25 @@
 "El aspecto y lo que dice la gente": [
 "editor/esquema_vida_protagonista.py"
 ],
+"El astillero": [
+"juego/catalogo_sonidos.py"
+],
+"El astillero de {lugar}": [
+"juego/astillero.py"
+],
+"El astillero huele a resina y a gasóleo. Se oyen lijadoras, martillos y el agua contra el varadero.": [
+"juego/astillero.py",
+"data/datos/foro_183.json"
+],
+"El astillero: mejorar tu barco": [
+"juego/astillero.py"
+],
+"El astillero: mejoras para tu barco": [
+"juego/menus_juego.py"
+],
+"El astillero: números y frases": [
+"editor/esquema_foro_183.py"
+],
 "El astrolabio de oro": [
 "data/datos/museos.json"
 ],
@@ -24660,6 +24940,9 @@
 ],
 "El autor del juego no se hace responsable del contenido que se comparte en estos sitios ni de lo que pase en ellos. Todo lo que hay aquí lo gestionan los usuarios y no tiene que ver con el proyecto. El autor solo da visibilidad a los recursos que crean los jugadores.": [
 "data/datos/comunidad.json"
+],
+"El aviso al móvil al detenerle": [
+"editor/esquema_foro_183.py"
 ],
 "El aviso cuando llega y no estás": [
 "editor/esquema.py"
@@ -24807,6 +25090,10 @@
 "El bingo y casino de San Lucero. Lo controla El Caimán, el jefe de Los Lagartos.": [
 "data/datos/mapas/san_lucero.json"
 ],
+"El bis": [
+"editor/esquema_foro_183.py",
+"editor/esquema_foro_183.py"
+],
 "El blindado está cargando en la sede. Tú lo sacas y nosotros lo escondemos entre la chatarra. Te va a seguir hasta el ejército.": [
 "data/mods/bahia_del_ocaso.json"
 ],
@@ -24942,6 +25229,9 @@
 ],
 "El cantante baja sin dar las gracias. La propina, eso sí, es de las buenas.": [
 "data/mods/noches_de_neon.json"
+],
+"El cantante grita «¡Monteferro!» y el cine entero le contesta. Las primeras filas saltan como una sola persona.": [
+"data/datos/foro_183.json"
 ],
 "El cantinero": [
 "data/mods/penas_altas.json",
@@ -25189,6 +25479,13 @@
 "El coche está en el elevador.": [
 "juego/menus_taller.py"
 ],
+"El coche fúnebre": [
+"juego/catalogo_sonidos.py"
+],
+"El coche fúnebre entra despacio por la avenida de cipreses. Detrás, a pie, los tuyos.": [
+"juego/funeraria.py",
+"data/datos/foro_183.json"
+],
 "El coche más rápido de la comarca. Frena tarde y acelera pronto.": [
 "data/mods/motor_y_asfalto.json"
 ],
@@ -25320,6 +25617,9 @@
 ],
 "El concejal sabe lo que llevas. Veinte mil euros si esos papeles no llegan a la imprenta. Piénsalo.": [
 "data/datos/misiones_extra2.json"
+],
+"El concierto matinal del domingo: violines, chelos y un clave, y el violín solista de la orquesta.": [
+"data/datos/foro_183.json"
 ],
 "El conducto es estrecho y huele a grasa. Al fondo se oye el viento de la calle.": [
 "data/datos/justicia.json"
@@ -25584,6 +25884,9 @@
 "data/datos/misiones_extra3.json",
 "data/datos/misiones_extra3.json"
 ],
+"El del segundo propone poner un torno. La del cuarto, una polea. El presidente acaba atrapado en el ascensor.": [
+"data/datos/foro_183.json"
+],
 "El dependiente se cruza de brazos: «Para ti está cerrado».": [
 "juego/honrado.py",
 "data/datos/vida.json"
@@ -25593,6 +25896,8 @@
 "data/datos/vehiculos_calle.json"
 ],
 "El depósito está lleno.": [
+"juego/astillero.py",
+"juego/astillero.py",
 "juego/combustible.py",
 "juego/combustible.py",
 "juego/vuelo.py",
@@ -25698,6 +26003,9 @@
 "El doble si le dejas seguir y te paga tributo.": [
 "editor/esquema_locales.py"
 ],
+"El doble si te pones en pie a aplaudir.": [
+"editor/esquema_foro_183.py"
+],
 "El dormitorio": [
 "editor/esquema.py"
 ],
@@ -25779,6 +26087,12 @@
 ],
 "El ensayo del coro, momento a momento": [
 "editor/esquema_iglesias.py"
+],
+"El entierro": [
+"editor/esquema_foro_183.py"
+],
+"El entierro de {n}": [
+"juego/funeraria.py"
 ],
 "El escape deportivo petardea al levantar el pie del acelerador: unos estallidos secos y graves.": [
 "juego/catalogo_sonidos.py"
@@ -25914,6 +26228,12 @@
 "El final del cuento vuelve justo en medio de un beso. Lo notas por la risa que os obliga a separaros. «Mañana», promete {n}. «Es un loro. Puede esperar.»": [
 "data/datos/relatos_privados.json"
 ],
+"El final: cómo lo celebras": [
+"editor/esquema_foro_183.py"
+],
+"El foco del barco": [
+"juego/catalogo_sonidos.py"
+],
 "El fondo de cada sitio: la ciudad, el mar, los pájaros, la lluvia, los truenos y las campanas. Al cambiarlo suena una muestra. Cámbialo con las flechas izquierda y derecha.": [
 "juego/menus_juego.py"
 ],
@@ -25965,6 +26285,16 @@
 "El furgón de los sobornos": [
 "data/mods/rocaviva.json"
 ],
+"El furgón de {n}": [
+"juego/detenidos.py"
+],
+"El furgón del traslado": [
+"juego/catalogo_sonidos.py"
+],
+"El furgón frena en seco: le habéis cortado el paso. Los agentes del traslado se bajan con las armas en la mano.": [
+"juego/detenidos.py",
+"data/datos/foro_183.json"
+],
 "El furgón oscuro de la unidad de asalto de la policía. Solo sale con el nivel de búsqueda más alto, y dentro vienen tres agentes con fusil.": [
 "data/datos/vehiculos.json"
 ],
@@ -25974,6 +26304,16 @@
 ],
 "El furgón para en la cancela. Un funcionario abre las puertas de atrás y pasa una linterna por encima de los cestos.": [
 "data/datos/justicia.json"
+],
+"El furgón que lleva a {n} sale de {comisaria} hacia Monteferro. Llega a {lugar} antes que él, en {minutos} minutos, y córtale el paso.": [
+"juego/detenidos.py",
+"data/datos/foro_183.json"
+],
+"El furgón sale el día {d}, no hoy.": [
+"juego/detenidos.py"
+],
+"El furgón se para": [
+"editor/esquema_foro_183.py"
 ],
 "El furtivo": [
 "data/datos/misiones_extra2.json"
@@ -25987,7 +26327,7 @@
 "El fútbol del Atlético Bravo": [
 "editor/esquema_vida_protagonista.py"
 ],
-"El fútbol en el Estadio Municipal, las clases y los exámenes de la universidad y la sala de la biblioteca. El público del estadio, el aula y la sala de la biblioteca se repiten sin corte: el final debe empalmar con el principio.": [
+"El fútbol en el Estadio Municipal, el teatro y los conciertos, las clases y los exámenes de la universidad y la sala de la biblioteca. El público del estadio y de la sala, el aula y la sala de la biblioteca se repiten sin corte: el final debe empalmar con el principio.": [
 "juego/catalogo_sonidos.py"
 ],
 "El fútbol en el estadio o por la radio, las clases y los exámenes de la universidad y los libros de la biblioteca. Dentro, F1 dice estas teclas.": [
@@ -26008,6 +26348,9 @@
 "El gas pimienta: números y frases": [
 "editor/esquema_defensa.py",
 "editor/esquema_defensa.py"
+],
+"El gasóleo y el remolque": [
+"editor/esquema_foro_183.py"
 ],
 "El gato de transmisiones": [
 "data/datos/talleres.json"
@@ -26096,6 +26439,9 @@
 "El grupo de misión está otra vez completo.": [
 "juego/enlinea.py"
 ],
+"El grupo de pop de la costa toca al aire libre en el Cine de verano, con el mar de fondo.": [
+"data/datos/foro_183.json"
+],
 "El grupo se aburre.": [
 "juego/menus_museo.py"
 ],
@@ -26144,6 +26490,9 @@
 ],
 "El guepardo": [
 "data/datos/vida_protagonista.json"
+],
+"El guitarrista abre con una soleá lenta. Nadie habla: solo se oyen las cuerdas y el mar.": [
+"data/datos/foro_183.json"
 ],
 "El hablador": [
 "editor/esquema.py"
@@ -26386,6 +26735,12 @@
 "El interior": [
 "data/datos/talleres.json"
 ],
+"El intermedio": [
+"editor/esquema_foro_183.py"
+],
+"El invierno: notas cortas como dientes que castañetean y, luego, la lluvia contra la ventana mientras dentro arde el fuego.": [
+"data/datos/foro_183.json"
+],
 "El jefe de estación levanta la paleta y toca el silbato: sal cuando quieras.": [
 "data/datos/ferrocarril.json"
 ],
@@ -26543,6 +26898,9 @@
 "El juzgado ha fijado la firma de tu divorcio con {n}. Ve a {juzgado} antes de {dias} días, o se firmará sin ti.": [
 "juego/divorcio.py",
 "data/datos/mejoras_foro.json"
+],
+"El la del oboe y todos los instrumentos encima: va a empezar un concierto o un musical.": [
+"juego/catalogo_sonidos.py"
 ],
 "El laboratorio de {casa} ha ardido. {n} sale con quemaduras y los vecinos llaman a la policía.": [
 "juego/capo.py",
@@ -26842,6 +27200,10 @@
 "El motor tose y se para: te has quedado sin combustible.": [
 "juego/catalogo_sonidos.py"
 ],
+"El motor tose y se para: te has quedado sin gasóleo. Desde el móvil, en Servicios, pide un remolque.": [
+"juego/astillero.py",
+"data/datos/foro_183.json"
+],
 "El motor vibra bajo los pies y las olas golpean el casco con un ritmo lento.": [
 "juego/trabajos_mundo.py",
 "data/datos/trabajos_mundo.json"
@@ -26901,6 +27263,9 @@
 "juego/museos.py",
 "data/datos/museos.json"
 ],
+"El musical de la temporada: una pescadera y un marinero, una verbena y una tormenta, con orquesta en directo.": [
+"data/datos/foro_183.json"
+],
 "El más cercano: ": [
 "juego/destinos.py"
 ],
@@ -26950,6 +27315,9 @@
 "El nombre de la banda tiene que tener al menos tres letras.": [
 "servidor/nucleo.py"
 ],
+"El nombre de un sonido del juego, como helice_montar, casco_lijado, ecosonda, foco_barco o bodega_cierre.": [
+"editor/esquema_foro_183.py"
+],
 "El nombre de un sonido del juego.": [
 "editor/esquema_trucos.py"
 ],
@@ -26961,6 +27329,9 @@
 ],
 "El nombre tal cual: Los Calaveras, Los Lagartos, Los Barrenos, Los Tiburones o Los Cuervos, o el de una banda de la sección Bandas.": [
 "editor/esquema.py"
+],
+"El notario llega a la primera boda con el maletín equivocado. Lee en voz alta la lista de la compra de su suegra y la sala se viene abajo.": [
+"data/datos/foro_183.json"
 ],
 "El notario llega en autobús y hay vecinos que no quieren que llegue a firmar.": [
 "data/datos/misiones_extra2.json"
@@ -27009,6 +27380,9 @@
 ],
 "El orujo del Bodeguero es lo único que se vende aquí en invierno. Llévale estas botellas a Amparo, a El Ancla, y quédate dos para ti.": [
 "data/mods/costa_dorada.json"
+],
+"El otoño: una fiesta de vendimia, unos cuantos borrachos y una cacería. Alguien en la sala sonríe sin darse cuenta.": [
+"data/datos/foro_183.json"
 ],
 "El otro aparato pasa rozándote. La torre te abre un expediente.": [
 "juego/vuelo.py",
@@ -27174,6 +27548,10 @@
 ],
 "El pesado": [
 "data/mods/noches_de_neon.json"
+],
+"El pescado que sacas desde tu barco va en hielo: llega fresco a la lonja y vale más.": [
+"juego/astillero.py",
+"data/datos/foro_183.json"
 ],
 "El pescado, del día y a la plancha. No hay más secreto.": [
 "juego/respuestas_datos1.py"
@@ -27441,6 +27819,9 @@
 "El péndulo de Foucault": [
 "data/datos/museos.json"
 ],
+"El público en la sala": [
+"juego/catalogo_sonidos.py"
+],
 "El público se oye desde la calle": [
 "editor/esquema_estadio_universidad.py"
 ],
@@ -27559,6 +27940,9 @@
 ],
 "El reloj, el día y la ciudad son los mismos para todos": [
 "juego/menus_vida_prot.py"
+],
+"El remolque de Salvamento": [
+"editor/esquema_foro_183.py"
 ],
 "El remolque de los Naranjos": [
 "data/datos/vida.json"
@@ -27907,6 +28291,9 @@
 "juego/convivencia.py",
 "data/datos/vida.json"
 ],
+"El sonar encuentra peces": [
+"editor/esquema_foro_183.py"
+],
 "El sonido de ambiente del barrio, uno por línea: amb_playa. De noche, en un barrio así, la noche es en la playa.": [
 "editor/esquema_noches.py"
 ],
@@ -28027,6 +28414,13 @@
 "El telégrafo ya está al tope.": [
 "juego/faenas.py"
 ],
+"El telón": [
+"juego/catalogo_sonidos.py"
+],
+"El telón sube despacio.": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
+],
 "El tendero repasa la cuenta: son {total} y llevas {dinero}. Te faltan {falta}. Devuelve algo de la cesta.": [
 "juego/compra.py",
 "data/datos/vida.json"
@@ -28124,6 +28518,9 @@
 ],
 "El toque doble: estás apuntando bien, o el barrido de la fuerza pasa por el punto justo. Pulsa Intro.": [
 "juego/catalogo_sonidos.py"
+],
+"El torero hace su entrada con la canción que todo el mundo conoce. Alguien en el gallinero intenta seguirla en voz baja.": [
+"data/datos/foro_183.json"
 ],
 "El tornero te avisa: sin acero no hay armas.": [
 "data/datos/vida.json"
@@ -28326,6 +28723,9 @@
 ],
 "El verano es para los de fuera. Los de aquí trabajamos.": [
 "juego/respuestas_datos1.py"
+],
+"El verano: un calor pesado y, de repente, la tormenta. El arco del solista va tan deprisa que casi no se ve.": [
+"data/datos/foro_183.json"
 ],
 "El vestuario: estilo y citas": [
 "editor/esquema.py",
@@ -28897,6 +29297,12 @@
 "editor/esquema.py",
 "editor/esquema_tactica.py"
 ],
+"Empieza el asalto a la comisaría": [
+"editor/esquema_foro_183.py"
+],
+"Empieza el asalto al furgón": [
+"editor/esquema_foro_183.py"
+],
 "Empieza el concurso": [
 "editor/esquema_vida_protagonista.py"
 ],
@@ -28995,6 +29401,9 @@
 ],
 "Empieza una temporada": [
 "editor/esquema_estadio_universidad.py"
+],
+"Empiezan con la más bailable y la gente se levanta de las sillas de tijera en cuanto suena la batería.": [
+"data/datos/foro_183.json"
 ],
 "Empiezan las turbulencias": [
 "editor/esquema_vuelo.py"
@@ -29644,6 +30053,10 @@
 "En el vagón {vagon} una señora se ha mareado. Que la esperen en {estacion}: avisa al puesto de mando.": [
 "data/datos/ferrocarril.json"
 ],
+"En el varadero hay un velero sobre caballetes y dos operarios lijando el casco. El encargado se limpia las manos para atenderte.": [
+"juego/astillero.py",
+"data/datos/foro_183.json"
+],
 "En ellas se trabaja con sus pasillos de verdad.": [
 "editor/esquema_locales.py"
 ],
@@ -29898,6 +30311,10 @@
 "En la bahía vive una familia de delfines mulares. Se llaman entre ellos con silbidos, cada uno con el suyo.": [
 "data/datos/museos.json"
 ],
+"En la banda se comenta que dejaste tirado a {n}. No sienta bien.": [
+"juego/detenidos.py",
+"data/datos/foro_183.json"
+],
 "En la bocamina hay un piquete: los mineros están en huelga contra la compañía de Belmonte. Nadie baja.": [
 "juego/trabajos_mundo.py",
 "data/datos/trabajos_mundo.json"
@@ -29988,6 +30405,9 @@
 ],
 "En la colina riegan los jardines mientras aquí hacemos cola con garrafas.": [
 "juego/respuestas_datos2.py"
+],
+"En la comisaría, en su mostrador, aparece la opción de pagar su fianza. Sale contigo.": [
+"juego/detenidos.py"
 ],
 "En la despensa": [
 "editor/esquema.py"
@@ -30132,6 +30552,10 @@
 "En la puerta de la desaladora hay una cisterna de las suyas, llena, esperando para subir a regar setos a Los Miradores.": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"En la puerta de {sala} está {n}, que te saluda con la mano: «Venga, que empieza {funcion} a las {hora}».": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
+],
 "En la puerta del ayuntamiento hay tres hombres que no son funcionarios.": [
 "data/datos/misiones_extra2.json"
 ],
@@ -30150,6 +30574,9 @@
 "En la salida, con {n_riv} {v}. Son {len} puntos. Preparad[o|a].": [
 "juego/misiones.py"
 ],
+"En la segunda boda, la novia descubre que el testamento le deja una vaca. La vaca, de cartón, entra en escena y no hay quien pare las risas.": [
+"data/datos/foro_183.json"
+],
 "En la taquilla hay un cartel con tu cara. Mejor no.": [
 "juego/menus_lugares.py"
 ],
@@ -30164,6 +30591,9 @@
 ],
 "En la verbena del año pasado bailé hasta las cinco. Con mi rodilla. Estuve una semana sin poder bajar la escalera, pero mereció la pena.": [
 "juego/respuestas_datos1.py"
+],
+"En la última boda todo se aclara: el muerto no estaba muerto y quería ver quién iba a su entierro. Final feliz y baile de todo el reparto.": [
+"data/datos/foro_183.json"
 ],
 "En las afueras, al pie de la presa: una terminal pequeña y la pista de los hidroaviones contra incendios. Salen aviones de pasajeros a las otras ciudades, y se alquilan avionetas y helicópteros.": [
 "data/mods/rocaviva.json"
@@ -30253,6 +30683,10 @@
 ],
 "En los pasos de sigilo. Agachado y andando te oyen a 2,6 metros; de pie, a 6; corriendo, a 11.": [
 "editor/esquema.py"
+],
+"En los próximos días no hay ninguna función de ese tipo en la cartelera.": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
 ],
 "En los pulsos. Sin valor, su habilidad.": [
 "editor/esquema_ocio.py"
@@ -31624,11 +32058,17 @@
 "Entrar en {nombre} sin empezar ninguna": [
 "juego/partida.py"
 ],
+"Entrar juntos": [
+"juego/espectaculos.py"
+],
 "Entrar juntos al partido": [
 "juego/menus_estadio.py"
 ],
 "Entrar juntos: dos entradas, {euros}": [
 "juego/menus_estadio.py"
+],
+"Entrar juntos: dos entradas, {e}": [
+"juego/espectaculos.py"
 ],
 "Entrar volando bajo": [
 "editor/esquema_vuelo.py"
@@ -31638,6 +32078,9 @@
 ],
 "Entras en la banda como miembro. La invitación caduca a los tres minutos.": [
 "juego/menus_enlinea.py"
+],
+"Entras en la sala": [
+"editor/esquema_foro_183.py"
 ],
 "Entras en la tormenta": [
 "editor/esquema_vuelo.py"
@@ -31657,6 +32100,9 @@
 "Entras en una banda": [
 "editor/esquema_justicia.py"
 ],
+"Entras en una sala al aire libre": [
+"editor/esquema_foro_183.py"
+],
 "Entras en una zona de aire revuelto: agárrate.": [
 "juego/vuelo.py",
 "data/datos/vida.json"
@@ -31674,6 +32120,10 @@
 ],
 "Entras en {nombre}.": [
 "juego/partida.py"
+],
+"Entras en {sala}. El público va ocupando las butacas entre murmullos, toses y algún móvil que alguien se apresura a silenciar.": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
 ],
 "Entras o sales de una iglesia: la puerta de madera gruesa cruje en los goznes y se cierra con un golpe hondo.": [
 "juego/catalogo_sonidos.py"
@@ -32893,6 +33343,9 @@
 "Ese día no hay taller.": [
 "editor/esquema_justicia.py"
 ],
+"Ese día se puede asaltar el furgón; antes, la comisaría.": [
+"editor/esquema_foro_183.py"
+],
 "Ese día, aquí, en {iglesia}.": [
 "juego/menus_iglesia.py"
 ],
@@ -33226,6 +33679,9 @@
 "juego/golpes.py",
 "data/datos/vida.json"
 ],
+"Espera que queda con el abogado de oficio, por ciento": [
+"editor/esquema_foro_183.py"
+],
 "Espera un momento.": [
 "juego/gente.py",
 "juego/menus_adultos.py",
@@ -33250,6 +33706,9 @@
 "Esperando a que acaben los demás: faltan {n}.": [
 "juego/online.py"
 ],
+"Esperar a que salga": [
+"juego/detenidos.py"
+],
 "Esperar a que se apague la luz de la garita": [
 "data/datos/justicia.json"
 ],
@@ -33267,6 +33726,9 @@
 ],
 "Esperaré {tiempo_txt} más como mucho. {salir} deja de esperar y sale al menú principal.": [
 "juego/reconexion.py"
+],
+"Esperas a que siga.": [
+"juego/espectaculos.py"
 ],
 "Esperas a que vuelvan los equipos.": [
 "juego/menus_estadio.py"
@@ -33570,7 +34032,7 @@
 "Estadio Municipal": [
 "data/datos/ciudad.json"
 ],
-"Estadio, universidad y biblioteca": [
+"Estadio, teatro, conciertos, universidad y biblioteca": [
 "juego/catalogo_sonidos.py"
 ],
 "Estado": [
@@ -35148,6 +35610,9 @@
 "Fama en la calle por entregar uno de mercancía ilegal": [
 "editor/esquema_tactica.py"
 ],
+"Fama en la calle por sacarle a tiros": [
+"editor/esquema_foro_183.py"
+],
 "Fama en la calle que baja cada día con los chavales del barrio": [
 "editor/esquema_honrado.py"
 ],
@@ -35177,6 +35642,9 @@
 ],
 "Fama inicial en la calle": [
 "editor/esquema.py"
+],
+"Fama por prometer que no quedará así": [
+"editor/esquema_foro_183.py"
 ],
 "Fama que da": [
 "editor/esquema_vida_protagonista.py"
@@ -35508,6 +35976,15 @@
 "Fianza de base, en euros": [
 "editor/esquema_justicia.py"
 ],
+"Fianza de más por cada nivel de rango": [
+"editor/esquema_foro_183.py"
+],
+"Fianza de un novato": [
+"editor/esquema_foro_183.py"
+],
+"Fianza en la prisión, por ciento de la de la comisaría": [
+"editor/esquema_foro_183.py"
+],
 "Fianza que devuelves al recuperar la casa, en días de renta": [
 "editor/esquema.py"
 ],
@@ -35515,11 +35992,18 @@
 "juego/justicia.py",
 "data/datos/justicia.json"
 ],
+"Fibra y resina nuevas en el casco: aguanta más golpes contra las rocas, los muelles y otros barcos.": [
+"juego/astillero.py",
+"data/datos/foro_183.json"
+],
 "Ficha de {nombre}: {texto}": [
 "juego/enlinea.py"
 ],
 "Ficha limpia": [
 "juego/extras2.py"
+],
+"Ficha técnica": [
+"juego/astillero.py"
 ],
 "Ficha técnica: ": [
 "juego/misvehiculos.py"
@@ -35812,6 +36296,10 @@
 "juego/agente.py",
 "data/datos/vida.json"
 ],
+"Firmas, pagas y esperas en el banco del pasillo. {n} sale con una bolsa de plástico con sus cosas y te da un abrazo que no se acaba.": [
+"juego/detenidos.py",
+"data/datos/foro_183.json"
+],
 "Firmas. El bolígrafo es bueno; la tinta, no tanto.": [
 "data/datos/misiones_honrada.json"
 ],
@@ -35834,6 +36322,9 @@
 ],
 "Firmáis sin papeles. Tres apretones de manos, y ninguno sincero.": [
 "data/datos/misiones_extra2.json"
+],
+"Flamenco": [
+"juego/catalogo_sonidos.py"
 ],
 "Flecha abajo": [
 "juego/ayuda.py",
@@ -36100,6 +36591,7 @@
 "editor/esquema.py",
 "editor/esquema_banda_propia.py",
 "editor/esquema_defensa.py",
+"editor/esquema_foro_183.py",
 "editor/esquema_iglesias.py",
 "editor/esquema_imperio.py",
 "editor/esquema_imperio.py",
@@ -36811,6 +37303,15 @@
 ],
 "Funciona. Ha contestado {v}, con el modelo {mod}, en {v2:.1f} segundos. Ha dicho: {respuesta}": [
 "juego/ia.py"
+],
+"Funciones de teatro y conciertos": [
+"editor/esquema_foro_183.py"
+],
+"Función de teatro o concierto": [
+"editor/esquema_foro_183.py"
+],
+"Función en {sala}: {funcion}": [
+"juego/espectaculos.py"
 ],
 "Fundación de los Museos de la Costa": [
 "data/datos/vida.json"
@@ -37728,6 +38229,12 @@
 "Gravedad máxima de la falta que encubren": [
 "editor/esquema_honrado.py"
 ],
+"Grisú": [
+"data/datos/foro_183.json"
+],
+"Grisú en concierto": [
+"data/datos/foro_183.json"
+],
 "Gritar para espantar a los peatones": [
 "juego/mando.py"
 ],
@@ -37750,6 +38257,10 @@
 ],
 "Gritas y se va": [
 "editor/esquema_defensa.py"
+],
+"Gritas «¡bravo!» con el resto del público mientras saludan una y otra vez.": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
 ],
 "Grito": [
 "juego/catalogo_sonidos.py"
@@ -37993,6 +38504,9 @@
 "Guardar partida. Elige una ranura": [
 "juego/menus_juego.py"
 ],
+"Guardar silencio": [
+"juego/funeraria.py"
+],
 "Guardar toda la mercancía que llevas: {carga} unidades": [
 "juego/mochila.py"
 ],
@@ -38029,6 +38543,9 @@
 ],
 "Guardas en el armario {n} unidades de mercancía.": [
 "juego/mochila.py"
+],
+"Guardas silencio": [
+"editor/esquema_foro_183.py"
 ],
 "Guardas {_cuantos} en la nevera: {cad_txt}.": [
 "juego/compra.py"
@@ -38133,6 +38650,9 @@
 "Guisos de puchero y menú del día. Aquí comen los del periódico.": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"Guitarra en La Sirena": [
+"data/datos/foro_183.json"
+],
 "Gustos": [
 "editor/esquema_noches.py",
 "editor/esquema_noches.py",
@@ -38163,6 +38683,7 @@
 "data/datos/comunidad.json"
 ],
 "Género": [
+"editor/esquema_foro_183.py",
 "editor/esquema_iglesias.py",
 "editor/esquema_justicia.py",
 "editor/esquema_vida_protagonista.py",
@@ -38392,6 +38913,10 @@
 ],
 "Hablas con {nombre}, {apodo}. {c}": [
 "juego/menus_justicia.py"
+],
+"Hablas de {n}: de la primera vez que os visteis, de lo que se reía, de lo que hizo por los demás. Alguien deja escapar un sollozo.": [
+"juego/funeraria.py",
+"data/datos/foro_183.json"
 ],
 "Hablas diez minutos. Dices nombres, fechas y cantidades. Nadie tose.": [
 "data/datos/misiones_honrada.json"
@@ -38631,6 +39156,9 @@
 "Hacerlo tuyo": [
 "juego/menus_trucos.py"
 ],
+"Haceros un sitio cerca del escenario": [
+"data/datos/adultos.json"
+],
 "Hacerte las uñas": [
 "juego/menus_vida_prot.py"
 ],
@@ -38780,6 +39308,10 @@
 ],
 "Han sacado cuatro cajas de archivo y las han cargado en una furgoneta, camino del ayuntamiento.": [
 "data/mods/bahia_del_ocaso.json"
+],
+"Han trasladado a {n} a Monteferro. Ahora solo un abogado le saca antes de tiempo.": [
+"juego/detenidos.py",
+"data/datos/foro_183.json"
 ],
 "Han venido preguntando por ti. Están en la escombrera, esperando a que oscurezca.": [
 "data/mods/penas_altas.json"
@@ -39851,6 +40383,9 @@
 "Hielo picado y pescado fresco. Aquí se vende y se compra.": [
 "juego/sistemas.py"
 ],
+"Hielo que cae y una escotilla que se cierra: la bodega de tu barco.": [
+"juego/catalogo_sonidos.py"
+],
 "Hierba": [
 "data/datos/adultos.json"
 ],
@@ -39980,8 +40515,14 @@
 "Hombre: módulo de hombres": [
 "editor/esquema_justicia.py"
 ],
+"Honorarios del abogado, por ciento de lo que cobra en un juicio": [
+"editor/esquema_foro_183.py"
+],
 "Honrado y sin perder la tarde.": [
 "data/datos/vida.json"
+],
+"Hora": [
+"editor/esquema_foro_183.py"
 ],
 "Hora a la que abre": [
 "editor/esquema.py",
@@ -40262,6 +40803,8 @@
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema_estadio_universidad.py",
+"editor/esquema_foro_183.py",
+"editor/esquema_foro_183.py",
 "editor/esquema_vida_protagonista.py"
 ],
 "Horas que dura el día en la exposición": [
@@ -40383,6 +40926,9 @@
 ],
 "Horas que se puede esperar sentado a la misa siguiente": [
 "editor/esquema_iglesias.py"
+],
+"Horas que tarda cada mejora": [
+"editor/esquema_foro_183.py"
 ],
 "Horas: {n}. Intro las hace pasar": [
 "juego/menus_trucos.py"
@@ -40596,6 +41142,9 @@
 "Hoy la bata la llevas tú. {n} se queja de un dolor que cambia de sitio cada vez que lo encuentras.": [
 "data/datos/noches.json"
 ],
+"Hoy le trasladan": [
+"editor/esquema_foro_183.py"
+],
 "Hoy los de fuera pagan al {pct} por ciento": [
 "juego/menus_imperio.py"
 ],
@@ -40629,6 +41178,9 @@
 "Hoy no hay concurso: ponen la repetición de un documental.": [
 "juego/menus_vida_prot.py"
 ],
+"Hoy no hay función para la cita": [
+"editor/esquema_foro_183.py"
+],
 "Hoy no hay fútbol": [
 "editor/esquema_vida_protagonista.py"
 ],
@@ -40637,6 +41189,10 @@
 ],
 "Hoy no hay nadie en el tablón. Vuelve mañana.": [
 "juego/recompensas.py"
+],
+"Hoy no hay ninguna función de ese tipo que podáis ver juntos aquí. La próxima: {cuando}. Quedad para ese día.": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
 ],
 "Hoy no hay pedidos": [
 "juego/menus_imperio.py",
@@ -40724,6 +41280,10 @@
 ],
 "Hoy todo va despacio, como si el reloj se hubiera puesto de vuestra parte.": [
 "data/datos/noches.json"
+],
+"Hoy trasladan a {n} de {comisaria} a la Prisión de Monteferro. Si vas a hacer algo con el furgón, es hoy.": [
+"juego/detenidos.py",
+"data/datos/foro_183.json"
 ],
 "Hoy va a ser un buen día.": [
 "servidor/bots.py",
@@ -40944,6 +41504,7 @@
 "editor/esquema_banda_propia.py",
 "editor/esquema_defensa.py",
 "editor/esquema_estadio_universidad.py",
+"editor/esquema_foro_183.py",
 "editor/esquema_golpes.py",
 "editor/esquema_honrado.py",
 "editor/esquema_iglesias.py",
@@ -41071,6 +41632,13 @@
 "Héctor J. Benítez Corredera": [
 "juego/__init__.py"
 ],
+"Hélice de alto rendimiento": [
+"juego/astillero.py",
+"data/datos/foro_183.json"
+],
+"Hélice: mucha más aceleración": [
+"editor/esquema_foro_183.py"
+],
 "Iba al banco, pero he visto la cola y se me han quitado las ganas.": [
 "juego/respuestas_datos2.py"
 ],
@@ -41187,6 +41755,10 @@
 "editor/esquema_estadio_universidad.py",
 "editor/esquema_estadio_universidad.py",
 "editor/esquema_estadio_universidad.py",
+"editor/esquema_foro_183.py",
+"editor/esquema_foro_183.py",
+"editor/esquema_foro_183.py",
+"editor/esquema_foro_183.py",
 "editor/esquema_golpes.py",
 "editor/esquema_golpes.py",
 "editor/esquema_honrado.py",
@@ -41311,6 +41883,9 @@
 ],
 "Identificador del barrio": [
 "editor/esquema_tactica.py"
+],
+"Idioma de las voces grabadas": [
+"juego/menus_juego.py"
 ],
 "Idioma del servidor": [
 "servidor/opciones.py"
@@ -41729,6 +42304,9 @@
 ],
 "Intro abre lo que puedes hacer con él: marcarlo en el GPS, que te lo traigan, mandarlo a un garaje o cambiarle el nombre.": [
 "juego/misvehiculos.py"
+],
+"Intro abre lo que puedes hacer por él.": [
+"juego/detenidos.py"
 ],
 "Intro abre los componentes de esta categoría: puedes instalar solo esos, todos o uno a uno.": [
 "juego/menus_componentes.py"
@@ -42185,6 +42763,9 @@
 "Ir a por él a oscuras": [
 "juego/menus_museo.py"
 ],
+"Ir a un concierto": [
+"data/datos/adultos.json"
+],
 "Ir a un concierto en El Sótano": [
 "data/mods/noches_de_neon.json"
 ],
@@ -42247,6 +42828,12 @@
 "Ir al primer mensaje del historial": [
 "juego/mando.py"
 ],
+"Ir al teatro": [
+"data/datos/adultos.json"
+],
+"Ir al teatro o a un concierto": [
+"editor/esquema_foro_183.py"
+],
 "Ir al último mensaje del historial": [
 "juego/mando.py"
 ],
@@ -42272,11 +42859,18 @@
 "Ir juntos al fútbol os acerca, y lo vivís a tu lado: los goles, el descanso y la vuelta. Un amigo puede estar ocupado; tu pareja viene si no está dolida contigo.": [
 "juego/menus_estadio.py"
 ],
+"Ir juntos os acerca, y lo vivís a tu lado: lo que os susurráis, el intermedio y la salida. Un amigo puede estar ocupado; tu pareja viene si no está dolida contigo.": [
+"juego/espectaculos.py"
+],
 "Ir sol[o|a]": [
+"juego/espectaculos.py",
 "juego/menus_estadio.py"
 ],
 "Ir sol[o|a]: una entrada, {euros}": [
 "juego/menus_estadio.py"
+],
+"Ir sol[o|a]: una entrada, {e}": [
+"juego/espectaculos.py"
 ],
 "Irene": [
 "data/datos/estadio_universidad.json",
@@ -43034,6 +43628,12 @@
 "La Negra": [
 "data/datos/vida.json"
 ],
+"La Niña del Puerto": [
+"data/datos/foro_183.json"
+],
+"La Niña del Puerto se arranca por alegrías y el cajón y las palmas la siguen. Se oyen los primeros «¡olé!».": [
+"data/datos/foro_183.json"
+],
 "La P": [
 "juego/ferrocarril.py"
 ],
@@ -43120,6 +43720,13 @@
 ],
 "La X, de servicio con la grúa": [
 "editor/esquema_vehiculos_calle.py"
+],
+"La abogada de oficio coge el caso": [
+"editor/esquema_foro_183.py"
+],
+"La abogada de oficio coge el caso de {n}, entre otros veinte. Saldrá antes, pero no mañana.": [
+"juego/detenidos.py",
+"data/datos/foro_183.json"
 ],
 "La abogada del bufete Salgado desmonta con calma a uno de los agentes: no recuerda bien desde dónde lo vio todo.": [
 "data/datos/justicia.json"
@@ -43257,8 +43864,21 @@
 "La banda %s se queda con un barrio de %s.": [
 "servidor/nucleo.py"
 ],
+"La banda de rock de Monteferro toca en el Cine Minero: guitarras eléctricas, cascos de minero y canciones de la cuenca.": [
+"data/datos/foro_183.json"
+],
 "La banda desaparece para todos: sus miembros se quedan sin banda, sus barrios quedan libres y lo que haya en la caja pasa a tu bolsillo.": [
 "juego/menus_enlinea.py"
+],
+"La banda entera está aquí: {cuantos}, en silencio, con las manos cruzadas.": [
+"juego/funeraria.py",
+"data/datos/foro_183.json"
+],
+"La banda lo celebra": [
+"editor/esquema_foro_183.py"
+],
+"La banda lo oye. Sube algo tu fama en la calle.": [
+"juego/funeraria.py"
 ],
 "La banda que lo pide": [
 "editor/esquema_imperio.py"
@@ -43271,6 +43891,9 @@
 ],
 "La banda te paga": [
 "editor/esquema_mejoras.py"
+],
+"La banda toma nota de que le dejaste tirado": [
+"editor/esquema_foro_183.py"
 ],
 "La banda vuelve a arrancar y la imagen sigue su camino, despacio, entre aplausos.": [
 "juego/iglesias.py",
@@ -43352,6 +43975,9 @@
 ],
 "La boda queda a medias. Podéis empezarla otra vez mientras dure la hora.": [
 "juego/menus_iglesia.py"
+],
+"La bodega con nevera": [
+"juego/catalogo_sonidos.py"
 ],
 "La bola entra en el hoyo.": [
 "juego/catalogo_sonidos.py"
@@ -43561,6 +44187,15 @@
 "La cancela de la prisión": [
 "juego/catalogo_sonidos.py"
 ],
+"La canción de la mina, la que cantan los mineros a la salida del turno, con todo el cine coreándola.": [
+"data/datos/foro_183.json"
+],
+"La canción del verano, la que suena en todos los chiringuitos, y la playa entera saltando.": [
+"data/datos/foro_183.json"
+],
+"La cantante baja del escenario y canta entre el público. Alguien le pide una foto en mitad de la canción.": [
+"data/datos/foro_183.json"
+],
 "La cantera de La Colina": [
 "data/datos/vida.json"
 ],
@@ -43672,6 +44307,12 @@
 "La carta náutica del Tuerto": [
 "data/datos/museos.json"
 ],
+"La cartelera de {sala}": [
+"juego/espectaculos.py"
+],
+"La cartelera y la taquilla": [
+"editor/esquema_foro_183.py"
+],
 "La cartelera y las entradas. Aquí se compra.": [
 "juego/sistemas.py"
 ],
@@ -43689,6 +44330,9 @@
 ],
 "La casa de empeños paga una parte: más si es encontrado que si es robado.": [
 "editor/esquema.py"
+],
+"La casa de las mareas": [
+"data/datos/foro_183.json"
 ],
 "La casa es más acogedora: al dormir aquí te levantas con algo más de ánimo.": [
 "juego/sistemas.py",
@@ -44124,6 +44768,17 @@
 "La ducha es pequeña para dos, y eso es justo lo mejor que tiene. El vapor empaña el espejo.": [
 "data/datos/noches.json"
 ],
+"La ecosonda": [
+"juego/catalogo_sonidos.py"
+],
+"La ecosonda marca peces a poca profundidad.": [
+"juego/astillero.py",
+"data/datos/foro_183.json"
+],
+"La ecosonda pita: hay un banco de peces justo debajo.": [
+"juego/astillero.py",
+"data/datos/foro_183.json"
+],
 "La edad está en la cabeza, dicen. Pues en la cabeza tengo veinte.": [
 "juego/respuestas_datos1.py"
 ],
@@ -44169,6 +44824,9 @@
 "La escalera de caracol": [
 "data/datos/estadio_universidad.json"
 ],
+"La escena final, a las puertas de la plaza: los dos cantan cada vez más fuerte hasta que todo se rompe. Silencio absoluto antes del aplauso.": [
+"data/datos/foro_183.json"
+],
 "La escolta crece con los contratos cumplidos, de uno a cinco.": [
 "editor/esquema.py"
 ],
@@ -44183,6 +44841,12 @@
 ],
 "La espera da tiempo a la otra banda para prepararse. Gana quien más gente tenga dentro del barrio y más rivales tumbe.": [
 "juego/menus_enlinea.py"
+],
+"La espera se queda en la mitad, más o menos. No cuenta como dejarle tirado.": [
+"juego/detenidos.py"
+],
+"La espera y la fianza": [
+"editor/esquema_foro_183.py"
 ],
 "La esperanza tras una pérdida": [
 "data/datos/iglesias.json"
@@ -44301,6 +44965,9 @@
 "La ferretería de toda la sierra.": [
 "data/datos/mapas/monteferro.json"
 ],
+"La fianza se paga en el mostrador de la comisaría donde está: ve allí y entra.": [
+"juego/detenidos.py"
+],
 "La fiesta de la facultad, en el patio: música alta, vasos de plástico y gente de todas las carreras.": [
 "juego/universidad.py",
 "data/datos/estadio_universidad.json"
@@ -44369,8 +45036,20 @@
 "La fuga: {plan}": [
 "juego/menus_justicia.py"
 ],
+"La función": [
+"editor/esquema_foro_183.py"
+],
 "La fundición entera está en venta. El negocio más rentable de la comarca.": [
 "data/datos/mapas/monteferro.json"
+],
+"La funeraria del cementerio organiza el entierro de uno de tu banda: el coche fúnebre, los tuyos, unas palabras, las flores y la tierra. Sube el ánimo y la lealtad de la banda. Cuesta {e}.": [
+"juego/funeraria.py"
+],
+"La funeraria: despedir a los tuyos que han caído, {n} sin despedir": [
+"juego/funeraria.py"
+],
+"La funeraria: números y frases": [
+"editor/esquema_foro_183.py"
 ],
 "La furgoneta de helados, en lugar de claxon, toca su musiquilla.": [
 "juego/catalogo_sonidos.py"
@@ -44514,6 +45193,9 @@
 ],
 "La guardan los vigilantes privados. No son policías, y tampoco se lo piensan antes de disparar.": [
 "data/mods/bahia_del_ocaso.json"
+],
+"La guardia está en el suelo. Coge las llaves de los calabozos y abre.": [
+"juego/detenidos.py"
 ],
 "La guerra de barrio se acaba.": [
 "juego/menus_trucos.py"
@@ -44682,6 +45364,9 @@
 ],
 "La lancha rápida Marlín va a veintisiete.": [
 "editor/esquema_policia.py"
+],
+"La lealtad": [
+"editor/esquema_foro_183.py"
 ],
 "La lealtad baja si pasan días sin que pises el barrio, y sube la primera vez que entras en él cada día.": [
 "juego/reconquista.py"
@@ -44868,6 +45553,9 @@
 "La mayor del módulo. Cuida de las nuevas y les explica cómo funciona todo sin que nadie se lo pida.": [
 "data/datos/justicia.json"
 ],
+"La mayor encuentra las cartas del padre en un baúl. Las lee en voz alta y a cada línea la sala está más callada.": [
+"data/datos/foro_183.json"
+],
 "La megafonía antes del partido": [
 "editor/esquema_estadio_universidad.py"
 ],
@@ -44905,6 +45593,9 @@
 ],
 "La mesa: {c}": [
 "juego/ocio_poquer.py"
+],
+"La mezzosoprano canta la habanera. Su voz llena el teatro entero sin ningún micrófono.": [
+"data/datos/foro_183.json"
 ],
 "La mina es un explosivo, el lanzallamas un arma de fuego y el extintor de defensa.": [
 "editor/esquema_trucos.py"
@@ -45199,6 +45890,12 @@
 "juego/justicia.py",
 "data/datos/justicia.json"
 ],
+"La orquesta afina": [
+"juego/catalogo_sonidos.py"
+],
+"La orquesta arranca con la obertura. Se abre el telón sobre un muelle lleno de redes, faroles y vendedores que cantan sus pregones.": [
+"data/datos/foro_183.json"
+],
 "La paciencia": [
 "data/datos/iglesias.json"
 ],
@@ -45304,11 +46001,17 @@
 "La penitencia será devolver: dejar dinero para los pobres.": [
 "editor/esquema_iglesias.py"
 ],
+"La pequeña confiesa que vio salir la barca aquella noche y nunca lo dijo. Nadie en el patio de butacas se mueve.": [
+"data/datos/foro_183.json"
+],
 "La periodista": [
 "data/datos/misiones.json"
 ],
 "La persona mayor": [
 "data/datos/talleres.json"
+],
+"La pesca y las obras": [
+"editor/esquema_foro_183.py"
 ],
 "La pesca y los juegos del casino, de la feria y del gimnasio.": [
 "juego/catalogo_sonidos.py"
@@ -45500,6 +46203,9 @@
 "data/mods/valdeolmos.json",
 "data/mods/valdeolmos.json"
 ],
+"La primavera: los violines imitan los pájaros y un arroyo. Es como estar en el campo.": [
+"data/datos/foro_183.json"
+],
 "La primera asamblea en veinticinco años. Me tiemblan las manos como el día del último colado.": [
 "data/mods/rocaviva.json"
 ],
@@ -45595,6 +46301,9 @@
 "La puerta de la torre estaba cerrada con un candado oxidado que se abrió con mirarlo. Dentro olía a polvo y a palomas. La escalera de caracol subía y subía, y en cada vuelta había una fecha escrita a lápiz en la pared.": [
 "data/datos/estadio_universidad.json"
 ],
+"La puerta del calabozo": [
+"juego/catalogo_sonidos.py"
+],
 "La puerta del conductor tiene un bollo del tamaño de un balón.": [
 "data/datos/talleres.json"
 ],
@@ -45603,6 +46312,9 @@
 ],
 "La puerta tiene el seguro puesto.": [
 "juego/tactica.py"
+],
+"La puerta trasera del furgón": [
+"juego/detenidos.py"
 ],
 "La puesta a punto de tu vehículo": [
 "editor/esquema_talleres.py"
@@ -45937,11 +46649,21 @@
 "La tanda sale al momento, normal: ni limpia ni floja, y sin peligro de que arda. El minijuego se vuelve a poner en Opciones, Contenido para adultos.": [
 "juego/laboratorio.py"
 ],
+"La taquilla": [
+"editor/esquema_foro_183.py"
+],
+"La taquilla de {sala}. Hoy: {funcion}, a las {hora}.": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
+],
 "La tecla P pesca cuando estás en el mar y enciende la sirena en los vehículos de emergencias.": [
 "juego/partida.py"
 ],
 "La tecla Q fija al enemigo más cercano y te dice dónde está. Oirás un tono que sale de él: grave y doble si lo tienes a tiro, agudo si está fuera de alcance.": [
 "data/datos/misiones.json"
+],
+"La tela pesada que roza, las cuerdas por la polea y el golpe contra el suelo: se abre o se cierra el telón.": [
+"juego/catalogo_sonidos.py"
 ],
 "La tele conecta con el estadio: {local} contra {visitante}. Se oye a la grada desde el sofá.": [
 "juego/menus_estadio.py"
@@ -45974,6 +46696,9 @@
 "data/mods/bahia_del_ocaso.json",
 "data/mods/bahia_del_ocaso.json"
 ],
+"La tercera boda es en un barco que no para de moverse. Los actores se tambalean de un lado a otro y alguien acaba con la tarta en la cabeza.": [
+"data/datos/foro_183.json"
+],
 "La terminal del ferry a las islas. El último barco sale a medianoche.": [
 "data/datos/ciudad.json"
 ],
@@ -46003,11 +46728,17 @@
 "La tienda íntima, contenido para adultos": [
 "editor/esquema_noches.py"
 ],
+"La tierra": [
+"editor/esquema_foro_183.py"
+],
 "La tierra que se abre al arar o al cosechar: suena hacia donde está el surco. Llévalo delante con el volante.": [
 "juego/catalogo_sonidos.py"
 ],
 "La tierra se seca cada día, más en verano. La lluvia riega sola.": [
 "juego/menus_trabajos_mundo.py"
+],
+"La tierra sobre el ataúd": [
+"juego/catalogo_sonidos.py"
 ],
 "La tierra y la semilla": [
 "data/datos/iglesias.json"
@@ -46094,6 +46825,9 @@
 ],
 "La ventanilla": [
 "editor/esquema_tactica.py"
+],
+"La verbena final: farolillos, un pasodoble y la pareja que por fin se declara en lo alto de una escalera. La sala aplaude a compás.": [
+"data/datos/foro_183.json"
 ],
 "La verdad de Santa Olvido": [
 "data/mods/rocaviva.json"
@@ -46213,6 +46947,9 @@
 "La época del año con más visitantes": [
 "data/datos/estadio_universidad.json"
 ],
+"La ópera de siempre, en una versión de cámara: una cigarrera, un soldado y un torero.": [
+"data/datos/foro_183.json"
+],
 "La última": [
 "editor/esquema_defensa.py"
 ],
@@ -46224,6 +46961,9 @@
 ],
 "La última pensión": [
 "editor/esquema_mejoras.py"
+],
+"La última sube de ritmo hasta que todo el mundo está bailando y la brisa del mar se lleva las voces.": [
+"data/datos/foro_183.json"
 ],
 "La última vez no arrancó: ": [
 "panel_servidor/ventana.py"
@@ -46373,6 +47113,12 @@
 "Las Conservas Cala Brava llegan a los supermercados de la capital.": [
 "juego/bolsa.py",
 "data/datos/vida.json"
+],
+"Las Medusas": [
+"data/datos/foro_183.json"
+],
+"Las Medusas en directo": [
+"data/datos/foro_183.json"
 ],
 "Las Minas de Monteferro firman la paz con los mineros.": [
 "juego/bolsa.py",
@@ -46558,6 +47304,9 @@
 "Las cuatro encendidas y con luz de sobra. Esta noche no encalla nadie. La casa invita.": [
 "data/mods/isla_de_los_vientos.json"
 ],
+"Las cuatro estaciones": [
+"data/datos/foro_183.json"
+],
 "Las cuatro luces están encendidas. Chelo quiere agradecértelo. ¿Qué le pides?": [
 "data/mods/isla_de_los_vientos.json"
 ],
@@ -46641,6 +47390,9 @@
 "Las fiestas son preciosas. Tienes que venir.": [
 "juego/respuestas_datos1.py"
 ],
+"Las flores": [
+"editor/esquema_foro_183.py"
+],
 "Las fotos de los restos de {n} helicópteros de la policía.": [
 "juego/justicia.py",
 "data/datos/justicia.json"
@@ -46653,6 +47405,9 @@
 ],
 "Las frases marcadas con la palabra GRABADA ya tienen archivo.": [
 "juego/voces.py"
+],
+"Las funciones de los próximos días, con su hora y su precio. Se compra la entrada aquí mismo, el día de la función.": [
+"juego/espectaculos.py"
 ],
 "Las gaviotas te roban el bocadillo de la mano.": [
 "juego/respuestas_datos1.py"
@@ -46681,8 +47436,19 @@
 "Las llamas salen por las ventanas de la Naviera y se reflejan en el río. Brígida lo mira desde el puente, con las once chapas en la mano.": [
 "data/mods/rocaviva.json"
 ],
+"Las llaves de los calabozos": [
+"juego/detenidos.py"
+],
 "Las llaves que tintinean y un ding que sube: otro jugador te ha arreglado el coche.": [
 "juego/catalogo_sonidos.py"
+],
+"Las luces bajan otra vez: sigue la función.": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
+],
+"Las luces de la sala se apagan poco a poco. Se hace el silencio.": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
 ],
 "Las malas hierbas crecen cada día y le quitan fuerza al cultivo.": [
 "juego/menus_trabajos_mundo.py"
@@ -46784,6 +47550,9 @@
 ],
 "Las palas de un helicóptero en el que vas tú.": [
 "juego/catalogo_sonidos.py"
+],
+"Las partes de la función": [
+"editor/esquema_foro_183.py"
 ],
 "Las películas de antes sí que eran buenas.": [
 "juego/respuestas_datos2.py"
@@ -46923,6 +47692,9 @@
 "juego/museos.py",
 "data/datos/museos.json"
 ],
+"Las tres encienden juntas la luz del faro, apagada desde entonces. Se hace la oscuridad y solo queda el sonido de las olas.": [
+"data/datos/foro_183.json"
+],
 "Las uñas se han estropeado": [
 "editor/esquema_vida_protagonista.py"
 ],
@@ -46941,6 +47713,9 @@
 ],
 "Las ventas del último mes": [
 "data/datos/estadio_universidad.json"
+],
+"Las voces de las escenas están grabadas en unos pocos idiomas: español, inglés y polaco en casi todas las historias. Con automático, que es lo de serie, suenan en el idioma del juego y, si una historia no lo tiene grabado, en inglés, y si tampoco, en español. O elige uno fijo de los que hay: cada historia y cada mod suena en ese idioma si lo tiene, y si no, en el siguiente que tenga (el del juego, el inglés o el español). El texto en pantalla y lo que lee tu lector siguen en el idioma del juego. Las frases que se generan para tu propio personaje van en el mismo idioma, si el generador lo tiene. Cámbialo con las flechas izquierda y derecha.": [
+"juego/menus_juego.py"
 ],
 "Las voces del contramaestre se cumplen con su tecla, antes de que pasen unos segundos: «larga a proa», flecha arriba; «larga a popa», flecha abajo; «cabo de babor», flecha izquierda; «cabo de estribor», flecha derecha; «sube la rampa», Intro; «trinca los coches», Espacio. En la travesía: un pasajero mareado se atiende con Intro; con «hombre al agua», la flecha del lado por el que ha caído lanza el aro; baldear la cubierta es Espacio. Al llegar, el bolardo del muelle suena y se mueve: Espacio lanza la estacha cuando suena delante. ": [
 "juego/faenas.py"
@@ -47489,12 +48264,18 @@
 "juego/mochila.py",
 "data/datos/vida.json"
 ],
+"Le recuerdas": [
+"editor/esquema_foro_183.py"
+],
 "Le regalas {lower}. {v} Ahora {afinidad_txt}.": [
 "juego/menus_adultos.py"
 ],
 "Le rocías la cara con el gas pimienta. {nombre} tose, se lleva las manos a los ojos y no ve: durante unos segundos no puede hacerte nada. Aléjate.": [
 "juego/defensa.py",
 "data/datos/vida.json"
+],
+"Le sacáis a tiros": [
+"editor/esquema_foro_183.py"
 ],
 "Le sale más barato, pero el arreglo no queda igual de bien: cuenta un poco menos en tu nota.": [
 "juego/menus_taller.py"
@@ -47577,17 +48358,35 @@
 "Lealtad por debajo de la cual un detenido da tu nombre": [
 "editor/esquema_golpes.py"
 ],
+"Lealtad por debajo de la cual, al salir así, se va de la banda": [
+"editor/esquema_foro_183.py"
+],
 "Lealtad que da cada día a los que tiene a su cargo": [
 "editor/esquema_banda_propia.py"
 ],
 "Lealtad que gana al invitarle": [
 "editor/esquema_golpes.py"
 ],
+"Lealtad que gana al sacarle a tiros": [
+"editor/esquema_foro_183.py"
+],
+"Lealtad que gana al sacarle con la fianza o un abogado": [
+"editor/esquema_foro_183.py"
+],
 "Lealtad que gana cada día un barrio vigilado": [
 "editor/esquema_banda_propia.py"
 ],
+"Lealtad que gana cada uno de la banda con el entierro": [
+"editor/esquema_foro_183.py"
+],
 "Lealtad que gana con la paga": [
 "editor/esquema_golpes.py"
+],
+"Lealtad que gana el resto de la banda": [
+"editor/esquema_foro_183.py"
+],
+"Lealtad que gana el resto de la banda al sacarle a tiros": [
+"editor/esquema_foro_183.py"
 ],
 "Lealtad que gana quien asciende": [
 "editor/esquema_banda_propia.py"
@@ -47616,8 +48415,17 @@
 "Lealtad que pierde cada día quien no tiene a nadie que se ocupe de él": [
 "editor/esquema_banda_propia.py"
 ],
+"Lealtad que pierde cada uno si nadie le despide": [
+"editor/esquema_foro_183.py"
+],
+"Lealtad que pierde el resto de la banda": [
+"editor/esquema_foro_183.py"
+],
 "Lealtad que pierde quien es degradado": [
 "editor/esquema_banda_propia.py"
+],
+"Lealtad que pierde si sale sin que nadie hiciera nada": [
+"editor/esquema_foro_183.py"
 ],
 "Lealtad que pierden al día con la paga baja": [
 "editor/esquema.py"
@@ -47892,6 +48700,9 @@
 "Ligero y rápido, ideal para la playa y el campo.": [
 "data/datos/vehiculos.json"
 ],
+"Lijar el casco": [
+"juego/catalogo_sonidos.py"
+],
 "Lijar el rayón": [
 "data/datos/talleres.json"
 ],
@@ -48041,6 +48852,12 @@
 "Litros": [
 "editor/esquema.py"
 ],
+"Litros de gasóleo de cualquier barco": [
+"editor/esquema_foro_183.py"
+],
+"Litros de más por cada punto de resistencia del barco": [
+"editor/esquema_foro_183.py"
+],
 "Litros de un bidón": [
 "editor/esquema.py"
 ],
@@ -48049,6 +48866,9 @@
 ],
 "Litros que caben en el depósito": [
 "editor/esquema.py"
+],
+"Litros que te dejan al remolcarte": [
+"editor/esquema_foro_183.py"
 ],
 "Litros que trae la asistencia": [
 "editor/esquema.py"
@@ -48103,6 +48923,9 @@
 ],
 "Llamar a {n} para que venga: dos entradas, {euros}": [
 "juego/menus_estadio.py"
+],
+"Llamar a {n} para que venga: dos entradas, {e}": [
+"juego/espectaculos.py"
 ],
 "Llamar a {perro} para que vuelva contigo": [
 "juego/menus_extra.py"
@@ -48232,6 +49055,13 @@
 "Llega el coche de otro jugador": [
 "juego/catalogo_sonidos.py"
 ],
+"Llega el coche fúnebre": [
+"editor/esquema_foro_183.py"
+],
+"Llega el coche fúnebre con el ataúd de {n}. Lo bajan entre cuatro de la banda.": [
+"juego/funeraria.py",
+"data/datos/foro_183.json"
+],
 "Llega el dinero del extranjero: {euros} euros en billetes usados.": [
 "data/datos/vida.json"
 ],
@@ -48251,15 +49081,25 @@
 "Llega la ambulancia y los sanitarios atienden a los heridos. {situar}.": [
 "juego/calle.py"
 ],
+"Llega la banda": [
+"editor/esquema_foro_183.py"
+],
 "Llega la grúa de siempre, te pone el coche a punto allí mismo y se va.": [
 "juego/taller_red.py",
 "data/datos/talleres.json"
+],
+"Llega la lancha de Salvamento y te remolca hasta {lugar}. Te dejan el barco amarrado con {litros} litros para que no vuelva a pasar.": [
+"juego/astillero.py",
+"data/datos/foro_183.json"
 ],
 "Llega la patrulla": [
 "editor/esquema_defensa.py"
 ],
 "Llega la patrulla y aún no ve": [
 "editor/esquema_defensa.py"
+],
+"Llega la tormenta: los tambores retumban, las luces parpadean y todo el reparto baila contra el viento.": [
+"data/datos/foro_183.json"
 ],
 "Llega por fin": [
 "editor/esquema_golpes.py"
@@ -48522,8 +49362,15 @@
 "juego/vehiculos_calle.py",
 "data/datos/vehiculos_calle.json"
 ],
+"Llenan el depósito de {barco}: {litros} litros de gasóleo, {euros}.": [
+"juego/astillero.py",
+"data/datos/foro_183.json"
+],
 "Llenar el depósito": [
 "data/datos/trucos.json"
+],
+"Llenar el depósito de gasóleo": [
+"juego/astillero.py"
 ],
 "Llenar el depósito de {nombre}: {int} litros, {int2} euros": [
 "juego/menus_juego.py"
@@ -48534,11 +49381,17 @@
 "Llenar la munición de tus armas": [
 "data/datos/trucos.json"
 ],
+"Llenas el depósito de tu barco en el surtidor del muelle. Con el combustible activado, tu barco gasta en el mar.": [
+"juego/menus_lugares.py"
+],
 "Lleva a Belmonte a su mansión de La Colina. Conduce con suavidad: el coche no puede sufrir daños.": [
 "data/datos/misiones.json"
 ],
 "Lleva a la localidad": [
 "editor/esquema.py"
+],
+"Lleva además: {lista}.": [
+"juego/astillero.py"
 ],
 "Lleva aquí desde antes de que tú nacieras, por algo que nunca cuenta. Lee mucho, habla poco y todo el módulo le respeta.": [
 "data/datos/justicia.json"
@@ -49649,6 +50502,9 @@
 "Lo que cae una empresa si atracan uno de sus locales, por ciento, como poco": [
 "editor/esquema_imperio.py"
 ],
+"Lo que cambia al navegar: el mismo efecto que las mejoras del taller en los coches, o uno propio del barco.": [
+"editor/esquema_foro_183.py"
+],
 "Lo que cambia la caja con la fama, por ciento": [
 "editor/esquema_imperio.py"
 ],
@@ -49712,6 +50568,9 @@
 "Lo que corre el tiempo en el puente": [
 "editor/esquema_trabajos_mundo.py"
 ],
+"Lo que corre, acelera, frena y aguanta con lo que lleva, y lo demás que tiene montado.": [
+"juego/astillero.py"
+],
 "Lo que corre, en metros por segundo": [
 "editor/esquema_policia.py",
 "editor/esquema_policia.py"
@@ -49750,6 +50609,9 @@
 "Lo que cuesta aceptarle, por ciento de lo que cuesta reclutar": [
 "editor/esquema_banda_propia.py"
 ],
+"Lo que cuesta algo en el bar del intermedio": [
+"editor/esquema_foro_183.py"
+],
 "Lo que cuesta averiguar algo del dueño, en euros": [
 "editor/esquema_locales.py"
 ],
@@ -49780,11 +50642,17 @@
 "Lo que cuesta de más remolcarlo a un taller": [
 "editor/esquema_talleres.py"
 ],
+"Lo que cuesta el entierro": [
+"editor/esquema_foro_183.py"
+],
 "Lo que cuesta el género, por ciento de su precio de venta": [
 "editor/esquema_locales.py"
 ],
 "Lo que cuesta el material, por ciento del precio de la mercancía": [
 "editor/esquema_tactica.py"
+],
+"Lo que cuesta el remolque de Salvamento": [
+"editor/esquema_foro_183.py"
 ],
 "Lo que cuesta está en las tarifas.": [
 "editor/esquema.py"
@@ -50350,6 +51218,9 @@
 "Lo que ofrece por recuperarlo, por ciento del valor": [
 "editor/esquema_locales.py"
 ],
+"Lo que os está pareciendo. Os acerca.": [
+"juego/espectaculos.py"
+],
 "Lo que oye el jugador con F1 en Qué sucesos callejeros salen. Sin valor, si tiene enemigos o no.": [
 "editor/esquema_defensa.py"
 ],
@@ -50497,6 +51368,9 @@
 ],
 "Lo que piden, por ciento de lo que da el negocio a la semana": [
 "editor/esquema_honrado.py"
+],
+"Lo que pidió el juez y lo que pasará si no haces nada.": [
+"juego/detenidos.py"
 ],
 "Lo que piensa, sin sermones. No hace falta ser creyente para preguntar.": [
 "juego/menus_iglesia.py"
@@ -51152,6 +52026,9 @@
 "Lo que toca por conducir así. Te llevas una parte como gratificación.": [
 "juego/agente.py"
 ],
+"Lo que tocan o hacen si el público pide otra. Vacío, no hay bis.": [
+"editor/esquema_foro_183.py"
+],
 "Lo que todo conductor debería saber de su coche. Con lo que aprendes, en el taller sabes lo que pides y te cobran menos.": [
 "data/datos/estadio_universidad.json"
 ],
@@ -51590,6 +52467,9 @@
 "Los Vigías avisan desde arriba, la Peña corta la calle de las Naves y Los Aljibes esperan en el cauce. Tú llevas la llave. Corre.": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"Los abogados son los del juicio y la cárcel.": [
+"editor/esquema_foro_183.py"
+],
 "Los agentes te sueltan sin saber muy bien por qué. Ya no te buscan.": [
 "juego/trucos.py"
 ],
@@ -51604,6 +52484,9 @@
 ],
 "Los antecedentes penales están desactivados en Opciones.": [
 "juego/honrado.py"
+],
+"Los asaltos": [
+"editor/esquema_foro_183.py"
 ],
 "Los asientos están rotos y el salpicadero agrietado.": [
 "data/datos/talleres.json"
@@ -52136,6 +53019,13 @@
 "Los más importantes": [
 "juego/menus_juego.py"
 ],
+"Los músicos afinan": [
+"editor/esquema_foro_183.py"
+],
+"Los músicos afinan sus instrumentos. Alguien prueba el micrófono: «Probando, probando».": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
+],
 "Los negocios del crimen se compran como cualquier otro: la nave de exportación y el almacén del puerto, el taller oculto y las discotecas.": [
 "juego/imperio.py"
 ],
@@ -52448,6 +53338,22 @@
 "Los turnos de la mina, las faenas del campo y los trabajos del ferry. Dentro, F1 dice las teclas de cada uno.": [
 "juego/menus_juego.py"
 ],
+"Los tuyos detenidos": [
+"juego/detenidos.py"
+],
+"Los tuyos detenidos: nadie": [
+"juego/detenidos.py"
+],
+"Los tuyos detenidos: números y frases": [
+"editor/esquema_foro_183.py"
+],
+"Los tuyos detenidos: {n}": [
+"juego/detenidos.py"
+],
+"Los tuyos lo celebran: con un jefe así, se juegan el cuello a gusto.": [
+"juego/detenidos.py",
+"data/datos/foro_183.json"
+],
 "Los tuyos que estén cerca y los de la banda": [
 "juego/golpes.py"
 ],
@@ -52531,8 +53437,14 @@
 "Los viajeros tienen que andar por el andén y protestan.": [
 "juego/ferrocarril.py"
 ],
+"Los viernes por la noche, Teo, el cartero del puerto, toca la guitarra en la Taberna La Sirena. La entrada es una consumición.": [
+"data/datos/foro_183.json"
+],
 "Los viernes por la noche, en el patio. Sube el ánimo, os hace más amigos y quita horas de sueño.": [
 "juego/universidad.py"
+],
+"Los viernes y los sábados por la noche, el Cine Avenida aparta la pantalla y hace sitio a una comedia de barrio con tres actores.": [
+"data/datos/foro_183.json"
 ],
 "Los viernes, una copa. Solo una. Bueno, dos.": [
 "juego/respuestas_datos1.py"
@@ -52659,6 +53571,13 @@
 "Luces bajas y música fuerte. Aquí te atienden.": [
 "juego/sistemas.py"
 ],
+"Luces de navegación y foco": [
+"juego/astillero.py",
+"data/datos/foro_183.json"
+],
+"Luces: de noche, las balizas se oyen más lejos": [
+"editor/esquema_foro_183.py"
+],
 "Lucía": [
 "juego/gente.py",
 "data/datos/adultos.json",
@@ -52725,6 +53644,7 @@
 "editor/esquema.py"
 ],
 "Lugar del mapa": [
+"editor/esquema_foro_183.py",
 "editor/esquema_iglesias.py",
 "editor/esquema_iglesias.py",
 "editor/esquema_justicia.py",
@@ -53041,6 +53961,9 @@
 ],
 "Mandarla a un hangar: {precio} euros": [
 "juego/misvehiculos.py"
+],
+"Mandarle un abogado": [
+"juego/detenidos.py"
 ],
 "Mandarle un regalo a domicilio": [
 "juego/menus_adultos.py"
@@ -54061,6 +54984,9 @@
 "Mejora de un negocio": [
 "editor/esquema_honrado.py"
 ],
+"Mejora del astillero": [
+"editor/esquema_foro_183.py"
+],
 "Mejora del taller": [
 "editor/esquema.py"
 ],
@@ -54090,6 +55016,9 @@
 ],
 "Mejoras de los negocios": [
 "editor/esquema_honrado.py"
+],
+"Mejoras del astillero": [
+"editor/esquema_foro_183.py"
 ],
 "Mejoras del taller": [
 "editor/esquema.py"
@@ -55387,6 +56316,12 @@
 "Minutos antes de la cita en que sale a buscarte": [
 "editor/esquema.py"
 ],
+"Minutos antes de la función que abre la taquilla": [
+"editor/esquema_foro_183.py"
+],
+"Minutos antes de la función que se queda en la puerta": [
+"editor/esquema_foro_183.py"
+],
 "Minutos antes de la misa en que ya se puede entrar a oírla": [
 "editor/esquema_iglesias.py"
 ],
@@ -55420,8 +56355,14 @@
 "Minutos después de empezar en que aún se puede entrar": [
 "editor/esquema_estadio_universidad.py"
 ],
+"Minutos después de empezar que aún se puede entrar": [
+"editor/esquema_foro_183.py"
+],
 "Minutos hasta que empieza una guerra": [
 "servidor/opciones.py"
+],
+"Minutos para llegar antes que el furgón": [
+"editor/esquema_foro_183.py"
 ],
 "Minutos que dura la procesión": [
 "editor/esquema_iglesias.py"
@@ -56060,6 +57001,9 @@
 "Montar la cubierta e inflarla": [
 "data/datos/talleres.json"
 ],
+"Montar la hélice o el motor": [
+"juego/catalogo_sonidos.py"
+],
 "Montar la mangueta": [
 "data/datos/talleres.json"
 ],
@@ -56296,9 +57240,16 @@
 "Motor en marcha.": [
 "juego/conduccion.py"
 ],
+"Motor marino": [
+"juego/astillero.py",
+"data/datos/foro_183.json"
+],
 "Motor y asfalto": [
 "data/mods/motor_y_asfalto.json",
 "data/mods/motor_y_asfalto.json"
+],
+"Motor: más velocidad punta y aceleración": [
+"editor/esquema_foro_183.py"
 ],
 "Motor: más velocidad punta y aceleración, y suena más agudo": [
 "editor/esquema.py"
@@ -56564,6 +57515,9 @@
 "Murmullo": [
 "juego/catalogo_sonidos.py"
 ],
+"Murmullo de butacas, toses y algún programa que se abre: esperas a que empiece la función. Se repite sin corte.": [
+"juego/catalogo_sonidos.py"
+],
 "Murmullo de la gente": [
 "editor/esquema_acustica.py"
 ],
@@ -56717,6 +57671,10 @@
 "Más barato, y sigues como estabas. Sale bien unas {prob} veces de cada cien, más cuanta más fama tengas en la calle. Si sale mal: la sanción, un antecedente grave y la portada del periódico.": [
 "juego/honrado.py"
 ],
+"Más caballos: más velocidad punta y más aceleración. Se oye: el motor suena más agudo.": [
+"juego/astillero.py",
+"data/datos/foro_183.json"
+],
 "Más cerca que eso no hace falta: se le oye.": [
 "editor/esquema.py"
 ],
@@ -56752,6 +57710,9 @@
 ],
 "Más lento para reaccionar y más accidentes.": [
 "editor/esquema_trabajos_mundo.py"
+],
+"Más lo que sume su resistencia. Solo cuenta jugando con combustible.": [
+"editor/esquema_foro_183.py"
 ],
 "Más opciones": [
 "editor/esquema.py"
@@ -56834,6 +57795,9 @@
 ],
 "Móvil. {hora_txt}. {dinero} euros": [
 "juego/menus_juego.py"
+],
+"Música clásica": [
+"juego/catalogo_sonidos.py"
 ],
 "Música de ambiente": [
 "juego/componentes.py",
@@ -56966,8 +57930,15 @@
 "Nadie ha defendido {nombre}. ": [
 "juego/reconquista.py"
 ],
+"Nadie ha despedido a {n}. En la banda se comenta que, si caes, aquí no te llora nadie.": [
+"juego/funeraria.py",
+"data/datos/foro_183.json"
+],
 "Nadie ha recogido la orden: no parece que haya un servidor en marcha con esa carpeta de datos.": [
 "servidor/__main__.py"
+],
+"Nadie le ha despedido": [
+"editor/esquema_foro_183.py"
 ],
 "Nadie le va a hacer daño, hermana. Solo vas a descansar una temporada lejos de los papeles.": [
 "data/mods/rocaviva.json"
@@ -57782,6 +58753,12 @@
 "Nivel de búsqueda desde el que una detención va al juez": [
 "editor/esquema_justicia.py"
 ],
+"Nivel de búsqueda después de la comisaría": [
+"editor/esquema_foro_183.py"
+],
+"Nivel de búsqueda después del furgón": [
+"editor/esquema_foro_183.py"
+],
 "Nivel de búsqueda en un control": [
 "editor/esquema_imperio.py"
 ],
@@ -57881,6 +58858,7 @@
 "editor/esquema.py"
 ],
 "Niveles": [
+"editor/esquema_foro_183.py",
 "editor/esquema_sustancias.py",
 "editor/esquema_sustancias.py",
 "editor/esquema_sustancias.py"
@@ -58029,6 +59007,10 @@
 ],
 "No dice nada": [
 "editor/esquema_golpes.py"
+],
+"No dices nada. Te quedas mirando el ataúd un buen rato. A veces el silencio lo dice todo.": [
+"juego/funeraria.py",
+"data/datos/foro_183.json"
 ],
 "No dices nada. Tu abogado habla por ti: «Mi cliente se acoge a su derecho a no declarar».": [
 "juego/justicia.py",
@@ -58239,6 +59221,9 @@
 "No haces nada: lo tirado se queda en el agua.": [
 "juego/limpieza.py"
 ],
+"No haces nada: sale solo al cabo de los días que quedan, pero se lo toma mal, y la banda también. Si ya está muy quemado, se va.": [
+"juego/detenidos.py"
+],
 "No hacía falta, pero gracias.": [
 "juego/charla.py"
 ],
@@ -58335,6 +59320,9 @@
 "No hay enemigos cerca.": [
 "juego/combate.py"
 ],
+"No hay funciones en los próximos días": [
+"juego/espectaculos.py"
+],
 "No hay gente de la calle en la localidad.": [
 "juego/trucos.py"
 ],
@@ -58375,6 +59363,9 @@
 ],
 "No hay nada ardiendo a tu alcance.": [
 "juego/trucos_mundo.py"
+],
+"No hay nada en la cartelera": [
+"editor/esquema_foro_183.py"
 ],
 "No hay nada guardado": [
 "juego/menus_cocina.py"
@@ -58431,6 +59422,9 @@
 "servidor/nucleo.py",
 "servidor/nucleo.py",
 "servidor/nucleo.py"
+],
+"No hay nadie de los tuyos detenido": [
+"juego/detenidos.py"
 ],
 "No hay nadie en el mostrador. Quedan {n} clientes por llegar.": [
 "juego/dependiente.py"
@@ -58770,6 +59764,9 @@
 "No llevas rueda de repuesto. Se compran en los talleres y en las gasolineras.": [
 "juego/realismo.py"
 ],
+"No llevas suelto para el bar: te quedas en tu butaca.": [
+"juego/espectaculos.py"
+],
 "No llevas suficiente dinero encima. Cuesta {n} euros y llevas {dinero}.{extra}": [
 "juego/partida.py"
 ],
@@ -59021,6 +60018,9 @@
 ],
 "No queda ninguno en pie": [
 "editor/esquema_mejoras.py"
+],
+"No queda ningún agente en pie. Abre la puerta trasera del furgón.": [
+"juego/detenidos.py"
 ],
 "No queda ningún vigilante en pie. Nadie te sigue.": [
 "juego/robo_guardias.py",
@@ -59322,6 +60322,9 @@
 "No se puede volar más bajo: {int} metros.": [
 "juego/vuelo_pantalla.py"
 ],
+"No se sabe en qué comisaría está.": [
+"juego/detenidos.py"
+],
 "No se toca nada. La versión queda descargada: se instala cuando quieras desde Opciones, Actualizaciones, Instalar la versión descargada.": [
 "juego/menus_actualizar.py"
 ],
@@ -59430,6 +60433,9 @@
 ],
 "No te fíes de quien te promete mucho.": [
 "juego/respuestas_datos2.py"
+],
+"No te ha gustado tanto, o tienes prisa.": [
+"juego/espectaculos.py"
 ],
 "No te ha llegado ningún aviso de avería.": [
 "juego/taller_red.py"
@@ -59746,6 +60752,9 @@
 "No tienes ningún asunto pendiente": [
 "juego/menus_honrado.py"
 ],
+"No tienes ningún barco amarrado en esta localidad": [
+"juego/astillero.py"
+],
 "No tienes ningún juicio pendiente en libertad.": [
 "juego/justicia.py"
 ],
@@ -60022,6 +61031,9 @@
 "juego/imperio.py",
 "data/datos/vida.json"
 ],
+"Noche flamenca": [
+"data/datos/foro_183.json"
+],
 "Noche juntos": [
 "juego/catalogo_sonidos.py"
 ],
@@ -60091,6 +61103,8 @@
 "editor/esquema_banda_propia.py",
 "editor/esquema_estadio_universidad.py",
 "editor/esquema_estadio_universidad.py",
+"editor/esquema_foro_183.py",
+"editor/esquema_foro_183.py",
 "editor/esquema_golpes.py",
 "editor/esquema_honrado.py",
 "editor/esquema_honrado.py",
@@ -60452,6 +61466,10 @@
 "Notas que te has pasado. Una más y acabas en el hospital.": [
 "juego/adultos.py"
 ],
+"Notas que {n} se ríe a tu lado, igual que tú, en el mismo sitio.": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
+],
 "Notas que {que} pesa en la entrevista: te tratan con algo de distancia.": [
 "juego/vida_protagonista.py",
 "data/datos/vida_protagonista.json"
@@ -60618,6 +61636,9 @@
 ],
 "Náutica, venta de barcos": [
 "editor/esquema.py"
+],
+"Náuticas que tienen astillero": [
+"editor/esquema_foro_183.py"
 ],
 "Nómina de %s: %d euros por %d de %d turnos.": [
 "servidor/nucleo.py"
@@ -61078,6 +62099,9 @@
 "Os abrazáis saltando: os acerca.": [
 "juego/menus_estadio.py"
 ],
+"Os abrís paso hasta las primeras filas y {n} canta todas las canciones.": [
+"data/datos/adultos.json"
+],
 "Os acerca un poco. Una vez al día.": [
 "juego/convivencia.py"
 ],
@@ -61241,6 +62265,9 @@
 "juego/encuentros.py",
 "data/datos/vida.json"
 ],
+"Os sentáis juntos en el patio de butacas y {n} te enseña el programa de mano.": [
+"data/datos/adultos.json"
+],
 "Os sentáis juntos en la grada del Municipal y cantáis con la peña.": [
 "data/datos/adultos.json"
 ],
@@ -61264,6 +62291,7 @@
 "juego/convivencia.py"
 ],
 "Os vais sin entrar y sin gastar nada. Como Escape.": [
+"juego/espectaculos.py",
 "juego/menus_estadio.py"
 ],
 "Otoño": [
@@ -61571,6 +62599,9 @@
 "Pagar la cuenta: {n} euros": [
 "juego/encuentros.py"
 ],
+"Pagar la fianza de {n}: {e}": [
+"juego/detenidos.py"
+],
 "Pagar la fianza: {euros}": [
 "juego/menus_justicia.py"
 ],
@@ -61597,6 +62628,12 @@
 ],
 "Pagar por compañía: {precio} euros": [
 "juego/menus_adultos.py"
+],
+"Pagar su fianza: en persona, en {c}": [
+"juego/detenidos.py"
+],
+"Pagar su fianza: ya está en Monteferro, solo con un abogado": [
+"juego/detenidos.py"
 ],
 "Pagar un soborno para que dejen de buscarte: {v} euros": [
 "juego/menus_juego.py"
@@ -61643,6 +62680,9 @@
 "Pagas diez veces el precio de hoy: unos {precio} euros.": [
 "juego/menus_extra.py"
 ],
+"Pagas el entierro y empieza: dura un par de horas.": [
+"juego/funeraria.py"
+],
 "Pagas el material y pasan las horas. Con cuidado sale casi siempre bien; a toda prisa tardas la mitad, pero a menudo se estropea parte del lote.": [
 "juego/tactica.py"
 ],
@@ -61663,6 +62703,13 @@
 ],
 "Pagas la fianza aunque no te llegue el dinero: te quedas a cero. Dejas de cobrar la renta y la casa vuelve a ser para ti.": [
 "juego/alquiler.py"
+],
+"Pagas la fianza en el mostrador. Al rato se abre la puerta de los calabozos y sale {n}, frotándose las muñecas: «Sabía que vendrías».": [
+"juego/detenidos.py",
+"data/datos/foro_183.json"
+],
+"Pagas la fianza y sale": [
+"editor/esquema_foro_183.py"
 ],
 "Pagas la fianza. Un funcionario te devuelve el cinturón y los cordones de los zapatos. Estás en libertad hasta el juicio: no faltes.": [
 "juego/justicia.py",
@@ -61724,6 +62771,9 @@
 "Pagas {euros} euros y {banda} recoge sus cosas: {barrio} es tuyo, sin pegar un tiro.": [
 "juego/pactos.py",
 "data/datos/vida.json"
+],
+"Pagas {e} entre fianza y honorarios.": [
+"juego/detenidos.py"
 ],
 "Pagas {multa} euros de multa. El agente te deja ir y ya no te buscan. Conservas tus armas.": [
 "juego/combate.py"
@@ -64207,6 +65257,10 @@
 "Pescador de Cala Brava. Manos ásperas, voz suave y la costumbre de mirar el cielo antes de contestar.": [
 "data/datos/adultos.json"
 ],
+"Pescando desde tu barco, la ecosonda pita cuando hay peces debajo: pican antes y salen peces mejores.": [
+"juego/astillero.py",
+"data/datos/foro_183.json"
+],
 "Pescar aquí": [
 "juego/menus_lugares.py"
 ],
@@ -65175,6 +66229,9 @@
 "Ponerte en pie con los demás": [
 "juego/menus_iglesia.py"
 ],
+"Ponerte en pie y aplaudir a rabiar": [
+"juego/espectaculos.py"
+],
 "Ponerte un chaleco antibalas nuevo": [
 "data/datos/trucos.json"
 ],
@@ -65682,6 +66739,7 @@
 ],
 "Precio de la entrada": [
 "editor/esquema_estadio_universidad.py",
+"editor/esquema_foro_183.py",
 "editor/esquema_museos.py"
 ],
 "Precio de la entrada de un museo que no dice el suyo": [
@@ -65767,6 +66825,9 @@
 "Precio del litro": [
 "editor/esquema.py"
 ],
+"Precio del litro de gasóleo": [
+"editor/esquema_foro_183.py"
+],
 "Precio del litro en esta gasolinera": [
 "editor/esquema.py"
 ],
@@ -65777,7 +66838,8 @@
 "editor/esquema_museos.py"
 ],
 "Precio del primer nivel": [
-"editor/esquema.py"
+"editor/esquema.py",
+"editor/esquema_foro_183.py"
 ],
 "Precio del primer nivel de refuerzo": [
 "editor/esquema.py"
@@ -66630,6 +67692,9 @@
 "Probabilidad de que encuentren la mercancía si te denuncian, por ciento": [
 "editor/esquema_locales.py"
 ],
+"Probabilidad de que hagan un bis, por ciento": [
+"editor/esquema_foro_183.py"
+],
 "Probabilidad de que hieran al escolta si hay guardia, por ciento": [
 "editor/esquema_golpes.py"
 ],
@@ -66735,6 +67800,9 @@
 ],
 "Probabilidad de que un amigo pueda venir, por ciento": [
 "editor/esquema_estadio_universidad.py"
+],
+"Probabilidad de que un amigo venga, por ciento": [
+"editor/esquema_foro_183.py"
 ],
 "Probabilidad de que un día te inviten, en por ciento": [
 "editor/esquema.py"
@@ -66891,8 +67959,14 @@
 "Programas de radio nuevos o cambiados.": [
 "juego/componentes.py"
 ],
+"Prometer que esto no quedará así": [
+"juego/funeraria.py"
+],
 "Prometerle que en media hora lo tiene": [
 "juego/menus_taller.py"
+],
+"Prometes que no quedará así": [
+"editor/esquema_foro_183.py"
 ],
 "Promocionar la discoteca": [
 "juego/menus_imperio.py",
@@ -67293,6 +68367,9 @@
 ],
 "Puerto Fluvial: muelles de piedra en el río Cárcavo, grúas de las barcazas del mineral y las oficinas de la Naviera Ortigosa. Los Ribereños, los hombres de la Naviera, cobran peaje a todo lo que flota.": [
 "data/mods/rocaviva.json"
+],
+"Puerto de Luces": [
+"data/datos/foro_183.json"
 ],
 "Puerto del router": [
 "panel_servidor/ventana.py"
@@ -68140,6 +69217,9 @@
 "Quedarte el dinero y tirar lo demás": [
 "data/datos/vida.json"
 ],
+"Quedarte en tu butaca": [
+"juego/espectaculos.py"
+],
 "Quedarte tú con el negocio": [
 "data/datos/misiones_extra2.json"
 ],
@@ -68264,8 +69344,14 @@
 "juego/defensa.py",
 "data/datos/vida.json"
 ],
+"Quien va contigo, a la salida": [
+"editor/esquema_foro_183.py"
+],
 "Quien va contigo, al acabar": [
 "editor/esquema_estadio_universidad.py"
+],
+"Quien va contigo, durante la función": [
+"editor/esquema_foro_183.py"
 ],
 "Quien va contigo, en el descanso": [
 "editor/esquema_estadio_universidad.py"
@@ -68481,6 +69567,9 @@
 "Quitárselo por las malas": [
 "data/mods/rocaviva.json"
 ],
+"Quién actúa": [
+"editor/esquema_foro_183.py"
+],
 "Quién alquila": [
 "editor/esquema.py"
 ],
@@ -68492,6 +69581,9 @@
 ],
 "Quién conduce un coche averiado": [
 "editor/esquema_talleres.py"
+],
+"Quién de los tuyos está en el calabozo o en Monteferro. Puedes pagar su fianza en la comisaría, mandarle un abogado, esperar a que salga o ir a por él: el furgón del traslado o la comisaría. Sacarle sube su lealtad y la de la banda; dejarle tirado las baja.": [
+"juego/detenidos.py"
 ],
 "Quién es": [
 "editor/esquema.py"
@@ -68678,6 +69770,7 @@
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema_banda_propia.py",
+"editor/esquema_foro_183.py",
 "editor/esquema_imperio.py",
 "editor/esquema_trucos.py",
 "editor/esquema_vida_protagonista.py"
@@ -68707,7 +69800,8 @@
 "juego/menus_componentes.py"
 ],
 "Qué hace": [
-"editor/esquema.py"
+"editor/esquema.py",
+"editor/esquema_foro_183.py"
 ],
 "Qué hace cada botón": [
 "juego/menus_extra.py"
@@ -69143,6 +70237,9 @@
 ],
 "Rareza, de 0 a 3": [
 "editor/esquema_imperio.py"
+],
+"Rasgueos de guitarra, palmas a compás y un golpe de cajón: suena el flamenco.": [
+"juego/catalogo_sonidos.py"
 ],
 "Ratón de biblioteca": [
 "juego/extras2.py"
@@ -69680,6 +70777,9 @@
 "Reconquista: apagada o no disponible aquí": [
 "juego/reconquista.py"
 ],
+"Recordarle con cariño": [
+"juego/funeraria.py"
+],
 "Recordarle: {n} recuerdos": [
 "juego/menus_museo.py"
 ],
@@ -70027,6 +71127,9 @@
 "Relación que baja si no le gusta": [
 "editor/esquema_vida_protagonista.py"
 ],
+"Relación que gana tu pareja o quien va contigo": [
+"editor/esquema_foro_183.py"
+],
 "Relación que hace falta para que una amistad venga": [
 "editor/esquema_justicia.py"
 ],
@@ -70340,6 +71443,9 @@
 "Repite lo que quiere el cliente y lo que llevas.": [
 "juego/dependiente.py"
 ],
+"Repiten la canción del muelle y toda la sala la canta con ellos.": [
+"data/datos/foro_183.json"
+],
 "Reponer este estante": [
 "juego/dependiente.py"
 ],
@@ -70363,6 +71469,9 @@
 ],
 "Repostar": [
 "juego/catalogo_sonidos.py"
+],
+"Repostar gasóleo.": [
+"juego/menus_lugares.py"
 ],
 "Repostar: {int} por ciento. Llenar cuesta {vuelo_precio_repostar} euros": [
 "juego/vuelo_pantalla.py",
@@ -70746,6 +71855,9 @@
 ],
 "Risa de la gente": [
 "editor/esquema_acustica.py"
+],
+"Risas del público": [
+"juego/catalogo_sonidos.py"
 ],
 "Risas en el puerto": [
 "data/datos/vida_protagonista.json"
@@ -71415,11 +72527,21 @@
 "Sacan mineral a escondidas y lo bajan en un volquete de la cantera. Está aparcado en el Taller, cargado hasta arriba.": [
 "data/mods/penas_altas.json"
 ],
+"Sacan {barco} del agua con la grúa y se ponen con {mejora}. A las {hora} está de vuelta en su amarre, con {mejora} de nivel {nivel}.": [
+"juego/astillero.py",
+"data/datos/foro_183.json"
+],
 "Sacan {nombre} a la pista. {situar}. Sube con F.": [
 "juego/vuelo.py"
 ],
+"Sacar a los tuyos cuando los detienen": [
+"juego/menus_juego.py"
+],
 "Sacar a otro jugador de su vehículo": [
 "juego/mando.py"
+],
+"Sacar a {n} de {c}": [
+"juego/detenidos.py"
 ],
 "Sacar basura del agua": [
 "juego/catalogo_sonidos.py"
@@ -71624,6 +72746,7 @@
 "data/datos/misiones_extra.json"
 ],
 "Sala": [
+"editor/esquema_foro_183.py",
 "editor/esquema_museos.py"
 ],
 "Sala Crepúsculo": [
@@ -71647,6 +72770,9 @@
 "Sala de la biblioteca": [
 "juego/catalogo_sonidos.py"
 ],
+"Sala de teatro o de conciertos": [
+"editor/esquema_foro_183.py"
+],
 "Sala de un museo": [
 "editor/esquema_museos.py"
 ],
@@ -71665,6 +72791,9 @@
 ],
 "Salas de los museos": [
 "editor/esquema_museos.py"
+],
+"Salas de teatro y conciertos": [
+"editor/esquema_foro_183.py"
 ],
 "Salcedo": [
 "data/mods/rocaviva.json",
@@ -71793,6 +72922,15 @@
 "Sale en la enciclopedia de sustancias y en la ayuda de F1 de cada sustancia de este tipo. Sin dosis ni nada real.": [
 "editor/esquema_sustancias.py"
 ],
+"Sale en {d} días.": [
+"juego/detenidos.py"
+],
+"Sale gracias a su abogado": [
+"editor/esquema_foro_183.py"
+],
+"Sale la bailaora. El taconeo retumba en las tablas como si fuera otro instrumento.": [
+"data/datos/foro_183.json"
+],
 "Sale la unidad especial": [
 "editor/esquema_policia.py"
 ],
@@ -71814,6 +72952,12 @@
 "Sale recta.": [
 "juego/ocio_juegos.py"
 ],
+"Sale sin que nadie hiciera nada": [
+"editor/esquema_foro_183.py"
+],
+"Sale tan quemado que se va": [
+"editor/esquema_foro_183.py"
+],
 "Sale un cohete: después vendrá la explosión.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -71826,6 +72970,9 @@
 ],
 "Sale {get} minutos antes de la cita": [
 "editor/esquema.py"
+],
+"Salen los artistas": [
+"editor/esquema_foro_183.py"
 ],
 "Salen los caballos": [
 "editor/esquema_ocio.py"
@@ -71893,6 +73040,9 @@
 "Sales de la partida de tu amigo y sigues jugando la tuya por tu cuenta.": [
 "juego/menus_online.py"
 ],
+"Sales de la sala": [
+"editor/esquema_foro_183.py"
+],
 "Sales de la tormenta.": [
 "juego/vuelo.py",
 "data/datos/vida.json"
@@ -71905,6 +73055,10 @@
 ],
 "Sales de {estacion} sin abrir las puertas. Los de dentro y los de fuera se quejan.": [
 "data/datos/ferrocarril.json"
+],
+"Sales de {sala} con la función todavía en la cabeza. Son las {hora}.": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
 ],
 "Sales del aula antes de que acabe. Esta clase no cuenta.": [
 "juego/universidad.py"
@@ -72105,6 +73259,9 @@
 ],
 "Salir del servidor": [
 "juego/menus_enlinea.py"
+],
+"Salir sin aplaudir": [
+"juego/espectaculos.py"
 ],
 "Salir sin pagar": [
 "juego/compra.py"
@@ -72536,6 +73693,13 @@
 "Scooter de neón": [
 "data/mods/noches_de_neon.json"
 ],
+"Se abre el telón": [
+"editor/esquema_foro_183.py"
+],
+"Se abre el telón.": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
+],
 "Se abre la carpeta del juego en el explorador de Windows: ahí es donde hay que copiar lo que trae el ZIP.": [
 "juego/menus_actualizar.py"
 ],
@@ -72556,6 +73720,9 @@
 ],
 "Se acaba el alquiler": [
 "editor/esquema_trabajos_mundo.py"
+],
+"Se acaba el entierro": [
+"editor/esquema_foro_183.py"
 ],
 "Se acaba el plazo de {alias}. La recompensa ya no es para ti.": [
 "juego/recompensas.py",
@@ -72636,6 +73803,10 @@
 "Se acabó. Belmonte ha llenado las oficinas de la compañía de pistoleros y dice que mañana entra la maquinaria a desmantelar la mina.": [
 "data/datos/misiones_extra2.json"
 ],
+"Se acabó. Los tuyos se despiden de ti uno a uno, con un apretón de manos o un abrazo: hoy sois más banda que nunca.": [
+"juego/funeraria.py",
+"data/datos/foro_183.json"
+],
 "Se acabó: nadie de {banda} quiere más.": [
 "juego/guerra.py",
 "data/datos/vida.json"
@@ -72675,6 +73846,9 @@
 "Se apaga la luz. Lo que pasa después es solo vuestro.": [
 "juego/laboratorio.py"
 ],
+"Se apagan las luces": [
+"editor/esquema_foro_183.py"
+],
 "Se apagan las luces de la cúpula. Te recuestas en la butaca y la voz del planetario empieza a hablar.": [
 "juego/museos.py",
 "data/datos/museos.json"
@@ -72682,6 +73856,9 @@
 "Se apagan las luces de la galería. Alguien tose dos celdas más allá; alguien llora bajito. Al final te duermes.": [
 "juego/justicia.py",
 "data/datos/justicia.json"
+],
+"Se apagan las luces y suena un acople largo. Luego, la batería y las guitarras a todo volumen. El suelo vibra.": [
+"data/datos/foro_183.json"
 ],
 "Se aplica sin reiniciar el servidor.": [
 "panel_servidor/configuracion.py",
@@ -72910,6 +74087,10 @@
 "juego/museos.py",
 "data/datos/museos.json"
 ],
+"Se encienden las luces: intermedio de quince minutos. ¿Qué haces?": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
+],
 "Se encoge": [
 "data/datos/estadio_universidad.json"
 ],
@@ -73110,6 +74291,9 @@
 "Se leen por el lector, una a una, como una escena de la historia.": [
 "editor/esquema_museos.py"
 ],
+"Se llena el depósito": [
+"editor/esquema_foro_183.py"
+],
 "Se llena en el parque de bomberos, con el camión parado.": [
 "editor/esquema_vehiculos_calle.py"
 ],
@@ -73221,6 +74405,10 @@
 "Se os olvida el mundo durante horas. Cuando volvéis a mirar el reloj, ya clarea.": [
 "data/datos/noches.json"
 ],
+"Se oye afinar: una nota larga y, encima, todas las demás.": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
+],
 "Se oye al elegirlo.": [
 "editor/esquema_mejoras.py"
 ],
@@ -73229,6 +74417,15 @@
 ],
 "Se oye con F1 al hablar con él.": [
 "editor/esquema_iglesias.py"
+],
+"Se oye con F1 en el astillero.": [
+"editor/esquema_foro_183.py"
+],
+"Se oye con F1 en la taquilla y en la cartelera.": [
+"editor/esquema_foro_183.py"
+],
+"Se oye el mar de fondo. Las tres hermanas abren las ventanas de la casa cerrada y el polvo baila en la luz del foco.": [
+"data/datos/foro_183.json"
 ],
 "Se oye el último autobús. {n} comprueba que ambos tenéis cómo volver antes de proponerte que te quedes.": [
 "data/datos/escenas_privadas.json"
@@ -73275,6 +74472,9 @@
 ],
 "Se paga del bolsillo y, si no llega, del banco. Esperas el juicio en libertad y te la devuelven al acabar, si te presentas. Tienes {n} entre los dos.": [
 "juego/menus_justicia.py"
+],
+"Se paga por transferencia: del bolsillo y, si no llega, del banco.": [
+"juego/detenidos.py"
 ],
 "Se para a comerse el pienso": [
 "editor/esquema_policia.py"
@@ -73948,9 +75148,15 @@
 "Segundos de travesía entre un suceso y el siguiente, más o menos": [
 "editor/esquema_vuelo.py"
 ],
+"Segundos de un momento corto": [
+"editor/esquema_foro_183.py",
+"editor/esquema_foro_183.py"
+],
 "Segundos de un momento largo": [
 "editor/esquema_estadio_universidad.py",
 "editor/esquema_estadio_universidad.py",
+"editor/esquema_foro_183.py",
+"editor/esquema_foro_183.py",
 "editor/esquema_iglesias.py",
 "editor/esquema_justicia.py",
 "editor/esquema_museos.py"
@@ -73958,6 +75164,8 @@
 "Segundos de un momento normal": [
 "editor/esquema_estadio_universidad.py",
 "editor/esquema_estadio_universidad.py",
+"editor/esquema_foro_183.py",
+"editor/esquema_foro_183.py",
 "editor/esquema_iglesias.py",
 "editor/esquema_justicia.py",
 "editor/esquema_museos.py",
@@ -75373,6 +76581,9 @@
 "Sigue en": [
 "juego/misvehiculos.py"
 ],
+"Sigue la función": [
+"editor/esquema_foro_183.py"
+],
 "Sigue llamándose {perro}.": [
 "juego/menus_extra.py"
 ],
@@ -76092,6 +77303,9 @@
 "Solo el chat, los avisos del servidor y quién entra y sale, aparte del resto de mensajes. Con el teclado, Mayúsculas y el punto dicen el último.": [
 "juego/mando.py"
 ],
+"Solo el día del traslado. Una misión: llegas antes que el furgón, acabas con los agentes, abres la puerta y despistas a la policía. Si sale bien, su lealtad y la de la banda suben mucho.": [
+"juego/detenidos.py"
+],
 "Solo el jefe puede disolver la banda.": [
 "servidor/nucleo.py"
 ],
@@ -76481,6 +77695,13 @@
 "Sonar de buceo": [
 "juego/catalogo_sonidos.py"
 ],
+"Sonar y ecosonda": [
+"juego/astillero.py",
+"data/datos/foro_183.json"
+],
+"Sonar: los peces pican antes y mejores": [
+"editor/esquema_foro_183.py"
+],
 "Sonido": [
 "juego/registro.py",
 "editor/esquema.py",
@@ -76500,6 +77721,9 @@
 ],
 "Sonido al hacértela": [
 "editor/esquema_vehiculos_calle.py"
+],
+"Sonido al montarla": [
+"editor/esquema_foro_183.py"
 ],
 "Sonido al varear o cortar": [
 "editor/esquema_trabajos_mundo.py"
@@ -76648,6 +77872,9 @@
 ],
 "Stack ": [
 "juego/registro.py"
+],
+"Su abogado le saca mañana.": [
+"juego/detenidos.py"
 ],
 "Su cartela en la audioguía": [
 "editor/esquema_museos.py"
@@ -77169,6 +78396,10 @@
 "Suelta lo que lleva": [
 "editor/esquema_defensa.py"
 ],
+"Sueltan a {n}. Vuelve a la banda sin decir mucho, y los demás toman nota de que nadie movió un dedo por él.": [
+"juego/detenidos.py",
+"data/datos/foro_183.json"
+],
 "Sueltan un perro": [
 "editor/esquema_policia.py",
 "editor/esquema_policia.py"
@@ -77216,6 +78447,10 @@
 "Suena desde una de las cintas de casete escondidas por la ciudad, o desde otro objeto de colección.": [
 "juego/catalogo_sonidos.py"
 ],
+"Suena el aviso y todo el mundo vuelve a su butaca.": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
+],
 "Suena el canto de una ballena grabado frente a Isla Tortuga. Bajo el agua viaja cientos de kilómetros.": [
 "data/datos/museos.json"
 ],
@@ -77234,6 +78469,9 @@
 "juego/compra.py",
 "data/datos/vida.json"
 ],
+"Suena el preludio, rápido y alegre. Cuando entra el tema del destino, a más de uno se le pone la piel de gallina.": [
+"data/datos/foro_183.json"
+],
 "Suena el silbato de la garita antes de que toques el suelo.": [
 "data/datos/justicia.json"
 ],
@@ -77250,6 +78488,10 @@
 ],
 "Suena el teléfono en el piso de la abuela. Algo va mal.": [
 "data/datos/misiones.json"
+],
+"Suena el tercer aviso y la sala se queda a oscuras.": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
 ],
 "Suena el timbre. Entras en el aula y te sientas. {profesor} deja sus papeles en la mesa: «Seguimos con {asignatura}».": [
 "juego/universidad.py",
@@ -77650,7 +78892,8 @@
 "data/mods/rocaviva.json"
 ],
 "Taberna La Sirena": [
-"data/datos/ciudad.json"
+"data/datos/ciudad.json",
+"data/datos/foro_183.json"
 ],
 "Taberna con dados, guardaespaldas y contratos": [
 "editor/esquema.py"
@@ -77968,6 +79211,12 @@
 "Tapicería y salpicadero": [
 "data/datos/talleres.json"
 ],
+"Taquilla: {funcion}, {cuando}. {e}": [
+"juego/espectaculos.py"
+],
+"Taquilla: {funcion}. ¿Con quién vas?": [
+"juego/espectaculos.py"
+],
 "Taquilla: {partido}. ¿Con quién vas?": [
 "juego/menus_estadio.py"
 ],
@@ -78253,6 +79502,10 @@
 ],
 "Te avisa por el móvil cuando se lleva uno, cuando lo tiene listo y si te falta para la franquicia. Sin seguro, un vehículo que explota se pierde para siempre.": [
 "juego/misvehiculos.py"
+],
+"Te avisan de que el furgón que lleva a {n} a Monteferro sale hoy de {comisaria}.": [
+"juego/detenidos.py",
+"data/datos/foro_183.json"
 ],
 "Te avisan de que {banda} quiere devolverle {local} a {dueno}. Ve antes de mañana a medianoche, o lo perderás.": [
 "data/datos/vida.json"
@@ -79033,6 +80286,9 @@
 "juego/vehiculos_calle.py",
 "data/datos/vehiculos_calle.json"
 ],
+"Te levantas mientras los demás aplauden.": [
+"juego/espectaculos.py"
+],
 "Te levantas sin hacer ruido y sales antes de que acabe la misa.": [
 "juego/iglesias.py",
 "data/datos/iglesias.json"
@@ -79058,6 +80314,10 @@
 ],
 "Te llama para invitarte": [
 "editor/esquema.py"
+],
+"Te llama un abogado del barrio: han detenido a {n} y está en el calabozo de {comisaria}. El juez pide {fianza} de fianza. Si nadie hace nada, el día {traslado} lo trasladan a la Prisión de Monteferro. Lo tienes en Tu banda, en los tuyos detenidos.": [
+"juego/detenidos.py",
+"data/datos/foro_183.json"
 ],
 "Te llama un contacto de la cárcel": [
 "editor/esquema_justicia.py"
@@ -79450,6 +80710,10 @@
 "Te pones en medio y te cae el manotazo que no era para ti. Al menos, del susto, paran.": [
 "data/datos/vida.json"
 ],
+"Te pones en pie y aplaudes a rabiar. Toda la sala te sigue: una ovación que dura minutos.": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
+],
 "Te pones en pie.": [
 "juego/menus_iglesia.py"
 ],
@@ -79584,6 +80848,9 @@
 "Te quedas en tu asiento, oyendo la música de la megafonía.": [
 "juego/menus_estadio.py"
 ],
+"Te quedas en tu butaca, escuchando lo que comenta la gente a tu alrededor.": [
+"juego/espectaculos.py"
+],
 "Te quedas en tu sitio.": [
 "juego/menus_iglesia.py"
 ],
@@ -79601,6 +80868,9 @@
 ],
 "Te quedas sin abogado": [
 "editor/esquema_honrado.py"
+],
+"Te quedas sin gasóleo en el mar": [
+"editor/esquema_foro_183.py"
 ],
 "Te quedas tres horas con las persianas bajadas. La policía deja de buscarte. Son las {hora_txt}.": [
 "juego/menus_juego.py"
@@ -79799,6 +81069,9 @@
 "Te toca cocinar": [
 "editor/esquema.py"
 ],
+"Te toca decir unas palabras": [
+"editor/esquema_foro_183.py"
+],
 "Te toca imitar a {n}. Te acercas para hablar con su misma voz al oído. Esta parte de la conversación seguramente tampoco se le va a olvidar.": [
 "data/datos/relatos_privados.json"
 ],
@@ -79807,6 +81080,10 @@
 ],
 "Te toca. Te quedan {n}. ": [
 "juego/ocio_juegos.py"
+],
+"Te tomas algo de pie en el bar del vestíbulo, entre comentarios sobre lo que acabáis de ver.": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
 ],
 "Te tomas un café en la barra de la cafetería, mirando el mar por el ojo de buey.": [
 "juego/menus_trabajos_mundo.py"
@@ -79831,11 +81108,21 @@
 "Te van a ver, eso seguro. Piérdelos antes de entregar.": [
 "data/mods/costa_dorada.json"
 ],
+"Te vas antes de que acabe": [
+"editor/esquema_foro_183.py"
+],
 "Te vas antes de que acabe la guardia. Tu jefe se enterará.": [
 "juego/menus_museo.py"
 ],
 "Te vas antes de que acabe. El resultado lo sabrás por la radio o en el móvil.": [
 "juego/menus_estadio.py"
+],
+"Te vas antes de que acabe. En la calle todavía se oye algún aplauso.": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
+],
+"Te vas antes de que acabe. Los tuyos te miran irte sin decir nada.": [
+"juego/funeraria.py"
 ],
 "Te vas pronto de la fiesta.": [
 "juego/universidad.py"
@@ -79899,8 +81186,24 @@
 "Te {v} {quedan} {v2}": [
 "juego/honrado.py"
 ],
+"Teatro": [
+"editor/esquema_foro_183.py"
+],
 "Teatro Principal": [
+"data/datos/foro_183.json",
 "data/datos/mapas/san_lucero.json"
+],
+"Teatro de bolsillo: Vecinos de toda la vida": [
+"data/datos/foro_183.json"
+],
+"Teatro o concierto: para los planes de Vida social de ir al teatro o a un concierto.": [
+"editor/esquema_foro_183.py"
+],
+"Teatro y conciertos": [
+"juego/menus_juego.py"
+],
+"Teatro y conciertos: números y frases": [
+"editor/esquema_foro_183.py"
 ],
 "Techo del aparato: {int} metros.": [
 "juego/vuelo_pantalla.py"
@@ -80147,6 +81450,7 @@
 ],
 "Teo": [
 "data/datos/adultos.json",
+"data/datos/foro_183.json",
 "data/datos/gente.json"
 ],
 "Teo afina la guitarra de oído con el pitido del microondas. Jura que da un la perfecto. Te hace callar con un dedo, calienta un vaso de leche que nadie se va a beber y gira la clavija hasta que las dos notas se abrazan. «Ya está. Ahora esta guitarra sabe dónde vives.»": [
@@ -80154,6 +81458,9 @@
 ],
 "Teo reparte el correo del puerto y sabe quién espera cartas y quién las teme. A una vecina le lleva cada semana una postal que se escribe ella misma: lo sabe por la letra, y nunca se lo ha dicho. Le dices que es lo más bonito que has oído en días. Se queda tan desarmado que tropieza con su propia funda. «Avísame antes de decir esas cosas. Tengo el corazón muy poco ensayado.»": [
 "data/datos/relatos_privados.json"
+],
+"Teo se sienta en un taburete, afina sin prisa y pide silencio con una sonrisa tímida. Los marineros, por una vez, se callan.": [
+"data/datos/foro_183.json"
 ],
 "Teo tararea algo con los ojos cerrados, tan bajo que casi no se oye. Cuando le preguntas qué es, se encoge de hombros. «Todavía no tiene nombre. Ha empezado esta noche.»": [
 "data/datos/adultos.json"
@@ -80197,6 +81504,7 @@
 "juego/atracos.py",
 "juego/banda_propia.py",
 "juego/contratos.py",
+"juego/detenidos.py",
 "juego/escuelas.py",
 "juego/escuelas.py",
 "juego/imperio.py",
@@ -80234,6 +81542,10 @@
 ],
 "Termina tres libros de la biblioteca.": [
 "juego/extras2.py"
+],
+"Termina {funcion}. ¿Cómo lo celebras?": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
 ],
 "Terminal de llegada": [
 "editor/esquema_trabajos_mundo.py"
@@ -80742,6 +82054,7 @@
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema_estadio_universidad.py",
+"editor/esquema_foro_183.py",
 "editor/esquema_tren.py",
 "editor/esquema_tren.py"
 ],
@@ -81020,6 +82333,12 @@
 ],
 "Toca tres acordes y se le olvida el resto de la canción en cuanto te sientas a su lado. Deja la guitarra en el suelo con mucho cuidado, como quien acuesta a un niño, y te dedica la parte que faltaba sin necesidad de cuerdas.": [
 "data/datos/relatos_privados.json"
+],
+"Toca unas rumbas y medio bar acaba dando palmas. Alguien golpea la barra al compás.": [
+"data/datos/foro_183.json"
+],
+"Tocan otra vez el último movimiento del verano, más rápido todavía.": [
+"data/datos/foro_183.json"
 ],
 "Tocas el claxon, o te lo toca otro conductor. Tu chófer lo toca dos veces al llegar, y tu mecánico cuando te deja un vehículo.": [
 "juego/catalogo_sonidos.py"
@@ -81353,6 +82672,10 @@
 "juego/iglesias.py",
 "data/datos/iglesias.json"
 ],
+"Todos te miran: te toca decir unas palabras por {n}.": [
+"juego/funeraria.py",
+"data/datos/foro_183.json"
+],
 "Todos tus vehículos, con su nombre, su modelo, su estado, sus mejoras y dónde está cada uno. Desde ahí marcas cualquiera en el GPS, pides que te lo traigan, lo mandas a un garaje o le cambias el nombre. Son tuyos los que compras, los que mejoras en un taller, los que sacas de un garaje y los que bautizas: esos no desaparecen aunque te alejes o cojas otro.": [
 "juego/menus_juego.py"
 ],
@@ -81406,6 +82729,9 @@
 ],
 "Toma. Es una remachadora de astillero. Le hemos hecho unos arreglos.": [
 "data/mods/bahia_del_ocaso.json"
+],
+"Tomar algo en el bar: {e}": [
+"juego/espectaculos.py"
 ],
 "Tomar apuntes": [
 "juego/universidad.py"
@@ -81482,6 +82808,9 @@
 ],
 "Tomas alcohol: se sirve y se brinda.": [
 "juego/catalogo_sonidos.py"
+],
+"Tomas algo en el bar": [
+"editor/esquema_foro_183.py"
 ],
 "Tomas apuntes": [
 "editor/esquema_estadio_universidad.py"
@@ -82233,6 +83562,9 @@
 "Tres oleadas de pandilleros, cada una más dura. Si ganas, el barrio te paga {precio} euros cada medianoche.": [
 "juego/menus_extra.py"
 ],
+"Tres paladas que caen sobre la madera, cada vez más sordas: el final de un entierro.": [
+"juego/catalogo_sonidos.py"
+],
 "Tres palmas, un pozo seco y el oro bajo la arena.": [
 "data/datos/museos.json"
 ],
@@ -82579,6 +83911,9 @@
 ],
 "Tu chófer no encuentra cómo llegar hasta aquí. Te devuelven el dinero.": [
 "juego/misvehiculos.py"
+],
+"Tu cita te espera en la puerta": [
+"editor/esquema_foro_183.py"
 ],
 "Tu club {lugar} sigue con {tuya}; esta semana se lleva {musica}. Si quieres el público de la moda, cambia la música en su menú; si no, la tuya trae a su gente igual.": [
 "data/datos/vida.json"
@@ -83453,6 +84788,7 @@
 "editor/esquema.py",
 "editor/esquema_estadio_universidad.py",
 "editor/esquema_estadio_universidad.py",
+"editor/esquema_foro_183.py",
 "editor/esquema_museos.py",
 "editor/esquema_museos.py",
 "editor/esquema_vida_protagonista.py"
@@ -83649,6 +84985,9 @@
 "data/datos/misiones_extra2.json",
 "data/datos/misiones_extra2.json"
 ],
+"Un abogado de pago coge el caso": [
+"editor/esquema_foro_183.py"
+],
 "Un abogado se hace cargo": [
 "editor/esquema_justicia.py"
 ],
@@ -83741,13 +85080,17 @@
 "editor/esquema_ocio.py"
 ],
 "Un amigo no puede venir": [
-"editor/esquema_estadio_universidad.py"
+"editor/esquema_estadio_universidad.py",
+"editor/esquema_foro_183.py"
 ],
 "Un amigo o tu pareja viene": [
 "editor/esquema_estadio_universidad.py"
 ],
 "Un amigo que te dio su número. Si puede, viene en un rato; jugar juntos os hace más amigos.": [
 "juego/ocio.py"
+],
+"Un amigo se apunta": [
+"editor/esquema_foro_183.py"
 ],
 "Un amigo se muda de piso y paga por la ayuda. Honrado y cansado.": [
 "data/datos/vida_protagonista.json"
@@ -83807,6 +85150,16 @@
 ],
 "Un apartamento con terraza frente al mar y garaje para tres vehículos.": [
 "data/datos/ciudad.json"
+],
+"Un aplauso": [
+"editor/esquema_foro_183.py"
+],
+"Un aplauso como el de todos.": [
+"juego/espectaculos.py"
+],
+"Un aplauso largo y cálido. Saludan tres veces antes de que caiga el telón.": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
 ],
 "Un aplauso para el equipo.": [
 "juego/menus_estadio.py"
@@ -84063,6 +85416,9 @@
 "Un cazador furtivo anda matando los ciervos del valle de Fuentefría.": [
 "data/datos/misiones_extra2.json"
 ],
+"Un cerrojo que corre, una reja que se abre y el golpe contra el tope: sale de los calabozos uno de los tuyos.": [
+"juego/catalogo_sonidos.py"
+],
 "Un chalé con piscina, porche de madera y garaje para tres coches, con el embalse a los pies.": [
 "data/mods/rocaviva.json"
 ],
@@ -84212,6 +85568,12 @@
 "juego/componentes.py",
 "juego/componentes.py"
 ],
+"Un concierto de pop": [
+"juego/catalogo_sonidos.py"
+],
+"Un concierto de rock": [
+"juego/catalogo_sonidos.py"
+],
 "Un concurso de preguntas": [
 "editor/esquema_vida_protagonista.py"
 ],
@@ -84334,6 +85696,9 @@
 "Un diésel grande y lento, con la vibración del casco: vas a bordo del ferry.": [
 "juego/catalogo_sonidos.py"
 ],
+"Un diésel grueso que pasa y las rejas de dentro que traquetean: el furgón que lleva a uno de los tuyos a la prisión.": [
+"juego/catalogo_sonidos.py"
+],
 "Un doblón de oro de hace tres siglos, de los que pagaban a la tripulación.": [
 "data/datos/museos.json"
 ],
@@ -84345,6 +85710,9 @@
 ],
 "Un dragón grande": [
 "data/datos/vida_protagonista.json"
+],
+"Un drama de familia: tres hermanas vuelven a la casa del faro donde su padre desapareció hace veinte años.": [
+"data/datos/foro_183.json"
 ],
 "Un décimo para tu acompañante, como regalo: si toca, es suyo. Le hace ilusión y suma al paseo. Una vez por paseo.": [
 "juego/sistemas.py"
@@ -84627,6 +85995,9 @@
 "Un hueso que se rompe": [
 "juego/catalogo_sonidos.py"
 ],
+"Un identificador de lugar por línea. Una náutica también lo tiene si en el mapa lleva astillero": [
+"editor/esquema_foro_183.py"
+],
 "Un identificador de mercancía por línea. Sin ninguno, cualquiera.": [
 "editor/esquema_tactica.py"
 ],
@@ -84646,6 +86017,9 @@
 ],
 "Un inspector te hace saber que estás en su lista. Por {precio} euros mirará hacia otro lado. Si no, habrá redada. Arréglalo en el móvil, en Territorios, antes de medianoche.": [
 "juego/sistemas.py"
+],
+"Un interruptor grueso y el zumbido de la lámpara que se calienta: las luces de navegación de tu barco.": [
+"juego/catalogo_sonidos.py"
 ],
 "Un invernadero entre los olivos. Lo que cultiva el tío Lucas no son tomates.": [
 "data/datos/mapas/villaseca.json"
@@ -84741,6 +86115,9 @@
 "Un lugar que ya está en el mapa: su menú tendrá estos servicios.": [
 "editor/esquema_vida_protagonista.py"
 ],
+"Un lugar que ya está en el mapa: un cine o una taberna. Al entrar, su taquilla y su cartelera.": [
+"editor/esquema_foro_183.py"
+],
 "Un límite vale hasta que pasa la cola.": [
 "editor/esquema_tren.py"
 ],
@@ -84789,6 +86166,10 @@
 ],
 "Un mastodonte: lento, pero lo aplasta todo. Con la tecla J haces transportes entre localidades.": [
 "data/datos/vehiculos.json"
+],
+"Un mensaje corto al móvil: «{n} está en {comisaria}. Fianza: {fianza}. Traslado a Monteferro el día {traslado}». Lo tienes en Tu banda, en los tuyos detenidos.": [
+"juego/detenidos.py",
+"data/datos/foro_183.json"
 ],
 "Un mensaje de la partida. Para escribir uno, pulsa F10 durante el juego.": [
 "juego/menus_online.py"
@@ -84848,6 +86229,9 @@
 ],
 "Un motor eléctrico convierte la energía eléctrica en...": [
 "data/datos/estadio_universidad.json"
+],
+"Un motor grande al ralentí, la grava bajo las ruedas y la puerta de atrás: empieza el entierro de uno de los tuyos.": [
+"juego/catalogo_sonidos.py"
 ],
 "Un motor sano": [
 "juego/catalogo_sonidos.py"
@@ -85064,6 +86448,9 @@
 "Un pitido agudo y rápido: hay grisú en el aire. Ni una chispa: retírate a la galería ventilada.": [
 "juego/catalogo_sonidos.py"
 ],
+"Un pitido que sale, su eco del fondo y dos pitidos cortos: el sonar de tu barco ha encontrado peces.": [
+"juego/catalogo_sonidos.py"
+],
 "Un plato cocinado": [
 "juego/compra.py"
 ],
@@ -85140,6 +86527,9 @@
 "Un recorrido pensado por lugares de interés": [
 "data/datos/estadio_universidad.json"
 ],
+"Un refresco o una copa de pie en el vestíbulo. Quita la sed.": [
+"juego/espectaculos.py"
+],
 "Un regalo a domicilio da este por ciento de la afinidad que daría en mano": [
 "editor/esquema.py"
 ],
@@ -85175,6 +86565,9 @@
 ],
 "Un rifle de los de antes: siete balas, y entre una y otra se oye la palanca. Preciso y más barato que uno moderno. De segunda mano, en las casas de empeños.": [
 "data/datos/armas.json"
+],
+"Un ritmo de baile, acordes de teclado y una melodía pegadiza: suena el pop, o un musical.": [
+"juego/catalogo_sonidos.py"
 ],
 "Un roce o un golpe flojo con el vehículo.": [
 "juego/catalogo_sonidos.py"
@@ -85274,6 +86667,9 @@
 ],
 "Un solo arpón por disparo y tarda en recargar, pero casi no hace ruido y donde da, se queda.": [
 "data/mods/costa_dorada.json"
+],
+"Un solo de guitarra eterno, con el guitarrista de rodillas al borde del escenario.": [
+"data/datos/foro_183.json"
 ],
 "Un sonido de {que} vuelve a su volumen de serie.": [
 "juego/menus_juego.py"
@@ -85662,6 +87058,9 @@
 "Una bala rebota en un neumático a prueba de balas": [
 "editor/esquema_vehiculos.py"
 ],
+"Una balada con la guitarra sola. Se encienden las linternas de los móviles como luciérnagas.": [
+"data/datos/foro_183.json"
+],
 "Una banda cobra a los taxistas por dejarles parar delante de los locales.": [
 "data/mods/noches_de_neon.json"
 ],
@@ -85738,6 +87137,12 @@
 "Una brújula": [
 "data/datos/vida_protagonista.json"
 ],
+"Una bulería improvisada, con todo el público tocando las palmas.": [
+"data/datos/foro_183.json"
+],
+"Una butaca. Si falta un rato, esperas sentad[o|a] en la sala.": [
+"juego/espectaculos.py"
+],
 "Una cabaña de madera frente al mar. No tiene garaje, ni falta que hace.": [
 "data/datos/mapas/isla_tortuga.json"
 ],
@@ -85797,6 +87202,12 @@
 ],
 "Una canción alegre por un altavoz pequeño y viejo: estás trabajando en un taller.": [
 "juego/catalogo_sonidos.py"
+],
+"Una canción lenta sobre un barco que no volvió. El tabernero deja de secar vasos.": [
+"data/datos/foro_183.json"
+],
+"Una canción que todavía no tiene nombre, la que empezó a escribir esta semana.": [
+"data/datos/foro_183.json"
 ],
 "Una cantidad por línea.": [
 "editor/esquema_ocio.py"
@@ -85923,6 +87334,12 @@
 ],
 "Una clínica privada con moqueta y música ambiental.": [
 "data/datos/ciudad.json"
+],
+"Una comedia de enredo: un notario de pueblo tiene que leer el mismo testamento en cuatro bodas el mismo día.": [
+"data/datos/foro_183.json"
+],
+"Una comunidad de vecinos se reúne en el portal para decidir quién paga la avería del ascensor. Nadie quiere pagar.": [
+"data/datos/foro_183.json"
 ],
 "Una consecuencia que dura después de la misión y del final de la historia. Negativo, si cuesta dinero.": [
 "editor/esquema.py"
@@ -86212,6 +87629,10 @@
 "Una hora. No hay nada que agradezcan más.": [
 "data/datos/vida.json"
 ],
+"Una hélice de palas mejor torneadas: arranca y acelera mucho mejor, y corre algo más.": [
+"juego/astillero.py",
+"data/datos/foro_183.json"
+],
 "Una idea nueva que se le ocurre a uno de los dos en el momento: lo que sea, si lo queréis los dos.": [
 "data/datos/noches.json"
 ],
@@ -86276,8 +87697,14 @@
 "Una librería con solera. Está en venta.": [
 "data/datos/mapas/san_lucero.json"
 ],
+"Una lijadora que zumba y raspa la fibra: te refuerzan el casco del barco.": [
+"juego/catalogo_sonidos.py"
+],
 "Una limosna en el cepillo o en la colecta": [
 "editor/esquema_iglesias.py"
+],
+"Una llave que aprieta, el golpe del metal y un motor marino que arranca: una mejora nueva en tu barco.": [
+"juego/catalogo_sonidos.py"
 ],
 "Una locomotora diésel y veinte vagones. Tarda en coger velocidad y mucho más en perderla.": [
 "data/datos/ferrocarril.json"
@@ -86406,6 +87833,9 @@
 ],
 "Una mejora de tuneo, en tu taller": [
 "editor/esquema_talleres.py"
+],
+"Una mejora montada": [
+"editor/esquema_foro_183.py"
 ],
 "Una mejora que se paga una vez y se queda: vigías, puertas y gente avisada. Cada nivel sube la defensa, y cada nivel cuesta más que el anterior. Con más defensa, quien te asalte lo tiene peor contra tu gente, y si vas tú, vienen menos en cada oleada. Si pierdes el barrio, pierde un nivel.": [
 "juego/reconquista.py"
@@ -86572,6 +88002,12 @@
 ],
 "Una opción por línea: nombre = valor. Las líneas que empiezan por almohadilla no cuentan.": [
 "servidor/opciones.py"
+],
+"Una ovación": [
+"editor/esquema_foro_183.py"
+],
+"Una ovación. Si piden otra, puede que salgan a hacer un bis. Sube algo más el ánimo.": [
+"juego/espectaculos.py"
 ],
 "Una palabra por línea: atraco (al atracar a un peatón), guantera (al forzar un coche), caido (del bolsillo de alguien que cae) o buceo (del fondo del mar). Lo que sale buceando cuenta como encontrado; lo demás, como robado.": [
 "editor/esquema.py"
@@ -87081,6 +88517,9 @@
 "Una por línea, en orden.": [
 "editor/esquema_vida_protagonista.py"
 ],
+"Una por línea, en orden: lo que pasa en el escenario. Con cuatro o más, hay intermedio a la mitad.": [
+"editor/esquema_foro_183.py"
+],
 "Una por línea.": [
 "editor/esquema.py",
 "editor/esquema.py",
@@ -87292,6 +88731,7 @@
 "editor/esquema_banda_propia.py",
 "editor/esquema_defensa.py",
 "editor/esquema_estadio_universidad.py",
+"editor/esquema_foro_183.py",
 "editor/esquema_golpes.py",
 "editor/esquema_honrado.py",
 "editor/esquema_iglesias.py",
@@ -87391,6 +88831,9 @@
 ],
 "Una sala en penumbra, con olor a madera vieja: la historia del pirata más famoso del Mar de Poniente.": [
 "data/datos/museos.json"
+],
+"Una sala entera que aplaude: acaba una parte de la función, o saludan los artistas.": [
+"juego/catalogo_sonidos.py"
 ],
 "Una sala para escuchar: tubos que cantan, un plato que repite tu voz y una cámara sin eco.": [
 "data/datos/museos.json"
@@ -87571,6 +89014,9 @@
 "Una voluntaria con una lista. Aquí te atienden.": [
 "juego/sistemas.py"
 ],
+"Una voz de soprano que sostiene una nota sobre la orquesta: una ópera.": [
+"juego/catalogo_sonidos.py"
+],
 "Una vuelta por el puerto al atardecer. Eso no falla.": [
 "juego/respuestas_datos2.py"
 ],
@@ -87616,6 +89062,9 @@
 ],
 "Unas palabras para los padres.": [
 "juego/menus_iglesia.py"
+],
+"Unas palabras sobre quién era. Lo que más une a la banda.": [
+"juego/funeraria.py"
 ],
 "Unas preguntas de la carrera. La nota sale de lo que aciertas y de lo que te has preparado en clase y estudiando en la biblioteca. Con un cinco, apruebas.": [
 "juego/universidad.py"
@@ -87761,6 +89210,9 @@
 "Uno de los tuyos de verdad: cobra lo normal y rinde algo más en sus tareas.": [
 "juego/banda_propia.py",
 "data/datos/banda_propia.json"
+],
+"Uno de los tuyos está en el calabozo de aquí. Pagas y sale contigo: su lealtad y la de la banda suben.": [
+"juego/detenidos.py"
 ],
 "Uno de los tuyos te está haciendo de chófer: espera a bajarte.": [
 "juego/banda_propia.py"
@@ -87964,6 +89416,9 @@
 ],
 "Uno por línea: el tipo (depilacion, unas o maquillaje), un signo igual y cómo se dice.": [
 "editor/esquema_vida_protagonista.py"
+],
+"Uno por línea: lunes, martes, miércoles, jueves, viernes, sábado o domingo. Vacío, todos.": [
+"editor/esquema_foro_183.py"
 ],
 "Uno por línea: modelo=euros, por ejemplo autobus=1800. Vale para los modelos que no tienen valor de mercado.": [
 "editor/esquema.py"
@@ -88203,6 +89658,9 @@
 "Va en {s}.": [
 "juego/menus_taller.py"
 ],
+"Va guardado con cada barco: si lo cambias, los barcos que ya la llevan la pierden.": [
+"editor/esquema_foro_183.py"
+],
 "Va hacia {destino}. ": [
 "juego/ferrocarril.py"
 ],
@@ -88276,6 +89734,9 @@
 ],
 "Vacío, el de la tienda de comida.": [
 "editor/esquema_locales.py"
+],
+"Vacío, el del lugar.": [
+"editor/esquema_foro_183.py"
 ],
 "Vacío, el paso vale siempre. Si escribes el nombre de una decisión, este paso solo se juega cuando se eligió la opción que indiques debajo.": [
 "editor/esquema.py"
@@ -88594,6 +90055,10 @@
 "Vas a por ellos. El GPS te lleva hasta allí.": [
 "juego/limpieza.py",
 "data/datos/limpieza.json"
+],
+"Vas a por {n} a {comisaria}. Dentro hay agentes armados: acaba con ellos y abre los calabozos.": [
+"juego/detenidos.py",
+"data/datos/foro_183.json"
 ],
 "Vas a {v} nudos y el límite es {l}: reduce.": [
 "juego/faenas.py"
@@ -89130,6 +90595,9 @@
 ],
 "Veis el partido juntos desde la grada: los goles, el descanso y la vuelta. Al acabar cuenta como una cita y os acerca. Si os vais antes, no cuenta.": [
 "juego/menus_estadio.py"
+],
+"Veis la función juntos: lo que os susurráis, el intermedio y la salida. Al acabar cuenta como una cita y os acerca. Si os vais antes, no cuenta.": [
+"juego/espectaculos.py"
 ],
 "Velada de artes marciales mixtas": [
 "juego/extras2.py",
@@ -89770,6 +91238,10 @@
 "Vienen por la calle hacia el jugador, paran cerca y se bajan. Vacío, lo que diga su tipo de enemigo, que puede ser ir a pie.": [
 "editor/esquema.py"
 ],
+"Vienen {cuantos} de los tuyos, con traje oscuro y gafas de sol. Nadie dice nada.": [
+"juego/funeraria.py",
+"data/datos/foro_183.json"
+],
 "Vienes de una pelea: hasta que pase medio minuto, en esta escena no estás a salvo.": [
 "servidor/ciudad.py"
 ],
@@ -90107,20 +91579,27 @@
 "data/mods/oficios_y_recados.json"
 ],
 "Volver": [
+"juego/astillero.py",
+"juego/astillero.py",
 "juego/contratos.py",
 "juego/convivencia.py",
 "juego/convivencia.py",
 "juego/convivencia.py",
 "juego/convivencia.py",
+"juego/detenidos.py",
+"juego/detenidos.py",
+"juego/detenidos.py",
 "juego/encuentros.py",
 "juego/encuentros.py",
 "juego/encuentros.py",
 "juego/encuentros.py",
 "juego/encuentros.py",
 "juego/encuentros.py",
+"juego/espectaculos.py",
 "juego/ferrocarril.py",
 "juego/ferrocarril.py",
 "juego/ferrocarril.py",
+"juego/funeraria.py",
 "juego/gestor_mods.py",
 "juego/golpes.py",
 "juego/golpes.py",
@@ -90553,6 +92032,9 @@
 "Vuelve a los valores de fábrica.": [
 "editor/accesibilidad/ayuda.py"
 ],
+"Vuelve a mirar más adelante.": [
+"juego/espectaculos.py"
+],
 "Vuelve a tus armas con su munición. Si ya llevas una igual, te quedas con sus balas.": [
 "juego/mochila.py"
 ],
@@ -90837,6 +92319,7 @@
 "editor/esquema_banda_propia.py",
 "editor/esquema_banda_propia.py",
 "editor/esquema_estadio_universidad.py",
+"editor/esquema_foro_183.py",
 "editor/esquema_golpes.py",
 "editor/esquema_golpes.py",
 "editor/esquema_golpes.py",
@@ -91211,8 +92694,14 @@
 "Ya está descargada y comprobada. El juego guarda la partida, se cierra, se actualiza y vuelve a abrirse solo en unos segundos.": [
 "juego/menus_actualizar.py"
 ],
+"Ya está en Monteferro: de allí no se le saca a tiros.": [
+"juego/detenidos.py"
+],
 "Ya está en la caja: falta decirle el precio.": [
 "juego/dependiente.py"
+],
+"Ya está en la prisión": [
+"editor/esquema_foro_183.py"
 ],
 "Ya está olvidado.": [
 "juego/respuestas_datos2.py"
@@ -91404,6 +92893,9 @@
 "Ya no está aquí.": [
 "servidor/nucleo.py"
 ],
+"Ya no está detenido.": [
+"juego/detenidos.py"
+],
 "Ya no estás en la banda": [
 "juego/menus_enlinea.py",
 "juego/menus_enlinea.py"
@@ -91568,6 +93060,9 @@
 ],
 "Ya tiene muchísimos kilómetros y me han dicho que le toca la correa de distribución.": [
 "data/datos/talleres.json"
+],
+"Ya tiene quien se ocupe de su caso.": [
+"juego/detenidos.py"
 ],
 "Ya tienes %d apuestas sin resolver, lo más que admite este servidor. Espera a que se jueguen.": [
 "servidor/ciudad.py"
@@ -92654,6 +94149,12 @@
 "juego/ocio_poquer.py",
 "juego/sistemas.py"
 ],
+"asalto a un traslado de presos": [
+"juego/detenidos.py"
+],
+"asalto a una comisaría": [
+"juego/detenidos.py"
+],
 "asaltos a furgones blindados": [
 "data/datos/vida.json"
 ],
@@ -92707,6 +94208,9 @@
 "juego/faenas.py"
 ],
 "automático suave, sin marchas": [
+"juego/menus_juego.py"
+],
+"automático, el del juego y, si no hay, el inglés": [
 "juego/menus_juego.py"
 ],
 "auxiliar de emergencias": [
@@ -92862,6 +94366,9 @@
 ],
 "blanqueo de dinero para una banda": [
 "data/datos/vida.json"
+],
+"bodega con nevera: el pescado vale un {n} por ciento más": [
+"juego/astillero.py"
 ],
 "bogey, uno sobre par": [
 "juego/ocio_juegos.py"
@@ -93090,6 +94597,9 @@
 "carta alta, {r}": [
 "juego/ocio_poquer.py"
 ],
+"cartelera de {get} días": [
+"editor/esquema_foro_183.py"
+],
 "carteles por todo el barrio": [
 "data/datos/vida.json"
 ],
@@ -93269,6 +94779,10 @@
 "juego/menus_componentes.py",
 "herramientas/generar_datos.py"
 ],
+"comedia": [
+"juego/espectaculos.py",
+"editor/esquema_foro_183.py"
+],
 "comida=El camarero": [
 "juego/atracos.py",
 "data/datos/vida.json"
@@ -93432,6 +94946,9 @@
 "con {cultivo}": [
 "juego/trabajos_mundo.py"
 ],
+"con {n}": [
+"juego/astillero.py"
+],
 "concejal:1, cooperativa:1, trono:1, trono:3": [
 "data/datos/misiones_extra2.json",
 "data/datos/misiones_extra2.json",
@@ -93449,6 +94966,14 @@
 "concesionario=El vendedor": [
 "juego/atracos.py",
 "data/datos/vida.json"
+],
+"concierto de pop": [
+"juego/espectaculos.py",
+"editor/esquema_foro_183.py"
+],
+"concierto de rock": [
+"juego/espectaculos.py",
+"editor/esquema_foro_183.py"
 ],
 "conducción": [
 "juego/biblioteca.py",
@@ -94084,6 +95609,10 @@
 "doña Remedios": [
 "data/datos/misiones_extra3.json"
 ],
+"drama": [
+"juego/espectaculos.py",
+"editor/esquema_foro_183.py"
+],
 "drama, comedia, terror...": [
 "editor/esquema_vida_protagonista.py"
 ],
@@ -94387,6 +95916,10 @@
 "el beso": [
 "juego/menus_iglesia.py"
 ],
+"el bis": [
+"juego/espectaculos.py",
+"juego/espectaculos.py"
+],
 "el blindado de las bombas": [
 "data/mods/bahia_del_ocaso.json"
 ],
@@ -94533,6 +96066,9 @@
 "juego/sistemas.py",
 "juego/sistemas.py"
 ],
+"el concierto": [
+"juego/espectaculos.py"
+],
 "el concurso Saber y Ganar en Bravo": [
 "data/datos/vida_protagonista.json"
 ],
@@ -94665,6 +96201,9 @@
 "juego/menus_iglesia.py",
 "juego/menus_iglesia.py"
 ],
+"el entierro, {get} euros": [
+"editor/esquema_foro_183.py"
+],
 "el espejo": [
 "juego/menus_vida_prot.py",
 "juego/menus_vida_prot.py"
@@ -94687,6 +96226,7 @@
 ],
 "el final": [
 "juego/biblioteca.py",
+"juego/espectaculos.py",
 "juego/menus_estadio.py",
 "juego/menus_justicia.py",
 "juego/menus_vida_prot.py",
@@ -94763,6 +96303,9 @@
 ],
 "el inspector Baldomero": [
 "data/datos/misiones_honrada.json"
+],
+"el intermedio": [
+"juego/espectaculos.py"
 ],
 "el jefe": [
 "juego/menus_enlinea.py"
@@ -95203,6 +96746,7 @@
 ],
 "el {dia}": [
 "juego/encuentros.py",
+"juego/espectaculos.py",
 "juego/estadio.py",
 "juego/iglesias.py"
 ],
@@ -95282,6 +96826,7 @@
 "juego/mando.py"
 ],
 "empieza": [
+"juego/espectaculos.py",
 "juego/menus_iglesia.py"
 ],
 "empieza en {max} minutos": [
@@ -95348,6 +96893,9 @@
 "en el barrio se habla de lo que entra de noche": [
 "juego/menus_taller.py"
 ],
+"en el calabozo de {c}": [
+"juego/detenidos.py"
+],
 "en el centro": [
 "juego/ocio_juegos.py"
 ],
@@ -95401,6 +96949,9 @@
 ],
 "en invierno": [
 "juego/trabajos_mundo.py"
+],
+"en la Prisión de Monteferro": [
+"juego/detenidos.py"
 ],
 "en la calle": [
 "juego/partida.py"
@@ -95877,6 +97428,9 @@
 "fd2 fd3 fd4; vd2 vd3; sd2 sd3 sd4": [
 "data/datos/misiones_extra2.json"
 ],
+"fianza desde {get} euros": [
+"editor/esquema_foro_183.py"
+],
 "fiesta=de fiesta": [
 "juego/vestuario.py",
 "data/datos/vida.json"
@@ -95889,6 +97443,10 @@
 ],
 "finés": [
 "juego/i18n.py"
+],
+"flamenco": [
+"juego/espectaculos.py",
+"editor/esquema_foro_183.py"
 ],
 "flecha abajo": [
 "juego/faenas.py",
@@ -96006,6 +97564,9 @@
 "ganas {v}": [
 "juego/ocio_poquer.py"
 ],
+"gasóleo a {get} euros el litro": [
+"editor/esquema_foro_183.py"
+],
 "gatillo derecho": [
 "juego/mando.py"
 ],
@@ -96052,6 +97613,8 @@
 "juego/tactica.py"
 ],
 "gratis": [
+"juego/espectaculos.py",
+"juego/espectaculos.py",
 "juego/menus_vida_prot.py"
 ],
 "griego": [
@@ -96263,6 +97826,7 @@
 "hoy": [
 "juego/encuentros.py",
 "juego/encuentros.py",
+"juego/espectaculos.py",
 "juego/estadio.py",
 "juego/estadio.py",
 "juego/iglesias.py",
@@ -96480,6 +98044,9 @@
 "la Cobra": [
 "data/datos/vida.json"
 ],
+"la Compañía Lírica de San Lucero": [
+"data/datos/foro_183.json"
+],
 "la Compañía Minera de Belmonte": [
 "data/datos/trabajos_mundo.json"
 ],
@@ -96521,6 +98088,9 @@
 ],
 "la Nena": [
 "data/datos/justicia.json"
+],
+"la Orquesta Sinfónica de San Lucero": [
+"data/datos/foro_183.json"
 ],
 "la P": [
 "juego/ferrocarril.py",
@@ -96784,6 +98354,12 @@
 "la colecta": [
 "juego/menus_iglesia.py"
 ],
+"la comisaría": [
+"juego/detenidos.py"
+],
+"la compañía Los Cómicos del Muelle": [
+"data/datos/foro_183.json"
+],
 "la comunión": [
 "juego/menus_iglesia.py"
 ],
@@ -96886,6 +98462,7 @@
 "juego/honrado.py"
 ],
 "la entrada": [
+"juego/espectaculos.py",
 "juego/menus_iglesia.py",
 "juego/menus_iglesia.py",
 "juego/menus_museo.py",
@@ -96935,6 +98512,9 @@
 "la frutería": [
 "juego/compra.py",
 "data/datos/vida.json"
+],
+"la función": [
+"juego/espectaculos.py"
 ],
 "la furgoneta blanca": [
 "juego/gente.py",
@@ -97030,6 +98610,7 @@
 "data/mods/bahia_del_ocaso.json"
 ],
 "la llegada": [
+"juego/funeraria.py",
 "juego/menus_museo.py",
 "juego/menus_trabajos_mundo.py"
 ],
@@ -97330,6 +98911,7 @@
 "data/datos/vida.json"
 ],
 "la segunda parte": [
+"juego/espectaculos.py",
 "juego/menus_estadio.py"
 ],
 "la segunda parte, minuto {m}": [
@@ -97363,6 +98945,9 @@
 "juego/contratos.py",
 "juego/contratos.py",
 "data/datos/vida.json"
+],
+"la tierra": [
+"juego/funeraria.py"
 ],
 "la trastienda": [
 "juego/sistemas.py"
@@ -97418,6 +99003,9 @@
 "la zona de espera": [
 "juego/sistemas.py"
 ],
+"la Ópera de Cámara del Sur": [
+"data/datos/foro_183.json"
+],
 "la última cifra: el reintegro": [
 "juego/loteria.py"
 ],
@@ -97453,6 +99041,7 @@
 "data/datos/vida.json"
 ],
 "las campanas": [
+"juego/funeraria.py",
 "juego/menus_iglesia.py",
 "juego/menus_iglesia.py",
 "juego/menus_iglesia.py"
@@ -97491,6 +99080,9 @@
 ],
 "las fiestas|la feria|la verbena|la fiesta|hoy es fiesta|el mercado|dia de mercado|las rebajas|la huelga|los fuegos|la procesion|carnaval|navidad|las fallas": [
 "juego/respuestas_datos1.py"
+],
+"las flores": [
+"juego/funeraria.py"
 ],
 "las gafas": [
 "juego/menus_vida_prot.py"
@@ -97531,6 +99123,9 @@
 ],
 "las once chapas de lámpara": [
 "data/mods/rocaviva.json"
+],
+"las palabras": [
+"juego/funeraria.py"
 ],
 "las pruebas": [
 "juego/menus_justicia.py",
@@ -97656,6 +99251,9 @@
 ],
 "llama al puesto de mando: para pedir paso ante una señal averiada, avisar de un viajero que se encuentra mal o repetir el último aviso": [
 "juego/ayuda.py"
+],
+"lleno": [
+"juego/astillero.py"
 ],
 "lleva demasiado sin comer y ya no tiene fuerzas para buscar. Dale de comer.": [
 "juego/extras3.py"
@@ -97919,6 +99517,9 @@
 "juego/atracos.py",
 "data/datos/vida.json"
 ],
+"luces que de noche hacen oír las balizas un {n} por ciento más lejos": [
+"juego/astillero.py"
+],
 "lugarteniente": [
 "juego/banda_propia.py",
 "juego/banda_propia.py"
@@ -97999,6 +99600,7 @@
 "mañana": [
 "juego/encuentros.py",
 "juego/encuentros.py",
+"juego/espectaculos.py",
 "juego/estadio.py",
 "juego/iglesias.py",
 "juego/reconquista.py"
@@ -98176,6 +99778,10 @@
 "mujer": [
 "juego/menus_juego.py"
 ],
+"musical": [
+"juego/espectaculos.py",
+"editor/esquema_foro_183.py"
+],
 "muy afectad[o|a]": [
 "juego/adultos.py"
 ],
@@ -98244,6 +99850,10 @@
 ],
 "música": [
 "data/datos/gente.json"
+],
+"música clásica": [
+"juego/espectaculos.py",
+"editor/esquema_foro_183.py"
 ],
 "música electrónica": [
 "data/datos/vida.json"
@@ -99571,6 +101181,7 @@
 "juego/menus_justicia.py"
 ],
 "se apagan las luces": [
+"juego/espectaculos.py",
 "juego/menus_museo.py"
 ],
 "se apoya en la pared": [
@@ -99819,6 +101430,9 @@
 ],
 "solo vehículos": [
 "juego/partida.py"
+],
+"sonar que hace picar un {n} por ciento antes": [
+"juego/astillero.py"
 ],
 "soy nuevo|soy nueva|acabo de llegar|no soy de aqui|vengo de fuera|he vuelto|acabo de volver|no conozco esto|estoy perdido|estoy perdida|me he perdido": [
 "juego/respuestas_datos2.py"
@@ -101570,6 +103184,10 @@
 "{_y} lo asaltará {cuando}, hacia las {hora}, con una fuerza de {int} de 100": [
 "juego/reconquista.py"
 ],
+"{abogado} coge el caso de {n}: «Mañana lo tienes fuera, déjamelo a mí».": [
+"juego/detenidos.py",
+"data/datos/foro_183.json"
+],
 "{abogado} lee el convenio: lo ganado durante el matrimonio, la casa y la pensión, según vuestro régimen.": [
 "juego/menus_mejoras.py"
 ],
@@ -101580,6 +103198,10 @@
 "{abogado} se hace cargo de tu defensa.": [
 "juego/justicia.py",
 "data/datos/justicia.json"
+],
+"{abogado} se pone con lo de {n}. Mañana estará en la calle.": [
+"juego/detenidos.py",
+"data/datos/foro_183.json"
 ],
 "{actual}, no instalado": [
 "juego/menus_juego.py"
@@ -101797,6 +103419,12 @@
 ],
 "{a}, {b} y {c}: los tres primeros": [
 "editor/esquema_ocio.py"
+],
+"{a}: gratis, pero solo acorta la espera": [
+"juego/detenidos.py"
+],
+"{a}: le saca mañana. {e} entre fianza y honorarios": [
+"juego/detenidos.py"
 ],
 "{banda} anda por {barrio} como si fuera suyo. Échalos.": [
 "juego/guerra.py",
@@ -102050,6 +103678,9 @@
 "juego/pactos.py",
 "data/datos/vida.json"
 ],
+"{barco}, amarrado en {lugar}: {n} mejoras": [
+"juego/astillero.py"
+],
 "{barrio} aguanta: {banda} sale por piernas.": [
 "juego/reconquista.py",
 "data/datos/vida.json"
@@ -102280,11 +103911,18 @@
 "juego/dependiente.py"
 ],
 "{cuando} a las {hora}": [
+"juego/espectaculos.py",
 "juego/estadio.py",
 "juego/iglesias.py"
 ],
+"{cuando}, {funcion} en {sala}: quedáis a las {hora} en la puerta": [
+"juego/espectaculos.py"
+],
 "{cuando}, {partido}: quedáis a las {hora} en la puerta": [
 "juego/encuentros.py"
+],
+"{cuando}: {funcion}. {e}": [
+"juego/espectaculos.py"
 ],
 "{cura} abre los brazos: «El Señor esté con vosotros».": [
 "juego/iglesias.py",
@@ -103450,9 +105088,22 @@
 "{megas} megas descargados.": [
 "juego/menus_actualizar.py"
 ],
+"{mejora} de nivel {nivel} montado en {barco}. El encargado te da una palmada en el hombro: «Ahora sí que es un barco».": [
+"juego/astillero.py",
+"data/datos/foro_183.json"
+],
 "{mejora} montado en tu {coche}. Te ha costado {euros} de piezas, en vez de lo que te cobran en un taller.": [
 "juego/talleres.py",
 "data/datos/talleres.json"
+],
+"{mejora} ya está al máximo en este barco.": [
+"juego/astillero.py"
+],
+"{mejora}: nivel {n} de {t}. El siguiente, {e}": [
+"juego/astillero.py"
+],
+"{mejora}: nivel {n}, el máximo": [
+"juego/astillero.py"
 ],
 "{mercancia}, {euros} euros el {unidad}": [
 "juego/tactica.py"
@@ -105268,9 +106919,13 @@
 "juego/talleres.py"
 ],
 "{n} euros": [
+"juego/astillero.py",
 "juego/biblioteca.py",
 "juego/dependiente.py",
+"juego/detenidos.py",
+"juego/espectaculos.py",
 "juego/estadio.py",
+"juego/funeraria.py",
 "juego/iglesias.py",
 "juego/justicia.py",
 "juego/menus_vida_prot.py",
@@ -105288,6 +106943,10 @@
 "{n} ha caído en una redada de la policía. Unos días fuera, como poco.": [
 "juego/banda_propia.py",
 "data/datos/banda_propia.json"
+],
+"{n} ha caído. Si quieres despedirle como merece, la funeraria del cementerio se encarga del entierro.": [
+"juego/funeraria.py",
+"data/datos/foro_183.json"
 ],
 "{n} ha cocinado en {casa}: {u} unidades de {sust}, guardadas en el armario.": [
 "juego/capo.py",
@@ -105308,6 +106967,10 @@
 "{n} ha recogido sus cosas y se ha ido de {casa}.": [
 "juego/convivencia.py",
 "data/datos/vida.json"
+],
+"{n} ha salido por su cuenta, sin que nadie fuera a buscarle. Se le nota dolido: «Ya veo lo que valgo para ti».": [
+"juego/detenidos.py",
+"data/datos/foro_183.json"
 ],
 "{n} ha tenido unos días tranquilos. Ha dormido bien y tiene ganas de moverse.": [
 "juego/vida_protagonista.py",
@@ -105520,6 +107183,10 @@
 "juego/estadio.py",
 "data/datos/estadio_universidad.json"
 ],
+"{n} no puede venir: le pilla en mal momento.": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
+],
 "{n} no quiere ponerse de acuerdo contigo en nada: tendrá que ser contencioso.": [
 "juego/divorcio.py"
 ],
@@ -105537,6 +107204,10 @@
 "{n} no vuelve de {barrio}: se lo han llevado detenido por extorsión.": [
 "juego/banda_propia.py",
 "data/datos/banda_propia.json"
+],
+"{n} no vuelve: dice que con quien deja tirados a los suyos no quiere saber nada. Se va de la banda.": [
+"juego/detenidos.py",
+"data/datos/foro_183.json"
 ],
 "{n} no vuelve: la policía le ha pillado vendiendo. Pierdes lo que llevaba.": [
 "juego/capo.py",
@@ -105693,6 +107364,18 @@
 "{n} saldrá cada día a vender lo que guardas en el armario de tus casas. Al final del día te trae lo suyo.": [
 "juego/golpes.py"
 ],
+"{n} sale de la cárcel y se va con otros. Contigo, dice, se acabó.": [
+"juego/detenidos.py",
+"data/datos/foro_183.json"
+],
+"{n} sale tarareando y te da las gracias por la tarde.": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
+],
+"{n} salta afuera: «¡Sabía que no me dejarías ahí!». Ahora, a correr: toda la policía viene a por vosotros.": [
+"juego/detenidos.py",
+"data/datos/foro_183.json"
+],
 "{n} salta y grita a tu lado: «¡Te lo dije!».": [
 "juego/estadio.py",
 "data/datos/estadio_universidad.json"
@@ -105720,6 +107403,10 @@
 ],
 "{n} se aparta un poco. «Un momento. Así no.»": [
 "juego/laboratorio.py"
+],
+"{n} se apunta: «Ahí estaré». Llega con el tiempo justo y os sentáis juntos.": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
 ],
 "{n} se apunta: «¡Voy para allá!». Llega a la puerta del estadio en un rato.": [
 "juego/estadio.py",
@@ -105768,6 +107455,10 @@
 ],
 "{n} se ha quedado sin fichas y se levanta": [
 "juego/ocio_poquer.py"
+],
+"{n} se inclina hacia ti y te susurra: «Esto me está encantando».": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
 ],
 "{n} se levanta como nuevo.": [
 "juego/menus_trucos.py"
@@ -105850,6 +107541,9 @@
 ],
 "{n} se ríe contra tu cuello.": [
 "juego/laboratorio.py"
+],
+"{n} se ríe en los mismos sitios que tú y, en lo triste, te busca la mano.": [
+"data/datos/adultos.json"
 ],
 "{n} se ríe por lo bajo: «¿Y eso de {que} quién te lo ha recomendado?».": [
 "juego/vida_protagonista.py",
@@ -105980,6 +107674,9 @@
 "juego/justicia.py",
 "data/datos/justicia.json"
 ],
+"{n} te arrastra a bailar en cuanto suena su canción favorita.": [
+"data/datos/adultos.json"
+],
 "{n} te arrastra a la pista con la canción que le gusta.": [
 "juego/convivencia.py",
 "data/datos/vida.json"
@@ -105992,6 +107689,10 @@
 ],
 "{n} te busca la boca con hambre.": [
 "juego/laboratorio.py"
+],
+"{n} te coge del brazo en el mejor momento y no te suelta hasta el final.": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
 ],
 "{n} te coge del brazo para cruzar y ya no te suelta.": [
 "data/datos/adultos.json"
@@ -106117,6 +107818,10 @@
 "{n} te espera en el coche, con el motor en marcha.": [
 "juego/recogida.py",
 "data/datos/vida.json"
+],
+"{n} te espera en la puerta de {sala}, con las entradas en la mano: «{funcion}. Empieza a las {hora}».": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
 ],
 "{n} te espera en la puerta del Estadio Municipal con dos bufandas del Atlético: «Toma, que hoy ganamos». {partido}, a las {hora}.": [
 "juego/estadio.py",
@@ -106300,6 +108005,10 @@
 "juego/banda_propia.py",
 "data/datos/banda_propia.json"
 ],
+"{n} vuelve a la banda. Ya está libre.": [
+"juego/detenidos.py",
+"data/datos/foro_183.json"
+],
 "{n} y tú no sois pareja.": [
 "juego/convivencia.py",
 "juego/convivencia.py"
@@ -106315,6 +108024,10 @@
 ],
 "{n} ya es tuyo.": [
 "juego/menus_trucos.py"
+],
+"{n} ya está en la Prisión de Monteferro. Desde allí, o un abogado o esperar.": [
+"juego/detenidos.py",
+"data/datos/foro_183.json"
 ],
 "{n} ya está en {lugar}, esperándote. Te saluda con un beso.": [
 "juego/encuentros.py",
@@ -106336,6 +108049,9 @@
 "{n} {q}: {f}": [
 "juego/ocio_poquer.py"
 ],
+"{n}, caído el día {d}": [
+"juego/funeraria.py"
+],
 "{n}, con confianza: «Te veo más rellenit[o|a]. Será la buena vida».": [
 "juego/vida_protagonista.py",
 "data/datos/vida_protagonista.json"
@@ -106355,6 +108071,9 @@
 "juego/golpes.py",
 "juego/golpes.py",
 "juego/sistemas.py"
+],
+"{n}, detenido": [
+"juego/detenidos.py"
 ],
 "{n}, el concurso": [
 "juego/menus_vida_prot.py"
@@ -106390,6 +108109,9 @@
 ],
 "{n}, {c}: habilidad {h}": [
 "editor/esquema_ocio.py"
+],
+"{n}, {donde}{traslado}. Fianza: {fianza}. Si nadie hace nada, sale en {dias} días": [
+"juego/detenidos.py"
 ],
 "{n}, {e}": [
 "editor/esquema_vida_protagonista.py"
@@ -106648,6 +108370,9 @@
 "{n}: quitarte un tatuaje con láser": [
 "juego/menus_vida_prot.py"
 ],
+"{n}: su abogado le saca mañana": [
+"juego/detenidos.py"
+],
 "{n}: velocidad {v}": [
 "editor/esquema_ocio.py"
 ],
@@ -106666,6 +108391,9 @@
 "editor/esquema_vida_protagonista.py",
 "editor/esquema_vida_protagonista.py",
 "editor/esquema_vida_protagonista.py"
+],
+"{n}: {p} euros": [
+"editor/esquema_foro_183.py"
 ],
 "{n}: {p} euros, {d} días": [
 "editor/esquema_ocio.py"
@@ -107046,6 +108774,10 @@
 "{quien} sabe que El Diablo tiene su nombre y sale de {lugar} en un {modelo}. No le dejes llegar a la autovía.": [
 "data/mods/el_diablo.json"
 ],
+"{quien} sale al escenario y la sala estalla en aplausos.": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
+],
 "{quien} sale corriendo.": [
 "juego/calle.py",
 "data/datos/vida.json"
@@ -107163,6 +108895,14 @@
 "{saber}, {n} de 100": [
 "juego/biblioteca.py"
 ],
+"{sala} está casi llena. Huele a madera vieja y a perfume. Encuentras tu butaca y te sientas.": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
+],
+"{sala} se llena: sillas de tijera, la brisa del mar y gente con abanicos. Encuentras sitio y te sientas.": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
+],
 "{sala}: ¿qué escuchas?": [
 "juego/menus_museo.py"
 ],
@@ -107274,6 +109014,9 @@
 "{titulo}, hasta el {dia}": [
 "juego/biblioteca.py"
 ],
+"{titulo}, {genero}": [
+"juego/espectaculos.py"
+],
 "{titulo}. Capítulo {n} de {total}: {capitulo}. Lo lee {lector}.": [
 "juego/biblioteca.py",
 "data/datos/estadio_universidad.json"
@@ -107318,6 +109061,9 @@
 ],
 "{t}, con {n}": [
 "juego/menus_vida_prot.py"
+],
+"{t}, {h}": [
+"editor/esquema_foro_183.py"
 ],
 "{t}: {euros}": [
 "juego/menus_vida_prot.py"
@@ -108007,6 +109753,9 @@
 "¡Han atracado un local en mi barrio! Ya van {n} esta semana.": [
 "data/datos/vida_protagonista.json"
 ],
+"¡Han dado la alarma! Despista a la policía con {n}.": [
+"juego/detenidos.py"
+],
 "¡Han detenido a {tu}! Lo he visto con mis propios ojos.": [
 "data/datos/vida_protagonista.json"
 ],
@@ -108244,6 +109993,10 @@
 ],
 "¡Otra vez! Una más y no respondo.": [
 "juego/extras3.py"
+],
+"¡Otra, otra! Vuelven a salir: {bis}": [
+"juego/espectaculos.py",
+"data/datos/foro_183.json"
 ],
 "¡Otros buscadores de tesoros! Acaba con ellos.": [
 "data/datos/misiones_extra.json"
@@ -108510,6 +110263,9 @@
 ],
 "¡Toda la policía de la ciudad te busca! Despístalos.": [
 "data/datos/misiones.json"
+],
+"¡Toda la policía viene hacia aquí! Despístala con {n}.": [
+"juego/detenidos.py"
 ],
 "¡Todas bien! Llamas al programa y te toca el premio del espectador: {euros} euros, que te ingresan en el acto.": [
 "juego/vida_protagonista.py",
@@ -108883,6 +110639,10 @@
 ],
 "«Esto no es lo que le he pedido». Lo devuelves a su sitio.": [
 "juego/dependiente.py"
+],
+"«Esto no va a quedar así», dices. «Quien le hizo esto lo va a pagar». La banda asiente: lo han oído todos.": [
+"juego/funeraria.py",
+"data/datos/foro_183.json"
 ],
 "«Estoy bien, de verdad». {n} hace como que se lo cree.": [
 "juego/menus_justicia.py"
@@ -109558,6 +111318,9 @@
 "¿A quién ayudas?": [
 "juego/menus_taller.py"
 ],
+"¿A quién despides?": [
+"juego/funeraria.py"
+],
 "¿A qué casa le pides a {nombre} que se venga?": [
 "juego/convivencia.py"
 ],
@@ -109863,6 +111626,9 @@
 ],
 "¿Quién te va a defender?": [
 "juego/menus_justicia.py"
+],
+"¿Qué abogado le mandas a {n}?": [
+"juego/detenidos.py"
 ],
 "¿Qué animal es el más rápido en tierra?": [
 "data/datos/vida_protagonista.json"
@@ -110224,6 +111990,7 @@
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema_estadio_universidad.py",
+"editor/esquema_foro_183.py",
 "editor/esquema_mejoras.py",
 "editor/esquema_noches.py"
 ],
@@ -110253,6 +112020,9 @@
 ],
 "Ánimo que da de más un plato de categoría": [
 "editor/esquema.py"
+],
+"Ánimo que da despedirle": [
+"editor/esquema_foro_183.py"
 ],
 "Ánimo que da el baño": [
 "editor/esquema_limpieza.py"
@@ -110303,6 +112073,9 @@
 ],
 "Ánimo que da un ensayo del coro": [
 "editor/esquema_iglesias.py"
+],
+"Ánimo que da una función de serie": [
+"editor/esquema_foro_183.py"
 ],
 "Ánimo que da una película, una vez al día": [
 "editor/esquema_vida_protagonista.py"
@@ -110382,6 +112155,9 @@
 "Échalos de allí. Y si encuentras las llaves de esa lancha, quédatela, que te la has ganado.": [
 "data/datos/misiones_extra.json"
 ],
+"Él canta desde la cubierta, ella le contesta desde el puesto de pescado. El público marca el ritmo con los pies.": [
+"data/datos/foro_183.json"
+],
 "Él le ofrece la mitad de su bocadillo. Empiezan a hablar.": [
 "data/datos/vida_protagonista.json"
 ],
@@ -110436,6 +112212,9 @@
 ],
 "Íñigo y Salcedo están encerrados en las oficinas de la Naviera, con los últimos Ribereños. Esperan un abogado.": [
 "data/mods/rocaviva.json"
+],
+"Ópera": [
+"juego/catalogo_sonidos.py"
 ],
 "Órdenes de administrador": [
 "juego/menus_enlinea.py"
@@ -110533,5 +112312,9 @@
 ],
 "áéíóúüñÁÉÍÓÚÜÑ¿¡": [
 "juego/actualizador.py"
+],
+"ópera": [
+"juego/espectaculos.py",
+"editor/esquema_foro_183.py"
 ]
 }

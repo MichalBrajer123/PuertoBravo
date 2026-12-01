@@ -60,6 +60,8 @@ class App:
             self.cfg.guardar = lambda: None
         self.voz = Voz(self.cfg["voz_sapi"], muda=pruebas)
         self.voz.cfg = self.cfg                             # para la opción del historial
+        from . import voces as _voces
+        _voces.usar_config(self.cfg)                        # el idioma de las voces grabadas sale de las opciones
         if not pruebas:
             from . import voces
             voces.recoger_puente()                            # las voces que llegan tras actualizar desde una versión anterior

@@ -103,7 +103,8 @@ def test_las_voces_van_por_carpeta_de_historia_e_idioma(monkeypatch, tmp_path):
         assert voces.buscar("mm", 0, 0)                     # una carpeta sin idioma vale para todos
     monkeypatch.setattr(i18n, "actual", lambda: "fr")
     voces.refrescar()
-    assert voces.buscar("m01", 0, 0) is None               # en un idioma sin grabaciones, las dice el lector
+    # en un idioma sin grabaciones, desde la 1.8.3, las inglesas (Opciones, Idioma de las voces grabadas, automático)
+    assert voces.buscar("m01", 0, 0).endswith(os.path.join("historia_principal_en", "m01_1_1.ogg"))
     voces.refrescar()
     # las carpetas viejas sin idioma, si ya está la española, se quitan al arrancar
     (raiz / "historia_principal").mkdir()

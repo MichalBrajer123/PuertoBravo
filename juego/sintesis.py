@@ -10,7 +10,7 @@ import os
 import numpy as np
 
 SR = 44100
-VERSION_CACHE = 43
+VERSION_CACHE = 44
 PI2 = 2 * np.pi
 
 
@@ -1467,6 +1467,7 @@ def _ocio():
     _sonidos_mejoras_foro(S)
     _sonidos_trucos(S)
     _sonidos_igualdad(S)
+    _sonidos_foro_183(S)
     return S
 
 
@@ -3053,6 +3054,233 @@ def _sonidos_igualdad(S):
         _poner(br, barrido, 0.05 + 0.42 * k, 0.35)
     _poner(br, _filtro(r.standard_normal(int(SR * 0.04)), 400, 3500) * _decae(0.04, 0.008) + 0.4 * _seno(900, 0.04) * _decae(0.04, 0.01), 1.45, 0.6)
     S["maquillaje_brocha"] = _norm(_bordes(br, 8), 0.45)
+
+
+def _aplausos(r, d, n=260, brillo=1.0):
+    """Mucha gente aplaudiendo: palmadas cortas de ruido, cada una a su ritmo, que crecen y se apagan."""
+    ap = np.zeros(int(SR * d))
+    for _ in range(n):
+        dd = r.uniform(0.012, 0.03)
+        _poner(ap, _filtro(r.standard_normal(int(SR * dd)), 600, 6500 * brillo) * _decae(dd, dd / 3.5, 0.0005), r.uniform(0, d - 0.05), r.uniform(0.3, 1.0))
+    tt = _t(d)
+    return ap * np.minimum(1.0, tt / 0.4) * np.minimum(1.0, (d - tt) / 0.8)
+
+
+def _rasgueo(acorde, d, r, t0=0.0):
+    """Un rasgueo de guitarra española: las cuerdas una tras otra, muy deprisa, que se apagan."""
+    x = np.zeros(int(SR * d))
+    for k, f in enumerate(acorde):
+        cuerda = sum((0.6 ** h) * _seno(f * (h + 1), d - 0.02 * k, r.uniform(0, 6)) for h in range(6)) * _decae(d - 0.02 * k, 0.35, 0.001)
+        _poner(x, cuerda, t0 + 0.012 * k, 0.5)
+    return x
+
+
+def _sonidos_foro_183(S):
+    """Las mejoras del foro de la 1.8.3: la puerta del calabozo y el furgón del traslado (sacar a los tuyos), el coche
+    fúnebre y la tierra (la funeraria), el astillero (el varadero, la lijadora, la hélice, la ecosonda, el foco y la
+    escotilla de la bodega) y el teatro y los conciertos (el público, el telón, los aplausos, las risas, la orquesta que
+    afina, el rock, el pop, el flamenco, la música clásica y la ópera). Todo sintetizado aquí, sin grabaciones de nadie.
+    Cada uno con su semilla (9850 a 9869), para no cambiar ningún otro."""
+    r = np.random.default_rng(9850)                              # la puerta del calabozo: el cerrojo que corre, la reja que se abre y el golpe contra el tope
+    ca = np.zeros(int(SR * 2.4))
+    tt = _t(0.35)
+    _poner(ca, _filtro(r.standard_normal(len(tt)), 800, 5000) * (0.5 + 0.5 * np.sign(np.sin(PI2 * 40 * tt))) * np.sin(np.pi * tt / 0.35), 0.05, 0.5)
+    _poner(ca, _metal(420, 0.5, 0.15, r), 0.45, 0.6)
+    tt = _t(0.9)
+    _poner(ca, _filtro(_barrido(180, 140, 0.9, "sierra"), 200, 2500) * np.sin(np.pi * tt / 0.9) * 0.35, 0.7, 0.6)
+    _poner(ca, _metal(260, 0.9, 0.3, r), 1.55, 0.9)
+    S["calabozo_puerta"] = _norm(_galeria(ca, r, 1.2, 0.4)[: int(SR * 3.0)], 0.6)
+    r = np.random.default_rng(9851)                              # el furgón del traslado: un diésel grueso que pasa y las rejas de dentro que traquetean
+    d = 4.0
+    tt = _t(d)
+    rpm = 30 + 8 * np.sin(PI2 * 0.25 * tt)
+    fase = PI2 * np.cumsum(rpm) / SR
+    motor = sum((0.7 ** k) * np.sin(fase * k) for k in range(1, 9)) + 0.4 * _filtro(r.standard_normal(len(tt)), 60, 600)
+    paso = np.exp(-((tt - d / 2) / 1.1) ** 2)
+    rejas = np.zeros(len(tt))
+    for _ in range(26):
+        _poner(rejas, _metal(r.uniform(700, 1300), 0.12, 0.03, r), r.uniform(0.4, d - 0.4), r.uniform(0.1, 0.25))
+    S["furgon_traslado"] = _norm(_bordes(_filtro(motor, 30, 1800) * (0.25 + paso) + rejas * paso, 40), 0.6)
+    r = np.random.default_rng(9852)                              # el coche fúnebre: un motor grande al ralentí, la grava bajo las ruedas, despacio, y la puerta de atrás
+    d = 4.5
+    tt = _t(d)
+    fase = PI2 * np.cumsum(24 + 2 * np.sin(PI2 * 0.3 * tt)) / SR
+    motor = sum((0.6 ** k) * np.sin(fase * k) for k in range(1, 8))
+    grava = _filtro(r.standard_normal(len(tt)), 900, 6000) * (0.5 + 0.5 * np.abs(np.sin(PI2 * 1.7 * tt))) * 0.35
+    cf = (_filtro(motor, 30, 900) * 0.6 + grava) * np.minimum(1.0, tt / 1.0) * np.clip((3.4 - tt) / 0.8, 0, 1)
+    cf = np.concatenate([cf, np.zeros(int(SR * 0.8))])
+    _poner(cf, _filtro(r.standard_normal(int(SR * 0.25)), 60, 900) * _decae(0.25, 0.06) + 0.5 * _seno(90, 0.25) * _decae(0.25, 0.08), 3.9, 0.9)
+    S["coche_funebre"] = _norm(_bordes(cf, 30), 0.55)
+    r = np.random.default_rng(9853)                              # la tierra: tres paladas que caen sobre la madera, cada vez más sordas
+    ti = np.zeros(int(SR * 3.6))
+    for k in range(3):
+        _poner(ti, _filtro(r.standard_normal(int(SR * 0.18)), 1500, 6000) * _decae(0.18, 0.05), 0.1 + 1.15 * k, 0.4)
+        golpe = _filtro(r.standard_normal(int(SR * 0.6)), 50, 1400 - 350 * k) * _decae(0.6, 0.12) + (0.7 - 0.2 * k) * _seno(110, 0.6) * _decae(0.6, 0.09)
+        _poner(ti, golpe, 0.35 + 1.15 * k, 1.0 - 0.15 * k)
+        for _ in range(30):
+            _poner(ti, _filtro(r.standard_normal(int(SR * 0.01)), 2000, 8000) * _decae(0.01, 0.003), 0.4 + 1.15 * k + r.uniform(0, 0.6), r.uniform(0.05, 0.2))
+    S["tierra_pala"] = _norm(_bordes(ti, 10), 0.6)
+    r = np.random.default_rng(9854)                              # el astillero: agua contra el varadero, gaviotas, martillazos y una radial lejos
+    d = 9.0
+    tt = _t(d)
+    agua = _filtro(r.standard_normal(len(tt)), 80, 900) * (0.6 + 0.4 * np.sin(PI2 * 0.18 * tt)) * 0.5
+    ast = agua.copy()
+    for t0 in (1.0, 1.45, 1.9, 5.2, 5.6):
+        _poner(ast, _metal(r.uniform(500, 800), 0.25, 0.06, r), t0, 0.25)
+    for t0 in (2.8, 7.1):
+        g = _t(0.5)
+        _poner(ast, np.sin(PI2 * np.cumsum(1900 + 700 * np.sin(PI2 * 3 * g) * np.exp(-g * 4)) / SR) * _decae(0.5, 0.2, 0.02), t0, 0.12)
+    rad = _t(1.6)
+    _poner(ast, _filtro(r.standard_normal(len(rad)) + 0.5 * _seno(3200, 1.6), 2000, 7000) * np.sin(np.pi * rad / 1.6) ** 2, 3.6, 0.12)
+    S["astillero_ambiente"] = _norm(_bucle(ast, 200), 0.4)
+    r = np.random.default_rng(9855)                              # la lijadora sobre el casco: un zumbido que vibra y raspa la fibra, a pasadas
+    d = 2.6
+    tt = _t(d)
+    lij = (_filtro(r.standard_normal(len(tt)), 1200, 8000) * (0.6 + 0.4 * np.sin(PI2 * 2.2 * tt)) + 0.35 * _sierra(160, d) + 0.2 * _seno(320, d))
+    S["casco_lijado"] = _norm(_bordes(lij * np.minimum(1.0, tt / 0.15) * np.minimum(1.0, (d - tt) / 0.25), 10), 0.5)
+    r = np.random.default_rng(9856)                              # la hélice: la llave que aprieta la tuerca, el metal y el motor que arranca a la primera
+    he = np.zeros(int(SR * 3.0))
+    for k in range(4):
+        _poner(he, (_filtro(r.standard_normal(int(SR * 0.05)), 1500, 6000) + 0.5 * _seno(2100 + 200 * k, 0.05)) * _decae(0.05, 0.012), 0.1 + 0.16 * k, 0.5)
+    _poner(he, _metal(900, 0.6, 0.2, r), 0.85, 0.5)
+    m = _t(1.6)
+    fase = PI2 * np.cumsum(20 + 55 * np.minimum(1.0, m / 0.5)) / SR
+    _poner(he, _filtro(sum((0.65 ** k) * np.sin(fase * k) for k in range(1, 8)), 30, 2200) * np.minimum(1.0, m / 0.1) * np.minimum(1.0, (1.6 - m) / 0.5), 1.3, 0.7)
+    S["helice_montar"] = _norm(_bordes(he, 10), 0.55)
+    r = np.random.default_rng(9857)                              # la ecosonda: un pitido que sale, su eco del fondo, y el pitido corto de que hay peces
+    ec = np.zeros(int(SR * 1.8))
+    _poner(ec, _seno(1450, 0.12) * _decae(0.12, 0.05, 0.002), 0.0, 0.6)
+    _poner(ec, _filtro(_seno(1450, 0.3) * _decae(0.3, 0.1, 0.02), 900, 2000), 0.45, 0.25)
+    for k in range(2):
+        _poner(ec, (_seno(2300, 0.07) + 0.3 * _seno(4600, 0.07)) * _decae(0.07, 0.03, 0.001), 1.1 + 0.13 * k, 0.5)
+    S["ecosonda"] = _norm(_bordes(ec, 6), 0.5)
+    r = np.random.default_rng(9858)                              # el foco: un interruptor grueso, el zumbido de la lámpara que se calienta
+    fo = np.zeros(int(SR * 1.5))
+    _poner(fo, _filtro(r.standard_normal(int(SR * 0.03)), 600, 5000) * _decae(0.03, 0.006) + 0.5 * _seno(1800, 0.03) * _decae(0.03, 0.008), 0.0, 0.8)
+    z = _t(1.2)
+    _poner(fo, (_seno(100, 1.2) * 0.5 + _seno(200, 1.2) * 0.3 + 0.1 * _filtro(r.standard_normal(len(z)), 3000, 8000)) * np.minimum(1.0, z / 0.4) * np.minimum(1.0, (1.2 - z) / 0.3), 0.1, 0.35)
+    S["foco_barco"] = _norm(_bordes(fo, 8), 0.45)
+    r = np.random.default_rng(9859)                              # la bodega: el hielo que cae en la nevera y la escotilla que se cierra con su goma
+    bo = np.zeros(int(SR * 1.9))
+    for _ in range(40):
+        _poner(bo, (_seno(r.uniform(2500, 5000), 0.04) + 0.5 * _filtro(r.standard_normal(int(SR * 0.04)), 2000, 8000)) * _decae(0.04, 0.01, 0.0005), r.uniform(0.0, 0.8), r.uniform(0.1, 0.35))
+    _poner(bo, _filtro(r.standard_normal(int(SR * 0.3)), 60, 700) * _decae(0.3, 0.07) + 0.6 * _seno(85, 0.3) * _decae(0.3, 0.08), 1.2, 1.0)
+    _poner(bo, _metal(1100, 0.2, 0.05, r), 1.22, 0.25)
+    S["bodega_cierre"] = _norm(_bordes(bo, 8), 0.55)
+    r = np.random.default_rng(9860)                              # el público en la sala: un murmullo de butacas, toses y algún programa que se abre
+    d = 8.0
+    pu = _murmullo(d, r, 10, 120, 280) * 0.6
+    for t0 in r.uniform(0.3, d - 0.5, 6):
+        _poner(pu, _filtro(r.standard_normal(int(SR * 0.12)), 200, 2500) * _decae(0.12, 0.03), t0, 0.35)
+    for t0 in r.uniform(0.3, d - 0.5, 4):
+        _poner(pu, _filtro(r.standard_normal(int(SR * 0.2)), 1500, 6000) * np.sin(np.pi * _t(0.2) / 0.2), t0, 0.15)
+    S["publico_sala"] = _norm(_bucle(_filtro(pu, 80, 3000), 200), 0.35)
+    r = np.random.default_rng(9861)                              # el telón: la tela pesada que roza, las cuerdas que corren por la polea y el golpe contra el suelo
+    tl = np.zeros(int(SR * 3.0))
+    tt = _t(2.2)
+    _poner(tl, _filtro(r.standard_normal(len(tt)), 200, 2200) * np.sin(np.pi * tt / 2.2) ** 1.5 * 0.7, 0.0, 0.7)
+    for k in range(14):
+        _poner(tl, _filtro(r.standard_normal(int(SR * 0.04)), 1000, 4000) * _decae(0.04, 0.01), 0.1 + 0.14 * k, 0.25)
+    _poner(tl, _filtro(r.standard_normal(int(SR * 0.3)), 40, 500) * _decae(0.3, 0.08), 2.25, 0.8)
+    S["telon"] = _norm(_bordes(tl, 10), 0.5)
+    r = np.random.default_rng(9862)                              # los aplausos del teatro: una sala entera que aplaude, con algún «bravo» sin palabras
+    ap = _aplausos(r, 4.0)
+    for t0 in (1.0, 2.2):
+        g = _t(0.5)
+        _poner(ap, _filtro(_sierra(180 + 20 * t0, 0.5) * np.sin(np.pi * g / 0.5), 300, 2000), t0, 0.12)
+    S["aplausos_teatro"] = _norm(ap, 0.6)
+    r = np.random.default_rng(9863)                              # las risas del público: carcajadas sin palabras, que suben, se contagian y se apagan
+    d = 3.5
+    ri = np.zeros(int(SR * d))
+    for _ in range(18):
+        f0 = r.uniform(150, 340)
+        dd = r.uniform(0.9, 2.0)
+        g = _t(dd)
+        ja = (0.5 + 0.5 * np.sin(PI2 * r.uniform(4.5, 7.0) * g)) ** 3
+        voz = _filtro(_sierra(f0 * (1 + 0.08 * np.sin(PI2 * 2 * g)), dd) + 0.5 * r.standard_normal(len(g)), 250, 2600) * ja * np.sin(np.pi * g / dd)
+        _poner(ri, voz, r.uniform(0, d - dd), r.uniform(0.3, 0.8))
+    S["risas_publico"] = _norm(_bordes(ri, 40), 0.55)
+    r = np.random.default_rng(9864)                              # la orquesta que afina: el la del oboe y luego todos encima, cada uno a lo suyo
+    d = 4.5
+    tt = _t(d)
+    af = sum((0.6 ** k) * _seno(440 * (k + 1), d) for k in range(6)) * np.minimum(1.0, tt / 0.2) * 0.5
+    for _ in range(12):
+        f = 440 * r.choice((0.5, 1.0, 1.5, 2.0, 0.75)) * (1 + r.uniform(-0.01, 0.01))
+        t0 = r.uniform(0.8, 2.5)
+        dd = d - t0
+        g = _t(dd)
+        vib = np.sin(PI2 * np.cumsum(f * (1 + 0.004 * np.sin(PI2 * 5.5 * g))) / SR)
+        _poner(af, sum((0.5 ** k) * vib ** (k % 2 * 2 + 1) for k in range(3)) * np.minimum(1.0, g / 0.3) * 0.25, t0)
+    af *= np.minimum(1.0, (d - tt) / 0.6)
+    S["afinar_orquesta"] = _norm(_filtro(af, 120, 5000), 0.5)
+    r = np.random.default_rng(9865)                              # el rock: una batería, un bajo y una guitarra distorsionada con un riff de cuatro tiempos
+    d = 4.0
+    ro = np.zeros(int(SR * d))
+    pulso = 0.25
+    for k in range(int(d / pulso)):
+        t0 = k * pulso
+        if k % 4 in (0, 2):
+            _poner(ro, _seno(55, 0.2) * _decae(0.2, 0.05) + 0.4 * _filtro(r.standard_normal(int(SR * 0.2)), 40, 300) * _decae(0.2, 0.03), t0, 0.9)
+        else:
+            _poner(ro, _filtro(r.standard_normal(int(SR * 0.18)), 300, 5000) * _decae(0.18, 0.05), t0, 0.7)
+        _poner(ro, _filtro(r.standard_normal(int(SR * 0.05)), 6000, 12000) * _decae(0.05, 0.01), t0 + pulso / 2, 0.25)
+    riff = (82.4, 82.4, 98.0, 110.0, 82.4, 82.4, 123.5, 110.0)
+    for k in range(int(d / (pulso / 2))):
+        f = riff[k % len(riff)]
+        nota = np.tanh(6 * (_sierra(f, pulso / 2) + _sierra(f * 1.5, pulso / 2))) * _decae(pulso / 2, 0.2, 0.002)
+        _poner(ro, _filtro(nota, 80, 4000), k * pulso / 2, 0.35)
+        _poner(ro, _seno(f / 2, pulso / 2) * _decae(pulso / 2, 0.15), k * pulso / 2, 0.4)
+    S["concierto_rock"] = _norm(_bordes(ro, 30), 0.6)
+    r = np.random.default_rng(9866)                              # el pop: un ritmo de baile, acordes de teclado y una melodía que se pega
+    d = 4.0
+    po = np.zeros(int(SR * d))
+    pulso = 0.5
+    for k in range(int(d / pulso)):
+        _poner(po, _seno(60, 0.25) * _decae(0.25, 0.06), k * pulso, 0.8)
+        if k % 2:
+            _poner(po, _filtro(r.standard_normal(int(SR * 0.12)), 1500, 8000) * _decae(0.12, 0.04), k * pulso, 0.4)
+        _poner(po, _filtro(r.standard_normal(int(SR * 0.03)), 7000, 12000) * _decae(0.03, 0.008), k * pulso + pulso / 2, 0.2)
+    for k, ac in enumerate(((261.6, 329.6, 392.0), (220.0, 261.6, 329.6), (174.6, 220.0, 261.6), (196.0, 246.9, 293.7))):
+        x = sum(_nota(f, 1.0, 0.6, (1, 0.5, 0.25, 0.1)) for f in ac)
+        _poner(po, x, k * 1.0, 0.25)
+    for k, f in enumerate((523.3, 587.3, 659.3, 659.3, 587.3, 523.3, 440.0, 523.3)):
+        _poner(po, _nota(f, 0.5, 0.25, (1, 0.2, 0.1)), k * 0.5, 0.3)
+    S["concierto_pop"] = _norm(_bordes(po, 30), 0.6)
+    r = np.random.default_rng(9867)                              # el flamenco: rasgueos de guitarra en frigio, palmas a compás y un golpe de cajón
+    d = 4.2
+    fl = np.zeros(int(SR * d))
+    acordes = ((164.8, 220.0, 293.7, 392.0, 493.9, 659.3), (174.6, 220.0, 261.6, 349.2, 440.0, 698.5),
+               (196.0, 246.9, 293.7, 392.0, 493.9, 587.3), (164.8, 207.7, 246.9, 329.6, 415.3, 659.3))
+    for k, ac in enumerate(acordes):
+        _poner(fl, _rasgueo(ac, 1.0, r), k * 1.0, 0.5)
+        _poner(fl, _rasgueo(ac, 0.5, r), k * 1.0 + 0.5, 0.35)
+    for k in range(int(d / 0.25)):
+        if k % 12 in (2, 5, 7, 9, 11) or k % 3 == 0:
+            _poner(fl, _filtro(r.standard_normal(int(SR * 0.03)), 900, 6000) * _decae(0.03, 0.007, 0.0005), k * 0.25, 0.55)
+    for t0 in (0.0, 1.5, 3.0):
+        _poner(fl, _seno(90, 0.15) * _decae(0.15, 0.04) + 0.3 * _filtro(r.standard_normal(int(SR * 0.15)), 200, 2000) * _decae(0.15, 0.02), t0, 0.6)
+    S["flamenco_palmas"] = _norm(_bordes(fl, 30), 0.6)
+    r = np.random.default_rng(9868)                              # la música clásica: cuerdas que tocan una frase en un salón con su eco
+    d = 4.5
+    cl = np.zeros(int(SR * d))
+    frase = ((392.0, 0.5), (440.0, 0.5), (493.9, 0.5), (523.3, 1.0), (493.9, 0.5), (440.0, 0.5), (392.0, 1.0))
+    t0 = 0.0
+    for f, dd in frase:
+        g = _t(dd + 0.15)
+        fase = PI2 * np.cumsum(f * (1 + 0.005 * np.sin(PI2 * 5.5 * g))) / SR
+        cuerda = sum((0.75 ** k) * np.sin(fase * (k + 1)) for k in range(10)) * np.minimum(1.0, g / 0.08) * np.minimum(1.0, (dd + 0.15 - g) / 0.12)
+        _poner(cl, _filtro(cuerda, 200, 5000), t0, 0.5)
+        _poner(cl, _filtro(sum((0.7 ** k) * np.sin(fase * (k + 1) / 2) for k in range(6)), 100, 2500) * np.minimum(1.0, g / 0.1) * np.minimum(1.0, (dd + 0.15 - g) / 0.12), t0, 0.25)
+        t0 += dd
+    S["musica_clasica"] = _norm(_eco_nave(cl, r, 1.6, 0.3)[: int(SR * 5.5)], 0.55)
+    r = np.random.default_rng(9869)                              # la ópera: una voz de soprano que sostiene una nota con vibrato, sobre la orquesta, con eco de teatro
+    d = 4.5
+    tt = _t(d)
+    fase = PI2 * np.cumsum(659.3 * (1 + 0.018 * np.sin(PI2 * 5.8 * tt)) * np.where(tt < 1.5, 1.0, np.where(tt < 3.0, 1.122, 1.0))) / SR
+    voz = sum(g * np.sin(fase * k) for k, g in ((1, 1.0), (2, 0.5), (3, 0.3), (4, 0.15), (5, 0.08)))
+    voz = (_filtro(voz, 400, 3500) + 0.6 * _filtro(voz, 900, 1300)) * np.minimum(1.0, tt / 0.3) * np.minimum(1.0, (d - tt) / 0.5)
+    orq = sum(_seno(f, d) * 0.15 for f in (261.6, 329.6, 392.0)) * np.minimum(1.0, tt / 0.6) * np.minimum(1.0, (d - tt) / 0.5)
+    S["opera_aria"] = _norm(_eco_nave(voz + orq + 0.02 * r.standard_normal(len(tt)), r, 1.4, 0.3)[: int(SR * 5.5)], 0.55)
 
 
 def _sonidos_trucos(S):

@@ -498,7 +498,8 @@ def test_un_detenido_leal_no_delata_y_un_heroe_y_la_alarma_antes_de_tiempo(robot
     assert _hasta(robot, lambda: g["llegado"], 60)
     robot.frames(3)
     dicho = _desde(robot, n)
-    assert j.banda == 0 and any(f.replace("{nombre}", fichas[0]["n"]) in dicho for f in GO.AJ.lista("frases_no_delata"))
+    # desde la 1.8.3 (detenidos.py), el leal no se pierde: sigue en la banda, detenido, y se le puede sacar
+    assert j.banda == 1 and isinstance(fichas[0].get("det"), dict) and any(f.replace("{nombre}", fichas[0]["n"]) in dicho for f in GO.AJ.lista("frases_no_delata"))
     assert j.estrellas == p.caja_de_local(far)["busqueda"] and j.stats.get("banda_delaciones", 0) == 0 and not j.antecedentes
 
 

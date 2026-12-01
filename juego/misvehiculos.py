@@ -494,7 +494,8 @@ class MisVehiculos:
         if emb is None:
             return ""
         salud = v.salud if v is not None and not v.muerto else b.get("salud", 100)
-        j.barcos.append({"modelo": b["modelo"], "nombre": b.get("nombre"), "salud": salud, "en": emb.id})
+        from . import astillero
+        j.barcos.append(dict(astillero.guardar(b, v if v is not None and not v.muerto else None, emb.id), salud=salud))      # con sus mejoras (1.8.3)
         if v is not None and v is not j.veh:
             self.quitar_vehiculo(v)
         return tr('A tu barco, {nombre}, lo remolcan hasta un amarre de {nombre_lugar}: allí puedes volver a zarpar con él.').format(
@@ -509,7 +510,8 @@ class MisVehiculos:
             emb = next((l for l in self.mapas[mapa].lugares.values() if l.tipo == "embarcadero"), None) or \
                 next((l for m in self.mapas.values() for l in m.lugares.values() if l.tipo == "embarcadero"), None)
             if emb is not None:
-                j.barcos.append({"modelo": j.barco_actual["modelo"], "nombre": j.barco_actual.get("nombre"), "salud": u.salud, "en": emb.id})
+                from . import astillero
+                j.barcos.append(astillero.guardar(j.barco_actual, u, emb.id))      # con sus mejoras y su gasóleo (1.8.3)
                 self.decir(tr('Tu barco, {nombre}, queda amarrado en {nombre_lugar}.').format(nombre=(u.nombre), nombre_lugar=(self.nombre_lugar(emb))))
             j.barco_actual = None
             self.salir_vehiculo(forzado=True)

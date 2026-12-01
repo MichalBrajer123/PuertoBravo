@@ -300,7 +300,9 @@ def sitios_de(act):
 
 def plan_disponible(p, act):
     """¿Se puede proponer este plan? Ir al fútbol (estadio.py) solo con la opción «El estadio y el Atlético Bravo»."""
-    from . import estadio
+    from . import espectaculos, estadio
+    if espectaculos.es_plan(act):                                # ir al teatro o a un concierto (espectaculos.py, 1.8.3)
+        return espectaculos.plan_disponible(p, act)
     return not estadio.es_plan(act) or estadio.activo(p)
 
 
@@ -311,9 +313,11 @@ def planes(p):
 
 def precio_plan(p, act):
     """Lo que cuesta el plan para los dos. Ir al fútbol, las dos entradas de la categoría en que juega el Atlético."""
-    from . import estadio
+    from . import espectaculos, estadio
     if estadio.es_plan(act) and estadio.activo(p):
         return 0 if p.en_servidor else int(p.est_liga()["precio"]) * 2
+    if espectaculos.es_plan(act) and espectaculos.activo(p):
+        return espectaculos.precio_plan(p, act)
     return int(act.get("precio", 0) or 0)
 
 
@@ -328,7 +332,9 @@ def _trabaja(p, pers, m):
 def huecos_plan(p, pers, act):
     """Las horas a las que se puede quedar para este plan: [(texto, minuto absoluto)]. Para ir al fútbol, solo antes de
     un partido del Atlético en casa, en los próximos días, en la puerta del estadio un rato antes del pitido."""
-    from . import estadio
+    from . import espectaculos, estadio
+    if espectaculos.es_plan(act) and espectaculos.activo(p):     # el teatro o un concierto: antes de una función de la cartelera
+        return espectaculos.huecos_plan(p, pers, act)
     if not estadio.es_plan(act):
         return huecos(p, pers)
     from .iglesias import hora_dicha
@@ -404,6 +410,10 @@ def iniciar_cita(p, pers, act, lugar=None, al_confirmar=None):
     if estadio.es_plan(act) and estadio.activo(p):              # ir al fútbol: el partido de casa juntos (menus_estadio.py)
         from . import menus_estadio
         if menus_estadio.cita(p, pers, act, lugar, al_confirmar):
+            return True
+    from . import espectaculos
+    if espectaculos.es_plan(act) and espectaculos.activo(p):     # el teatro o un concierto: la función juntos (espectaculos.py, 1.8.3)
+        if espectaculos.cita(p, pers, act, lugar, al_confirmar):
             return True
     if lugar is not None:                                        # en un museo, la cita es la visita juntos (museos.py)
         from . import museos

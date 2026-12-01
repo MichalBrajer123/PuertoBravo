@@ -81,10 +81,24 @@ def carpeta_motor():
 
 
 def idioma():
-    """El idioma en que se generan las voces: el del juego, si hay voces para él (data/phonon/voces_en...); si no, español."""
+    """El idioma en que se generan las voces: el mismo que las voces grabadas (Opciones, Idioma de las voces grabadas: el
+    elegido, el del juego, inglés o español), el primero que tenga voces en el generador (data/phonon/voces_en...)."""
+    from . import voces
+    for cod in voces.orden_idiomas():
+        if cod == "es" or os.path.exists(os.path.join(carpeta_motor(), f"reparto_{cod}.json")):
+            return cod
+    return None
+
+
+def texto_en_idioma(texto):
+    """Una frase de los datos (en el idioma del juego) dicha en el idioma en que se generan las voces: si son distintos, se
+    busca el español del que sale y su traducción. Así un jugador en ruso con voces en inglés oye la frase en inglés."""
     from . import i18n
-    cod = i18n.actual()
-    return cod if cod == "es" or os.path.exists(os.path.join(carpeta_motor(), f"reparto_{cod}.json")) else None
+    cod = idioma() or "es"
+    if cod == i18n.actual() or not isinstance(texto, str):
+        return texto
+    es_texto = i18n.original(texto)
+    return es_texto if cod == "es" else i18n.en_idioma(es_texto, cod)
 
 
 def carpeta_voces_motor():
@@ -413,6 +427,7 @@ def nombra(texto):
 
 def pendientes(pj, misiones, rep=None):
     """Las frases que hay que generarle a este personaje: las que dicen su nombre. [(ruta, archivo de voz, texto)], en el orden de la historia."""
+    from . import i18n
     rep = rep or reparto()
     out = []
     destino = pj.carpeta()
@@ -422,12 +437,12 @@ def pendientes(pj, misiones, rep=None):
                 continue
             for n, linea in enumerate(paso.get("lineas", [])):
                 quien, texto = (linea.get("quien"), linea.get("texto")) if isinstance(linea, dict) else (linea[0], linea[1])
+                texto = texto_en_idioma(texto)
                 if not isinstance(texto, str) or not nombra(texto):
                     continue
-                if quien == PROTA:
+                if quien == PROTA or i18n.original(quien) == "Dani":
                     voz = rep["protagonista"].get(f"{pj.voz}_{pj.genero}")
                 else:                                           # en otro idioma el nombre viene traducido: el reparto va por el español
-                    from . import i18n
                     voz = rep["personajes"].get(quien) or rep["personajes"].get(i18n.original(quien))
                 if not voz:
                     continue
@@ -509,11 +524,14 @@ class Generador:
             return False
 
     def _motor(self):
+        if self._tts is not None and getattr(self, "_lang", None) != (idioma() or "es"):
+            self._tts = None                          # se ha cambiado el idioma de las voces: el motor, en el nuevo
         if self._tts is None:
             _carga_a_medias(1)                        # si el juego se cierra de golpe aquí dentro, queda apuntado
             import ptts
             self._hilos_puestos = None
-            self._tts = ptts.TTS(carpeta_motor(), lang=idioma() or "es", quant="q8")
+            self._lang = idioma() or "es"
+            self._tts = ptts.TTS(carpeta_motor(), lang=self._lang, quant="q8")
             self._voces = set()
             self._estrenado = False
         return self._tts

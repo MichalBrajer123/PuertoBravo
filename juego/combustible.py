@@ -53,7 +53,7 @@ def deposito(modelo):
 def capacidad(v):
     """Los litros que caben en un vehículo concreto: los de su modelo, y más si lleva el depósito ampliado en el taller."""
     from . import sistemas
-    return deposito(v.modelo) * sistemas.factor_deposito(v)
+    return (deposito(v.modelo) or float(getattr(v, "deposito_barco", 0) or 0)) * sistemas.factor_deposito(v)
 
 
 def tiene_surtidor(lugar):
@@ -84,6 +84,8 @@ class Combustible:
         return v.litros
 
     def gasta(self, v):
+        if v is not None and v.modelo.get("barco"):              # tu barco, con el astillero, gasta gasóleo en el mar (astillero.py)
+            return self.combustible_activo() and self.ast_gasta(v)
         return self.combustible_activo() and v is not None and not v.tag and deposito(v.modelo) > 0
 
     def gastar_combustible(self, v, dt):
@@ -103,6 +105,10 @@ class Combustible:
         if b <= 0:
             v.seco = True
             self.son("motor_seco", cat="interfaz")
+            if v.modelo.get("barco"):
+                from .astillero import AJ as AST
+                self.decir(AST.frase("frases_seco"))
+                return False
             self.decir(tr("Te has quedado sin combustible. El motor se para. Con el móvil, en Servicios, puedes llamar a la asistencia en carretera, "
                        "o echarle un bidón si llevas uno."))
             return False
@@ -164,6 +170,8 @@ class Combustible:
             self.decir(tr("El depósito está lleno."), True)
 
     def asistencia_carretera(self):
+        if self.mundo.tipo == "mar" and self.ast_remolque():     # en el mar, con tu barco seco: el remolque de Salvamento (astillero.py)
+            return True
         v = self.vehiculo_para_repostar(30)
         if v is None or deposito(v.modelo) <= 0 or self.mundo.tipo == "mar":
             self.app.son("error")
