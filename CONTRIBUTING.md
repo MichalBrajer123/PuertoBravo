@@ -10,7 +10,7 @@ Los sonidos del juego son muy mejorables, y es lo que más se nota en un juego q
 - Un pack completo o parcial: una carpeta dentro de `data\sonidos` con los sonidos que quieras cambiar. Los que no pongas suenan con los de serie.
 - Decirnos qué sonidos molestan, confunden o no se distinguen.
 
-La guía `data\docs\cambiar_sonidos.html` describe los 237 sonidos uno por uno y explica cómo se prepara cada tipo. Dos cosas importantes:
+La guía `data\docs\cambiar_sonidos_es.html` (en inglés, `cambiar_sonidos_en.html`) describe los 549 sonidos uno por uno, por grupos, y explica cómo se prepara cada tipo y cómo se arma un pack con su `pack.json`. Dos cosas importantes:
 
 - Los efectos se pasan a mono, porque es el juego quien los coloca alrededor del jugador. Los ambientes (`amb_...`) y la lluvia se quedan en estéreo.
 - Solo podemos incluir sonidos que se puedan repartir libremente: grabados por ti, de dominio público o con licencia CC0. Dinos de dónde sale cada uno.
@@ -29,9 +29,11 @@ Abre una incidencia y adjunta la carpeta de la sesión en la que falló, comprim
 
 ## Código
 
-- Python 3.15. `entorno.bat` crea el entorno y `python -m pytest pruebas` pasa las pruebas, que deben seguir pasando todas.
+- Python 3.15. `entorno.bat` crea el entorno y `probar.bat` (o `python -m pytest pruebas`) pasa las pruebas, que deben seguir pasando todas.
 - La accesibilidad es el requisito: todo lo nuevo se dice en voz alta, tiene su sonido y funciona solo con teclado.
-- Todo lo que cambie para el jugador se anota en `data\docs\novedades.html` y en el manual.
+- Todo lo que cambie para el jugador se anota en las novedades (`data\docs\novedades_es.html` y `novedades_en.html`) y en el manual, en sus cinco idiomas.
+- Todo texto que se dice o se ve pasa por `tr()` y se traduce a todos los idiomas del juego; el README explica cómo (`herramientas/i18n/extraer.py`, `correcciones.json` y `fusionar.py`). El contenido (números, frases, listas) va en los JSON de `data/datos`, editable con el editor de mods; las mecánicas, en el código.
+- El juego tiene protagonistas hombres y mujeres: lo que añadas tiene que valer igual para los dos (textos con las marcas `[o|a]`, servicios, personajes y escenas).
 - Lo que maneje datos del jugador no debe llegar al registro: usa `registro.privado()` o `registro.ocultar()`.
 - El README explica la estructura, la compilación y la publicación.
 
@@ -41,4 +43,4 @@ El sistema de trucos (1.8.2) está pensado para crecer con PR pequeñas: un truc
 
 ## Qué falta
 
-En `README.md` y en las incidencias abiertas está lo pendiente. Lo más valioso ahora: sonido, traducción al inglés y jugar en línea sin abrir puertos.
+En `README.md` y en las incidencias abiertas está lo pendiente. Lo más valioso ahora: sonido, revisar y mejorar las traducciones (inglés, portugués de Brasil, ruso, vietnamita y polaco) o traer un idioma nuevo, y jugar en línea sin abrir puertos.
