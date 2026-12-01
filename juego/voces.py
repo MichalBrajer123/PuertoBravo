@@ -251,13 +251,25 @@ _DANI = re.compile(r"\bDani\b")
 
 def depende(quien, texto):
     """De qué depende cómo hay que decir una frase: (dice su nombre, cambia con el género, la dice el protagonista).
-
-    Se mira también en el español del que sale la frase: todas las grabaciones, en cualquier idioma, se nombran como las
-    españolas, y así vale igual si las voces suenan en otro idioma que el del juego."""
+    `texto` es la frase en el idioma en que está grabada (texto_grabado)."""
     from . import i18n
-    es_texto, es_quien = i18n.original(texto), i18n.original(quien)
-    return (bool(_DANI.search(texto) or _DANI.search(es_texto)), bool(genero._MARCA.search(texto) or genero._MARCA.search(es_texto)),
-            quien == PROTA or es_quien == "Dani")
+    return bool(_DANI.search(texto)), bool(genero._MARCA.search(texto)), quien == PROTA or (not i18n.es_origen() and i18n.original(quien) == "Dani")
+
+
+def idioma_de_ruta(ruta):
+    """El idioma de la carpeta de historia de una grabación (historia_principal_en: en). None si no lo dice."""
+    rel = os.path.relpath(ruta, carpeta())
+    return idioma_de_carpeta(rel.split(os.sep)[0]) if not rel.startswith("..") else None
+
+
+def texto_grabado(texto, cod):
+    """La frase de los datos (en el idioma del juego) en el idioma en que está grabada: así se sabe si la grabación de
+    ese idioma cambia con el nombre o con el género del protagonista."""
+    from . import i18n
+    if not cod or cod == i18n.actual() or not isinstance(texto, str):
+        return texto
+    es_texto = i18n.original(texto)
+    return es_texto if cod == i18n.ORIGEN else i18n.en_idioma(es_texto, cod)
 
 
 def forma(quien, texto, personaje="dani", gen="h", voz="dani"):
@@ -294,6 +306,8 @@ def de_dialogo(mision, paso, lineas, j):
     lista, generadas = [], None
     for n, linea in enumerate(lineas):
         quien, texto = (linea.get("quien"), linea.get("texto")) if isinstance(linea, dict) else (linea[0], linea[1])
+        base = buscar(mision, paso, n)                       # la grabación de serie dice en qué idioma suena esta historia
+        texto = texto_grabado(texto, idioma_de_ruta(base) if base else None)
         f = forma(quien, texto, j.personaje, j.genero, getattr(j, "voz", "dani"))
         if f is not None:
             lista.append(buscar(mision, paso, n, f))

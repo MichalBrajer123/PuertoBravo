@@ -1058,6 +1058,13 @@ def opciones(app):
                   tr("Cada coche, moto o camión tiene su depósito y gasta al rodar, más cuanto más deprisa. Avisa al entrar en reserva; con el depósito vacío, el motor se para. "
                   "Se reposta en las gasolineras sin bajarte del vehículo, con un bidón comprado en ellas o llamando a la asistencia en carretera desde el móvil, en Servicios. "
                   "La tecla V te dice cuánto queda. No cuenta en los barcos, en lo que vuela, en las bicicletas ni en los vehículos de las misiones.")),
+            si_no("astillero", tr("El astillero: mejoras para tu barco"),
+                  tr("Con sí, que es lo de serie, en las náuticas de Puerto Bravo, San Lucero y Cala Brava hay astillero: a tu barco, amarrado en esa localidad, le montas casco "
+                  "reforzado (aguanta más golpes), motor (más velocidad y aceleración), hélice (acelera mucho mejor), depósito mayor, sonar (pescando desde tu barco, pican antes "
+                  "y salen peces mejores), luces (de noche, las balizas del mar se oyen desde más lejos) y bodega con nevera (el pescado vale más). Cada mejora tiene su precio y su "
+                  "sonido, va con el barco y sale en su ficha técnica. Si además juegas con combustible, tu barco gasta gasóleo en el mar: se llena en el astillero, se reposta en "
+                  "los muelles y, si te quedas seco, Salvamento te remolca desde el móvil, en Servicios, la asistencia. Con no, los barcos van de serie, como antes, y no gastan. "
+                  "En un servidor en línea no hay astillero.")),
         ], tr("Dificultad, puntería y asistencias.")),
         seccion(tr("La calle: gente, policía y bandas"), [
             si_no("defensa_propia", tr("Defensa propia: defenderte de quien te ataca primero no es delito"),
@@ -1143,6 +1150,16 @@ def opciones(app):
             si_no("contaminadores", tr("Gente que tira basura al agua"),
                   tr("Con sí, que es lo de serie, a veces un barco o un camión tira basura cerca del agua donde estás: lo puedes denunciar a la policía, por una recompensa, o encargarte tú. "
                   "Va con los sucesos callejeros y con el agua limpia: si quitas uno de los dos, no sale. Solo jugando en solitario: en un servidor en línea y con amigos no ocurre.")),
+            si_no("detenidos_banda", tr("Sacar a los tuyos cuando los detienen"),
+                  tr("Con sí, que es lo de serie, cuando detienen a uno de tu banda te llega un aviso al móvil con la comisaría, la fianza y el día del traslado a Monteferro. "
+                  "En Tu banda, en los tuyos detenidos, decides: pagar la fianza en persona en el mostrador de esa comisaría, mandarle un abogado (el de pago le saca al día "
+                  "siguiente; el de oficio, gratis, acorta la espera), esperar a que salga solo, o ir a por él: el día del traslado, cortarle el paso al furgón; antes, entrar en "
+                  "la comisaría. Son misiones jugadas, con agentes armados y la policía detrás. Sacarle sube su lealtad y la de toda la banda, más a tiros; dejarle tirado las "
+                  "baja, y quien sale muy quemado se va. Con no, una detención es unos días fuera y vuelve solo, como antes. En un servidor en línea, la banda la lleva el servidor.")),
+            si_no("funerales_banda", tr("Despedir a los tuyos que caen"),
+                  tr("Con sí, que es lo de serie, cuando cae uno de tu banda (defendiendo un barrio, en una pelea o en un asalto), en el cementerio la funeraria le organiza el "
+                  "entierro: el coche fúnebre, las campanas, los tuyos, unas palabras que eliges, las flores y la tierra, por partes y con sonido. Despedirle sube tu ánimo y la "
+                  "lealtad de la banda; si pasan los días y nadie le despide, la banda lo nota. Con no, quien cae se va sin más, como antes. En un servidor en línea no hay.")),
         ], tr("Cómo reacciona la gente, qué hace la policía cuando no te busca, cómo se pelea por los barrios y el oficio de policía.")),
         seccion(tr("Vida, reputación y consecuencias"), [
             lista_c("consecuencias", tr("Nivel de consecuencias"),
@@ -1201,6 +1218,13 @@ def opciones(app):
                   "velas, rezos y donativos; las fiestas del patrón con su procesión por las calles; el coro; los bautizos y funerales de los vecinos; y la boda por la iglesia "
                   "si estáis prometidos. Para quien va por el lado oscuro, forzar el cepillo y una congregación de puerta abierta que blanquea donativos. "
                   "Con no, las iglesias son monumentos con su campana, como antes. En un servidor en línea no hay colecta, donativos, boda, cepillo ni congregación.")),
+            si_no("espectaculos", tr("Teatro y conciertos"),
+                  tr("Con sí, que es lo de serie, en el Teatro Principal de San Lucero, el Cine Avenida, el Cine de verano, el Cine Minero y la Taberna La Sirena hay cartelera: "
+                  "comedia, drama y musical; conciertos de pop, rock, flamenco, música clásica y ópera, cada uno sus días y a su hora. En la taquilla compras la entrada para ti o también para tu "
+                  "pareja, quien va contigo o un amigo, y la función se vive por partes y con sonido: el público, el telón o la orquesta que afina, cada parte con su música, las "
+                  "risas o los aplausos, el intermedio y el final, con la ovación y a veces un bis. Intro adelanta, N repite, Tabulador dice el momento y Escape sale. Sube el ánimo "
+                  "y acerca a quien va contigo. Ir al teatro y a un concierto son además planes de Vida social: se queda para una función de la cartelera y cuenta como una cita. "
+                  "Con no, los cines ponen su película como siempre. En un servidor en línea la entrada es gratis.")),
             si_no("vida_estadio", tr("El estadio y el Atlético Bravo"),
                   tr("Con sí, que es lo de serie, el Atlético Bravo juega su liga: una jornada cada pocos días, con su clasificación, y al final de la temporada los primeros "
                      "suben de categoría y los últimos bajan. Los partidos de casa se viven en el Estadio Municipal, por partes y con su sonido (el público, los cánticos, "

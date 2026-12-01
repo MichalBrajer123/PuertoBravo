@@ -557,7 +557,7 @@ class Golpes:
             self.son("esposas", cat="interfaz", vol=0.6)
             self.decir(AJ.frase("frases_vigilante_detenido", nombre=f["n"]))
             delata = f["lealtad"] < AJ("delata_lealtad")
-            if not self.det_detener(f, "golpe"):                 # con la opción, no se pierde: se le puede sacar (detenidos.py, 1.8.3)
+            if delata or not self.det_detener(f, "golpe"):       # quien te delata se va; los demás, con la opción, se pueden sacar (detenidos.py, 1.8.3)
                 self.banda_echar(f["id"])
             self.j.stats["banda_detenidos"] = self.j.stats.get("banda_detenidos", 0) + 1
             if delata:
