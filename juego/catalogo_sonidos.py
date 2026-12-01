@@ -46,6 +46,7 @@ GRUPOS = [
      "La radio y el ambiente del taller se repiten sin corte: el final debe empalmar con el principio."), "mecanico"),
     (tr("Tu imagen, la tele, la consola y el móvil"), tr("La peluquería y el estudio de tatuajes, la tele y la consola de casa, la red social y la aplicación de citas, la báscula y el cambio de protagonista. "
      "La aguja del tatuaje se repite sin corte: el final debe empalmar con el principio."), "vida_prot"),
+    (tr("Los trucos"), tr("Poner y quitar un truco, las acciones al momento y lo que traen los trucos: aparecer en otro sitio, el extintor, el lanzallamas, las minas y el fuego que se extiende."), "trucos"),
     (tr("Ambientes y clima"), tr("Bucles largos que suenan de fondo en cada barrio, con la lluvia y de noche, y sonidos sueltos que aparecen de vez en cuando alrededor."), "ambientes"),
     (tr("Relaciones, solo con el contenido para adultos"), tr("Relaciones sentimentales."), "relaciones"),
     (tr("Sustancias y trapicheo, solo con el contenido para adultos"), tr("Cada sustancia tiene su sonido al tomarla, para reconocerla sin mirar."), "sustancias"),
@@ -588,6 +589,17 @@ SONIDOS = {
         ("citas_deslizar", tr("Deslizar un perfil"), tr("El dedo que roza el cristal: pasas al siguiente perfil.")),
         ("bascula", tr("Báscula"), tr("Te subes a la báscula del baño: un golpe, el muelle y dos pitidos.")),
         ("cambio_protagonista", tr("Cambio de protagonista"), tr("Un barrido de aire y un golpe grave: pasas a llevar a otro de tus protagonistas, o te cruzas con él.")),
+    ],
+    "trucos": [
+        ("truco_activar", tr("Truco puesto"), tr("Unas campanitas que suben: acabas de poner un truco.")),
+        ("truco_desactivar", tr("Truco quitado"), tr("Las mismas campanitas, bajando: has quitado un truco.")),
+        ("truco_accion", tr("Truco al momento"), tr("Un destello de chispas y un acorde: una acción de los trucos, como darte dinero o curarte.")),
+        ("teletransporte", tr("Aparecer en otro sitio"), tr("Un soplido que se recoge y un golpe suave: apareces al momento donde querías, o en el vehículo fijado.")),
+        ("extintor", tr("Extintor"), tr("El chasquido de la palanca y un siseo de polvo a presión: usas el extintor.")),
+        ("lanzallamas", tr("Lanzallamas"), tr("Una ignición y el rugido de una llama: disparas el lanzallamas.")),
+        ("mina_colocar", tr("Dejar una mina"), tr("Un golpe metálico en el suelo y dos clics: dejas una mina, o la pegas a un vehículo.")),
+        ("mina_armada", tr("Mina armada"), tr("Tres pitidos agudos y cortos: la mina ya está armada.")),
+        ("fuego_propaga", tr("El fuego salta"), tr("Un soplo que prende y un crepitar: un fuego se extiende a su alrededor.")),
     ],
     "ambientes": [
         ("amb_ciudad", tr("Ambiente de ciudad"), tr("Estás en el centro de la ciudad: tráfico lejano.")),

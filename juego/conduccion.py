@@ -298,6 +298,8 @@ class Conduccion:
 
     def _entrar_salir(self):
         j = self.j
+        if self.truco_entrar():                                  # la F te sube al vehículo fijado, esté donde esté (trucos.py)
+            return
         if self.mundo.tipo == "mar" and j.veh:
             if j.veh.modelo.get("vuela"):
                 self.decir(tr("No puedes bajarte de un helicóptero sobre el mar.") if not self.vuelo_real() else tr("No puedes posarte sobre el mar."), True)
@@ -875,6 +877,8 @@ class Conduccion:
         t = self.app.teclas
         if self.chofer_conduce():                       # conduce tu chófer: los pedales y el volante son suyos
             t = frozenset()
+        if self.truco_pilotar(v, dt, t):                         # el piloto del GPS para barcos y aviones (trucos_mundo.py)
+            return
         mo = v.modelo
         velocidad_anterior, rumbo_anterior = abs(v.vel), v.rumbo
         if mo.get("vuela") and self.vuelo_real():       # volar de verdad: despegue, altura, combustible y aterrizaje (vuelo.py)

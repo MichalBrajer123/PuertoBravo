@@ -718,15 +718,15 @@ def test_el_editor_tiene_todas_las_secciones_y_los_mods_se_mezclan_por_id(app, t
 
 def test_los_sonidos_nuevos_estan_en_todos_los_packs_y_en_genny(app):
     S = sintesis.generar()
-    assert sintesis.VERSION_CACHE >= 41 and set(NUEVOS) <= set(S) and len(S) == 536
+    assert sintesis.VERSION_CACHE >= 41 and set(NUEVOS) <= set(S) and len(S) == 545
     grupo = {s for _, _, g in catalogo_sonidos.GRUPOS for s in [g]}
     assert "vida_prot" in grupo and [x[0] for x in catalogo_sonidos.SONIDOS["vida_prot"]] == list(NUEVOS)
     for carpeta in ("por_defecto", "realista", "alternativo", "retro", "envolvente"):
         archivos = {os.path.splitext(f)[0] for f in os.listdir(os.path.join(rutas.PACKS, carpeta)) if f.lower().endswith(rutas.EXT_AUDIO)}
-        assert set(NUEVOS) <= archivos and len(archivos) == 536, carpeta
+        assert set(NUEVOS) <= archivos and len(archivos) == 545, carpeta
     genny = os.path.join(rutas.base(), "componentes_extra", "sonidos_genny")
     assert {os.path.splitext(f)[0] for f in os.listdir(os.path.join(genny, "pack"))} >= set(NUEVOS)
-    assert "536" in open(os.path.join(genny, "componente.json"), encoding="utf-8").read()
+    assert "545" in open(os.path.join(genny, "componente.json"), encoding="utf-8").read()
     guia = open(rutas.data("docs", "cambiar_sonidos_es.html"), encoding="utf-8").read()
     assert all(n in guia for n in NUEVOS)
 

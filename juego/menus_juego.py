@@ -86,7 +86,7 @@ def escribir_ranura(p, ranura):
         return p.sv_guardar(ya=True)
     d = p.a_dict()
     d["fecha"] = time.strftime("%d/%m/%Y %H:%M")
-    d["resumen"] = tr('{len} misiones, {dinero} euros, día {dia}').format(len=(len(p.completadas)), dinero=(p.j.dinero), dia=(p.dia))
+    d["resumen"] = tr('{len} misiones, {dinero} euros, día {dia}').format(len=(len(p.completadas)), dinero=(p.j.dinero), dia=(p.dia)) + (tr(", con trucos") if p.trucos_marcada() else "")
     d["id_partida"] = id_partida(p)
     ranura = str(ranura)
     if ranura in NUMERADAS:
@@ -264,7 +264,8 @@ def partida_mas(app):
             p.j.salud = p.j.salud_max
             if p.j.arma not in p.j.armas:
                 p.j.arma = "punos"
-            app.decir(tr('Empiezas de nuevo con lo que tenías: {dinero} euros, {len} armas y {len2} propiedades. Es tu vuelta número {v}: los enemigos de las misiones aguantan algo más.').format(dinero=(p.j.dinero), len=(len(p.j.armas)), len2=(len(p.j.propiedades)), v=(p.j.ciclo + 1)))
+            conserva = p.truco_conservar(viejo)                  # con el truco de la partida de la que vienes, también los estudios (trucos.py)
+            app.decir(tr('Empiezas de nuevo con lo que tenías: {dinero} euros, {len} armas y {len2} propiedades. Es tu vuelta número {v}: los enemigos de las misiones aguantan algo más.').format(dinero=(p.j.dinero), len=(len(p.j.armas)), len2=(len(p.j.propiedades)), v=(p.j.ciclo + 1)) + (" " + conserva if conserva else ""))
         return f
     ops = [Opcion(texto_ranura(r), empezar(r), ayuda=tr("Empiezas la historia desde el principio con el dinero, las armas, las propiedades y lo demás que tenías en esta partida. La partida guardada no se toca.")) for r in RANURAS if leer_ranura(r) is not None]
     app.abrir(Menu(app, tr("Nueva partida conservando lo ganado. Elige de qué partida guardada"), ops or [Opcion(tr("No hay ninguna partida guardada"), ayuda=tr("Para esto hace falta una partida guardada. Guarda una desde el menú de pausa o en una casa tuya y vuelve aquí."))]))
@@ -1212,6 +1213,7 @@ def opciones(app):
         Opcion(tr("Teclado: cambiar las teclas"), lambda: opciones_teclado(app),
                ayuda=tr("Elige con qué tecla se hace cada cosa mientras juegas. Sirve si tu teclado es distinto, si juegas con una mano o si alguna tecla choca con tu lector de pantalla.")),
         Opcion(tr("Mando"), mando, ayuda=tr("Mandos de Xbox y PlayStation: ver qué hace cada botón, reasignarlos y activar la vibración.")),
+        __import__("juego.menus_trucos", fromlist=["x"]).seccion_opciones(seccion, si_no),
         seccion(tr("Jugar en línea"), [
             si_no("reconectar", tr("En un servidor, esperar y volver a entrar solo si se corta o se reinicia"),
                   tr("Con sí, cuando el servidor en el que juegas se reinicia para actualizarse, o se corta la conexión, el juego no te devuelve al menú: se queda esperando, "
@@ -1750,7 +1752,7 @@ def movil(p):
                                "las carreras aéreas y lo que has sacado de los pecios.")),
                   ] + ([Opcion(lambda: p.limpieza_txt(), lambda: menu_agua(p),
                                ayuda=tr("Cómo está el agua de cada zona, lo que has sacado de cada una y lo que llevas en la bolsa de basura."))] if p.cfg["limpieza_agua"] else []) + \
-                  __import__("juego.ciudad_viva", fromlist=["x"]).opciones_movil(p, Opcion) +                   __import__("juego.tactica", fromlist=["x"]).opciones_movil(p, Opcion) +                   __import__("juego.menus_vida_prot", fromlist=["x"]).opciones_movil(p, Opcion) + [
+                  __import__("juego.ciudad_viva", fromlist=["x"]).opciones_movil(p, Opcion) +                   __import__("juego.tactica", fromlist=["x"]).opciones_movil(p, Opcion) +                   __import__("juego.menus_vida_prot", fromlist=["x"]).opciones_movil(p, Opcion) + __import__("juego.menus_trucos", fromlist=["x"]).opciones_movil(p, Opcion) + [
                   Opcion(tr("Estadísticas"), estadisticas, ayuda=tr("Las cifras de tu partida: misiones, dinero, tiempo jugado, lugares visitados, distancias y más."))]
         return lista
     def ops_y_llamada():
@@ -1842,11 +1844,11 @@ def lugar(p, l):
     from .combustible import tiene_surtidor
     if en_coche and tiene_surtidor(l) and p.gasta(j.veh):
         pass                                                     # en una gasolinera se reposta sin bajarse
-    elif en_coche and l.tipo not in ("taller", "desguace", "casa", "carrera", "salida", "muelle", "estacion", "embarcadero", "pesca", "monumento", "helipuerto", "tesoro", "aeropuerto", "tranvia", "tren",
+    elif en_coche and not p.truco_en_vehiculo_al_sitio() and l.tipo not in ("taller", "desguace", "casa", "carrera", "salida", "muelle", "estacion", "embarcadero", "pesca", "monumento", "helipuerto", "tesoro", "aeropuerto", "tranvia", "tren",
                                      "exportacion", "escondite"):
         app.decir(tr('{nombre}. Bájate del vehículo con F para entrar.').format(nombre=(l.nombre)), True)
         return
-    if en_coche and abs(j.veh.vel) > 3:
+    if en_coche and abs(j.veh.vel) > 3 and not p.truco_en_vehiculo_al_sitio():
         app.decir(tr("Detén el vehículo primero."), True)
         return
     p.entrar_bajo_techo(l)                                       # si te sigue el helicóptero de la policía, al entrar deja de verte
@@ -2432,6 +2434,7 @@ def _armeria(p, l):
             lista.append(Opcion(tr('{nombre}: {int} euros').format(nombre=(pr['nombre']), int=(int(pr['precio'] * factor))),
                                 (lambda pr=pr: _proteccion(p, pr["nombre"], int(pr["precio"] * factor), int(pr.get("blindaje", 100)))), ayuda=pr.get("desc", "")))
         lista.append(_comprar_objeto(p, "ganzua"))
+        lista += __import__("juego.trucos_mundo", fromlist=["x"]).armeria(p, Opcion, comprar, factor, lambda: m.refrescar(False))      # las minas, el lanzallamas y el extintor (trucos)
         lista.append(Opcion(tr('Galería de tiro: {precio} euros la tanda').format(precio=(p.precio('galeria_tiro', 20))), tiro, ayuda=tr("Diez dianas que suenan a la izquierda, al centro o a la derecha. Mejora tu puntería y da premio con siete aciertos.")))
         return lista
 
@@ -2603,7 +2606,8 @@ def _comisaria(p, l):
                                    Opcion(lambda: tr('Tu historial: {detenciones} detenciones').format(detenciones=(j.stats['detenciones'])), ayuda=tr("Cuántas veces te han detenido en toda la partida.")),
                                    Opcion(lambda: tr("Antecedentes penales. ") + p.hon_antecedentes_txt(), lambda: __import__("juego.menus_honrado", fromlist=["x"]).menu_antecedentes(p, l),
                                           ayuda=tr("Lo que consta en tu ficha, cuándo caduca y cómo atenuarlo: servicios a la comunidad o un abogado."))] + agente.opciones_comisaria(p, l, Menu, Opcion, lambda: m.refrescar(False))
-                    + recompensas.opciones_comisaria(p, l, Menu, Opcion, lambda: m.refrescar(False)))
+                    + recompensas.opciones_comisaria(p, l, Menu, Opcion, lambda: m.refrescar(False))
+                    + __import__("juego.trucos_mundo", fromlist=["x"]).opciones_comisaria(p, Opcion, lambda: m.refrescar(False)))
 
 
 def _taller(p, l):
@@ -2729,7 +2733,8 @@ def _desguace(p, l):
                 p.empezar_encargo_coche(l)
         _menu_lugar(p, l, [Opcion(tr("Pedir un encargo de coche"), encargo, ayuda=tr("Te piden un modelo concreto: róbalo donde te digan y tráelo en buen estado. Se puede repetir siempre que quieras.")),
                            Opcion(tr("Para vender un vehículo, ven montado en él"),
-                                  ayuda=tr("Aquí compran vehículos para despiece. Vuelve montado en el que quieras vender y te dicen cuánto dan."))])
+                                  ayuda=tr("Aquí compran vehículos para despiece. Vuelve montado en el que quieras vender y te dicen cuánto dan."))]
+                   + __import__("juego.trucos_mundo", fromlist=["x"]).opciones_mercado(p, l, Opcion, lambda: app.cerrar()))      # el mercado de segunda mano (trucos)
         return
     v = j.veh
     from . import desguace
@@ -2775,7 +2780,8 @@ def _desguace(p, l):
     m = _menu_lugar(p, l, [Opcion(texto, vender,
                                   ayuda=tr("Te pagan al momento y el vehículo desaparece. Dan más cuanto más vale y mejor está, y menos si es robado o si ya les has vendido otros del mismo modelo. "
                                            "De uno tuyo, comprado o mejorado en un taller, te devuelven además parte de lo que pagaste en mejoras. Un autobús, un barco o una aeronave se pagan como chatarra; "
-                                           "un vehículo oficial o uno alquilado no se compran. Cada desguace compra unos pocos al día."))])
+                                           "un vehículo oficial o uno alquilado no se compran. Cada desguace compra unos pocos al día."))]
+                   + __import__("juego.trucos_mundo", fromlist=["x"]).opciones_mercado(p, l, Opcion, lambda: app.cerrar(m)))      # el mercado de segunda mano (trucos)
 
 
 def _negocio(p, l):
@@ -2823,6 +2829,7 @@ def _negocio(p, l):
             app.son("mision_ok")
             app.decir(tr('¡{nombre} es tuyo! Ganarás {ingresos} euros cada día.').format(nombre=(l.nombre), ingresos=(ingresos)), True)
     m = _menu_lugar(p, l, [Opcion(tr('Comprar el negocio por {precio} euros. Da {ingresos} euros al día').format(precio=(precio), ingresos=(ingresos)), comprar, ayuda=l.desc)]
+                    + p.truco_opciones_negocio(l, Opcion, lambda: app.cerrar(m))      # a plazos y sin entrada, con el truco (trucos_mundo.py)
                     + ([] if p.sv_sin_sitio_negocio(l, callar=True) else __import__("juego.menus_honrado", fromlist=["x"]).opcion_hipoteca(p, l, lambda: app.cerrar(m))))
 
 
@@ -2869,6 +2876,12 @@ def _carrera(p, l):
 
 
 def _periodico(p, l):
+    if p.truco("noticias_mundo"):                                 # con el truco, el periódico de hoy con lo que pasa en tu partida (trucos_mundo.py)
+        return __import__("juego.trucos_mundo", fromlist=["x"]).menu_periodico(p, l, _portada)
+    _portada(p, l)
+
+
+def _portada(p, l):
     n = len(p.completadas)
     titulares = [tr("Hoy en El Faro: el Ayuntamiento promete arreglar el reloj de la plaza por decimoquinta vez."),
                  tr("Hoy en El Faro: suben los robos de coches en el Barrio Viejo."),

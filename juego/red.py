@@ -227,7 +227,8 @@ class Servidor:
                 self._sig += 1
                 otros = [{"id": i, "nombre": j["nombre"]} for i, j in self.jugadores.items()]
                 self.jugadores[ident] = {"nombre": nombre, "sock": conn, "lock": lock, "estado": None, "ip": addr[0]}
-            _enviar(conn, lock, {"t": "ok", "id": ident, "nombre": nombre, "jugadores": otros, "protegido": self.protegido})
+            _enviar(conn, lock, {"t": "ok", "id": ident, "nombre": nombre, "jugadores": otros, "protegido": self.protegido,
+                                 "trucos": bool(getattr(self, "trucos", False))})      # si quien abre la partida deja usar trucos (trucos.py)
             self._a_todos({"t": "entra", "id": ident, "nombre": nombre}, menos=ident)
             conn.settimeout(45)
             while self.activo:

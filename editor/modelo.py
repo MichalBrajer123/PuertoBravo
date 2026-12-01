@@ -264,7 +264,8 @@ class Catalogo:
                  "licencia_ocio": ("licencias_ocio", b.get("licencias_ocio", [])), "iglesia": ("iglesias", b.get("iglesias", [])),
                  "empleo_fijo": ("empleos_fijos", b.get("empleos_fijos", [])),
                  "museo": ("museos", b.get("museos", [])), "sala_museo": ("salas_museo", b.get("salas_museo", [])), "pieza_museo": ("piezas_museo", b.get("piezas_museo", [])),
-                 "herramienta_taller": ("herramientas_taller", b.get("herramientas_taller", [])), "pieza_taller": ("piezas_taller", b.get("piezas_taller", []))}
+                 "herramienta_taller": ("herramientas_taller", b.get("herramientas_taller", [])), "pieza_taller": ("piezas_taller", b.get("piezas_taller", [])),
+                 "categoria_truco": ("categorias_trucos", b.get("categorias_trucos", []))}
         if ref in tabla:
             clave, lista = tabla[ref]
             campo = "titulo" if ref == "mision" else "cura" if ref == "iglesia" else "nombre"

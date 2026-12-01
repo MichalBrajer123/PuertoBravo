@@ -1211,6 +1211,8 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres):
                          "nominas": self._nominas() is not None, "trato_prestigio": si(self.cfg["trato_prestigio"]),
                          # lo de la 1.8.1: la liga del Atlético y sus apuestas, y si en las escenas se queda a salvo
                          "liga": self.liga_def() is not None, "apuesta_max": int(self.cfg["apuesta_max"]), "escenas": si(self.cfg["escenas_a_salvo"]),
+                         # lo de la 1.8.2: si el dueño deja usar los trucos que no dan ventaja (trucos.py, "donde": "servidor")
+                         "trucos": si(self.cfg["permitir_trucos"]),
                          "talleres": self.tl_def() is not None,
                          "economia": self._economia_datos(j),
                          "precios": {k: int(self.cfg[k]) for k in ("precio_banda", "precio_barrio", "renta_barrio", "precio_guerra", "guerra_espera", "guerra_dura")}},

@@ -10,7 +10,7 @@ import os
 import numpy as np
 
 SR = 44100
-VERSION_CACHE = 41
+VERSION_CACHE = 42
 PI2 = 2 * np.pi
 
 
@@ -1464,6 +1464,7 @@ def _ocio():
     _sonidos_rocaviva(S)
     _sonidos_vehiculos_calle(S)
     _sonidos_vida_protagonista(S)
+    _sonidos_trucos(S)
     return S
 
 
@@ -2957,6 +2958,75 @@ def _sonidos_vida_protagonista(S):
     _poner(cp, _barrido(200, 1200, 1.0) * np.sin(np.pi * tw / 1.0) * 0.25, 0.0)
     _poner(cp, (_seno(55, 0.5) + 0.4 * _seno(82.4, 0.5)) * _decae(0.5, 0.18), 0.95, 0.8)
     S["cambio_protagonista"] = _norm(_bordes(cp, 20), 0.55)
+
+
+def _sonidos_trucos(S):
+    """Los trucos (1.8.2): poner y quitar un truco, una acción al momento, aparecer en otro sitio, el extintor (sintetizado
+    aquí, sin grabaciones de nadie), el lanzallamas, dejar una mina, la mina que se arma y el fuego que salta. Cada uno con
+    su semilla (9600 a 9608), para no cambiar ningún otro, y sin parecerse a las señales de orientación."""
+    r = np.random.default_rng(9600)                              # poner un truco: un arpegio brillante de campanitas que sube
+    ac = np.zeros(int(SR * 0.9))
+    for k, f0 in enumerate((659.3, 830.6, 987.8, 1318.5)):
+        _poner(ac, _nota(f0, 0.45, 0.12, (1, 0.5, 0.3, 0.15)), 0.07 * k, 0.5)
+    _poner(ac, _filtro(r.standard_normal(int(SR * 0.4)), 5000, 12000) * np.linspace(0.15, 0.0, int(SR * 0.4)), 0.2)
+    S["truco_activar"] = _norm(_bordes(ac, 10), 0.45)
+    r = np.random.default_rng(9601)                              # quitar un truco: el mismo brillo, pero baja y se apaga
+    de = np.zeros(int(SR * 0.8))
+    for k, f0 in enumerate((1318.5, 987.8, 830.6, 659.3)):
+        _poner(de, _nota(f0 * 0.98, 0.4, 0.1, (1, 0.3, 0.1)), 0.07 * k, 0.4)
+    _poner(de, 0.002 * r.standard_normal(int(SR * 0.3)), 0.0)
+    S["truco_desactivar"] = _norm(_bordes(de, 10), 0.4)
+    r = np.random.default_rng(9602)                              # una acción al momento: un destello de chispas y un acorde que se abre
+    co = np.zeros(int(SR * 1.0))
+    for _ in range(40):
+        _poner(co, _seno(2000 + 3000 * r.random(), 0.05) * _decae(0.05, 0.015), 0.4 * r.random(), 0.12)
+    for f0 in (523.3, 784.0, 1046.5):
+        _poner(co, _nota(f0, 0.7, 0.2, (1, 0.3, 0.1)), 0.15, 0.3)
+    S["truco_accion"] = _norm(_bordes(co, 10), 0.45)
+    r = np.random.default_rng(9603)                              # aparecer en otro sitio: un soplido que se recoge y estalla suave
+    tw = _t(0.7)
+    te = np.zeros(int(SR * 1.0))
+    _poner(te, _filtro(r.standard_normal(len(tw)), 400, 6000) * (tw / 0.7) ** 2 * 0.6, 0.0)
+    _poner(te, _barrido(1800, 200, 0.7) * (tw / 0.7) * 0.25, 0.0)
+    _poner(te, (_seno(90, 0.3) + 0.6 * _filtro(r.standard_normal(int(SR * 0.3)), 60, 900)) * _decae(0.3, 0.1), 0.68, 0.8)
+    S["teletransporte"] = _norm(_bordes(te, 15), 0.5)
+    r = np.random.default_rng(9604)                              # extintor: el chasquido de la palanca y un siseo de polvo a presión que se corta
+    d = 1.1
+    tx = _t(d)
+    ex = np.zeros(int(SR * (d + 0.1)))
+    _poner(ex, _filtro(r.standard_normal(int(SR * 0.025)), 1500, 7000) * _decae(0.025, 0.005), 0.0, 0.7)
+    corte = np.minimum(1.0, (d - tx) / 0.12)
+    silb = _filtro(r.standard_normal(len(tx)), 1800, 11000) * (0.8 + 0.2 * np.sin(PI2 * 9 * tx)) * np.minimum(1.0, tx / 0.04) * corte
+    _poner(ex, silb + 0.3 * _filtro(r.standard_normal(len(tx)), 200, 900) * corte, 0.03, 0.8)
+    S["extintor"] = _norm(_bordes(ex, 10), 0.45)
+    r = np.random.default_rng(9605)                              # lanzallamas: la ignición y un rugido de llama grave que ondula
+    d = 0.9
+    tl = _t(d)
+    ru = _filtro(r.standard_normal(len(tl)), 60, 1800) * (1 + 0.4 * np.sin(PI2 * 13 * tl + 2 * np.sin(PI2 * 3 * tl)))
+    ru = ru * np.minimum(1.0, tl / 0.05) * np.minimum(1.0, (d - tl) / 0.2)
+    la = np.zeros(int(SR * (d + 0.1)))
+    _poner(la, _filtro(r.standard_normal(int(SR * 0.06)), 2000, 8000) * _decae(0.06, 0.02), 0.0, 0.5)
+    _poner(la, ru + 0.2 * _filtro(r.standard_normal(len(tl)), 3000, 8000) * np.minimum(1.0, (d - tl) / 0.2), 0.03, 1.0)
+    S["lanzallamas"] = _norm(_bordes(la, 10), 0.55)
+    r = np.random.default_rng(9606)                              # dejar una mina: el golpe metálico contra el suelo y dos clics del seguro
+    mc = np.zeros(int(SR * 0.6))
+    _poner(mc, (_filtro(r.standard_normal(int(SR * 0.12)), 150, 2500) + 0.5 * _seno(320, 0.12)) * _decae(0.12, 0.04), 0.0, 0.8)
+    for t0 in (0.25, 0.36):
+        _poner(mc, _filtro(r.standard_normal(int(SR * 0.012)), 3000, 9000) * _decae(0.012, 0.003), t0, 0.6)
+    S["mina_colocar"] = _norm(_bordes(mc, 6), 0.45)
+    r = np.random.default_rng(9607)                              # la mina se arma: tres pitidos agudos y cortos que se aceleran
+    ma = np.zeros(int(SR * 0.5))
+    for t0 in (0.0, 0.18, 0.3):
+        _poner(ma, _cuadrada(2600, 0.04) * _decae(0.04, 0.02) + 0.001 * r.standard_normal(int(SR * 0.04)), t0, 0.25)
+    S["mina_armada"] = _norm(_bordes(_filtro(ma, hi=7000), 6), 0.35)
+    r = np.random.default_rng(9608)                              # el fuego salta: un soplo que prende y un crepitar
+    fp = np.zeros(int(SR * 1.3))
+    tw = _t(0.5)
+    _poner(fp, _filtro(r.standard_normal(len(tw)), 100, 2500) * np.sin(np.pi * tw / 0.5) * 0.7, 0.0)
+    for _ in range(35):
+        _poner(fp, _filtro(r.standard_normal(int(SR * 0.01)), 1500, 7000) * _decae(0.01, 0.003), 0.3 + 0.95 * r.random(), 0.5 * r.random())
+    S["fuego_propaga"] = _norm(_bordes(fp, 12), 0.5)
+
 
 def _sonidos_acustica(S):
     """Las capas del sonido del mundo (1.7.8): cambio de marcha, suspensión, suelas, lluvia según dónde caiga,

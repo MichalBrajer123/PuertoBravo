@@ -88,7 +88,7 @@ class Combustible:
 
     def gastar_combustible(self, v, dt):
         """Se llama mientras conduces. Devuelve False si el motor está parado por falta de combustible."""
-        if not self.gasta(v):
+        if not self.gasta(v) or self.truco_sin_gasto(v):
             v.seco = False
             return True
         cap = capacidad(v)

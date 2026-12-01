@@ -1612,6 +1612,8 @@ from . import esquema_banda_propia  # noqa: E402  (tu banda como organización, 
 esquema_banda_propia.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_vida_protagonista  # noqa: E402  (la vida del protagonista, issue 60: números y frases, cortes, barbas, tatuajes, estudios, tele, consola, red, citas y trabajos a dos)
 esquema_vida_protagonista.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_trucos      # noqa: E402  (los trucos, 1.8.2: números y frases, categorías, la lista de trucos y sus armas)
+esquema_trucos.aplicar(ESQUEMAS, SECCIONES)
 
 # Pestañas del formulario de lugar: así cada página tiene pocas letras de acceso y ninguna se repite.
 for _cp in ESQUEMAS["lugar"]["campos"]:

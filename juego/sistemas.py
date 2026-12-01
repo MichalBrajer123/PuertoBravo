@@ -894,7 +894,9 @@ def sucesos_territorio(p, azar=None):
     a = j.amenaza
     if a and p.dia > a["dia"]:
         j.amenaza = None
-        if a["territorio"] in j.territorios:
+        if a["territorio"] in j.territorios and p.truco_proteger_barrio():      # con el truco, el barrio aguanta (trucos.py)
+            pass
+        elif a["territorio"] in j.territorios:
             j.territorios.remove(a["territorio"])
             j.barrios_banda[a["territorio"]] = a["banda"]          # desde ahora ese barrio es de ellos
             p.son("mision_fallo", cat="interfaz")
