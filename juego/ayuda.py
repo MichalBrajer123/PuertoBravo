@@ -68,7 +68,8 @@ TECLAS = {
         ("X", tr("agacharte o levantarte. Al agacharte te aciertan menos, pero vas más lento")),
         (tr("Mayúsculas X"), tr("ponerte a cubierto tras una pared o un vehículo parado, o salir. A cubierto te alcanzan mucho menos; si te mueves, sales")),
         (tr("Retroceso"), tr("tiempo lento: todo va más despacio mientras te quede concentración. Otra pulsación lo quita")),
-        ("H", tr("gritar para espantar a los peatones. De servicio como policía, da el alto a los sospechosos; y a quien buscas por una recompensa, también")),
+        ("H", tr("gritar para espantar a los peatones. De servicio como policía, da el alto a los sospechosos, y al conductor temerario si va despacio o está parado; "
+                   "y a quien buscas por una recompensa, también")),
         ("E", tr("con un arma en la mano, atracar al peatón que tengas al lado")),
         ("Y", tr("si tienes perro, le pides que busque por el olfato el objeto más cercano")),
         (tr("Mayúsculas Y"), tr("el menú de tu perro: cómo está, acariciarlo, darle de comer, mandarlo a casa o llamarlo")),

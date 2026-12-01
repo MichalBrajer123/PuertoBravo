@@ -25,6 +25,7 @@ AJ = Ajustes("cazarrecompensas", {
     "por_dia": 3, "plazo_dias": 2, "vuelve_dias": 5, "radio_aparece": 70, "radio_reacciona": 28, "escapa_metros": 200,
     "huye_prob": 55, "escoltas_por_peligro": 1, "variacion": 20, "alto_prob": 40, "alto_arma": 25,
     "ciudadania_vivo": 2, "ciudadania_muerto": 3, "reputacion_muerto": 2,
+    "zona_inicial": 130, "zona_minima": 35, "zona_reduce": 50, "pista_segundos": 25, "radio_cerca": 140,
 }, {
     "frases_acepta": [tr("Arrancas el papel de {alias} del tablón. El GPS te lleva a {barrio}, donde le vieron por última vez. Tienes hasta pasado mañana."),
                       tr("El agente de guardia te da una copia de la ficha de {alias}: «Se le vio por {barrio}. Vivo vale más». El GPS te lleva allí.")],
@@ -45,6 +46,16 @@ AJ = Ajustes("cazarrecompensas", {
     "frases_dejar": [tr("Devuelves la ficha de {alias} al tablón."), tr("Dejas el encargo de {alias}. Otro se encargará.")],
     "frases_buscado": [tr("El agente de guardia te mira la cara y luego mira un cartel: «Con lo que tienes encima, ¿vienes a cobrar recompensas?». Primero que dejen de buscarte."),
                        tr("Con la policía buscándote, aquí no te dan trabajo. Vuelve cuando te hayan perdido.")],
+    # 1.8.3: encontrarle. El GPS marca una zona que se estrecha con las pistas de los vecinos, y cerca suena su rastro.
+    "frases_pista": [tr("Una vecina se te acerca: «¿Es por {alias}? Le he visto hace un rato {donde}». La zona se estrecha: unos {radio} metros a la redonda. El GPS te lleva."),
+                     tr("Un chaval te tira de la manga: «A ese le he visto {donde}». Te lo apuntas: ahora la zona es de unos {radio} metros. El GPS te lleva."),
+                     tr("El del quiosco baja la voz: «{alias} anda {donde}, no se lo digas a nadie». La zona se queda en unos {radio} metros. El GPS te lleva.")],
+    "frases_pregunta_si": [tr("«¿{alias}? Sí, hace nada estaba {donde}». La zona se estrecha: unos {radio} metros a la redonda. El GPS te lleva."),
+                           tr("Mira a los lados antes de contestar: «Le he visto {donde}». Ahora la zona es de unos {radio} metros. El GPS te lleva.")],
+    "frases_pregunta_lejos": [tr("«¿{alias}? Por aquí no. Dicen que anda por {barrio}»."), tr("«Ni idea. Pero esa gente se mueve por {barrio}».")],
+    "frases_pregunta_ya": [tr("«Ya te he dicho lo que sé»."), tr("«No sé nada más, de verdad».")],
+    "frases_cerca": [tr("Estás muy cerca de donde se esconde {alias}: a menos de {metros} metros. Escucha su rastro y busca a alguien que encaje con la ficha."),
+                     tr("{alias} tiene que estar por aquí, a menos de {metros} metros. Sigue el pitido del rastro.")],
 })
 PELIGRO = {1: tr("poco peligroso"), 2: tr("peligroso"), 3: tr("muy peligroso: va armado y acompañado")}
 BUSCADOS = [
@@ -116,13 +127,111 @@ class Recompensas:
                   "peligro": b["peligro"], "clase": b.get("clase") or "", "arma": b.get("arma") or "", "salud": float(b.get("salud", 70) or 70),
                   "vivo": int(b["vivo"]), "muerto": int(b["muerto"]), "mapa": m.id, "barrio": barrio["id"], "barrio_nombre": barrio.get("nombre", m.nombre),
                   "x": x, "y": y, "cx": cx, "cy": cy, "dia_fin": self.dia + AJ.entero("plazo_dias")}
+        self._caza_zona(j.caza, m, AJ("zona_inicial"), rng)
         self.caza_obj = None
         self.caza_en_zona = False
         self.son("notificacion", cat="interfaz")
-        self.decir(AJ.frase("frases_acepta", alias=b["alias"], barrio=j.caza["barrio_nombre"]), True)
+        self.decir(AJ.frase("frases_acepta", alias=b["alias"], barrio=j.caza["barrio_nombre"]) + " " + self._caza_como_txt(j.caza), True)
         if m is self.mundo:
-            self.fijar_gps(cx, cy, tr('{barrio}, donde se vio a {alias}').format(barrio=j.caza["barrio_nombre"], alias=b["alias"]), callar=True)
+            self.caza_gps(callar=True)
         return True
+
+    # ------------------------------------------------------------------ encontrarle (1.8.3)
+    # Antes el GPS llevaba al centro del barrio y quien buscabas solo aparecía a setenta metros de su escondite, que
+    # podía estar a más de doscientos: tres de cada cuatro veces llegabas y no había nadie, sin una pista más. Ahora el
+    # GPS marca una zona alrededor del escondite, que se estrecha con las pistas de los vecinos (con el tiempo, o
+    # preguntando a la gente con la J), y cerca de él suena su rastro.
+    def _caza_zona(self, c, m, radio, rng=random):
+        """Una zona de búsqueda de este radio que contiene el escondite: su centro, a un sitio transitable."""
+        radio = max(float(AJ("zona_minima")), float(radio))
+        ang = rng.uniform(0, 2 * math.pi)
+        r = rng.uniform(0.25, 0.7) * radio
+        zx, zy = m.punto_libre(c["x"] + math.sin(ang) * r, c["y"] + math.cos(ang) * r)
+        if math.hypot(zx - c["x"], zy - c["y"]) > radio:       # el sitio libre más cercano quedaba lejos: el propio escondite
+            zx, zy = c["x"], c["y"]
+        c["zx"], c["zy"], c["zr"] = float(zx), float(zy), int(round(radio))
+        c["t_pista"] = float(AJ("pista_segundos"))
+
+    def _caza_al_dia(self, c):
+        """Un encargo de una partida de antes de la 1.8.3 no traía zona: se le pone la de serie."""
+        if "zr" not in c:
+            m = self.mapas.get(c["mapa"]) or self.mundo
+            self._caza_zona(c, m, AJ("zona_inicial"), random.Random(f"{c['id']}:{c['x']:.0f}:zona"))
+        c.setdefault("preguntados", 0)
+
+    def _caza_como_txt(self, c):
+        if self.cfg["caza_pistas"]:
+            return tr('El GPS marca la zona: unos {radio} metros a la redonda. Recórrela; los vecinos te darán pistas, y si preguntas a la gente con la J, antes. Cerca de su escondite oirás su rastro. La O te recuerda el encargo.').format(radio=c["zr"])
+        return tr('El GPS marca la zona: unos {radio} metros a la redonda. Recórrela, o pregunta a la gente con la J. La O te recuerda el encargo.').format(radio=c["zr"])
+
+    def caza_gps(self, callar=False):
+        """Marca en el GPS la zona donde buscar, o a quien buscas si ya ha aparecido. True si había algo que marcar."""
+        c = getattr(self.j, "caza", None)
+        if not c or c["mapa"] != self.mundo.id:
+            return False
+        self._caza_al_dia(c)
+        o = self.caza_obj
+        if o is not None and not o.muerto:
+            self.fijar_gps(o.x, o.y, c["alias"], callar=callar, radio=6, cosa=o)
+        else:
+            self.fijar_gps(c["zx"], c["zy"], self._caza_nombre_zona(c), callar=callar, radio=max(16, min(40, c["zr"] // 3)))
+        return True
+
+    def _caza_nombre_zona(self, c):
+        return tr('Zona de búsqueda: {alias}').format(alias=c["alias"])
+
+    def _caza_pista(self, c, frases="frases_pista"):
+        """Una pista: la zona se estrecha alrededor del escondite y el GPS va a la nueva."""
+        m = self.mundo
+        nuevo = c["zr"] * AJ("zona_reduce") / 100.0
+        self._caza_zona(c, m, nuevo)
+        self.son("caza_pista", cat="interfaz", vol=0.7)
+        self.decir(AJ.frase(frases, alias=c["alias"], donde=tr('por {lugar}').format(lugar=m.describir(c["zx"], c["zy"])), radio=c["zr"]))
+        self.caza_gps(callar=True)
+
+    def caza_preguntar(self, q):
+        """Preguntas a alguien por quien buscas (la J, en la conversación). En su zona, o cerca, te da una pista; lejos,
+        te dice el barrio. Cada persona, una vez."""
+        c = getattr(self.j, "caza", None)
+        if not c or c["mapa"] != self.mundo.id:
+            return
+        self._caza_al_dia(c)
+        if getattr(q, "caza_preguntado", None) == c["id"]:
+            self.decir(AJ.frase("frases_pregunta_ya"), True)
+            return
+        q.caza_preguntado = c["id"]
+        x, y = self.pos()
+        if self.caza_obj is not None and not self.caza_obj.muerto:
+            self.decir(tr('«¿{alias}? Lo tienes ahí mismo»: {situar}.').format(alias=c["alias"], situar=self.situar(self.caza_obj.x, self.caza_obj.y, c["alias"])), True)
+            return
+        if self.mundo.barrio(x, y).get("id") != c["barrio"] and math.hypot(c["zx"] - x, c["zy"] - y) > c["zr"] + 200:
+            self.decir(AJ.frase("frases_pregunta_lejos", alias=c["alias"], barrio=c["barrio_nombre"]), True)
+            self.caza_gps(callar=True)
+            return
+        c["preguntados"] = int(c.get("preguntados", 0)) + 1
+        self._caza_pista(c, "frases_pregunta_si")
+
+    def _caza_buscar(self, c, x, y, dt):
+        """Mientras buscas y aún no ha aparecido: pistas con el tiempo, y su rastro cuando estás cerca."""
+        self._caza_al_dia(c)
+        if not self.cfg["caza_pistas"]:
+            return
+        dz = math.hypot(c["zx"] - x, c["zy"] - y)
+        de = math.hypot(c["x"] - x, c["y"] - y)
+        if de < AJ("radio_cerca"):
+            if not c.get("dicho_cerca"):
+                c["dicho_cerca"] = True
+                self.decir(AJ.frase("frases_cerca", alias=c["alias"], metros=AJ.entero("radio_cerca")))
+            self.rastro_en(c["x"], c["y"], dt, AJ("radio_cerca"))
+        if dz > c["zr"] + 250 and self.mundo.barrio(x, y).get("id") != c["barrio"]:
+            return                                               # lejos de la zona: no hay vecinos que te cuenten nada
+        if dz < 25:                                              # has llegado al centro de la zona y no está: la pista llega enseguida
+            c["t_pista"] = min(c["t_pista"], 4.0)
+        c["t_pista"] -= dt
+        if c["t_pista"] <= 0 and c["zr"] > AJ("zona_minima"):
+            self._caza_pista(c)
+        elif c["t_pista"] <= 0:
+            c["t_pista"] = float(AJ("pista_segundos"))
 
     def _caza_centro(self, m, barrio):
         from . import mundo as M
@@ -169,8 +278,16 @@ class Recompensas:
             return tr("No vas detrás de nadie.")
         m = self.mapas.get(c["mapa"])
         donde = c["barrio_nombre"] + ("" if m is self.mundo or m is None else tr(', en {localidad}').format(localidad=m.nombre))
-        return tr('Buscas a {alias}, {nombre}, por {delito}. Se le vio por {donde}. {desc} Vivo, {vivo} euros; como sea, {muerto}. Tienes hasta el día {dia}.').format(
+        t = tr('Buscas a {alias}, {nombre}, por {delito}. Se le vio por {donde}. {desc} Vivo, {vivo} euros; como sea, {muerto}. Tienes hasta el día {dia}.').format(
             alias=c["alias"], nombre=c["nombre"], delito=c["delito"], donde=donde, desc=c["desc"], vivo=c["vivo"], muerto=c["muerto"], dia=c["dia_fin"])
+        self._caza_al_dia(c)
+        o = self.caza_obj
+        if m is self.mundo and o is not None and not o.muerto:
+            return self.situar(o.x, o.y, c["alias"]) + ". " + t
+        if m is self.mundo:                                      # dónde buscar, lo primero (1.8.3)
+            t = tr('Zona de búsqueda: {situar}, unos {radio} metros a la redonda. La G la marca en el GPS.').format(
+                situar=self.situar(c["zx"], c["zy"], self.mundo.describir(c["zx"], c["zy"])), radio=c["zr"]) + " " + t
+        return t
 
     # ------------------------------------------------------------------ en la calle
     def actualizar_caza(self, dt):
@@ -200,6 +317,8 @@ class Recompensas:
             self.caza_en_zona = en_zona
             if math.hypot(c["x"] - x, c["y"] - y) < AJ("radio_aparece"):
                 self._caza_aparece(c)
+            else:
+                self._caza_buscar(c, x, y, dt)
             return
         if o.muerto or getattr(o, "rendido", False):
             return
@@ -254,6 +373,8 @@ class Recompensas:
             self.caza_escolta.append(e)
         self.son("notificacion", cat="interfaz")
         self.decir(AJ.frase("frases_visto", alias=c["alias"], situar=self.situar(p.x, p.y, tr("Está"))))
+        if self.gps is None or self.gps.get("nombre") == self._caza_nombre_zona(c):
+            self.caza_gps(callar=True)                         # el GPS pasa de la zona a él: el piloto para a su lado, no encima
 
     def caza_rendido(self, p):
         """¿Es quien buscas y se ha rendido? Para que el aviso de rendirse sea el suyo."""

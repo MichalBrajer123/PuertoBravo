@@ -948,7 +948,8 @@ def test_las_opciones_estan_en_el_menu_con_su_ayuda(robot):
              "limpieza_agua": True, "contaminadores": True,             # y las del agua limpia, de la 1.8.1 (issue 67)
              "atropellos_realistas": True, "coches_obstaculo": True, "bomberos_acuden": True,      # y las de los vehículos en la calle, de la 1.8.1
              "detenidos_banda": True, "funerales_banda": True,           # y las de los tuyos detenidos o caídos, de la 1.8.3
-             "sucesos": True, "multas": True}                            # y las que en la 1.8.3 pasaron aquí desde Combate y dificultad
+             "sucesos": True, "multas": True,                            # y las que en la 1.8.3 pasaron aquí desde Combate y dificultad
+             "policia_guia": True, "caza_pistas": True}                  # y la guía del policía y las pistas del cazarrecompensas, de la 1.8.3
     for k, v in serie.items():
         assert config.POR_DEFECTO[k] == v, k
     menus_juego.opciones(robot.app)

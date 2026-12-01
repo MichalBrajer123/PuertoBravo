@@ -984,6 +984,9 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
                 self.app.son("notificacion")
                 self.decir(self.trabajo.get("texto", ""))
                 self.repetir_gps_suave()
+            elif not self.gps and not self.trabajo and self.caza_gps(callar=True):      # la zona de quien buscas por una recompensa (1.8.3)
+                self.app.son("notificacion")
+                self.repetir_gps()
             elif not self.gps and getattr(self, "gps_cancelado", None):
                 self.recuperar_gps()                             # sin destino y sin misión: la G recupera el último que quitaste
             else:

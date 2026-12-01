@@ -331,6 +331,9 @@
 " Encarado.": [
 "juego/vuelo_pantalla.py"
 ],
+" Enciende la sirena con la P.": [
+"juego/agente.py"
+],
 " Era la última.": [
 "juego/honrado.py"
 ],
@@ -3189,6 +3192,10 @@
 "A esa persona no le interesa lo que ofreces.": [
 "juego/catalogo_sonidos.py"
 ],
+"A esa velocidad no te oye. Súbete al coche patrulla y ponte detrás de él con la sirena.": [
+"juego/agente.py",
+"data/datos/vida.json"
+],
 "A esas horas está trabajando. Prueba otro día.": [
 "juego/encuentros.py"
 ],
@@ -3504,6 +3511,9 @@
 ],
 "A pie, los vehículos parados no se atraviesan": [
 "juego/menus_juego.py"
+],
+"A pie, va demasiado deprisa para oírte": [
+"editor/esquema.py"
 ],
 "A pleno pulmón, con la bufanda al aire. Sube el ánimo.": [
 "juego/menus_estadio.py"
@@ -12908,6 +12918,9 @@
 "editor/esquema_policia.py",
 "editor/esquema_policia.py"
 ],
+"Cazarrecompensas: pistas de los vecinos y rastro": [
+"juego/menus_juego.py"
+],
 "Cazatesoros": [
 "juego/extras2.py"
 ],
@@ -13085,6 +13098,10 @@
 "juego/agente.py",
 "data/datos/vida.json"
 ],
+"Central: ese conductor no ha huido. Nada de golpes ni de tiros: sirena y detrás de él. Si le para a la fuerza, se lo apuntarán.": [
+"juego/agente.py",
+"data/datos/vida.json"
+],
 "Central: ha abandonado el aviso. Otra unidad se hace cargo.": [
 "juego/agente.py",
 "data/datos/vida.json"
@@ -13110,6 +13127,10 @@
 ],
 "Central: nadie le ve. Que las unidades peinen {calle} y alrededores.": [
 "juego/persecucion.py",
+"data/datos/vida.json"
+],
+"Central: no dispare ni embista a un conductor que solo conduce mal. Póngase detrás con la sirena hasta que pare; solo si huye, puede usar la fuerza.": [
+"juego/agente.py",
 "data/datos/vida.json"
 ],
 "Central: nos avisan de un atraco en curso en {lugar}. Unidad más cercana, acuda.": [
@@ -15338,6 +15359,9 @@
 "Con 50 y un 60 de nervios, la caja tarda un 30 por ciento menos.": [
 "editor/esquema_golpes.py"
 ],
+"Con 50, cada pista la deja en la mitad.": [
+"editor/esquema_policia.py"
+],
 "Con 75 de prestigio o más.": [
 "editor/esquema_honrado.py"
 ],
@@ -15941,6 +15965,9 @@
 ],
 "Con la gente que sois no podéis sostener más barrios. Hace falta más banda.": [
 "servidor/nucleo.py"
+],
+"Con la guía de Opciones puesta.": [
+"editor/esquema.py"
 ],
 "Con la marea de esta semana asoma un ancla en el arrecife. De las de antes, de hierro forjado.": [
 "data/datos/misiones_extra3.json"
@@ -16637,6 +16664,9 @@
 "Con sí, que es lo de serie, cuando alguien sube o baja de tu vehículo se oye su puerta, desde su asiento y un momento después de la tuya, uno detrás de otro: los de tu banda, tus guardaespaldas, tu perro, el chófer cuando se baja y te deja el coche, los clientes del taxi, los heridos de la ambulancia, los viajeros del autobús, y tus amigos o los jugadores que suben contigo en línea. En una moto, una bici o un quad no hay puerta: suena el subir y el bajar. Con no, solo suenan tu puerta y la de quien te acompaña de la vida social, como antes.": [
 "juego/menus_juego.py"
 ],
+"Con sí, que es lo de serie, cuando buscas a alguien del tablón de recompensas, mientras recorres la zona que marca el GPS los vecinos te dan pistas cada poco y la zona se estrecha hasta dar con él; y cerca de su escondite oyes su rastro y te avisan. Con no, tienes que buscarle por la zona tú solo, y preguntar a la gente con la J. Vale también en un servidor en línea.": [
+"juego/menus_juego.py"
+],
 "Con sí, que es lo de serie, cuando cae uno de tu banda (defendiendo un barrio, en una pelea o en un asalto), en el cementerio la funeraria le organiza el entierro: el coche fúnebre, las campanas, los tuyos, unas palabras que eliges, las flores y la tierra, por partes y con sonido. Despedirle sube tu ánimo y la lealtad de la banda; si pasan los días y nadie le despide, la banda lo nota. Con no, quien cae se va sin más, como antes. En un servidor en línea no hay.": [
 "juego/menus_juego.py"
 ],
@@ -16707,6 +16737,9 @@
 "juego/menus_juego.py"
 ],
 "Con sí, que es lo de serie, lo que sacas con la caña y no es un pez, como una bota vieja o un neumático, va a una bolsa de basura que se deja en un contenedor del puerto o de la lonja: la cooperativa paga un poco o, si no cobras, sube tu prestigio. En el puerto, en la lonja, en los muelles y en los puntos de pesca hay trabajo de limpieza, pagado o de voluntario. Cada zona de agua tiene lo limpia que está: cuanto más limpia, menos basura y más peces buenos; si nadie limpia, empeora un poco cada día. La radio lo cuenta. Con no, todo es como antes: la basura no vale nada y desaparece. En un servidor en línea la basura y la limpieza no se pagan: se hacen de voluntario.": [
+"juego/menus_juego.py"
+],
+"Con sí, que es lo de serie, mientras sigues a un conductor temerario el juego te dice a cuántos metros va, cuándo ya le llevas detrás con la sirena, que se está dando cuenta, si se te aleja y, cuando para, dónde te espera y cuándo estás a su lado para pulsar Intro; y un pitido sale de su coche, más rápido cuanto más cerca. Con no, solo te lo dice la O cuando la pulsas. Con el oficio de policía apagado no hace nada.": [
 "juego/menus_juego.py"
 ],
 "Con sí, que es lo de serie, se trabaja donde el mundo ya lo cuenta. En la Mina La Esperanza de Monteferro, turnos de mañana, tarde y noche: la jaula, las galerías de oído, los barrenos, la pega, el pico y las vagonetas, con el entibado que cruje, el grisú, el cansancio y los accidentes; es el trabajo mejor pagado, y mejora cuando la mina pasa a la cooperativa de los mineros. En la cooperativa de Villaseca, los jornales del tío Anselmo según la estación y el tiempo (arar y cosechar con el tractor, varear la aceituna, vendimiar y cargar sacos) y una parcela alquilada para sembrar, cuidar y vender tu cosecha. Y el ferry a Isla Tortuga: billete y travesía de pasajero, de marinero o, con la licencia, de patrón. Cada sitio tiene su contrato fijo. Con no, la mina, la cooperativa y la terminal del ferry son lo que eran. En un servidor en línea solo se viaja en el ferry de pasajero.": [
@@ -17149,6 +17182,12 @@
 ],
 "Conductor temerario: hay que darle el alto con la sirena": [
 "editor/esquema.py"
+],
+"Conductor temerario: {situar}. Le llevas detrás con la sirena: aguanta así, sin embestirle.": [
+"juego/agente.py"
+],
+"Conductor temerario: {situar}. Para que pare: {pasos}, y aguanta detrás de él unos {segundos} segundos. El GPS lo sigue.": [
+"juego/agente.py"
 ],
 "Conectado como {nombre}. ": [
 "juego/online.py"
@@ -17743,6 +17782,9 @@
 ],
 "Convertir en dinero el vehículo en el que vas": [
 "data/datos/trucos.json"
+],
+"Conviene que sea menos que los metros a los que aparece.": [
+"editor/esquema_policia.py"
 ],
 "Convénzales y hay doce mil euros para usted. Nadie tiene por qué saberlo.": [
 "data/datos/misiones_extra2.json"
@@ -19352,6 +19394,9 @@
 "Cómo parar a quien huye en coche: síguele con el GPS, que ya lo lleva marcado, y embístele, o dispárale al vehículo con la Q para fijarlo. Mientras huye, y a menos de {entero} metros, no es delito. Cuando el vehículo está muy tocado, se para o el conductor sale corriendo. Lo que sí cuenta es darle a la gente o a otros coches: cada falta es un apercibimiento, y al tercero te quitan la placa.": [
 "juego/agente.py"
 ],
+"Cómo parar a un conductor temerario: el GPS ya lo sigue, y con el piloto, la Y, el coche patrulla va tras él y guarda la distancia. Enciende la sirena con la P y ponte detrás, a menos de {metros} metros, unos {segundos} segundos; un pitido sale de su coche, más rápido cuanto más cerca. Casi siempre para: entonces arrímate y pulsa Intro para multarle. No le dispares ni le embistas, que solo conduce mal y te lo apuntarían. Si va despacio o está parado, también puedes bajarte y darle el alto con la H. Si no para, es una persecución, y entonces sí. La O te dice cómo vas.": [
+"juego/agente.py"
+],
 "Cómo pide": [
 "editor/esquema_locales.py"
 ],
@@ -20599,6 +20644,9 @@
 "De servicio, el coche se engancha solo al pararte a su lado y se suelta al llegar al destino.": [
 "juego/vehiculos_calle.py",
 "data/datos/vehiculos_calle.json"
+],
+"De servicio, guía para parar a un conductor": [
+"juego/menus_juego.py"
 ],
 "De sol a sol": [
 "juego/extras2.py"
@@ -23313,6 +23361,9 @@
 "Dos palmos bajo la arena, junto a un pozo seco: hace falta un detector de metales.": [
 "data/datos/museos.json"
 ],
+"Dos pitidos cortos que suben. De servicio como policía, suenan desde el coche del conductor al que sigues; como cazarrecompensas, desde donde se esconde quien buscas. Cuanto más cerca, más deprisa y más agudos.": [
+"juego/catalogo_sonidos.py"
+],
 "Dos pitidos electrónicos cortos y un tic: mides la humedad y la temperatura de una sala.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -24551,6 +24602,12 @@
 "El Fogón de Lola": [
 "juego/domicilio.py",
 "data/datos/vida.json"
+],
+"El GPS marca la zona: unos {radio} metros a la redonda. Recórrela, o pregunta a la gente con la J. La O te recuerda el encargo.": [
+"juego/recompensas.py"
+],
+"El GPS marca la zona: unos {radio} metros a la redonda. Recórrela; los vecinos te darán pistas, y si preguntas a la gente con la J, antes. Cerca de su escondite oirás su rastro. La O te recuerda el encargo.": [
+"juego/recompensas.py"
 ],
 "El GPS recalcula": [
 "juego/catalogo_sonidos.py"
@@ -25817,6 +25874,12 @@
 "El conductor del tranvía te reconoce y no abre las puertas.": [
 "juego/menus_lugares.py"
 ],
+"El conductor ha parado y estás a su lado: pulsa Intro.": [
+"juego/agente.py"
+],
+"El conductor ha parado: {situar}. Para a su lado y pulsa Intro, en el coche o a pie.": [
+"juego/agente.py"
+],
 "El conductor llega el último y se baja riéndose, sin rencor.": [
 "data/mods/bahia_del_ocaso.json"
 ],
@@ -25835,8 +25898,20 @@
 "El conductor sale corriendo": [
 "editor/esquema.py"
 ],
+"El conductor te espera parado: {situar}. Arrímate y pulsa Intro.": [
+"juego/agente.py",
+"data/datos/vida.json"
+],
+"El conductor te ha visto por el retrovisor y empieza a frenar.": [
+"juego/agente.py",
+"data/datos/vida.json"
+],
 "El conductor te mira, mira el cartel de se busca y cierra la puerta.": [
 "juego/menus_lugares.py"
+],
+"El conductor te ve con la placa en alto y para el motor. Acércate y pulsa Intro.": [
+"juego/agente.py",
+"data/datos/vida.json"
 ],
 "El conductor ve las luces, pone el intermitente y se arrima a la acera. Acércate y pulsa Intro.": [
 "juego/agente.py",
@@ -26063,6 +26138,10 @@
 "data/datos/misiones_extra3.json",
 "data/datos/misiones_extra3.json",
 "data/datos/misiones_extra3.json"
+],
+"El del quiosco baja la voz: «{alias} anda {donde}, no se lo digas a nadie». La zona se queda en unos {radio} metros. El GPS te lleva.": [
+"juego/recompensas.py",
+"data/datos/vida.json"
 ],
 "El del segundo propone poner un torno. La del cuarto, una polea. El presidente acaba atrapado en el ascensor.": [
 "data/datos/foro_183.json"
@@ -28609,6 +28688,9 @@
 "El telón sube despacio.": [
 "juego/espectaculos.py",
 "data/datos/foro_183.json"
+],
+"El temerario va a {metros} metros.": [
+"juego/agente.py"
 ],
 "El tendero repasa la cuenta: son {total} y llevas {dinero}. Te faltan {falta}. Devuelve algo de la cesta.": [
 "juego/compra.py",
@@ -31916,6 +31998,13 @@
 "Enciendes una vela": [
 "editor/esquema_iglesias.py"
 ],
+"Encontrarle": [
+"editor/esquema_policia.py",
+"editor/esquema_policia.py",
+"editor/esquema_policia.py",
+"editor/esquema_policia.py",
+"editor/esquema_policia.py"
+],
 "Encontráis sitio en la pista y seguís el ritmo juntos.": [
 "juego/encuentros.py",
 "data/datos/adultos.json"
@@ -34834,6 +34923,10 @@
 "Estás a cubierto. ": [
 "juego/partida.py"
 ],
+"Estás a su lado. Pulsa Intro para ponerle la multa, dejarlo en un aviso o detenerle.": [
+"juego/agente.py",
+"data/datos/vida.json"
+],
 "Estás agachad[o|a] y por eso vas despacio. Pulsa X para levantarte.": [
 "juego/partida.py"
 ],
@@ -35198,6 +35291,17 @@
 ],
 "Estás lejos.": [
 "juego/pantallas.py"
+],
+"Estás muy cerca de donde se esconde {alias}: a menos de {metros} metros. Escucha su rastro y busca a alguien que encaje con la ficha.": [
+"juego/recompensas.py",
+"data/datos/vida.json"
+],
+"Estás muy cerca de su escondite": [
+"editor/esquema_policia.py"
+],
+"Estás pegad[o|a] a él con la sirena. Aguanta así unos {segundos} segundos, sin embestirle.": [
+"juego/agente.py",
+"data/datos/vida.json"
 ],
 "Estás perdiendo forma: te cansas antes y los golpes ya no salen como antes.": [
 "juego/vida_protagonista.py",
@@ -38996,6 +39100,10 @@
 ],
 "Ha parado a uno que iba a por ti": [
 "editor/esquema_golpes.py"
+],
+"Ha parado: {situar}. Para tú también a su lado y pulsa Intro, en el coche o a pie.": [
+"juego/agente.py",
+"data/datos/vida.json"
 ],
 "Ha pasado el tiempo y ya nadie te busca: para las bandas de la ciudad vuelves a ser alguien más.": [
 "juego/banda_propia.py",
@@ -45516,6 +45624,9 @@
 "juego/menus_estadio.py",
 "juego/menus_estadio.py"
 ],
+"La hoja de una libreta, un lápiz que apunta y dos notas que suben: un vecino te ha dado una pista de quien buscas por una recompensa, y la zona del GPS se estrecha.": [
+"juego/catalogo_sonidos.py"
+],
 "La hora de entrada": [
 "data/datos/estadio_universidad.json"
 ],
@@ -47189,6 +47300,9 @@
 "La víctima te da las gracias y una recompensa.": [
 "data/datos/vida.json"
 ],
+"La zona contiene su escondite; las pistas la estrechan.": [
+"editor/esquema_policia.py"
+],
 "La zona de agua que estás limpiando pasa a estar más limpia: un chapoteo claro y tres notas que suben.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -48397,6 +48511,10 @@
 "Le hablas con la historia acabada": [
 "editor/esquema_museos.py"
 ],
+"Le haces señas con la mano: el conductor frena y se arrima a la acera. Acércate y pulsa Intro.": [
+"juego/agente.py",
+"data/datos/vida.json"
+],
 "Le haces un {n} por ciento de descuento. Ahora, el precio: ¿cuánto es, con el descuento?": [
 "juego/dependiente.py"
 ],
@@ -48408,6 +48526,9 @@
 ],
 "Le has comprado: dirá que no se acuerda": [
 "juego/menus_justicia.py"
+],
+"Le has dado sin que huyera": [
+"editor/esquema.py"
 ],
 "Le has dado {euros} de más.": [
 "juego/dependiente.py"
@@ -48429,6 +48550,10 @@
 "juego/vuelo_pantalla.py"
 ],
 "Le llevas de la mano hasta un agente. Antes de irte, el niño te dice adiós con la manita.": [
+"data/datos/vida.json"
+],
+"Le llevas detrás con la sirena. No te separes de él: unos {segundos} segundos.": [
+"juego/agente.py",
 "data/datos/vida.json"
 ],
 "Le llevas una bolsa y un vaso de agua, y le acompañas a cubierta a que le dé el aire. Te lo agradece.": [
@@ -55743,6 +55868,12 @@
 "Metros a cada lado de la derrota que tiene el canal": [
 "editor/esquema_trabajos_mundo.py"
 ],
+"Metros a la redonda a los que se queda la zona, como poco": [
+"editor/esquema_policia.py"
+],
+"Metros a la redonda de la zona de búsqueda que marca el GPS al aceptar": [
+"editor/esquema_policia.py"
+],
 "Metros a los que afloja del todo": [
 "editor/esquema.py",
 "editor/esquema.py"
@@ -55816,6 +55947,9 @@
 ],
 "Metros a los que los vehículos vacíos buscan enemigos": [
 "editor/esquema_trucos.py"
+],
+"Metros a los que oyes su rastro y te avisan de que está cerca": [
+"editor/esquema_policia.py"
 ],
 "Metros a los que queda el aparato al despegar": [
 "editor/esquema_vuelo.py"
@@ -55983,6 +56117,9 @@
 "Metros a los que vuela el helicóptero de la prensa": [
 "editor/esquema_trucos.py"
 ],
+"Metros a los que, a pie, la H le da el alto a su coche": [
+"editor/esquema.py"
+],
 "Metros a los que, si te alejas, lo levantan": [
 "editor/esquema_policia.py"
 ],
@@ -56127,6 +56264,9 @@
 ],
 "Metros desde los que se vuela alto": [
 "editor/esquema_vuelo.py"
+],
+"Metros detrás de él a los que cuenta que le sigues con la sirena": [
+"editor/esquema.py"
 ],
 "Metros entre dos señales de la vía": [
 "editor/esquema_tren.py"
@@ -56707,6 +56847,10 @@
 ],
 "Minutos sin moverse ni hacer nada tras los que se saca a un jugador, para dejar sitio. Con 0, nunca. A los administradores no se les saca.": [
 "servidor/opciones.py"
+],
+"Mira a los lados antes de contestar: «Le he visto {donde}». Ahora la zona es de unos {radio} metros. El GPS te lleva.": [
+"juego/recompensas.py",
+"data/datos/vida.json"
 ],
 "Mira el precinto: es de fábrica y lleva el sello de la empresa. Si marca de más, viene así de casa.": [
 "data/mods/bahia_del_ocaso.json"
@@ -63345,6 +63489,9 @@
 "Para aceptarlo: la A en el taller, o en el móvil, Servicios, Avisos de avería.": [
 "juego/taller_red.py"
 ],
+"Para al darle el alto a pie": [
+"editor/esquema.py"
+],
 "Para alquilar en una playa de turistas.": [
 "data/datos/vida.json"
 ],
@@ -67365,6 +67512,9 @@
 "juego/menus_charla.py",
 "juego/menus_charla.py"
 ],
+"Preguntar por {alias}, a quien buscas": [
+"juego/menus_charla.py"
+],
 "Preguntar qué le apetece": [
 "editor/esquema.py"
 ],
@@ -67395,6 +67545,12 @@
 ],
 "Preguntas": [
 "editor/esquema_estadio_universidad.py"
+],
+"Preguntas a alguien en su zona": [
+"editor/esquema_policia.py"
+],
+"Preguntas a alguien lejos de su zona": [
+"editor/esquema_policia.py"
 ],
 "Preguntas de examen": [
 "editor/esquema_estadio_universidad.py"
@@ -70641,6 +70797,9 @@
 "Rasgueos de guitarra, palmas a compás y un golpe de cajón: suena el flamenco.": [
 "juego/catalogo_sonidos.py"
 ],
+"Rastro de lo que buscas": [
+"juego/catalogo_sonidos.py"
+],
 "Ratón de biblioteca": [
 "juego/extras2.py"
 ],
@@ -71185,6 +71344,9 @@
 ],
 "Recordarle: {n} recuerdos": [
 "juego/menus_museo.py"
+],
+"Recordatorio: ha parado y te espera": [
+"editor/esquema.py"
 ],
 "Recorre a todos los que hay cerca, también a quien no te ha atacado.": [
 "juego/mando.py"
@@ -74537,6 +74699,9 @@
 "Se está abriendo: faltan unos {max} segundos. No te apartes.": [
 "juego/misiones.py"
 ],
+"Se está dando cuenta": [
+"editor/esquema.py"
+],
 "Se están llevando las bombas del pozo del barrio.": [
 "data/mods/bahia_del_ocaso.json"
 ],
@@ -74681,6 +74846,10 @@
 ],
 "Se le cae al suelo lo que llevaba en la mano: {arma}.": [
 "juego/defensa.py",
+"data/datos/vida.json"
+],
+"Se le encienden las luces de freno: se está dando cuenta.": [
+"juego/agente.py",
 "data/datos/vida.json"
 ],
 "Se le pasa": [
@@ -75104,8 +75273,15 @@
 "juego/justicia.py",
 "data/datos/justicia.json"
 ],
+"Se te aleja": [
+"editor/esquema.py"
+],
 "Se te aleja: va a {int} metros, {direccion_txt}.": [
 "juego/misiones.py"
+],
+"Se te aleja: va a {metros} metros. Acércate a menos de {radio} con la sirena.": [
+"juego/agente.py",
+"data/datos/vida.json"
 ],
 "Se te cae el destornillador al suelo de la cocina. La encargada se gira.": [
 "data/datos/justicia.json"
@@ -75648,6 +75824,9 @@
 "editor/esquema.py",
 "editor/esquema.py"
 ],
+"Segundos entre dos avisos de distancia mientras le sigues": [
+"editor/esquema.py"
+],
 "Segundos entre dos avisos de la radio, como poco": [
 "editor/esquema_policia.py"
 ],
@@ -75716,6 +75895,9 @@
 ],
 "Segundos entre una pasada y otra de recoger lo suelto": [
 "editor/esquema_trucos.py"
+],
+"Segundos entre una pista y otra mientras buscas por la zona": [
+"editor/esquema_policia.py"
 ],
 "Segundos entre una puerta y la siguiente": [
 "editor/esquema_aliento_motos.py"
@@ -76632,6 +76814,9 @@
 ],
 "Si llegas a la hora a todas las paradas, cobras además un {n} por ciento.": [
 "juego/ferrocarril.py"
+],
+"Si llegas al centro de la zona y no está, la pista llega enseguida. Preguntando a la gente, al momento.": [
+"editor/esquema_policia.py"
 ],
 "Si llegas en ese margen, la cita pasa; si no, es un plantón.": [
 "editor/esquema.py"
@@ -78015,6 +78200,9 @@
 ],
 "Solo si tienes un contrato fijo": [
 "editor/esquema_noches.py"
+],
+"Solo si va despacio o está parado.": [
+"editor/esquema.py"
 ],
 "Solo sin conexión": [
 "editor/esquema_museos.py",
@@ -79645,6 +79833,9 @@
 "Tanto por ciento que conserva tras ser rechazada": [
 "editor/esquema.py"
 ],
+"Tanto por ciento que queda de la zona con cada pista": [
+"editor/esquema_policia.py"
+],
 "Tanto por ciento que se gana al regatear, si sale bien": [
 "editor/esquema.py"
 ],
@@ -80162,7 +80353,7 @@
 "Te dan otra carta. Si pasas de 21, pierdes; si llegas justo a 21, te plantas solo.": [
 "juego/menus_juego.py"
 ],
-"Te dan un coche patrulla, que te espera en la puerta. La emisora te pasa avisos: acude antes de que se acabe el tiempo. A pie, la H da el alto; a quien se resista, redúcele sin matarle, y cuando se rinda, Intro para detenerle. Al conductor temerario se le para poniéndose detrás con la sirena, que es la P.": [
+"Te dan un coche patrulla, que te espera en la puerta. La emisora te pasa avisos: acude antes de que se acabe el tiempo. A pie, la H da el alto; a quien se resista, redúcele sin matarle, y cuando se rinda, Intro para detenerle. Al conductor temerario se le para poniéndose detrás con la sirena, que es la P, unos segundos y sin embestirle; cuando para, Intro a su lado para multarle. La O dice en todo momento cómo vas.": [
 "juego/agente.py"
 ],
 "Te dan un número que no lleves ya para el próximo sorteo. Hasta {TOPE_BOLETOS} boletos por sorteo.": [
@@ -80695,6 +80886,10 @@
 ],
 "Te has pasado: le querían asustado, no muerto.": [
 "juego/misiones.py"
+],
+"Te has quedado atrás: {metros} metros. Pégate a él, a menos de {radio}.": [
+"juego/agente.py",
+"data/datos/vida.json"
 ],
 "Te has quedado corto: faltan {metros} hasta la marca.": [
 "data/datos/ferrocarril.json"
@@ -84268,6 +84463,18 @@
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
 "editor/esquema.py"
 ],
 "Tráfico a tu altitud": [
@@ -85962,6 +86169,10 @@
 "Un chaval que busca su primer coche": [
 "data/datos/vida.json"
 ],
+"Un chaval te tira de la manga: «A ese le he visto {donde}». Te lo apuntas: ahora la zona es de unos {radio} metros. El GPS te lleva.": [
+"juego/recompensas.py",
+"data/datos/vida.json"
+],
 "Un chorro espeso cae a la bandeja, con borboteos: se vacía el aceite viejo del motor.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -87402,6 +87613,9 @@
 "juego/honrado.py",
 "data/datos/vida.json"
 ],
+"Un vecino te da una pista": [
+"editor/esquema_policia.py"
+],
 "Un vehículo frena de golpe o derrapa.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -88681,6 +88895,9 @@
 "Una pieza subida del fondo": [
 "editor/esquema_limpieza.py"
 ],
+"Una pista": [
+"juego/catalogo_sonidos.py"
+],
 "Una pista de tenis sobre la arena y la caseta de salida de la travesía a nado y del triatlón.": [
 "data/datos/ciudad.json"
 ],
@@ -88857,6 +89074,9 @@
 ],
 "Una por línea, con {lugar}.": [
 "editor/esquema.py",
+"editor/esquema.py"
+],
+"Una por línea, con {metros} y {radio}.": [
 "editor/esquema.py"
 ],
 "Una por línea, con {modelo} y {n}, que dice cuántos van.": [
@@ -89042,6 +89262,12 @@
 "Una por línea, con {rango} y {extra}.": [
 "editor/esquema.py"
 ],
+"Una por línea, con {segundos}.": [
+"editor/esquema.py"
+],
+"Una por línea, con {situar}.": [
+"editor/esquema.py"
+],
 "Una por línea, con {total}, {dinero} y {falta}, que ya llevan la palabra euros.": [
 "editor/esquema.py"
 ],
@@ -89061,6 +89287,11 @@
 "editor/esquema_foro_183.py"
 ],
 "Una por línea.": [
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema.py",
@@ -89519,6 +89750,10 @@
 "data/datos/vida.json"
 ],
 "Una vecina mayor sube la cuesta con cuatro bolsas de la compra y se para cada diez pasos.": [
+"data/datos/vida.json"
+],
+"Una vecina se te acerca: «¿Es por {alias}? Le he visto hace un rato {donde}». La zona se estrecha: unos {radio} metros a la redonda. El GPS te lleva.": [
+"juego/recompensas.py",
 "data/datos/vida.json"
 ],
 "Una vecina sube al ambón y lee la primera lectura: la del profeta que anuncia que los que lloran serán consolados.": [
@@ -90160,6 +90395,10 @@
 "Va delante de la frase del atraco.": [
 "editor/esquema_golpes.py"
 ],
+"Va demasiado deprisa para oírte. Síguele en el coche con la sirena, o espera a que pare en un semáforo.": [
+"juego/agente.py",
+"data/datos/vida.json"
+],
 "Va demasiado rápido para abrir la puerta.": [
 "juego/conduccion.py",
 "servidor/nucleo.py",
@@ -90660,6 +90899,9 @@
 ],
 "Vas derecho a una rampa, a {metros}: pide {velocidad} por hora.": [
 "data/datos/vida.json"
+],
+"Vas detrás de alguien por una recompensa. Si te lo cruzas por su zona, te dice dónde le ha visto: la zona del GPS se estrecha. Lejos de allí, solo sabrá el barrio. Cada persona te lo cuenta una vez.": [
+"juego/menus_charla.py"
 ],
 "Vas en bicicleta: el clic de la cadena.": [
 "juego/catalogo_sonidos.py"
@@ -91288,6 +91530,9 @@
 ],
 "Velocidad, de 1 a 100": [
 "editor/esquema_ocio.py"
+],
+"Velocidad, en metros por segundo, por debajo de la cual te oye a pie": [
+"editor/esquema.py"
 ],
 "Ven con el vehículo, déjalo aparcado cerca o guárdalo en el garaje, y vuelve a entrar.": [
 "juego/menus_juego.py"
@@ -92730,6 +92975,9 @@
 "Vuelves a la lista de fantasías.": [
 "juego/noches.py"
 ],
+"Vuelves a preguntar a la misma persona": [
+"editor/esquema_policia.py"
+],
 "Vuelves a salir en el radar.": [
 "juego/vuelo.py",
 "data/datos/vida.json"
@@ -93323,6 +93571,9 @@
 "Ya están reparando tu coche: espera a que acaben.": [
 "servidor/talleres.py"
 ],
+"Ya estás a su lado": [
+"editor/esquema.py"
+],
 "Ya estás bajando.": [
 "juego/vuelo.py"
 ],
@@ -93421,6 +93672,9 @@
 ],
 "Ya le has hecho un regalo hoy. No hay que agobiar.": [
 "juego/menus_adultos.py"
+],
+"Ya le llevas detrás con la sirena": [
+"editor/esquema.py"
 ],
 "Ya llevas contigo a {n}: más a la vez no caben en la calle. Manda a alguno a casa si quieres que venga otro.": [
 "juego/sistemas.py"
@@ -93574,6 +93828,10 @@
 ],
 "Ya puedes decir que eres de la isla. El catamarán del varadero es tuyo: lo dejó a deber uno que ya no va a volver.": [
 "data/mods/isla_de_los_vientos.json"
+],
+"Ya puedes hablar con el conductor: pulsa Intro.": [
+"juego/agente.py",
+"data/datos/vida.json"
 ],
 "Ya que nos entendemos: esta noche salen tres cisternas que no deben cruzarse con nadie. Abra usted camino.": [
 "data/mods/bahia_del_ocaso.json"
@@ -94244,6 +94502,12 @@
 "Zona de búsqueda de tesoros": [
 "editor/esquema.py"
 ],
+"Zona de búsqueda: {alias}": [
+"juego/recompensas.py"
+],
+"Zona de búsqueda: {situar}, unos {radio} metros a la redonda. La G la marca en el GPS.": [
+"juego/recompensas.py"
+],
 "Zona de la diana": [
 "editor/esquema_ocio.py"
 ],
@@ -94473,6 +94737,9 @@
 "activado": [
 "juego/gestor_mods.py",
 "juego/menus_juego.py"
+],
+"acércate a menos de {radio} metros": [
+"juego/agente.py"
 ],
 "además, sin firma, de un administrador: para servidores con mods": [
 "servidor/opciones.py"
@@ -97672,6 +97939,9 @@
 "data/datos/vida.json",
 "data/datos/vida.json"
 ],
+"enciende la sirena con la P": [
+"juego/agente.py"
+],
 "encontrado": [
 "juego/mochila.py",
 "juego/mochila.py"
@@ -98238,7 +98508,7 @@
 "data/datos/tactica.json",
 "data/datos/vida.json"
 ],
-"gritar para espantar a los peatones. De servicio como policía, da el alto a los sospechosos; y a quien buscas por una recompensa, también": [
+"gritar para espantar a los peatones. De servicio como policía, da el alto a los sospechosos, y al conductor temerario si va despacio o está parado; y a quien buscas por una recompensa, también": [
 "juego/ayuda.py"
 ],
 "guarda el arma que llevas en la mano y te quedas con los puños, sin perderla: así nadie te pregunta por ella al hablar. Otra pulsación la vuelve a sacar": [
@@ -100167,6 +100437,9 @@
 "juego/menus_enlinea.py",
 "servidor/nucleo.py"
 ],
+"mantente detrás": [
+"juego/agente.py"
+],
 "manual, hay que encararse al enemigo": [
 "juego/menus_juego.py"
 ],
@@ -101245,6 +101518,9 @@
 "por mar": [
 "juego/menus_imperio.py"
 ],
+"por {lugar}": [
+"juego/recompensas.py"
+],
 "portugués de Brasil": [
 "juego/i18n.py",
 "data/datos/comunidad.json"
@@ -102190,6 +102466,9 @@
 ],
 "sí; lo dicho en personaje llega a {get} metros": [
 "juego/menus_enlinea.py"
+],
+"súbete al coche patrulla": [
+"juego/agente.py"
 ],
 "tabaco de contrabando": [
 "juego/tactica.py",
@@ -103890,6 +104169,10 @@
 "juego/recompensas.py",
 "data/datos/vida.json"
 ],
+"{alias} tiene que estar por aquí, a menos de {metros} metros. Sigue el pitido del rastro.": [
+"juego/recompensas.py",
+"data/datos/vida.json"
+],
 "{alias}, {nombre}: vivo {vivo} euros": [
 "editor/esquema_policia.py"
 ],
@@ -104347,9 +104630,6 @@
 "{barrio} vuelve a manos de {banda}.": [
 "juego/banda_propia.py",
 "data/datos/banda_propia.json"
-],
-"{barrio}, donde se vio a {alias}": [
-"juego/recompensas.py"
 ],
 "{barrio}, en {v}: de {nombre}": [
 "juego/menus_enlinea.py"
@@ -111521,6 +111801,10 @@
 "«Muy bien», dice, y busca el dinero.": [
 "data/datos/vida.json"
 ],
+"«Ni idea. Pero esa gente se mueve por {barrio}».": [
+"juego/recompensas.py",
+"data/datos/vida.json"
+],
 "«No me escribas, de momento», te responde {n}. Y nada más.": [
 "juego/encuentros.py",
 "data/datos/vida.json"
@@ -111538,6 +111822,10 @@
 ],
 "«No pienses tanto. Ven aquí.»": [
 "juego/laboratorio.py"
+],
+"«No sé nada más, de verdad».": [
+"juego/recompensas.py",
+"data/datos/vida.json"
 ],
 "«No te muevas», dice {n}. Y luego, mucho más tarde, «ahora sí». Esperar se convierte en lo mejor de la noche.": [
 "data/datos/noches.json"
@@ -111826,6 +112114,10 @@
 "juego/noches.py",
 "data/datos/noches.json"
 ],
+"«Ya te he dicho lo que sé».": [
+"juego/recompensas.py",
+"data/datos/vida.json"
+],
 "«Yo de esto no entiendo nada, criatura... ¿me lo explicas despacito?».": [
 "data/datos/talleres.json"
 ],
@@ -111963,6 +112255,17 @@
 ],
 "«¿Y si un día me atas las manos? Con algo suave. Solo para ver qué pasa cuando no puedo hacer nada más que esperar.»": [
 "data/datos/noches.json"
+],
+"«¿{alias}? Lo tienes ahí mismo»: {situar}.": [
+"juego/recompensas.py"
+],
+"«¿{alias}? Por aquí no. Dicen que anda por {barrio}».": [
+"juego/recompensas.py",
+"data/datos/vida.json"
+],
+"«¿{alias}? Sí, hace nada estaba {donde}». La zona se estrecha: unos {radio} metros a la redonda. El GPS te lleva.": [
+"juego/recompensas.py",
+"data/datos/vida.json"
 ],
 "¿A dónde vamos? Márcame el sitio.": [
 "juego/misvehiculos.py",

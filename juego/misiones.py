@@ -173,7 +173,9 @@ class Misiones:
             g = self.gps if self.gps is None or self.gps["auto"] else self.gps.get("anterior")
             donde = tr(' Destino: {situar}.').format(situar=(self.situar(g['dest'][0], g['dest'][1], g['nombre']))) if g is not None and g["auto"] else ""
             return self.trabajo.get("texto", tr("Estás trabajando.")) + donde
-        disp = [m for m in self.misiones_disponibles() if not m.get("explicacion")]
+        if getattr(self.j, "caza", None):                        # vas detrás de alguien por una recompensa (1.8.3)
+            return self.caza_txt()
+        disp =[m for m in self.misiones_disponibles() if not m.get("explicacion")]
         if disp:
             m = disp[0]
             l = self.lugares[m["lugar"]]

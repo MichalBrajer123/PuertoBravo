@@ -76,6 +76,9 @@ def conversar(p, q):
                  Opcion(tr("Preguntar por el barrio"), decir("barrio"), ayuda=tr("Te dice en qué barrio estás y cómo es. Sube un poco la confianza.")),
                  Opcion(tr("Preguntar qué se cuenta"), decir("rumor"), ayuda=tr("Lo que te diga sale de lo que de verdad está pasando en tu partida.")),
                  Opcion(tr("Preguntar por un sitio"), sitios, ayuda=tr("Te dice dónde está lo más cercano y te lo marca en el GPS.")),
+                 *([Opcion(tr('Preguntar por {alias}, a quien buscas').format(alias=p.j.caza["alias"]), lambda: (app.cerrar(menu), p.caza_preguntar(q)),
+                           ayuda=tr("Vas detrás de alguien por una recompensa. Si te lo cruzas por su zona, te dice dónde le ha visto: la zona del GPS se estrecha. Lejos de allí, solo sabrá el barrio. Cada persona te lo cuenta una vez."))]
+                   if getattr(p.j, "caza", None) and p.j.caza.get("mapa") == p.mundo.id else []),
                  Opcion(tr("Preguntar a qué se dedica"), decir("trabajo_npc"), ayuda=tr("Te cuenta su oficio. Sube un poco la confianza.")),
                  Opcion(tr("Hacer un cumplido"), decir("cumplido"), ayuda=tr("Sube la confianza, más o menos según su carácter, y te alegra un poco el ánimo. Si ya lleváis mucho rato hablando, da poco.")),
                  Opcion(tr("Contar un chiste"), decir("chiste"), ayuda=tr("Si le hace gracia, sube la confianza y tu ánimo; si no, baja un poco. Depende de su carácter.")),

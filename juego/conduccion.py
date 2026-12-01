@@ -856,6 +856,12 @@ class Conduccion:
                 v=el_piloto, tecla=teclado.textos(self.cfg, tr("Mayúsculas Y"))))
         self._piloto_prisa = estado if prisa else None
         objetivo = min(objetivo, self._piloto_curva(v, freno))
+        sigue = self.gps.get("sigue")
+        if sigue is not None and getattr(sigue, "no_embestir", False):
+            # el conductor temerario al que das el alto, o el que ya ha parado (agente.py, 1.8.3): el piloto se queda
+            # detrás, a unos diez metros, a su ritmo; antes se le echaba encima una y otra vez hasta reventarlo
+            hueco = dist - 10.0
+            objetivo = 0.0 if hueco <= 0 else min(objetivo, max(0.0, getattr(sigue, "vel", 0.0)) + hueco * 0.6)
         ruta = self.gps.get("ruta") or []
         if ruta and self.modo_asistido():                        # el destino ha quedado atrás (te has pasado, o el que persigues ha girado): media vuelta
             if self.hace_falta_vuelta(v, ruta):
@@ -1036,24 +1042,26 @@ class Conduccion:
         for o in self.vehiculos:
             # las patrullas que te persiguen no cuentan; las que van de ronda son un coche más, y se frena tras ellas
             # una patrulla parada con los agentes fuera sí es un obstáculo, te busquen o no: antes el piloto la embestía una y otra vez
-            if o is v or o.muerto or o.tag == "objetivo" or o.ia == "huida" or (o.ia == "policia" and self.j.estrellas > 0 and not o.desplegado) or getattr(o, "volando", False):
+            # el conductor temerario al que das el alto, o el que ya ha parado, sí cuenta: no hay que embestirle (1.8.3)
+            if o is v or o.muerto or ((o.tag == "objetivo" or o.ia == "huida") and not getattr(o, "no_embestir", False)) \
+                    or (o.ia == "policia" and self.j.estrellas > 0 and not o.desplegado) or getattr(o, "volando", False):
                 continue
             a = (o.x - v.x) * dx + (o.y - v.y) * dy
             lat = abs((o.x - v.x) * dy - (o.y - v.y) * dx)
             if 0 < a < 40 and lat < 2.3 and (mejor is None or a < mejor[0]):
                 vel_o = o.vel * (1 if o.ia not in ("aparcado", None) and o.dir == v.dir else 0)
-                mejor = (a, max(0.0, vel_o))
+                mejor = (a, max(0.0, vel_o), o)
         if mejor is None:
             self.t_atasco = 0.0
             return
-        a, vel_o = mejor
+        a, vel_o, delante = mejor
         hueco = a - 5.5
         seguro = vel_o + max(0.0, hueco) * 0.9
         if v.vel > seguro:
             v.vel = max(seguro if hueco > 0 else 0.0, v.vel - freno * 1.6 * dt)
         if v.vel < 0.5 and vel_o < 0.5:
             self.t_atasco = getattr(self, "t_atasco", 0.0) + dt
-            if self.t_atasco > 2.5 and self.t - getattr(self, "t_aviso_atasco", -99) > 25:
+            if self.t_atasco > 2.5 and not getattr(delante, "no_embestir", False) and self.t - getattr(self, "t_aviso_atasco", -99) > 25:
                 self.t_aviso_atasco = self.t
                 self.decir(tr("Tráfico detenido delante. Espera, o mantén pulsada la A para adelantar por la izquierda."))
         else:
@@ -1203,7 +1211,7 @@ class Conduccion:
                 self.son("choque" if imp > 8 else "choque_leve", xy=(o.x, o.y), ref=10, vol=0.5 + 0.5 * fg, tono=0.8 + 0.2 * fg)
                 self.app.vibrar(min(1.0, imp / 14.0), 0.5, 300)
                 self.danar_vehiculo(v, imp * (0.4 if o.tag == "objetivo" else 0.6) * (1 - 0.03 * self.nivel("conduccion")) * fg)
-                self.danar_vehiculo(o, imp * (2.2 if o.tag == "objetivo" else 1.4))
+                self.danar_vehiculo(o, imp * (2.2 if o.tag == "objetivo" and not getattr(o, "no_embestir", False) else 1.4))
                 if self.mt_caida(v, imp):                        # en moto, sales despedid[o|a] (motos.py)
                     pass
                 elif imp > 14:

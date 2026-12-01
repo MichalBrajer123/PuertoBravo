@@ -178,6 +178,8 @@ POR_DEFECTO = {
     "pareja_familiar": True,       # relaciones sentimentales aptas para todos: conocerse, citas, compromiso, convivir y boda
     "citas_interactivas": False,   # al llegar a una cita, elegir cómo pasar el rato y si pagáis a medias; con Escape, irte sin gastar
     "oficio_policia": False,       # modo: poder ingresar en la policía y trabajar de agente
+    "policia_guia": True,          # de servicio: avisos de distancia, pitido del rastro y recordatorios al parar a un conductor (1.8.3, agente.py)
+    "caza_pistas": True,           # cazarrecompensas: los vecinos dan pistas y la zona del GPS se estrecha con el tiempo (1.8.3, recompensas.py)
     "radio_coches": True,          # en un servidor, oír floja la emisora del juego que lleva el vehículo de otro jugador que está cerca
     "reconectar": True,            # en un servidor: si se corta o se reinicia, esperar y volver a entrar solo, con la partida tal cual
     "reconectar_minutos": 10,      # cuánto se le espera como mucho
