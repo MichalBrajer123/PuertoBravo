@@ -1874,6 +1874,9 @@ class Honrado:
         r = self.relacion(pers["id"])
         if r.get("compromiso") == "casados":
             return tr("Ya estáis casados.")
+        sigue = self.sep_motivo_boda(pers["id"])                 # separado de otra persona, sin divorcio (divorcio.py)
+        if sigue:
+            return sigue
         if r.get("compromiso") != "prometidos" or j.pareja != pers["id"]:
             return tr("Antes tenéis que estar prometidos.")
         faltan = int(r.get("compromiso_dia", self.dia)) + AJ.entero("boda_dias") - self.dia
@@ -1889,6 +1892,7 @@ class Honrado:
         r = self.relacion(pers["id"])
         r["compromiso"], r["boda_dia"], r["ultimo"] = "casados", self.dia, self.dia
         r["afinidad"] = 100
+        self.sep_al_casarse(r)                                   # para un divorcio: lo ganado hasta hoy y el régimen (divorcio.py)
         j.stats["bodas"] = j.stats.get("bodas", 0) + 1
         self.pasar_horas(horas)
         self.son("pareja", cat="interfaz")

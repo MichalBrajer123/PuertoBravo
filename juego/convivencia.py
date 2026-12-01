@@ -363,6 +363,9 @@ class Convivencia:
         pid = j.convive
         r = self.relacion(pid)
         r["afinidad"] = max(0, r["afinidad"] - 45)
+        if self.sep_separar(pid, "infidelidad"):                 # casados y con la opción: os separáis (divorcio.py)
+            self.cambiar_animo(-20)
+            return True
         self.marcar_ruptura(r)
         j.pareja = ""
         self.fin_convivencia("sola", callar=True)

@@ -139,7 +139,9 @@ class Misiones:
             o = self.mision.get("movil")
             if p["tipo"] == "seguir" and o:
                 t += tr(" Síguele por el sonido de sus pasos, sin acercarte a menos de seis metros.")
-            if p["tipo"] == "sigilo" and self.mision.get("guardias"):
+            if p["tipo"] == "sigilo" and self.mision.get("robo"):
+                t += " " + self.robo_txt(self.mision) + tr(" Aléjate de todos o acaba con ellos.")
+            elif p["tipo"] == "sigilo" and self.mision.get("guardias"):
                 t += tr(" Si te agachas con la X, te oyen mucho menos. No corras.")
             vg = self.mision.get("vigia")
             if p["tipo"] == "vigilar" and vg:
@@ -367,6 +369,12 @@ class Misiones:
             return
         p = ms["def"]["pasos"][ms["paso"]]
         tipo = p["tipo"]
+        if tipo == "sigilo" and ms.get("robo"):                 # huyendo de los vigilantes (robo_guardias.py): en otra localidad ya no te siguen
+            for e in self.robo_perseguidores(ms):
+                if e in ms["enemigos"]:
+                    ms["enemigos"].remove(e)
+            self._robo_fin(ms, "")
+            return
         if tipo == "perseguir" and ms.get("veh_objetivo") is not None:
             self.fallar_mision(tr("Has dejado escapar al objetivo."))
             return
@@ -1026,6 +1034,9 @@ class Misiones:
     def _paso_sigilo(self, ms, p, l, x, y, dt):
         """Llegar a un punto vigilado sin que te oigan: agachado se te oye menos; corriendo, mucho más."""
         j = self.j
+        if ms.get("robo"):                                       # ya lo tienes y los vigilantes van a por ti (robo_guardias.py)
+            self.robo_paso(ms, p, x, y, dt)
+            return
         t = self.app.teclas
         corriendo = self.corriendo_ahora()
         oido = 22.0 if j.veh else 2.6 if j.agachado else 11.0 if corriendo else 6.0
@@ -1054,6 +1065,8 @@ class Misiones:
             if p.get("objeto"):
                 self.son("recoger", cat="interfaz")
                 self.decir(tr('Tienes {txt}.').format(txt=(self.txt(p['objeto']))))
+            if self.robo_reaccionar(ms, p):                      # con la opción, los vigilantes se dan cuenta y te persiguen
+                return
             self._paso_hecho()
 
     def _paso_decision(self, ms, p):

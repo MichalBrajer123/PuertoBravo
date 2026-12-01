@@ -1193,7 +1193,12 @@ def menu_local(p, l):
         if p.j.estrellas:
             lista.append(Opcion(tr("Esconderte en la trastienda"), h(esconderse), callado=True,
                                 ayuda=tr("Con la policía detrás, tu gente te esconde. Cuantas más estrellas, más difícil. Si sale mal, sales a la calle.")))
-        lista.append(Opcion(tr("Devolvérselo a {dueno}").format(dueno=e["dueno"]), h(devolver), callado=True, ayuda=tr("Dejas de tenerlo. Se acaban el rencor y las represalias.")))
+        from . import ceder
+        if ceder.activo(p):                                      # devolverlo como está, con su gente, y con su recompensa (issue 74, ceder.py)
+            from . import menus_mejoras
+            lista.append(menus_mejoras.opcion_ceder(p, l, al_ceder=lambda: app.cerrar(m) if m in app.pila else None))
+        else:
+            lista.append(Opcion(tr("Devolvérselo a {dueno}").format(dueno=e["dueno"]), h(devolver), callado=True, ayuda=tr("Dejas de tenerlo. Se acaban el rencor y las represalias.")))
         return lista
     m = Menu(app, lambda: tr("{local}, tuyo").format(local=l.nombre), ops)
     app.abrir(m)

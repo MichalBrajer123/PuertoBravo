@@ -19,7 +19,7 @@ li { margin-bottom: .3em; }
 <h2>1. Where everything is</h2>
 <ul>
 <li><code>data\sonidos</code>: all the sound effects, spread over subfolders.</li>
-<li><code>data\sonidos\por_defecto</code>: the standard sounds, one file per sound. There are 536 files. If one is missing or you delete it, the game creates it again.</li>
+<li><code>data\sonidos\por_defecto</code>: the standard sounds, one file per sound. There are 540 files. If one is missing or you delete it, the game creates it again.</li>
 <li><code>data\radio</code>: the music of the radio stations, one file per station.</li>
 <li><code>data\radio\mi_musica</code>: your own station. Copy here the songs you want.</li>
 <li><code>data\musica</code>: the ambient music, with one folder per situation and several pieces in each.</li>
@@ -55,7 +55,7 @@ li { margin-bottom: .3em; }
 <p>Every recording comes at a different volume. So that this doesn't spoil the game's balance, when it loads a sound you have changed the game brings it to the same level the original had: it measures the loudest stretch of your file, compares it with the original sound's and raises or lowers it as needed, without letting it clip. That way some footsteps can't end up louder than a gunshot, or a beacon inaudible. You can turn this off in Options, Sound and music, Even out the volume of the changed sounds.</p>
 <p>If a particular sound still seems loud or soft to you, go to Options, Sound and music, Adjust the volume of each sound. They are all there, in the same groups as the list at the end of this document: Enter plays it and the left and right arrows lower or raise it, from 30 to 200 percent. Search for a sound finds it by a word of its name, without having to know which group it is in. The menu says how many sounds you have changed, in total and in each group, and lets you return a single one, a whole group or all of them to their standard volume. The setting is saved with your options and goes by the file name, so it isn't lost when you update the game.</p>
 <h3>Listening to any sound inside the game</h3>
-<p>In the main menu and the pause menu, Learn the sounds has the game's 536 sounds: first the group The most important, then Search for a sound and then all of them, in the same groups as the list at the end of this document and in the same order. Go into a group and press Enter on a sound: the game says what it is called and what it means, and plays it on its own, with the pack you have chosen. With Search for a sound you type a word, for example siren, and you get all the ones that have it in their name or in their explanation. It is useful to check how one of your recordings turned out without having to trigger the sound while playing.</p>
+<p>In the main menu and the pause menu, Learn the sounds has the game's 540 sounds: first the group The most important, then Search for a sound and then all of them, in the same groups as the list at the end of this document and in the same order. Go into a group and press Enter on a sound: the game says what it is called and what it means, and plays it on its own, with the pack you have chosen. With Search for a sound you type a word, for example siren, and you get all the ones that have it in their name or in their explanation. It is useful to check how one of your recordings turned out without having to trigger the sound while playing.</p>
 
 <h2>3. Sound packs</h2>
 <p>A pack is a folder with files named the same as the game's sounds. Packs go inside <code>data\sonidos</code>, each in its own subfolder, next to <code>por_defecto</code>, and you choose them inside the game in Options, Sound and music, Sound pack, with the left and right arrows. The change is heard at once and doesn't touch your files in <code>data\sonidos\por_defecto</code>: to go back, choose «default».</p>
@@ -64,7 +64,7 @@ li { margin-bottom: .3em; }
 <li>The volume of each sound in the pack is evened out to the original's, as explained above.</li>
 <li>The packs that come with the game bring exactly the same files as <code>por_defecto</code>, with the same names: not one more and not one less. Their recordings are public domain (CC0 licence) and come from kenney.nl, opengameart.org, freesound.org and bigsoundbank.com.</li>
 <li>The tones of the role-play channels (<code>chat_personaje</code>, <code>chat_fuera</code> and <code>chat_accion</code>) and the one for waiting for the server (<code>espera_servidor</code>) are the standard ones in every pack, on purpose: they are a code of tones and it helps if they always sound the same.</li>
-<li>The packs installed as standard are «Alternative», with 536 sounds, «Surround», with 536 sounds, «Realistic», with 536 sounds, «Retro», with 536 sounds. Each one brings all the game's sounds: they replace with public domain recordings everything that is not orientation, and keep the original for the orientation sounds: beacons, tones, traffic lights, radar, locators and the sounds of places. Each pack's <code>CREDITOS.txt</code> file says where each sound comes from and which ones are original.</li>
+<li>The packs installed as standard are «Alternative», with 540 sounds, «Surround», with 540 sounds, «Realistic», with 540 sounds, «Retro», with 540 sounds. Each one brings all the game's sounds: they replace with public domain recordings everything that is not orientation, and keep the original for the orientation sounds: beacons, tones, traffic lights, radar, locators and the sounds of places. Each pack's <code>CREDITOS.txt</code> file says where each sound comes from and which ones are original.</li>
 </ul>
 <h3>Making your own pack</h3>
 <ol>
@@ -138,13 +138,13 @@ li { margin-bottom: .3em; }
 <li>Boats, helicopters, train, tram and plane: 24 sounds.</li>
 <li>Tuning, jumps, parachute and diving: 21 sounds.</li>
 <li>Weapons, the shot of each one: 15 sounds.</li>
-<li>Combat, aim and wounds: 24 sounds.</li>
+<li>Combat, aim and wounds: 25 sounds.</li>
 <li>Police and emergency services: 20 sounds.</li>
 <li>People on the street and animals: 15 sounds.</li>
 <li>Home, kitchen and food: 8 sounds.</li>
 <li>Stores, money and items: 14 sounds.</li>
 <li>Menus, phone and game alerts: 17 sounds.</li>
-<li>Missions, work, reputation and mood: 17 sounds.</li>
+<li>Missions, work, reputation and mood: 20 sounds.</li>
 <li>Territories and gangs: 11 sounds.</li>
 <li>Online play and roleplay: 7 sounds.</li>
 <li>Fishing, casino and games: 39 sounds.</li>
@@ -374,7 +374,7 @@ li { margin-bottom: .3em; }
 <li><code>lanzar</code>: Throw. Someone throws a grenade or a Molotov cocktail, or fires a crossbow. It lasts 0.30 seconds.</li>
 </ul>
 <h3>Combat, aim and wounds</h3>
-<p>24 sounds. Reloads, impacts, hits, the aiming tones and what you hear when someone gets hurt.</p>
+<p>25 sounds. Reloads, impacts, hits, the aiming tones and what you hear when someone gets hurt.</p>
 <ul>
 <li><code>hueso_roto</code>: A bone breaking. A dry, splintering crack: being run over has broken one of your bones. The V key says which. It lasts 0.45 seconds.</li>
 <li><code>salpicon</code>: A jet that soaks someone. The water from the hose hits someone and drips: you&#x27;ve soaked them. It lasts 0.90 seconds.</li>
@@ -387,6 +387,7 @@ li { margin-bottom: .3em; }
 <li><code>explosion</code>: Explosion. A grenade, a rocket or a vehicle has exploded. It lasts 1.80 seconds.</li>
 <li><code>dolor_npc</code>: Groan of a man. You have hurt a man. It lasts 0.28 seconds.</li>
 <li><code>dolor_mujer</code>: Groan of a woman. You have hurt a woman. It lasts 0.30 seconds.</li>
+<li><code>alarma_robo</code>: Guarded theft alarm. Two whistle blasts and a bell: you&#x27;ve taken what they were guarding and the guards are coming for you. Give them the slip or take them out. It lasts 2.40 seconds.</li>
 <li><code>curar</code>: Healing. You recover health, or an ambulance tends to the wounded. It lasts 0.78 seconds.</li>
 <li><code>latido</code>: Heartbeat. You have very little health left: heal up or take cover. It plays in a loop. It lasts 1.00 seconds.</li>
 <li><code>golpe</code>: Hit that lands. A punch, a bat swing or a hit-and-run that lands on someone. It lasts 0.10 seconds.</li>
@@ -496,7 +497,7 @@ li { margin-bottom: .3em; }
 <li><code>movil</code>: Phone. You open the phone, or a call or a message comes in. It lasts 0.22 seconds.</li>
 </ul>
 <h3>Missions, work, reputation and mood</h3>
-<p>17 sounds. What plays when you finish a mission, during honest work and when how people see you or how you feel changes.</p>
+<p>20 sounds. What plays when you finish a mission, during honest work and when how people see you or how you feel changes.</p>
 <ul>
 <li><code>cliente_enfadado</code>: Angry customer. Behind the counter, a customer leaves angry or without buying: a low grunt going down. It lasts 0.45 seconds.</li>
 <li><code>factura</code>: Bill, tax or fee. Your bills, taxes or loan payment have been charged: a receipt printer and a low note. It lasts 0.95 seconds.</li>
@@ -505,12 +506,15 @@ li { margin-bottom: .3em; }
 <li><code>jornada</code>: Day&#x27;s work. You put in a day&#x27;s work: the factory siren and the hours go by. It lasts 2.50 seconds.</li>
 <li><code>titulo</code>: Degree earned. You have finished studying for a degree: a short fanfare and a long chord. It lasts 1.50 seconds.</li>
 <li><code>despido</code>: Dismissal. You have been fired from your permanent job: a slammed door and three descending notes. It lasts 1.20 seconds.</li>
+<li><code>firma_divorcio</code>: Divorce papers. A pen scratching paper and two stamps: the divorce is signed, its paperwork begins, or you change your property regime before a notary. It lasts 2.20 seconds.</li>
 <li><code>donativo</code>: Donation. You make a donation: coins falling. It lasts 0.90 seconds.</li>
+<li><code>ceder_llaves</code>: Handing over a business. Keys changing hands and a short round of applause: you hand over one of your businesses and leave it as it was, with its people. It lasts 2.20 seconds.</li>
 <li><code>cliente_contento</code>: Happy customer. Behind the counter, a customer leaves happy: two marimba notes going up. It lasts 0.55 seconds.</li>
 <li><code>inspeccion</code>: Inspection. An inspection has gone through one of your businesses: knuckles knocking on the door, papers and a stamp. If it found something, it is on your phone, under Life, reputation and consequences. It lasts 1.15 seconds.</li>
 <li><code>mision_ok</code>: Mission completed. You have completed a mission. It lasts 1.36 seconds.</li>
 <li><code>mision_fallo</code>: Mission failed. You have failed a mission, or you have gone down. It lasts 1.60 seconds.</li>
 <li><code>ascenso</code>: Promotion. You rank up in a trade and earn more, or you get promoted in your permanent job. It lasts 1.40 seconds.</li>
+<li><code>separacion_maleta</code>: Separation. A suitcase zipper, some footsteps and a slammed door: your marriage breaks down and you separate, though you&#x27;re still married. It lasts 2.60 seconds.</li>
 <li><code>prestigio</code>: Standing with the neighbors. The neighbors think better of you. It lasts 0.83 seconds.</li>
 <li><code>agua_limpia</code>: The water gets better. The stretch of water you&#x27;re cleaning becomes cleaner: a clear splash and three rising notes. It lasts 0.90 seconds.</li>
 <li><code>animo_sube</code>: Your mood gets better. Your mood rises a level: you aim better. It lasts 0.48 seconds.</li>

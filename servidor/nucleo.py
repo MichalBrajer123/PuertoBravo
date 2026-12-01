@@ -1212,6 +1212,8 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres):
                          # lo de la 1.8.1: la liga del Atlético y sus apuestas, y si en las escenas se queda a salvo
                          "liga": self.liga_def() is not None, "apuesta_max": int(self.cfg["apuesta_max"]), "escenas": si(self.cfg["escenas_a_salvo"]),
                          "talleres": self.tl_def() is not None,
+                         # lo de la 1.8.2: ceder un negocio (sin dinero; el juego calcula el prestigio con lo que dice el servidor)
+                         "ceder": True,
                          "economia": self._economia_datos(j),
                          "precios": {k: int(self.cfg[k]) for k in ("precio_banda", "precio_barrio", "renta_barrio", "precio_guerra", "guerra_espera", "guerra_dura")}},
             "ficha": j.ficha,
@@ -2292,6 +2294,26 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres):
         else:
             self._aviso(j, es("%s vuelve al mercado, pero no te da dinero: a este servidor no le consta que la pagaras aquí.") % l["nombre"])
         self._a_todos({"t": "aviso", "texto": es("%s vuelve a estar en venta, en %s.") % (l["nombre"], self.mundo["mapas"][l["mapa"]]["nombre"])}, menos=j)
+
+    def _m_prop_ceder(self, j, m):
+        """Ceder tu negocio (1.8.2, issue 74): vuelve a estar en venta para cualquiera, sin dinero para nadie, y su gente sigue.
+        Al jugador se le dice cuántas horas de verdad fue suyo y si el servidor vio que lo pagaba: con eso, y no con lo que
+        diga su juego, se calcula el prestigio. Lo que no se pagó aquí no deja marca."""
+        l = self.lugares.get(m.get("lugar"))
+        f = self.alm.propiedad(l["id"]) if l is not None else None
+        if f is None or f["cuenta"] != j.cuenta:
+            return self._aviso(j, es("Eso no es tuyo."))
+        if l.get("tipo") != "negocio":
+            return self._aviso(j, es("Solo se cede un negocio. Una casa se vende."), "error")
+        self._ver_pagos(j)
+        f = self.alm.propiedad(l["id"])
+        pagada = bool(f["pagada"]) or not si(self.cfg["economia"])
+        horas = max(0.0, (self.ahora() - float(f["desde"] or 0)) / 3600.0) if f["desde"] else 0.0
+        self.alm.quitar_propiedad(l["id"])
+        j.prop_pend.pop(l["id"], None)
+        self._prop_difundir(l["id"], antes=j.cuenta)
+        self._enviar(j, {"t": "cedido", "lugar": l["id"], "horas": round(horas, 1), "pagada": pagada})
+        self._a_todos({"t": "aviso", "texto": es("%s cede %s a quienes lo llevan: vuelve a estar en venta, en %s.") % (j.nombre, l["nombre"], self.mundo["mapas"][l["mapa"]]["nombre"])}, menos=j)
 
     def _m_prop_oferta(self, j, m):
         """Poner tu propiedad en venta para otros jugadores, al precio que tú digas. Con cero, se retira."""

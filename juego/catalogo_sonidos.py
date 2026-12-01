@@ -255,6 +255,7 @@ SONIDOS = {
     "combate": [
         ("tono_objetivo", tr("Enemigo fijado, a tiro"), tr("Suena desde donde está el enemigo fijado: está dentro del alcance de tu arma.")),
         ("tono_apuntado", tr("Enemigo fijado, fuera de alcance"), tr("Suena desde donde está el enemigo fijado: está demasiado lejos para tu arma.")),
+        ("alarma_robo", tr("Alarma del robo vigilado"), tr("Dos silbatazos y un timbre: has cogido lo que vigilaban y los vigilantes van a por ti. Dales esquinazo o acaba con ellos.")),
         ("amartillar", tr("Van a dispararte"), tr("Un enemigo prepara el arma: medio segundo después disparará. También suena cuando cambias de arma.")),
         ("bala_silbido", tr("Bala que falla"), tr("Un disparo te ha pasado rozando.")),
         ("bala_impacto", tr("Impacto de bala"), tr("Una bala da en una pared, en un vehículo o en otra cosa.")),
@@ -370,6 +371,9 @@ SONIDOS = {
         ("cliente_contento", tr("Cliente contento"), tr("Detrás del mostrador, un cliente se va contento: dos notas de marimba que suben.")),
         ("cliente_enfadado", tr("Cliente enfadado"), tr("Detrás del mostrador, un cliente se va enfadado o sin comprar: un gruñido grave que baja.")),
         ("ascenso", tr("Ascenso"), tr("Subes de rango en un oficio y cobras más, o te ascienden de puesto en tu contrato fijo.")),
+        ("ceder_llaves", tr("Ceder un negocio"), tr("Unas llaves que pasan de mano y un aplauso corto: cedes un negocio tuyo y lo dejas como estaba, con su gente.")),
+        ("separacion_maleta", tr("Separación"), tr("La cremallera de una maleta, unos pasos y un portazo: tu matrimonio se rompe y os separáis, aunque seguís casados.")),
+        ("firma_divorcio", tr("Papeles del divorcio"), tr("Una pluma que rasca el papel y dos sellos: se firma el divorcio, empiezan sus trámites o cambiáis de régimen ante notario.")),
         ("despido", tr("Despido"), tr("Te han despedido de tu empleo fijo: un portazo y tres notas que bajan.")),
         ("diploma", tr("Curso terminado"), tr("Has terminado un curso en una academia y sube una habilidad.")),
         ("titulo", tr("Título conseguido"), tr("Has terminado los estudios de un título: una fanfarria corta y un acorde largo.")),
