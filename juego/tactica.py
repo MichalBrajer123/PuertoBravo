@@ -370,7 +370,7 @@ class Tactica:
             return
         x, y = self.pos()
         cerca = [v for v in self.vehiculos if not v.muerto and v.ia == "aparcado" and v.dist(x, y) <= AJ("ventanilla_metros")
-                 and not v.modelo.get("barco") and not v.modelo.get("vuela") and v.modelo.get("motor") not in ("motor_bici", "motor_moto")]
+                 and not v.modelo.get("barco") and not v.modelo.get("vuela") and not __import__("juego.motos", fromlist=["x"]).dos_ruedas(v.modelo)]
         if not cerca:
             self.decir(tr("No hay ningún coche aparcado a tu lado. Acércate a uno: el radar los encuentra con Tabulador."), True)
             return

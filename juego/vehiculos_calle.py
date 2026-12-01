@@ -78,7 +78,8 @@ CLASES_SERIE = [
     {"id": "turismo", "nombre": tr("un coche"), "masa": 1300, "largo": 4.6, "ancho": 1.9, "vel_mortal": 17, "mortal_pct": 50, "dano_ms": 4, "fractura_vel": 7, "fractura_pct": 45,
      "herida_pct": 40, "sonido": "golpe", "modelos": [], "motores": ["motor_coche", "motor_deportivo"]},
     {"id": "moto", "nombre": tr("una moto"), "masa": 220, "largo": 2.2, "ancho": 0.9, "vel_mortal": 0, "mortal_pct": 0, "dano_ms": 2.2, "fractura_vel": 6, "fractura_pct": 55,
-     "herida_pct": 50, "sonido": "golpe", "modelos": ["moto", "cross", "scooter", "quad", "buggy"], "motores": ["motor_moto"]},
+     "herida_pct": 50, "sonido": "golpe", "modelos": ["moto", "cross", "scooter", "quad", "buggy", "moto_rayo", "chopper", "trail", "ciclomotor",
+     "moto_electrica"], "motores": ["motor_moto", "motor_chopper", "motor_electrico"]},
     {"id": "bici", "nombre": tr("una bicicleta"), "masa": 90, "largo": 1.8, "ancho": 0.7, "vel_mortal": 0, "mortal_pct": 0, "dano_ms": 1.6, "fractura_vel": 5, "fractura_pct": 30,
      "herida_pct": 45, "sonido": "golpe", "modelos": ["bici"], "motores": ["motor_bici"]},
 ]

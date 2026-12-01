@@ -753,6 +753,20 @@ def opciones(app):
             cfg[clave] = ops[(ops.index(cfg[clave]) + d) % len(ops)]
         return Opcion(lambda: f"{nombre}: {nombres[cfg[clave]]}", ajuste=aj, ayuda=ayuda_)
 
+    def lista_p(clave, nombre, propios, ayuda_=None, muestra=None):
+        """Una opción de varias, cada una con su nombre (1.8.3: el aguante, la respiración y las caídas de la moto)."""
+        def aj(d):
+            ops = OPCIONES[clave]
+            cfg[clave] = ops[(ops.index(cfg[clave]) + d) % len(ops)]
+            if muestra:
+                muestra()
+        return Opcion(lambda: f"{nombre}: {propios[cfg[clave]]}", ajuste=aj, ayuda=ayuda_)
+
+    def muestra_respiracion():
+        v = cfg["respiracion_volumen"]
+        if v != "apagada":
+            app.mez.sonar("respiracion_agitada", cat="interfaz", vol={"baja": 0.4, "alta": 1.0}.get(v, 0.7))
+
     def lista_c(clave, nombre, ayuda_=None):
         propios = {"apagado": tr("apagado, todo como en versiones anteriores"), "suave": tr("suave, se nota sin agobiar"), "normal": tr("normal"), "exigente": tr("exigente, todo pesa más")}
 
@@ -957,6 +971,34 @@ def opciones(app):
                   "Si te busca la policía, no se para nunca. Con no, sigues andando sin esperar, y tienes que estar atent[o|a] tú al tráfico.")),
             si_no("correr_alternar", tr("Correr con una pulsación, sin mantener la tecla"),
                   tr("Con sí, una pulsación de Mayúsculas te pone a correr y otra te devuelve al paso, sin tener que mantenerla. Con no, corres mientras la mantienes pulsada.")),
+            lista_p("aguante_correr", tr("Aguante al correr"),
+                    {"normal": tr("normal"), "poco": tr("poco, te cansas enseguida"), "mucho": tr("mucho, aguantas corriendo largo rato"), "sin": tr("sin cansancio, corres sin límite como antes")},
+                    tr("Corriendo con Mayúsculas se gasta el aliento, y andando o parad[o|a] se recupera. Cuando se acaba pasas a andar sol[o|a], el juego lo dice y se oye tu respiración agitada; "
+                       "cuando te recuperas, lo dice y puedes volver a correr. Con normal, que es lo de serie, aguantas corriendo cerca de un minuto, más con la habilidad de resistencia, "
+                       "en forma o huyendo de la policía, y menos con kilos de más o con una lesión. Con poco te cansas antes y te recuperas más despacio; con mucho, al revés. "
+                       "Con sin cansancio se corre como siempre, sin límite. La V dice el aliento que te queda. Caminar solo con la U sigue funcionando: si te cansas, anda en vez de correr.")),
+            lista_p("respiracion_volumen", tr("Volumen de la respiración al cansarte"),
+                    {"normal": tr("normal"), "baja": tr("baja, más suave"), "alta": tr("alta, más fuerte"), "apagada": tr("apagada, sin respiración")},
+                    tr("Cómo de fuerte se oye tu respiración agitada cuando te falta el aliento. Suena desde tu personaje, más fuerte cuanto más cansad[o|a] estás. Con apagada no suena, "
+                       "y el juego sigue diciendo con palabras cuándo te cansas y cuándo te recuperas. Al cambiarla se oye una muestra."), muestra=muestra_respiracion),
+            lista_p("respiracion_frecuencia", tr("Frecuencia de la respiración al cansarte"),
+                    {"normal": tr("normal"), "lenta": tr("lenta, se oye menos a menudo"), "rapida": tr("rápida, se oye más a menudo")},
+                    tr("Cada cuánto se repite tu respiración agitada mientras te falta el aliento: normal, más espaciada o más seguida.")),
+            lista_p("caidas_moto", tr("Caerse de la moto al chocar"),
+                    {"normal": tr("normal"), "leve": tr("leve, menos daño y sin lesiones"), "realista": tr("realista, más daño y más lesiones"), "sin": tr("sin caída, como en un coche")},
+                    tr("Al chocar en moto, bici, quad o scooter a cierta velocidad, contra un vehículo o una pared, sales despedid[o|a] y caes al suelo fuera del vehículo; pierdes salud según lo rápido que fueras "
+                       "y, con los atropellos realistas puestos, puedes romperte algo o hacerte una herida. Se oye la caída y el vehículo se queda en el suelo, de lado: acércate y pulsa F para levantarlo y subir. "
+                       "Con el casco, que se compra en las tiendas de motos y te pones solo al subir, el golpe hace mucho menos daño. Pasa igual si conduce el piloto del GPS. "
+                       "Con leve hace falta ir más rápido para caerte, el golpe duele la mitad y no te lesionas; con realista basta con menos velocidad, duele más y te lesionas más a menudo. "
+                       "Con sin caída, un choque en moto es como en un coche, como antes.")),
+            si_no("motos_calle", tr("Las motos nuevas también por la calle"),
+                  tr("Con sí, que es lo de serie, las motos que llegan en la 1.8.3 (la deportiva Rayo Negro, la custom Bisonte, la trail Lince, el ciclomotor Hormiga de reparto y la eléctrica Voltio) "
+                     "circulan en el tráfico y aparecen aparcadas por los barrios. Con no, solo se compran en las tiendas de motos y no salen por la calle.")),
+            si_no("puertas_pasajeros", tr("Puertas de los pasajeros"),
+                  tr("Con sí, que es lo de serie, cuando alguien sube o baja de tu vehículo se oye su puerta, desde su asiento y un momento después de la tuya, uno detrás de otro: los de tu banda, "
+                     "tus guardaespaldas, tu perro, el chófer cuando se baja y te deja el coche, los clientes del taxi, los heridos de la ambulancia, los viajeros del autobús, "
+                     "y tus amigos o los jugadores que suben contigo en línea. En una moto, una bici o un quad no hay puerta: suena el subir y el bajar. "
+                     "Con no, solo suenan tu puerta y la de quien te acompaña de la vida social, como antes.")),
             si_no("frenada_auto", tr("Frenada automática ante el tráfico"), tr("En conducción asistida, el coche frena solo para no chocar con el vehículo de delante. Mantén A para adelantarlo.")),
             si_no("motor_al_subir", tr("Arrancar el motor al subir"), tr("Con sí, como viene, el motor arranca solo al subir. Con no, subes con el motor apagado y lo arrancas tú con Mayúsculas E; un coche forzado, sin llave, tarda un momento en arrancar porque hay que hacerle el puente. Un vehículo que dejaste apagado sigue apagado al volver, con sí o con no, y uno que le quitas a su conductor sigue en marcha.")),
             si_no("viajes_trayecto", tr("Viajes en taxi y en autobús con trayecto"),

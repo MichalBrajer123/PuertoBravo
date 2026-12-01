@@ -1142,7 +1142,8 @@ def _lado_acompanante(v):
 
 def _con_cinturon(v):
     m = v.modelo
-    return not (m.get("barco") or m.get("motor", "") in ("motor_moto", "motor_bici"))
+    from .motos import dos_ruedas
+    return not (m.get("barco") or dos_ruedas(m))
 
 
 def sonidos_viaje_acompanante(p, a):

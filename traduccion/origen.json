@@ -2483,6 +2483,9 @@
 ", ya la tienes": [
 "juego/menus_trucos.py"
 ],
+", ya lo tienes": [
+"juego/motos.py"
+],
 ", ya sin arreglar": [
 "juego/vida_protagonista.py"
 ],
@@ -2906,6 +2909,9 @@
 "0 kilos": [
 "juego/limpieza.py"
 ],
+"0,08 es un 8 por ciento más por nivel; al nivel 10, casi el doble.": [
+"editor/esquema_aliento_motos.py"
+],
 "1 día": [
 "juego/justicia.py",
 "juego/tactica.py"
@@ -2916,8 +2922,20 @@
 "1 es como siempre.": [
 "editor/esquema_vehiculos_calle.py"
 ],
+"1 es el de un protagonista; más alto, más agudo.": [
+"editor/esquema_aliento_motos.py"
+],
 "1 es el del sonido tal cual.": [
 "editor/esquema_tren.py"
+],
+"1 es el normal.": [
+"editor/esquema_aliento_motos.py"
+],
+"1 es lo mismo; 0,7, más despacio.": [
+"editor/esquema_aliento_motos.py"
+],
+"1 es lo mismo; 1,4, un 40 por ciento más.": [
+"editor/esquema_aliento_motos.py"
 ],
 "1 es normal; más alto suena más agudo.": [
 "editor/esquema.py"
@@ -3587,6 +3605,9 @@
 ],
 "A uno normal": [
 "editor/esquema_justicia.py"
+],
+"A unos 20 metros por segundo; más rápido, algo más lejos.": [
+"editor/esquema_aliento_motos.py"
 ],
 "A unos cuarenta kilómetros.": [
 "data/datos/museos.json"
@@ -4762,8 +4783,14 @@
 "juego/pactos.py",
 "data/datos/vida.json"
 ],
+"Aguante al correr": [
+"juego/menus_juego.py"
+],
 "Aguante de los vigilantes, por ciento del de su tipo": [
 "editor/esquema_mejoras.py"
+],
+"Aguante de más por cada nivel de resistencia": [
+"editor/esquema_aliento_motos.py"
 ],
 "Aguardiente de dátil, fuerte y dulzón. Sube mucho el ánimo y tumba pronto: a la cuarta seguida acabas en el hospital.": [
 "data/mods/bahia_del_ocaso.json"
@@ -5169,6 +5196,9 @@
 ],
 "Al cerrar, las cuentas no cuadran: faltan cuarenta euros.": [
 "data/datos/vida.json"
+],
+"Al chocar en moto, bici, quad o scooter a cierta velocidad, contra un vehículo o una pared, sales despedid[o|a] y caes al suelo fuera del vehículo; pierdes salud según lo rápido que fueras y, con los atropellos realistas puestos, puedes romperte algo o hacerte una herida. Se oye la caída y el vehículo se queda en el suelo, de lado: acércate y pulsa F para levantarlo y subir. Con el casco, que se compra en las tiendas de motos y te pones solo al subir, el golpe hace mucho menos daño. Pasa igual si conduce el piloto del GPS. Con leve hace falta ir más rápido para caerte, el golpe duele la mitad y no te lesionas; con realista basta con menos velocidad, duele más y te lesionas más a menudo. Con sin caída, un choque en moto es como en un coche, como antes.": [
+"juego/menus_juego.py"
 ],
 "Al ciudadano ejemplar; a quien aprecian, la mitad. Solo sin agentes delante.": [
 "editor/esquema_honrado.py"
@@ -5891,6 +5921,21 @@
 ],
 "Alianzas con otras bandas": [
 "juego/menus_enlinea.py"
+],
+"Aliento con el que se puede volver a correr": [
+"editor/esquema_aliento_motos.py"
+],
+"Aliento que se gasta por segundo corriendo": [
+"editor/esquema_aliento_motos.py"
+],
+"Aliento que se recupera por segundo andando": [
+"editor/esquema_aliento_motos.py"
+],
+"Aliento que se recupera por segundo parado o en un vehículo": [
+"editor/esquema_aliento_motos.py"
+],
+"Aliento {n} por ciento.": [
+"juego/aliento.py"
 ],
 "Alineado con una rampa": [
 "editor/esquema_vehiculos.py"
@@ -10589,6 +10634,9 @@
 "Cada cuántas horas hace el servidor una copia de seguridad en la carpeta copias, dentro de la de datos. Con 0, no hace ninguna.": [
 "servidor/opciones.py"
 ],
+"Cada cuánto se repite tu respiración agitada mientras te falta el aliento: normal, más espaciada o más seguida.": [
+"juego/menus_juego.py"
+],
 "Cada cuántos días se reparten dividendos": [
 "editor/esquema.py"
 ],
@@ -11060,6 +11108,13 @@
 ],
 "Caer en una azotea": [
 "editor/esquema_vehiculos.py"
+],
+"Caerse de la moto al chocar": [
+"juego/menus_juego.py"
+],
+"Caerse de la moto y el casco: números y frases": [
+"editor/esquema_aliento_motos.py",
+"editor/esquema_aliento_motos.py"
 ],
 "Caes al agua y te sueltas del arnés.": [
 "juego/acrobacias.py",
@@ -11945,6 +12000,10 @@
 "Cansancio: {n} de 100.": [
 "juego/faenas.py"
 ],
+"Cansarse al correr: números y frases": [
+"editor/esquema_aliento_motos.py",
+"editor/esquema_aliento_motos.py"
+],
 "Canta boleros a medianoche y rock cuando nadie mira. Tímida fuera del escenario, y en él no hay quien le quite los ojos de encima.": [
 "data/mods/noches_de_neon.json"
 ],
@@ -12608,6 +12667,9 @@
 "Casco Viejo: calles empinadas de piedra negra, la Plaza Mayor, la colegiata y la Taberna El Mazo. Hubo un tiempo en que esto era de Los Canteros.": [
 "data/mods/rocaviva.json"
 ],
+"Casco de moto": [
+"data/datos/armas.json"
+],
 "Casco hundido": [
 "juego/catalogo_sonidos.py"
 ],
@@ -12829,6 +12891,9 @@
 ],
 "Caída": [
 "editor/esquema_vuelo.py"
+],
+"Caída de la moto": [
+"juego/catalogo_sonidos.py"
 ],
 "Caída libre": [
 "juego/catalogo_sonidos.py"
@@ -13482,6 +13547,9 @@
 "Chófer: ": [
 "juego/sistemas.py"
 ],
+"Ciclomotor Hormiga de reparto": [
+"data/datos/vehiculos.json"
+],
 "Ciega pequeña": [
 "editor/esquema_ocio.py"
 ],
@@ -13799,6 +13867,9 @@
 ],
 "Clases de masa de los vehículos": [
 "editor/esquema_vehiculos_calle.py"
+],
+"Clases de masa que te tiran al suelo": [
+"editor/esquema_aliento_motos.py"
 ],
 "Clases de {asignatura}: {n} de {total}. Preparación para el examen: {prep}. Son las {hora}.": [
 "juego/universidad.py"
@@ -14701,6 +14772,9 @@
 "Como la barba: en quien tiene el vello en la lista de géneros con vello que se nota (de serie, las protagonistas).": [
 "editor/esquema_vida_protagonista.py"
 ],
+"Como la trail o un todoterreno: fuera del asfalto no se frena.": [
+"editor/esquema_aliento_motos.py"
+],
 "Como la venda o las esposas: se compra una vez y vale para siempre.": [
 "editor/esquema_noches.py"
 ],
@@ -15133,6 +15207,9 @@
 "Compras {nombre} de segunda mano. {situar}.": [
 "juego/trucos_mundo.py"
 ],
+"Compras {nombre}. Te lo pones solo al subir a una moto, una bici, un quad o un scooter, y te protege si te caes.": [
+"juego/motos.py"
+],
 "Compras {n} acciones por {precio} euros. Tienes {v}.": [
 "juego/menus_extra.py"
 ],
@@ -15340,6 +15417,9 @@
 ],
 "Con carné": [
 "juego/biblioteca.py"
+],
+"Con casco": [
+"editor/esquema_aliento_motos.py"
 ],
 "Con cebolla. Cuatro raciones, y fría está igual de buena.": [
 "juego/compra.py",
@@ -16532,6 +16612,9 @@
 "Con sí, que es lo de serie, al nivel más alto llegan furgones blindados con agentes muy armados, en el mar te persiguen lanchas de la policía, y la policía corta con controles las carreteras que salen de la localidad: para salir hay que romperlos o despistarlos antes. Con no, el nivel más alto es como antes. En un servidor con policía común no sale.": [
 "juego/menus_juego.py"
 ],
+"Con sí, que es lo de serie, cuando alguien sube o baja de tu vehículo se oye su puerta, desde su asiento y un momento después de la tuya, uno detrás de otro: los de tu banda, tus guardaespaldas, tu perro, el chófer cuando se baja y te deja el coche, los clientes del taxi, los heridos de la ambulancia, los viajeros del autobús, y tus amigos o los jugadores que suben contigo en línea. En una moto, una bici o un quad no hay puerta: suena el subir y el bajar. Con no, solo suenan tu puerta y la de quien te acompaña de la vida social, como antes.": [
+"juego/menus_juego.py"
+],
 "Con sí, que es lo de serie, cuando cae uno de tu banda (defendiendo un barrio, en una pelea o en un asalto), en el cementerio la funeraria le organiza el entierro: el coche fúnebre, las campanas, los tuyos, unas palabras que eliges, las flores y la tierra, por partes y con sonido. Despedirle sube tu ánimo y la lealtad de la banda; si pasan los días y nadie le despide, la banda lo nota. Con no, quien cae se va sin más, como antes. En un servidor en línea no hay.": [
 "juego/menus_juego.py"
 ],
@@ -16596,6 +16679,9 @@
 "juego/menus_juego.py"
 ],
 "Con sí, que es lo de serie, en los talleres se trabaja de mecánico jugando el turno: los coches llegan de uno en uno, el cliente cuenta la avería con sus palabras y la encuentras tú, de oído (arrancando, en una prueba por la calle), con la máquina de diagnosis o mirando; la reparación se hace paso a paso, con el elevador y la herramienta y la pieza buenas, elegidas de oído; entre coches hay teléfono, pedidos y compañeros; y clientes con prisa, tacaños, desconfiados, mayores o pandilleros. Paga base y prima, un contrato fijo de los talleres, y tu mano con la mecánica sube y abarata tus reparaciones. La grúa trae coches averiados de la carretera. En tu propio taller, el dinero es tuyo: mecánicos, máquinas, piezas, precios y fama, tus mejoras de tuneo montadas por ti, coches restaurados y, de noche, el desguace clandestino con su riesgo de redada. El turno rápido de ayudante sigue estando. Con no, los talleres son lo que eran. En un servidor en línea se trabaja de mecánico con su nómina, pero tu propio taller es solo sin conexión.": [
+"juego/menus_juego.py"
+],
+"Con sí, que es lo de serie, las motos que llegan en la 1.8.3 (la deportiva Rayo Negro, la custom Bisonte, la trail Lince, el ciclomotor Hormiga de reparto y la eléctrica Voltio) circulan en el tráfico y aparecen aparcadas por los barrios. Con no, solo se compran en las tiendas de motos y no salen por la calle.": [
 "juego/menus_juego.py"
 ],
 "Con sí, que es lo de serie, lo que sacas con la caña y no es un pez, como una bota vieja o un neumático, va a una bolsa de basura que se deja en un contenedor del puerto o de la lonja: la cooperativa paga un poco o, si no cobras, sube tu prestigio. En el puerto, en la lonja, en los muelles y en los puntos de pesca hay trabajo de limpieza, pagado o de voluntario. Cada zona de agua tiene lo limpia que está: cuanto más limpia, menos basura y más peces buenos; si nadie limpia, empeora un poco cada día. La radio lo cuenta. Con no, todo es como antes: la basura no vale nada y desaparece. En un servidor en línea la basura y la limpieza no se pagan: se hacen de voluntario.": [
@@ -17784,6 +17870,9 @@
 "Corres más y apuntas mejor durante minuto y medio. Luego llega el bajón, y engancha mucho.": [
 "data/datos/adultos.json"
 ],
+"Corriendo con Mayúsculas se gasta el aliento, y andando o parad[o|a] se recupera. Cuando se acaba pasas a andar sol[o|a], el juego lo dice y se oye tu respiración agitada; cuando te recuperas, lo dice y puedes volver a correr. Con normal, que es lo de serie, aguantas corriendo cerca de un minuto, más con la habilidad de resistencia, en forma o huyendo de la policía, y menos con kilos de más o con una lesión. Con poco te cansas antes y te recuperas más despacio; con mucho, al revés. Con sin cansancio se corre como siempre, sin límite. La V dice el aliento que te queda. Caminar solo con la U sigue funcionando: si te cansas, anda en vez de correr.": [
+"juego/menus_juego.py"
+],
 "Corriendo, tú vas a seis.": [
 "editor/esquema_policia.py"
 ],
@@ -18698,6 +18787,9 @@
 "Custodia.": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"Custom Bisonte": [
+"data/datos/vehiculos.json"
+],
 "Cutículas, lima y dos capas de esmalte del color que elijas. Manos de anuncio.": [
 "data/datos/vida_protagonista.json"
 ],
@@ -18820,6 +18912,9 @@
 "Cuánto más salen los peces de más valor con el sonar, por ciento": [
 "editor/esquema_foro_183.py"
 ],
+"Cuánto más se gasta con una lesión": [
+"editor/esquema_aliento_motos.py"
+],
 "Cuánto pagan hoy por la mercancía en cada barrio de esta localidad, y vender aquí lo que te sobra.": [
 "juego/tactica.py"
 ],
@@ -18875,6 +18970,9 @@
 ],
 "Cuánto se mueve la mira con cada pulsación": [
 "editor/esquema_ocio.py"
+],
+"Cuánto se recupera con una lesión": [
+"editor/esquema_aliento_motos.py"
 ],
 "Cuánto sube, por ciento": [
 "editor/esquema_trabajos_mundo.py"
@@ -19063,6 +19161,9 @@
 "juego/mando.py"
 ],
 "Cómo contestan las personas de la calle cuando les escribes lo que quieres: con el motor del juego o con una inteligencia artificial.": [
+"juego/menus_juego.py"
+],
+"Cómo de fuerte se oye tu respiración agitada cuando te falta el aliento. Suena desde tu personaje, más fuerte cuanto más cansad[o|a] estás. Con apagada no suena, y el juego sigue diciendo con palabras cuándo te cansas y cuándo te recuperas. Al cambiarla se oye una muestra.": [
 "juego/menus_juego.py"
 ],
 "Cómo empieza": [
@@ -19834,6 +19935,12 @@
 "Daño al vehículo si te falta velocidad o caes torcido": [
 "editor/esquema_vehiculos.py"
 ],
+"Daño con las caídas leves": [
+"editor/esquema_aliento_motos.py"
+],
+"Daño con las caídas realistas": [
+"editor/esquema_aliento_motos.py"
+],
 "Daño de cada acierto": [
 "editor/esquema_golpes.py",
 "editor/esquema_policia.py"
@@ -19850,6 +19957,9 @@
 "Daño de ese golpe": [
 "editor/esquema.py"
 ],
+"Daño de la caída": [
+"editor/esquema_aliento_motos.py"
+],
 "Daño de la explosión de una mina": [
 "editor/esquema_trucos.py"
 ],
@@ -19858,6 +19968,9 @@
 ],
 "Daño de más por cada enemigo abatido": [
 "editor/esquema_trucos.py"
+],
+"Daño de más por cada metro por segundo": [
+"editor/esquema_aliento_motos.py"
 ],
 "Daño de más: {dano}. Salud máxima de más: {salud}. Enemigos abatidos con el truco: {bajas}. Comidas sin hambre: {comidas}.": [
 "juego/trucos.py"
@@ -19895,6 +20008,9 @@
 "Daño que le hace al vehículo romperlo": [
 "editor/esquema_policia.py"
 ],
+"Daño que quita el casco, por ciento": [
+"editor/esquema_aliento_motos.py"
+],
 "Daño si caes contra un edificio": [
 "editor/esquema_vehiculos.py"
 ],
@@ -19919,6 +20035,9 @@
 "De 0 a 100. Con cero, cualquiera que te haya dado su número.": [
 "editor/esquema_ocio.py"
 ],
+"De 0 a 100. Con cero, solo al agotarte.": [
+"editor/esquema_aliento_motos.py"
+],
 "De 0 a 100: lo que afecta una toma en lo más fuerte. Varias tomas se juntan sin pasar nunca de 100.": [
 "editor/esquema_sustancias.py"
 ],
@@ -19927,6 +20046,9 @@
 ],
 "De 0 a 4. Se suma al del tatuaje.": [
 "editor/esquema_vida_protagonista.py"
+],
+"De 1 a 100, tras agotarte.": [
+"editor/esquema_aliento_motos.py"
 ],
 "De 1 a 100. Decide los goles, junto con la del rival y jugar en casa.": [
 "editor/esquema_estadio_universidad.py"
@@ -21802,6 +21924,9 @@
 "Desde un vehículo, solo con el truco de usar cualquier arma desde un vehículo.": [
 "juego/trucos_mundo.py"
 ],
+"Desde {a} metros por segundo, casco {b} por ciento": [
+"editor/esquema_aliento_motos.py"
+],
 "Desde {seccion} oyes algo raro: alguien se ha guardado algo.": [
 "juego/dependiente.py"
 ],
@@ -22052,6 +22177,9 @@
 ],
 "Después de irse o de ser derribado, si el jugador sigue con ese nivel de búsqueda.": [
 "editor/esquema.py"
+],
+"Después de la tuya.": [
+"editor/esquema_aliento_motos.py"
 ],
 "Después de lo de hoy, aquí hay más policías que pasajeros. Vuelve otro día.": [
 "juego/vuelo.py"
@@ -23051,6 +23179,9 @@
 "Dos chavales hablan de una carrera de coches de esta noche.": [
 "juego/sistemas.py"
 ],
+"Dos cilindros en V que retumban a golpes graves y desiguales: la custom Bisonte.": [
+"juego/catalogo_sonidos.py"
+],
 "Dos compañeros discuten por los turnos del fin de semana y los dos te miran a ti.": [
 "data/datos/vida.json"
 ],
@@ -23414,6 +23545,7 @@
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema_acustica.py",
+"editor/esquema_aliento_motos.py",
 "editor/esquema_banda_propia.py",
 "editor/esquema_defensa.py",
 "editor/esquema_estadio_universidad.py",
@@ -24745,6 +24877,12 @@
 "El alcalde solo aparece en la foto.": [
 "juego/respuestas_datos1.py"
 ],
+"El aliento": [
+"editor/esquema_aliento_motos.py"
+],
+"El aliento va de 0 a 100: con 1,6 se acaba en algo más de un minuto.": [
+"editor/esquema_aliento_motos.py"
+],
 "El almacén está precintado por la policía. Vuelve dentro de {dias}.": [
 "juego/imperio.py"
 ],
@@ -25267,11 +25405,19 @@
 "El carguero de la Roca del Diablo": [
 "data/datos/vida.json"
 ],
+"El casco": [
+"juego/catalogo_sonidos.py",
+"editor/esquema_aliento_motos.py"
+],
 "El casco de buzo": [
 "data/datos/museos.json"
 ],
 "El casco del viejo mercante, partido en dos y cubierto de algas.": [
 "data/datos/vida.json"
+],
+"El casco se lleva el golpe en la cabeza.": [
+"juego/motos.py",
+"data/datos/aliento_motos.json"
 ],
 "El casino. Si te atreves.": [
 "juego/respuestas_datos2.py"
@@ -26683,6 +26829,9 @@
 "El identificador de uno de los regímenes": [
 "editor/esquema_mejoras.py"
 ],
+"El identificador del objeto: casco_moto.": [
+"editor/esquema_aliento_motos.py"
+],
 "El imperio de Octavio Belmonte. Cara mientras él mande.": [
 "juego/bolsa.py",
 "data/datos/vida.json"
@@ -27983,6 +28132,9 @@
 "El roce de la arpillera y un golpe sordo y pesado: cargas un saco, o guardas tu cosecha.": [
 "juego/catalogo_sonidos.py"
 ],
+"El roce del acolchado y el clic de la hebilla: te pones o te quitas el casco al subir o bajar de una moto.": [
+"juego/catalogo_sonidos.py"
+],
 "El ruido de los neumáticos de tu vehículo. Suena más fuerte cuanto más corres.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -28694,6 +28846,9 @@
 ],
 "El vehículo que tienes fijado con la Q revienta. No vale con el tuyo.": [
 "data/datos/trucos.json"
+],
+"El vehículo queda en el suelo": [
+"editor/esquema_aliento_motos.py"
 ],
 "El vehículo sale a la calle, aparcado junto a la casa. Sigue siendo tuyo: no se pierde aunque te alejes.": [
 "juego/menus_juego.py"
@@ -29419,6 +29574,9 @@
 ],
 "Empiezas a ir un poco tocado": [
 "editor/esquema_sustancias.py"
+],
+"Empiezas a jadear. Te queda poco para tener que andar.": [
+"data/datos/aliento_motos.json"
 ],
 "Empiezas a jugar al momento, con el GPS marcando el bar donde empieza la historia. Las teclas están siempre en F1.": [
 "juego/menus_juego.py"
@@ -30746,6 +30904,7 @@
 "editor/esquema_vehiculos.py"
 ],
 "En metros por segundo.": [
+"editor/esquema_aliento_motos.py",
 "editor/esquema_vehiculos_calle.py",
 "editor/esquema_vehiculos_calle.py"
 ],
@@ -32503,6 +32662,9 @@
 ],
 "Es como declararte inocente, sin abrir la boca.": [
 "juego/menus_justicia.py"
+],
+"Es de dos ruedas, como una moto": [
+"editor/esquema_aliento_motos.py"
 ],
 "Es de noche y notas que alguien te sigue desde hace un rato. {situar}. Puedes alejarte deprisa, ir hacia un sitio con luz y gente o llamar al 112 desde el móvil. Si llevas el espray de defensa, empúñalo con la I.": [
 "data/datos/vida.json"
@@ -36589,6 +36751,7 @@
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema.py",
+"editor/esquema_aliento_motos.py",
 "editor/esquema_banda_propia.py",
 "editor/esquema_defensa.py",
 "editor/esquema_foro_183.py",
@@ -36956,6 +37119,9 @@
 "editor/esquema.py",
 "editor/esquema_limpieza.py",
 "editor/esquema_tactica.py"
+],
+"Frecuencia de la respiración al cansarte": [
+"juego/menus_juego.py"
 ],
 "Frecuencia entre las fracturas": [
 "editor/esquema_vehiculos_calle.py"
@@ -37578,6 +37744,18 @@
 ],
 "Gastas un paracaídas. Abajo te espera una diana: cuanto más cerca del centro tomes tierra, más puntos.": [
 "juego/acrobacias.py"
+],
+"Gasto con mucho aguante": [
+"editor/esquema_aliento_motos.py"
+],
+"Gasto con poco aguante": [
+"editor/esquema_aliento_motos.py"
+],
+"Gasto huyendo de la policía": [
+"editor/esquema_aliento_motos.py"
+],
+"Gasto {a} por segundo, aviso al {b}": [
+"editor/esquema_aliento_motos.py"
 ],
 "Gaviotas": [
 "juego/catalogo_sonidos.py"
@@ -41501,6 +41679,7 @@
 "editor/esquema.py"
 ],
 "Huecos: ": [
+"editor/esquema_aliento_motos.py",
 "editor/esquema_banda_propia.py",
 "editor/esquema_defensa.py",
 "editor/esquema_estadio_universidad.py",
@@ -41672,6 +41851,9 @@
 "Ibas en un grupo de misión: ": [
 "juego/enlinea.py"
 ],
+"Ibas sin casco y la cabeza se lleva lo suyo.": [
+"data/datos/aliento_motos.json"
+],
 "Id a la iglesia ese día, un rato antes, y elegid Celebrar vuestra boda.": [
 "juego/menus_iglesia.py"
 ],
@@ -41747,6 +41929,7 @@
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema_acustica.py",
+"editor/esquema_aliento_motos.py",
 "editor/esquema_banda_propia.py",
 "editor/esquema_banda_propia.py",
 "editor/esquema_banda_propia.py",
@@ -41883,6 +42066,12 @@
 ],
 "Identificador del barrio": [
 "editor/esquema_tactica.py"
+],
+"Identificadores de vehículos, uno por línea: el buggy tiene jaula.": [
+"editor/esquema_aliento_motos.py"
+],
+"Identificadores, uno por línea: Opciones, Las motos nuevas también por la calle.": [
+"editor/esquema_aliento_motos.py"
 ],
 "Idioma de las voces grabadas": [
 "juego/menus_juego.py"
@@ -42956,6 +43145,9 @@
 ],
 "Jacoba": [
 "data/mods/rocaviva.json"
+],
+"Jadeos rápidos, desde tu personaje: te falta el aliento de tanto correr. Cuanto más fuerte, más cansancio; cuando dejas de oírla, puedes volver a correr.": [
+"juego/catalogo_sonidos.py"
 ],
 "Jamón del bueno, malpensad[o|a]. Y no te entretengas, que te conozco.": [
 "data/datos/misiones.json"
@@ -44346,6 +44538,9 @@
 ],
 "La causa y la fianza": [
 "editor/esquema_justicia.py"
+],
+"La caída": [
+"editor/esquema_aliento_motos.py"
 ],
 "La caída de Varela": [
 "data/datos/misiones.json"
@@ -46450,6 +46645,9 @@
 "La resistencia menos el voltaje": [
 "data/datos/estadio_universidad.json"
 ],
+"La respiración": [
+"editor/esquema_aliento_motos.py"
+],
 "La respuesta buena": [
 "editor/esquema_museos.py"
 ],
@@ -47323,6 +47521,9 @@
 "Las curvas": [
 "data/datos/estadio_universidad.json"
 ],
+"Las de Clases de masa de los vehículos: moto y bici.": [
+"editor/esquema_aliento_motos.py"
+],
 "Las de casa, con su queso fundido.": [
 "juego/compra.py",
 "data/datos/vida.json"
@@ -47505,6 +47706,9 @@
 "Las montamos esta noche. Has salvado el pozo, y eso aquí no se olvida.": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"Las motos nuevas también por la calle": [
+"juego/menus_juego.py"
+],
 "Las motos pasan que parecen aviones.": [
 "juego/respuestas_datos1.py"
 ],
@@ -47578,6 +47782,13 @@
 "Las prisas no son buenas: se te estropea parte del lote y solo salen {n} {unidades} de {mercancia}. Llevas {total} de {cantidad}.": [
 "juego/tactica.py",
 "data/datos/tactica.json"
+],
+"Las puertas": [
+"editor/esquema_aliento_motos.py"
+],
+"Las puertas de los pasajeros: números": [
+"editor/esquema_aliento_motos.py",
+"editor/esquema_aliento_motos.py"
 ],
 "Las puertas están abiertas y suben {n} viajeros. Cuando acaben, ciérralas con {p} y arranca. ": [
 "juego/ferrocarril.py"
@@ -48569,8 +48780,14 @@
 "Les plantas cara": [
 "editor/esquema_honrado.py"
 ],
+"Lesiones con las caídas realistas": [
+"editor/esquema_aliento_motos.py"
+],
 "Lesiones de los atropellos": [
 "editor/esquema_vehiculos_calle.py"
+],
+"Lesiones que evita el casco, por ciento": [
+"editor/esquema_aliento_motos.py"
 ],
 "Lesión de un atropello": [
 "editor/esquema_vehiculos_calle.py"
@@ -48608,6 +48825,10 @@
 ],
 "Levantas las manos y gritas que te rindes. Los agentes dejan de disparar y vienen a por ti: no te muevas ni ataques. ": [
 "juego/calle.py"
+],
+"Levantas {vehiculo} del suelo.": [
+"juego/motos.py",
+"data/datos/aliento_motos.json"
 ],
 "Ley del asfalto": [
 "juego/extras2.py",
@@ -48834,6 +49055,7 @@
 "editor/accesibilidad/ayuda.py"
 ],
 "Listas": [
+"editor/esquema_aliento_motos.py",
 "editor/esquema_tactica.py"
 ],
 "Listo. Tu sonido se llama {nombre} y ya sale en las listas de sonidos, por ejemplo en el sonido de un arma, el motor o el claxon de un vehículo o el sonido propio de un lugar. Está en data, mods, sonidos: si compartes tu mod, comparte también ese archivo.": [
@@ -50261,6 +50483,9 @@
 "Lo legal: dos mil euros de recompensa y algo de fama. Nadie se queda con nada.": [
 "data/datos/misiones_extra2.json"
 ],
+"Lo levantas": [
+"editor/esquema_aliento_motos.py"
+],
 "Lo libras": [
 "editor/esquema_vuelo.py"
 ],
@@ -51430,6 +51655,9 @@
 ],
 "Lo que quieras, para la parroquia. Cuenta para tu prestigio, poco a poco, y para una penitencia de limosna o de devolver algo.": [
 "juego/menus_iglesia.py"
+],
+"Lo que quita siempre, sin casco.": [
+"editor/esquema_aliento_motos.py"
 ],
 "Lo que rebaja la pena, por ciento": [
 "editor/esquema_justicia.py"
@@ -55084,6 +55312,9 @@
 "Menos gente, pero gasta más en la barra.": [
 "data/datos/vida.json"
 ],
+"Menos mal que llevabas el casco puesto.": [
+"data/datos/aliento_motos.json"
+],
 "Mensaje": [
 "juego/catalogo_sonidos.py",
 "editor/accesibilidad/dialogos.py",
@@ -55930,6 +56161,9 @@
 ],
 "Metros que mide una curva, como poco": [
 "editor/esquema_tren.py"
+],
+"Metros que sales despedido": [
+"editor/esquema_aliento_motos.py"
 ],
 "Metros que sube o baja cada pulsación": [
 "editor/esquema_vuelo.py"
@@ -57222,6 +57456,12 @@
 "Motor de moto": [
 "juego/catalogo_sonidos.py"
 ],
+"Motor de moto custom": [
+"juego/catalogo_sonidos.py"
+],
+"Motor de moto eléctrica": [
+"juego/catalogo_sonidos.py"
+],
 "Motor de sonido: {v}": [
 "juego/menus_juego.py"
 ],
@@ -57266,10 +57506,13 @@
 "Motos para mensajeros de Nápoles.": [
 "data/datos/vida.json"
 ],
+"Motos que solo salen por la calle con su opción": [
+"editor/esquema_aliento_motos.py"
+],
 "Motos y Quads Sierra Alta": [
 "data/mods/penas_altas.json"
 ],
-"Motos, quads y vehículos de trabajo, nuevos y de ocasión.": [
+"Motos, quads y vehículos de trabajo, nuevos y de ocasión, y cascos para ir en moto.": [
 "data/datos/ciudad.json"
 ],
 "Moverse a pie y nadar": [
@@ -57470,6 +57713,18 @@
 ],
 "Multiplica el margen de la puntería: más alto, más fácil de dar recto.": [
 "editor/esquema_ocio.py"
+],
+"Multiplica esos segundos con la frecuencia lenta": [
+"editor/esquema_aliento_motos.py"
+],
+"Multiplica esos segundos con la frecuencia rápida": [
+"editor/esquema_aliento_motos.py"
+],
+"Multiplica la probabilidad de lesionarte.": [
+"editor/esquema_aliento_motos.py"
+],
+"Multiplica la velocidad mínima.": [
+"editor/esquema_aliento_motos.py"
 ],
 "Mundo vivo": [
 "servidor/opciones.py"
@@ -59971,6 +60226,9 @@
 "No puedes entrar en este servidor.": [
 "servidor/nucleo.py"
 ],
+"No puedes más: el pecho te arde y pasas a andar hasta recobrar el aliento.": [
+"data/datos/aliento_motos.json"
+],
 "No puedes pagar a tus guardaespaldas y se marchan.": [
 "juego/partida.py"
 ],
@@ -61755,6 +62013,9 @@
 "Objeto marcado en el GPS: ": [
 "juego/trucos.py"
 ],
+"Objeto que hace de casco": [
+"editor/esquema_aliento_motos.py"
+],
 "Objeto que hace falta y se gasta": [
 "editor/esquema_honrado.py"
 ],
@@ -62014,6 +62275,15 @@
 ],
 "Opciones restablecidas como vienen de serie. Se conservan tu idioma, tus servidores y tu nombre en la red. Algún cambio, como el motor de sonido, se nota al volver a abrir el juego.": [
 "juego/menus_juego.py"
+],
+"Opciones, Aguante al correr: mucho.": [
+"editor/esquema_aliento_motos.py"
+],
+"Opciones, Aguante al correr: poco.": [
+"editor/esquema_aliento_motos.py"
+],
+"Opciones, Caerse de la moto: leve. 1 es el normal.": [
+"editor/esquema_aliento_motos.py"
 ],
 "Opción": [
 "editor/esquema_honrado.py",
@@ -64147,6 +64417,9 @@
 ],
 "Pasaje: si el vuelo es tranquilo, hay gratificación; si es movido, descuento. ": [
 "juego/vuelo_pantalla.py"
+],
+"Pasajeros como mucho en una moto": [
+"editor/esquema_aliento_motos.py"
 ],
 "Pasan de lo que llevas encima al banco. El cajero admite hasta {tope} euros al día; para más, el banco. Si llevas menos, ingresas lo que lleves.": [
 "juego/menus_capo.py"
@@ -66385,6 +66658,9 @@
 "juego/noches.py",
 "data/datos/noches.json"
 ],
+"Por debajo de 1 aguantas más cuando te buscan.": [
+"editor/esquema_aliento_motos.py"
+],
 "Por debajo de 1 recibes menos daño.": [
 "editor/esquema.py"
 ],
@@ -66399,6 +66675,9 @@
 ],
 "Por debajo de esta velocidad se puede apagar el motor, en metros por segundo": [
 "editor/esquema.py"
+],
+"Por debajo de este aliento se avisa y se oye la respiración": [
+"editor/esquema_aliento_motos.py"
 ],
 "Por debajo de este estado, en por ciento, puede no arrancar": [
 "editor/esquema.py"
@@ -66471,6 +66750,9 @@
 ],
 "Por el eco de sus propios gritos.": [
 "data/datos/museos.json"
+],
+"Por encima de la velocidad mínima.": [
+"editor/esquema_aliento_motos.py"
 ],
 "Por encima de los hombros, recta y con las puntas igualadas. Va con todo.": [
 "data/datos/vida_protagonista.json"
@@ -67614,6 +67896,9 @@
 "Probabilidad de inspección al embarcar, por ciento": [
 "editor/esquema_imperio.py"
 ],
+"Probabilidad de lesionarte, por ciento": [
+"editor/esquema_aliento_motos.py"
+],
 "Probabilidad de marearse con mala mar, por ciento": [
 "editor/esquema_trabajos_mundo.py"
 ],
@@ -68319,6 +68604,12 @@
 ],
 "Puertas cerradas.": [
 "juego/ferrocarril.py"
+],
+"Puertas como mucho en un coche": [
+"editor/esquema_aliento_motos.py"
+],
+"Puertas de los pasajeros": [
+"juego/menus_juego.py"
 ],
 "Puertas numeradas y pasos rápidos.": [
 "juego/sistemas.py"
@@ -70251,6 +70542,9 @@
 "data/datos/gente.json",
 "data/datos/vida.json"
 ],
+"Rayo Negro deportiva": [
+"data/datos/vehiculos.json"
+],
 "Raúl Pastor": [
 "data/datos/estadio_universidad.json"
 ],
@@ -70880,6 +71174,15 @@
 "Recupera cincuenta puntos de salud. Se usa con la tecla Z.": [
 "data/datos/armas.json"
 ],
+"Recuperación con mucho aguante": [
+"editor/esquema_aliento_motos.py"
+],
+"Recuperación con poco aguante": [
+"editor/esquema_aliento_motos.py"
+],
+"Recuperación de más por cada nivel de resistencia": [
+"editor/esquema_aliento_motos.py"
+],
 "Recuperado: el GPS vuelve a guiarte a {nombre}.": [
 "juego/destinos.py"
 ],
@@ -70898,6 +71201,13 @@
 ],
 "Recuperas diez de salud y, con la vida realista, se te quita casi toda la sed.": [
 "juego/menus_juego.py"
+],
+"Recuperas el aliento": [
+"editor/esquema_aliento_motos.py"
+],
+"Recuperas el aliento: ya puedes volver a correr.": [
+"juego/aliento.py",
+"data/datos/aliento_motos.json"
 ],
 "Recuperas la casa": [
 "editor/esquema.py"
@@ -71548,6 +71858,9 @@
 ],
 "Respira hondo. Ahora escríbeme algo bonito.": [
 "data/datos/vida_protagonista.json"
+],
+"Respiración agitada": [
+"juego/catalogo_sonidos.py"
 ],
 "Respiras hondo y le contestas con educación. Se queda sin argumentos.": [
 "juego/dependiente.py"
@@ -75283,6 +75596,12 @@
 "Segundos entre una pasada y otra de recoger lo suelto": [
 "editor/esquema_trucos.py"
 ],
+"Segundos entre una puerta y la siguiente": [
+"editor/esquema_aliento_motos.py"
+],
+"Segundos entre una respiración y la siguiente": [
+"editor/esquema_aliento_motos.py"
+],
 "Segundos entre una tos de quien lo recibe y la siguiente": [
 "editor/esquema_defensa.py"
 ],
@@ -75300,6 +75619,9 @@
 ],
 "Segundos hasta el verde, como mucho": [
 "editor/esquema_tren.py"
+],
+"Segundos hasta la primera puerta": [
+"editor/esquema_aliento_motos.py"
 ],
 "Segundos hasta que llega el primero": [
 "editor/esquema_policia.py"
@@ -75583,6 +75905,9 @@
 ],
 "Según la ley de Ohm, ¿qué es la intensidad?": [
 "data/datos/estadio_universidad.json"
+],
+"Según la opción": [
+"editor/esquema_aliento_motos.py"
 ],
 "Según los planos, hay una sala de válvulas en la desaladora. Con la llave maestra se abre el ramal del Cauce entero, sin contador.": [
 "data/mods/bahia_del_ocaso.json"
@@ -76708,6 +77033,9 @@
 "Sin alias: te llaman por tu nombre.": [
 "juego/sistemas.py"
 ],
+"Sin aliento: {n} por ciento, andas hasta recuperarte.": [
+"juego/aliento.py"
+],
 "Sin arriesgar nada.": [
 "data/datos/vida.json"
 ],
@@ -76725,6 +77053,13 @@
 ],
 "Sin carné": [
 "juego/biblioteca.py"
+],
+"Sin casco": [
+"editor/esquema_aliento_motos.py"
+],
+"Sin casco, el golpe es mucho peor.": [
+"juego/motos.py",
+"data/datos/aliento_motos.json"
 ],
 "Sin cobrar, para que no acaben en la calle. Baja tu fama en la calle unos {fama} puntos sin tocar tu prestigio ni tu empleo, y los vecinos lo ven con buenos ojos. Una vez al día. Sirve si la fama te ha subido sin buscarla: con mucho prestigio y algo de fama, el barrio empieza a sospechar que llevas una doble vida.": [
 "juego/menus_vida.py"
@@ -76903,6 +77238,9 @@
 ],
 "Sin práctica. Con cero, solo con la práctica.": [
 "editor/esquema.py"
+],
+"Sin puerta ni cinturón; si te caes al chocar, sales despedido. Las motos con motor de moto, custom, eléctrico o de bici ya lo son.": [
+"editor/esquema_aliento_motos.py"
 ],
 "Sin puntos": [
 "editor/esquema_vehiculos.py"
@@ -77252,6 +77590,9 @@
 ],
 "Solo con la reconquista de barrios. Sube con la fuerza de la banda y si os lleváis mal.": [
 "editor/esquema.py"
+],
+"Solo con los atropellos realistas puestos.": [
+"editor/esquema_aliento_motos.py"
 ],
 "Solo con los sucesos activados.": [
 "editor/esquema.py"
@@ -79543,6 +79884,9 @@
 "Te buscan pero no te ven: sigue así unos segundos y los despistarás. Más agudo, es el helicóptero el que no te ve.": [
 "juego/catalogo_sonidos.py"
 ],
+"Te caes": [
+"editor/esquema_aliento_motos.py"
+],
 "Te caes de sueño. En la mina, así, no te dejan bajar: duerme antes.": [
 "juego/trabajos_mundo.py"
 ],
@@ -79970,6 +80314,13 @@
 ],
 "Te falta concentración: {int} por ciento. Se recupera sola.": [
 "juego/partida.py"
+],
+"Te falta el aliento": [
+"editor/esquema_aliento_motos.py"
+],
+"Te falta el aliento: si sigues corriendo, tendrás que parar.": [
+"juego/aliento.py",
+"data/datos/aliento_motos.json"
 ],
 "Te falta {_junta}": [
 "juego/menus_cocina.py"
@@ -80689,9 +81040,16 @@
 "Te pones de pie después de estar agachado.": [
 "juego/catalogo_sonidos.py"
 ],
+"Te pones el casco": [
+"editor/esquema_aliento_motos.py"
+],
 "Te pones el casco, enciendes la lámpara y entras en la jaula con los compañeros del turno. La reja se cierra y bajáis al pozo: {metros} metros, a la planta {planta}.": [
 "juego/trabajos_mundo.py",
 "data/datos/trabajos_mundo.json"
+],
+"Te pones el casco.": [
+"juego/motos.py",
+"data/datos/aliento_motos.json"
 ],
 "Te pones el delantal y te colocas detrás del mostrador de {lugar}. La jornada empieza.": [
 "data/datos/vida.json"
@@ -80868,6 +81226,13 @@
 ],
 "Te quedas sin abogado": [
 "editor/esquema_honrado.py"
+],
+"Te quedas sin aliento": [
+"editor/esquema_aliento_motos.py"
+],
+"Te quedas sin aliento y no puedes correr más: andas hasta recuperarte.": [
+"juego/aliento.py",
+"data/datos/aliento_motos.json"
 ],
 "Te quedas sin gasóleo en el mar": [
 "editor/esquema_foro_183.py"
@@ -82904,6 +83269,9 @@
 "Tono de altitud": [
 "juego/catalogo_sonidos.py"
 ],
+"Tono de la respiración de una protagonista": [
+"editor/esquema_aliento_motos.py"
+],
 "Tono de la voz de Windows": [
 "juego/menus_juego.py"
 ],
@@ -83225,6 +83593,9 @@
 ],
 "Traición por debajo de {get} de lealtad; el banco admite {get2} euros al día de dinero negro": [
 "editor/esquema.py"
+],
+"Trail Lince": [
+"data/datos/vehiculos.json"
 ],
 "Traje de tres piezas": [
 "data/datos/vida.json"
@@ -85413,6 +85784,9 @@
 "Un casco de cobre con tres ventanillas, de cuando se bajaba al fondo con una manguera de aire desde la barca.": [
 "data/datos/museos.json"
 ],
+"Un casco integral. Te lo pones solo al subir a una moto, una bici, un quad o un scooter, y te lo quitas al bajar. Si te caes, el golpe hace mucho menos daño y es más difícil romperte algo. Se vende en las tiendas de motos.": [
+"data/datos/armas.json"
+],
 "Un cazador furtivo anda matando los ciervos del valle de Fuentefría.": [
 "data/datos/misiones_extra2.json"
 ],
@@ -85448,6 +85822,9 @@
 ],
 "Un chorro que empapa a alguien": [
 "juego/catalogo_sonidos.py"
+],
+"Un ciclomotor pequeño con su caja de reparto atrás. Lento y barato, gasta casi nada y cabe en cualquier sitio.": [
+"data/datos/vehiculos.json"
 ],
 "Un cine al aire libre con sillas de tijera.": [
 "data/mods/bahia_del_ocaso.json"
@@ -85889,6 +86266,9 @@
 "data/datos/vida.json"
 ],
 "Un golpe seco y el metal de la portería que vibra: un disparo al palo.": [
+"juego/catalogo_sonidos.py"
+],
+"Un golpe seco, la chapa y el plástico que se arrastran por el asfalto: has chocado en moto y te has caído.": [
 "juego/catalogo_sonidos.py"
 ],
 "Un golpe seco: te has comido la topera del final de la vía.": [
@@ -86947,6 +87327,9 @@
 "Un zumbador grave: has fallado la pregunta.": [
 "juego/catalogo_sonidos.py"
 ],
+"Un zumbido limpio que sube con la velocidad, casi sin ruido: la moto eléctrica Voltio.": [
+"juego/catalogo_sonidos.py"
+],
 "Un {coche} averiado en la cuneta, con las luces de emergencia. {conductor}: «{sintoma}».": [
 "juego/talleres.py",
 "data/datos/talleres.json"
@@ -87365,6 +87748,9 @@
 "Una crupier del casino está dispuesta a contarlo todo. Tiene miedo, y con razón. Ve a buscarla al cine de verano y tráemela aquí.": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"Una custom de horquilla larga y manillar alto. Va sin prisa, retumbando: su motor de dos cilindros se oye llegar desde lejos.": [
+"data/datos/vehiculos.json"
+],
 "Una de cal y otra de arena": [
 "data/datos/misiones_extra2.json"
 ],
@@ -87376,6 +87762,9 @@
 ],
 "Una decisión del jugador, con consecuencias": [
 "editor/esquema.py"
+],
+"Una deportiva de carenado afilado: acelera más que casi cualquier coche y frena en un palmo, pero al primer error vuelas. Con casco, mejor.": [
+"data/datos/vehiculos.json"
 ],
 "Una deuda con el banco": [
 "data/datos/estadio_universidad.json"
@@ -87858,11 +88247,17 @@
 "Una misión corta, cada vez distinta, en la ciudad en la que estés: asaltas el escondite donde se están rehaciendo. Si la cumples, pierden el {entero} por ciento de su fuerza, cuenta como una derrota y, si eran ellos quienes preparaban un asalto, se suspende. Hace falta que tengan fuerza bastante para tener escondite, y no se puede repetir contra la misma banda hasta pasados {_dias}. Si tienes una tregua con ellos, la rompes.": [
 "juego/reconquista.py"
 ],
+"Una moto de aventura con depósito grande: tan cómoda en la carretera como en la tierra, la hierba o la arena, donde no se frena.": [
+"data/datos/vehiculos.json"
+],
 "Una moto de monte aligerada. Sube las cuestas de Los Miradores como si fueran llanas, y se rompe con poco.": [
 "data/mods/bahia_del_ocaso.json"
 ],
 "Una moto de reparto con un cajón detrás. Con la tecla J haces de mensajero.": [
 "data/mods/oficios_y_recados.json"
+],
+"Una moto eléctrica: no ruge, solo zumba, así que la gente casi no la oye llegar. La batería se carga en los surtidores, como el combustible.": [
+"data/datos/vehiculos.json"
 ],
 "Una moto ligera de tacos para los caminos de la sierra y las cuestas del Casco Viejo.": [
 "data/mods/rocaviva.json"
@@ -88728,6 +89123,7 @@
 "editor/esquema_policia.py"
 ],
 "Una por línea; se dice una al azar. ": [
+"editor/esquema_aliento_motos.py",
 "editor/esquema_banda_propia.py",
 "editor/esquema_defensa.py",
 "editor/esquema_estadio_universidad.py",
@@ -88776,6 +89172,9 @@
 ],
 "Una publicación. Lo que pasa de verdad en la ciudad suele estar aquí antes que en la tele.": [
 "juego/menus_vida_prot.py"
+],
+"Una puerta cada {a} segundos": [
+"editor/esquema_aliento_motos.py"
 ],
 "Una puerta cerrada. Mejor no preguntar.": [
 "juego/sistemas.py"
@@ -89664,6 +90063,9 @@
 "Va hacia {destino}. ": [
 "juego/ferrocarril.py"
 ],
+"Va igual por tierra, hierba y arena": [
+"editor/esquema_aliento_motos.py"
+],
 "Va incluido en lo que le pagas: el reportaje no sale.": [
 "juego/honrado.py"
 ],
@@ -90170,6 +90572,13 @@
 "Vas por {planta}, {a} de {n}: quedan {r} ramas con fruto; la siguiente suena {donde}. Llevas {kg} kilos.": [
 "juego/faenas.py"
 ],
+"Vas sin casco": [
+"editor/esquema_aliento_motos.py"
+],
+"Vas sin casco: si te caes, te harás mucho más daño. Se venden en las tiendas de motos.": [
+"juego/motos.py",
+"data/datos/aliento_motos.json"
+],
 "Vas tarde: este paquete ya no tiene propina.": [
 "juego/trabajos.py"
 ],
@@ -90566,6 +90975,9 @@
 "Vehículos que compra cada desguace al día": [
 "editor/esquema.py"
 ],
+"Vehículos que no te tiran": [
+"editor/esquema_aliento_motos.py"
+],
 "Vehículos que puede llevar": [
 "editor/esquema.py"
 ],
@@ -90675,6 +91087,12 @@
 "Velocidad desde la que rompe huesos": [
 "editor/esquema_vehiculos_calle.py"
 ],
+"Velocidad desde la que te caes al chocar": [
+"editor/esquema_aliento_motos.py"
+],
+"Velocidad desde la que te puedes lesionar": [
+"editor/esquema_aliento_motos.py"
+],
 "Velocidad máxima con la manguera abierta": [
 "editor/esquema_vehiculos_calle.py"
 ],
@@ -90698,6 +91116,12 @@
 ],
 "Velocidad máxima: {kmh} kilómetros por hora.": [
 "juego/ficha_vehiculo.py"
+],
+"Velocidad para caerte con las caídas leves": [
+"editor/esquema_aliento_motos.py"
+],
+"Velocidad para caerte con las caídas realistas": [
+"editor/esquema_aliento_motos.py"
 ],
 "Velocidad para romperlo, en metros por segundo": [
 "editor/esquema_policia.py"
@@ -91064,6 +91488,9 @@
 ],
 "Viaje en taxi: bajada de bandera, a la que se suma la distancia": [
 "data/datos/vida.json"
+],
+"Viajeros que bajan o suben en cada parada del autobús": [
+"editor/esquema_aliento_motos.py"
 ],
 "Viajeros que suben en cada parada, como poco": [
 "editor/esquema_tren.py"
@@ -91530,6 +91957,15 @@
 "Volquetes, motos de monte, berlinas y todoterrenos para la sierra.": [
 "data/mods/rocaviva.json"
 ],
+"Voltio eléctrica": [
+"data/datos/vehiculos.json"
+],
+"Volumen con la respiración alta": [
+"editor/esquema_aliento_motos.py"
+],
+"Volumen con la respiración baja": [
+"editor/esquema_aliento_motos.py"
+],
 "Volumen de avisos y balizas": [
 "juego/menus_juego.py"
 ],
@@ -91552,6 +91988,9 @@
 "editor/esquema.py"
 ],
 "Volumen de la radio y la música": [
+"juego/menus_juego.py"
+],
+"Volumen de la respiración al cansarte": [
 "juego/menus_juego.py"
 ],
 "Volumen de la voz de Windows": [
@@ -92994,6 +93433,9 @@
 "Ya que nos entendemos: esta noche salen tres cisternas que no deben cruzarse con nadie. Abra usted camino.": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"Ya respiras mejor: puedes correr otra vez.": [
+"data/datos/aliento_motos.json"
+],
 "Ya sabes algo de {dueno}": [
 "juego/locales.py"
 ],
@@ -93069,6 +93511,9 @@
 ],
 "Ya tienes carné: el número {n}.": [
 "juego/biblioteca.py"
+],
+"Ya tienes casco: te lo pones solo al subir a una moto.": [
+"juego/motos.py"
 ],
 "Ya tienes consola.": [
 "juego/menus_vida_prot.py"
@@ -94014,6 +94459,9 @@
 "alquilar escopeta y cartuchos, {v}": [
 "juego/ocio.py"
 ],
+"alta, más fuerte": [
+"juego/menus_juego.py"
+],
 "alta: se nota movimiento raro por sus calles": [
 "juego/reconquista.py"
 ],
@@ -94061,6 +94509,9 @@
 ],
 "anuncios en las redes": [
 "data/datos/vida.json"
+],
+"apagada, sin respiración": [
+"juego/menus_juego.py"
 ],
 "apagada: está averiada": [
 "juego/ferrocarril.py"
@@ -94275,6 +94726,9 @@
 ],
 "baja el ánimo": [
 "juego/compra.py"
+],
+"baja, más suave": [
+"juego/menus_juego.py"
 ],
 "baja: las bandas siguen lamiéndose las heridas, hasta el día {calma}": [
 "juego/reconquista.py"
@@ -99210,11 +99664,17 @@
 "lenta": [
 "juego/combate.py"
 ],
+"lenta, se oye menos a menudo": [
+"juego/menus_juego.py"
+],
 "levanta el veto": [
 "servidor/nucleo.py"
 ],
 "levanta las manos despacio": [
 "data/datos/gente.json"
+],
+"leve, menos daño y sin lesiones": [
+"juego/menus_juego.py"
 ],
 "leyenda": [
 "juego/vida.py"
@@ -99769,6 +100229,9 @@
 "mucho trabajo|trabajas mucho|te gusta tu trabajo|que tal el trabajo|como va el trabajo|el curro|tu jefe|te pagan bien|cuanto ganas|el sueldo|cobras": [
 "juego/respuestas_datos1.py"
 ],
+"mucho, aguantas corriendo largo rato": [
+"juego/menus_juego.py"
+],
 "mucho, con la explicación de cada opción": [
 "juego/menus_juego.py"
 ],
@@ -100124,6 +100587,10 @@
 "juego/mundo.py"
 ],
 "normal": [
+"juego/menus_juego.py",
+"juego/menus_juego.py",
+"juego/menus_juego.py",
+"juego/menus_juego.py",
 "juego/menus_juego.py",
 "juego/menus_juego.py",
 "juego/menus_vida_prot.py",
@@ -100526,6 +100993,9 @@
 "poco, sin recordar las teclas": [
 "juego/menus_juego.py"
 ],
+"poco, te cansas enseguida": [
+"juego/menus_juego.py"
+],
 "polaco": [
 "juego/i18n.py"
 ],
@@ -100886,6 +101356,9 @@
 "raro": [
 "juego/imperio.py"
 ],
+"realista, más daño y más lesiones": [
+"juego/menus_juego.py"
+],
 "rebelde": [
 "editor/esquema_vida_protagonista.py"
 ],
@@ -101104,6 +101577,9 @@
 "rápida": [
 "juego/combate.py"
 ],
+"rápida, se oye más a menudo": [
+"juego/menus_juego.py"
+],
 "s": [
 "juego/golpes.py"
 ],
@@ -101302,6 +101778,12 @@
 ],
 "sin barba": [
 "juego/vida_protagonista.py"
+],
+"sin cansancio, corres sin límite como antes": [
+"juego/menus_juego.py"
+],
+"sin caída, como en un coche": [
+"juego/menus_juego.py"
 ],
 "sin cifrado": [
 "servidor/nucleo.py"
@@ -103131,6 +103613,10 @@
 ],
 "{Nombre} se lleva un chorro de agua y sale corriendo.": [
 "data/datos/vehiculos_calle.json"
+],
+"{Vehiculo} se queda en el suelo, de lado. Acércate y pulsa F para levantar {vehiculo} y volver a subir.": [
+"juego/motos.py",
+"data/datos/aliento_motos.json"
 ],
 "{Vehiculo} te arrolla a toda velocidad. El golpe es brutal y todo se apaga.": [
 "juego/vehiculos_calle.py",
@@ -106481,6 +106967,7 @@
 "juego/menus_juego.py",
 "juego/menus_lugares.py",
 "juego/menus_lugares.py",
+"juego/motos.py",
 "juego/tuneo.py"
 ],
 "{nombre}: {precio} euros la unidad.{extra} Llevas {get}. Tienes {dinero} euros": [
@@ -110202,6 +110689,10 @@
 "juego/vehiculos_calle.py",
 "data/datos/vehiculos_calle.json"
 ],
+"¡Te caes de {vehiculo}! Sales despedid[o|a] y ruedas por el asfalto.": [
+"juego/motos.py",
+"data/datos/aliento_motos.json"
+],
 "¡Te disparan! ": [
 "juego/combate.py"
 ],
@@ -110380,6 +110871,9 @@
 ],
 "¡{Vehiculo} se te lleva por delante!": [
 "data/datos/vehiculos_calle.json"
+],
+"¡{Vehiculo} se va al suelo y tú sales volando por encima del manillar!": [
+"data/datos/aliento_motos.json"
 ],
 "¡{banda} asalta {barrio}!": [
 "juego/reconquista.py",

@@ -523,7 +523,7 @@ def test_datos_editor_y_sonidos(app):
     S = sintesis.generar()
     for n in NUEVOS:
         assert n in S and n in catalogo_sonidos.FICHAS, n
-    assert sintesis.VERSION_CACHE >= 43 and len(S) == 574
+    assert sintesis.VERSION_CACHE >= 43 and len(S) == 579
     for pack in ("por_defecto", "alternativo", "envolvente", "realista", "retro"):
         carpeta = os.path.join(rutas.DATA, "sonidos", pack)
         assert all(os.path.exists(os.path.join(carpeta, n + ".flac")) for n in NUEVOS), pack
@@ -550,7 +550,7 @@ def test_los_mods_mezclan_la_estetica_y_las_personas_por_id(app):
 def test_la_huella_del_mundo_del_servidor_no_cambia(robot):
     from juego import enlinea
     p = _partida(robot)
-    assert enlinea.huella_datos(p.datos) == "153fd370ade3797f"
+    assert enlinea.huella_datos(p.datos) == "1d0b33876ae40ff3"
 
 
 def test_las_opciones_y_su_ayuda_siguen(robot):

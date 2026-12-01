@@ -78,6 +78,9 @@ from .detenidos import Detenidos
 from .astillero import Astillero
 from .espectaculos import Espectaculos
 from .funeraria import Funeraria
+from .aliento import Aliento
+from .motos import Motos, dos_ruedas
+from .pasajeros import Pasajeros
 
 UMBRAL_ESTRELLAS = [1, 4, 8, 13, 20]
 
@@ -126,7 +129,7 @@ def migrar(d):
 class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3, Adultos, Vida, Online, EnLinea, Charla, Intimidad, Necesidades, Azar, Combustible, Realismo, MisVehiculos, Calle, Guerra,
               Domicilio, Atracos, Golpes, Vuelo, Pactos, Contratos, Reacciones, Convivencia, Agente, Compra, Reconquista, Escolta, Destinos, Honrado,
               Alquiler, Mochila, Bolsa, Capo, Imperio, Persecucion, Recompensas, Tuneo, Acrobacias, Escuelas, Pecios, Limpieza, Tactica, Defensa, Iglesias, Estadio, Universidad, Biblioteca, TrabajosMundo, Museos, Justicia, Talleres, TallerRed, BandaPropia, VehiculosCalle, VidaProtagonista,
-              Ceder, Divorcio, RoboGuardias, Trucos, Detenidos, Astillero, Espectaculos, Funeraria):
+              Ceder, Divorcio, RoboGuardias, Trucos, Detenidos, Astillero, Espectaculos, Funeraria, Aliento, Motos, Pasajeros):
     pausa_mundo = False
 
     def __init__(self, app, guardado=None, personaje=None):
@@ -1274,7 +1277,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
     def corriendo_ahora(self):
         """¿Corre? Con la tecla mantenida o, si el jugador lo prefiere, encendido con una pulsación."""
         t = self.app.teclas
-        if self.j.agachado or not self.vc_puede_correr():           # con una pierna o las costillas rotas no se corre (vehiculos_calle.py)
+        if self.j.agachado or not self.vc_puede_correr() or self.al_sin_aliento():      # con una pierna o las costillas rotas no se corre (vehiculos_calle.py), ni sin aliento (aliento.py)
             return False
         if self.cfg["correr_alternar"]:
             return bool(getattr(self, "correr_fijo", False))
@@ -1378,6 +1381,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
             t += tr(" Tienes síndrome de abstinencia.")
         t += self.necesidades_txt()
         t += self.vc_estado_txt()                                # una pierna rota, una herida que sangra (vehiculos_calle.py)
+        t += self.al_estado_txt()                                # el aliento, si te falta (aliento.py)
         if self.truco_espiritu_txt():                            # el Espíritu de los trucos (trucos.py)
             t += " " + self.truco_espiritu_txt()
         if self.modo_adulto() and self.estado_intimo_txt():
@@ -2062,6 +2066,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         if movido <= 0:
             return
         j.stats["metros_pie"] += movido
+        self.al_marcar(correr)                                   # corriendo gasta aliento; andando lo recupera (aliento.py)
         if correr:
             self.ganar_xp("resistencia", movido / 25.0)
         self.dist_paso += movido
@@ -2306,6 +2311,8 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.actualizar_limpieza(dt)                             # quien tira basura cerca del agua (limpieza.py)
         self.actualizar_tactica(dt)                              # el teléfono de los receptadores (tactica.py)
         self.actualizar_vehiculos_calle(dt)                      # lesiones, fuegos, bomberos, manguera, grúa y coches parados (vehiculos_calle.py)
+        self.actualizar_aliento(dt)                              # cansarse al correr (aliento.py)
+        self.actualizar_pasajeros(dt)                            # las puertas de los que suben y bajan contigo (pasajeros.py)
         self.actualizar_defensa(dt)                              # el gas pimienta: quien lo ha recibido tose hasta que se le pasa (defensa.py)
         self.actualizar_iglesias(dt)                             # las campanas de misa y la banda de la procesión (iglesias.py)
         self.actualizar_vida_prot(dt)                            # lo que comenta la gente de tu aspecto y tus otros protagonistas en la calle
@@ -2346,7 +2353,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
             self.mez.obstaculos = [v for v in self.vehiculos if v is not j.veh and not v.muerto
                                    and abs(v.x - x) < 120 and abs(v.y - y) < 120
                                    and not v.modelo.get("vuela") and not v.modelo.get("barco")
-                                   and v.modelo.get("motor") not in ("motor_bici", "motor_moto")]
+                                   and not dos_ruedas(v.modelo)]
         # dónde suena todo: el eco del barrio, y la altura si vas volando: los dos motores alejan con ella la calle
         # (efectos y ambiente), y el envolvente además la pone por debajo
         from .audio_al import entorno_de
@@ -2613,7 +2620,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
             self.noche_canal.parar()
             self.noche_canal = None
         veh = self.j.veh
-        cabina = veh and veh.modelo["motor"] not in ("motor_bici", "motor_moto") and not veh.modelo.get("barco") and veh.modelo["id"] != "descapotable"
+        cabina = veh and not dos_ruedas(veh.modelo) and not veh.modelo.get("barco") and veh.modelo["id"] != "descapotable"
         # la lluvia de siempre (la del pack), apagada dentro de un coche, y encima una capa floja de dónde cae (acustica.json)
         from .acustica import lluvia as lluvia_sobre
         capa = lluvia_sobre(cabina, self.mundo.superficie(x, y))
@@ -2719,7 +2726,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
                 pos = (m.carril("V", ii, d), vy)
             if math.hypot(pos[0] - x, pos[1] - y) > 90 and m.cruce(pos[0], pos[1], 14) is None and \
                all(o.dist(pos[0], pos[1]) > 25 for o in self.vehiculos):
-                ids = [i for i in m.barrio(pos[0], pos[1])["vehiculos"] if i in self.modelos] or ["utilitario"]
+                ids = [i for i in m.barrio(pos[0], pos[1])["vehiculos"] if i in self.modelos and self.mt_en_calle(i)] or ["utilitario"]
                 v = Vehiculo(self.modelos[random.choice(ids)], pos[0], pos[1], d, "trafico")
                 v.ocupado = True
                 v.vel = v.vel_obj = random.uniform(9, 13)
@@ -2732,7 +2739,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
             if abs(pl["x"] - x) < 130 and abs(pl["y"] - y) < 130:
                 if any(o.dist(pl["x"], pl["y"]) < 5 for o in mios):      # en esa plaza hay aparcado un vehículo tuyo
                     continue
-                ids = [i for i in m.barrio(pl["x"], pl["y"])["vehiculos"] if i in self.modelos] or ["utilitario"]
+                ids = [i for i in m.barrio(pl["x"], pl["y"])["vehiculos"] if i in self.modelos and self.mt_en_calle(i)] or ["utilitario"]
                 mod = desguace.modelo_de_plaza(self, pl, ids, m.id)      # cada día, otro: los caros, menos (desguace.py)
                 if mod is None:                                          # hoy esta plaza amanece vacía
                     self.plazas_usadas.add(pl["id"])

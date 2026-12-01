@@ -96,7 +96,7 @@ CODIGO_VUELVE = 75                                    # código con el que termi
 # La clase de masa de los vehículos que atropellan a otro jugador (como data/datos/vehiculos_calle.json); los demás, un coche
 CLASE_ATROPELLO = {**{m: "pesado" for m in ("camion", "autobus", "bomberos", "grua", "blindado", "monster", "tractor")},
                    **{m: "furgoneta" for m in ("furgoneta", "todoterreno", "pickup", "ambulancia", "furgon_asalto", "caravana", "heladero", "limusina")},
-                   **{m: "moto" for m in ("moto", "cross", "scooter", "quad", "buggy")}, "bici": "bici"}
+                   **{m: "moto" for m in ("moto", "cross", "scooter", "quad", "buggy", "moto_rayo", "chopper", "trail", "ciclomotor", "moto_electrica")}, "bici": "bici"}
 MUNDO_VACIO = {"version": "0", "huella": "", "mapas": {}, "armas": {}, "modelos": {}, "misiones": {}}
 # Mensajes que nombran un arma o un vehículo: a quien juega con un mundo que no los tiene se le cambian por el más parecido.
 TRADUCIBLES = frozenset(("tiro", "herido", "evento", "po_disparo", "veh_ocupado", "veh_libre", "veh_ok", "veh_mio", "ok", "grupo_msg"))

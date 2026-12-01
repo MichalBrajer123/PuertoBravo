@@ -608,7 +608,7 @@ class Online:
             if d.get("a") == self.red.id and getattr(self, "en_servidor", False):      # quién va contigo: a tus pasajeros no los atropellas
                 (self.sv["pasajeros"].add if que == "sube" else self.sv["pasajeros"].discard)(de)
             if d.get("a") == self.red.id:
-                self.son("puerta_coche", vol=0.7)
+                self.pas_remoto(de, que == "sube")               # su puerta, desde su lado y un momento después (pasajeros.py)
                 self.decir(f"{nombre} {tr('sube a tu vehículo') if que == 'sube' else tr('se baja de tu vehículo')}.")
         elif que == "regalo":
             if d.get("a") == self.red.id and d.get("cosa") == "botiquin":
@@ -711,7 +711,7 @@ class Online:
         r = min(cerca, key=lambda r: r.dist(x, y))
         self.pasajero = r.id
         self.parar_paseo()
-        self.son("puerta_coche", vol=0.8)
+        self.son_puerta_modelo(self.modelos.get(r.veh) or {}, xy=(r.x, r.y))      # la puerta de su vehículo: una moto no tiene
         self._act(que="sube", a=r.id)
         self.decir(tr('Subes de pasajero con {nombre}. Pulsa F para bajarte cuando pare.').format(nombre=(r.nombre)), True)
         return True
@@ -720,7 +720,7 @@ class Online:
         r = self.remotos.get(self.pasajero)
         self.pasajero = None
         self.j.x, self.j.y = self.mundo.punto_libre(self.j.x + 2, self.j.y + 2)
-        self.son("puerta_coche", vol=0.8)
+        self.son_puerta_modelo(self.modelos.get(getattr(r, "veh", None)) or {}) if r is not None else self.son("puerta_coche", vol=0.8)
         if r is not None:
             self._act(que="baja", a=r.id)
         self.decir(motivo or tr("Te bajas."), True)

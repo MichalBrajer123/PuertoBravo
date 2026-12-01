@@ -10,7 +10,7 @@ import os
 import numpy as np
 
 SR = 44100
-VERSION_CACHE = 44
+VERSION_CACHE = 45
 PI2 = 2 * np.pi
 
 
@@ -1468,6 +1468,7 @@ def _ocio():
     _sonidos_trucos(S)
     _sonidos_igualdad(S)
     _sonidos_foro_183(S)
+    _sonidos_aliento_motos(S)
     return S
 
 
@@ -3054,6 +3055,59 @@ def _sonidos_igualdad(S):
         _poner(br, barrido, 0.05 + 0.42 * k, 0.35)
     _poner(br, _filtro(r.standard_normal(int(SR * 0.04)), 400, 3500) * _decae(0.04, 0.008) + 0.4 * _seno(900, 0.04) * _decae(0.04, 0.01), 1.45, 0.6)
     S["maquillaje_brocha"] = _norm(_bordes(br, 8), 0.45)
+
+
+def _sonidos_aliento_motos(S):
+    """La 1.8.3, a pie y en moto: la respiración agitada al cansarte de correr, la caída de la moto, el cierre del casco
+    y los motores de la custom (dos cilindros que retumban) y de la moto eléctrica (un zumbido que sube). Cada uno con su
+    semilla (9900 a 9904), para no cambiar ningún otro."""
+    r = np.random.default_rng(9900)                              # la respiración agitada: dos inspiraciones y espiraciones rápidas, con la voz rota del esfuerzo
+    re_ = np.zeros(int(SR * 1.5))
+    for k in range(2):
+        t0 = 0.05 + 0.7 * k
+        ti = _t(0.24)
+        dentro = _filtro(r.standard_normal(len(ti)), 900, 4200) * np.sin(np.pi * ti / 0.24) ** 1.5
+        _poner(re_, dentro, t0, 0.45)
+        te = _t(0.34)
+        fuera = _filtro(r.standard_normal(len(te)), 350, 2600) * np.sin(np.pi * te / 0.34) ** 1.2
+        fuera += 0.18 * _seno(150 + 10 * k, 0.34) * np.sin(np.pi * te / 0.34) ** 2
+        _poner(re_, fuera, t0 + 0.27, 0.7)
+    S["respiracion_agitada"] = _norm(_bordes(re_, 10), 0.5)
+    r = np.random.default_rng(9901)                              # la caída: el golpe del cuerpo, la chapa y el plástico que arrastran por el asfalto y un cristal
+    cm = np.zeros(int(SR * 2.0))
+    _poner(cm, _filtro(r.standard_normal(int(SR * 0.25)), 40, 500) * _decae(0.25, 0.06, 0.001), 0.0, 1.0)
+    _poner(cm, _metal(310, 0.6, 0.12, r), 0.08, 0.6)
+    ta = _t(1.2)
+    arrastre = _filtro(r.standard_normal(len(ta)), 1500, 7000) * (0.6 + 0.4 * np.abs(np.sin(PI2 * 23 * ta))) * np.exp(-ta / 0.5)
+    _poner(cm, arrastre, 0.2, 0.55)
+    _poner(cm, _filtro(r.standard_normal(int(SR * 0.15)), 3000, 9000) * _decae(0.15, 0.03), 0.35, 0.3)
+    _poner(cm, _filtro(r.standard_normal(int(SR * 0.2)), 60, 700) * _decae(0.2, 0.05), 0.95, 0.45)
+    S["caida_moto"] = _norm(_bordes(cm, 10), 0.85)
+    r = np.random.default_rng(9902)                              # el casco: el roce del acolchado al encajarlo y el clic de la hebilla
+    cs = np.zeros(int(SR * 0.8))
+    tc = _t(0.3)
+    _poner(cs, _filtro(r.standard_normal(len(tc)), 500, 3000) * np.sin(np.pi * tc / 0.3) ** 2, 0.0, 0.4)
+    _poner(cs, (_seno(2600, 0.04) + _filtro(r.standard_normal(int(SR * 0.04)), 2000, 8000)) * _decae(0.04, 0.006), 0.45, 0.7)
+    _poner(cs, (_seno(3100, 0.03) + _filtro(r.standard_normal(int(SR * 0.03)), 2500, 9000)) * _decae(0.03, 0.005), 0.52, 0.5)
+    S["casco_moto"] = _norm(_bordes(cs, 6), 0.5)
+    r = np.random.default_rng(9903)                              # la custom: dos cilindros en V, golpes graves desiguales que retumban; se repite sin corte
+    d = 1.0
+    tt = _t(d)
+    ch = np.zeros_like(tt)
+    for t0 in np.arange(0.0, d, 0.125):
+        for off, g in ((0.0, 1.0), (0.045, 0.7)):
+            n = int(SR * 0.07)
+            i0 = int((t0 + off) * SR) % len(ch)
+            golpe = (_seno(52.0, 0.07) + 0.5 * _seno(104.0, 0.07)) * _decae(0.07, 0.025, 0.002) + 0.25 * _filtro(r.standard_normal(n), 60, 900) * _decae(0.07, 0.02)
+            fin = min(len(ch), i0 + n)
+            ch[i0:fin] += g * golpe[:fin - i0]
+    ch += 0.15 * _filtro(r.standard_normal(len(tt)), 80, 600)
+    S["motor_chopper"] = _norm(np.tanh(ch * 1.5), 0.55)
+    r = np.random.default_rng(9904)                              # la eléctrica: un zumbido limpio del motor y el silbido suave del inversor; se repite sin corte
+    el = 0.6 * _seno(220.0, d) + 0.25 * _seno(440.0, d) + 0.12 * _seno(1320.0, d) + 0.05 * _seno(3960.0, d)
+    el *= 1.0 + 0.05 * np.sin(PI2 * 4.0 * tt)
+    el += 0.05 * _filtro(r.standard_normal(len(tt)), 2000, 6000)
+    S["motor_electrico"] = _norm(el, 0.35)
 
 
 def _aplausos(r, d, n=260, brillo=1.0):

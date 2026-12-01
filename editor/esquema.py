@@ -1628,6 +1628,8 @@ from . import esquema_trucos      # noqa: E402  (los trucos, 1.8.2: números y f
 esquema_trucos.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_foro_183    # noqa: E402  (las mejoras del foro de la 1.8.3: los tuyos detenidos, la funeraria, el astillero, el teatro y los conciertos)
 esquema_foro_183.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_aliento_motos  # noqa: E402  (1.8.3: cansarse al correr, caerse de la moto y el casco, y las puertas de los pasajeros)
+esquema_aliento_motos.aplicar(ESQUEMAS, SECCIONES)
 
 # Pestañas del formulario de lugar: así cada página tiene pocas letras de acceso y ninguna se repite.
 for _cp in ESQUEMAS["lugar"]["campos"]:

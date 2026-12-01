@@ -36,6 +36,7 @@
     {"id": "pienso", "nombre": "Ración de pienso para perro", "precio": 12, "desc": "Comida para tu perro. Una ración le quita el hambre de casi un día. Se la das desde su menú, con Mayúsculas Y."},
     {"id": "walkman", "nombre": "Reproductor con auriculares", "precio": 75, "desc": "Para oír las emisoras y tu música también a pie. Se enciende y se cambia de emisora con Mayúsculas R; una de las emisoras es apagado. Al subir a un vehículo sigue sonando la misma canción."},
     {"id": "chaleco", "nombre": "Chaleco antibalas", "precio": 350, "desc": "Cien puntos de blindaje que absorben los daños antes que tu salud."},
+    {"id": "casco_moto", "nombre": "Casco de moto", "precio": 120, "desc": "Un casco integral. Te lo pones solo al subir a una moto, una bici, un quad o un scooter, y te lo quitas al bajar. Si te caes, el golpe hace mucho menos daño y es más difícil romperte algo. Se vende en las tiendas de motos."},
     {"id": "escaner", "nombre": "Escáner de frecuencias de la policía", "precio": 450, "desc": "Una radio de bolsillo que coge la frecuencia de la policía. Cuando te buscan, oyes lo que dicen de ti: tu vehículo y su color o tu ropa, hacia dónde vas y por qué calle, los controles, los pinchos, los refuerzos y cuando te pierden. Funciona solo, a pie y en cualquier vehículo; se quita en Opciones, La calle."}
   ],
   "comidas": [

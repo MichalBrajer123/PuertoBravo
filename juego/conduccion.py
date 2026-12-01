@@ -390,11 +390,16 @@ class Conduccion:
     def son_puerta(self, v, xy=None):
         """Subir o bajar no suena igual en todo: una moto y una bici no tienen puerta, un barco es una cubierta,
         la puerta de un camión pesa y la de un deportivo es ligera."""
-        motor = v.modelo.get("motor", "")
+        return self.son_puerta_modelo(v.modelo, xy)
+
+    def son_puerta_modelo(self, modelo, xy=None):
+        """La puerta de un modelo de vehículo (también el de otro jugador, que aquí no es un vehículo del mundo)."""
+        from .motos import dos_ruedas
+        motor = modelo.get("motor", "")
         kw = {"xy": xy} if xy else {}
-        if motor in ("motor_moto", "motor_bici"):
-            return self.son("levantarse", vol=0.7, tono=0.9 if motor == "motor_moto" else 1.25, **kw)
-        if v.modelo.get("barco"):
+        if dos_ruedas(modelo):
+            return self.son("levantarse", vol=0.7, tono=1.25 if motor == "motor_bici" else 0.9, **kw)
+        if modelo.get("barco"):
             return self.son("paso_muelle0", vol=0.9, tono=0.8, **kw)
         tono = {"motor_camion": 0.7, "motor_furgoneta": 0.82, "motor_tractor": 0.75, "motor_deportivo": 1.15,
                 "motor_helicoptero": 1.3, "motor_avioneta": 1.3}.get(motor, 1.0)
@@ -498,13 +503,15 @@ class Conduccion:
         else:
             radio.poner_nivel(1.0)
             r = radio.sintonizar(self.cfg["emisora"])
+        moto_antes, moto_despues = (self.mt_al_subir(v, "\x00").split("\x00") + [""])[:2]      # levantarla del suelo y el casco (motos.py)
         if callar:
             return
         if con_chofer:
-            self.decir(self.chofer_texto_subir(v), True)
+            self.decir(moto_antes + self.chofer_texto_subir(v), True)
             return
         suyo = tr(', tu {nombre}').format(nombre=(v.modelo['nombre'])) if v.nombre != v.modelo["nombre"] and getattr(v, "mio", False) else ""      # con nombre propio: se dice también qué es
         txt = tr('Subes a {nombre}{suyo}. Estado {int} por ciento. Miras al {cardinal}.').format(nombre=(v.nombre), suyo=(suyo), int=(int(100 * v.salud / v.salud_max)), cardinal=(M.cardinal(v.rumbo)))
+        txt = moto_antes + txt
         if puente_solo:
             txt += " " + tr("No hay llave: le haces el puente. Tarda un momento.")
         elif sin_llave:
@@ -525,7 +532,7 @@ class Conduccion:
                 txt += tr(' El piloto del GPS te lleva a {nombre}: no toques las flechas.').format(nombre=(self.gps['nombre']))
             else:
                 txt += tr(" El piloto del GPS está puesto: marca un destino y te lleva solo.")
-        self.decir(txt, True)
+        self.decir(txt + moto_despues, True)
         if self.app.radio.id_actual() != "apagada":
             self.decir(r)
 
@@ -638,6 +645,7 @@ class Conduccion:
             for d in self.mis_lejos:
                 d.pop("ultimo", None)
         self.sv_bajado(v)
+        self.mt_al_bajar(v)                                      # te quitas el casco (motos.py)
         if not forzado:
             self.son_puerta(v)
             aviso = ""
@@ -1120,6 +1128,8 @@ class Conduccion:
                 fg = self._golpe(v)                              # con la suspensión reforzada el golpe hace menos daño, y suena más seco y más bajo
                 self.son("choque" if imp > 8 else "choque_leve", vol=0.5 + 0.5 * fg, tono=0.8 + 0.2 * fg)
                 self.danar_vehiculo(v, imp * 1.3 * fg)
+                if self.mt_caida(v, imp):                        # en moto, sales despedid[o|a] (motos.py)
+                    return
                 if imp > 12:
                     self.danar_jugador(imp * 0.6 * fg, None)
                 self.app.vibrar(min(1.0, imp / 12.0), 0.6, 350)
@@ -1127,7 +1137,7 @@ class Conduccion:
             v.vel = -v.vel * 0.25
             return
         v.x, v.y = nx, ny
-        if s in ("hierba", "arena") and v.modelo["id"] != "todoterreno":
+        if s in ("hierba", "arena") and v.modelo["id"] != "todoterreno" and not v.modelo.get("campo"):      # los de campo, como la trail, no se frenan
             v.vel *= max(0.0, 1.0 - 0.8 * dt)
         v.dir = M.dir_de_rumbo(v.rumbo)
         # aviso de bordillo: suena por el lado en el que se acaba la calzada
@@ -1194,7 +1204,9 @@ class Conduccion:
                 self.app.vibrar(min(1.0, imp / 14.0), 0.5, 300)
                 self.danar_vehiculo(v, imp * (0.4 if o.tag == "objetivo" else 0.6) * (1 - 0.03 * self.nivel("conduccion")) * fg)
                 self.danar_vehiculo(o, imp * (2.2 if o.tag == "objetivo" else 1.4))
-                if imp > 14:
+                if self.mt_caida(v, imp):                        # en moto, sales despedid[o|a] (motos.py)
+                    pass
+                elif imp > 14:
                     self.danar_jugador(imp * 0.4 * fg, None)
                 atras = -1 if v.vel > 0 else 1
                 v.x += math.sin(rad) * 1.5 * atras

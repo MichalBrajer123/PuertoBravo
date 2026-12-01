@@ -1048,7 +1048,8 @@ class MisVehiculos:
                     v.canal.parar()
                     v.canal = None
             if not callar:
-                self.son("puerta_coche", xy=(v.x, v.y))
+                from .pasajeros import sitio
+                self.son_puerta(v, xy=sitio(v.x, v.y, v.rumbo, "conductor") if dentro else (v.x, v.y))      # se baja por su puerta, la del conductor
                 self.decir(frase + (tr('Se baja y te deja {nombre}: ahora conduces tú.').format(nombre=(v.nombre)) if dentro else tr('{nombre} se queda aparcado. {situar}.').format(nombre=(v.nombre), situar=(self.situar(v.x, v.y, tr('Está'))))), True)
             return True
         if dentro:

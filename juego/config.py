@@ -82,6 +82,12 @@ POR_DEFECTO = {
     "fuego_amigo": True,           # tus balas y tus explosivos hieren también a tu perro, a tus guardaespaldas y a tu banda
     "aviso_acierto": True,         # un toque y una vibración cuando das en el blanco
     "correr_alternar": False,      # correr con una pulsación de Mayúsculas en vez de mantenerla
+    "aguante_correr": "normal",    # cansarse al correr (1.8.3): normal, poco, mucho o sin cansancio (aliento.py)
+    "respiracion_volumen": "normal",   # la respiración agitada al cansarte: normal, baja, alta o apagada (aliento.py)
+    "respiracion_frecuencia": "normal",  # y cada cuánto se oye: normal, lenta o rápida (aliento.py)
+    "caidas_moto": "normal",       # caerse de la moto al chocar (1.8.3): normal, leve, realista o sin caída (motos.py)
+    "motos_calle": True,           # las motos nuevas de la 1.8.3 también por la calle, en el tráfico y aparcadas (motos.py)
+    "puertas_pasajeros": True,     # las puertas de los que suben o bajan contigo, cada una desde su asiento (pasajeros.py)
     "tutorial_visto": False,
     "radar_filtro": "todo",
     "emisora": 1,
@@ -202,6 +208,10 @@ OPCIONES = {
     "act_fuente": ["servidor", "github", "ambas", "personalizada"],
     "motor_sonido": ["clasico", "envolvente"],
     "sonido_marchas": ["marchas", "sin_golpe", "continuo"],
+    "aguante_correr": ["normal", "poco", "mucho", "sin"],
+    "respiracion_volumen": ["normal", "baja", "alta", "apagada"],
+    "respiracion_frecuencia": ["normal", "lenta", "rapida"],
+    "caidas_moto": ["normal", "leve", "realista", "sin"],
     "ia_servicio": ["auto", "local", "gemini", "otro", "openai", "anthropic"],
 }
 

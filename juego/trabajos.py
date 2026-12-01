@@ -275,7 +275,7 @@ class Trabajos:
         if tipo == "taxi":
             l = t["lugar"]
             if t["fase"] == "recoger" and self._parado_en(l):
-                self.son("puerta_coche")
+                self.pas_trabajo(t.get("veh") or j.veh, "taxi")          # el cliente sube por detrás, a la derecha (pasajeros.py)
                 dest = self._destino_azar(200, 700, l)
                 d = math.hypot(dest.x - l.x, dest.y - l.y)
                 t.update(fase="llevar", lugar=dest, limite=35 + d / 7.0, dist=d, texto=tr('Taxi: lleva al cliente a {nombre}.').format(nombre=(dest.nombre)))
@@ -284,11 +284,11 @@ class Trabajos:
             elif t["fase"] == "llevar":
                 if self._parado_en(l):
                     j.stats["carreras_taxi"] += 1
-                    self.son("puerta_coche")
+                    self.pas_trabajo(t.get("veh") or j.veh, "taxi")
                     self._cobrar(int(self.precio("paga_taxi", 15) + t["dist"] * 0.12 + _resto(t) * 1.5), tr("Carrera cobrada"))
                     self._servicio_nuevo()
                 elif _agotado(t):
-                    self.son("puerta_coche")
+                    self.pas_trabajo(t.get("veh") or j.veh, "taxi")
                     self.decir(tr("El cliente se ha hartado de esperar y se baja sin pagar."))
                     self._servicio_nuevo()
         elif tipo == "ambulancia":
@@ -297,7 +297,7 @@ class Trabajos:
                 self.decir(tr("Has llegado tarde. Otra ambulancia se ha hecho cargo."))
                 self._servicio_nuevo()
             elif self._parado_en(l):
-                self.son("puerta_coche")
+                self.pas_trabajo(t.get("veh") or j.veh, "ambulancia")    # el portón de atrás (pasajeros.py)
                 if t["fase"] == "recoger":
                     hospitales = [q for q in self.mundo.lugares.values() if q.tipo == "hospital"]
                     otros = [q for q in hospitales if q is not l] or hospitales              # a otro hospital que el sitio del herido
@@ -319,6 +319,8 @@ class Trabajos:
             l = t["lugar"]
             if self._parado_en(l):
                 self.son("lugar_estacion" if tipo == "autobus" else "claxon_helados", vol=0.5)
+                if tipo == "autobus":
+                    self.pas_trabajo(t.get("veh") or j.veh, "autobus")   # bajan y suben viajeros por la puerta (pasajeros.py)
                 self._cobrar(int(self.precio("paga_parada", 18) + _resto(t) * 0.6), tr("Parada hecha"))
                 t["n"] += 1
                 if t["n"] >= len(t["paradas"]):

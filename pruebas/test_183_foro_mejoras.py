@@ -406,16 +406,16 @@ def test_los_datos_y_el_editor(robot):
     assert all(s in [x[0] for x in E.SECCIONES] for s in M.SECCIONES_FORO_183)
     # la huella del mundo del servidor no cambia: no hay lugares nuevos
     from juego import enlinea
-    assert enlinea.huella_datos(d) == "153fd370ade3797f"
+    assert enlinea.huella_datos(d) == "1d0b33876ae40ff3"
 
 
 def test_los_sonidos_nuevos_en_todos_los_packs(robot):
     S = sintesis.generar()
-    assert set(NUEVOS) <= set(S) and sintesis.VERSION_CACHE >= 44 and len(S) == 574
+    assert set(NUEVOS) <= set(S) and sintesis.VERSION_CACHE >= 44 and len(S) == 579
     for n in NUEVOS:
         assert n in catalogo_sonidos.FICHAS, n
     for carpeta in ("por_defecto", "alternativo", "envolvente", "realista", "retro"):
         archivos = set(sintesis.archivos_de(os.path.join(rutas.DATA, "sonidos", carpeta)))
-        assert set(NUEVOS) <= archivos and len(archivos) == 574, carpeta
+        assert set(NUEVOS) <= archivos and len(archivos) == 579, carpeta
     genny = os.path.join(rutas.base(), "componentes_extra", "sonidos_genny", "pack")
     assert set(NUEVOS) <= set(sintesis.archivos_de(genny))

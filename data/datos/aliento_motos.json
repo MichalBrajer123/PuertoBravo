@@ -1,0 +1,95 @@
+{
+  "aliento": [
+    {
+      "id": "general",
+      "gasto_correr": 1.6,
+      "recupera_andando": 4.0,
+      "recupera_quieto": 7.0,
+      "aviso_pct": 25,
+      "recupera_pct": 40,
+      "resistencia_aguante": 0.08,
+      "resistencia_recupera": 0.05,
+      "lesion_gasto": 1.4,
+      "lesion_recupera": 0.7,
+      "adrenalina": 0.6,
+      "respira_cada": 1.6,
+      "tono_mujer": 1.15,
+      "poco_gasto": 1.6,
+      "poco_recupera": 0.8,
+      "mucho_gasto": 0.6,
+      "mucho_recupera": 1.3,
+      "respira_lenta": 1.6,
+      "respira_rapida": 0.6,
+      "respira_baja": 0.5,
+      "respira_alta": 1.5,
+      "frases_cansado": [
+        "Te falta el aliento: si sigues corriendo, tendrás que parar.",
+        "Empiezas a jadear. Te queda poco para tener que andar."
+      ],
+      "frases_agotado": [
+        "Te quedas sin aliento y no puedes correr más: andas hasta recuperarte.",
+        "No puedes más: el pecho te arde y pasas a andar hasta recobrar el aliento."
+      ],
+      "frases_recuperado": [
+        "Recuperas el aliento: ya puedes volver a correr.",
+        "Ya respiras mejor: puedes correr otra vez."
+      ]
+    }
+  ],
+  "caidas_moto": [
+    {
+      "id": "general",
+      "vel_minima": 9,
+      "dano_base": 12,
+      "dano_ms": 2.6,
+      "casco_pct": 45,
+      "metros_despedido": 6,
+      "lesion_vel": 12,
+      "lesion_pct": 45,
+      "casco_lesion_pct": 50,
+      "leve_dano": 0.5,
+      "leve_vel": 1.3,
+      "realista_dano": 1.5,
+      "realista_vel": 0.8,
+      "realista_lesion": 1.4,
+      "modelos_nuevos": ["moto_rayo", "chopper", "trail", "ciclomotor", "moto_electrica"],
+      "clases": ["moto", "bici"],
+      "excluidos": ["buggy"],
+      "objeto_casco": ["casco_moto"],
+      "frases_caida": [
+        "¡Te caes de {vehiculo}! Sales despedid[o|a] y ruedas por el asfalto.",
+        "¡{Vehiculo} se va al suelo y tú sales volando por encima del manillar!"
+      ],
+      "frases_casco": [
+        "El casco se lleva el golpe en la cabeza.",
+        "Menos mal que llevabas el casco puesto."
+      ],
+      "frases_sin_casco": [
+        "Sin casco, el golpe es mucho peor.",
+        "Ibas sin casco y la cabeza se lleva lo suyo."
+      ],
+      "frases_tumbada": [
+        "{Vehiculo} se queda en el suelo, de lado. Acércate y pulsa F para levantar {vehiculo} y volver a subir."
+      ],
+      "frases_levantar": [
+        "Levantas {vehiculo} del suelo."
+      ],
+      "frases_ponerse_casco": [
+        "Te pones el casco."
+      ],
+      "frases_aviso_casco": [
+        "Vas sin casco: si te caes, te harás mucho más daño. Se venden en las tiendas de motos."
+      ]
+    }
+  ],
+  "puertas_pasajeros": [
+    {
+      "id": "general",
+      "retraso_primero": 0.8,
+      "retraso_entre": 0.55,
+      "maximo": 4,
+      "maximo_dos_ruedas": 1,
+      "pasajeros_autobus": 3
+    }
+  ]
+}
