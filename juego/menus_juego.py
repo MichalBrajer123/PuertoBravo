@@ -1293,11 +1293,14 @@ def opciones(app):
             si_no("varios_protagonistas", tr("Varios protagonistas en la misma partida"),
                   tr("Con sí, que es lo de serie, desde el móvil, en Protagonistas, puedes empezar hasta dos vidas más en la misma partida, cada una con su dinero, sus casas, sus "
                      "vehículos y su historia, y cambiar de una a otra. El reloj, el día y la ciudad son los mismos: a las que no llevas te las encuentras por la calle, les hablas con la J, "
-                     "os pasáis dinero y hacéis algún trabajo juntos. Con no, solo llevas una y las demás quedan guardadas. En un servidor en línea no se cambia de protagonista.")),
+                     "os pasáis dinero y hacéis algún trabajo juntos. Cada vida nueva se hace a tu gusto con el creador del principio o es un personaje de la lista; "
+                     "a una hecha a tu gusto le cambias después el nombre y la voz, y una vida que no es la primera se puede quitar de la partida. "
+                     "Con no, solo llevas una y las demás quedan guardadas. En un servidor en línea no se cambia de protagonista.")),
             si_no("preguntar_cambio_protagonista", tr("Preguntar antes de cambiar de protagonista"),
                   tr("Cambiar de protagonista o empezar otra vida nunca guarda tu partida por su cuenta. Con sí, que es lo de serie, antes de cambiar el juego te dice "
                      "cuándo guardaste por última vez y te pregunta si cambias sin guardar, si guardas antes en la ranura de la partida, con lo que había quedando como copia "
                      "anterior que se recupera en Cargar partida, o si lo dejas. Con no, cambias al momento sin guardar, y el juego te dice igualmente lo que queda sin guardar. "
+                     "Al quitar una vida de la partida, que siempre se confirma, con sí también puedes elegir guardar ya sin ella; con no, se quita sin guardar. "
                      "En un servidor en línea no se cambia de protagonista.")),
             si_no("pareja_familiar", tr("Vida sentimental apta para todos"),
                   tr("Con sí, aunque el contenido para adultos esté desactivado, en el móvil aparece Vida sentimental: personas a las que conocer, citas, regalos, ser pareja, prometeros, "

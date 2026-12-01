@@ -25,7 +25,10 @@ protagonistas.
   aplicación de citas, que acaba en la vida social de siempre: el contacto entra en ella y se queda para un plan.
 - Varios protagonistas: hasta tres en la misma partida, cada uno con su dinero, sus casas, sus vehículos y su
   historia; el reloj, el día y la ciudad son los mismos. Los que no llevas siguen en la ciudad, se les encuentra, se
-  les habla, se hace un trabajo juntos y se cambia a ellos.
+  les habla, se hace un trabajo juntos y se cambia a ellos. Desde la 1.8.3, la vida nueva también se hace a tu gusto con el
+  mismo creador del personaje del principio (nombre, apellido, trato, voz, habilidades y ventaja), a un personaje propio se
+  le cambian después el nombre, el apellido, cómo se pronuncia y la voz, y una vida que no es la primera se puede quitar
+  de la partida: su dinero, su historia y sus vehículos se van con ella, y sus casas y negocios vuelven a estar en venta.
 
 Las pantallas están en menus_vida_prot.py. Los números y las frases, en los datos (vida_protagonista.json, sección
 vida_protagonista), y las listas (cortes, barbas, tatuajes, zonas, estudios, canales, programas, preguntas, juegos,
@@ -136,6 +139,9 @@ AJ = Ajustes("vida_protagonista", {
     "frases_llamada_prot": [tr("{n} coge el teléfono: «Ando por {donde}. Todo bien, ¿y tú?»."), tr("{n}: Estoy en {donde}. Si quieres algo, ven a verme.")],
     "frases_pide_dinero_si": [tr("{n} te pasa {euros} euros: «Para lo que necesites. Ya me lo devolverás»."), tr("{n} saca la cartera: «Toma, {euros}. Hoy por ti...»." )],
     "frases_pide_dinero_no": [tr("{n}: Ahora mismo no tengo ni para mí. Lo siento.")],
+    "frases_quitar_prot": [tr("{n} hace las maletas, devuelve las llaves y se va de Puerto Bravo para no volver. Esa vida ya no está en esta partida."),
+                           tr("{n} se despide de la ciudad con un mensaje corto y un billete de ida. Esa vida se cierra aquí.")],
+    "frases_retoque_prot": [tr("Desde hoy, en la ciudad, se le conoce como {n}."), tr("Papeles nuevos y la vida de siempre: ahora es {n}.")],
     "casas_iniciales": ["piso_playa", "piso_centro", "cb_casa", "sl_piso", "ff_cabana"],
 }, cero=("comentario_pct", "comentario_calle_pct", "fama_por_punto", "trato_por_punto", "entrevista_rechazo_pct", "entrevista_merito", "pareja_gusta",
          "pareja_disgusta", "banda_lealtad", "dolor_animo", "forma_baja_dia", "gasto_km_nado", "gasto_gimnasio", "vel_peso", "vel_forma", "golpe_forma",
@@ -1151,7 +1157,9 @@ class VidaProtagonista:
         return ""
 
     def vp_crear(self, ident, genero_elegido=None):
-        """Un protagonista nuevo en esta misma partida: con lo de su personaje, sin historia y con una casa libre si la hay."""
+        """Un protagonista nuevo en esta misma partida: con lo de su personaje, sin historia y con una casa libre si la hay.
+        `ident` es el id de uno de la lista o, desde la 1.8.3, el diccionario de un personaje hecho a tu gusto con el creador
+        del principio (vida.personaje_propio), igual que al empezar la partida."""
         motivo = self.vp_crear_motivo()
         if motivo:
             return None, motivo
@@ -1183,6 +1191,118 @@ class VidaProtagonista:
         return o, tr("{n} ya vive en la ciudad{casa}. Desde el móvil, en Protagonistas, puedes cambiar a su vida cuando quieras.").format(
             n=self.vp_nombre_otro(o), casa=tr(", en {c}").format(c=casa.nombre) if casa is not None else tr(", sin casa todavía: dormirá en hoteles")) \
             + " " + tr("Esto no guarda tu partida: esta vida nueva queda en ella cuando la guardes; si sales sin guardar, no.")
+
+    # ------------------------------------------------------------------ a tu gusto y quitar una vida (1.8.3)
+    def vp_es_propio(self, o=None):
+        """¿Es un personaje hecho por el jugador? o=None, el que llevas ahora."""
+        from .vida import PROPIO
+        pj = self.j.personaje if o is None else (o.get("jugador") or {}).get("personaje")
+        return pj == PROPIO
+
+    def vp_identidad(self, o=None):
+        """Lo que el creador deja cambiar de un protagonista hecho a tu gusto: nombre, apellido, trato, voz y cómo se pronuncia."""
+        if o is None:
+            j = self.j
+            return {"nombre": j.nombre, "apellido": j.apellido, "genero": j.genero, "voz": getattr(j, "voz", "dani"), "dicho": getattr(j, "nombre_dicho", "")}
+        jd = o.get("jugador") or {}
+        return {"nombre": str(jd.get("nombre") or ""), "apellido": str(jd.get("apellido") or ""), "genero": jd.get("genero") or "h",
+                "voz": jd.get("voz") or "dani", "dicho": str(jd.get("nombre_dicho") or "")}
+
+    def vp_editar(self, o, pj):
+        """Cambia el nombre, el apellido, cómo se pronuncia y la voz de un protagonista propio (o=None, el que llevas). El trato,
+        las habilidades y lo que tiene no cambian. Con el de ahora, se le vuelven a generar las voces que le nombran."""
+        if getattr(self, "en_servidor", False):
+            return False, tr("En un servidor en línea juegas con un solo personaje, el que lleva el servidor: no se cambia de protagonista.")
+        if not self.vp_es_propio(o):
+            return False, tr("Solo se cambian el nombre y la voz de un protagonista hecho a tu gusto.")
+        from .vida import limpiar_nombre, MAX_NOMBRE
+        from . import registro
+        nombre = limpiar_nombre(pj.get("nombre"))[:MAX_NOMBRE]
+        if not nombre:
+            return False, tr("Falta el nombre.")
+        apellido = limpiar_nombre(pj.get("apellido"))[:MAX_NOMBRE]
+        voz = pj.get("voz") if pj.get("voz") in ("dani", "alex", "sam", "cris") else "dani"
+        dicho = limpiar_nombre(pj.get("dicho"))
+        registro.ocultar(nombre)
+        if apellido:
+            registro.ocultar(apellido)
+        if o is None:
+            self.j.nombre, self.j.apellido, self.j.voz, self.j.nombre_dicho = nombre, apellido, voz, dicho
+            from . import vozgen
+            vozgen.al_jugar(self)                                 # las frases que le nombran, con su nombre nuevo
+        else:
+            o["jugador"].update(nombre=nombre, apellido=apellido, voz=voz, nombre_dicho=dicho)
+            for q in [q for k, q in self._vp_npcs.items() if k == o["id"]]:
+                q.nombre = self.vp_nombre_otro(o)
+        self.j.stats["retoques_protagonista"] = self.j.stats.get("retoques_protagonista", 0) + 1
+        return True, AJ.frase("frases_retoque_prot", n=f"{nombre} {apellido}".strip()) + " " + tr("No guarda tu partida: el cambio queda en ella cuando la guardes.")
+
+    def vp_quitar_motivo(self, o):
+        """Por qué no se puede quitar esa vida de la partida, o vacío. o=None, la que llevas ahora."""
+        if getattr(self, "en_servidor", False):
+            return tr("En un servidor en línea juegas con un solo personaje, el que lleva el servidor: no hay otras vidas que quitar.")
+        if o is None:
+            if self.vp_prot_id() == "p1":
+                return tr("Es tu primer protagonista, el del principio de la partida: esa vida no se puede quitar nunca.")
+            return tr("Es la vida que llevas ahora. Cambia antes a otro de tus protagonistas y quítala desde su ficha, en Protagonistas.")
+        if o not in self.vp_otros:
+            return tr("Ese protagonista ya no está en esta partida.")
+        if o.get("id") == "p1":
+            return tr("Es tu primer protagonista, el del principio de la partida: esa vida no se puede quitar nunca.")
+        return ""
+
+    def vp_perdidas(self, o):
+        """Lo que se va con esa vida: {dinero, banco, propiedades: [nombres], vehiculos, misiones, deudas}."""
+        jd = o.get("jugador") or {}
+        props = [self.lug(c).nombre if self.lug(c) is not None else str(c) for c in (jd.get("propiedades") or [])]
+        n = len([x for x in (o.get("mis_vehiculos") or []) if isinstance(x, dict)])
+        n += sum(len(v) for v in (jd.get("garajes") or {}).values() if isinstance(v, list))
+        n += 1 if isinstance(o.get("veh"), dict) and o["veh"].get("mio") else 0
+        his = o.get("historia") or {}
+        return {"dinero": int(_num(jd.get("dinero"), 0)), "banco": int(_num(jd.get("banco"), 0)), "propiedades": props, "vehiculos": n,
+                "misiones": len(his.get("completadas") or []), "deudas": len(jd.get("creditos") or [])}
+
+    def vp_perdidas_txt(self, o):
+        """La confirmación clara de lo que se pierde al quitar una vida."""
+        pe = self.vp_perdidas(o)
+        n = self.vp_nombre_otro(o)
+        partes = [tr("su dinero: {d} euros encima y {b} en el banco").format(d=pe["dinero"], b=pe["banco"])]
+        if pe["propiedades"]:
+            partes.append(tr("sus propiedades ({lista}), que vuelven a estar en venta y las puede comprar cualquiera de tus protagonistas").format(lista=", ".join(pe["propiedades"])))
+        else:
+            partes.append(tr("no tiene casas ni negocios"))
+        partes.append(tr("sus vehículos propios, {v} entre la calle y sus garajes, que desaparecen con esa vida").format(v=pe["vehiculos"]) if pe["vehiculos"] else tr("no tiene vehículos propios"))
+        partes.append(tr("su historia: {m} misiones hechas, sus decisiones y sus contactos").format(m=pe["misiones"]))
+        if pe["deudas"]:
+            partes.append(tr("y sus créditos e hipotecas, que se cancelan con ella"))
+        return tr("Quitar a {n} de la partida es para siempre. Se pierden {lista}. No se puede deshacer, salvo cargando una partida guardada antes de quitarla. "
+                  "Tus demás protagonistas no pierden nada y queda un hueco libre para empezar otra vida.").format(n=n, lista="; ".join(partes))
+
+    def vp_quitar(self, o, guardar=False):
+        """Quita de la partida una vida que no es la primera ni la que llevas. No guarda nada salvo con guardar=True (el
+        jugador lo ha elegido): entonces se guarda ya sin ella en la ranura de la partida, y lo que había queda como copia
+        anterior. Sus propiedades dejan de ser de nadie, y por eso vuelven a estar en venta."""
+        motivo = self.vp_quitar_motivo(o)
+        if motivo:
+            return False, motivo
+        n = self.vp_nombre_otro(o)
+        self.vp_otros.remove(o)
+        q = self._vp_npcs.pop(o["id"], None)
+        if q is not None and q in self.personas:
+            self.personas.remove(q)
+        self._vp_vistos.discard(o["id"])
+        self.j.stats["protagonistas"] = len(self.vp_otros) + 1
+        self.j.stats["vidas_quitadas"] = self.j.stats.get("vidas_quitadas", 0) + 1
+        self.son("cambio_protagonista", cat="interfaz", vol=0.5)
+        texto = AJ.frase("frases_quitar_prot", n=n)
+        if guardar:
+            from . import menus_juego
+            r, donde = self.vp_destino_guardado()
+            if menus_juego.escribir_ranura(self, r):
+                self.son("guardado", cat="interfaz")
+                return True, texto + " " + tr("Tu partida se ha guardado ya sin esa vida en {donde}; lo que había queda como copia anterior y se recupera en Cargar partida.").format(donde=donde)
+            return True, texto + " " + tr("No se pudo guardar la partida: guárdala tú cuando puedas.")
+        return True, texto + " " + tr("No se ha guardado nada: si sales sin guardar, esa vida sigue en tu partida guardada.")
 
     # ------------------------------------------------------------------ el guardado y el cambio (1.8.3)
     def vp_ultimo_guardado(self):

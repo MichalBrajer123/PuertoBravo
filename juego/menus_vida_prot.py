@@ -1115,13 +1115,25 @@ def menu_protagonistas(p):
 
             def cambiar():
                 cambiar_a(p, o)
+
+            def despues():                                   # tras quitarla: fuera la ficha y la lista al día
+                if mf in app.pila:
+                    app.cerrar(mf)
+                mm.refrescar(False)
             jd = o.get("jugador") or {}
-            mf = Menu(app, tr("{n}: {d} euros").format(n=n, d=int(V._num(jd.get("dinero"), 0))), [
+            mf = Menu(app, lambda: tr("{n}: {d} euros").format(n=p.vp_nombre_otro(o), d=int(V._num(jd.get("dinero"), 0))), [
                 Opcion(tr("Cambiar a su vida"), cambiar, ayuda=tr("Tu vida de ahora se queda donde estás, con todo lo tuyo. Pasas a ser {n}, donde lo dejaste, y pasan unas horas. El cambio no guarda tu partida: antes te pregunta si quieres guardarla.").format(n=n)),
                 Opcion(tr("Llamarle"), llamar, ayuda=tr("Te dice dónde anda.")),
-                Opcion(tr("Marcar en el GPS dónde está"), gps, ayuda=tr("De día anda por sus sitios; de noche, en casa. Al acercarte, le encuentras en la calle y le hablas con la J."))])
+                Opcion(tr("Marcar en el GPS dónde está"), gps, ayuda=tr("De día anda por sus sitios; de noche, en casa. Al acercarte, le encuentras en la calle y le hablas con la J."))]
+                + _opciones_vida(p, o, lambda: mm.refrescar(False), despues))
             app.abrir(mf)
         return abrir
+
+    def ficha_actual():
+        n = f"{p.j.nombre} {p.j.apellido}".strip()
+        mf = Menu(app, tr("Ahora eres {n}").format(n=n), [Opcion(tr("Tienes {d} euros y llevas esta vida.").format(d=p.j.dinero), ayuda=tr("La vida que llevas ahora."))]
+                  + _opciones_vida(p, None, lambda: (mf.refrescar(False), mm.refrescar(False)), None))
+        app.abrir(mf)
 
     def crear():
         motivo = p.vp_crear_motivo()
@@ -1131,44 +1143,124 @@ def menu_protagonistas(p):
             return
         usados = {p.j.personaje} | {(o.get("jugador") or {}).get("personaje") for o in p.vp_otros}
         from . import genero
+        from . import menus_vida as mv
+
+        def creada(ident, g=None):
+            o, texto = p.vp_crear(ident, g)
+            if o is None:
+                app.son("error")
+            else:
+                p.son("cambio_protagonista", cat="interfaz", vol=0.6)
+            if mc in app.pila:
+                app.cerrar(mc)
+            app.decir(texto, True)
+            mm.refrescar(False)
 
         def elegir(pj):
             def f():
-                def hecho(g=None):
-                    o, texto = p.vp_crear(pj["id"], g)
-                    if o is None:
-                        app.son("error")
-                    else:
-                        p.son("cambio_protagonista", cat="interfaz", vol=0.6)
-                    app.cerrar(mc)
-                    app.decir(texto, True)
-                    mm.refrescar(False)
                 if pj.get("genero") in genero.GENEROS:
-                    hecho()
+                    creada(pj["id"])
                 else:
-                    from .menus_vida import elegir_genero
-                    elegir_genero(app, hecho, pj["nombre"])
+                    mv.elegir_genero(app, lambda g: creada(pj["id"], g), pj["nombre"])
             return f
         libres = [pj for pj in p.personajes() if pj.get("id") not in usados]
-        if not libres:
-            app.son("error")
-            app.decir(tr("No quedan personajes libres para otra vida."), True)
-            return
-        mc = Menu(app, tr("¿Quién más vive en la ciudad?"), [Opcion(f"{pj['nombre']} {pj.get('apellido', '')}".strip() + f". {pj.get('desc', '')}", elegir(pj),
-                                                                    ayuda=tr("Empieza con lo de su personaje, sin historia y con una casa libre si queda alguna. No guarda tu partida: la vida nueva queda en ella cuando la guardes.")) for pj in libres])
+        lista = [Opcion(tr("Un protagonista a tu gusto"), lambda: mv.crear_personaje(app, mv.OTRA_VIDA, creada),
+                        ayuda=tr("Con el mismo creador del principio de la partida: nombre y apellido, si te hablan en masculino o en femenino, la voz y cómo se "
+                                 "pronuncia su nombre, las habilidades y la ventaja de salida. Empieza sin historia y con una casa libre si queda alguna. No guarda tu partida."))]
+        lista += [Opcion(f"{pj['nombre']} {pj.get('apellido', '')}".strip() + f". {pj.get('desc', '')}", elegir(pj),
+                         ayuda=tr("Empieza con lo de su personaje, sin historia y con una casa libre si queda alguna. No guarda tu partida: la vida nueva queda en ella cuando la guardes."))
+                  for pj in libres]
+        mc = Menu(app, tr("¿Quién más vive en la ciudad?"), lista,
+                  intro=tr("La primera opción la haces a tu gusto; las demás son los personajes de la lista que no llevas ya"))
         app.abrir(mc)
 
     def ops():
-        lista = [Opcion(tr("Ahora eres {n}").format(n=f"{p.j.nombre} {p.j.apellido}".strip()), ayuda=tr("La vida que llevas ahora."))]
+        lista = [Opcion(tr("Ahora eres {n}").format(n=f"{p.j.nombre} {p.j.apellido}".strip()), ficha_actual,
+                        ayuda=tr("La vida que llevas ahora. Intro: cambiarle el nombre y la voz si la hiciste a tu gusto."))]
         for o in p.vp_otros:
             l, x, y, mapa = p.vp_donde_esta(o)
             donde = p.nombre_lugar(l) if l is not None else (p.mapas[mapa].nombre if mapa in p.mapas else "")
-            lista.append(Opcion(tr("{n}, en {d}").format(n=p.vp_nombre_otro(o), d=donde), ficha(o), ayuda=tr("Intro: cambiar a su vida, llamarle o buscarle.")))
+            lista.append(Opcion(tr("{n}, en {d}").format(n=p.vp_nombre_otro(o), d=donde), ficha(o),
+                                ayuda=tr("Intro: cambiar a su vida, llamarle, buscarle, cambiarle el nombre y la voz si la hiciste a tu gusto, o quitar esa vida de la partida.")))
         if 1 + len(p.vp_otros) < AJ.entero("max_protagonistas"):
-            lista.append(Opcion(tr("Empezar otra vida en esta partida"), crear, ayuda=tr("Otro protagonista en la misma ciudad, con su dinero, su casa y su historia. Ni crearlo ni cambiar a su vida guardan tu partida por su cuenta.")))
+            lista.append(Opcion(tr("Empezar otra vida en esta partida"), crear,
+                                ayuda=tr("Otro protagonista en la misma ciudad, con su dinero, su casa y su historia: a tu gusto, con el creador del principio, o uno de la lista. "
+                                         "Ni crearlo ni cambiar a su vida guardan tu partida por su cuenta.")))
         return lista
     mm = Menu(app, tr("Protagonistas"), ops, intro=tr("El reloj, el día y la ciudad son los mismos para todos"))
     app.abrir(mm)
+
+
+def _opciones_vida(p, o, al_retocar, al_quitar):
+    """Lo que se hace con una vida en su ficha (1.8.3): cambiarle el nombre y la voz si es propia, y quitarla de la partida.
+    o=None, la que llevas ahora."""
+    lista = []
+    if p.vp_es_propio(o):
+        lista.append(Opcion(tr("Cambiar su nombre y su voz") if o is not None else tr("Cambiar tu nombre y tu voz"), lambda: retocar(p, o, al_retocar),
+                            ayuda=tr("Con el creador del personaje: nombre, apellido, cómo se pronuncia y la voz de las escenas. El trato, las habilidades, lo que tiene y su historia no cambian.")))
+    if o is None or o.get("id") != "p1":
+        lista.append(Opcion(tr("Quitar esta vida de la partida"), lambda: quitar_vida(p, o, al_quitar),
+                            ayuda=tr("Para siempre: se pierden su dinero, su historia y sus vehículos, y sus casas y negocios vuelven a estar en venta. Antes te dice todo lo que se pierde y pide confirmación. "
+                                     "La vida que llevas ahora no se puede quitar: cambia antes a otra.")))
+    else:
+        lista.append(Opcion(tr("Es tu primer protagonista: su vida no se puede quitar"), ayuda=tr("La vida del principio de la partida se queda siempre. Las demás sí se pueden quitar.")))
+    return lista
+
+
+def retocar(p, o=None, al_acabar=None):
+    """Cambiar a un protagonista propio lo que el creador deja cambiar en una vida empezada (1.8.3): nombre, apellido,
+    pronunciación y voz. o=None, el que llevas ahora."""
+    app = p.app
+    from . import menus_vida as mv
+    n = p.vp_nombre_otro(o) if o is not None else f"{p.j.nombre} {p.j.apellido}".strip()
+
+    def hecho(pj):
+        ok, texto = p.vp_editar(o, pj)
+        if ok:
+            p.son("cambio_protagonista", cat="interfaz", vol=0.5)
+        else:
+            app.son("error")
+        app.decir(texto, True)
+        if ok and al_acabar is not None:
+            al_acabar()
+    return mv.crear_personaje(app, mv.EDITAR, hecho, p.vp_identidad(o), n)
+
+
+def quitar_vida(p, o, al_acabar=None):
+    """Quitar de la partida una vida que no es la primera (1.8.3). Siempre se confirma, diciendo todo lo que se pierde. No
+    guarda nada por su cuenta: con «Preguntar antes de cambiar de protagonista» (de serie, sí) también se puede elegir
+    quitarla y guardar ya la partida; con no, solo se quita, sin guardar, y se dice."""
+    app = p.app
+    motivo = p.vp_quitar_motivo(o)
+    if motivo:
+        app.son("error")
+        app.decir(motivo, True)
+        return None
+    n = p.vp_nombre_otro(o)
+
+    def hacer(guardar):
+        def f():
+            app.cerrar(conf)
+            ok, texto = p.vp_quitar(o, guardar=guardar)
+            if not ok:
+                app.son("error")
+            app.decir(texto, True)
+            if ok and al_acabar is not None:
+                al_acabar()
+        return f
+    perdidas = p.vp_perdidas_txt(o) + " " + p.vp_guardado_txt()
+    ops = [Opcion(tr("No, que siga en la partida"), lambda: app.cerrar(conf), ayuda=tr("No se quita nada ni se guarda nada.")),
+           Opcion(tr("Escuchar otra vez lo que se pierde"), lambda: app.decir(perdidas, True), ayuda=tr("Repite todo lo que se va con esa vida y cuándo guardaste por última vez.")),
+           Opcion(tr("Sí, quitar a {n} sin guardar").format(n=n), hacer(False),
+                  ayuda=tr("Se quita ahora de esta partida. No se guarda nada: si sales sin guardar, tu partida guardada la conserva. El próximo guardado, también el automático, ya no la tendrá."))]
+    if p.cfg["preguntar_cambio_protagonista"]:
+        r, donde = p.vp_destino_guardado()
+        ops.append(Opcion(tr("Sí, quitar a {n} y guardar la partida en {donde}").format(n=n, donde=donde), hacer(True),
+                          ayuda=tr("Se quita y se guarda al momento la partida ya sin esa vida. Lo que había en la ranura queda como copia anterior y se recupera en Cargar partida.")))
+    conf = Menu(app, tr("¿Quitar a {n} de esta partida?").format(n=n), ops, intro=perdidas)
+    app.son("menu_borde")
+    app.abrir(conf)
+    return conf
 
 
 def hablar_protagonista(p, q):
