@@ -392,7 +392,27 @@ def cargar_datos(con_mods=True, traducir=True):
     if traducir:
         from . import i18n
         i18n.traducir_datos(d)
-    from . import calle, combustible, golpes, guerra, misvehiculos, realismo, sistemas, vuelo
+    configurar_modulos(d)
+    global _ULTIMOS_DEL_JUEGO
+    if traducir:
+        _ULTIMOS_DEL_JUEGO = d
+    return d
+
+
+_ULTIMOS_DEL_JUEGO = None      # los últimos datos cargados en el idioma del juego: con ellos juega la partida
+
+
+def restaurar_configuracion():
+    """Vuelve a poner los ajustes de cada parte del juego con los datos en el idioma del juego. Hace falta después de
+    cargar los datos tal cual, en español (el mundo que se le manda a un servidor): esa carga configura los módulos con
+    las frases sin traducir, y la radio de la policía, el fútbol y todo lo que sale de los datos se oiría en español."""
+    if _ULTIMOS_DEL_JUEGO is not None:
+        configurar_modulos(_ULTIMOS_DEL_JUEGO)
+
+
+def configurar_modulos(d):
+    """Pone al día con estos datos los ajustes y las tablas de cada parte del juego."""
+    from . import calle, combustible, gente, golpes, guerra, misvehiculos, realismo, sistemas, vuelo
     combustible.configurar(d)
     sistemas.configurar(d)
     realismo.configurar(d)
@@ -446,7 +466,6 @@ def cargar_datos(con_mods=True, traducir=True):
     tactica.configurar(d)                                      # lo que se ve en los coches, las mercancías, los contactos y los barrios (1.8.1)
     banda_propia.configurar(d)                                 # los rangos y las sedes de tu banda (issue 73)
     vida_protagonista.configurar(d)                            # cortes, tatuajes, estudios, la tele, la consola, la red, las citas y los trabajos a dos (issue 60)
-    return d
 
 
 class Lugar:

@@ -127,6 +127,16 @@ def huella_datos(datos):
 
 
 def mundo_servidor():
+    """Lo que un servidor necesita saber del mundo (lo arma _mundo_servidor). Para armarlo hay que leer los datos tal cual,
+    en español, y eso deja los ajustes del juego con las frases sin traducir: al acabar se vuelven a poner en el idioma
+    del juego, o la radio de la policía y todo lo que sale de los datos se oiría en español (issue 75)."""
+    try:
+        return _mundo_servidor()
+    finally:
+        M.restaurar_configuracion()
+
+
+def _mundo_servidor():
     """Lo que un servidor necesita saber del mundo de esta versión del juego, sin tener el juego: los lugares de cada
     localidad con sus coordenadas, los barrios, las cifras de las armas, los modelos y lo que paga cada misión.
 
