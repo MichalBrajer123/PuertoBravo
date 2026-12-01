@@ -2073,7 +2073,8 @@
 "juego/menus_juego.py"
 ],
 ", con trucos": [
-"juego/menus_juego.py"
+"juego/menus_juego.py",
+"juego/recuperado.py"
 ],
 ", con un golpe": [
 "juego/locales.py"
@@ -2104,6 +2105,9 @@
 ],
 ", da {int} al día": [
 "juego/menus_enlinea.py"
+],
+", de la partida de la ranura {r}": [
+"juego/recuperado.py"
 ],
 ", de oferta": [
 "juego/compra.py",
@@ -4965,6 +4969,9 @@
 "Ahora no tienes sed. La tecla V te dice cómo vas de hambre, de sed y de sueño.": [
 "juego/menus_juego.py"
 ],
+"Ahora no: preguntar la próxima vez": [
+"juego/recuperado.py"
+],
 "Ahora no: termina antes lo que tienes entre manos.": [
 "juego/menus_vida_prot.py"
 ],
@@ -6551,6 +6558,9 @@
 ],
 "Antes dejábamos la puerta abierta. Ahora, dos cerrojos.": [
 "juego/respuestas_datos1.py"
+],
+"Antes del cambio, tu partida se ha guardado en {donde}; lo que había queda como copia anterior y se recupera en Cargar partida.": [
+"juego/vida_protagonista.py"
 ],
 "Antes del traslado. Más agentes y más búsqueda que el furgón, pero se puede hacer cualquier día.": [
 "juego/detenidos.py"
@@ -11589,6 +11599,9 @@
 "Cambia tu fama": [
 "juego/catalogo_sonidos.py"
 ],
+"Cambiar a la vida de {n}. El cambio no guarda tu partida. {estado} ¿Cómo quieres cambiar?": [
+"juego/menus_vida_prot.py"
+],
 "Cambiar a su vida": [
 "juego/menus_vida_prot.py"
 ],
@@ -11600,6 +11613,9 @@
 ],
 "Cambiar de destino. El primero es el más cercano": [
 "juego/vuelo_pantalla.py"
+],
+"Cambiar de protagonista o empezar otra vida nunca guarda tu partida por su cuenta. Con sí, que es lo de serie, antes de cambiar el juego te dice cuándo guardaste por última vez y te pregunta si cambias sin guardar, si guardas antes en la ranura de la partida, con lo que había quedando como copia anterior que se recupera en Cargar partida, o si lo dejas. Con no, cambias al momento sin guardar, y el juego te dice igualmente lo que queda sin guardar. En un servidor en línea no se cambia de protagonista.": [
+"juego/menus_juego.py"
 ],
 "Cambiar el filtro del radar": [
 "juego/mando.py"
@@ -11629,6 +11645,9 @@
 "Cambiar la rueda que reventaron los pinchos de la policía: {int} euros": [
 "juego/menus_juego.py"
 ],
+"Cambiar sin guardar": [
+"juego/menus_vida_prot.py"
+],
 "Cambiar tus estadísticas": [
 "data/datos/trucos.json"
 ],
@@ -11645,6 +11664,9 @@
 ],
 "Cambias de protagonista": [
 "editor/esquema_vida_protagonista.py"
+],
+"Cambias de vida sin escribir nada en tu partida guardada. Si luego sales sin guardar, tu ranura queda como estaba y lo de ahora se pierde. Ojo: el próximo guardado, también el automático al acabar una misión, guarda la partida entera con el cambio.": [
+"juego/menus_vida_prot.py"
 ],
 "Cambias de vida. Ahora eres {n}.": [
 "juego/vida_protagonista.py",
@@ -16276,7 +16298,7 @@
 "Con no, que es lo de serie, en Vida social sale todo el mundo y quien no te atrae es una amistad, para tomar algo o salir. Con sí, solo sale quien te atrae según Me atraen: a quien no, ni se le ve, ni te llama ni te invita, aunque ya os conocierais. Tu pareja y quien vive contigo salen siempre. A quien no te interese también lo puedes quitar de tu móvil, sea quien sea.": [
 "juego/menus_juego.py"
 ],
-"Con no, que es lo de serie, no hay trucos y el juego es como siempre. Con sí, aparece en el móvil, la M, la sección Trucos: interruptores que se quedan puestos en la partida, como la munición infinita o que la policía no te busque, y acciones al momento, como dar dinero, curarte, reparar el vehículo o ir al destino del GPS. Cada truco explica con F1 lo que hace. La partida en la que uses uno queda marcada con trucos y ya no gana logros; se avisa antes. En un servidor en línea solo valen si su dueño los permite, y nunca los que dan dinero ni ventaja.": [
+"Con no, que es lo de serie, no hay trucos y el juego es como siempre. Con sí, aparece en el móvil, la M, la sección Trucos: interruptores que se quedan puestos en la partida, como la munición infinita o que la policía no te busque, y acciones al momento, como dar dinero, curarte, reparar el vehículo o ir al destino del GPS. Cada truco explica con F1 lo que hace. La partida en la que uses uno queda marcada con trucos y ya no gana logros; se avisa antes. Ni permitirlos ni usarlos guarda la partida: la marca llega a tu partida guardada cuando la guardas, también con el guardado automático o el rápido; si sales sin guardar, tu ranura queda como estaba, sin la marca. En un servidor en línea solo valen si su dueño los permite, y nunca los que dan dinero ni ventaja.": [
 "juego/menus_trucos.py"
 ],
 "Con no, que es lo de siempre, los barrios se conquistan y se defienden desde el móvil, en Territorios. Con sí, cada barrio de las ciudades es de una banda y los suyos andan por sus calles. Un barrio se conquista yendo allí: al tumbar a dos de los suyos, o plantándoles cara desde el móvil cuando ya estás dentro, la banda viene a por ti en tres oleadas. Tu propia banda acude a ayudarte. No hay que salir del barrio hasta acabar. Y cuando ataquen un barrio tuyo, lo defiendes entrando en él. En un servidor en línea no cuenta: allí los barrios son de las bandas de los jugadores.": [
@@ -16688,6 +16710,9 @@
 "juego/menus_juego.py"
 ],
 "Con sí, que es lo de serie, se trabaja donde el mundo ya lo cuenta. En la Mina La Esperanza de Monteferro, turnos de mañana, tarde y noche: la jaula, las galerías de oído, los barrenos, la pega, el pico y las vagonetas, con el entibado que cruje, el grisú, el cansancio y los accidentes; es el trabajo mejor pagado, y mejora cuando la mina pasa a la cooperativa de los mineros. En la cooperativa de Villaseca, los jornales del tío Anselmo según la estación y el tiempo (arar y cosechar con el tractor, varear la aceituna, vendimiar y cargar sacos) y una parcela alquilada para sembrar, cuidar y vender tu cosecha. Y el ferry a Isla Tortuga: billete y travesía de pasajero, de marinero o, con la licencia, de patrón. Cada sitio tiene su contrato fijo. Con no, la mina, la cooperativa y la terminal del ferry son lo que eran. En un servidor en línea solo se viaja en el ferry de pasajero.": [
+"juego/menus_juego.py"
+],
+"Con sí, que es lo de serie, si el juego se cierra por un fallo o para actualizarse mientras juegas, lo que llevabas sin guardar se guarda aparte, como Recuperado tras un cierre, y tu ranura queda como estaba. Al volver al menú principal el juego te pregunta si lo recuperas, que lo pone en su ranura con lo que había como copia anterior, si lo dejas para más tarde, que también está en Cargar partida, o si lo descartas, por ejemplo si estabas probando trucos que no querías guardar. Con no, como antes: va directo a la ranura de la partida, con su copia anterior.": [
 "juego/menus_juego.py"
 ],
 "Con sí, que es lo de serie, si estáis casados y rompéis (tu pareja descubre que la engañas, lo dejas tú o la relación se apaga), no se borra la boda: os separáis y seguís casados. Podéis reconciliaros, o pedir el divorcio con un abogado, de mutuo acuerdo o contencioso, y firmarlo en los juzgados, con su coste, el reparto según vuestro régimen económico (gananciales de serie) y, a veces, una pensión. Hasta el divorcio no puedes volver a casarte. Con no, una ruptura es como antes, como si no os hubierais casado. En un servidor en línea, como antes.": [
@@ -21646,6 +21671,12 @@
 "juego/imperio.py",
 "data/datos/vida.json"
 ],
+"Descartado. Tus partidas guardadas siguen como estaban.": [
+"juego/recuperado.py"
+],
+"Descartarlo": [
+"juego/recuperado.py"
+],
 "Desciendes desde {int} metros.": [
 "juego/vuelo.py"
 ],
@@ -25320,6 +25351,9 @@
 "El cambio es lo que te ha dado menos lo que le has cobrado.": [
 "juego/dependiente.py"
 ],
+"El cambio no ha guardado nada.": [
+"juego/vida_protagonista.py"
+],
 "El camino más corto. Dentro hay turbulencias fuertes, el aparato puede sufrir daños y, si llevas pasaje, se quejará.": [
 "juego/vuelo_pantalla.py"
 ],
@@ -26965,6 +26999,9 @@
 ],
 "El juego sabe llevar estos cuatro. Al cambiarlo aparecen sus campos.": [
 "editor/esquema.py"
+],
+"El juego se cerró con una partida sin guardar. {t}. Tu ranura no se ha tocado. ¿Qué hacemos?": [
+"juego/recuperado.py"
 ],
 "El juego se cierra, se actualiza y vuelve a abrirse solo en ": [
 "juego/menus_actualizar.py"
@@ -29439,7 +29476,7 @@
 "Empieza con la caja, él solo": [
 "editor/esquema_golpes.py"
 ],
-"Empieza con lo de su personaje, sin historia y con una casa libre si queda alguna.": [
+"Empieza con lo de su personaje, sin historia y con una casa libre si queda alguna. No guarda tu partida: la vida nueva queda en ella cuando la guardes.": [
 "juego/menus_vida_prot.py"
 ],
 "Empieza con un baño caliente y mucha espuma. El agua se enfría antes de que os acordéis de salir.": [
@@ -33575,6 +33612,7 @@
 "juego/encuentros.py"
 ],
 "Ese protagonista ya no está en esta partida.": [
+"juego/menus_vida_prot.py",
 "juego/vida_protagonista.py"
 ],
 "Ese turno ya ha empezado hace rato y el siguiente es muy tarde. Elige otro.": [
@@ -34068,6 +34106,9 @@
 "Esta noche, antes de la asamblea, los hombres de Salcedo quieren desmontar la nave de la fundición.": [
 "data/mods/rocaviva.json"
 ],
+"Esta partida aún no está guardada en ninguna ranura: si sales sin guardar, se pierde entera, con todas sus vidas.": [
+"juego/vida_protagonista.py"
+],
 "Esta partida es de una versión más nueva del juego, formato {v}. Actualiza el juego para cargarla.": [
 "juego/partida.py"
 ],
@@ -34441,6 +34482,9 @@
 "juego/recompensas.py",
 "data/datos/vida.json"
 ],
+"Esto guarda tu partida en {donde}; lo de antes queda como copia anterior y se recupera en Cargar partida. ¿Seguir?": [
+"juego/menus_vida_prot.py"
+],
 "Esto he sacado hoy del mar. Cuidemos el agua.": [
 "data/datos/vida_protagonista.json"
 ],
@@ -34459,6 +34503,9 @@
 "Esto no es un taller.": [
 "servidor/talleres.py"
 ],
+"Esto no guarda tu partida: esta vida nueva queda en ella cuando la guardes; si sales sin guardar, no.": [
+"juego/vida_protagonista.py"
+],
 "Esto no lo hemos ganado en un día, ni en un sitio. Lo has ido ganando tú, decisión a decisión.": [
 "data/datos/misiones_extra2.json"
 ],
@@ -34475,6 +34522,9 @@
 "Esto no se hace en el suelo: hace falta un elevador.": [
 "juego/talleres.py",
 "data/datos/talleres.json"
+],
+"Esto pone lo recuperado en la ranura {r}; lo que hay ahora en ella queda como copia anterior y se recupera en Cargar partida. ¿Seguir?": [
+"juego/recuperado.py"
 ],
 "Esto se acaba, tía. Voy a ir a por él.": [
 "data/datos/misiones.json"
@@ -38660,6 +38710,9 @@
 "Guardar en el historial lo que se lee al moverse por los menús": [
 "juego/menus_juego.py"
 ],
+"Guardar en su ranura y cambiar": [
+"juego/menus_vida_prot.py"
+],
 "Guardar en un arc&hivo...": [
 "panel_servidor/ventana.py"
 ],
@@ -38938,7 +38991,7 @@
 "juego/dependiente.py",
 "data/datos/vida.json"
 ],
-"Ha ocurrido un error inesperado y el juego debe cerrarse. Tu partida se ha guardado automáticamente. Para ayudar a arreglarlo, comprime la carpeta de esta sesión, que está dentro de data, logs": [
+"Ha ocurrido un error inesperado y el juego debe cerrarse. ": [
 "juego/app.py"
 ],
 "Ha parado a uno que iba a por ti": [
@@ -51358,6 +51411,12 @@
 "Lo que limpia como mucho una sola pieza": [
 "editor/esquema_limpieza.py"
 ],
+"Lo que llevabas se ha guardado aparte, sin tocar tu ranura: al volver a abrir el juego te preguntará si lo recuperas. ": [
+"juego/app.py"
+],
+"Lo que llevabas sin guardar cuando el juego se cerró. Tu ranura no se ha tocado: aquí eliges si lo recuperas o lo descartas.": [
+"juego/menus_juego.py"
+],
 "Lo que llevas en la mochila deja de estar marcado como robado: no te lo quitan si te detienen y se vende como algo tuyo.": [
 "data/datos/trucos.json"
 ],
@@ -52310,6 +52369,9 @@
 ],
 "Lo quiere barato": [
 "editor/esquema_talleres.py"
+],
+"Lo recuperado se borra y no se puede deshacer.": [
+"juego/recuperado.py"
 ],
 "Lo reduce la suspensión del taller. Estrellarse despacio hace un tercio.": [
 "editor/esquema_policia.py"
@@ -56738,7 +56800,7 @@
 "Mirar lo que caduca": [
 "juego/dependiente.py"
 ],
-"Mirar no marca nada: la partida se marca al poner un truco o usar una acción.": [
+"Mirar no marca nada: la partida se marca al poner un truco o usar una acción, y la marca llega a tu partida guardada cuando la guardas.": [
 "juego/menus_trucos.py"
 ],
 "Mirar por la ventanilla": [
@@ -59191,6 +59253,9 @@
 "juego/menus_banda.py",
 "juego/menus_juego.py"
 ],
+"No cambias ni se guarda nada.": [
+"juego/menus_vida_prot.py"
+],
 "No cobra parte del botín.": [
 "juego/golpes.py"
 ],
@@ -60274,6 +60339,9 @@
 "No queda ninguna ranura libre: el guardado automático y el rápido de esta partida van a sus archivos de siempre hasta que la guardes en una ranura.": [
 "juego/menus_juego.py"
 ],
+"No queda ninguna ranura libre: guarda o borra antes alguna partida.": [
+"juego/recuperado.py"
+],
 "No queda ninguno en pie": [
 "editor/esquema_mejoras.py"
 ],
@@ -60348,6 +60416,9 @@
 "No se borra nada y vuelves al menú del modelo local.": [
 "juego/menus_charla.py"
 ],
+"No se borra nada.": [
+"juego/recuperado.py"
+],
 "No se caza nunca: es la multa más alta.": [
 "editor/esquema_ocio.py"
 ],
@@ -60380,6 +60451,9 @@
 ],
 "No se gasta por el ambiente.": [
 "editor/esquema_noches.py"
+],
+"No se guarda nada y vuelves a la pregunta anterior.": [
+"juego/menus_vida_prot.py"
 ],
 "No se ha encontrado ningún problema. El mod está listo para probarlo en el juego.": [
 "editor/ventana.py"
@@ -60549,6 +60623,9 @@
 "No se pudo guardar la partida.": [
 "juego/menus_juego.py"
 ],
+"No se pudo guardar la partida: no se ha cambiado de protagonista.": [
+"juego/vida_protagonista.py"
+],
 "No se pudo guardar.\n{e}": [
 "editor/ventana.py"
 ],
@@ -60557,6 +60634,9 @@
 ],
 "No se pudo preparar la actualización. ": [
 "juego/menus_actualizar.py"
+],
+"No se pudo recuperar la partida.": [
+"juego/recuperado.py"
 ],
 "No se pudo sustituir {que} porque lo estaba usando otro programa. Cierra el editor de mods, el servidor en línea y cualquier otra ventana de Puerto Bravo, y vuelve a intentarlo. Si no tienes nada abierto, puede ser el antivirus, que lo estaba examinando.": [
 "juego/actualizador.py"
@@ -60583,8 +60663,14 @@
 "No se sabe en qué comisaría está.": [
 "juego/detenidos.py"
 ],
+"No se toca nada.": [
+"juego/recuperado.py"
+],
 "No se toca nada. La versión queda descargada: se instala cuando quieras desde Opciones, Actualizaciones, Instalar la versión descargada.": [
 "juego/menus_actualizar.py"
+],
+"No se toca nada. También lo tienes en Cargar partida.": [
+"juego/recuperado.py"
 ],
 "No se va con la bocina": [
 "editor/esquema_tren.py"
@@ -61126,6 +61212,9 @@
 "No vuelve a salir en unos días.": [
 "juego/menus_vida_prot.py"
 ],
+"No, conservarlo": [
+"juego/recuperado.py"
+],
 "No, dejarla como está": [
 "juego/alquiler.py"
 ],
@@ -61172,6 +61261,9 @@
 "No, que siga alquilada": [
 "juego/alquiler.py"
 ],
+"No, seguir con esta vida": [
+"juego/menus_vida_prot.py"
+],
 "No, seguir jugando": [
 "juego/menus_juego.py"
 ],
@@ -61182,7 +61274,9 @@
 "juego/menus_enlinea.py"
 ],
 "No, volver": [
-"juego/menus_trucos.py"
+"juego/menus_trucos.py",
+"juego/menus_vida_prot.py",
+"juego/recuperado.py"
 ],
 "No, ya sé jugar": [
 "juego/menus_juego.py"
@@ -62614,7 +62708,7 @@
 "Otro mecánico se une a tu reparación": [
 "editor/esquema_talleres.py"
 ],
-"Otro protagonista en la misma ciudad, con su dinero, su casa y su historia.": [
+"Otro protagonista en la misma ciudad, con su dinero, su casa y su historia. Ni crearlo ni cambiar a su vida guardan tu partida por su cuenta.": [
 "juego/menus_vida_prot.py"
 ],
 "Otro servicio compatible": [
@@ -63294,6 +63388,9 @@
 ],
 "Para atracar un banco tienes que empuñar un arma de fuego.": [
 "juego/menus_lugares.py"
+],
+"Para ayudar a arreglarlo, comprime la carpeta de esta sesión, que está dentro de data, logs": [
+"juego/app.py"
 ],
 "Para ayudar tienes que estar de turno en ese taller.": [
 "servidor/talleres.py"
@@ -64326,6 +64423,9 @@
 "Partida marcada con trucos: no gana logros.": [
 "juego/menus_trucos.py"
 ],
+"Partida recuperada en la ranura {r}. Lo que había en ella queda como copia anterior, en Cargar partida.": [
+"juego/recuperado.py"
+],
 "Partida sin trucos todavía: gana logros.": [
 "juego/menus_trucos.py"
 ],
@@ -64523,7 +64623,7 @@
 "Pasas a la siguiente.": [
 "juego/menus_vida_prot.py"
 ],
-"Pasas a ser {n}, aquí; tu vida de ahora se queda en este sitio.": [
+"Pasas a ser {n}, aquí; tu vida de ahora se queda en este sitio. El cambio no guarda tu partida: antes te pregunta si quieres guardarla.": [
 "juego/menus_vida_prot.py"
 ],
 "Pasas al pabellón de los combates: aquí no hay nadie de la calle, solo tu rival y los tuyos.": [
@@ -66371,6 +66471,9 @@
 "Pone el servidor en marcha. También con F5.": [
 "panel_servidor/ventana.py"
 ],
+"Pone lo recuperado en la ranura de su partida, o en la primera libre, y sigues jugando desde ahí. Lo que había en la ranura queda como copia anterior. Pide confirmación.": [
+"juego/recuperado.py"
+],
 "Poner el amortiguador nuevo": [
 "data/datos/talleres.json"
 ],
@@ -67243,6 +67346,9 @@
 "Preguntar antes cuenta: si te dice que no, lo respetas y os acerca igual.": [
 "juego/noches.py"
 ],
+"Preguntar antes de cambiar de protagonista": [
+"juego/menus_juego.py"
+],
 "Preguntar cómo le gustaría que siguierais": [
 "data/datos/escenas_privadas.json"
 ],
@@ -67790,6 +67896,9 @@
 ],
 "Primero es un temblor en el suelo. Luego, por todas las bocas de riego del barrio a la vez, sale el agua.": [
 "data/mods/bahia_del_ocaso.json"
+],
+"Primero guarda tu partida en {donde}, tal como está ahora, y luego cambias. Lo que había en la ranura queda como copia anterior y se recupera en Cargar partida. Pide confirmación.": [
+"juego/menus_vida_prot.py"
 ],
 "Primero las guerras, luego las bandas y luego de quién es cada barrio": [
 "juego/menus_enlinea.py"
@@ -71183,6 +71292,9 @@
 "Recuperación de más por cada nivel de resistencia": [
 "editor/esquema_aliento_motos.py"
 ],
+"Recuperado {porque}{de}: {resumen}. Guardado el {fecha}": [
+"juego/recuperado.py"
+],
 "Recuperado: el GPS vuelve a guiarte a {nombre}.": [
 "juego/destinos.py"
 ],
@@ -71198,6 +71310,9 @@
 ],
 "Recuperar una identidad guardada": [
 "juego/menus_enlinea.py"
+],
+"Recuperarlo y seguir jugando": [
+"juego/recuperado.py"
 ],
 "Recuperas diez de salud y, con la vida realista, se te quita casi toda la sed.": [
 "juego/menus_juego.py"
@@ -74452,6 +74567,9 @@
 "Se guarda en la configuración y, si el servidor está en marcha, lo oyen también los que están dentro.": [
 "panel_servidor/ventana.py"
 ],
+"Se guarda la partida entera, con todas tus vidas tal como están ahora, y luego cambias a {n}.": [
+"juego/menus_vida_prot.py"
+],
 "Se guarda tu personaje en el servidor y vuelves al menú principal.": [
 "juego/menus_enlinea.py"
 ],
@@ -74854,6 +74972,9 @@
 ],
 "Se puede hacer con lluvia": [
 "editor/esquema_trabajos_mundo.py"
+],
+"Se puede quitar esta pregunta en Opciones, Vida, reputación y consecuencias, Preguntar antes de cambiar de protagonista.": [
+"juego/menus_vida_prot.py"
 ],
 "Se puede retar a los amigos conectados": [
 "editor/esquema_ocio.py"
@@ -76425,6 +76546,9 @@
 "Si esta misión cierra el buen camino. Se dice el primero cuya condición se cumpla.": [
 "editor/esquema_honrado.py"
 ],
+"Si estabas probando cosas que no querías guardar. Pide confirmación.": [
+"juego/recuperado.py"
+],
 "Si estos días le han llegado al desguace otros del mismo modelo, paga menos por cada uno.": [
 "editor/esquema.py"
 ],
@@ -76935,6 +77059,9 @@
 ],
 "Sigues en el desvío a {nombre}. Cuando lo acabes, el GPS irá a {nombre2}.": [
 "juego/partida.py"
+],
+"Sigues jugando desde lo que llevabas cuando se cerró el juego.": [
+"juego/recuperado.py"
 ],
 "Sigues jugando sin la misión. Queda pendiente: puedes volver a intentarla cuando quieras desde el mismo lugar.": [
 "juego/misiones.py"
@@ -79107,6 +79234,9 @@
 "Sí, dejar la policía": [
 "juego/agente.py"
 ],
+"Sí, descartarlo": [
+"juego/recuperado.py"
+],
 "Sí, disolver la banda": [
 "juego/menus_banda.py"
 ],
@@ -79119,6 +79249,9 @@
 "Sí, explícame cómo se juega": [
 "juego/menus_juego.py"
 ],
+"Sí, guardar y cambiar": [
+"juego/menus_vida_prot.py"
+],
 "Sí, la dejo": [
 "juego/menus_enlinea.py"
 ],
@@ -79130,6 +79263,9 @@
 ],
 "Sí, quitarlo": [
 "juego/menus_charla.py"
+],
+"Sí, recuperar": [
+"juego/recuperado.py"
 ],
 "Sí, recuperarla": [
 "juego/alquiler.py"
@@ -83710,6 +83846,9 @@
 "juego/contratos.py",
 "data/datos/vida.json"
 ],
+"Tras un cierre inesperado o al actualizar, guardar aparte sin pisar tu ranura": [
+"juego/menus_juego.py"
+],
 "Tras una pared o un vehículo parado. A cubierto te alcanzan mucho menos; si te mueves, sales.": [
 "juego/mando.py"
 ],
@@ -84702,6 +84841,9 @@
 "Tu partida no tiene contraseña: entra cualquiera que tenga la dirección": [
 "juego/menus_online.py"
 ],
+"Tu partida se ha guardado automáticamente. ": [
+"juego/app.py"
+],
 "Tu pedido de {local} llega a {donde} en unos {falta} minutos.": [
 "juego/domicilio.py"
 ],
@@ -84863,7 +85005,7 @@
 "Tu versión del juego no es la misma que la del anfitrión.": [
 "juego/red.py"
 ],
-"Tu vida de ahora se queda donde estás, con todo lo tuyo. Pasas a ser {n}, donde lo dejaste, y pasan unas horas.": [
+"Tu vida de ahora se queda donde estás, con todo lo tuyo. Pasas a ser {n}, donde lo dejaste, y pasan unas horas. El cambio no guarda tu partida: antes te pregunta si quieres guardarla.": [
 "juego/menus_vida_prot.py"
 ],
 "Tu voz en las escenas: {v}, {v2}": [
@@ -84893,6 +85035,9 @@
 ],
 "Tu ánimo sube de nivel: apuntas mejor.": [
 "juego/catalogo_sonidos.py"
+],
+"Tu último guardado, en {donde}, es del {fecha}: lo que hayas hecho después, con cualquiera de tus vidas, se pierde si sales sin guardar.": [
+"juego/vida_protagonista.py"
 ],
 "Tuberías que desaparecen": [
 "data/mods/bahia_del_ocaso.json"
@@ -94398,6 +94543,9 @@
 "juego/partida.py",
 "juego/partida.py"
 ],
+"al actualizar el juego": [
+"juego/recuperado.py"
+],
 "al día siguiente": [
 "juego/misvehiculos.py"
 ],
@@ -96086,6 +96234,9 @@
 "juego/loteria.py",
 "juego/menus_adultos.py",
 "panel_servidor/ventana.py"
+],
+"día sin fecha": [
+"juego/vida_protagonista.py"
 ],
 "día {dia}": [
 "juego/partida.py"
@@ -99279,6 +99430,10 @@
 "la ranchera incautada": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"la ranura {r}": [
+"juego/vida_protagonista.py",
+"juego/vida_protagonista.py"
+],
 "la recepción": [
 "juego/sistemas.py",
 "juego/sistemas.py",
@@ -102367,6 +102522,9 @@
 "transportista": [
 "juego/trabajos.py"
 ],
+"tras un cierre inesperado": [
+"juego/recuperado.py"
+],
 "travesías de marinero en el ferry": [
 "juego/trabajos_mundo.py"
 ],
@@ -105390,7 +105548,8 @@
 "editor/esquema.py"
 ],
 "{len} misiones, {dinero} euros, día {dia}": [
-"juego/menus_juego.py"
+"juego/menus_juego.py",
+"juego/recuperado.py"
 ],
 "{len} {v} en marcha": [
 "juego/menus_honrado.py"
@@ -111955,6 +112114,9 @@
 ],
 "¿Dejas tu puesto?": [
 "juego/menus_honrado.py"
+],
+"¿Descartar lo recuperado? Se borra para siempre; tus partidas guardadas no se tocan.": [
+"juego/recuperado.py"
 ],
 "¿Dinero? Si te cuento cómo está mi cuenta nos echamos a llorar los dos. Entre la hipoteca y el coche, que se me rompió el martes...": [
 "juego/respuestas_datos1.py"

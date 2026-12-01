@@ -130,8 +130,13 @@ def ranura_para(p, compartida, callar=False):
     return compartida
 
 
-def guardar_por_si_acaso(p):
-    """El guardado de un cierre inesperado y el de antes de actualizar: a la ranura de la partida, con su copia anterior."""
+def guardar_por_si_acaso(p, motivo="fallo"):
+    """El guardado de un cierre inesperado y el de antes de actualizar. Desde la 1.8.3, de serie, va aparte («Recuperado tras
+    un cierre», recuperado.py) y no pisa la ranura: devuelve "aparte". Con esa opción apagada, o en un servidor, como antes:
+    a la ranura de la partida, con su copia anterior."""
+    from . import recuperado
+    if recuperado.activo(p.app) and not getattr(p, "en_servidor", False):
+        return "aparte" if recuperado.guardar(p, motivo) else False
     return escribir_ranura(p, ranura_para(p, "auto", callar=True))
 
 
@@ -223,6 +228,10 @@ def menu_cargar(app):
     def ops():
         lista = [Opcion(texto_ranura(r), hacer(r), ayuda=tr("Carga la partida guardada en esta ranura y sigues desde ahí. Si estabas jugando, lo que no hayas guardado se pierde."))
                  for r in RANURAS if r in NUMERADAS or leer_ranura(r) is not None]        # los compartidos de antes, solo si los hay
+        from . import recuperado
+        if recuperado.leer() is not None:                    # lo guardado aparte en un cierre inesperado o al actualizar (1.8.3)
+            lista.insert(0, Opcion(lambda: recuperado.texto(), lambda: recuperado.menu(app),
+                                   ayuda=tr("Lo que llevabas sin guardar cuando el juego se cerró. Tu ranura no se ha tocado: aquí eliges si lo recuperas o lo descartas.")))
         for r in NUMERADAS:
             if leer_ranura(r, anterior=True) is not None:
                 lista.append(Opcion(texto_ranura(r, anterior=True), hacer(r, True),
@@ -305,6 +314,7 @@ def principal(app):
         return lista
     app.abrir(Menu(app, tr('{NOMBRE}. Menú principal').format(NOMBRE=(NOMBRE)), ops, escapable=False,
                    intro=tr("Usa las flechas arriba y abajo para moverte y pulsa Intro para elegir")))
+    __import__("juego.recuperado", fromlist=["x"]).preguntar_al_empezar(app)      # si el juego se cerró con una partida sin guardar (1.8.3)
 
 
 def acerca(app):
@@ -1325,6 +1335,11 @@ def opciones(app):
                   tr("Con sí, que es lo de serie, desde el móvil, en Protagonistas, puedes empezar hasta dos vidas más en la misma partida, cada una con su dinero, sus casas, sus "
                      "vehículos y su historia, y cambiar de una a otra. El reloj, el día y la ciudad son los mismos: a las que no llevas te las encuentras por la calle, les hablas con la J, "
                      "os pasáis dinero y hacéis algún trabajo juntos. Con no, solo llevas una y las demás quedan guardadas. En un servidor en línea no se cambia de protagonista.")),
+            si_no("preguntar_cambio_protagonista", tr("Preguntar antes de cambiar de protagonista"),
+                  tr("Cambiar de protagonista o empezar otra vida nunca guarda tu partida por su cuenta. Con sí, que es lo de serie, antes de cambiar el juego te dice "
+                     "cuándo guardaste por última vez y te pregunta si cambias sin guardar, si guardas antes en la ranura de la partida, con lo que había quedando como copia "
+                     "anterior que se recupera en Cargar partida, o si lo dejas. Con no, cambias al momento sin guardar, y el juego te dice igualmente lo que queda sin guardar. "
+                     "En un servidor en línea no se cambia de protagonista.")),
             si_no("coches_a_la_vista", tr("Coches aparcados con algo dentro"),
                   tr("Con sí, que es lo de serie, en algunos coches aparcados se ve algo de valor desde la ventanilla, como un portátil o una cámara, que te llevas si robas el coche "
                      "o rompiendo la ventanilla; alguno tiene la puerta sin el seguro echado, y otros algún golpe. Cada plaza cambia cada día. Mirar por la ventanilla, con Mayúsculas I, "
@@ -1393,6 +1408,11 @@ def opciones(app):
                   tr("Con sí, que es como viene, cada partida es la de su ranura: el guardado automático, el rápido y el de un cierre inesperado van a la ranura de la partida que juegas, "
                   "y nunca pisan la de otro personaje. Una partida nueva toma la primera ranura libre al guardarse. Antes de escribir encima, lo que había queda como copia anterior, "
                   "y en Cargar partida puedes volver a ella. Con no, como antes de la versión 1.7.4: el guardado automático y el rápido van a dos archivos que comparten todas las partidas.")),
+            si_no("guardado_emergencia_aparte", tr("Tras un cierre inesperado o al actualizar, guardar aparte sin pisar tu ranura"),
+                  tr("Con sí, que es lo de serie, si el juego se cierra por un fallo o para actualizarse mientras juegas, lo que llevabas sin guardar se guarda aparte, "
+                  "como Recuperado tras un cierre, y tu ranura queda como estaba. Al volver al menú principal el juego te pregunta si lo recuperas, que lo pone en su ranura "
+                  "con lo que había como copia anterior, si lo dejas para más tarde, que también está en Cargar partida, o si lo descartas, por ejemplo si estabas probando "
+                  "trucos que no querías guardar. Con no, como antes: va directo a la ranura de la partida, con su copia anterior.")),
         ], tr("Dónde se guarda cada partida.")),
         seccion(tr("Contenido para adultos"), [
             Opcion(lambda: tr('Contenido para mayores de 18 años: {v}').format(v=(tr('activado') if cfg['adultos'] else tr('desactivado'))), ajuste=adultos,

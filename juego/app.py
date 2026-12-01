@@ -221,7 +221,9 @@ class App:
         if despues:
             pantalla.cerrado()             # lo que diga la respuesta se oye después del menú, no tapado por él
 
-    def empezar_partida(self, guardado, personaje=None):
+    def empezar_partida(self, guardado, personaje=None, avisar=True):
+        """Empieza una partida nueva o sigue una guardada. Con avisar=False (al cambiar de protagonista, 1.8.3) no suena
+        «guardado» ni se dice «Partida cargada»: no se ha leído ni escrito nada en disco, y quien llama cuenta lo que pasa."""
         from .partida import Partida, PartidaMasNueva, migrar
         if guardado:
             try:
@@ -244,7 +246,7 @@ class App:
         enlace, self.enlace = getattr(self, "enlace", None), None
         if enlace is not None:                               # la partida es de un servidor en línea
             self.partida.sv_entrar(enlace)
-        if guardado:
+        if guardado and avisar:
             self.son("guardado")
             p = self.partida
             self.decir(tr('Partida cargada. {describir}. Son las {hora_txt}. {objetivo_txt}').format(describir=(p.mundo.describir(p.j.x, p.j.y)), hora_txt=(p.hora_txt()), objetivo_txt=(p.objetivo_txt())), True)
@@ -411,14 +413,17 @@ class App:
 
     def _registrar_error(self):
         registro.excepcion("juego", "El juego se ha cerrado por un error inesperado")
+        hecho = False
         if self.partida and not self.partida.mision:
             try:
-                menus_juego.guardar_por_si_acaso(self.partida)      # a la ranura de la partida, con su copia anterior
+                hecho = menus_juego.guardar_por_si_acaso(self.partida)      # de serie aparte, sin pisar la ranura (recuperado.py); si no, a la ranura
             except Exception:
                 pass
         sesion = os.path.basename(registro.carpeta_sesion() or "")
-        self.voz.decir(tr("Ha ocurrido un error inesperado y el juego debe cerrarse. Tu partida se ha guardado automáticamente. "
-                       "Para ayudar a arreglarlo, comprime la carpeta de esta sesión, que está dentro de data, logs") + (tr(', y se llama {sesion}').format(sesion=(sesion)) if sesion else "") +
+        guardado = (tr("Lo que llevabas se ha guardado aparte, sin tocar tu ranura: al volver a abrir el juego te preguntará si lo recuperas. ") if hecho == "aparte" else
+                    tr("Tu partida se ha guardado automáticamente. ") if hecho else "")
+        self.voz.decir(tr("Ha ocurrido un error inesperado y el juego debe cerrarse. ") + guardado +
+                       tr("Para ayudar a arreglarlo, comprime la carpeta de esta sesión, que está dentro de data, logs") + (tr(', y se llama {sesion}').format(sesion=(sesion)) if sesion else "") +
                        tr(", y envíala. No contiene datos personales."), True)
         if not self.pruebas:
             pygame.time.wait(9000)

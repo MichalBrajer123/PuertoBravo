@@ -17,7 +17,8 @@ def seccion_opciones(seccion, si_no):
               tr("Con no, que es lo de serie, no hay trucos y el juego es como siempre. Con sí, aparece en el móvil, la M, la sección Trucos: interruptores que "
                  "se quedan puestos en la partida, como la munición infinita o que la policía no te busque, y acciones al momento, como dar dinero, curarte, "
                  "reparar el vehículo o ir al destino del GPS. Cada truco explica con F1 lo que hace. La partida en la que uses uno queda marcada con trucos "
-                 "y ya no gana logros; se avisa antes. En un servidor en línea solo valen si su dueño los permite, y nunca los que dan dinero ni ventaja.")),
+                 "y ya no gana logros; se avisa antes. Ni permitirlos ni usarlos guarda la partida: la marca llega a tu partida guardada cuando la guardas, "
+                 "también con el guardado automático o el rápido; si sales sin guardar, tu ranura queda como estaba, sin la marca. En un servidor en línea solo valen si su dueño los permite, y nunca los que dan dinero ni ventaja.")),
         si_no("trucos_amigos", tr("Dejar usar trucos en la partida que abres a tus amigos"),
               tr("Solo cuenta jugando con amigos. Con no, que es lo de serie, mientras tu partida esté abierta a tus amigos nadie usa trucos, ni tú. "
                  "Con sí, tus amigos y tú podéis usar los trucos que no cambian el mundo de todos, si cada uno los tiene permitidos en sus opciones.")),
@@ -51,7 +52,7 @@ def abrir(p):
         app.cerrar(m)
         menu_principal(p)
     m = Menu(app, tr("Aviso: si usas un truco, esta partida quedará marcada con trucos y ya no ganará logros. Los que ya tienes se quedan. ¿Entrar?"), [
-        Opcion(tr("Sí, ver los trucos"), seguir, ayuda=tr("Mirar no marca nada: la partida se marca al poner un truco o usar una acción.")),
+        Opcion(tr("Sí, ver los trucos"), seguir, ayuda=tr("Mirar no marca nada: la partida se marca al poner un truco o usar una acción, y la marca llega a tu partida guardada cuando la guardas.")),
         Opcion(tr("No, volver"), lambda: app.cerrar(m), ayuda=tr("Sales sin tocar nada."))])
     app.abrir(m)
 

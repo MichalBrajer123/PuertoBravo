@@ -1181,11 +1181,41 @@ class VidaProtagonista:
         self.vp_otros.append(o)
         self.j.stats["protagonistas"] = len(self.vp_otros) + 1
         return o, tr("{n} ya vive en la ciudad{casa}. Desde el móvil, en Protagonistas, puedes cambiar a su vida cuando quieras.").format(
-            n=self.vp_nombre_otro(o), casa=tr(", en {c}").format(c=casa.nombre) if casa is not None else tr(", sin casa todavía: dormirá en hoteles"))
+            n=self.vp_nombre_otro(o), casa=tr(", en {c}").format(c=casa.nombre) if casa is not None else tr(", sin casa todavía: dormirá en hoteles")) \
+            + " " + tr("Esto no guarda tu partida: esta vida nueva queda en ella cuando la guardes; si sales sin guardar, no.")
 
-    def vp_cambiar_a(self, o, aqui=False):
-        """Pasas a llevar a otro protagonista. Tu vida de ahora queda guardada tal cual, donde estás, y él toma el relevo
-        con su dinero, sus casas, sus vehículos y su historia. El reloj y el día siguen siendo los mismos."""
+    # ------------------------------------------------------------------ el guardado y el cambio (1.8.3)
+    def vp_ultimo_guardado(self):
+        """(dónde, fecha) del último guardado de esta partida en su ranura, o None si aún no está guardada en ninguna."""
+        from . import menus_juego as mj
+        r = getattr(self, "ranura", None)
+        if r not in mj.NUMERADAS:
+            return None
+        d = mj.leer_ranura(r)
+        if not d or (d.get("id_partida") and d.get("id_partida") != getattr(self, "id_partida", None)):
+            return None
+        return tr("la ranura {r}").format(r=r), str(d.get("fecha") or "")
+
+    def vp_guardado_txt(self):
+        """Lo que se pierde si sales sin guardar: se dice al preguntar y al cambiar."""
+        ul = self.vp_ultimo_guardado()
+        if ul is None:
+            return tr("Esta partida aún no está guardada en ninguna ranura: si sales sin guardar, se pierde entera, con todas sus vidas.")
+        donde, fecha = ul
+        return tr("Tu último guardado, en {donde}, es del {fecha}: lo que hayas hecho después, con cualquiera de tus vidas, se pierde si sales sin guardar.").format(
+            donde=donde, fecha=fecha or tr("día sin fecha"))
+
+    def vp_destino_guardado(self):
+        """(ranura, nombre) donde iría el guardado de «Guardar y cambiar»: la de esta partida, o la primera libre."""
+        from . import menus_juego as mj
+        r = mj.ranura_para(self, "auto", callar=True)
+        return r, (tr("la ranura {r}").format(r=r) if r in mj.NUMERADAS else mj.NOMBRE_RANURA.get(r, str(r)))
+
+    def vp_cambiar_a(self, o, aqui=False, guardar=False):
+        """Pasas a llevar a otro protagonista. Tu vida de ahora se queda tal cual dentro de la partida, donde estás, y él
+        toma el relevo con su dinero, sus casas, sus vehículos y su historia. El reloj y el día siguen siendo los mismos.
+        El cambio NO escribe nada en disco (1.8.3): solo con guardar=True, que el jugador ha confirmado, se guarda antes en
+        la ranura de la partida, y lo que había queda como copia anterior. Se dice en voz qué se ha guardado y qué no."""
         motivo = self.vp_cambio_motivo()
         if motivo:
             return False, motivo
@@ -1193,6 +1223,12 @@ class VidaProtagonista:
             return False, tr("Ese protagonista ya no está en esta partida.")
         app = self.app
         from . import menus_juego
+        guardado = ""
+        if guardar:
+            r, donde = self.vp_destino_guardado()
+            if not menus_juego.escribir_ranura(self, r):
+                return False, tr("No se pudo guardar la partida: no se ha cambiado de protagonista.")
+            guardado = tr("Antes del cambio, tu partida se ha guardado en {donde}; lo que había queda como copia anterior y se recupera en Cargar partida.").format(donde=donde)
         d = self.a_dict()
         d["id_partida"] = menus_juego.id_partida(self)
         ranura = getattr(self, "ranura", None)
@@ -1223,17 +1259,20 @@ class VidaProtagonista:
                 d[k] = o[k]
         d["protagonistas"] = otros
         d["lugar"] = ""
-        app.empezar_partida(d)
+        app.empezar_partida(d, avisar=False)                    # no se ha cargado nada del disco: sin «guardado» ni «Partida cargada»
         np_ = app.partida
         if np_ is None or np_ is self:
             return False, tr("No se ha podido cambiar de protagonista.")
-        np_.ranura = ranura
+        np_.ranura = ranura                                       # con guardar=True, ya es la ranura donde se acaba de guardar
+        if guardar:
+            np_.son("guardado", cat="interfaz")
         np_.son("cambio_protagonista", cat="interfaz")
         if AJ("horas_cambio"):
             np_.pasar_horas(AJ("horas_cambio"))
         nombre = f"{np_.j.nombre} {np_.j.apellido}".strip()
         texto = AJ.frase("frases_cambio", n=nombre) + (" " + AJ.frase("frases_mientras", n=np_.j.nombre) if dias else "") \
-            + " " + tr("Estás en {donde}. Son las {hora}. Tienes {dinero} euros.").format(donde=np_.mundo.describir(np_.j.x, np_.j.y), hora=np_.hora_txt(), dinero=np_.j.dinero)
+            + " " + tr("Estás en {donde}. Son las {hora}. Tienes {dinero} euros.").format(donde=np_.mundo.describir(np_.j.x, np_.j.y), hora=np_.hora_txt(), dinero=np_.j.dinero) \
+            + " " + (guardado or tr("El cambio no ha guardado nada.") + " " + np_.vp_guardado_txt())
         np_.j.stats["cambios_protagonista"] = np_.j.stats.get("cambios_protagonista", 0) + 1
         np_.decir(texto, True)
         return True, texto

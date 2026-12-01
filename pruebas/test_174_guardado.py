@@ -34,10 +34,15 @@ def test_cada_partida_guarda_en_su_ranura_y_no_pisa_la_de_otra(robot):
     b.j.dinero = 222
     MJ.autoguardar(b)
     assert b.ranura == "2" and _nombre("2") == 222 and _nombre("1") == 112
-    # el cierre inesperado, también a su ranura
+    # el cierre inesperado: desde la 1.8.3, de serie, aparte (recuperado.py), sin pisar la ranura
     b.j.dinero = 223
+    assert MJ.guardar_por_si_acaso(b) == "aparte"
+    assert _nombre("2") == 222
+    # con la opción apagada, como antes: a su ranura
+    app.cfg["guardado_emergencia_aparte"] = False
     assert MJ.guardar_por_si_acaso(b)
     assert _nombre("2") == 223 and _nombre("2", anterior=True) == 222
+    app.cfg["guardado_emergencia_aparte"] = True
     # al cargar A, sus guardados vuelven a la 1
     assert MJ.cargar(app, "1")
     a2 = app.partida

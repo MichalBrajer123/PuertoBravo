@@ -1043,6 +1043,47 @@ def chat(p, pf):
 
 
 # ---------------------------------------------------------------------- los protagonistas
+def cambiar_a(p, o, aqui=False):
+    """Cambiar a la vida de otro protagonista (1.8.3). El cambio no guarda nada por su cuenta: con la opción «Preguntar antes
+    de cambiar de protagonista» (de serie, sí) se pregunta antes, diciendo qué hay sin guardar, si se cambia sin guardar o
+    guardando antes en la ranura (con su confirmación clara); con no, se cambia sin guardar y se dice igual en voz."""
+    app = p.app
+    motivo = p.vp_cambio_motivo()
+    if motivo or o not in p.vp_otros:
+        app.son("error")
+        app.decir(motivo or tr("Ese protagonista ya no está en esta partida."), True)
+        return
+
+    def hacer(guardar):
+        ok, texto = p.vp_cambiar_a(o, aqui=aqui, guardar=guardar)
+        if not ok:
+            app.son("error")
+            app.decir(texto, True)
+    if not p.cfg["preguntar_cambio_protagonista"]:
+        return hacer(False)
+    n = p.vp_nombre_otro(o)
+    r, donde = p.vp_destino_guardado()
+
+    def guardar_y_cambiar():
+        def si():
+            app.cerrar(conf)
+            hacer(True)
+        conf = Menu(app, tr("Esto guarda tu partida en {donde}; lo de antes queda como copia anterior y se recupera en Cargar partida. ¿Seguir?").format(donde=donde), [
+            Opcion(tr("Sí, guardar y cambiar"), si, ayuda=tr("Se guarda la partida entera, con todas tus vidas tal como están ahora, y luego cambias a {n}.").format(n=n)),
+            Opcion(tr("No, volver"), lambda: app.cerrar(conf), ayuda=tr("No se guarda nada y vuelves a la pregunta anterior."))])
+        app.abrir(conf)
+    m = Menu(app, tr("Cambiar a la vida de {n}. El cambio no guarda tu partida. {estado} ¿Cómo quieres cambiar?").format(n=n, estado=p.vp_guardado_txt()), [
+        Opcion(tr("Cambiar sin guardar"), lambda: (app.cerrar(m), hacer(False)),
+               ayuda=tr("Cambias de vida sin escribir nada en tu partida guardada. Si luego sales sin guardar, tu ranura queda como estaba y lo de ahora se pierde. "
+                        "Ojo: el próximo guardado, también el automático al acabar una misión, guarda la partida entera con el cambio.")),
+        Opcion(tr("Guardar en su ranura y cambiar"), guardar_y_cambiar,
+               ayuda=tr("Primero guarda tu partida en {donde}, tal como está ahora, y luego cambias. Lo que había en la ranura queda como copia anterior y se recupera en Cargar partida. "
+                        "Pide confirmación.").format(donde=donde)),
+        Opcion(tr("No, seguir con esta vida"), lambda: app.cerrar(m), ayuda=tr("No cambias ni se guarda nada."))],
+        intro=tr("Se puede quitar esta pregunta en Opciones, Vida, reputación y consecuencias, Preguntar antes de cambiar de protagonista."))
+    app.abrir(m)
+
+
 def menu_protagonistas(p):
     app = p.app
     if getattr(p, "en_servidor", False):
@@ -1073,13 +1114,10 @@ def menu_protagonistas(p):
                     p.fijar_gps(x, y, n)
 
             def cambiar():
-                ok, texto = p.vp_cambiar_a(o)
-                if not ok:
-                    app.son("error")
-                    app.decir(texto, True)
+                cambiar_a(p, o)
             jd = o.get("jugador") or {}
             mf = Menu(app, tr("{n}: {d} euros").format(n=n, d=int(V._num(jd.get("dinero"), 0))), [
-                Opcion(tr("Cambiar a su vida"), cambiar, ayuda=tr("Tu vida de ahora se queda donde estás, con todo lo tuyo. Pasas a ser {n}, donde lo dejaste, y pasan unas horas.").format(n=n)),
+                Opcion(tr("Cambiar a su vida"), cambiar, ayuda=tr("Tu vida de ahora se queda donde estás, con todo lo tuyo. Pasas a ser {n}, donde lo dejaste, y pasan unas horas. El cambio no guarda tu partida: antes te pregunta si quieres guardarla.").format(n=n)),
                 Opcion(tr("Llamarle"), llamar, ayuda=tr("Te dice dónde anda.")),
                 Opcion(tr("Marcar en el GPS dónde está"), gps, ayuda=tr("De día anda por sus sitios; de noche, en casa. Al acercarte, le encuentras en la calle y le hablas con la J."))])
             app.abrir(mf)
@@ -1117,7 +1155,7 @@ def menu_protagonistas(p):
             app.decir(tr("No quedan personajes libres para otra vida."), True)
             return
         mc = Menu(app, tr("¿Quién más vive en la ciudad?"), [Opcion(f"{pj['nombre']} {pj.get('apellido', '')}".strip() + f". {pj.get('desc', '')}", elegir(pj),
-                                                                    ayuda=tr("Empieza con lo de su personaje, sin historia y con una casa libre si queda alguna.")) for pj in libres])
+                                                                    ayuda=tr("Empieza con lo de su personaje, sin historia y con una casa libre si queda alguna. No guarda tu partida: la vida nueva queda en ella cuando la guardes.")) for pj in libres])
         app.abrir(mc)
 
     def ops():
@@ -1127,7 +1165,7 @@ def menu_protagonistas(p):
             donde = p.nombre_lugar(l) if l is not None else (p.mapas[mapa].nombre if mapa in p.mapas else "")
             lista.append(Opcion(tr("{n}, en {d}").format(n=p.vp_nombre_otro(o), d=donde), ficha(o), ayuda=tr("Intro: cambiar a su vida, llamarle o buscarle.")))
         if 1 + len(p.vp_otros) < AJ.entero("max_protagonistas"):
-            lista.append(Opcion(tr("Empezar otra vida en esta partida"), crear, ayuda=tr("Otro protagonista en la misma ciudad, con su dinero, su casa y su historia.")))
+            lista.append(Opcion(tr("Empezar otra vida en esta partida"), crear, ayuda=tr("Otro protagonista en la misma ciudad, con su dinero, su casa y su historia. Ni crearlo ni cambiar a su vida guardan tu partida por su cuenta.")))
         return lista
     mm = Menu(app, tr("Protagonistas"), ops, intro=tr("El reloj, el día y la ciudad son los mismos para todos"))
     app.abrir(mm)
@@ -1167,17 +1205,14 @@ def hablar_protagonista(p, q):
         app.abrir(Menu(app, tr("¿Qué hacéis juntos?"), [Opcion(t["nombre"], (lambda t=t: (app.cerrar(m), trabajo_juntos(p, o, t))), ayuda=t.get("desc", "")) for t in V.TRABAJOS]))
 
     def cambiar():
-        ok, texto = p.vp_cambiar_a(o, aqui=True)
-        if not ok:
-            app.son("error")
-            app.decir(texto, True)
+        cambiar_a(p, o, aqui=True)
     m = Menu(app, tr("Con {n}").format(n=n), [
         Opcion(tr("Charlar"), charlar, ayuda=tr("Os contáis cómo os va.")),
         Opcion(tr("Darle 50 euros"), dar(50), ayuda=tr("Lo que le des, lo tendrá cuando lleves su vida.")),
         Opcion(tr("Darle 500 euros"), dar(500), ayuda=tr("Lo que le des, lo tendrá cuando lleves su vida.")),
         Opcion(tr("Pedirle dinero"), pedir, ayuda=tr("Una vez al día te deja una parte de lo que lleva.")),
         Opcion(tr("Hacer un trabajo juntos"), trabajos, ayuda=tr("Un encargo a dos: sale mejor cuanto más sabéis los dos de lo que pide. Lo que se gana, a medias.")),
-        Opcion(tr("Cambiar a su vida aquí mismo"), cambiar, ayuda=tr("Pasas a ser {n}, aquí; tu vida de ahora se queda en este sitio.").format(n=n)),
+        Opcion(tr("Cambiar a su vida aquí mismo"), cambiar, ayuda=tr("Pasas a ser {n}, aquí; tu vida de ahora se queda en este sitio. El cambio no guarda tu partida: antes te pregunta si quieres guardarla.").format(n=n)),
         Opcion(tr("Despedirte"), lambda: app.cerrar(m))])
     app.abrir(m)
     return True
