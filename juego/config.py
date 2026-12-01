@@ -91,6 +91,7 @@ POR_DEFECTO = {
     "teclas": {},                  # teclas cambiadas: función original -> tecla física
     "viajes_trayecto": True,       # en taxi y autobús se oye el trayecto durante un rato; con no, se llega al momento
     "motor_sonido": "clasico",
+    "sonido_marchas": "marchas",   # marchas | sin_golpe | continuo: cómo suena el motor al acelerar (foro, 1.8.1)
     "recoger_al_pasar": True,      # lo que sueltan los enemigos (dinero, armas, munición y objetos de valor) se recoge al pasar por encima; con no, con Intro
     "salida_sonido": "",           # por dónde suena el juego: vacío = la salida de Windows, siguiéndola si cambia; o el nombre de una
     "salida_extra": "",            # una segunda salida con lo mismo, para grabar o retransmitir (solo con el motor clásico)
@@ -188,6 +189,7 @@ OPCIONES = {
     "escolta_misiones": ["no", "moderado", "fuerte"],
     "act_fuente": ["servidor", "github", "ambas", "personalizada"],
     "motor_sonido": ["clasico", "envolvente"],
+    "sonido_marchas": ["marchas", "sin_golpe", "continuo"],
     "ia_servicio": ["auto", "local", "gemini", "otro", "openai", "anthropic"],
 }
 

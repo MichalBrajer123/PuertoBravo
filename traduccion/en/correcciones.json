@@ -14226,5 +14226,20 @@
  "{yo} y tú estáis casados: es tu marido o tu mujer, y tú lo eres de {yo}.": "{yo} and you are married: {yo} is your husband or wife, and you are theirs.",
  "{yo} y tú sois pareja y estáis prometidos: os vais a casar.": "{yo} and you are a couple and engaged: you are going to get married.",
  "{yo} y tú sois pareja.": "{yo} and you are a couple.",
- " La entrada sin vigilantes, por donde se llega sin pasar junto a ellos, queda {direccion}, a {metros}: el GPS te lleva.": " The unguarded entrance, where you get in without passing near them, is {direccion}, {metros} away: the GPS takes you."
+ " La entrada sin vigilantes, por donde se llega sin pasar junto a ellos, queda {direccion}, a {metros}: el GPS te lleva.": " The unguarded entrance, where you get in without passing near them, is {direccion}, {metros} away: the GPS takes you.",
+ "A {m} metros de altura.": "At {m} meters of altitude.",
+ "Al acelerar, tu vehículo mete las marchas como uno de verdad: el motor sube de vueltas, suena el golpe de la palanca y baja, varias veces, hasta que llega a la velocidad que lleva. No es que algo vaya mal: es el cambio de marchas, y al frenar las baja. Con marchas, sin el golpe de la palanca, el motor sube y baja igual pero no suena el golpe. Con automático suave no hay marchas: el motor sube de tono poco a poco con la velocidad, sin subidas ni bajadas. Solo cambia cómo suena: el vehículo va igual. Las flechas izquierda y derecha lo cambian.": "When you accelerate, your vehicle shifts gears like a real one: the engine revs up, you hear the clunk of the gear lever and it drops, several times, until it reaches the speed it is going. Nothing is wrong: it is the gear change, and when you brake it shifts down. With gears, without the clunk of the lever, the engine rises and falls the same way but the clunk is not heard. With smooth automatic there are no gears: the engine pitch rises little by little with the speed, without ups and downs. It only changes how it sounds: the vehicle drives the same. The left and right arrows change it.",
+ "Aterrizando.": "Landing.",
+ "Cambio de marchas al acelerar: {v}": "Gear changes when accelerating: {v}",
+ "Despegando.": "Taking off.",
+ "En tierra.": "On the ground.",
+ "Sin motor, planeando.": "Engine off, gliding.",
+ "Vuelas a la altura de siempre: sin el vuelo real, no se sube ni se baja.": "You fly at the usual height: without real flight, you don't go up or down.",
+ "Vuelo alto: desde el suelo no te siguen.": "High flight: they can't follow you from the ground.",
+ "automático suave, sin marchas": "smooth automatic, no gears",
+ "con marchas, como un coche de verdad": "with gears, like a real car",
+ "con marchas, sin el golpe de la palanca": "with gears, without the clunk of the lever",
+ "decir la velocidad, y volando, la altura": "say the speed, and when flying, the altitude",
+ "velocidad actual; volando, también la altura": "current speed; when flying, also the altitude",
+ "estado del vehículo: cómo está, sus mejoras, el combustible y las averías; volando, también la altura": "vehicle status: its condition, its upgrades, the fuel and the breakdowns; when flying, also the altitude"
 }

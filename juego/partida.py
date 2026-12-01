@@ -2118,7 +2118,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         mejoras = sistemas.resumen(v)
         if mejoras:
             t += " " + mejoras.rstrip(".") + "."
-        return t + self.combustible_txt(v) + self.averias_txt(v)
+        return t + self.altura_txt(v) + self.combustible_txt(v) + self.averias_txt(v)
 
     def fecha_txt(self, dia=None):
         """El día dicho como prefiere quien juega (Opciones, Orientación y avisos): con su número, con su nombre o con los dos.

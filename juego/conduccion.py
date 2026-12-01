@@ -703,7 +703,7 @@ class Conduccion:
         elif k == pygame.K_w and mayus:
             self.decir(self.vehiculo_estado_txt(v), True)
         elif k == pygame.K_w:
-            self.decir(tr('{int} kilómetros por hora.').format(int=(int(abs(v.vel) * 3.6))), True)
+            self.decir(tr('{int} kilómetros por hora.').format(int=(int(abs(v.vel) * 3.6))) + self.altura_txt(v), True)
         elif k == pygame.K_y and mayus:
             self.cambiar_estilo_piloto()
         elif k == pygame.K_y and getattr(self, "piloto_en_pausa", False) and self.cfg["piloto_gps"]:
@@ -973,10 +973,14 @@ class Conduccion:
                 nueva = min(5, marcha + 1)
             elif relacion < (marcha - 1) * .2 - .035:
                 nueva = max(1, marcha - 1)
-            if nueva != marcha:
+            como = self.cfg["sonido_marchas"]                    # con marchas, sin el golpe de la palanca o automático suave (Opciones, Sonido)
+            if nueva != marcha and como == "marchas":
                 self.son("marcha", vol=.24)
             v.marcha_audio = nueva
-            rpm = .66 + .55 * relacion + .65 * min(1., max(0., (relacion - (nueva - 1) * .2) * 5))
+            if como == "continuo":
+                rpm = .72 + .95 * relacion                       # sin marchas: el motor sube de tono poco a poco con la velocidad
+            else:
+                rpm = .66 + .55 * relacion + .65 * min(1., max(0., (relacion - (nueva - 1) * .2) * 5))
             antes = self.mundo.superficie(x0, y0)
             ahora = self.mundo.superficie(v.x, v.y)
             if antes != ahora and velocidad > 3 and self.t > getattr(v, "t_suspension", 0.):

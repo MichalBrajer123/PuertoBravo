@@ -14442,5 +14442,20 @@
   "{yo} y tú estáis casados: es tu marido o tu mujer, y tú lo eres de {yo}.": "{yo} và bạn đã kết hôn: đó là chồng hoặc vợ của bạn, và bạn là của {yo}.",
   "{yo} y tú sois pareja y estáis prometidos: os vais a casar.": "{yo} và bạn là một cặp và đã đính hôn: hai người sắp cưới.",
   "{yo} y tú sois pareja.": "{yo} và bạn là một cặp.",
-  " La entrada sin vigilantes, por donde se llega sin pasar junto a ellos, queda {direccion}, a {metros}: el GPS te lleva.": " Lối vào không có bảo vệ, nơi bạn đến được mà không đi qua gần họ, ở {direccion}, cách {metros}: GPS sẽ dẫn bạn."
+  " La entrada sin vigilantes, por donde se llega sin pasar junto a ellos, queda {direccion}, a {metros}: el GPS te lleva.": " Lối vào không có bảo vệ, nơi bạn đến được mà không đi qua gần họ, ở {direccion}, cách {metros}: GPS sẽ dẫn bạn.",
+  "A {m} metros de altura.": "Ở độ cao {m} mét.",
+  "Al acelerar, tu vehículo mete las marchas como uno de verdad: el motor sube de vueltas, suena el golpe de la palanca y baja, varias veces, hasta que llega a la velocidad que lleva. No es que algo vaya mal: es el cambio de marchas, y al frenar las baja. Con marchas, sin el golpe de la palanca, el motor sube y baja igual pero no suena el golpe. Con automático suave no hay marchas: el motor sube de tono poco a poco con la velocidad, sin subidas ni bajadas. Solo cambia cómo suena: el vehículo va igual. Las flechas izquierda y derecha lo cambian.": "Khi tăng tốc, xe của bạn sang số như xe thật: động cơ rú lên, có tiếng cần số và vòng tua giảm xuống, vài lần, cho tới khi đạt tốc độ đang chạy. Không có gì hỏng cả: đó là sang số, và khi phanh thì xe về số. Có số, không có tiếng cần số: động cơ vẫn lên xuống như vậy nhưng không nghe tiếng cần số. Với tự động êm thì không có số: tiếng động cơ cao dần theo tốc độ, không lên xuống. Chỉ thay đổi âm thanh: xe vẫn chạy như cũ. Mũi tên trái và phải để thay đổi.",
+  "Aterrizando.": "Đang hạ cánh.",
+  "Cambio de marchas al acelerar: {v}": "Sang số khi tăng tốc: {v}",
+  "Despegando.": "Đang cất cánh.",
+  "En tierra.": "Đang ở dưới đất.",
+  "Sin motor, planeando.": "Tắt máy, đang lượn.",
+  "Vuelas a la altura de siempre: sin el vuelo real, no se sube ni se baja.": "Bạn bay ở độ cao như mọi khi: không có bay thực tế thì không lên xuống được.",
+  "Vuelo alto: desde el suelo no te siguen.": "Bay cao: từ dưới đất không theo được bạn.",
+  "automático suave, sin marchas": "tự động êm, không có số",
+  "con marchas, como un coche de verdad": "có số, như xe thật",
+  "con marchas, sin el golpe de la palanca": "có số, không có tiếng cần số",
+  "decir la velocidad, y volando, la altura": "nói tốc độ, và khi bay, độ cao",
+  "velocidad actual; volando, también la altura": "tốc độ di chuyển hiện tại; khi bay, cả độ cao",
+  "estado del vehículo: cómo está, sus mejoras, el combustible y las averías; volando, también la altura": "tình trạng phương tiện: độ bền, các nâng cấp, nhiên liệu và hư hỏng; khi bay, cả độ cao"
 }

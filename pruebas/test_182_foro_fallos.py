@@ -226,6 +226,25 @@ def test_el_trafico_no_cuenta_con_un_helicoptero_en_el_aire(robot):
     assert "self.en_el_aire()" in inspect.getsource(conduccion.Conduccion._obstaculo)
 
 
+def test_la_w_dice_la_altura_volando(robot):
+    p = robot.nueva_partida()
+    p.cfg["vuelo_real"] = True
+    robot.app.vuelo_en_pruebas = True
+    v = _al_volante(p, "helicoptero")
+    p.vuelo_prep(v)
+    v.fase, v.alt = "vuelo", 62.0
+    robot.tecla(pygame.K_w)
+    assert "62 metros de altura" in robot.app.voz.registro[-1]
+    robot.tecla(pygame.K_w, pygame.KMOD_SHIFT)
+    assert "62 metros de altura" in robot.app.voz.registro[-1]
+    v.fase, v.alt = "tierra", 0.0
+    robot.tecla(pygame.K_w)
+    assert "En tierra" in robot.app.voz.registro[-1]
+    p.cfg["vuelo_real"] = False
+    robot.tecla(pygame.K_w)
+    assert "altura de siempre" in robot.app.voz.registro[-1]
+
+
 # ------------------------------------------------------------------------ 4. el vehículo aparcado junto al desguace y a casa
 def _bajar_y_aparcar(p, l, metros, modelo="sedan"):
     x, y = p.mundo.punto_libre(l.x + metros, l.y)
@@ -396,3 +415,40 @@ def test_la_ia_recibe_la_relacion_en_el_sistema(robot, monkeypatch):
     assert ia.SISTEMA_RELACION in pedido["sistema"] and "estáis casados" in pedido["turnos"][-1][1]
 
 
+# ------------------------------------------------------------------------ 8. el sonido del cambio de marchas
+def test_opcion_del_cambio_de_marchas(robot):
+    from juego.config import OPCIONES, POR_DEFECTO
+    assert POR_DEFECTO["sonido_marchas"] == "marchas" and OPCIONES["sonido_marchas"] == ["marchas", "sin_golpe", "continuo"]
+    p = robot.nueva_partida()
+    p.cfg["conduccion"] = "asistida"
+    p.cfg["sucesos"] = False
+    p.cfg["frenada_auto"] = False
+    v = _al_volante(p, "sedan")
+    for o in list(p.vehiculos):
+        if o is not v:
+            p.quitar_vehiculo(o)
+
+    def golpes(modo):
+        p.cfg["sonido_marchas"] = modo
+        v.vel, v.marcha_audio = 0.0, 1
+        sonados = []
+        real = p.son
+        p.son = lambda n, *a, **k: (sonados.append(n), real(n, *a, **k))[1]
+        try:
+            robot.frames(30 * 6, mantener=(pygame.K_UP,))
+        finally:
+            del p.son
+        return sonados.count("marcha"), v.marcha_audio
+    n, marcha = golpes("marchas")
+    assert n >= 2 and marcha >= 3
+    n, marcha = golpes("sin_golpe")
+    assert n == 0 and marcha >= 3
+    n, _ = golpes("continuo")
+    assert n == 0
+
+
+def test_opcion_del_cambio_de_marchas_en_el_menu():
+    import inspect
+    from juego import menus_juego as mj
+    fuente = inspect.getsource(mj)
+    assert "Cambio de marchas al acelerar" in fuente and "No es que algo vaya mal" in fuente

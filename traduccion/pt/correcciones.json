@@ -14385,5 +14385,20 @@
  "{yo} y tú estáis casados: es tu marido o tu mujer, y tú lo eres de {yo}.": "{yo} e você são casados: é seu marido ou sua mulher, e você é de {yo}.",
  "{yo} y tú sois pareja y estáis prometidos: os vais a casar.": "{yo} e você são um casal e estão noivos: vão se casar.",
  "{yo} y tú sois pareja.": "{yo} e você são um casal.",
- " La entrada sin vigilantes, por donde se llega sin pasar junto a ellos, queda {direccion}, a {metros}: el GPS te lleva.": " A entrada sem guardas, por onde se chega sem passar perto deles, fica {direccion}, a {metros}: o GPS leva você."
+ " La entrada sin vigilantes, por donde se llega sin pasar junto a ellos, queda {direccion}, a {metros}: el GPS te lleva.": " A entrada sem guardas, por onde se chega sem passar perto deles, fica {direccion}, a {metros}: o GPS leva você.",
+ "A {m} metros de altura.": "A {m} metros de altura.",
+ "Al acelerar, tu vehículo mete las marchas como uno de verdad: el motor sube de vueltas, suena el golpe de la palanca y baja, varias veces, hasta que llega a la velocidad que lleva. No es que algo vaya mal: es el cambio de marchas, y al frenar las baja. Con marchas, sin el golpe de la palanca, el motor sube y baja igual pero no suena el golpe. Con automático suave no hay marchas: el motor sube de tono poco a poco con la velocidad, sin subidas ni bajadas. Solo cambia cómo suena: el vehículo va igual. Las flechas izquierda y derecha lo cambian.": "Ao acelerar, seu veículo troca de marcha como um de verdade: o motor sobe de giro, soa o golpe da alavanca e ele cai, várias vezes, até chegar à velocidade em que vai. Não é que algo esteja errado: é a troca de marchas, e ao frear ele reduz. Com marchas, sem o golpe da alavanca, o motor sobe e desce igual, mas o golpe não soa. Com automático suave não há marchas: o tom do motor sobe pouco a pouco com a velocidade, sem subidas nem descidas. Só muda como soa: o veículo anda igual. As setas esquerda e direita mudam isso.",
+ "Aterrizando.": "Pousando.",
+ "Cambio de marchas al acelerar: {v}": "Troca de marchas ao acelerar: {v}",
+ "Despegando.": "Decolando.",
+ "En tierra.": "Em terra.",
+ "Sin motor, planeando.": "Sem motor, planando.",
+ "Vuelas a la altura de siempre: sin el vuelo real, no se sube ni se baja.": "Você voa na altura de sempre: sem o voo real, não se sobe nem se desce.",
+ "Vuelo alto: desde el suelo no te siguen.": "Voo alto: do chão não seguem você.",
+ "automático suave, sin marchas": "automático suave, sem marchas",
+ "con marchas, como un coche de verdad": "com marchas, como um carro de verdade",
+ "con marchas, sin el golpe de la palanca": "com marchas, sem o golpe da alavanca",
+ "decir la velocidad, y volando, la altura": "dizer a velocidade e, voando, a altura",
+ "velocidad actual; volando, también la altura": "velocidade atual; voando, também a altura",
+ "estado del vehículo: cómo está, sus mejoras, el combustible y las averías; volando, también la altura": "estado do veículo: como está, as melhorias, o combustível e as avarias; voando, também a altura"
 }

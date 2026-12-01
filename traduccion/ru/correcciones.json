@@ -14335,5 +14335,20 @@
   "{yo} y tú estáis casados: es tu marido o tu mujer, y tú lo eres de {yo}.": "{yo} и ты женаты: это твой муж или твоя жена, а ты — супруг {yo}.",
   "{yo} y tú sois pareja y estáis prometidos: os vais a casar.": "{yo} и ты — пара и помолвлены: вы собираетесь пожениться.",
   "{yo} y tú sois pareja.": "{yo} и ты — пара.",
-  " La entrada sin vigilantes, por donde se llega sin pasar junto a ellos, queda {direccion}, a {metros}: el GPS te lleva.": " Вход без охраны, через который можно пройти, не приближаясь к ним, — {direccion}, в {metros}: GPS вас ведёт."
+  " La entrada sin vigilantes, por donde se llega sin pasar junto a ellos, queda {direccion}, a {metros}: el GPS te lleva.": " Вход без охраны, через который можно пройти, не приближаясь к ним, — {direccion}, в {metros}: GPS вас ведёт.",
+  "A {m} metros de altura.": "На высоте {m} метров.",
+  "Al acelerar, tu vehículo mete las marchas como uno de verdad: el motor sube de vueltas, suena el golpe de la palanca y baja, varias veces, hasta que llega a la velocidad que lleva. No es que algo vaya mal: es el cambio de marchas, y al frenar las baja. Con marchas, sin el golpe de la palanca, el motor sube y baja igual pero no suena el golpe. Con automático suave no hay marchas: el motor sube de tono poco a poco con la velocidad, sin subidas ni bajadas. Solo cambia cómo suena: el vehículo va igual. Las flechas izquierda y derecha lo cambian.": "При разгоне ваша машина переключает передачи, как настоящая: двигатель набирает обороты, слышен стук рычага, и обороты падают, несколько раз, пока машина не наберёт свою скорость. Ничего не сломалось: это переключение передач, а при торможении они понижаются. С передачами, но без стука рычага: двигатель так же поднимается и опускается, но стука не слышно. С плавным автоматом передач нет: тон двигателя понемногу растёт со скоростью, без подъёмов и спадов. Меняется только звук: машина едет так же. Стрелки влево и вправо меняют это.",
+  "Aterrizando.": "Посадка.",
+  "Cambio de marchas al acelerar: {v}": "Переключение передач при разгоне: {v}",
+  "Despegando.": "Взлёт.",
+  "En tierra.": "На земле.",
+  "Sin motor, planeando.": "Двигатель заглох, планирование.",
+  "Vuelas a la altura de siempre: sin el vuelo real, no se sube ni se baja.": "Вы летите на обычной высоте: без реалистичного полёта нельзя ни подняться, ни опуститься.",
+  "Vuelo alto: desde el suelo no te siguen.": "Высокий полёт: с земли за вами не следят.",
+  "automático suave, sin marchas": "плавный автомат, без передач",
+  "con marchas, como un coche de verdad": "с передачами, как в настоящей машине",
+  "con marchas, sin el golpe de la palanca": "с передачами, без стука рычага",
+  "decir la velocidad, y volando, la altura": "сказать скорость, а в полёте и высоту",
+  "velocidad actual; volando, también la altura": "текущая скорость; в полёте — и высота",
+  "estado del vehículo: cómo está, sus mejoras, el combustible y las averías; volando, también la altura": "состояние машины: как она, её улучшения, топливо и поломки; в полёте — и высота"
 }

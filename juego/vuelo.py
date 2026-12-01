@@ -268,6 +268,28 @@ class Vuelo:
             return True                                          # sin el vuelo real, siempre a la misma altura
         return getattr(v, "fase", "tierra") != "tierra" and float(getattr(v, "alt", 0.0)) > 2.0
 
+    def altura_txt(self, v):
+        """La altura, para la W y Mayúsculas W en un aparato que vuela (foro, 1.8.1: solo se sabía por la nota que suena al
+        cambiar de altura). Vacío si no vuela."""
+        if v is None or not v.modelo.get("vuela"):
+            return ""
+        if not self.vuelo_real():
+            return " " + tr("Vuelas a la altura de siempre: sin el vuelo real, no se sube ni se baja.")
+        fase = getattr(v, "fase", "tierra")
+        if fase == "tierra":
+            return " " + tr("En tierra.")
+        alt = int(round(float(getattr(v, "alt", 0.0))))
+        txt = tr('A {m} metros de altura.').format(m=alt)
+        if fase == "despegue":
+            txt += " " + tr("Despegando.")
+        elif fase == "aterrizando":
+            txt += " " + tr("Aterrizando.")
+        elif fase == "sin_motor":
+            txt += " " + tr("Sin motor, planeando.")
+        elif self.vuelo_alto():
+            txt += " " + tr("Vuelo alto: desde el suelo no te siguen.")
+        return " " + txt
+
     def vuelo_alto(self):
         """Vuelas por encima de donde te ve la policía de tierra (y por donde te ve el radar)."""
         return self.vuelo_real() and self.vuelo_alt() >= AJ("alt_alta")

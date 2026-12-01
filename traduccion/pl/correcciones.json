@@ -14635,5 +14635,20 @@
   "{yo} y tú estáis casados: es tu marido o tu mujer, y tú lo eres de {yo}.": "{yo} i ty jesteście małżeństwem: to twój mąż albo twoja żona, a ty jesteś współmałżonkiem {yo}.",
   "{yo} y tú sois pareja y estáis prometidos: os vais a casar.": "{yo} i ty jesteście parą i jesteście zaręczeni: zamierzacie się pobrać.",
   "{yo} y tú sois pareja.": "{yo} i ty jesteście parą.",
-  " La entrada sin vigilantes, por donde se llega sin pasar junto a ellos, queda {direccion}, a {metros}: el GPS te lleva.": " Niestrzeżone wejście, którym dojdziesz, nie mijając ich, jest {direccion}, {metros} stąd: GPS cię prowadzi."
+  " La entrada sin vigilantes, por donde se llega sin pasar junto a ellos, queda {direccion}, a {metros}: el GPS te lleva.": " Niestrzeżone wejście, którym dojdziesz, nie mijając ich, jest {direccion}, {metros} stąd: GPS cię prowadzi.",
+  "A {m} metros de altura.": "Na wysokości {m} metrów.",
+  "Al acelerar, tu vehículo mete las marchas como uno de verdad: el motor sube de vueltas, suena el golpe de la palanca y baja, varias veces, hasta que llega a la velocidad que lleva. No es que algo vaya mal: es el cambio de marchas, y al frenar las baja. Con marchas, sin el golpe de la palanca, el motor sube y baja igual pero no suena el golpe. Con automático suave no hay marchas: el motor sube de tono poco a poco con la velocidad, sin subidas ni bajadas. Solo cambia cómo suena: el vehículo va igual. Las flechas izquierda y derecha lo cambian.": "Przy przyspieszaniu twój pojazd zmienia biegi jak prawdziwy: silnik wchodzi na obroty, słychać stuk dźwigni i obroty spadają, kilka razy, aż osiągnie prędkość, z jaką jedzie. Nic się nie psuje: to zmiana biegów, a przy hamowaniu redukuje. Z biegami, bez stuku dźwigni: silnik tak samo rośnie i opada, ale stuku nie słychać. Z płynnym automatem nie ma biegów: ton silnika rośnie powoli z prędkością, bez skoków. Zmienia się tylko dźwięk: pojazd jedzie tak samo. Strzałki w lewo i w prawo to zmieniają.",
+  "Aterrizando.": "Lądowanie.",
+  "Cambio de marchas al acelerar: {v}": "Zmiana biegów przy przyspieszaniu: {v}",
+  "Despegando.": "Start.",
+  "En tierra.": "Na ziemi.",
+  "Sin motor, planeando.": "Bez silnika, szybowanie.",
+  "Vuelas a la altura de siempre: sin el vuelo real, no se sube ni se baja.": "Lecisz na zwykłej wysokości: bez prawdziwego latania nie da się wznieść ani obniżyć.",
+  "Vuelo alto: desde el suelo no te siguen.": "Wysoki lot: z ziemi cię nie śledzą.",
+  "automático suave, sin marchas": "płynny automat, bez biegów",
+  "con marchas, como un coche de verdad": "z biegami, jak w prawdziwym aucie",
+  "con marchas, sin el golpe de la palanca": "z biegami, bez stuku dźwigni",
+  "decir la velocidad, y volando, la altura": "podaj prędkość, a w locie wysokość",
+  "velocidad actual; volando, también la altura": "obecna prędkość; w locie także wysokość",
+  "estado del vehículo: cómo está, sus mejoras, el combustible y las averías; volando, también la altura": "stan pojazdu: jak się trzyma, jego ulepszenia, paliwo i awarie; w locie także wysokość"
 }
