@@ -230,6 +230,7 @@ def test_recorrer_a_pie_todas_las_paradas_estaciones_y_aeropuertos(robot):
     app = robot.app
     p.cfg["sucesos"] = False
     p.cfg["anunciar_lugares"] = True
+    p.cfg["atropellos_realistas"] = False         # un golpe del tráfico por el camino, con una pierna rota (la mitad de velocidad), no da tiempo a llegar
     visitados = {"tranvia": 0, "tren": 0, "aeropuerto": 0}
     metros = 0.0
     for mapa in list(p.mapas.values()):
@@ -246,6 +247,7 @@ def test_recorrer_a_pie_todas_las_paradas_estaciones_y_aeropuertos(robot):
             p = app.partida
             j = p.j
             j.salud = j.salud_max
+            p.vc_curar_lesion(hablar=False)                                   # cada paseo empieza sin lesiones, como con la salud
             j.estrellas, j.puntos_busqueda = 0, 0.0
             j.hambre = j.sueno = 0.0
             # se empieza en la esquina de un cruce a dos manzanas, para que haya que andar, doblar y cruzar

@@ -382,7 +382,7 @@ ESQUEMAS = {
         c("trafico", tr("Vehículos circulando"), "entero", defecto=3, grupo=tr("Vida")), c("peatones", tr("Peatones"), "entero", defecto=4, grupo=tr("Vida")),
         c("policia", tr("Hay policía"), "si_no", defecto=True, grupo=tr("Vida")), c("aparcados", tr("Hay coches aparcados"), "si_no", defecto=True, grupo=tr("Vida")),
         c("sucesos", tr("Sucesos callejeros que admite"), "refs", tr("Para un pueblo tranquilo: marca solo los que pegan, como el maletín perdido. Sin marcar ninguno, salen todos. "
-          "Cada jugador puede quitar además los que no quiera, en Opciones, Combate y dificultad."), ref="suceso", si=lambda d: d.get("tipo") != "mar", grupo=tr("Vida")),
+          "Cada jugador puede quitar además los que no quiera, en Opciones, La calle."), ref="suceso", si=lambda d: d.get("tipo") != "mar", grupo=tr("Vida")),
         c("sin_sucesos", tr("Aquí no hay sucesos callejeros"), "si_no", tr("Con sí, no sale ninguno en esta localidad, aunque los de arriba estén marcados."), si=lambda d: d.get("tipo") != "mar", grupo=tr("Vida")),
         c("nombre_objeto", tr("Nombre de los objetos de colección"), defecto=tr("Cinta de casete"), grupo=tr("Vida")),
         c("casetes", tr("Posiciones de los objetos de colección"), "lista", sub="punto_xy", como_pares=("a", "b"), grupo=tr("Vida")),

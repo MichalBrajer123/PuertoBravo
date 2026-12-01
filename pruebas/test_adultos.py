@@ -54,6 +54,10 @@ def test_opciones_por_secciones_con_volver(robot):
     raiz = app.pila[-1]
     textos = [o.texto for o in raiz.opciones]
     assert textos[-1] == "Volver" and len(textos) == 20 and "Trucos" in textos and textos[-2] == "Restablecer todas las opciones de serie" and "Mods: activar o desactivar" in textos and "Partidas guardadas" in textos and textos[0].startswith("Idioma: ") and "Teclado: cambiar las teclas" in textos and "Registro para informar de fallos" in textos and "Personas e inteligencia artificial" in textos and "Actualizaciones" in textos
+    assert textos[1:-2] == ["Voz", "Sonido y música", "Teclado: cambiar las teclas", "Mando", "Movimiento y conducción", "Orientación y avisos",       # de lo básico a lo avanzado (1.8.3)
+                            "Combate y dificultad", "La calle: gente, policía y bandas", "Vida, reputación y consecuencias", "Personas e inteligencia artificial",
+                            "Partidas guardadas", "Contenido para adultos", "Trucos", "Mods: activar o desactivar", "Jugar en línea", "Actualizaciones",
+                            "Registro para informar de fallos"]
     for k in range(1, len(textos) - 2):                 # la primera, Idioma, se cambia con las flechas: no abre nada; la penúltima, restablecer, pregunta
         raiz.i = k
         robot.tecla(pygame.K_RETURN)

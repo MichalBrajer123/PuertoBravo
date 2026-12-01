@@ -946,7 +946,9 @@ def test_las_opciones_estan_en_el_menu_con_su_ayuda(robot):
              "recoger_al_pasar": True,                                   # y esta, de la 1.7.4 (issue 28)
              "controles_pinchos": True, "perros_policia": True, "unidades_especiales": True, "radio_policia": True,      # y estas, de la 1.8.0 (issue 56)
              "limpieza_agua": True, "contaminadores": True,             # y las del agua limpia, de la 1.8.1 (issue 67)
-             "atropellos_realistas": True, "coches_obstaculo": True, "bomberos_acuden": True}      # y las de los vehículos en la calle, de la 1.8.1
+             "atropellos_realistas": True, "coches_obstaculo": True, "bomberos_acuden": True,      # y las de los vehículos en la calle, de la 1.8.1
+             "detenidos_banda": True, "funerales_banda": True,           # y las de los tuyos detenidos o caídos, de la 1.8.3
+             "sucesos": True, "multas": True}                            # y las que en la 1.8.3 pasaron aquí desde Combate y dificultad
     for k, v in serie.items():
         assert config.POR_DEFECTO[k] == v, k
     menus_juego.opciones(robot.app)
@@ -954,9 +956,10 @@ def test_las_opciones_estan_en_el_menu_con_su_ayuda(robot):
     m.i = next(k for k, o in enumerate(m.opciones) if _texto(o).startswith("La calle"))
     robot.tecla(pygame.K_RETURN)
     calle = robot.app.pila[-1]
-    assert calle is not m and len(calle.opciones) == len(serie) + 1
+    assert calle is not m and len(calle.opciones) == len(serie) + 2         # más «Qué sucesos callejeros salen» y Volver
     for o in calle.opciones[:-1]:
         assert o.ayuda and len(o.ayuda) > 80, _texto(o)
+    assert _texto(calle.opciones[-1]) == "Volver"
     textos = " | ".join(_texto(o) for o in calle.opciones)
     assert "Gente que habla al pasar: pocas veces" in textos and "Helicóptero de la policía con el nivel de búsqueda más alto: no" in textos
     assert "Modo: guerra de barrios en la calle: no" in textos

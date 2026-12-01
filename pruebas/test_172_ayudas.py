@@ -34,7 +34,9 @@ def test_cada_opcion_de_menu_tiene_su_ayuda():
                 continue
             if any(k.arg == "ayuda" for k in n.keywords) or len(n.args) >= 4:
                 continue
-            t = _texto_literal(n.args[0]) if n.args else None
+            if any(k.arg is None for k in n.keywords) and any(isinstance(a, ast.Starred) for a in n.args):
+                continue                                    # un envoltorio, Opcion(*a, **k): la ayuda la trae quien lo llama
+            t =_texto_literal(n.args[0]) if n.args else None
             if t is not None and t.startswith(SALIDA):
                 continue
             sin.append(f"{os.path.basename(f)}:{n.lineno}: {ast.unparse(n.args[0])[:60] if n.args else ''}")

@@ -184,7 +184,9 @@ def test_la_seccion_de_opciones_existe_y_cambia_las_tres_cosas(robot):
         vistos.append(app.cfg["consecuencias"])
     assert vistos == ["normal", "exigente", "apagado", "suave"]
     assert "todo como en versiones anteriores" in [robot.tecla(pygame.K_LEFT), sec.opciones[0].texto][1]
-    for k, clave in ((1, "impuestos_facturas"), (2, "antecedentes"), (3, "pareja_familiar")):
+    pareja = next(k for k, o in enumerate(sec.opciones) if o.texto.startswith("Vida sentimental apta para todos"))      # con las relaciones, desde la 1.8.3
+    assert len(sec.opciones[pareja].ayuda) > 80
+    for k, clave in ((1, "impuestos_facturas"), (2, "antecedentes"), (pareja, "pareja_familiar")):
         sec.i = k
         robot.tecla(pygame.K_RIGHT)
         assert app.cfg[clave] is False

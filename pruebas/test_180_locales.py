@@ -411,7 +411,8 @@ def test_en_persona_se_gana_mas_que_con_encargado(robot):
     pant = L.en_persona(p, l)
     t = pant.turno
     assert t.propio is e
-    genero = dict(e["genero"])
+    t.rng, t.n = random.Random(5), 5          # el día, siempre el mismo: con un azar cualquiera, un cliente de descuento enfadado o unas tareas
+    genero = dict(e["genero"])                # sin hacer pueden dejar la nota tan baja que no pasa de lo del encargado, aun atendiendo bien
     while True:
         t.nuevo_cliente()
         if not t.cliente:

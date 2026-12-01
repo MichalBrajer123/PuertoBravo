@@ -829,16 +829,16 @@ def opciones_mando(app):
     app.abrir(Menu(app, tr("Mando"), [
         Opcion(estado, ayuda=tr("Si hay un mando conectado y cuál es. Se detecta solo al conectarlo, sin salir del juego.")),
         Opcion(tr("Qué hace cada botón"), ayuda_mando, ayuda=tr("La lista de lo que hace cada botón a pie, al volante y en los menús, con tu asignación de ahora.")),
-        Opcion(lambda: tr('Fuerza de la vibración: {int} por ciento').format(int=(int(cfg['vibracion_fuerza'] * 100))), ajuste=fuerza,
-               ayuda=tr("Izquierda y derecha la bajan y la suben, del veinte al cien por cien. Cada cambio hace vibrar el mando para que la notes.")),
+        Opcion(lambda: tr('Nombres de los botones: {v}').format(v=(tr('PlayStation') if md.tipo == 'ps' else tr('Xbox'))), ajuste=tipo, ayuda=tr("Se detecta solo al conectar el mando, pero puedes cambiarlo a mano.")),
         Opcion(lambda: tr('Decir los botones del mando en lugar de las teclas: {v}').format(v=(tr('sí') if cfg['mando_textos'] else tr('no'))),
                ajuste=lambda d: cfg.__setitem__("mando_textos", not cfg["mando_textos"]),
                ayuda=tr("Con un mando conectado, lo que el juego cuenta mientras juegas y lo que explican los tutoriales y las escenas nombra el botón que hace cada cosa: "
                      "pulsa el gatillo izquierdo, en vez de pulsa Q. Lo que va en una combinación se dice con ella. Lo que no tiene botón se sigue diciendo con su tecla, y está en el menú de acciones. Sin mando conectado no cambia nada. "
                      "Las frases que cambian las lee tu lector de pantalla, no la voz grabada.")),
         Opcion(lambda: tr('Vibración: {v}').format(v=(tr('sí') if cfg['mando_vibracion'] else tr('no'))), ajuste=vib, ayuda=tr("El mando vibra con los golpes, los disparos que recibes, las explosiones y cuando pica un pez.")),
+        Opcion(lambda: tr('Fuerza de la vibración: {int} por ciento').format(int=(int(cfg['vibracion_fuerza'] * 100))), ajuste=fuerza,
+               ayuda=tr("Izquierda y derecha la bajan y la suben, del veinte al cien por cien. Cada cambio hace vibrar el mando para que la notes.")),
         Opcion(tr("Probar la vibración"), probar, ayuda=tr("El mando vibra un momento para que compruebes que la nota. Hace falta tenerlo conectado.")),
-        Opcion(lambda: tr('Nombres de los botones: {v}').format(v=(tr('PlayStation') if md.tipo == 'ps' else tr('Xbox'))), ajuste=tipo, ayuda=tr("Se detecta solo al conectar el mando, pero puedes cambiarlo a mano.")),
         Opcion(tr("Reasignar los botones a pie"), lambda: reasignar("pie", tr("Botones a pie")),
                ayuda=tr("Eliges qué hace cada botón cuando vas andando. Los cambios se guardan al momento.")),
         Opcion(tr("Reasignar los botones al volante"), lambda: reasignar("coche", tr("Botones al volante")),

@@ -232,7 +232,6 @@
  "Nombre de lo perdido": "Nome do que se perdeu",
  "Palabra con la que empieza el sitio": "Palavra com que começa o lugar",
  "Para un pez propio de un sitio, como el de un río de tu pueblo. Sin marcar ninguna, en todas.": "Para um peixe próprio de um lugar, como o de um rio da sua cidade. Sem marcar nenhuma, em todas.",
- "Para un pueblo tranquilo: marca solo los que pegan, como el maletín perdido. Sin marcar ninguno, salen todos. Cada jugador puede quitar además los que no quiera, en Opciones, Combate y dificultad.": "Para uma cidade tranquila: marque só os que combinam, como a pasta perdida. Sem marcar nenhum, acontecem todos. Cada jogador pode ainda tirar os que não quiser, em Opções, Combate e dificuldade.",
  "Para un suceso propio de tu pueblo. Sin marcar ninguna, sale en todas las que lo admitan.": "Para um evento próprio da sua cidade. Sem marcar nenhuma, acontece em todas que o admitam.",
  "Premio máximo": "Prêmio máximo",
  "Premio mínimo": "Prêmio mínimo",
@@ -16405,5 +16404,6 @@
  "Vas sin casco: si te caes, te harás mucho más daño. Se venden en las tiendas de motos.": "Você está sem capacete: se cair, vai se machucar muito mais. São vendidos nas lojas de motos.",
  "Ya tienes casco: te lo pones solo al subir a una moto.": "Você já tem capacete: coloca-o sozinho ao subir numa moto.",
  "{Vehiculo} se queda en el suelo, de lado. Acércate y pulsa F para levantar {vehiculo} y volver a subir.": "{Vehiculo} fica no chão, de lado. Aproxime-se e pressione F para levantar {vehiculo} e subir de novo.",
- "¡Te caes de {vehiculo}! Sales despedid[o|a] y ruedas por el asfalto.": "Você cai de {vehiculo}! Sai voando e rola pelo asfalto."
+ "¡Te caes de {vehiculo}! Sales despedid[o|a] y ruedas por el asfalto.": "Você cai de {vehiculo}! Sai voando e rola pelo asfalto.",
+ "Para un pueblo tranquilo: marca solo los que pegan, como el maletín perdido. Sin marcar ninguno, salen todos. Cada jugador puede quitar además los que no quiera, en Opciones, La calle.": "Para uma cidade tranquila: marque só os que combinam, como a pasta perdida. Sem marcar nenhum, acontecem todos. Cada jogador pode ainda tirar os que não quiser, em Opções, A rua."
 }

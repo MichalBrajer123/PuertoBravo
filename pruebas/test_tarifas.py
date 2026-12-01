@@ -104,8 +104,8 @@ def test_un_mod_cambia_una_tarifa_y_el_menu_dice_y_cobra_el_precio_nuevo(robot, 
         j.dinero = 100
         menus_lugares.cine(p, cine)
         m = robot.app.pila[-1]
-        assert m.opciones[0].texto == "Ver la película de hoy: 33 euros"
-        m.i = 0
+        m.i = next(k for k, o in enumerate(m.opciones) if o.texto.startswith("Ver la película"))      # desde la 1.8.3, la cartelera va antes
+        assert m.opciones[m.i].texto == "Ver la película de hoy: 33 euros"
         robot.tecla(pygame.K_RETURN)
         assert j.dinero == 67
         robot.app.cerrar(m)

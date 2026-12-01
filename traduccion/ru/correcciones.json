@@ -157,7 +157,6 @@
   "Nombre de lo perdido": "Название потерянного",
   "Palabra con la que empieza el sitio": "Слово, с которого начинается место",
   "Para un pez propio de un sitio, como el de un río de tu pueblo. Sin marcar ninguna, en todas.": "Для рыбы, которая водится только в одном месте, например в реке вашего посёлка. Если ничего не отмечено — везде.",
-  "Para un pueblo tranquilo: marca solo los que pegan, como el maletín perdido. Sin marcar ninguno, salen todos. Cada jugador puede quitar además los que no quiera, en Opciones, Combate y dificultad.": "Для спокойного посёлка: отметьте только подходящие, например потерянный портфель. Если ничего не отмечено, бывают все. Каждый игрок может ещё убрать ненужные в меню «Опции», «Бой и сложность».",
   "Para un suceso propio de tu pueblo. Sin marcar ninguna, sale en todas las que lo admitan.": "Для события только вашего посёлка. Если ничего не отмечено, оно бывает везде, где разрешено.",
   "Premio máximo": "Наибольшая награда",
   "Premio mínimo": "Наименьшая награда",
@@ -16355,5 +16354,6 @@
   "Vas sin casco: si te caes, te harás mucho más daño. Se venden en las tiendas de motos.": "Вы без шлема: при падении пострадаете гораздо сильнее. Шлемы продаются в мотосалонах.",
   "Ya tienes casco: te lo pones solo al subir a una moto.": "У вас уже есть шлем: вы надеваете его сами, садясь на мотоцикл.",
   "{Vehiculo} se queda en el suelo, de lado. Acércate y pulsa F para levantar {vehiculo} y volver a subir.": "{Vehiculo} остаётся лежать на боку. Подойдите и нажмите F, чтобы поднять ({vehiculo}) и снова сесть.",
-  "¡Te caes de {vehiculo}! Sales despedid[o|a] y ruedas por el asfalto.": "Вы падаете ({vehiculo})! Вас выбрасывает, и вы катитесь по асфальту."
+  "¡Te caes de {vehiculo}! Sales despedid[o|a] y ruedas por el asfalto.": "Вы падаете ({vehiculo})! Вас выбрасывает, и вы катитесь по асфальту.",
+  "Para un pueblo tranquilo: marca solo los que pegan, como el maletín perdido. Sin marcar ninguno, salen todos. Cada jugador puede quitar además los que no quiera, en Opciones, La calle.": "Для спокойного посёлка: отметьте только подходящие, например потерянный портфель. Если ничего не отмечено, бывают все. Каждый игрок может ещё убрать ненужные в меню «Опции», «Улица»."
 }
