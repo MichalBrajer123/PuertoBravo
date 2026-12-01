@@ -178,6 +178,7 @@ class Capo:
             f["detenido"] = True
             f["tarea"] = ""
             texto = AJ.frase("frases_camello_detenido", n=f["n"], u=vendido)
+            self.det_detener(f, "vender")                        # con la opción, se queda dentro hasta que hagas algo (detenidos.py, 1.8.3)
             casas = [c for c, _, _ in self._mercancia_guardada()]
             if f["lealtad"] < AJ("sisa_lealtad") and casas:     # y si no te es leal, canta dónde guardas el resto
                 texto += tr(" Y ha cantado: ") + self.redada_casa(random.choice(casas))
@@ -323,7 +324,8 @@ class Capo:
             for f in list(self.banda_fichas()):
                 if f.get("baja", 0) >= self.dia:
                     continue
-                f.pop("detenido", None)                          # ya ha salido
+                if not isinstance(f.get("det"), dict):
+                    f.pop("detenido", None)                      # ya ha salido (los que hay que sacar, en detenidos.py)
                 t = f.get("tarea", "")
                 if t == "vender":
                     euros, frase = self._vender_camello(f)

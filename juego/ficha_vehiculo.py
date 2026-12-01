@@ -15,7 +15,9 @@ class _ConMejoras:
     """Lo mínimo que necesitan las cuentas de sistemas.py: un objeto con sus mejoras."""
 
     def __init__(self, mejoras):
-        self.mejoras = dict(mejoras or {})
+        todo = dict(mejoras or {})
+        self.mejoras = {k: v for k, v in todo.items() if not str(k).startswith("barco:")}
+        self.mejoras_barco = {str(k)[6:]: v for k, v in todo.items() if str(k).startswith("barco:")}      # las del astillero (astillero.py)
 
 
 def valores(mo, mejoras=None):
@@ -51,7 +53,9 @@ def ficha(mo, mejoras=None):
         partes.append(tr('Depósito: {litros} litros.').format(litros=c["litros"]))
     elif not c["vuela"] and not c["barco"]:
         partes.append(tr("No gasta combustible."))
-    if mejoras and any(mejoras.values()):
+    if mejoras and any(v for k, v in mejoras.items() if str(k).startswith("barco:")):
+        partes.append(tr("Con las mejoras del astillero que lleva."))
+    elif mejoras and any(mejoras.values()):
         partes.append(tr("Con las mejoras del taller que lleva."))
     return " ".join(partes)
 
@@ -99,7 +103,7 @@ def tuyo_para_comparar(p, barco=False):
         for b in getattr(p.j, "barcos", None) or []:
             mo = p.modelos.get(b.get("modelo"))
             if mo:
-                return b.get("nombre") or mo["nombre"], mo, b.get("mejoras")
+                return b.get("nombre") or mo["nombre"], mo, dict(b.get("mejoras") or {}, **{"barco:" + k: n for k, n in (b.get("astillero") or {}).items()})
         return None
     for v in (getattr(p.j, "veh", None), p.tu_vehiculo() if hasattr(p, "tu_vehiculo") else None):
         if v is not None and not v.tag and not v.modelo.get("barco"):

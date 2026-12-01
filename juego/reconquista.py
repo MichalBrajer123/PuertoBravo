@@ -648,6 +648,9 @@ class Reconquista:
         texto += tr('La suerte: {_suerte} para los tuyos, y {_suerte2} para ellos. Resultado: {int} contra {int2}. ').format(_suerte=(_suerte(sd)), _suerte2=(_suerte(sa)), int=(int(round(td))), int2=(int(round(ta))))
         gana = td >= ta
         if modo == "gente" and j.banda > 0 and (not gana or td - ta < 10) and azar.random() * 100 < AJ("baja_prob"):
+            fichas = self.banda_fichas() if hasattr(self, "banda_fichas") else []
+            if fichas:
+                self.fun_caido(fichas[-1], avisar=False)              # para despedirle en el cementerio (funeraria.py, 1.8.3)
             j.banda -= 1
             texto += tr('En la pelea cae uno de los tuyos: te quedan {banda}. ').format(banda=(j.banda))
         if gana:

@@ -102,7 +102,11 @@ def precio(v, cual):
 
 def efecto(v, cual):
     """Cuánto lleva ganado un vehículo en un efecto, en tanto por uno: la suma de sus mejoras con ese efecto."""
-    return sum(n * MEJORAS[k]["por_nivel"] / 100.0 for k, n in getattr(v, "mejoras", {}).items() if n and k in MEJORAS and MEJORAS[k]["efecto"] == cual)
+    total = sum(n * MEJORAS[k]["por_nivel"] / 100.0 for k, n in getattr(v, "mejoras", {}).items() if n and k in MEJORAS and MEJORAS[k]["efecto"] == cual)
+    if getattr(v, "mejoras_barco", None):                       # un barco con mejoras del astillero (astillero.py, 1.8.3)
+        from . import astillero
+        total += astillero.efecto(v, cual)
+    return total
 
 
 def factor_velocidad(v):

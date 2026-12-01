@@ -100,6 +100,7 @@ class Extras3:
             self.son("muerte_npc", xy=(p.x, p.y), ref=6, tono=p.tono)
             if de_banda:
                 j.banda = max(0, j.banda - 1)
+                self.fun_caido(self.banda_ficha(getattr(p, "bid", None)), avisar=False)     # para despedirle en el cementerio (funeraria.py)
                 self.banda_quitar_ficha(getattr(p, "bid", None))
                 self.decir(tr('Has matado a uno de {banda_nombre}, de los tuyos. Quedan {banda}.').format(banda_nombre=(j.banda_nombre), banda=(j.banda)), True)
             else:

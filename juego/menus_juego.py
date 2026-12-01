@@ -2677,6 +2677,7 @@ def _comisaria(p, l):
                                    Opcion(lambda: tr("Antecedentes penales. ") + p.hon_antecedentes_txt(), lambda: __import__("juego.menus_honrado", fromlist=["x"]).menu_antecedentes(p, l),
                                           ayuda=tr("Lo que consta en tu ficha, cuándo caduca y cómo atenuarlo: servicios a la comunidad o un abogado."))] + agente.opciones_comisaria(p, l, Menu, Opcion, lambda: m.refrescar(False))
                     + recompensas.opciones_comisaria(p, l, Menu, Opcion, lambda: m.refrescar(False))
+                    + __import__("juego.detenidos", fromlist=["x"]).opciones_comisaria(p, l, Menu, Opcion, lambda: m.refrescar(False))
                     + __import__("juego.trucos_mundo", fromlist=["x"]).opciones_comisaria(p, Opcion, lambda: m.refrescar(False)))
 
 

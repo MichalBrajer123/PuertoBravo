@@ -830,6 +830,8 @@ def menu_cementerio(p, l):
         lista = [Opcion(tr("Ir a la tumba de tu padre"), lambda: tumba(p, l), callado=True,
                         ayuda=tr("Le dejas flores, limpias la lápida, le hablas y escuchas sus recuerdos. Los recuerdos nuevos llegan según avanza la historia.")),
                  Opcion(tr("Sentarte en un banco"), lambda: banco(p), callado=True, ayuda=tr("Un rato en silencio. Te tranquiliza."))]
+        from . import funeraria
+        lista += funeraria.opciones_cementerio(p, l, Menu, Opcion)       # despedir a los tuyos que han caído (1.8.3)
         return lista
     intro = CEM.frase("frases_entrar") if p.mus_una_vez("cementerio", d) else None
     mc = Menu(app, l.nombre, ops, intro=intro)

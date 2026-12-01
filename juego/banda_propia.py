@@ -380,6 +380,7 @@ class BandaPropia:
             herido = azar.choice(defs)
             tirada = azar.random() * 100
             if tirada < AJ("defender_muere"):
+                self.fun_caido(herido, avisar=False)              # para poder despedirle en el cementerio (funeraria.py, 1.8.3)
                 self.banda_echar(herido["id"])
                 self.j.stats["bajas_banda"] = self.j.stats.get("bajas_banda", 0) + 1
                 texto += " " + AJ.frase("frases_defensor_muere", n=herido["n"])
@@ -406,6 +407,7 @@ class BandaPropia:
                     f["detenido"] = True
                     f["tarea"] = ""
                     avisos.append(AJ.frase("frases_proteccion_detenido", n=f["n"], barrio=_barrio_nombre(self, bid)))
+                    self.det_detener(f, "proteccion")            # con la opción, se queda dentro hasta que hagas algo (detenidos.py, 1.8.3)
                     continue
                 euros = int(random.randint(*sorted((AJ.entero("proteccion_min"), AJ.entero("proteccion_max")))) * self.bp_rinde(f))
                 if int(f.get("lealtad", 50)) < self._capo_aj("sisa_lealtad"):
@@ -478,6 +480,7 @@ class BandaPropia:
                 f["baja"] = self.dia + AJ.entero("policia_baja_dias")
                 f["detenido"] = True
                 avisos.append(AJ.frase("frases_detenido_policia", n=f["n"]))
+                self.det_detener(f, "redada")                    # con la opción, se queda dentro hasta que hagas algo (detenidos.py, 1.8.3)
 
     def _bp_candidatos(self, avisos):
         bp, j = self.bp(), self.j
@@ -603,6 +606,7 @@ class BandaPropia:
         j = self.j
         avisos = []
         self._bp_calma(avisos)
+        self.dia_detenidos()                                     # los tuyos detenidos: el traslado y los que salen (detenidos.py, 1.8.3)
         if j.banda:
             self.bp_al_crecer()
             self._bp_tareas_del_dia(avisos)

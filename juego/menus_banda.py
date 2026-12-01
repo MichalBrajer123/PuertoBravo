@@ -40,7 +40,8 @@ def opciones_banda(p, Menu, Opcion, refrescar):
             txt += tr('. El mando alcanza: puede ocuparse de {k}').format(k=cub)
         return txt
 
-    return [
+    from . import detenidos
+    return detenidos.opciones_banda(p, Menu, Opcion, refrescar) + [          # los tuyos detenidos (detenidos.py, 1.8.3)
         Opcion(mando_txt, lambda: menu_rangos(p, Menu, Opcion),
                ayuda=tr("Cuántos tienes de cada rango y si el mando alcanza. Tú te ocupas de unos pocos; cada capo y el lugarteniente se ocupan de otros tantos. "
                         "Los que se quedan sin nadie se van enfriando. Intro explica los rangos.")),

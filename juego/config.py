@@ -149,6 +149,10 @@ POR_DEFECTO = {
     "vida_en_persona": True,       # la vida social se vive en persona: desde el móvil se llama, se escribe y se queda (encuentros.py)
     "idioma": "auto",              # idioma del juego: auto (el del sistema) o un código, es, en... (i18n.py); vale al reiniciar
     "horarios": "apagado",         # horarios: apagado, solo de la gente, o de la gente y de los locales
+    "detenidos_banda": True,       # sacar a los tuyos cuando los detienen (1.8.3): fianza, abogado, esperar o asaltar el furgón o la comisaría (detenidos.py)
+    "funerales_banda": True,       # despedir a los tuyos que caen (1.8.3): el entierro en el cementerio (funeraria.py)
+    "astillero": True,             # el astillero (1.8.3): mejoras para tu barco en las náuticas (astillero.py)
+    "espectaculos": True,          # teatro y conciertos (1.8.3): cartelera, funciones vividas y planes de Vida social (espectaculos.py)
     "vida_estadio": True,          # el estadio y el Atlético Bravo (1.8.1): partidos vividos, apuestas y una temporada con ascensos (estadio.py)
     "vida_universidad": True,      # la universidad (1.8.1): carreras, clases, exámenes y títulos que abren mejores trabajos (universidad.py)
     "vida_biblioteca": True,       # la biblioteca (1.8.1): audiolibros, libros para aprender y préstamos (biblioteca.py)
