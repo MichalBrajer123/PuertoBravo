@@ -772,6 +772,25 @@ class Conduccion:
             nombre=nombre, tecla=teclado.textos(self.cfg, tr("la Y"))))
         return True
 
+    def piloto_en_carrera(self):
+        """¿Vas corriendo una carrera, de una misión (ya con la salida dada) o de las del sitio de carreras?"""
+        ms = self.mision
+        if ms and (ms.get("carrera") or {}).get("fase") == "corre":
+            pasos = ms["def"].get("pasos") or []
+            if 0 <= ms.get("paso", -1) < len(pasos) and pasos[ms["paso"]].get("tipo") == "carrera":
+                return True
+        return bool(self.trabajo and self.trabajo.get("tipo") == "carrera")
+
+    def piloto_sigue_solo(self):
+        """¿El destino nuevo es el siguiente de una carrera o de un trabajo con vehículo? Entonces el piloto no se para a
+        preguntar (issue 62 era para las misiones y los desvíos): en una carrera, parar en un punto de control es perderla;
+        y en el taxi, la ambulancia, el autobús o el reparto, el cliente o la parada siguiente esperan (foro, 1.8.1).
+        En los trabajos se puede quitar en Opciones."""
+        if self.piloto_en_carrera():
+            return True
+        t = self.trabajo
+        return bool(t and self.cfg["piloto_trabajos"] and t.get("veh") is not None and t.get("veh") is self.j.veh)
+
     def _llegado_a(self, g):
         """¿Está el vehículo en el destino g, o casi?"""
         v = self.j.veh
@@ -793,7 +812,9 @@ class Conduccion:
         # prisa va a todo lo que da el vehículo y no para en los semáforos, para huir de la policía o llegar a tiempo; y el
         # temerario, además, va al cien por cien y no frena por el de delante (ver conducir). Todos frenan para las curvas.
         estilo = self.estilo_piloto()
-        salta = bool(self.sirena_propia) or bool(self.mision and self.mision.get("limite") is not None) or estilo in ("mucha_prisa", "temerario")
+        salta = bool(self.sirena_propia) or bool(self.mision and self.mision.get("limite") is not None) or estilo in ("mucha_prisa", "temerario") \
+            or self.piloto_en_carrera()                          # en una carrera los rivales no esperan en rojo
+
         prisa = salta or bool(self.trabajo and self.trabajo.get("limite") is not None) or estilo == "prisa"
         # lo que da de verdad el vehículo: con sus mejoras, sus averías, su estado y tu habilidad, lo mismo que cuando conduces tú
         from . import sistemas
@@ -821,7 +842,7 @@ class Conduccion:
                     self.t_piloto_vuelta = self.t
                     self.decir(tr('{quien} da media vuelta. Ahora vas hacia el {v}.').format(quien=(quien), v=(M.NOMBRE_DIR[v.dir])))
                 return
-        if self.gps.get("sigue") is None:                        # a un sitio se llega y se para; a quien persigues, no
+        if self.gps.get("sigue") is None and not self.gps.get("de_paso"):      # a un sitio se llega y se para; a quien persigues, o a un punto de control de una carrera, no
             radio = self.gps.get("radio") or 16
             if dist < 45:
                 objetivo = min(objetivo, max(2.0, dist * 0.3))
@@ -1173,7 +1194,7 @@ class Conduccion:
         dx, dy = M.DIRS[v.dir]
         j = self.j
         px, py = self.pos()
-        cand = [(px, py, 2.4)] if (j.veh or self.mundo.superficie(px, py) == "calzada") else []
+        cand = [(px, py, 2.4)] if ((j.veh and not self.en_el_aire()) or (not j.veh and self.mundo.superficie(px, py) == "calzada")) else []
         for o in self.vehiculos:
             if o is not v and o is not j.veh and o.ia != "aparcado" and not o.muerto and not getattr(o, "volando", False):
                 # Uno parado que no conduce nadie (el que dejas al bajarte) solo estorba si ocupa el carril: arrimado a la

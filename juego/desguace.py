@@ -26,6 +26,7 @@ AJ = Ajustes("desguace", {
     "plaza_vacia_prob": 12, "caro_valor": 4000, "caro_peso": 20,
     "robado_pct": 60, "saturacion_pct": 25, "saturacion_min": 25, "saturacion_dias": 7, "cupo_dia": 3,
     "mejoras_pct": 35, "chatarra_precio_pct": 20,
+    "radio_aparcado": 25,   # metros: un vehículo tuyo, o del que te has bajado, aparcado así de cerca de la puerta se puede vender a pie
 }, {
     "chatarra": ["autobus=1800"],
     "oficiales": ["patrulla", "ambulancia", "bomberos", "furgon_asalto", "blindado"],

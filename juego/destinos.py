@@ -26,11 +26,13 @@ AJ = Ajustes("persecuciones", {
     # a pie, siguiendo a alguien: cada cuánto se avisa, a cuántos metros se le pierde y cuántos segundos se aguanta
     "seguir_aviso": 5, "seguir_lejos": 55, "ayuda_seguir_aviso": 3.5, "ayuda_seguir_lejos": 65, "ayuda_seguir_aguante": 5,
     "doble_o": 1.5,
+    # sigilo: a cuántos metros te oyen agachado y quieto, y cuántos segundos se para a escuchar un vigilante antes de dar la alarma
+    "sigilo_oido_quieto": 1.2, "sigilo_sospecha": 1.5, "sigilo_sospecha_pie": 0,
 }, {
     "frases_empieza": [tr("Es una persecución en vehículo: a pie no le alcanzas, y con un vehículo lento, tampoco. El GPS y la baliza le siguen a él. "
                        "La O te dice dónde está y hacia dónde va, y la Q lo fija para oírlo. Cada poco te digo por dónde va.")],
     "frases_a_pie": [tr("Vas a pie: sube cuanto antes a un vehículo rápido, con F junto a uno, o pide el tuyo en el móvil, en Mis vehículos.")],
-}, cero=("ayuda_tiempo", "ayuda_seguir_aguante"))
+}, cero=("ayuda_tiempo", "ayuda_seguir_aguante", "sigilo_oido_quieto", "sigilo_sospecha", "sigilo_sospecha_pie"))
 
 
 class Destinos:
@@ -173,6 +175,10 @@ class Destinos:
             if gs:
                 g = min(gs, key=lambda g: math.hypot(g["x"] - x, g["y"] - y))
                 d["texto"] += tr(' Hay {len} vigilantes; el más cercano, a {int} metros, {direccion_txt}.').format(len=(len(gs)), int=(int(math.hypot(g['x'] - x, g['y'] - y))), direccion_txt=(self.direccion_txt(g['x'], g['y'])))
+            ent = ms.get("sig_entrada")
+            if ent is not None and not ms.get("sig_dentro"):
+                d["texto"] += tr(' La entrada sin vigilantes, por donde se llega sin pasar junto a ellos, queda {direccion}, a {metros}: el GPS te lleva.').format(
+                    metros=M.metros(math.hypot(ent[0] - x, ent[1] - y)), direccion=self.direccion_txt(ent[0], ent[1]))
         elif tipo == "ruta" or (tipo == "carrera" and (ms.get("carrera") or {}).get("fase") == "corre"):
             puntos = p.get("puntos", [])
             q = self.lugares.get(puntos[ms.get("ruta_i", 0)]) if ms.get("ruta_i", 0) < len(puntos) else None

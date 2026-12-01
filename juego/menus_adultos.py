@@ -222,7 +222,7 @@ def vida_social(p, directo=None):
             else:
                 r["estado"] = "pareja"
                 j.pareja = pid
-                r["ultimo"] = p.dia
+                r["ultimo"] = r["pareja_dia"] = p.dia
                 p.son("pareja", cat="interfaz")
                 p.cambiar_animo(20)
                 app.decir(tr('{nombre} dice que sí. Desde hoy sois pareja. Cuida la relación: si pasas días sin dar señales, o si se entera de que hay alguien más, lo vuestro se resentirá.').format(nombre=(pers['nombre'])), True)
@@ -328,6 +328,7 @@ def vida_social(p, directo=None):
                                    "limosna": False, "presentado": True, "ofendido": False}
             f["confianza"] = int(min(60, r["afinidad"] * 0.6)) + (15 if j.pareja == pid else 0)
             f["caracter"] = "amable" if r["afinidad"] >= 40 or j.pareja == pid else "hablador"
+            f["relacion"] = p.relacion_ia_txt(pid)                 # pareja, prometidos o casados, desde cuándo y si vivís juntos: la IA lo sabe
             x, y = p.pos()
             q = Persona("civil", x, y, pers["nombre"])
             q.ficha = f

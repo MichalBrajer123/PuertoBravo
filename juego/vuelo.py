@@ -258,6 +258,16 @@ class Vuelo:
             return 35.0
         return float(getattr(v, "alt", 0.0))
 
+    def en_el_aire(self, v=None):
+        """¿Va el jugador (o el vehículo v) volando por encima de la calle? Entonces ni el tranvía, ni el tren, ni el
+        tráfico le alcanzan (foro, 1.8.1: a sesenta metros, el tranvía chocaba con el helicóptero). En tierra, sí."""
+        v = v if v is not None else self.j.veh
+        if v is None or not v.modelo.get("vuela"):
+            return False
+        if not self.vuelo_real():
+            return True                                          # sin el vuelo real, siempre a la misma altura
+        return getattr(v, "fase", "tierra") != "tierra" and float(getattr(v, "alt", 0.0)) > 2.0
+
     def vuelo_alto(self):
         """Vuelas por encima de donde te ve la policía de tierra (y por donde te ve el radar)."""
         return self.vuelo_real() and self.vuelo_alt() >= AJ("alt_alta")

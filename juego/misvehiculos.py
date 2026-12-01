@@ -97,6 +97,24 @@ class MisVehiculos:
     def es_mio(self, v):
         return v is not None and bool(getattr(v, "mio", False))
 
+    def vehiculo_tuyo_cerca(self, radio=None, lejos=400):
+        """El vehículo tuyo, o del que te has bajado, o el que te ha traído tu chófer, más cercano y aparcado en esta
+        localidad: (vehículo, metros), o (None, None). Con `radio`, el que esté así de cerca; si no hay ninguno, el más
+        cercano hasta `lejos`, para decir cuánto falta (foro, 1.8.1: a trece metros de la puerta no valía)."""
+        x, y = self.pos()
+        cands = [self.tu_vehiculo()] + [v for v in self.vehiculos if self.es_mio(v)]
+        c = getattr(self, "chofer", None)
+        if c and c.get("veh") is not None:
+            cands.append(c["veh"])
+        cands = [v for v in cands if v is not None and v is not self.j.veh and not v.muerto and v.ardiendo < 0 and v in self.vehiculos]
+        if not cands:
+            return None, None
+        v = min(cands, key=lambda v: v.dist(x, y))
+        d = v.dist(x, y)
+        if radio is not None and d > lejos:
+            return None, None
+        return v, d
+
     def puede_ser_mio(self, v):
         """¿Se puede quedar el jugador con este vehículo? No los de una misión o de la banda, ni los barcos (van por su lado)."""
         return v is not None and not v.muerto and not v.tag and not v.modelo.get("barco") and self.mundo.tipo != "mar"

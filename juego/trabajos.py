@@ -245,7 +245,9 @@ class Trabajos:
             nombre += tr(', cruce de {v} con {v2}').format(v=(self.mundo.calles[jj]), v2=(self.mundo.avenidas[i]))
         nombre += self.carrera_altura_txt(t)                    # en una carrera aérea, la altura del punto (escuelas.py)
         t["texto"] = tr('Carrera {nombre}: {nombre2}.').format(nombre=(t['def']['nombre']), nombre2=(nombre))
-        self.fijar_gps(x, y, nombre, auto=True, radio=14)
+        g = self.fijar_gps(x, y, nombre, auto=True, radio=14)
+        if g is not None and t["idx"] < len(t["puntos"]) - 1:
+            g["de_paso"] = True                                  # un punto de control: el piloto pasa por él sin frenar
 
     # ------------------------------------------------------------ actualización
     def actualizar_trabajo(self, dt):

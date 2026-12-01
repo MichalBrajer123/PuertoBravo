@@ -77,6 +77,10 @@ FORMATO_TEXTO = tr("\n\nEscribe solo lo que dice el personaje, sin comillas y si
 SISTEMA_LOCAL = (tr("Interpretas a una persona corriente de una ciudad costera española que habla por la calle con alguien. "
                  "Contesta solo con lo que dice esa persona, en español de España, con una o dos frases cortas, naturales y que respondan a lo que le dicen. "
                  "Sin emojis, sin comillas, sin explicaciones y sin contenido sexual explícito."))
+# Cuando la persona no es de la calle sino de tu vida (tu pareja, tu marido o tu mujer, un ex), se añade al sistema.
+SISTEMA_RELACION = tr("""
+
+Esta vez no hablas con un desconocido: en la ficha, «vuestra_relacion» dice lo que sois el jugador y tú (pareja, prometidos, casados, si vivís juntos, desde cuándo). Es verdad y lo sabes: habla como esa persona le hablaría a su pareja, a su marido o a su mujer, o a su ex, y no digas nunca que no os conocéis.""")
 HUMORES = ("tranquilo", tr("con prisa"), tr("de buen humor"), "cansado", "distraído", tr("con ganas de charla"), tr("algo mosqueado"), tr("pensando en sus cosas"), "contento",
            tr("con hambre"), tr("con sueño"), "nervioso", "aburrido", "curioso", tr("con calor"), tr("preocupado por el dinero"), tr("recién salido del trabajo"), tr("esperando a alguien"))
 
@@ -618,13 +622,16 @@ def _situacion(p, q, f):
     return {"lugar": f"{barrio['nombre']}, {p.mundo.nombre}", "hora": p.hora_txt(), "llueve": bool(p.lluvia), "humor_de_ahora": random.choice(HUMORES),
             "jugador": {"nombre": j.nombre, "es": tr("una mujer") if j.genero == "m" else tr("un hombre"), "fama_en_la_calle": genero.resolver(p.reputacion_txt()), "entre_los_vecinos": genero.resolver(p.ciudadania_txt()), "le_busca_la_policia": bool(j.estrellas),
                         "lleva_un_arma_en_la_mano": arma_a_la_vista(p), "su_aspecto": p.vp_aspecto_corto() or tr("normal, nada que llame la atención")},
-            "personaje": {k: f[k] for k in ("nombre", "genero", "edad", "oficio", "caracter", "confianza")}}
+            "personaje": dict({k: f[k] for k in ("nombre", "genero", "edad", "oficio", "caracter", "confianza")},
+                              **({"vuestra_relacion": f["relacion"]} if f.get("relacion") else {}))}
 
 
 def texto_local(ficha, sit, texto):
     """La petición corta para el modelo local: quién es el personaje, dónde está y qué le dicen."""
     c = ficha["confianza"]
     trato = tr("No os conocéis.") if -15 < c < 15 else tr("Os lleváis bien.") if c >= 15 else tr("No te cae bien.")
+    if ficha.get("relacion"):
+        trato = ficha["relacion"]                                # tu pareja, tu marido o tu mujer: no un desconocido
     arma = sit["jugador"]["lleva_un_arma_en_la_mano"]
     extra = (tr(" Lleva en la mano: {arma}.").format(arma=arma)) if arma else ""
     aspecto = sit["jugador"].get("su_aspecto")
@@ -754,7 +761,7 @@ def responder(p, q, texto):
                 if servicio == "local":
                     bruto, mod = _intentar(servicio, cfg, SISTEMA_LOCAL, turnos_locales)
                 else:
-                    bruto, mod = _intentar(servicio, cfg, SISTEMA + (FORMATO_JSON_ACCIONES if cfg["ia_acciones"] else FORMATO_JSON), turnos)
+                    bruto, mod = _intentar(servicio, cfg, SISTEMA + (SISTEMA_RELACION if f.get("relacion") else "") + (FORMATO_JSON_ACCIONES if cfg["ia_acciones"] else FORMATO_JSON), turnos)
             except ErrorIA as e:
                 ultimo_error[0] = _explicar(e, servicio)
                 _pausa[servicio] = time.time() + (300 if e.estado in (401, 402, 403) else 60 if e.estado == 429 else 20)

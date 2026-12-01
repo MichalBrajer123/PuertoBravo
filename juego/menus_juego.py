@@ -933,6 +933,10 @@ def opciones(app):
                   tr("Con un destino marcado en el GPS y en conducción asistida, el coche conduce solo: acelera, frena, gira, espera en los semáforos y se detiene al llegar. "
                   "Con cualquier flecha o el espacio mandas tú. Se activa también con la tecla Y al volante.")),
             estilo_piloto(),
+            si_no("piloto_trabajos", tr("En los trabajos, el piloto sigue solo al destino siguiente"),
+                  tr("Con sí, que es lo de serie, trabajando de taxista, en la ambulancia, en el autobús, en la grúa o de reparto, cuando el piloto del GPS llega y el trabajo marca el destino siguiente, "
+                  "por ejemplo adonde quiere ir el cliente que acaba de subir, el piloto sigue solo hasta allí, y al llegar cobras. Con no, se para y espera a que pulses la Y, como al acabar un paso de una misión. "
+                  "En las carreras el piloto nunca se para en los puntos de control.")),
             si_no("sonar", tr("Sensor de proximidad al volante"), tr("Al volante, pita cuando tienes un obstáculo cerca: más agudo cuanto más cerca, y por el lado en que está. Al activarlo se oye una muestra."),
                   al_cambiar=lambda: cfg["sonar"] and app.mez.sonar("sonar", cat="interfaz", vol=0.6)),
         ], tr("Cómo caminas y cómo conduces.")),
@@ -2256,13 +2260,14 @@ def _casa(p, l):
             lista.append(Opcion(tr('Meter {nombre} en el garaje').format(nombre=(j.veh.nombre)), guardar_veh,
                                 ayuda=tr("Guardas el vehículo en el que has venido y te quedas a pie en la puerta. No caben las aeronaves ni los vehículos que no puedes quedarte, y nada si el garaje está lleno.")))
         else:
-            cerca = p.tu_vehiculo(90)
-            c = getattr(p, "chofer", None)
-            if cerca is None and c and c.get("veh") is not None and not c["veh"].muerto and c["veh"].dist(*p.pos()) < 90:
-                cerca = c["veh"]                                 # el que te ha traído tu chófer y te espera aquí al lado
-            if cerca is not None:
-                lista.append(Opcion(tr('Meter en el garaje {nombre}, que has dejado a {int} metros').format(nombre=(cerca.nombre), int=(int(cerca.dist(*p.pos())))), lambda: guardar_veh(cerca),
+            # el del que te has bajado, uno tuyo aparcado o el que te ha traído tu chófer y te espera aquí al lado
+            cerca, metros = p.vehiculo_tuyo_cerca(90)
+            if cerca is not None and metros <= 90:
+                lista.append(Opcion(tr('Meter en el garaje {nombre}, que has dejado a {int} metros').format(nombre=(cerca.nombre), int=(int(metros))), lambda: guardar_veh(cerca),
                                     ayuda=tr("Guarda el vehículo del que te has bajado, sin tener que volver a por él.")))
+            elif cerca is not None and int(l.get("garaje", 0)):
+                lista.append(Opcion(tr('Tu vehículo, {nombre}, está aparcado a {metros}: acércalo a menos de 90 metros para meterlo en el garaje').format(nombre=cerca.nombre, metros=M.metros(metros)),
+                                    ayuda=tr("Desde aquí no se puede guardar: tráelo más cerca, o mándalo desde el móvil, en Mis vehículos o en Servicios.")))
             lista.append(Opcion(tr("Descansar ocho horas y recuperar la salud"), descansar,
                                 ayuda=tr("Pasan ocho horas y la salud se llena. No se puede mientras te busca la policía.")))
             if 0 < j.estrellas <= 2:
@@ -2720,19 +2725,26 @@ def _taller_oficio(p, l, v, a_pie):
 def _desguace(p, l):
     app = p.app
     j = p.j
-    if not j.veh:
+    from . import desguace
+    radio = desguace.AJ("radio_aparcado")
+    aparcado, metros = (None, None) if j.veh else p.vehiculo_tuyo_cerca(radio)
+    if not j.veh and (aparcado is None or metros > radio):
         def encargo():
             if p.mision or p.trabajo:
                 app.son("error")
                 app.decir(tr("Termina antes lo que tienes entre manos."), True)
             else:
                 p.empezar_encargo_coche(l)
+        if aparcado is not None:                                 # el tuyo está aparcado, pero lejos: cuánto falta
+            vender_txt = tr('Tu vehículo, {nombre}, está aparcado a {metros}: para venderlo, acércalo a menos de {radio} metros de la puerta, o entra montado en él').format(
+                nombre=aparcado.nombre, metros=M.metros(metros), radio=int(radio))
+        else:
+            vender_txt = tr("Para vender un vehículo, ven montado en él o déjalo aparcado junto a la puerta")
         _menu_lugar(p, l, [Opcion(tr("Pedir un encargo de coche"), encargo, ayuda=tr("Te piden un modelo concreto: róbalo donde te digan y tráelo en buen estado. Se puede repetir siempre que quieras.")),
-                           Opcion(tr("Para vender un vehículo, ven montado en él"),
-                                  ayuda=tr("Aquí compran vehículos para despiece. Vuelve montado en el que quieras vender y te dicen cuánto dan."))])
+                           Opcion(vender_txt,
+                                  ayuda=tr('Aquí compran vehículos para despiece. Vuelve montado en el que quieras vender, o déjalo aparcado a menos de {radio} metros de la puerta y entra a pie, y te dicen cuánto dan.').format(radio=int(radio)))])
         return
-    v = j.veh
-    from . import desguace
+    v = j.veh or aparcado
 
     def precio():
         return p.precio_receptador(v, desguace.precio(p, v), l)       # si hoy lo busca el receptador de este desguace, con su prima (tactica.py)
@@ -2755,8 +2767,11 @@ def _desguace(p, l):
         app.cerrar(m)
         if p.chofer and p.chofer.get("veh") is v:
             p.despedir_chofer(callar=True)
-        p.salir_vehiculo(forzado=True)
+        if j.veh is v:
+            p.salir_vehiculo(forzado=True)
         p.quitar_vehiculo(v)
+        if getattr(p, "ultimo_veh", None) is v:
+            p.ultimo_veh = None
         j.x, j.y = l.x, l.y
         j.stats["vendidos"] += 1
         prima = p.prima_receptador(v, l)
@@ -2771,7 +2786,7 @@ def _desguace(p, l):
         if n <= 0:
             return tr('{nombre}: aquí no lo compran. {motivo}').format(nombre=(v.nombre), motivo=(desguace.por_que_no(v)))
         extra = desguace.gastado_en_mejoras(v) and not desguace.robado(v)
-        return tr('Vender {nombre} por {precio} euros').format(nombre=(v.nombre), precio=(n)) + (tr(", con parte de lo que pagaste en mejoras") if extra else "") +             (tr(", con la prima del receptador: hoy busca este modelo") if p.prima_receptador(v, l) else "")
+        return tr('Vender {nombre} por {precio} euros').format(nombre=(v.nombre), precio=(n)) +             (tr(', aparcado a {metros}').format(metros=M.metros(v.dist(*p.pos()))) if v is not j.veh else "") + (tr(", con parte de lo que pagaste en mejoras") if extra else "") +             (tr(", con la prima del receptador: hoy busca este modelo") if p.prima_receptador(v, l) else "")
     m = _menu_lugar(p, l, [Opcion(texto, vender,
                                   ayuda=tr("Te pagan al momento y el vehículo desaparece. Dan más cuanto más vale y mejor está, y menos si es robado o si ya les has vendido otros del mismo modelo. "
                                            "De uno tuyo, comprado o mejorado en un taller, te devuelven además parte de lo que pagaste en mejoras. Un autobús, un barco o una aeronave se pagan como chatarra; "
