@@ -439,7 +439,7 @@
 " Izquierda, derecha o Intro para cambiar.": [
 "juego/menus_vida.py"
 ],
-" Justo lo que se lleva esta semana.": [
+" Justo lo que se lleva esta semana: viene un {pct} por ciento más de gente.": [
 "juego/imperio.py"
 ],
 " La banca gana. Pierdes {apuesta} euros.": [
@@ -463,6 +463,9 @@
 ],
 " La gasolinera más cercana: {situar}.": [
 "juego/combustible.py"
+],
+" La moda de esta semana entre la gente es {moda}: con esa vendría un {pct} por ciento más de público, pero en tu discoteca manda la música que eliges tú.": [
+"juego/imperio.py"
 ],
 " La pagas en el mostrador.": [
 "juego/biblioteca.py"
@@ -2575,9 +2578,6 @@
 ],
 ". Espera. Cualquier tecla dice cuánto lleva. Escape cancela.": [
 "juego/menus_actualizar.py"
-],
-". Esta semana se lleva {m}": [
-"juego/menus_imperio.py"
 ],
 ". Está {v}: le queda{v2} {dias} día{v3}": [
 "juego/golpes.py"
@@ -4777,6 +4777,9 @@
 ],
 "Ahora se llama {t}. Lo llamas y viene moviendo el rabo.": [
 "juego/menus_extra.py"
+],
+"Ahora suena {musica} en {lugar}, y así se queda.": [
+"juego/imperio.py"
 ],
 "Ahora suena {musica} en {lugar}.": [
 "juego/imperio.py"
@@ -10313,7 +10316,7 @@
 "Cada mueble va a una habitación y mejora lo que haces en ella. Se quedan en esta casa": [
 "juego/sistemas.py"
 ],
-"Cada música trae su público. La de moda, más.": [
+"Cada música trae su público. La que está de moda esta semana, más.": [
 "juego/menus_imperio.py"
 ],
 "Cada nivel cuesta este precio multiplicado por el número del nivel.": [
@@ -11057,6 +11060,10 @@
 ],
 "Cambia entre cobrar tributo, sin hacer nada, y llevarlo tú, que da más pero hay que atenderlo.": [
 "juego/locales.py"
+],
+"Cambia la moda de la noche: esta semana, lo que más se baila en la ciudad es {musica}.": [
+"juego/imperio.py",
+"data/datos/vida.json"
 ],
 "Cambia tu fama": [
 "juego/catalogo_sonidos.py"
@@ -17866,7 +17873,7 @@
 "Cuándo quiere la cita": [
 "editor/esquema_talleres.py"
 ],
-"Cuánta gente viene depende de su fama. Cada noche baja un poco si no la cuidas: un buen DJ, la música de moda y las promociones la suben, y las peleas la hunden.": [
+"Cuánta gente viene depende de su fama. Cada noche baja un poco si no la cuidas: un buen DJ, la música de moda y las promociones la suben, y las peleas la hunden. La moda de la semana es lo que más se baila en la ciudad, no lo que suena en tu discoteca: aquí suena siempre la música que tú eliges.": [
 "juego/menus_imperio.py"
 ],
 "Cuántas apuestas sin resolver puede tener un jugador al mismo tiempo.": [
@@ -21670,7 +21677,7 @@
 "Discoteca Erasmus": [
 "data/datos/mapas/san_lucero.json"
 ],
-"Discoteca. Fama: {fama} sobre 100{moda}. {noche}": [
+"Discoteca. Fama: {fama} sobre 100. {moda}{noche}": [
 "juego/menus_imperio.py"
 ],
 "Disculpas aceptadas.": [
@@ -28821,9 +28828,6 @@
 "En la cesta, {_cuantos}: ": [
 "juego/compra.py"
 ],
-"En la ciudad no se baila otra cosa: {musica}.": [
-"data/datos/vida.json"
-],
 "En la cocina de casa no se tira nada: el pan duro, para migas o torrijas; el caldo del cocido, para una sopa; las verduras tristes, para una crema.": [
 "data/datos/estadio_universidad.json"
 ],
@@ -32169,9 +32173,11 @@
 "Esta sección no es oficial. Aquí están los grupos, foros, servidores y otros sitios que han creado los propios jugadores. Los crean, los llevan y los moderan ellos.": [
 "data/datos/comunidad.json"
 ],
-"Esta semana lo que se lleva es {musica}.": [
-"juego/imperio.py",
+"Esta semana, en la ciudad no se baila otra cosa: {musica}. Es lo que pide la gente, no lo que suena en tu discoteca.": [
 "data/datos/vida.json"
+],
+"Esta semana, entre la gente, se lleva {m}. ": [
+"juego/menus_imperio.py"
 ],
 "Esta temporada ya no le quedan partidos en casa al Atlético. Cuando empiece la siguiente, podréis ir juntos.": [
 "juego/estadio.py",
@@ -40211,7 +40217,7 @@
 "Intro elige el DJ entre los que hay, con lo que cobra cada noche, o te quedas sin ninguno.": [
 "juego/menus_imperio.py"
 ],
-"Intro elige lo que suena. Cada música trae su público, y la que se lleva esta semana trae más.": [
+"Intro elige lo que suena, y se queda así hasta que tú la cambies: la moda de cada semana no la toca. Cada música trae su público; si coincide con la que se lleva esta semana, viene más gente.": [
 "juego/menus_imperio.py"
 ],
 "Intro elige quién lleva la puerta, con lo que cobra cada noche, o te quedas sin nadie.": [
@@ -62659,6 +62665,9 @@
 "Pones una ficha de {apuesta} euros. Aciertas si sale uno de esos doce números, y ganas el doble de la ficha. Con el cero pierdes.": [
 "juego/menus_extra.py"
 ],
+"Pones {m}, que es justo lo que se lleva esta semana. ": [
+"juego/menus_imperio.py"
+],
 "Pongo las mejores copas de la Gran Vía. La tuya, a cuenta de la casa si me haces reír.": [
 "data/datos/vida_protagonista.json"
 ],
@@ -79252,6 +79261,9 @@
 "Tu chófer no encuentra cómo llegar hasta aquí. Te devuelven el dinero.": [
 "juego/misvehiculos.py"
 ],
+"Tu club {lugar} sigue con {tuya}; esta semana se lleva {musica}. Si quieres el público de la moda, cambia la música en su menú; si no, la tuya trae a su gente igual.": [
+"data/datos/vida.json"
+],
 "Tu coche aún anda bien: la asistencia es para un coche averiado o muy dañado.": [
 "servidor/talleres.py"
 ],
@@ -79331,6 +79343,12 @@
 ],
 "Tu dirección para amigos de fuera es {deletrear}. Está en este menú para copiarla.": [
 "juego/menus_online.py"
+],
+"Tu discoteca sigue con tu música, distinta de la moda": [
+"editor/esquema_imperio.py"
+],
+"Tu discoteca ya pone la música de moda": [
+"editor/esquema_imperio.py"
 ],
 "Tu equipo.": [
 "juego/menus_estadio.py"
@@ -79537,6 +79555,9 @@
 ],
 "Tu mote como jefe, de hasta treinta letras: los de tu banda te llaman así, y quien se une a ella también. Vacío, te llaman por tu nombre.": [
 "juego/sistemas.py"
+],
+"Tu música sigue siendo {t}; esta semana, entre la gente, se lleva {m}. ": [
+"juego/menus_imperio.py"
 ],
 "Tu negocio no está en la lista de los que suben. Alguien se ha acordado de quien no señaló a nadie.": [
 "data/datos/misiones_honrada.json"
@@ -99233,6 +99254,14 @@
 ],
 "{lugar} amanece con los cristales rotos. {empresa} baja un {pct} por ciento.": [
 "juego/bolsa.py",
+"data/datos/vida.json"
+],
+"{lugar} sigue con {tuya}, la música que elegiste; esta semana se lleva {musica}. Tu música no cambia: solo te pierdes el público extra de la moda.": [
+"juego/imperio.py",
+"data/datos/vida.json"
+],
+"{lugar} ya pone {musica}, justo lo que se lleva esta semana: viene un {pct} por ciento más de gente.": [
+"juego/imperio.py",
 "data/datos/vida.json"
 ],
 "{lugar}, {lado} y {km}": [

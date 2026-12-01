@@ -14289,5 +14289,22 @@
   "Uno a uno: Me gusta o No me interesa. Si os gustáis los dos, podéis escribiros.": "По одному: «Нравится» или «Не интересно». Если вы понравились друг другу, можно переписываться.",
   "Uno por línea: el identificador, un signo igual y cómo se dice.": "По одному на строку: идентификатор, знак равенства и как это называется.",
   "Uno por línea: el estilo, un signo igual y el número.": "По одному на строку: стиль, знак равенства и число.",
-  "Viene un vehículo: esperas en el bordillo a que pase.": "Едет машина: ты ждёшь у бордюра, пока она проедет."
+  "Viene un vehículo: esperas en el bordillo a que pase.": "Едет машина: ты ждёшь у бордюра, пока она проедет.",
+  "Esta semana, en la ciudad no se baila otra cosa: {musica}. Es lo que pide la gente, no lo que suena en tu discoteca.": "На этой неделе весь город танцует только под {musica}. Это то, чего хотят люди, а не то, что играет в твоём клубе.",
+  "Tu club {lugar} sigue con {tuya}; esta semana se lleva {musica}. Si quieres el público de la moda, cambia la música en su menú; si no, la tuya trae a su gente igual.": "Твой клуб {lugar} по-прежнему играет {tuya}; на этой неделе в моде {musica}. Если хочешь модную публику, смени музыку в его меню; если нет, твоя музыка всё равно приводит своих людей.",
+  "Tu discoteca sigue con tu música, distinta de la moda": "Твой клуб играет твою музыку, не модную",
+  "Tu discoteca ya pone la música de moda": "Твой клуб уже играет модную музыку",
+  " Justo lo que se lleva esta semana: viene un {pct} por ciento más de gente.": " Как раз то, что в моде на этой неделе: людей приходит на {pct} процентов больше.",
+  " La moda de esta semana entre la gente es {moda}: con esa vendría un {pct} por ciento más de público, pero en tu discoteca manda la música que eliges tú.": " В моде у людей на этой неделе {moda}: с ней публики было бы на {pct} процентов больше, но в твоём клубе решает музыка, которую выбираешь ты.",
+  "Ahora suena {musica} en {lugar}, y así se queda.": "Теперь в {lugar} играет {musica}, и так и останется.",
+  "Cambia la moda de la noche: esta semana, lo que más se baila en la ciudad es {musica}.": "Меняется ночная мода: на этой неделе в городе больше всего танцуют под {musica}.",
+  "{lugar} sigue con {tuya}, la música que elegiste; esta semana se lleva {musica}. Tu música no cambia: solo te pierdes el público extra de la moda.": "{lugar} по-прежнему играет {tuya}, музыку, которую ты выбрал; на этой неделе в моде {musica}. Твоя музыка не меняется: ты лишь теряешь дополнительную модную публику.",
+  "{lugar} ya pone {musica}, justo lo que se lleva esta semana: viene un {pct} por ciento más de gente.": "{lugar} уже играет {musica}, как раз то, что в моде на этой неделе: людей приходит на {pct} процентов больше.",
+  "Cada música trae su público. La que está de moda esta semana, más.": "Каждая музыка приводит свою публику. Модная на этой неделе — больше.",
+  "Cuánta gente viene depende de su fama. Cada noche baja un poco si no la cuidas: un buen DJ, la música de moda y las promociones la suben, y las peleas la hunden. La moda de la semana es lo que más se baila en la ciudad, no lo que suena en tu discoteca: aquí suena siempre la música que tú eliges.": "Сколько людей придёт, зависит от славы клуба. Каждую ночь она немного падает, если о ней не заботиться: хороший диджей, модная музыка и акции её поднимают, а драки топят. Мода недели — это то, под что больше всего танцуют в городе, а не то, что играет в твоём клубе: здесь всегда звучит музыка, которую выбираешь ты.",
+  "Discoteca. Fama: {fama} sobre 100. {moda}{noche}": "Клуб. Слава: {fama} из 100. {moda}{noche}",
+  "Esta semana, entre la gente, se lleva {m}. ": "На этой неделе у людей в моде {m}. ",
+  "Intro elige lo que suena, y se queda así hasta que tú la cambies: la moda de cada semana no la toca. Cada música trae su público; si coincide con la que se lleva esta semana, viene más gente.": "Enter выбирает, что играет, и так остаётся, пока ты сам не сменишь: мода недели её не трогает. Каждая музыка приводит свою публику; если она совпадает с модной на этой неделе, людей приходит больше.",
+  "Pones {m}, que es justo lo que se lleva esta semana. ": "У тебя играет {m}, как раз то, что в моде на этой неделе. ",
+  "Tu música sigue siendo {t}; esta semana, entre la gente, se lleva {m}. ": "Твоя музыка по-прежнему {t}; на этой неделе у людей в моде {m}. "
 }

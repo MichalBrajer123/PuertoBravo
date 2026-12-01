@@ -14180,5 +14180,22 @@
  "Uno a uno: Me gusta o No me interesa. Si os gustáis los dos, podéis escribiros.": "One at a time: Like or Not interested. If you both like each other, you can message.",
  "Uno por línea: el identificador, un signo igual y cómo se dice.": "One per line: the identifier, an equals sign and how it's said.",
  "Uno por línea: el estilo, un signo igual y el número.": "One per line: the style, an equals sign and the number.",
- "Viene un vehículo: esperas en el bordillo a que pase.": "A vehicle is coming: you wait on the kerb for it to pass."
+ "Viene un vehículo: esperas en el bordillo a que pase.": "A vehicle is coming: you wait on the kerb for it to pass.",
+ "Esta semana, en la ciudad no se baila otra cosa: {musica}. Es lo que pide la gente, no lo que suena en tu discoteca.": "This week, the whole city is dancing to nothing but {musica}. That's what people want, not what plays in your nightclub.",
+ "Tu club {lugar} sigue con {tuya}; esta semana se lleva {musica}. Si quieres el público de la moda, cambia la música en su menú; si no, la tuya trae a su gente igual.": "Your club {lugar} keeps playing {tuya}; this week {musica} is in. If you want the trend crowd, change the music in its menu; if not, yours still brings its own people.",
+ "Tu discoteca sigue con tu música, distinta de la moda": "Your nightclub keeps your music, different from the trend",
+ "Tu discoteca ya pone la música de moda": "Your nightclub already plays the trending music",
+ " Justo lo que se lleva esta semana: viene un {pct} por ciento más de gente.": " Just what's in this week: {pct} percent more people come.",
+ " La moda de esta semana entre la gente es {moda}: con esa vendría un {pct} por ciento más de público, pero en tu discoteca manda la música que eliges tú.": " This week's trend among people is {moda}: with that one, {pct} percent more people would come, but in your nightclub the music you choose is what counts.",
+ "Ahora suena {musica} en {lugar}, y así se queda.": "Now {musica} is playing at {lugar}, and it stays that way.",
+ "Cambia la moda de la noche: esta semana, lo que más se baila en la ciudad es {musica}.": "The nightlife trend changes: this week, what the city dances to most is {musica}.",
+ "{lugar} sigue con {tuya}, la música que elegiste; esta semana se lleva {musica}. Tu música no cambia: solo te pierdes el público extra de la moda.": "{lugar} keeps playing {tuya}, the music you chose; this week {musica} is in. Your music doesn't change: you only miss the extra trend crowd.",
+ "{lugar} ya pone {musica}, justo lo que se lleva esta semana: viene un {pct} por ciento más de gente.": "{lugar} already plays {musica}, just what's in this week: {pct} percent more people come.",
+ "Cada música trae su público. La que está de moda esta semana, más.": "Each music brings its own crowd. The one trending this week brings more.",
+ "Cuánta gente viene depende de su fama. Cada noche baja un poco si no la cuidas: un buen DJ, la música de moda y las promociones la suben, y las peleas la hunden. La moda de la semana es lo que más se baila en la ciudad, no lo que suena en tu discoteca: aquí suena siempre la música que tú eliges.": "How many people come depends on its fame. It drops a little every night if you don't look after it: a good DJ, the trending music and promotions raise it, and fights sink it. The trend of the week is what the city dances to most, not what plays in your nightclub: here it's always the music you choose.",
+ "Discoteca. Fama: {fama} sobre 100. {moda}{noche}": "Nightclub. Fame: {fama} out of 100. {moda}{noche}",
+ "Esta semana, entre la gente, se lleva {m}. ": "This week, among people, {m} is in. ",
+ "Intro elige lo que suena, y se queda así hasta que tú la cambies: la moda de cada semana no la toca. Cada música trae su público; si coincide con la que se lleva esta semana, viene más gente.": "Enter chooses what plays, and it stays that way until you change it: the weekly trend doesn't touch it. Each music brings its own crowd; if it matches what's in this week, more people come.",
+ "Pones {m}, que es justo lo que se lleva esta semana. ": "You're playing {m}, which is just what's in this week. ",
+ "Tu música sigue siendo {t}; esta semana, entre la gente, se lleva {m}. ": "Your music is still {t}; this week, among people, {m} is in. "
 }

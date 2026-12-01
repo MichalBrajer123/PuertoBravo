@@ -14589,5 +14589,22 @@
   "Uno a uno: Me gusta o No me interesa. Si os gustáis los dos, podéis escribiros.": "Po kolei: Lubię to albo Nie interesuje mnie. Jeśli spodobacie się sobie nawzajem, możecie do siebie pisać.",
   "Uno por línea: el identificador, un signo igual y cómo se dice.": "Jeden w wierszu: identyfikator, znak równości i jak się to nazywa.",
   "Uno por línea: el estilo, un signo igual y el número.": "Jeden w wierszu: styl, znak równości i liczba.",
-  "Viene un vehículo: esperas en el bordillo a que pase.": "Jedzie pojazd: czekasz na krawężniku, aż przejedzie."
+  "Viene un vehículo: esperas en el bordillo a que pase.": "Jedzie pojazd: czekasz na krawężniku, aż przejedzie.",
+  "Esta semana, en la ciudad no se baila otra cosa: {musica}. Es lo que pide la gente, no lo que suena en tu discoteca.": "W tym tygodniu całe miasto tańczy tylko do {musica}. Tego chcą ludzie, a nie tego, co gra w twojej dyskotece.",
+  "Tu club {lugar} sigue con {tuya}; esta semana se lleva {musica}. Si quieres el público de la moda, cambia la música en su menú; si no, la tuya trae a su gente igual.": "Twój klub {lugar} dalej gra {tuya}; w tym tygodniu modny jest {musica}. Jeśli chcesz modnej publiczności, zmień muzykę w jego menu; jeśli nie, twoja i tak przyciąga swoich ludzi.",
+  "Tu discoteca sigue con tu música, distinta de la moda": "Twoja dyskoteka gra twoją muzykę, inną niż moda",
+  "Tu discoteca ya pone la música de moda": "Twoja dyskoteka już gra modną muzykę",
+  " Justo lo que se lleva esta semana: viene un {pct} por ciento más de gente.": " Dokładnie to, co modne w tym tygodniu: przychodzi o {pct} procent więcej ludzi.",
+  " La moda de esta semana entre la gente es {moda}: con esa vendría un {pct} por ciento más de público, pero en tu discoteca manda la música que eliges tú.": " Modne w tym tygodniu jest {moda}: z tym przyszłoby o {pct} procent więcej publiczności, ale w twojej dyskotece rządzi muzyka, którą wybierasz ty.",
+  "Ahora suena {musica} en {lugar}, y así se queda.": "Teraz w {lugar} gra {musica} i tak zostanie.",
+  "Cambia la moda de la noche: esta semana, lo que más se baila en la ciudad es {musica}.": "Zmienia się nocna moda: w tym tygodniu w mieście najwięcej tańczy się do {musica}.",
+  "{lugar} sigue con {tuya}, la música que elegiste; esta semana se lleva {musica}. Tu música no cambia: solo te pierdes el público extra de la moda.": "{lugar} dalej gra {tuya}, muzykę, którą wybrałeś; w tym tygodniu modny jest {musica}. Twoja muzyka się nie zmienia: tracisz tylko dodatkową modną publiczność.",
+  "{lugar} ya pone {musica}, justo lo que se lleva esta semana: viene un {pct} por ciento más de gente.": "{lugar} już gra {musica}, dokładnie to, co modne w tym tygodniu: przychodzi o {pct} procent więcej ludzi.",
+  "Cada música trae su público. La que está de moda esta semana, más.": "Każda muzyka przyciąga swoją publiczność. Ta modna w tym tygodniu — więcej.",
+  "Cuánta gente viene depende de su fama. Cada noche baja un poco si no la cuidas: un buen DJ, la música de moda y las promociones la suben, y las peleas la hunden. La moda de la semana es lo que más se baila en la ciudad, no lo que suena en tu discoteca: aquí suena siempre la música que tú eliges.": "Ile ludzi przychodzi, zależy od renomy. Co noc trochę spada, jeśli o nią nie dbasz: dobry DJ, modna muzyka i promocje ją podnoszą, a bójki ją niszczą. Moda tygodnia to to, do czego miasto najwięcej tańczy, a nie to, co gra w twojej dyskotece: tu zawsze gra muzyka, którą wybierasz.",
+  "Discoteca. Fama: {fama} sobre 100. {moda}{noche}": "Dyskoteka. Renoma: {fama} na 100. {moda}{noche}",
+  "Esta semana, entre la gente, se lleva {m}. ": "W tym tygodniu wśród ludzi modny jest {m}. ",
+  "Intro elige lo que suena, y se queda así hasta que tú la cambies: la moda de cada semana no la toca. Cada música trae su público; si coincide con la que se lleva esta semana, viene más gente.": "Enter wybiera, co gra, i tak zostaje, dopóki tego nie zmienisz: moda tygodnia tego nie rusza. Każda muzyka przyciąga swoją publiczność; jeśli zgadza się z modą tego tygodnia, przychodzi więcej ludzi.",
+  "Pones {m}, que es justo lo que se lleva esta semana. ": "Grasz {m}, czyli dokładnie to, co modne w tym tygodniu. ",
+  "Tu música sigue siendo {t}; esta semana, entre la gente, se lleva {m}. ": "Twoja muzyka to nadal {t}; w tym tygodniu wśród ludzi modny jest {m}. "
 }

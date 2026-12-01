@@ -14339,5 +14339,22 @@
  "Uno a uno: Me gusta o No me interesa. Si os gustáis los dos, podéis escribiros.": "Um por um: Curtir ou Não me interessa. Se vocês dois se curtirem, podem trocar mensagens.",
  "Uno por línea: el identificador, un signo igual y cómo se dice.": "Um por linha: o identificador, um sinal de igual e como se diz.",
  "Uno por línea: el estilo, un signo igual y el número.": "Um por linha: o estilo, um sinal de igual e o número.",
- "Viene un vehículo: esperas en el bordillo a que pase.": "Vem um veículo: você espera na calçada até ele passar."
+ "Viene un vehículo: esperas en el bordillo a que pase.": "Vem um veículo: você espera na calçada até ele passar.",
+ "Esta semana, en la ciudad no se baila otra cosa: {musica}. Es lo que pide la gente, no lo que suena en tu discoteca.": "Esta semana, na cidade não se dança outra coisa: {musica}. É o que o povo pede, não o que toca na sua discoteca.",
+ "Tu club {lugar} sigue con {tuya}; esta semana se lleva {musica}. Si quieres el público de la moda, cambia la música en su menú; si no, la tuya trae a su gente igual.": "O seu clube {lugar} continua com {tuya}; esta semana está na moda {musica}. Se quiser o público da moda, mude a música no menu dele; se não, a sua traz o seu público do mesmo jeito.",
+ "Tu discoteca sigue con tu música, distinta de la moda": "A sua discoteca continua com a sua música, diferente da moda",
+ "Tu discoteca ya pone la música de moda": "A sua discoteca já toca a música da moda",
+ " Justo lo que se lleva esta semana: viene un {pct} por ciento más de gente.": " Justo o que está na moda esta semana: vem {pct} por cento mais gente.",
+ " La moda de esta semana entre la gente es {moda}: con esa vendría un {pct} por ciento más de público, pero en tu discoteca manda la música que eliges tú.": " A moda desta semana entre o povo é {moda}: com ela viria {pct} por cento mais público, mas na sua discoteca manda a música que você escolhe.",
+ "Ahora suena {musica} en {lugar}, y así se queda.": "Agora toca {musica} em {lugar}, e assim fica.",
+ "Cambia la moda de la noche: esta semana, lo que más se baila en la ciudad es {musica}.": "Muda a moda da noite: esta semana, o que mais se dança na cidade é {musica}.",
+ "{lugar} sigue con {tuya}, la música que elegiste; esta semana se lleva {musica}. Tu música no cambia: solo te pierdes el público extra de la moda.": "{lugar} continua com {tuya}, a música que você escolheu; esta semana está na moda {musica}. A sua música não muda: você só perde o público extra da moda.",
+ "{lugar} ya pone {musica}, justo lo que se lleva esta semana: viene un {pct} por ciento más de gente.": "{lugar} já toca {musica}, justo o que está na moda esta semana: vem {pct} por cento mais gente.",
+ "Cada música trae su público. La que está de moda esta semana, más.": "Cada música traz o seu público. A que está na moda esta semana, mais.",
+ "Cuánta gente viene depende de su fama. Cada noche baja un poco si no la cuidas: un buen DJ, la música de moda y las promociones la suben, y las peleas la hunden. La moda de la semana es lo que más se baila en la ciudad, no lo que suena en tu discoteca: aquí suena siempre la música que tú eliges.": "Quanta gente vem depende da fama. Cada noite ela cai um pouco se você não cuidar: um bom DJ, a música da moda e as promoções a aumentam, e as brigas a afundam. A moda da semana é o que mais se dança na cidade, não o que toca na sua discoteca: aqui toca sempre a música que você escolhe.",
+ "Discoteca. Fama: {fama} sobre 100. {moda}{noche}": "Discoteca. Fama: {fama} de 100. {moda}{noche}",
+ "Esta semana, entre la gente, se lleva {m}. ": "Esta semana, entre o povo, está na moda {m}. ",
+ "Intro elige lo que suena, y se queda así hasta que tú la cambies: la moda de cada semana no la toca. Cada música trae su público; si coincide con la que se lleva esta semana, viene más gente.": "Enter escolhe o que toca, e fica assim até você mudar: a moda de cada semana não mexe nela. Cada música traz o seu público; se coincidir com a que está na moda esta semana, vem mais gente.",
+ "Pones {m}, que es justo lo que se lleva esta semana. ": "Você toca {m}, que é justo o que está na moda esta semana. ",
+ "Tu música sigue siendo {t}; esta semana, entre la gente, se lleva {m}. ": "A sua música continua sendo {t}; esta semana, entre o povo, está na moda {m}. "
 }
