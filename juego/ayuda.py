@@ -92,13 +92,13 @@ TECLAS = {
         ("Y", tr("piloto del GPS: el coche va solo hasta el destino marcado; acelera, frena, gira, espera en los semáforos y se detiene al llegar")),
         (tr("Mayúsculas Y"), tr("cómo conduce el piloto del GPS: normal; con prisa, que corre más y para en rojo; con mucha prisa, a toda velocidad y sin parar en los semáforos, para huir de la policía; o temerario, que además no frena por el que va delante")),
         ("E", tr("en conducción libre, endereza el coche hacia el punto cardinal más cercano")),
-        ("W", tr("velocidad actual")),
+        ("W", tr("velocidad actual; volando, también la altura")),
         ("S", tr("nitro, si tu vehículo lo lleva: un empujón corto, con su sonido, que gasta una carga. Las cargas se montan y se recargan en un taller")),
         (tr("Mayúsculas S"), tr("volando a buena altura en un helicóptero o una avioneta, y con un paracaídas comprado, saltar: hay que pulsarla dos veces, porque el aparato se pierde. "
                          "También es la salida de un aparato en apuros")),
         (tr("Rampas"), tr("hay rampas escondidas por los mapas. Al acercarte bien alineado, el juego dice a cuántos metros está y a qué velocidad hace falta ir, y un toque metálico se repite, "
                    "más agudo cuando ya la llevas. Entra recto y cae en la calzada para que el salto cuente como limpio. Los que llevas hechos están en el móvil, en Acrobacias, medallas y buceo")),
-        (tr("Mayúsculas W"), tr("estado del vehículo: cómo está, sus mejoras, el combustible y las averías")),
+        (tr("Mayúsculas W"), tr("estado del vehículo: cómo está, sus mejoras, el combustible y las averías; volando, también la altura")),
         (tr("Mayúsculas E"), tr("arrancar o apagar el motor. Se apaga con el vehículo parado: no gasta combustible, no anda y no se oye, para esperar en silencio u oír la radio aparcado. Otra vez lo arranca, si queda combustible; muy dañado, puede costar")),
         ("H", tr("claxon")),
         ("R", tr("cambia de emisora. Mayúsculas R apaga la radio")),

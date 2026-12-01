@@ -361,6 +361,48 @@ class Adultos:
         r["estado"] = "ex"
         r["ruptura_dia"] = self.dia
 
+    def relacion_ia_txt(self, pid):
+        """Lo que sois el jugador y esta persona, para la IA de conversación (foro, 1.8.1: tu mujer o tu marido contestaba
+        como si nunca os hubierais casado). Pareja, prometidos o casados, desde cuándo, si vivís juntos y cómo os va."""
+        j = self.j
+        r = j.relaciones.get(pid) if isinstance(j.relaciones, dict) else None
+        if not isinstance(r, dict):
+            return ""
+        yo = j.nombre
+
+        def hace(dia):
+            try:
+                n = max(0, int(self.dia) - int(dia))
+            except (TypeError, ValueError):
+                return ""
+            return tr("hoy mismo") if n == 0 else tr("hace un día") if n == 1 else tr('hace {n} días').format(n=n)
+        partes = []
+        if j.pareja == pid:
+            comp = r.get("compromiso")
+            if comp == "casados":
+                partes.append(tr('{yo} y tú estáis casados: es tu marido o tu mujer, y tú lo eres de {yo}.').format(yo=yo) +
+                              (" " + tr('Os casasteis {hace}.').format(hace=hace(r["boda_dia"])) if r.get("boda_dia") is not None else ""))
+            elif comp == "prometidos":
+                partes.append(tr('{yo} y tú sois pareja y estáis prometidos: os vais a casar.').format(yo=yo) +
+                              (" " + tr('Os prometisteis {hace}.').format(hace=hace(r["compromiso_dia"])) if r.get("compromiso_dia") is not None else ""))
+            else:
+                partes.append(tr('{yo} y tú sois pareja.').format(yo=yo) +
+                              (" " + tr('Empezasteis a salir {hace}.').format(hace=hace(r["pareja_dia"])) if r.get("pareja_dia") is not None else ""))
+            if getattr(j, "convive", "") == pid:
+                casa = self.lug(getattr(j, "convive_casa", "")) if getattr(j, "convive_casa", "") else None
+                partes.append((tr('Vivís juntos, en {casa}.').format(casa=casa.nombre) if casa is not None else tr("Vivís juntos.")) +
+                              (" " + tr('Os fuisteis a vivir juntos {hace}.').format(hace=hace(j.convive_desde)) if getattr(j, "convive_desde", None) is not None else ""))
+            else:
+                partes.append(tr("No vivís juntos."))
+            partes.append(tr("No tenéis hijos."))
+            partes.append(tr('Cómo os va ahora: {txt}.').format(txt=self.afinidad_txt(r)))
+        elif r.get("estado") == "ex":
+            partes.append(tr('{yo} fue tu pareja, pero lo dejasteis.').format(yo=yo) +
+                          (" " + tr('Rompisteis {hace}.').format(hace=hace(r["ruptura_dia"])) if r.get("ruptura_dia") is not None else ""))
+        else:
+            partes.append(tr('{yo} es alguien que conoces de tu vida: {txt}.').format(yo=yo, txt=self.afinidad_txt(r)))
+        return " ".join(partes)
+
     def hielo_ex(self, r):
         """Cuántos días le quedan a la expareja de resentimiento tras la ruptura (issue 41): mientras tanto corta al
         charlar, cuelga, no contesta, rechaza los gestos, las citas y volver. 0 si no es ex o ya se le ha pasado. Cuánto dura

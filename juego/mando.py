@@ -79,7 +79,7 @@ ACCIONES = {
     "paseo": (tr("caminar solo siguiendo el GPS"), K.K_u, 0, False),
     "hablar": (tr("hablar con la persona de al lado"), K.K_j, 0, False),
     "especial": (tr("pescar en el mar, o sirena en vehículos de emergencias"), K.K_p, 0, False),
-    "velocidad": (tr("decir la velocidad"), K.K_w, 0, False),
+    "velocidad": (tr("decir la velocidad, y volando, la altura"), K.K_w, 0, False),
     "motor": (tr("arrancar o apagar el motor"), K.K_e, S, False),
     "estado_vehiculo": (tr("estado del vehículo: cómo está, sus mejoras, el combustible y las averías"), K.K_w, S, False),
     "cruce": (tr("siguiente cruce: qué calle viene y a cuántos metros"), K.K_n, S, False),

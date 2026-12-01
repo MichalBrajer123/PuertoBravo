@@ -11,6 +11,9 @@
 "\n\nEscribe solo lo que dice el personaje, sin comillas y sin poner su nombre delante.": [
 "juego/ia.py"
 ],
+"\n\nEsta vez no hablas con un desconocido: en la ficha, «vuestra_relacion» dice lo que sois el jugador y tú (pareja, prometidos, casados, si vivís juntos, desde cuándo). Es verdad y lo sabes: habla como esa persona le hablaría a su pareja, a su marido o a su mujer, o a su ex, y no digas nunca que no os conocéis.": [
+"juego/ia.py"
+],
 "\nEstado de la partida:\n": [
 "juego/registro.py"
 ],
@@ -139,6 +142,9 @@
 ],
 " Bueno, ya sabes cómo es esto.": [
 "juego/respuestas.py"
+],
+" Bájate del vehículo: el motor se oye desde lejos.": [
+"juego/misiones.py"
 ],
 " Caben {entero} aeronaves.": [
 "juego/vuelo.py"
@@ -463,6 +469,9 @@
 ],
 " La emisora te pasará los avisos. La P enciende la sirena; la H, a pie, da el alto. Para terminar el turno, pulsa J en el coche patrulla o vuelve a una comisaría.": [
 "juego/agente.py"
+],
+" La entrada sin vigilantes, por donde se llega sin pasar junto a ellos, queda {direccion}, a {metros}: el GPS te lleva.": [
+"juego/destinos.py"
 ],
 " La gasolinera más cercana: {situar}.": [
 "juego/combustible.py"
@@ -1987,6 +1996,9 @@
 ],
 ", algo quemado": [
 "juego/compra.py"
+],
+", aparcado a {metros}": [
+"juego/menus_juego.py"
 ],
 ", automática": [
 "panel_servidor/ventana.py"
@@ -3538,6 +3550,9 @@
 "juego/persecucion.py",
 "data/datos/vida.json"
 ],
+"A {m} metros de altura.": [
+"juego/vuelo.py"
+],
 "A {nombre} le gusta el plan: {nombre2}.": [
 "juego/sistemas.py"
 ],
@@ -4954,6 +4969,9 @@
 "Al acabarla, su balneario tarda unos días en abrir los baños, menos si se limpia la zona. Como «Aguas turbias».": [
 "editor/esquema_limpieza.py"
 ],
+"Al acelerar, tu vehículo mete las marchas como uno de verdad: el motor sube de vueltas, suena el golpe de la palanca y baja, varias veces, hasta que llega a la velocidad que lleva. No es que algo vaya mal: es el cambio de marchas, y al frenar las baja. Con marchas, sin el golpe de la palanca, el motor sube y baja igual pero no suena el golpe. Con automático suave no hay marchas: el motor sube de tono poco a poco con la velocidad, sin subidas ni bajadas. Solo cambia cómo suena: el vehículo va igual. Las flechas izquierda y derecha lo cambian.": [
+"juego/menus_juego.py"
+],
 "Al acelerar, un silbido agudo que sube como una tetera, y un soplido al soltar: el turbo está roto.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -5153,6 +5171,9 @@
 ],
 "Al moverte suena cada herramienta. Intro se la pasa.": [
 "juego/menus_taller.py"
+],
+"Al oír algo se para a escuchar y el juego te avisa: si te quedas quieto en ese tiempo, sigue su ronda.": [
+"editor/esquema.py"
 ],
 "Al pararse, el servidor pide a cada juego que guarde su personaje y espera hasta estos segundos a que llegue. Si todos guardan antes, no espera más.": [
 "servidor/opciones.py"
@@ -6730,7 +6751,7 @@
 "Aquí compran las truchas del Cárcavo y los lucios del embalse, al peso y en efectivo.": [
 "data/mods/rocaviva.json"
 ],
-"Aquí compran vehículos para despiece. Vuelve montado en el que quieras vender y te dicen cuánto dan.": [
+"Aquí compran vehículos para despiece. Vuelve montado en el que quieras vender, o déjalo aparcado a menos de {radio} metros de la puerta y entra a pie, y te dicen cuánto dan.": [
 "juego/menus_juego.py"
 ],
 "Aquí dentro no puede venir nadie a recogerte. Pídelo al salir.": [
@@ -7584,6 +7605,9 @@
 ],
 "Aterrizando junto a la marca": [
 "editor/esquema_vehiculos.py"
+],
+"Aterrizando.": [
+"juego/vuelo.py"
 ],
 "Aterrizar. Frena y pulsa F: el aparato baja solo y, al tocar tierra, te bajas. Un helicóptero se posa en un helipuerto, una calle o un espacio abierto. Una avioneta necesita la pista de un aeropuerto o un aeródromo; en otro sitio es un aterrizaje forzoso, que el juego te hace confirmar y que daña el aparato.": [
 "juego/vuelo_pantalla.py"
@@ -11223,6 +11247,9 @@
 ],
 "Cambio de marcha": [
 "juego/catalogo_sonidos.py"
+],
+"Cambio de marchas al acelerar: {v}": [
+"juego/menus_juego.py"
 ],
 "Cambio de pastillas de freno": [
 "juego/talleres.py",
@@ -14893,6 +14920,9 @@
 "Con cero, nunca: los neumáticos a prueba de balas no hacen falta.": [
 "editor/esquema_vehiculos.py"
 ],
+"Con cero, que es lo de serie, da la alarma al momento, como corriendo o en un vehículo.": [
+"editor/esquema.py"
+],
 "Con cero, quiere volver a quedar al momento.": [
 "editor/esquema.py"
 ],
@@ -15985,6 +16015,9 @@
 "juego/menus_juego.py"
 ],
 "Con sí, que es lo de serie, si vas a pie y te buscan mucho, la policía suelta un perro: se le oye ladrar y acercarse. Si te alcanza te muerde, vas más despacio un rato y a veces te tira al suelo. Se le despista subiendo a un vehículo, entrando en un edificio, metiéndote en el agua o corriendo lejos hasta que se cansa; si llevas pienso, a veces se para a comérselo. Herirle es delito. En un servidor con policía común no sale.": [
+"juego/menus_juego.py"
+],
+"Con sí, que es lo de serie, trabajando de taxista, en la ambulancia, en el autobús, en la grúa o de reparto, cuando el piloto del GPS llega y el trabajo marca el destino siguiente, por ejemplo adonde quiere ir el cliente que acaba de subir, el piloto sigue solo hasta allí, y al llegar cobras. Con no, se para y espera a que pulses la Y, como al acabar un paso de una misión. En las carreras el piloto nunca se para en los puntos de control.": [
 "juego/menus_juego.py"
 ],
 "Con sí, que es lo de serie, un coche aparcado o parado es un obstáculo, como una pared: si andas contra él suena el golpe contra la chapa y no pasas; rodéalo. Antes de llegar suena un aviso corto desde el coche, y el escáner, con W, A, S y D, también lo avisa. Los que circulan te atropellan, como siempre. Caminando solo, con la U, el personaje los rodea por su cuenta. Con no, se pasa a través de los coches, como antes.": [
@@ -18485,6 +18518,9 @@
 "Cómo los llama el juego. Vacío, el nombre de su tipo de enemigo.": [
 "editor/esquema.py"
 ],
+"Cómo os va ahora: {txt}.": [
+"juego/adultos.py"
+],
 "Cómo parar a quien huye en coche: síguele con el GPS, que ya lo lleva marcado, y embístele, o dispárale al vehículo con la Q para fijarlo. Mientras huye, y a menos de {entero} metros, no es delito. Cuando el vehículo está muy tocado, se para o el conductor sale corriendo. Lo que sí cuenta es darle a la gente o a otros coches: cada falta es un apercibimiento, y al tercero te quitan la placa.": [
 "juego/agente.py"
 ],
@@ -20745,6 +20781,9 @@
 "Desde aquí no sale ninguna vía por la que llevar un tren.": [
 "juego/ferrocarril.py"
 ],
+"Desde aquí no se puede guardar: tráelo más cerca, o mándalo desde el móvil, en Mis vehículos o en Servicios.": [
+"juego/menus_juego.py"
+],
 "Desde aquí puedes llevar la vida que quieras. La calle: los encargos de tu tía te llevan al Chispas y a negocios cada vez más turbios, que dan dinero rápido y traen a la policía detrás. El buen camino: en la Oficina de empleo te espera Aurora, la orientadora, con trabajo, estudios y una historia propia que se hace entera sin cometer un delito. Y nadie te impide llevar las dos. Lo tienes todo en el móvil, en Vida, reputación y consecuencias.": [
 "juego/honrado.py",
 "data/datos/vida.json"
@@ -20927,6 +20966,7 @@
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema.py",
+"editor/esquema.py",
 "editor/esquema_imperio.py"
 ],
 "Desguace Hierro Viejo": [
@@ -21037,6 +21077,9 @@
 ],
 "Despega, pasa por encima de la Playa Dorada y vuelve a aterrizar en el primer tramo de la pista, junto a la marca.": [
 "data/datos/vida.json"
+],
+"Despegando.": [
+"juego/vuelo.py"
 ],
 "Despegar y la altura. Al subir estás en tierra. Flecha arriba despega. En el aire, la D sube y la A baja; con mando, la palanca derecha hacia los lados. Una nota suena al cambiar de altura: cuanto más aguda, más alto. Por debajo de {alta} metros vuelas bajo, como siempre. Por encima, la policía de tierra te pierde de vista.": [
 "juego/vuelo_pantalla.py"
@@ -27512,6 +27555,9 @@
 "El viento, las gaviotas y el mar. Con mala mar, el aire fresco evita el mareo.": [
 "juego/menus_trabajos_mundo.py"
 ],
+"El vigilante sigue su ronda.": [
+"juego/misiones.py"
+],
 "El violín": [
 "data/datos/vida_protagonista.json"
 ],
@@ -27948,6 +27994,9 @@
 ],
 "Empezar {que}": [
 "juego/golpes.py"
+],
+"Empezasteis a salir {hace}.": [
+"juego/adultos.py"
 ],
 "Empezáis a bajar.": [
 "juego/pantallas.py"
@@ -29305,6 +29354,9 @@
 "En los menús: cruceta o palanca izquierda para moverte": [
 "juego/mando.py"
 ],
+"En los pasos de sigilo. Agachado y andando te oyen a 2,6 metros; de pie, a 6; corriendo, a 11.": [
+"editor/esquema.py"
+],
 "En los pulsos. Sin valor, su habilidad.": [
 "editor/esquema_ocio.py"
 ],
@@ -29319,6 +29371,9 @@
 ],
 "En los trabajos de la mina, el campo y el ferry": [
 "herramientas/generar_datos.py"
+],
+"En los trabajos, el piloto sigue solo al destino siguiente": [
+"juego/menus_juego.py"
 ],
 "En los trenes de viajeros": [
 "editor/esquema_tren.py"
@@ -29580,6 +29635,9 @@
 ],
 "En tierra, donde se reparte la basura de una ronda: un punto de pesca. Sin valor, el punto de pesca o el embarcadero más cercano.": [
 "editor/esquema_limpieza.py"
+],
+"En tierra.": [
+"juego/vuelo.py"
 ],
 "En todos los juegos del tiempo libre": [
 "juego/ayuda.py"
@@ -30605,6 +30663,9 @@
 "Entran a robar en esta casa muchas menos veces.": [
 "data/datos/vida.json"
 ],
+"Entrando a pie, se puede vender un vehículo tuyo, o el del que te has bajado, si está aparcado así de cerca. Si está más lejos, el juego dice cuánto falta.": [
+"editor/esquema.py"
+],
 "Entrar a tu juicio": [
 "juego/menus_justicia.py"
 ],
@@ -31083,6 +31144,12 @@
 ],
 "Es el alquiler que no pudiste pagar. Hasta saldarlo, no te dejan sacar ninguna aeronave de aquí.": [
 "juego/vuelo_pantalla.py"
+],
+"Es el mismo modelo que tu {nombre}, pero el tuyo lleva mejoras del taller. Este, de serie, frente al tuyo: {cambios}.": [
+"juego/ficha_vehiculo.py"
+],
+"Es el mismo modelo que tu {nombre}: va igual en todo.": [
+"juego/ficha_vehiculo.py"
 ],
 "Es el nombre con el que el juego busca esta tarifa: no lo cambies, o el juego dejará de encontrarla y cobrará el precio de siempre. Se pueden cambiar el precio y el nombre. Una tarifa con un identificador nuevo no la usa nadie.": [
 "editor/esquema.py"
@@ -33225,6 +33292,9 @@
 ],
 "Estás en la cabina de {modelo}, en {origen}. {que}Destino, {destino}: {n}, {km}. ": [
 "juego/ferrocarril.py"
+],
+"Estás en la entrada sin vigilantes. {nombre} queda a {metros}, {direccion}: ve recto, agachad[o|a] y despacio, y si te avisan de un vigilante, quédate quiet[o|a].": [
+"juego/misiones.py"
 ],
 "Estás en la grada del hipódromo.": [
 "juego/ocio_juegos.py"
@@ -35440,6 +35510,9 @@
 ],
 "Frente a los demás: el maletín del juego tiene 2, y el atraco y los pandilleros, 1.": [
 "editor/esquema.py"
+],
+"Frente a tu {nombre}, con tus mejoras del taller: {cambios}.": [
+"juego/ficha_vehiculo.py"
 ],
 "Frente a tu {nombre}: va igual en todo.": [
 "juego/ficha_vehiculo.py"
@@ -50943,6 +51016,9 @@
 "Los vigilantes": [
 "editor/esquema_mejoras.py"
 ],
+"Los vigilantes oyen un motor a más de veinte metros: bájate aquí y sigue a pie, agachad[o|a].": [
+"juego/misiones.py"
+],
 "Los vuelos comerciales necesitan el vuelo real, que tienes apagado en Opciones, Movimiento y conducción.": [
 "juego/vuelo.py"
 ],
@@ -53023,6 +53099,9 @@
 "Metros a los que te disparan": [
 "editor/esquema_policia.py"
 ],
+"Metros a los que te oyen agachado y quieto": [
+"editor/esquema.py"
+],
 "Metros a los que te oyen gritar": [
 "editor/esquema_defensa.py"
 ],
@@ -53187,6 +53266,9 @@
 "editor/esquema_vehiculos.py"
 ],
 "Metros desde la esquina oeste o sur de la manzana, de 0 a 72.": [
+"editor/esquema.py"
+],
+"Metros desde la puerta a los que vale un vehículo aparcado": [
 "editor/esquema.py"
 ],
 "Metros desde la salida": [
@@ -57768,6 +57850,9 @@
 "No tengo. Pregunta en el bar.": [
 "juego/respuestas_datos2.py"
 ],
+"No tenéis hijos.": [
+"juego/adultos.py"
+],
 "No tiene motor.": [
 "juego/conduccion.py"
 ],
@@ -58005,6 +58090,9 @@
 ],
 "No vives con nadie.": [
 "juego/convivencia.py"
+],
+"No vivís juntos.": [
+"juego/adultos.py"
 ],
 "No voy a despedirle. Voy a mandar yo las cajas, con albarán y todo. Gracias por no hacer ruido.": [
 "data/datos/misiones_extra3.json"
@@ -59215,6 +59303,9 @@
 "Os buscáis con prisa, como si llevarais semanas esperándolo. Nadie duerme mucho.": [
 "data/datos/noches.json"
 ],
+"Os casasteis {hace}.": [
+"juego/adultos.py"
+],
 "Os contáis cosas que no le habíais contado a nadie, y cada confesión acaba en un beso.": [
 "data/datos/noches.json"
 ],
@@ -59246,6 +59337,9 @@
 ],
 "Os estáis conociendo": [
 "juego/menus_adultos.py"
+],
+"Os fuisteis a vivir juntos {hace}.": [
+"juego/adultos.py"
 ],
 "Os habéis casado en {iglesia}. {pareja} no suelta tu mano.": [
 "juego/iglesias.py",
@@ -59290,6 +59384,9 @@
 ],
 "Os ponéis serios un segundo y se os escapa la risa. Al final la risa también se apaga, despacio.": [
 "data/datos/noches.json"
+],
+"Os prometisteis {hace}.": [
+"juego/adultos.py"
 ],
 "Os prometéis": [
 "editor/esquema_honrado.py"
@@ -60630,7 +60727,7 @@
 "Para vender en la calle, bájate en un barrio.": [
 "juego/tactica.py"
 ],
-"Para vender un vehículo, ven montado en él": [
+"Para vender un vehículo, ven montado en él o déjalo aparcado junto a la puerta": [
 "juego/menus_juego.py"
 ],
 "Para vivir juntos, primero tenéis que estar prometidos.": [
@@ -68865,6 +68962,9 @@
 "Rompiente del Ocaso": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"Rompisteis {hace}.": [
+"juego/adultos.py"
+],
 "Ron con cola": [
 "data/datos/vida.json"
 ],
@@ -71968,6 +72068,12 @@
 "Segundos que entretiene el vigilante a la policía": [
 "editor/esquema_golpes.py"
 ],
+"Segundos que escucha un vigilante antes de dar la alarma, si vas agachado": [
+"editor/esquema.py"
+],
+"Segundos que escucha un vigilante antes de dar la alarma, si vas de pie": [
+"editor/esquema.py"
+],
 "Segundos que espera un aviso a que lo acepte alguien": [
 "editor/esquema_talleres.py"
 ],
@@ -73082,6 +73188,11 @@
 "Siete. Los compañeros quieren ir con los picos. No voy a dejar que los maten.": [
 "data/datos/misiones_extra2.json"
 ],
+"Sigilo": [
+"editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py"
+],
 "Sigo intentándolo.": [
 "juego/reconexion.py"
 ],
@@ -73343,6 +73454,9 @@
 ],
 "Sin motor, el aparato baja solo. Dirígelo con izquierda y derecha.": [
 "juego/vuelo_pantalla.py"
+],
+"Sin motor, planeando.": [
+"juego/vuelo.py"
 ],
 "Sin multa. A los vecinos les gusta un agente con mano izquierda: sube tu prestigio.": [
 "juego/agente.py"
@@ -80561,6 +80675,12 @@
 "Tu vehículo vuelve al suelo después de un salto: el golpe de los amortiguadores y un chirrido de ruedas.": [
 "juego/catalogo_sonidos.py"
 ],
+"Tu vehículo, {nombre}, está aparcado a {metros}: acércalo a menos de 90 metros para meterlo en el garaje": [
+"juego/menus_juego.py"
+],
+"Tu vehículo, {nombre}, está aparcado a {metros}: para venderlo, acércalo a menos de {radio} metros de la puerta, o entra montado en él": [
+"juego/menus_juego.py"
+],
 "Tu versión del juego no es la misma que la del anfitrión.": [
 "juego/red.py"
 ],
@@ -82840,6 +82960,9 @@
 ],
 "Un viejo asegura que antes esto era otra cosa.": [
 "juego/sistemas.py"
+],
+"Un vigilante ha oído algo y se para a escuchar. Quédate quiet[o|a].": [
+"juego/misiones.py"
 ],
 "Un vigilante te ha oído.": [
 "juego/misiones.py"
@@ -87175,6 +87298,12 @@
 "Vivo, que no es poco.": [
 "juego/respuestas_datos1.py"
 ],
+"Vivís juntos, en {casa}.": [
+"juego/adultos.py"
+],
+"Vivís juntos.": [
+"juego/adultos.py"
+],
 "Viña Vieja": [
 "data/mods/valdeolmos.json"
 ],
@@ -87506,11 +87635,17 @@
 "Vuela por encima de edificios y tráfico. Se pilota a mano y solo aterriza en suelo despejado. Con Intro en un helipuerto vuelas a otra localidad.": [
 "data/datos/vehiculos.json"
 ],
+"Vuelas a la altura de siempre: sin el vuelo real, no se sube ni se baja.": [
+"juego/vuelo.py"
+],
 "Vuelas bajo: el radar no te ve por debajo de {entero} metros, pero hay que saltar lo que salga al paso. Cuando oigas la alarma, sube.": [
 "juego/vuelo_pantalla.py"
 ],
 "Vuelo": [
 "juego/menus_lugares.py"
+],
+"Vuelo alto: desde el suelo no te siguen.": [
+"juego/vuelo.py"
 ],
 "Vuelo alto: desde el suelo ya no te siguen.": [
 "juego/vuelo.py"
@@ -89818,6 +89953,9 @@
 "atrás, {n} de {t}, unos {v} nudos": [
 "juego/faenas.py"
 ],
+"automático suave, sin marchas": [
+"juego/menus_juego.py"
+],
 "auxiliar de emergencias": [
 "data/datos/vida.json",
 "data/datos/vida.json"
@@ -90473,6 +90611,13 @@
 "con mala fama": [
 "juego/talleres.py"
 ],
+"con marchas, como un coche de verdad": [
+"juego/menus_juego.py",
+"juego/menus_juego.py"
+],
+"con marchas, sin el golpe de la palanca": [
+"juego/menus_juego.py"
+],
 "con mucha hambre": [
 "juego/extras3.py",
 "juego/necesidades.py"
@@ -90876,7 +91021,7 @@
 "decir %s: %s": [
 "panel_servidor/ventana.py"
 ],
-"decir la velocidad": [
+"decir la velocidad, y volando, la altura": [
 "juego/mando.py"
 ],
 "decir qué tiene: eliges la avería": [
@@ -92720,8 +92865,10 @@
 "juego/loteria.py"
 ],
 "estado del vehículo: cómo está, sus mejoras, el combustible y las averías": [
-"juego/ayuda.py",
 "juego/mando.py"
+],
+"estado del vehículo: cómo está, sus mejoras, el combustible y las averías; volando, también la altura": [
+"juego/ayuda.py"
 ],
 "estado {int} por ciento": [
 "juego/misvehiculos.py"
@@ -93149,11 +93296,17 @@
 "hace falta un código de un solo uso": [
 "servidor/opciones.py"
 ],
+"hace un día": [
+"juego/adultos.py"
+],
 "hace un momento": [
 "panel_servidor/ventana.py"
 ],
 "hace una copia de seguridad": [
 "servidor/nucleo.py"
+],
+"hace {n} días": [
+"juego/adultos.py"
 ],
 "hacer como que no os conocéis, en la barra de un bar": [
 "data/datos/noches.json"
@@ -93275,6 +93428,9 @@
 "juego/iglesias.py",
 "juego/reconquista.py",
 "juego/sistemas.py"
+],
+"hoy mismo": [
+"juego/adultos.py"
 ],
 "hundes en el sofá": [
 "juego/sistemas.py"
@@ -93874,6 +94030,9 @@
 "juego/menus_museo.py",
 "juego/sistemas.py",
 "juego/universidad.py"
+],
+"la entrada sin vigilantes de {nombre}": [
+"juego/misiones.py"
 ],
 "la ermita": [
 "data/datos/ferrocarril.json"
@@ -98209,7 +98368,7 @@
 "vehículos tuyos": [
 "juego/misvehiculos.py"
 ],
-"velocidad actual": [
+"velocidad actual; volando, también la altura": [
 "juego/ayuda.py"
 ],
 "vence hoy": [
@@ -104170,8 +104329,23 @@
 "juego/mundo.py",
 "juego/mundo.py"
 ],
+"{yo} es alguien que conoces de tu vida: {txt}.": [
+"juego/adultos.py"
+],
+"{yo} fue tu pareja, pero lo dejasteis.": [
+"juego/adultos.py"
+],
 "{yo} me pusieron, y con {yo} me he quedado.": [
 "juego/respuestas_datos1.py"
+],
+"{yo} y tú estáis casados: es tu marido o tu mujer, y tú lo eres de {yo}.": [
+"juego/adultos.py"
+],
+"{yo} y tú sois pareja y estáis prometidos: os vais a casar.": [
+"juego/adultos.py"
+],
+"{yo} y tú sois pareja.": [
+"juego/adultos.py"
 ],
 "{yo}, como mi abuelo, que también se llamaba así y era igual de charlatán.": [
 "juego/respuestas_datos1.py"

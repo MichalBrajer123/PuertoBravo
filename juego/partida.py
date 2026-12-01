@@ -1562,7 +1562,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
                 g["anterior"] = base
                 g["sobre_auto"] = bool(base["auto"] or base.get("sobre_auto"))      # un desvío de lo que marca la misión o el trabajo
         if auto and viejo is not None and self.piloto_completo() and self._llegado_a(viejo) and \
-                math.hypot(viejo["dest"][0] - x, viejo["dest"][1] - y) > 30:
+                math.hypot(viejo["dest"][0] - x, viejo["dest"][1] - y) > 30 and not self.piloto_sigue_solo():
             self.pausar_piloto(nombre)                           # el paso siguiente de una misión o un trabajo: el piloto espera (issue 62)
         elif not auto:
             self.piloto_en_pausa = False                         # lo has marcado tú: el piloto va adonde le dices
@@ -2122,7 +2122,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         mejoras = sistemas.resumen(v)
         if mejoras:
             t += " " + mejoras.rstrip(".") + "."
-        return t + self.combustible_txt(v) + self.averias_txt(v)
+        return t + self.altura_txt(v) + self.combustible_txt(v) + self.averias_txt(v)
 
     def fecha_txt(self, dia=None):
         """El día dicho como prefiere quien juega (Opciones, Orientación y avisos): con su número, con su nombre o con los dos.

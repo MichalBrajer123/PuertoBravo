@@ -394,6 +394,9 @@
      "ayuda_seguir_lejos": 65,
      "ayuda_seguir_aguante": 5,
      "doble_o": 1.5,
+     "sigilo_oido_quieto": 1.2,
+     "sigilo_sospecha": 1.5,
+     "sigilo_sospecha_pie": 0,
      "frases_empieza": ["Es una persecución en vehículo: a pie no le alcanzas, y con un vehículo lento, tampoco. El GPS y la baliza le siguen a él. La O te dice dónde está y hacia dónde va, y la Q lo fija para oírlo. Cada poco te digo por dónde va."],
      "frases_a_pie": ["Vas a pie: sube cuanto antes a un vehículo rápido, con F junto a uno, o pide el tuyo en el móvil, en Mis vehículos."]}
   ],
@@ -980,6 +983,7 @@
      "cupo_dia": 3,
      "mejoras_pct": 35,
      "chatarra_precio_pct": 20,
+     "radio_aparcado": 25,
      "chatarra": ["autobus=1800"],
      "oficiales": ["patrulla", "ambulancia", "bomberos", "furgon_asalto", "blindado"],
      "frases_oficial": ["Eso es un vehículo oficial: aquí no lo compra nadie, que se sabe de quién es y lo están buscando.", "¿Un {modelo}? Ni loco. Eso lo reconoce cualquiera, y aquí no quiero problemas."],

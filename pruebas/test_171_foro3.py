@@ -512,7 +512,8 @@ def test_la_mision_del_museo_con_un_desvio_a_una_cinta_de_casete(robot):
     museo, deposito = p.lugares["museo"], p.lugares["deposito"]
     p.teletransportar(museo.x, museo.y)
     ms = _mision(robot, "n04")
-    assert ms["def"]["pasos"][ms["paso"]]["tipo"] == "sigilo" and p.gps["nombre"] == deposito.nombre
+    assert ms["def"]["pasos"][ms["paso"]]["tipo"] == "sigilo" and deposito.nombre in p.gps["nombre"]
+    destino = p.gps["nombre"]                                    # desde la 1.8.2, la entrada sin vigilantes del depósito
     # la O da siempre dirección, también la de los vigilantes, y dice el nombre de verdad del sitio
     t = _tecla(robot, pygame.K_o)
     assert t.startswith(f"Destino: {deposito.nombre}, ") and t.count(" metros, al ") == 2 and "el más cercano, a " in t
@@ -522,8 +523,8 @@ def test_la_mision_del_museo_con_un_desvio_a_una_cinta_de_casete(robot):
     p.radar_lista = []
     assert "Cinta de casete" in _tecla(robot, pygame.K_TAB)
     t = _tecla(robot, pygame.K_b)
-    assert f"Desvío a {o.nombre}. Al llegar, el GPS vuelve a {deposito.nombre}" in t
-    assert p.gps["nombre"] == o.nombre and p.gps["anterior"]["nombre"] == deposito.nombre
+    assert f"Desvío a {o.nombre}. Al llegar, el GPS vuelve a {destino}" in t
+    assert p.gps["nombre"] == o.nombre and p.gps["anterior"]["nombre"] == destino
     assert o.nombre in _tecla(robot, pygame.K_g)                 # la G dice adónde guía de verdad
     t = _tecla(robot, pygame.K_o)                                # y la O no lo esconde
     assert t.startswith(f"Destino: {deposito.nombre}, ") and f"El GPS está en un desvío a {o.nombre}: con Mayúsculas O vuelves al objetivo." in t
@@ -534,8 +535,8 @@ def test_la_mision_del_museo_con_un_desvio_a_una_cinta_de_casete(robot):
         robot.tecla(pygame.K_RETURN)
     robot.frames(40)
     assert o not in p.objetos
-    assert f"{o.nombre}: recogido. El GPS vuelve a {deposito.nombre}." in robot.dicho() or f"Has llegado a {o.nombre}. El GPS vuelve a {deposito.nombre}." in robot.dicho()
-    assert p.gps["nombre"] == deposito.nombre and p.gps["auto"] and p.gps.get("anterior") is None
+    assert f"{o.nombre}: recogido. El GPS vuelve a {destino}." in robot.dicho() or f"Has llegado a {o.nombre}. El GPS vuelve a {destino}." in robot.dicho()
+    assert p.gps["nombre"] == destino and p.gps["auto"] and p.gps.get("anterior") is None
     t = _tecla(robot, pygame.K_o)
     assert t.startswith(f"Destino: {deposito.nombre}, ") and "desvío" not in t
     assert deposito.nombre in _tecla(robot, pygame.K_g)
@@ -548,19 +549,19 @@ def test_la_mision_del_museo_con_un_desvio_a_una_cinta_de_casete(robot):
     assert sum(1 for x in m.opciones if "Lo que falta en el museo" in x.texto) == 1      # ya no sale además como disponible
     m.i = 0
     robot.tecla(pygame.K_RETURN)
-    assert robot.app.pila[-1] is p and p.gps["nombre"] == deposito.nombre and p.gps["auto"] and "Vuelves al objetivo" in robot.dicho()
+    assert robot.app.pila[-1] is p and p.gps["nombre"] == destino and p.gps["auto"] and "Vuelves al objetivo" in robot.dicho()
     # el móvil tiene además la entrada directa, y la lista de la L empieza por el objetivo
     p.gps_a_lugar(museo)
     robot.tecla(pygame.K_m)
     _elegir(robot, "Volver al objetivo")
-    assert robot.app.pila[-1] is p and p.gps["nombre"] == deposito.nombre
+    assert robot.app.pila[-1] is p and p.gps["nombre"] == destino
     p.gps_a_lugar(museo)
     robot.tecla(pygame.K_l)
     m = robot.app.pila[-1]
     assert m.opciones[0].texto.startswith(f"Objetivo de la misión. Destino: {deposito.nombre}, ")
     m.i = 0
     robot.tecla(pygame.K_RETURN)
-    assert robot.app.pila[-1] is p and p.gps["nombre"] == deposito.nombre
+    assert robot.app.pila[-1] is p and p.gps["nombre"] == destino
     # y el sitio está en la lista de lugares con ese mismo nombre
     robot.tecla(pygame.K_l)
     _elegir(robot, "Todos los lugares")

@@ -76,9 +76,20 @@ def comparar(mo, nombre_tuyo, mo_tuyo, mejoras_tuyas=None):
     d = a["litros"] - b["litros"]
     if d and a["litros"] and b["litros"]:
         partes.append((tr('{n} litros más de depósito') if d > 0 else tr('{n} litros menos de depósito')).format(n=abs(d)))
+    # foro, 1.8.1: en Autos Platino, sobre el Platino GT, decía «Frente a tu Platino GT: 11 kilómetros por hora menos» sin
+    # decir que el tuyo lleva mejoras del taller: parecía que comparaba mal el mismo modelo
+    mismo = mo.get("id") is not None and mo.get("id") == mo_tuyo.get("id")
+    mejorado = bool(mejoras_tuyas) and valores(mo_tuyo, mejoras_tuyas) != valores(mo_tuyo)
     if not partes:
+        if mismo:
+            return tr('Es el mismo modelo que tu {nombre}: va igual en todo.').format(nombre=nombre_tuyo)
         return tr('Frente a tu {nombre}: va igual en todo.').format(nombre=nombre_tuyo)
-    return tr('Frente a tu {nombre}: {cambios}.').format(nombre=nombre_tuyo, cambios=", ".join(partes))
+    cambios = ", ".join(partes)
+    if mismo and mejorado:
+        return tr('Es el mismo modelo que tu {nombre}, pero el tuyo lleva mejoras del taller. Este, de serie, frente al tuyo: {cambios}.').format(nombre=nombre_tuyo, cambios=cambios)
+    if mejorado:
+        return tr('Frente a tu {nombre}, con tus mejoras del taller: {cambios}.').format(nombre=nombre_tuyo, cambios=cambios)
+    return tr('Frente a tu {nombre}: {cambios}.').format(nombre=nombre_tuyo, cambios=cambios)
 
 
 def tuyo_para_comparar(p, barco=False):

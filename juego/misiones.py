@@ -509,7 +509,9 @@ class Misiones:
             self.fijar_gps(v.x, v.y, v.nombre, auto=True, radio=4, callar=True)
         elif tipo == "entregar" and v is not None and not v.muerto and self.j.veh is not v:
             self.fijar_gps(v.x, v.y, v.nombre, auto=True, radio=4, callar=True)
-        elif tipo in ("ir", "entregar", "eliminar", "sigilo") and l:
+        elif tipo == "sigilo" and l:
+            self._gps_sigilo(ms, l)
+        elif tipo in ("ir", "entregar", "eliminar") and l:
             self.gps_a_lugar(l, auto=True, callar=True)
         elif tipo == "recoger" and ms.get("objeto") is not None and not ms["recogido"]:
             o = ms["objeto"]
@@ -586,18 +588,9 @@ class Misiones:
             self.gps_a_lugar(l, auto=True, callar=True)
             return
         if tipo == "sigilo" and l:
-            n = max(1, int(p.get("guardias", 3)))
-            guardias = []
-            for k in range(n):
-                a = 2 * math.pi * k / n + 0.6
-                r = 9.0 + 3.0 * (k % 2)
-                gx, gy = l.x + math.sin(a) * r, l.y + math.cos(a) * r
-                if not self.mundo.transitable(gx, gy):
-                    gx, gy = self.mundo.punto_libre(gx, gy)
-                guardias.append({"x": gx, "y": gy, "x0": gx, "y0": gy, "a": a + math.pi / 2, "fase": k * 1.7, "t_paso": 0.3 * k})
-            ms["guardias"] = guardias
+            ms["guardias"] = self._poner_guardias(l, max(1, int(p.get("guardias", 3))))
             ms["t_aviso"] = 0.0
-            self.gps_a_lugar(l, auto=True, callar=True)
+            self._gps_sigilo(ms, l)
             return
         if tipo == "ruta":
             ms["ruta_i"] = 0
@@ -932,7 +925,13 @@ class Misiones:
         l = self.lugares.get(puntos[ms["ruta_i"]]) if ms["ruta_i"] < len(puntos) else None
         if l is None:
             return
-        self.gps_a_lugar(l, auto=True, callar=True)
+        corre = (ms.get("carrera") or {}).get("fase") == "corre"
+        if corre and l.mapa == self.mundo.id:
+            self.fijar_gps(*self._punto_de_carrera(l), self.nombre_lugar(l), auto=True, callar=True)
+        else:
+            self.gps_a_lugar(l, auto=True, callar=True)
+        if self.gps and self.gps.get("auto") and corre and ms["ruta_i"] < len(puntos) - 1:
+            self.gps["de_paso"] = True                           # un punto de control de la carrera: el piloto pasa por él sin frenar
         self.decir(tr('Punto {v} de {len}: {nombre_lugar}.').format(v=(ms['ruta_i'] + 1), len=(len(puntos)), nombre_lugar=(self.nombre_lugar(l))) if not primero else
                    tr('Son {len} puntos. El primero: {nombre_lugar}.').format(len=(len(puntos)), nombre_lugar=(self.nombre_lugar(l))))
 
@@ -1031,32 +1030,134 @@ class Misiones:
                 and (not j.veh or abs(j.veh.vel) < 3) and math.hypot(e["x"] - x, e["y"] - y) < 15:
             self._paso_hecho()
 
+    def sigilo_entrada(self, l):
+        """Hacia dónde sale, desde el sitio, el paso libre de vigilantes: hacia la calzada si se puede ir andando en línea
+        recta, y si no, la dirección con más trecho libre."""
+        cx, cy = self.mundo.plaza_junto_a(l)[:2]
+        ops = []
+        if math.hypot(cx - l.x, cy - l.y) > 1:
+            d = math.hypot(cx - l.x, cy - l.y)
+            ops.append(((cx - l.x) / d, (cy - l.y) / d))
+        ops += [(math.sin(math.radians(a)), -math.cos(math.radians(a))) for a in range(0, 360, 45)]
+
+        def libre(u):
+            n = 0
+            for s in range(2, 25, 2):
+                if not self.mundo.transitable(l.x + u[0] * s, l.y + u[1] * s):
+                    break
+                n += 1
+            return n
+        return max(ops, key=libre)                                # a igualdad, la primera: la de la calzada
+
+    def _gps_sigilo(self, ms, l):
+        """El GPS de un paso de sigilo: primero a la entrada sin vigilantes, a veinte metros del sitio, y desde allí al sitio,
+        en línea recta. En otra localidad, a la localidad."""
+        if l.mapa != self.mundo.id or ms.get("sig_dentro"):
+            self.gps_a_lugar(l, auto=True, callar=True)
+            return
+        ux, uy = self.sigilo_entrada(l)
+        ex, ey = l.x + ux * 20, l.y + uy * 20
+        x, y = self.pos()
+        if math.hypot(l.x - x, l.y - y) <= 16:
+            ms["sig_dentro"] = True
+            self.fijar_gps(l.x, l.y, l.nombre, auto=True, radio=2, callar=True)
+            return
+        ms["sig_entrada"] = (ex, ey)
+        self.fijar_gps(ex, ey, tr('la entrada sin vigilantes de {nombre}').format(nombre=l.nombre), auto=True, radio=3, callar=True)
+
+    def _poner_guardias(self, l, n):
+        """Los vigilantes de un paso de sigilo, en corro alrededor del sitio, cada uno paseando de un lado a otro de su puesto.
+        Ninguno se pone en la puerta ni en el paso de frente a ella desde la calzada: antes, los que caían dentro de un
+        edificio se movían al hueco libre más cercano, que era la misma puerta, y no había forma de llegar sin que te
+        oyeran (foro, 1.8.1). Ese paso queda libre: se llega por él agachado y despacio."""
+        ux, uy = self.sigilo_entrada(l)
+        corredor = [(l.x + ux * s, l.y + uy * s) for s in range(0, 27, 2)]
+        px, py = self.pos() if l.mapa == self.mundo.id else (-1e6, -1e6)
+        frente = math.atan2(ux, uy)                               # el ángulo con el convenio de los vigilantes: (sin a, cos a)
+        guardias = []
+        for k in range(n):
+            puesto = None
+            preferido = frente + 2 * math.pi * (k + 0.5) / n
+            for giro in sorted(range(0, 360, 15), key=lambda g: min(g, 360 - g)):
+                a = preferido + math.radians(giro)
+                for r in (9.0 + 3.0 * (k % 2), 10.5, 8.0, 13.0):
+                    gx, gy = l.x + math.sin(a) * r, l.y + math.cos(a) * r
+                    if not self.mundo.transitable(gx, gy) or any(math.hypot(gx - o["x0"], gy - o["y0"]) < 6 for o in guardias) \
+                            or math.hypot(gx - px, gy - py) < 10:          # ni encima de ti al empezar el paso
+                        continue
+                    tx, ty = math.sin(a + math.pi / 2), math.cos(a + math.pi / 2)
+                    ronda = [(gx + tx * q, gy + ty * q) for q in range(-5, 6)]
+                    if min(math.hypot(rx - qx, ry - qy) for rx, ry in ronda for qx, qy in corredor) < 4.5:
+                        continue
+                    puesto = (gx, gy, a)
+                    break
+                if puesto:
+                    break
+            if puesto is None:
+                continue
+            gx, gy, a = puesto
+            guardias.append({"x": gx, "y": gy, "x0": gx, "y0": gy, "a": a + math.pi / 2, "fase": k * 1.7, "t_paso": 0.3 * k})
+        return guardias
+
     def _paso_sigilo(self, ms, p, l, x, y, dt):
         """Llegar a un punto vigilado sin que te oigan: agachado se te oye menos; corriendo, mucho más."""
         j = self.j
         if ms.get("robo"):                                       # ya lo tienes y los vigilantes van a por ti (robo_guardias.py)
             self.robo_paso(ms, p, x, y, dt)
             return
-        t = self.app.teclas
         corriendo = self.corriendo_ahora()
-        oido = 22.0 if j.veh else 2.6 if j.agachado else 11.0 if corriendo else 6.0
+        # quieto se te oye mucho menos: el texto del paso lo dice («quédate quieto o agáchate»), y es lo que hay que hacer
+        # cuando avisa de que un vigilante se acerca (foro, 1.8.1: agachado, te oían siempre antes de llegar)
+        antes = ms.get("sig_pos")
+        ms["sig_pos"] = (x, y)
+        quieto = antes is not None and math.hypot(x - antes[0], y - antes[1]) < 0.4 * max(dt, 1e-3)
+        oido = 22.0 if j.veh else (D.AJ("sigilo_oido_quieto") if quieto else 2.6) if j.agachado else 11.0 if corriendo else 6.0
         cerca = 999.0
         for g in ms.get("guardias", []):
-            g["fase"] += dt * 0.35                             # cada guardia pasea de un lado a otro de su puesto
-            k = math.sin(g["fase"]) * 5.0
+            fase = g["fase"] + dt * 0.35 * g.get("sentido", 1)    # cada guardia pasea de un lado a otro de su puesto
+            k = math.sin(fase) * 5.0
             nx, ny = g["x0"] + math.sin(g["a"]) * k, g["y0"] + math.cos(g["a"]) * k
-            if self.mundo.transitable(nx, ny):
-                g["x"], g["y"] = nx, ny
+            cerca_ya = math.hypot(nx - x, ny - y)
+            if j.agachado and quieto and not j.veh and cerca_ya < max(1.6, D.AJ("sigilo_oido_quieto") + 0.4) and cerca_ya < math.hypot(g["x"] - x, g["y"] - y):
+                g["sentido"] = -g.get("sentido", 1)             # agachado y quieto en su camino: no te ve, y da la vuelta antes de tropezar contigo
+            else:
+                g["fase"] = fase
+                if self.mundo.transitable(nx, ny):
+                    g["x"], g["y"] = nx, ny
             g["t_paso"] -= dt
             if g["t_paso"] <= 0:
                 g["t_paso"] = 0.8
                 self.son("paso_npc", xy=(g["x"], g["y"]), ref=3, maxd=35, vol=1.0)
             cerca = min(cerca, math.hypot(g["x"] - x, g["y"] - y))
         ms["t_aviso"] = ms.get("t_aviso", 0.0) - dt
+        ent = ms.get("sig_entrada")
+        if ent is not None and not ms.get("sig_dentro") and l is not None and l.mapa == self.mundo.id and                 (math.hypot(ent[0] - x, ent[1] - y) <= 4 or math.hypot(l.x - x, l.y - y) <= 16):
+            ms["sig_dentro"] = True                              # en la entrada sin vigilantes: de aquí, recto al sitio
+            self.son("menu_mover", cat="interfaz", vol=0.6)
+            self.fijar_gps(l.x, l.y, l.nombre, auto=True, radio=2, callar=True)
+            self.decir(tr('Estás en la entrada sin vigilantes. {nombre} queda a {metros}, {direccion}: ve recto, agachad[o|a] y despacio, y si te avisan de un vigilante, quédate quiet[o|a].').format(
+                nombre=l.nombre, metros=M.metros(math.hypot(l.x - x, l.y - y)), direccion=self.direccion_txt(l.x, l.y)) +
+                       (tr(" Bájate del vehículo: el motor se oye desde lejos.") if j.veh else ""))
+        if j.veh and l is not None and cerca < 40 and not ms.get("sig_aviso_veh"):
+            ms["sig_aviso_veh"] = True
+            self.son("buscando", cat="interfaz", vol=0.6)
+            self.decir(tr("Los vigilantes oyen un motor a más de veinte metros: bájate aquí y sigue a pie, agachad[o|a]."), True)
         if cerca <= oido:
-            self.son("grito", xy=(x, y), vol=0.6)
-            self.fallar_mision(tr("Un vigilante te ha oído."))
-            return
+            # un vigilante que oye algo no da la alarma al momento: se para a escuchar. Agachado da tiempo a quedarse quieto;
+            # de pie, muy poco; en un vehículo o corriendo, ninguno
+            aguante = 0.0 if j.veh or corriendo else D.AJ("sigilo_sospecha") if j.agachado else D.AJ("sigilo_sospecha_pie")
+            if ms.get("sospecha", 0.0) <= 0 and aguante > 0:
+                self.son("buscando", cat="interfaz", vol=0.7)
+                self.decir(tr("Un vigilante ha oído algo y se para a escuchar. Quédate quiet[o|a]."), True)
+            ms["sospecha"] = ms.get("sospecha", 0.0) + dt
+            if ms["sospecha"] >= aguante:
+                self.son("grito", xy=(x, y), vol=0.6)
+                self.fallar_mision(tr("Un vigilante te ha oído."))
+                return
+        elif ms.get("sospecha", 0.0) > 0:
+            ms["sospecha"] = max(0.0, ms["sospecha"] - dt * 0.5)
+            if ms["sospecha"] <= 0:
+                self.decir(tr("El vigilante sigue su ronda."))
         if cerca < oido + 4 and ms["t_aviso"] <= 0:
             ms["t_aviso"] = 4.0
             self.son("buscando", cat="interfaz", vol=0.6)
@@ -1199,6 +1300,15 @@ class Misiones:
                 return pts[n - 1][0] + (pts[n][0] - pts[n - 1][0]) * f, pts[n - 1][1] + (pts[n][1] - pts[n - 1][1]) * f
         return pts[-1]
 
+    def _punto_de_carrera(self, q):
+        """Dónde cuenta haber pasado por un punto de una carrera: en la calzada, frente al lugar. Un lugar dentro de una
+        manzana, como un parque o la presa de Rocaviva, queda a más de veinte metros de la calle, y ni conduciendo tú
+        ni con el piloto se llegaba nunca a él (foro, 1.8.1)."""
+        if "xy" in q.d and q.mapa == self.mundo.id:
+            px, py, _ = self.mundo.plaza_junto_a(q)
+            return float(px), float(py)
+        return q.x, q.y
+
     def _paso_carrera(self, ms, p, l, x, y, dt):
         """Carrera con rivales: llegar al último punto antes que ellos. Se les oye el motor desde donde van."""
         ca = ms.get("carrera")
@@ -1260,7 +1370,8 @@ class Misiones:
         ca["t"] += dt
         i = min(ms.get("ruta_i", 0), len(puntos) - 1)
         punto = puntos[i]
-        d = math.hypot(punto.x - x, punto.y - y)
+        px, py = self._punto_de_carrera(punto)
+        d = min(math.hypot(px - x, py - y), math.hypot(punto.x - x, punto.y - y))      # desde la calzada de enfrente, o en el mismo sitio
         if punto.mapa == self.mundo.id and d <= 20:
             ms["ruta_i"] = i + 1
             if ms["ruta_i"] >= len(puntos):
@@ -1271,7 +1382,8 @@ class Misiones:
             self.app.son("llegada")
             self._ruta_siguiente(p)
             i, punto = ms["ruta_i"], puntos[ms["ruta_i"]]
-            d = math.hypot(punto.x - x, punto.y - y)
+            px, py = self._punto_de_carrera(punto)
+            d = min(math.hypot(px - x, py - y), math.hypot(punto.x - x, punto.y - y))
         previo = ca["marcas"][i - 1] if i else 0.0                               # cuánto llevas recorrido, más o menos
         mio = previo + (ca["marcas"][i] - previo) * max(0.0, 1.0 - d / ca["rectos"][i])
         delante = 0

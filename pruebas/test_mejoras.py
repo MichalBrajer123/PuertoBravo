@@ -342,7 +342,7 @@ def test_la_policia_da_tiempo_y_no_llega_en_tropel(robot):
     assert len(sirenas) < 2 or sirenas[0] < 0.8
 
 
-def _empezar(robot, ident):
+def _empezar(robot, ident, lejos=10):
     p = robot.p
     m = next(x for x in p.datos["misiones"] if x["id"] == ident)
     l = p.lugares[m["lugar"]]
@@ -353,7 +353,7 @@ def _empezar(robot, ident):
     paso = m["pasos"][p.mision["paso"]]
     ini = p.lugares[paso["lugar"]] if paso.get("lugar") else None
     if ini is not None:
-        p.teletransportar(*p.mundo.punto_libre(ini.x + 10, ini.y))
+        p.teletransportar(*p.mundo.punto_libre(ini.x + lejos, ini.y))
         robot.frames(3)
     return p, m
 
@@ -401,7 +401,7 @@ def test_escoltar_y_sigilo(robot):
     assert __import__("math").hypot(e["x"] - p.pos()[0], e["y"] - p.pos()[1]) < 4      # te sigue
     p.abandonar_mision()
     # sigilo: de pie y corriendo te oyen; agachado y despacio, no
-    p, m = _empezar(robot, "ocs3")
+    p, m = _empezar(robot, "ocs3", lejos=40)                    # lejos de los vigilantes: desde la 1.8.2 no tapan la entrada y uno puede rondar a diez metros
     g = p.mision["guardias"][0]
     assert len(p.mision["guardias"]) == 3 and "vigilantes" in p.objetivo_txt()
     p.j.agachado = True

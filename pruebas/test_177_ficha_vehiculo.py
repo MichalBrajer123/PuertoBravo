@@ -51,7 +51,7 @@ def test_comparar_dice_solo_lo_que_cambia():
     t = F.comparar(m["deportivo"], "Brisa", m["utilitario"])
     assert t.startswith("Frente a tu Brisa:")
     assert "más de punta" in t and "más rápido" in t and "menos de resistencia" in t
-    assert F.comparar(m["utilitario"], "Brisa", m["utilitario"]) == "Frente a tu Brisa: va igual en todo."
+    assert F.comparar(m["utilitario"], "Brisa", m["utilitario"]) == "Es el mismo modelo que tu Brisa: va igual en todo."      # 1.8.2: lo dice claro
 
 
 def test_mejoras_cuentan():

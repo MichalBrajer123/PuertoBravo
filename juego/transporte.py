@@ -123,7 +123,7 @@ def paso(p, dt):
         elif t["canal"] is not None:
             t["canal"].parar()
             t["canal"] = None
-        if not andando:
+        if not andando or p.en_el_aire():                        # volando, el tranvía pasa por debajo
             t["avisado"] = False
             continue
         # el jugador está en la vía, por delante: campana, y si no se aparta, golpe
@@ -232,7 +232,7 @@ def _paso_tren(p, dt, x, y):
     elif t["canal"] is not None:
         t["canal"].parar()
         t["canal"] = None
-    if t["parado"]:
+    if t["parado"] or p.en_el_aire():                           # volando, el tren pasa por debajo
         t["avisado"] = False
         return
     # el jugador está en la vía, por delante: silbato, y si no se aparta, golpe
