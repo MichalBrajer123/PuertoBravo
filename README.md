@@ -577,7 +577,7 @@ Gracias a todas las personas que han ayudado a mejorar Puerto Bravo desde GitHub
 - [matheus-raeski](https://github.com/matheus-raeski): el servidor de jugadores RP Brasil, de rol y en portugués.
 - [SeanTerry01](https://github.com/SeanTerry01): el aviso de que la ficha de Marisma Negra salía en español con el juego en inglés, la propuesta de traducir el nombre del juego y la de saber qué trae cada versión de un componente.
 - [Selak998](https://github.com/Selak998): la propuesta de la ficha técnica de los vehículos, para compararlos antes de comprar.
-- [ninhhoang-produc](https://github.com/ninhhoang-produc): las propuestas de poder disolver tu propia banda y devolver sus barrios, para volver a ir por libre, y de ceder un negocio devolviéndolo a como estaba.
+- [ninhhoang-produc](https://github.com/ninhhoang-produc): las propuestas de poder disolver tu propia banda y devolver sus barrios, para volver a ir por libre, y de ceder un negocio devolviéndolo a como estaba, también con tareas en curso.
 
 ---
 
