@@ -461,7 +461,7 @@ def test_datos_editor_y_sonidos():
         assert all(os.path.exists(os.path.join(carpeta, n + ".flac")) for n in NUEVOS), pack
     genny = os.path.join(rutas.base(), "componentes_extra", "sonidos_genny")
     assert all(os.path.exists(os.path.join(genny, "pack", n + ".flac")) for n in NUEVOS)
-    assert "540" in open(os.path.join(genny, "componente.json"), encoding="utf-8").read()
+    assert str(len(S)) in open(os.path.join(genny, "componente.json"), encoding="utf-8").read()     # la descripción dice cuántos sonidos trae
     del json
 
 

@@ -316,6 +316,9 @@ def cargar_datos(con_mods=True, traducir=True):
     for clave in SECCIONES_TRUCOS:
         v = tru.get(clave, [])
         d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
+    # las armas de los trucos (la mina, el lanzallamas, el extintor) son de la partida sin conexión, como las de Rocaviva:
+    # el servidor no las conoce y no entran en la huella del mundo
+    apuntar_sin_conexion(d, {"armas": d["armas_trucos"]})
     for clave in SECCIONES_VIDA_PROT:
         v = vpr.get(clave, [])
         d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []

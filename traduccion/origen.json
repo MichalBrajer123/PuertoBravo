@@ -3992,6 +3992,9 @@
 "Acaba la clase": [
 "editor/esquema_estadio_universidad.py"
 ],
+"Acaba la guerra de barrio que haya en marcha.": [
+"juego/menus_trucos.py"
+],
 "Acaba la procesión": [
 "editor/esquema_iglesias.py"
 ],
@@ -4639,6 +4642,9 @@
 ],
 "Agente de la Unidad Especial": [
 "data/datos/gente.json"
+],
+"Agentes que aparecen cerca y se quedan quietos, sin buscarte.": [
+"juego/menus_trucos.py"
 ],
 "Agentes que salen del control": [
 "editor/esquema_policia.py"
@@ -6565,6 +6571,9 @@
 "Aparcar aquí es una lotería. Y nunca toca.": [
 "juego/respuestas_datos1.py"
 ],
+"Aparece cerca un maletín que buscar.": [
+"juego/menus_trucos.py"
+],
 "Aparece donde esté el jugador": [
 "editor/esquema.py"
 ],
@@ -6574,11 +6583,17 @@
 "Aparece la policía en la entrega": [
 "editor/esquema_imperio.py"
 ],
+"Aparece un perro cerca de ti.": [
+"juego/menus_trucos.py"
+],
 "Aparece una diana: dispara hacia el lado por el que suena.": [
 "juego/catalogo_sonidos.py"
 ],
 "Aparecen al instante, sin esperar a que llegues": [
 "editor/esquema.py"
+],
+"Aparecen cerca de ti, armados y hostiles.": [
+"juego/menus_trucos.py"
 ],
 "Aparecen {n} cerca de ti.": [
 "juego/menus_trucos.py"
@@ -10874,6 +10889,9 @@
 ],
 "Cae a tus pies un maletín con {n} euros. Recógelo con Intro.": [
 "juego/trucos.py"
+],
+"Cae al suelo al momento, sin pelear.": [
+"juego/menus_trucos.py"
 ],
 "Cae en el {n}.": [
 "juego/ocio_juegos.py"
@@ -20438,6 +20456,9 @@
 "Deja cualquier desvío, marca en el GPS lo que pide la misión o el trabajo y, si está cerca, lo deja elegido en el radar.": [
 "juego/mando.py"
 ],
+"Deja de atacar y se queda quieta.": [
+"juego/menus_trucos.py"
+],
 "Deja de llover.": [
 "juego/enlinea.py",
 "juego/partida.py",
@@ -21073,6 +21094,12 @@
 ],
 "Desaladora Aguas del Ocaso": [
 "data/mods/bahia_del_ocaso.json"
+],
+"Desaparece de la calle.": [
+"juego/menus_trucos.py"
+],
+"Desaparece del mundo; si ibas dentro, te bajas.": [
+"juego/menus_trucos.py"
 ],
 "Desaparecen los vehículos de la localidad que no son tuyos ni de una misión. El tráfico vuelve poco a poco.": [
 "data/datos/trucos.json"
@@ -22697,6 +22724,9 @@
 ],
 "Dos grupos de pandilleros. Si los echas, el barrio sigue siendo tuyo. Si llega la medianoche sin haber ido, lo pierdes. Tu banda pelea a tu lado. Con el modo de guerra de barrios en la calle, se defiende yendo allí: el GPS te lleva y la pelea empieza al entrar en el barrio.": [
 "juego/sistemas.py"
+],
+"Dos grupos pelean cerca de ti; si los paras, hay premio.": [
+"juego/menus_trucos.py"
 ],
 "Dos guardias y un todoterreno. Poco trabajo, hasta que llegas tú.": [
 "data/datos/mapas/villaseca.json"
@@ -28755,8 +28785,14 @@
 "Empieza un combate en el gimnasio.": [
 "juego/catalogo_sonidos.py"
 ],
+"Empieza un contrato de asesinato cerca de ti.": [
+"juego/menus_trucos.py"
+],
 "Empieza un día nuevo: cobras tus negocios y cambian los precios.": [
 "juego/catalogo_sonidos.py"
+],
+"Empieza un encargo de robar un coche cerca de ti.": [
+"juego/menus_trucos.py"
 ],
 "Empieza un mod vacío.": [
 "editor/ventana.py"
@@ -28769,6 +28805,9 @@
 ],
 "Empieza una frase de un diálogo.": [
 "juego/catalogo_sonidos.py"
+],
+"Empieza una guerra con la banda del barrio en el que estás. Solo en una ciudad.": [
+"juego/menus_trucos.py"
 ],
 "Empieza una lección": [
 "editor/esquema_estadio_universidad.py"
@@ -33350,6 +33389,9 @@
 "juego/menus_juego.py",
 "juego/menus_juego.py"
 ],
+"Estalla donde está. Apártate antes; si vas dentro, bájate.": [
+"juego/menus_trucos.py"
+],
 "Estamos en el aire. Adelante, Telmo.": [
 "data/mods/rocaviva.json"
 ],
@@ -36967,6 +37009,12 @@
 "editor/esquema_imperio.py"
 ],
 "Gente de tu banda": [
+"juego/menus_trucos.py"
+],
+"Gente de una banda que aparece cerca y te ataca.": [
+"juego/menus_trucos.py"
+],
+"Gente de una banda que llega en un coche y se baja a pelear.": [
 "juego/menus_trucos.py"
 ],
 "Gente de {nombre}": [
@@ -41743,6 +41791,15 @@
 "Intro: curarla, traerla, que te ataque, que se calme, derribarla o que se vaya.": [
 "juego/menus_trucos.py"
 ],
+"Intro: hoy es este día, con lo que cambia en los precios y en la calle.": [
+"juego/menus_trucos.py"
+],
+"Intro: la elige y vuelve al menú de trucos.": [
+"juego/menus_trucos.py"
+],
+"Intro: la policía te busca con ese nivel. Cero lo borra.": [
+"juego/menus_trucos.py"
+],
 "Intro: sacarla, repostarla, revisarla o cambiarle el nombre.": [
 "juego/vuelo_pantalla.py"
 ],
@@ -45163,6 +45220,9 @@
 "La policía. Con mucha gente tuya en la calle, de vez en cuando detienen a alguno unos días.": [
 "juego/menus_banda.py"
 ],
+"La pone a un par de metros de ti.": [
+"juego/menus_trucos.py"
+],
 "La pones en ese extremo de la mesa y juega tu rival. Si te quedas sin fichas, ganas el doble de lo apostado.": [
 "juego/mesa.py"
 ],
@@ -46835,6 +46895,9 @@
 "Le detienes": [
 "editor/esquema.py"
 ],
+"Le devuelve la salud entera; si estaba caída, se levanta.": [
+"juego/menus_trucos.py"
+],
 "Le devuelves el dinero.": [
 "juego/locales.py"
 ],
@@ -48002,6 +48065,9 @@
 "Llegan en este vehículo": [
 "editor/esquema.py"
 ],
+"Llegan en un coche, se bajan y van a por ti.": [
+"juego/menus_trucos.py"
+],
 "Llegan las cajas del almacén de recambios: {euros}. La estantería queda llena.": [
 "juego/menus_taller.py"
 ],
@@ -48822,6 +48888,9 @@
 "Lo defiendes": [
 "editor/esquema_locales.py"
 ],
+"Lo deja sin daños ni averías.": [
+"juego/menus_trucos.py"
+],
 "Lo dejan al 100 por ciento. Cuanto más dañado está y más vale, más cuesta.": [
 "juego/menus_juego.py"
 ],
@@ -49195,6 +49264,9 @@
 "Lo piensas mejor y dejas la cesta en el suelo, llena.": [
 "juego/compra.py",
 "data/datos/vida.json"
+],
+"Lo pone parado a unos metros de ti.": [
+"juego/menus_trucos.py"
 ],
 "Lo pones a punto tú, paso a paso: solo pagas las piezas, mucho menos que en un taller ajeno.": [
 "juego/menus_taller.py"
@@ -62617,6 +62689,9 @@
 "Pasa a ser el jefe y tú quedas de mano derecha.": [
 "juego/menus_enlinea.py"
 ],
+"Pasa a ser tuyo, como si lo hubieras comprado.": [
+"juego/menus_trucos.py"
+],
 "Pasa el tiempo sentad[o|a] en la iglesia hasta que empieza la misa.": [
 "juego/menus_iglesia.py"
 ],
@@ -73193,6 +73268,9 @@
 "Se vuela alto desde {get} metros; la travesía va {get2} veces más deprisa que el reloj": [
 "editor/esquema_vuelo.py"
 ],
+"Se vuelve hostil y va a por ti.": [
+"juego/menus_trucos.py"
+],
 "Seca y puntual. No soporta que le hagan perder el tiempo.": [
 "data/datos/justicia.json"
 ],
@@ -78624,8 +78702,14 @@
 "Te lleva a la caja con la cesta como está. Allí pagas, o devuelves algo si no te llega.": [
 "juego/compra.py"
 ],
+"Te lleva al banco más cercano y empieza el atraco; si no llevas arma de fuego, te da una pistola.": [
+"juego/menus_trucos.py"
+],
 "Te lleva al instante a lo que tienes fijado con la Q o, si no hay nada, al destino del GPS. Si vas en un vehículo y allí cabe, vas con él.": [
 "data/datos/trucos.json"
+],
+"Te lleva al local más cercano que se pueda atracar y empieza el atraco; si no llevas arma de fuego, te da una pistola.": [
+"juego/menus_trucos.py"
 ],
 "Te lleva al sitio donde empieza la misión, con tu vehículo al lado, y empieza al momento. No da recompensa ni cambia la historia.": [
 "juego/menus_juego.py"
@@ -78886,6 +78970,9 @@
 ],
 "Te plantas con {_puntos_txt}. La banca saca {join}: {_puntos_txt2}.": [
 "juego/sistemas.py"
+],
+"Te pone al volante; si lleva enemigos, se bajan.": [
+"juego/menus_trucos.py"
 ],
 "Te pone el nivel de búsqueda más alto y llega el helicóptero, para practicar a esconderte de él.": [
 "data/datos/trucos.json"
@@ -79224,6 +79311,9 @@
 ],
 "Te siguen vendiendo, pero más caro: es lo que tiene haberles asaltado": [
 "juego/menus_adultos.py"
+],
+"Te siguen y pelean de tu lado.": [
+"juego/menus_trucos.py"
 ],
 "Te sirves un plato. ": [
 "juego/compra.py"
@@ -83606,6 +83696,9 @@
 "Un coche guardado para su pedido. Se paga al embarcar la carga.": [
 "juego/menus_imperio.py"
 ],
+"Un coche huye a toda velocidad y lo tienes en el GPS para seguirlo.": [
+"juego/menus_trucos.py"
+],
 "Un coche levantado y herramientas por el suelo.": [
 "juego/sistemas.py"
 ],
@@ -85037,6 +85130,9 @@
 "Una alianza se cierra cuando los dos jefes se la proponen el uno al otro. Los aliados no se pueden herir": [
 "juego/menus_enlinea.py"
 ],
+"Una ambulancia viene a donde estás.": [
+"juego/menus_trucos.py"
+],
 "Una ambulancia: la tuya, o la que acude tras un tiroteo o un atropello.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -85104,6 +85200,9 @@
 ],
 "Una banda viene a buscarte tras disolverla": [
 "editor/esquema_banda_propia.py"
+],
+"Una banda viene a por ti para pelear.": [
+"juego/menus_trucos.py"
 ],
 "Una barcaza de río, ancha y plana, con un motor que tose. Lleva lo que le eches. Con la tecla J haces mensajería entre muelles.": [
 "data/mods/rocaviva.json"
@@ -87419,6 +87518,9 @@
 "Unos acordes de órgano que se pierden en la nave: la entrada del sacerdote, la bendición o la boda.": [
 "juego/catalogo_sonidos.py"
 ],
+"Unos atracadores cerca de ti; si los paras, hay premio.": [
+"juego/menus_trucos.py"
+],
 "Unos cuatreros me han robado el tractor nuevo y lo tienen en La Era, tan tranquilos. Aquí todos son primos de alguien y nadie quiere líos.": [
 "data/datos/misiones_extra.json"
 ],
@@ -88991,6 +89093,9 @@
 ],
 "Viajes: carreteras, autobuses y embarcaderos": [
 "juego/menus_juego.py"
+],
+"Viandantes normales alrededor de ti.": [
+"juego/menus_trucos.py"
 ],
 "Vibración de prueba. Si no notas nada, tu mando no la admite o está desactivada.": [
 "juego/menus_extra.py"

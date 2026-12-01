@@ -282,7 +282,8 @@ def _poner_estrellas(p, t):
             p.truco_hecho(tr("Nivel de búsqueda: {n}.").format(n=n))
             p.app.cerrar(m)
         return f
-    m = _lista(p, tr("Poner el nivel de búsqueda"), [Opcion(tr("{n} estrellas").format(n=n) if n != 1 else tr("Una estrella"), poner(n), callado=True) for n in range(6)])
+    m = _lista(p, tr("Poner el nivel de búsqueda"), [Opcion(tr("{n} estrellas").format(n=n) if n != 1 else tr("Una estrella"), poner(n), callado=True,
+                                                                        ayuda=tr("Intro: la policía te busca con ese nivel. Cero lo borra.")) for n in range(6)])
 
 
 def _personas_cercanas(p, t):
@@ -336,9 +337,9 @@ def _persona(p, q, padre):
         if q in p.personas:
             p.personas.remove(q)
         hecho(tr("{n} se va.").format(n=q.nombre))
-    mm = Menu(app, q.nombre, [Opcion(tr("Curarla o levantarla"), curar, callado=True), Opcion(tr("Traerla a tu lado"), traer, callado=True),
-                              Opcion(tr("Que te ataque"), hostil, callado=True), Opcion(tr("Que se calme"), calmar, callado=True),
-                              Opcion(tr("Derribarla"), derribar, callado=True), Opcion(tr("Que se vaya"), quitar, callado=True),
+    mm = Menu(app, q.nombre, [Opcion(tr("Curarla o levantarla"), curar, callado=True, ayuda=tr("Le devuelve la salud entera; si estaba caída, se levanta.")), Opcion(tr("Traerla a tu lado"), traer, callado=True, ayuda=tr("La pone a un par de metros de ti.")),
+                              Opcion(tr("Que te ataque"), hostil, callado=True, ayuda=tr("Se vuelve hostil y va a por ti.")), Opcion(tr("Que se calme"), calmar, callado=True, ayuda=tr("Deja de atacar y se queda quieta.")),
+                              Opcion(tr("Derribarla"), derribar, callado=True, ayuda=tr("Cae al suelo al momento, sin pelear.")), Opcion(tr("Que se vaya"), quitar, callado=True, ayuda=tr("Desaparece de la calle.")),
                               Opcion(tr("Volver"), lambda: app.cerrar(mm))])
     app.abrir(mm)
 
@@ -401,10 +402,10 @@ def _hacer_aparecer(p, t):
         p.app.decir(tr("Cuántos: {n}").format(n=estado["n"]), True)
     _lista(p, tr("Hacer aparecer gente"), [
         Opcion(lambda: tr("Cuántos: {n}").format(n=estado["n"]), ajuste=cuantos, ayuda=tr("De uno a diez, con las flechas izquierda y derecha.")),
-        Opcion(tr("Enemigos que te atacan"), crear("enemigo"), callado=True), Opcion(tr("Enemigos que llegan en un vehículo"), crear("enemigo", True), callado=True),
-        Opcion(tr("Pandilleros"), crear("pandillero"), callado=True), Opcion(tr("Pandilleros que llegan en un vehículo"), crear("pandillero", True), callado=True),
-        Opcion(tr("Policías, tranquilos"), crear("policia"), callado=True), Opcion(tr("Aliados que te acompañan"), crear("aliado"), callado=True),
-        Opcion(tr("Gente de la calle"), crear("civil"), callado=True), Opcion(tr("Un perro"), crear("perro"), callado=True)])
+        Opcion(tr("Enemigos que te atacan"), crear("enemigo"), callado=True, ayuda=tr("Aparecen cerca de ti, armados y hostiles.")), Opcion(tr("Enemigos que llegan en un vehículo"), crear("enemigo", True), callado=True, ayuda=tr("Llegan en un coche, se bajan y van a por ti.")),
+        Opcion(tr("Pandilleros"), crear("pandillero"), callado=True, ayuda=tr("Gente de una banda que aparece cerca y te ataca.")), Opcion(tr("Pandilleros que llegan en un vehículo"), crear("pandillero", True), callado=True, ayuda=tr("Gente de una banda que llega en un coche y se baja a pelear.")),
+        Opcion(tr("Policías, tranquilos"), crear("policia"), callado=True, ayuda=tr("Agentes que aparecen cerca y se quedan quietos, sin buscarte.")), Opcion(tr("Aliados que te acompañan"), crear("aliado"), callado=True, ayuda=tr("Te siguen y pelean de tu lado.")),
+        Opcion(tr("Gente de la calle"), crear("civil"), callado=True, ayuda=tr("Viandantes normales alrededor de ti.")), Opcion(tr("Un perro"), crear("perro"), callado=True, ayuda=tr("Aparece un perro cerca de ti."))])
 
 
 def _traer_vehiculo(p, t):
@@ -489,9 +490,9 @@ def _vehiculo(p, v, padre):
         v.mio = False
         p.quitar_vehiculo(v)
         hecho(tr("{n} desaparece.").format(n=v.nombre))
-    mm = Menu(app, v.nombre, [Opcion(tr("Subirte"), subir, callado=True), Opcion(tr("Traerlo a tu lado"), traer, callado=True),
-                              Opcion(tr("Hacerlo tuyo"), mio, callado=True), Opcion(tr("Repararlo"), reparar, callado=True),
-                              Opcion(tr("Hacerlo explotar"), explotar, callado=True), Opcion(tr("Quitarlo"), quitar, callado=True),
+    mm = Menu(app, v.nombre, [Opcion(tr("Subirte"), subir, callado=True, ayuda=tr("Te pone al volante; si lleva enemigos, se bajan.")), Opcion(tr("Traerlo a tu lado"), traer, callado=True, ayuda=tr("Lo pone parado a unos metros de ti.")),
+                              Opcion(tr("Hacerlo tuyo"), mio, callado=True, ayuda=tr("Pasa a ser tuyo, como si lo hubieras comprado.")), Opcion(tr("Repararlo"), reparar, callado=True, ayuda=tr("Lo deja sin daños ni averías.")),
+                              Opcion(tr("Hacerlo explotar"), explotar, callado=True, ayuda=tr("Estalla donde está. Apártate antes; si vas dentro, bájate.")), Opcion(tr("Quitarlo"), quitar, callado=True, ayuda=tr("Desaparece del mundo; si ibas dentro, te bajas.")),
                               Opcion(tr("Volver"), lambda: app.cerrar(mm))])
     app.abrir(mm)
 
@@ -586,7 +587,8 @@ def _tipo_de_dia(p, t):
             p.truco_hecho(d[2] or tr("Hoy es un día normal."))
             p.app.cerrar(m)
         return f
-    m = _lista(p, tr("Cambiar el tipo de día"), [Opcion(d[2] or tr("Un día normal"), poner(d), callado=True) for d in azar.DIAS])
+    m = _lista(p, tr("Cambiar el tipo de día"), [Opcion(d[2] or tr("Un día normal"), poner(d), callado=True,
+                                                        ayuda=tr("Intro: hoy es este día, con lo que cambia en los precios y en la calle.")) for d in azar.DIAS])
 
 
 def _ajustar_velocidad(p, t):
@@ -739,12 +741,12 @@ def _provocar_suceso(p, t):
             (p.empezar_contrato if cual == "contrato" else p.empezar_encargo_coche)(l)
         return f
     _lista(p, tr("Hacer que pase algo"), [
-        Opcion(tr("Un atraco en la calle"), calle("atraco"), callado=True), Opcion(tr("Una pelea de bandas"), calle("banda"), callado=True),
-        Opcion(tr("Un maletín perdido"), calle("maletin"), callado=True), Opcion(tr("Un fugitivo en coche"), persecucion, callado=True),
-        Opcion(tr("Una guerra por este barrio"), guerra, callado=True), Opcion(tr("Buscar pelea con una banda"), pelea, callado=True),
-        Opcion(tr("Terminar la guerra de barrio"), terminar, callado=True), Opcion(tr("Atracar el local más cercano"), atraco_local, callado=True),
-        Opcion(tr("Atracar el banco más cercano"), atraco_banco, callado=True), Opcion(tr("Que venga una ambulancia"), ambulancia, callado=True),
-        Opcion(tr("Un contrato"), encargo("contrato"), callado=True), Opcion(tr("Un encargo de coche"), encargo("coche"), callado=True)])
+        Opcion(tr("Un atraco en la calle"), calle("atraco"), callado=True, ayuda=tr("Unos atracadores cerca de ti; si los paras, hay premio.")), Opcion(tr("Una pelea de bandas"), calle("banda"), callado=True, ayuda=tr("Dos grupos pelean cerca de ti; si los paras, hay premio.")),
+        Opcion(tr("Un maletín perdido"), calle("maletin"), callado=True, ayuda=tr("Aparece cerca un maletín que buscar.")), Opcion(tr("Un fugitivo en coche"), persecucion, callado=True, ayuda=tr("Un coche huye a toda velocidad y lo tienes en el GPS para seguirlo.")),
+        Opcion(tr("Una guerra por este barrio"), guerra, callado=True, ayuda=tr("Empieza una guerra con la banda del barrio en el que estás. Solo en una ciudad.")), Opcion(tr("Buscar pelea con una banda"), pelea, callado=True, ayuda=tr("Una banda viene a por ti para pelear.")),
+        Opcion(tr("Terminar la guerra de barrio"), terminar, callado=True, ayuda=tr("Acaba la guerra de barrio que haya en marcha.")), Opcion(tr("Atracar el local más cercano"), atraco_local, callado=True, ayuda=tr("Te lleva al local más cercano que se pueda atracar y empieza el atraco; si no llevas arma de fuego, te da una pistola.")),
+        Opcion(tr("Atracar el banco más cercano"), atraco_banco, callado=True, ayuda=tr("Te lleva al banco más cercano y empieza el atraco; si no llevas arma de fuego, te da una pistola.")), Opcion(tr("Que venga una ambulancia"), ambulancia, callado=True, ayuda=tr("Una ambulancia viene a donde estás.")),
+        Opcion(tr("Un contrato"), encargo("contrato"), callado=True, ayuda=tr("Empieza un contrato de asesinato cerca de ti.")), Opcion(tr("Un encargo de coche"), encargo("coche"), callado=True, ayuda=tr("Empieza un encargo de robar un coche cerca de ti."))])
 
 
 def _reputacion_bandas(p, t):
@@ -775,7 +777,7 @@ def _categoria(clave, nombres, nombre_fn, titulo):
                 p.app.cerrar(m)
             return g
         actual = p.tru().get(clave, nombres[0])
-        m = _lista(p, titulo, [Opcion(nombre_fn(k) + (tr(", elegida") if k == actual else ""), poner(k)) for k in nombres])
+        m = _lista(p, titulo, [Opcion(nombre_fn(k) + (tr(", elegida") if k == actual else ""), poner(k), ayuda=tr("Intro: la elige y vuelve al menú de trucos.")) for k in nombres])
     return f
 
 

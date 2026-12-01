@@ -726,7 +726,7 @@ def test_los_sonidos_nuevos_estan_en_todos_los_packs_y_en_genny(app):
         assert set(NUEVOS) <= archivos and len(archivos) == 549, carpeta
     genny = os.path.join(rutas.base(), "componentes_extra", "sonidos_genny")
     assert {os.path.splitext(f)[0] for f in os.listdir(os.path.join(genny, "pack"))} >= set(NUEVOS)
-    assert "540" in open(os.path.join(genny, "componente.json"), encoding="utf-8").read()
+    assert str(len(S)) in open(os.path.join(genny, "componente.json"), encoding="utf-8").read()     # la descripción dice cuántos sonidos trae
     guia = open(rutas.data("docs", "cambiar_sonidos_es.html"), encoding="utf-8").read()
     assert all(n in guia for n in NUEVOS)
 

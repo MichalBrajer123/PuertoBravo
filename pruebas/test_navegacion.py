@@ -24,6 +24,9 @@ def _seguir_a_pie(robot, destino, segundos=400):
         if abs(dy) > 1.0:
             teclas.append(pygame.K_UP if dy > 0 else pygame.K_DOWN)
         j.salud = 100
+        for v in list(p.vehiculos):          # sin tráfico mientras anda: el que sale luego en otra calle podría atropellarlo, y
+            if v.ia == "trafico":            # con los atropellos realistas una pierna rota lo deja cojeando y no llega a tiempo
+                p.quitar_vehiculo(v)
         robot.frames(5, mantener=tuple(teclas) + (pygame.K_LSHIFT,))
     return False
 
@@ -33,6 +36,7 @@ def test_gps_a_pie(robot):
     p.cfg["semaforos"] = False
     p.cfg["sucesos"] = False                 # sin encuentros por la calle: aquí solo se prueba la ruta
     p.cfg["coches_obstaculo"] = False        # ni coches aparcados que rodear: este caminante va en línea recta (vehiculos_calle.py)
+    p.cfg["atropellos_realistas"] = False    # ni piernas rotas si algo lo roza: cojeando no llega a tiempo, y aquí solo se prueba la ruta
     rng = random.Random(4)
     for mapa, pares in (("puerto_bravo", 6), ("san_lucero", 3), ("villaseca", 2), ("isla_tortuga", 2), ("monteferro", 3), ("fuentefria", 2), ("plataforma", 1)):
         ls = [l for l in p.mapas[mapa].lugares.values()]
@@ -58,6 +62,8 @@ def _conducir(robot, destino, segundos=240):
         d = math.hypot(destino.x - v.x, destino.y - v.y)
         v.salud = v.salud_max
         p.j.salud = 100
+        if p.j.estrellas or p.j.puntos_busqueda:             # si roza a alguien por el camino, sin policía: aquí solo se prueba la ruta
+            p._fin_persecucion()
         if d < 45 and v.vel > 6:
             robot.frames(5, mantener=(pygame.K_DOWN,))
         elif v.vel < (7 if d < 60 else 16):
@@ -150,3 +156,27 @@ def test_caminar_solo_siguiendo_el_gps(robot):
     assert not p.gps and math.hypot(j.x - destino.x, j.y - destino.y) < 25, robot.dicho()
     robot.frames(3)
     assert not p.paseo_auto
+
+
+def test_caminar_solo_no_espera_para_siempre_en_el_bordillo(robot):
+    """Caminando solo, en el bordillo se espera al vehículo que de verdad viene por la calzada; a uno que dice ir deprisa
+    pero no avanza (atascado, parado con el motor en marcha) no se le espera para siempre."""
+    p = robot.nueva_partida()
+    m = p.mundo
+    for v in list(p.vehiculos):
+        p.quitar_vehiculo(v)
+    j = p.j
+    x, y = next((x, y) for x in range(40, int(m.ancho) - 40) for y in range(40, int(m.alto) - 40, 7)
+                if m.superficie(x, y) == "acera" and m.superficie(x + 1, y) == "calzada" and m.superficie(x + 8, y) == "calzada")
+    j.x, j.y = float(x), float(y)
+    paso = (x + 1.0, float(y))
+    v = p.crear_vehiculo("sedan" if "sedan" in p.modelos else next(iter(p.modelos)), x + 4.0, y - 25.0, 0, ia="trafico")
+    v.rumbo, v.vel = 0.0, 10.0                                 # hacia el norte, por la calzada, derecho al paso
+    assert p.paseo_espera_trafico(*paso)
+    for _ in range(8):                                         # viene de verdad: avanza y se le sigue esperando
+        p.t += 0.25
+        v.y += 2.5
+        assert p.paseo_espera_trafico(*paso)
+    for _ in range(8):                                         # se queda clavado aunque diga que va a diez: ya no se espera
+        p.t += 0.25
+    assert not p.paseo_espera_trafico(*paso)

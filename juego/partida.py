@@ -1887,12 +1887,25 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         antes de cruzar, como haría cualquiera."""
         m = self.mundo
         if m.tipo == "mar" or m.superficie(nx, ny) != "calzada" or m.superficie(self.j.x, self.j.y) == "calzada":
+            self.paseo_vistos = {}
             return False
+        # Lo que de verdad viene llega en unos segundos y pasa. Se mira lo que el vehículo avanza de verdad, no solo la
+        # velocidad que dice llevar: uno atascado contra algo, parado con el motor en marcha o pegado a ti no viene, y el
+        # paseo no se queda en el bordillo para siempre esperándolo.
+        vistos, ahora = getattr(self, "paseo_vistos", None) or {}, self.t
+        self.paseo_vistos = nuevos = {}
         for v in self.vehiculos:
             if v is self.j.veh or abs(getattr(v, "vel", 0.0)) < 1.0:
                 continue
             rx, ry = nx - v.x, ny - v.y
             if rx * rx + ry * ry > 60 * 60:
+                continue
+            x0, y0, t0, real = vistos.get(id(v)) or (v.x, v.y, ahora, abs(v.vel))
+            if ahora - t0 >= 0.5:                                # cada medio segundo, cuánto ha avanzado de verdad
+                x0, y0, t0, real = v.x, v.y, ahora, math.hypot(v.x - x0, v.y - y0) / (ahora - t0)
+            nuevos[id(v)] = (x0, y0, t0, real)
+            vel = min(abs(v.vel), real)
+            if vel < 0.5:
                 continue
             r = math.radians(v.rumbo)
             hx, hy = math.sin(r), math.cos(r)
@@ -1900,7 +1913,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
                 hx, hy = -hx, -hy
             delante = rx * hx + ry * hy                          # cuánto le falta para llegar a la altura del paso
             lado = abs(rx * hy - ry * hx)                         # a qué distancia pasa del paso
-            if -3 < delante and lado < 5 and delante / abs(v.vel) < 4.5:
+            if -3 < delante and lado < 5 and delante / vel < 4.5:
                 return True
         return False
 
