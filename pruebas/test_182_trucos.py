@@ -932,7 +932,7 @@ def test_los_textos_estan_traducidos_a_los_cinco_idiomas():
     textos = [t["nombre"] for t in datos["trucos"]] + [t["ayuda"] for t in datos["trucos"]] + [c["nombre"] for c in datos["categorias_trucos"]]
     for cod in ("en", "pt", "ru", "vi", "pl"):
         with open(os.path.join(rutas.base(), "data", "idiomas", cod, "textos.json"), encoding="utf-8") as f:
-            cat = json.load(f)
+            cat = json.load(f)["textos"]
         faltan = [t for t in textos if t not in cat]
         assert not faltan, (cod, faltan[:3])
         for t in ("Permitir trucos", "Trucos", "Esta partida queda marcada con trucos: desde ahora no gana logros."):
@@ -940,10 +940,7 @@ def test_los_textos_estan_traducidos_a_los_cinco_idiomas():
 
 
 def test_en_ingles_el_menu_de_trucos_sale_traducido(robot):
-    p = _partida(robot)
-    antes = i18n.actual()
-    try:
-        i18n.cargar("en")
-        assert i18n.tr("Permitir trucos") != "Permitir trucos"
-    finally:
-        i18n.cargar(antes)
+    _partida(robot)
+    for cod, sale in (("en", "Allow cheats"), ("ru", "Разрешить читы")):
+        assert i18n.en_idioma("Permitir trucos", cod) == sale
+    assert i18n.en_idioma("Trucos", "en") == "Cheats"
