@@ -785,6 +785,38 @@ def opciones(app):
                                "y sin frenar por el que va delante, así que choca a menudo; solo frena para las curvas. Si no te busca la policía, correr así te puede costar multas. "
                                "Al volante se cambia también con Mayúsculas Y."))
 
+    def idioma_voces():
+        """Idioma de las voces grabadas (1.8.3): automático o uno fijo de los que haya grabados."""
+        from . import i18n, voces
+
+        def ops():
+            return [voces.AUTO] + voces.idiomas_grabados()
+
+        def aj(d):
+            lista_ = ops()
+            actual = cfg["voces_idioma"] if cfg["voces_idioma"] in lista_ else voces.AUTO
+            cfg["voces_idioma"] = lista_[(lista_.index(actual) + d) % len(lista_)]
+            voces.refrescar()
+            if getattr(app, "partida", None) is not None:      # con un personaje propio, sus frases en el idioma nuevo
+                try:
+                    __import__("juego.vozgen", fromlist=["x"]).al_jugar(app.partida)
+                except Exception:
+                    pass
+
+        def texto():
+            v = cfg["voces_idioma"]
+            if v == voces.AUTO or v not in ops():
+                que = tr("automático, el del juego y, si no hay, el inglés")
+            else:
+                que = i18n.nombre_en(v)
+            return tr("Idioma de las voces grabadas") + ": " + que
+        return Opcion(texto, ajuste=aj,
+                      ayuda=tr("Las voces de las escenas están grabadas en unos pocos idiomas: español, inglés y polaco en casi todas las historias. "
+                               "Con automático, que es lo de serie, suenan en el idioma del juego y, si una historia no lo tiene grabado, en inglés, y si tampoco, en español. "
+                               "O elige uno fijo de los que hay: cada historia y cada mod suena en ese idioma si lo tiene, y si no, en el siguiente que tenga (el del juego, el inglés o el español). "
+                               "El texto en pantalla y lo que lee tu lector siguen en el idioma del juego. Las frases que se generan para tu propio personaje van en el mismo idioma, si el generador lo tiene. "
+                               "Cámbialo con las flechas izquierda y derecha."))
+
     def seccion(titulo, ops, ayuda_=None):
         def abrir():
             m = Menu(app, titulo, ops + [Opcion(tr("Volver"), lambda: app.cerrar(m), ayuda=tr("Vuelve al menú de opciones. También sirve Escape."))],
@@ -1273,6 +1305,7 @@ def opciones(app):
                   ayuda_=tr("Con sí, las escenas de las misiones suenan con una voz distinta para cada personaje, en lugar de leerlas tu lector de pantalla, y el texto sigue saliendo en braille. "
                          "Te llaman por el nombre del personaje con el que juegas y te hablan en masculino o en femenino, según hayas elegido. La frase que no tenga voz la dice tu lector. "
                          "Con no, todo lo dice tu lector de pantalla o, si no usas lector, la voz de Windows.")),
+            idioma_voces(),
             si_no("voces_propias", tr("Generar las voces de tu propio personaje"),
                   ayuda_=tr("Solo cuenta si juegas con un personaje hecho por ti. Con sí, las frases de la historia que dicen tu nombre se generan en tu ordenador, con las voces de los personajes, la primera vez que juegas con ese nombre: "
                          "unos segundos de espera al empezar y el resto mientras juegas. Con no, o si tu equipo no puede con el generador, esas frases las dice tu lector de pantalla. ") + __import__("juego.vozgen", fromlist=["x"]).motivo()),

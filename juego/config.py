@@ -110,6 +110,7 @@ POR_DEFECTO = {
     "vibracion_fuerza": 1.0,       # intensidad de la vibración del mando, de 0.2 a 1
     "voces_grabadas": True,        # en las escenas, usar las voces grabadas que haya en data/voces
     "voces_propias": True,         # con un personaje propio, generar en este equipo las frases que dicen su nombre
+    "voces_idioma": "auto",        # idioma de las voces grabadas (1.8.3): auto (el del juego o, si no hay, inglés) o un código fijo: es, en, pl...
     "atraccion": "todos",          # contenido para adultos: quién te atrae
     "social_solo_atrae": False,    # en Vida social solo sale quien te atrae (Me atraen); con no, quien no te atrae sale como amistad
     "mi_genero": "x",              # contenido para adultos: cómo te ven los demás (x = no dicho)

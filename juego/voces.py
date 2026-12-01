@@ -1,8 +1,9 @@
 """Voces grabadas para las escenas: si hay una grabación de una frase, suena en lugar de la voz sintética.
 
 Las grabaciones van en data/voces, en WAV, OGG, FLAC o MP3. Las que trae el juego están en una subcarpeta por
-historia y por idioma, como los documentos: historia_principal_es, historia_principal_en... Solo suenan las del idioma
-del juego. Una carpeta sin idioma detrás (la de un mod, por ejemplo) vale para cualquiera.
+historia y por idioma, como los documentos: historia_principal_es, historia_principal_en... Suenan las del idioma elegido
+en Opciones (de serie, el del juego y, si una historia no lo tiene, el inglés). Una carpeta sin idioma detrás (la de un
+mod, por ejemplo) vale para cualquiera.
 Las del jugador van en data/voces/propias: tienen preferencia y las actualizaciones no las tocan.
 Cada archivo se llama
 como la misión, el número de paso y el número de frase, empezando en uno y separados por guion bajo:
@@ -131,19 +132,90 @@ def nombre(mision, paso, frase):
     return f"{mision}_{paso + 1}_{frase + 1}"
 
 
+# El idioma de las voces grabadas (1.8.3): «auto» es el del juego y, si una historia no lo tiene grabado, el inglés; o
+# uno fijo de los que haya. Cada historia (o mod) va por su cuenta: si no tiene el elegido, el siguiente que tenga entre
+# el del juego, el inglés y el español. El texto que se lee y sale en braille sigue en el idioma del juego.
+AUTO = "auto"
+ORDEN_RESERVA = ("en", "es")
+_cfg = {"ref": None}
+
+
+def usar_config(cfg):
+    """El juego le da sus opciones al arrancar: de ahí sale el idioma elegido para las voces."""
+    _cfg["ref"] = cfg
+    refrescar()
+
+
+def eleccion():
+    """El idioma elegido para las voces grabadas: «auto» o un código (es, en, pl...)."""
+    cfg = _cfg["ref"]
+    try:
+        v = cfg["voces_idioma"] if cfg is not None else AUTO
+    except (KeyError, TypeError):
+        v = AUTO
+    return v if isinstance(v, str) and v else AUTO
+
+
+def orden_idiomas(elegido=None, juego=None):
+    """En qué orden se buscan las voces de una historia: el elegido (si no es automático), el del juego, inglés, español."""
+    from . import i18n
+    elegido = eleccion() if elegido is None else elegido
+    juego = juego or i18n.actual()
+    out = []
+    for c in ([elegido] if elegido != AUTO else []) + [juego] + list(ORDEN_RESERVA):
+        if c and c not in out:
+            out.append(c)
+    return out
+
+
+def _historias():
+    """{historia: {idiomas grabados}} de las carpetas de serie: historia_principal_es, historia_principal_en..."""
+    raiz, out = carpeta(), {}
+    try:
+        nombres = os.listdir(raiz)
+    except OSError:
+        return out
+    for d in nombres:
+        if d.lower() == PROPIAS or not os.path.isdir(os.path.join(raiz, d)):
+            continue
+        cod = idioma_de_carpeta(d)
+        if cod:
+            out.setdefault(d.lower().rpartition("_")[0], set()).add(cod)
+    return out
+
+
+def idiomas_grabados():
+    """Los idiomas en que hay alguna historia grabada: primero el español y el inglés, luego los demás."""
+    todos = set()
+    for cods in _historias().values():
+        todos |= cods
+    return sorted(todos, key=lambda c: (c not in ("es", "en"), c != "es", c))
+
+
+def idioma_de_historia(historia, elegido=None, juego=None):
+    """El idioma en que suenan las voces de una historia (o mod): el primero de orden_idiomas que tenga. None si ninguno."""
+    cods = _historias().get(str(historia).lower(), set())
+    return next((c for c in orden_idiomas(elegido, juego) if c in cods), None)
+
+
 def _archivos():
     raiz_voces = carpeta()
     if not os.path.isdir(raiz_voces):
         return {}
     from . import i18n
     idioma = i18n.actual()
+    orden_ = tuple(orden_idiomas(juego=idioma))
+    elegidos = {h: next((c for c in orden_ if c in cods), None) for h, cods in _historias().items()}
 
-    def del_idioma(base):                                    # cada historia, solo en el idioma del juego
+    def del_idioma(base):                                    # cada historia, en el idioma que le toca
         rel = os.path.relpath(base, raiz_voces)
-        cod = idioma_de_carpeta(rel.split(os.sep)[0]) if rel != "." else None
-        return cod is None or cod == idioma
+        if rel == ".":
+            return True
+        primera = rel.split(os.sep)[0]
+        cod = idioma_de_carpeta(primera)
+        return cod is None or elegidos.get(primera.lower().rpartition("_")[0]) == cod
     bases = [(base, nombres) for base, _, nombres in os.walk(raiz_voces) if del_idioma(base)]
-    marca = (carpeta_propias(), idioma, max(os.path.getmtime(base) for base, _ in bases))
+    marca = (carpeta_propias(), idioma, orden_, max(os.path.getmtime(base) for base, _ in bases))
     if _indice["t"] != marca:
         _indice["t"], _indice["archivos"] = marca, {}
         propias = os.path.normcase(carpeta_propias())
@@ -178,8 +250,14 @@ _DANI = re.compile(r"\bDani\b")
 
 
 def depende(quien, texto):
-    """De qué depende cómo hay que decir una frase: (dice su nombre, cambia con el género, la dice el protagonista)."""
-    return bool(_DANI.search(texto)), bool(genero._MARCA.search(texto)), quien == PROTA
+    """De qué depende cómo hay que decir una frase: (dice su nombre, cambia con el género, la dice el protagonista).
+
+    Se mira también en el español del que sale la frase: todas las grabaciones, en cualquier idioma, se nombran como las
+    españolas, y así vale igual si las voces suenan en otro idioma que el del juego."""
+    from . import i18n
+    es_texto, es_quien = i18n.original(texto), i18n.original(quien)
+    return (bool(_DANI.search(texto) or _DANI.search(es_texto)), bool(genero._MARCA.search(texto) or genero._MARCA.search(es_texto)),
+            quien == PROTA or es_quien == "Dani")
 
 
 def forma(quien, texto, personaje="dani", gen="h", voz="dani"):
