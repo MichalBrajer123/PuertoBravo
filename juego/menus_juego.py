@@ -88,6 +88,8 @@ def escribir_ranura(p, ranura):
     d["fecha"] = time.strftime("%d/%m/%Y %H:%M")
     d["resumen"] = tr('{len} misiones, {dinero} euros, día {dia}').format(len=(len(p.completadas)), dinero=(p.j.dinero), dia=(p.dia)) + (tr(", con trucos") if p.trucos_marcada() else "")
     d["id_partida"] = id_partida(p)
+    from . import opciones_dep
+    d["opciones_juego"] = opciones_dep.foto(p.cfg)           # las opciones de juego con las que se guarda (1.8.3)
     ranura = str(ranura)
     if ranura in NUMERADAS:
         d["ranura"] = ranura
@@ -177,6 +179,8 @@ def cargar(app, ranura, anterior=False):
     if p is None or p is antes:                              # no se ha podido cargar (una partida de una versión más nueva)
         return False
     p.ranura = ranura if ranura in NUMERADAS else (d.get("ranura") if d.get("ranura") in NUMERADAS else None)
+    from . import opciones_dep
+    opciones_dep.al_cargar(p, d)                             # si sus opciones de juego eran otras, se dice o se ponen (1.8.3)
     return True
 
 
@@ -716,9 +720,14 @@ def menu_sucesos(app):
     app.abrir(m)
 
 
-def opciones(app):
-    """Opciones organizadas por secciones. Cada sección termina con «Volver»."""
+def opciones(app, abrir=True):
+    """Opciones organizadas por secciones. Cada sección termina con «Volver». Las opciones que dependen de otra no se ven
+    cuando no tienen efecto (1.8.3, opciones_dep.py): cada constructor acepta depende=. Con abrir=False devuelve el menú
+    sin abrirlo, con su registro de opciones (para el buscador y las opciones de juego de cada partida)."""
     cfg = app.cfg
+    from . import opciones_dep as dep
+    reg = dep.Registro(cfg)
+    D = dep.Depende
     nombres = {"brujula": tr("brújula, cada flecha va a un punto cardinal"), "giro": tr("con giros, izquierda y derecha giran"),
                "asistida": tr("asistida, el coche sigue el carril solo"), "libre": tr("libre, tú llevas el volante"),
                "completa": tr("completa, apunta sola al enemigo más cercano"), "manual": tr("manual, hay que encararse al enemigo"),
@@ -737,16 +746,16 @@ def opciones(app):
     OPCIONES.setdefault("detalle_voz", ["poco", "normal", "mucho"])
     nombres.update({"poco": tr("poco, sin recordar las teclas"), "mucho": tr("mucho, con la explicación de cada opción")})
 
-    def numero(clave, nombre, minimo, maximo, paso, ayuda_=None):
+    def numero(clave, nombre, minimo, maximo, paso, ayuda_=None, depende=None):
         def aj(d):
             cfg[clave] = max(minimo, min(maximo, cfg[clave] + paso * d))
             app.aplicar_volumenes()
             if cfg["voz_sapi"]:
                 app.decir(f"{nombre}: {cfg[clave]}", True)
-        return Opcion(lambda: f"{nombre}: {cfg[clave]}", ajuste=aj, ayuda=ayuda_)
+        return dep.marcar(Opcion(lambda: f"{nombre}: {cfg[clave]}", ajuste=aj, ayuda=ayuda_), clave, nombre, depende)
     canal = {"vol_efectos": "efectos", "vol_ambiente": "ambiente", "vol_musica": "musica", "vol_interfaz": "interfaz", "vol_ambiente_musical": "musica"}
 
-    def vol(clave, nombre, ayuda_=tr("Cámbialo con las flechas izquierda y derecha.")):
+    def vol(clave, nombre, ayuda_=tr("Cámbialo con las flechas izquierda y derecha."), depende=None):
         def aj(d):
             cfg[clave] = round(max(0.0, min(1.0, cfg[clave] + 0.1 * d)), 1)
             app.aplicar_volumenes()
@@ -755,42 +764,42 @@ def opciones(app):
                 app.mez.sonar(muestras[clave], vol=.45)
                 return
             app.mez.sonar("baliza" if clave not in ("vol_musica", "vol_ambiente_musical") else "menu_ok", cat=canal.get(clave, "interfaz"))
-        return Opcion(lambda: tr('{nombre}: {int} por ciento').format(nombre=(nombre), int=(int(cfg[clave] * 100))), ajuste=aj, ayuda=ayuda_)
+        return dep.marcar(Opcion(lambda: tr('{nombre}: {int} por ciento').format(nombre=(nombre), int=(int(cfg[clave] * 100))), ajuste=aj, ayuda=ayuda_), clave, nombre, depende)
 
-    def lista(clave, nombre, ayuda_=None):
+    def lista(clave, nombre, ayuda_=None, depende=None):
         def aj(d):
             ops = OPCIONES[clave]
             cfg[clave] = ops[(ops.index(cfg[clave]) + d) % len(ops)]
-        return Opcion(lambda: f"{nombre}: {nombres[cfg[clave]]}", ajuste=aj, ayuda=ayuda_)
+        return dep.marcar(Opcion(lambda: f"{nombre}: {nombres[cfg[clave]]}", ajuste=aj, ayuda=ayuda_), clave, nombre, depende)
 
-    def lista_p(clave, nombre, propios, ayuda_=None, muestra=None):
+    def lista_p(clave, nombre, propios, ayuda_=None, muestra=None, depende=None):
         """Una opción de varias, cada una con su nombre (1.8.3: el aguante, la respiración y las caídas de la moto)."""
         def aj(d):
             ops = OPCIONES[clave]
             cfg[clave] = ops[(ops.index(cfg[clave]) + d) % len(ops)]
             if muestra:
                 muestra()
-        return Opcion(lambda: f"{nombre}: {propios[cfg[clave]]}", ajuste=aj, ayuda=ayuda_)
+        return dep.marcar(Opcion(lambda: f"{nombre}: {propios[cfg[clave]]}", ajuste=aj, ayuda=ayuda_), clave, nombre, depende)
 
     def muestra_respiracion():
         v = cfg["respiracion_volumen"]
         if v != "apagada":
             app.mez.sonar("respiracion_agitada", cat="interfaz", vol={"baja": 0.4, "alta": 1.0}.get(v, 0.7))
 
-    def lista_c(clave, nombre, ayuda_=None):
+    def lista_c(clave, nombre, ayuda_=None, depende=None):
         propios = {"apagado": tr("apagado, todo como en versiones anteriores"), "suave": tr("suave, se nota sin agobiar"), "normal": tr("normal"), "exigente": tr("exigente, todo pesa más")}
 
         def aj(d):
             ops = OPCIONES[clave]
             cfg[clave] = ops[(ops.index(cfg[clave]) + d) % len(ops)]
-        return Opcion(lambda: f"{nombre}: {propios[cfg[clave]]}", ajuste=aj, ayuda=ayuda_)
+        return dep.marcar(Opcion(lambda: f"{nombre}: {propios[cfg[clave]]}", ajuste=aj, ayuda=ayuda_), clave, nombre, depende)
 
-    def si_no(clave, nombre, ayuda_=None, al_cambiar=None):
+    def si_no(clave, nombre, ayuda_=None, al_cambiar=None, depende=None):
         def aj(d):
             cfg[clave] = not cfg[clave]
             if al_cambiar:
                 al_cambiar()
-        return Opcion(lambda: f"{nombre}: {tr('sí') if cfg[clave] else tr('no')}", ajuste=aj, ayuda=ayuda_)
+        return dep.marcar(Opcion(lambda: f"{nombre}: {tr('sí') if cfg[clave] else tr('no')}", ajuste=aj, ayuda=ayuda_), clave, nombre, depende)
 
     def estilo_piloto():
         from .conduccion import ESTILOS_PILOTO
@@ -802,14 +811,14 @@ def opciones(app):
             ops = list(ESTILOS_PILOTO)
             actual = cfg["piloto_estilo"] if cfg["piloto_estilo"] in ops else "normal"
             cfg["piloto_estilo"] = ops[(ops.index(actual) + d) % len(ops)]
-        return Opcion(lambda: tr("Cómo conduce el piloto del GPS") + ": " + propios.get(cfg["piloto_estilo"], propios["normal"]), ajuste=aj,
+        return dep.marcar(Opcion(lambda: tr("Cómo conduce el piloto del GPS") + ": " + propios.get(cfg["piloto_estilo"], propios["normal"]), ajuste=aj,
                       ayuda=tr("Normal: va a velocidad de ciudad, para en los semáforos y se detiene al llegar. Con prisa: corre más, como en un trabajo contra el reloj, "
                                "pero sigue parando en rojo. Con mucha prisa: va a todo lo que da el vehículo y no para en los semáforos, para huir de la policía o llegar a tiempo; "
                                "frena solo lo justo para tomar las curvas y para no chocar con el de delante. Temerario: a toda la velocidad del vehículo, sin parar en los semáforos "
                                "y sin frenar por el que va delante, así que choca a menudo; solo frena para las curvas. Si no te busca la policía, correr así te puede costar multas. "
-                               "Al volante se cambia también con Mayúsculas Y."))
+                               "Al volante se cambia también con Mayúsculas Y.")), "piloto_estilo", tr("Cómo conduce el piloto del GPS"))
 
-    def idioma_voces():
+    def idioma_voces(depende=None):
         """Idioma de las voces grabadas (1.8.3): automático o uno fijo de los que haya grabados."""
         from . import i18n, voces
 
@@ -834,17 +843,21 @@ def opciones(app):
             else:
                 que = i18n.nombre_en(v)
             return tr("Idioma de las voces grabadas") + ": " + que
-        return Opcion(texto, ajuste=aj,
+        return dep.marcar(Opcion(texto, ajuste=aj,
                       ayuda=tr("Las voces de las escenas están grabadas en unos pocos idiomas: español, inglés y polaco en casi todas las historias. "
                                "Con automático, que es lo de serie, suenan en el idioma del juego y, si una historia no lo tiene grabado, en inglés, y si tampoco, en español. "
                                "O elige uno fijo de los que hay: cada historia y cada mod suena en ese idioma si lo tiene, y si no, en el siguiente que tenga (el del juego, el inglés o el español). "
                                "El texto en pantalla y lo que lee tu lector siguen en el idioma del juego. Las frases que se generan para tu propio personaje van en el mismo idioma, si el generador lo tiene. "
-                               "Cámbialo con las flechas izquierda y derecha."))
+                               "Cámbialo con las flechas izquierda y derecha.")), "voces_idioma", tr("Idioma de las voces grabadas"), depende)
 
     def seccion(titulo, ops, ayuda_=None):
+        reg.seccion(titulo, ops)
+
         def abrir():
-            m = Menu(app, titulo, ops + [Opcion(tr("Volver"), lambda: app.cerrar(m), ayuda=tr("Vuelve al menú de opciones. También sirve Escape."))],
-                     al_cerrar=cfg.guardar, intro=tr("Cambia cada opción con las flechas izquierda y derecha. F1 explica la opción"))
+            volver = Opcion(tr("Volver"), lambda: app.cerrar(m), ayuda=tr("Vuelve al menú de opciones. También sirve Escape."))
+            volver.es_volver = True
+            m = dep.MenuSeccion(app, titulo, ops + [volver], reg,
+                                al_cerrar=cfg.guardar, intro=tr("Cambia cada opción con las flechas izquierda y derecha. F1 explica la opción"))
             app.abrir(m)
         return Opcion(titulo, abrir, ayuda=ayuda_)
 
@@ -891,17 +904,32 @@ def opciones(app):
         cfg["idioma"] = ops[(ops.index(actual) + d) % len(ops)]
         cfg.guardar()
 
+    SAPI = D("voz_sapi", cuando=lambda c: c["voz_sapi"] or bool(getattr(getattr(app, "voz", None), "sapi", False)))     # o sin lector de pantalla
+    ENVOLVENTE = D("motor_sonido", "sonido_mono", cuando=lambda c: c["motor_sonido"] == "envolvente" and not c["sonido_mono"])
+    CLASICO = D("motor_sonido", "sonido_mono", cuando=lambda c: c["motor_sonido"] != "envolvente" or c["sonido_mono"])
+    ASISTIDA = D("conduccion", cuando=lambda c: c["conduccion"] == "asistida")
+    CON_POLICIA = D("sin_policia", cuando=lambda c: not c["sin_policia"])
+    SENTIMENTAL = D("adultos", "pareja_familiar", cuando=lambda c: c["adultos"] or c["pareja_familiar"], cadena=False)
+    buscar_op = Opcion(tr("Buscar una opción"), lambda: dep.menu_buscar(app, reg),
+                       ayuda=tr("Escribe una palabra, como hambre, policía o radio, y salen las opciones de todas las secciones que la tienen en su nombre o en su explicación. "
+                                "Cada una se cambia allí mismo y dice en qué sección está. Encuentra también las que ahora no se ven porque no tienen efecto."))
     secciones = [
         Opcion(idioma_txt, ajuste=cambiar_idioma,
                ayuda=tr("Cámbialo con las flechas izquierda y derecha. Automático usa el idioma de tu sistema: si es español, el juego va en español; "
                         "si no, en ese idioma si está instalado, y si no, en inglés. El cambio se aplica al volver a abrir el juego. "
                         "Los idiomas nuevos se instalan desde Opciones, Actualizaciones, Componentes, o copiando su carpeta en data, idiomas.")),
+        buscar_op,
+        si_no("opciones_todas", tr("Mostrar también las opciones que ahora no tienen efecto"),
+              tr("Muchas opciones solo tienen efecto según cómo tengas otra: la respiración al cansarte, si te cansas al correr; la guía del policía, si puedes trabajar de policía; "
+                 "las del contenido para adultos, si está activado. Con no, que es lo de serie, esas opciones no se ven mientras no tienen efecto, y aparecen al momento "
+                 "en cuanto cambias la opción de la que dependen; el menú dice cuántas aparecen o se ocultan, y no pierden lo que tenías elegido. "
+                 "Con sí, se ven todas, y las que ahora no tienen efecto lo dicen. La ayuda F1 de cada opción dice de cuál depende o cuáles dependen de ella.")),
         seccion(tr("Voz"), [
             si_no("voz_sapi", tr("Usar la voz de Windows en lugar del lector de pantalla"),
                   tr("Con sí, el juego habla con la voz de Windows, que se ajusta justo debajo. Con no, habla tu lector de pantalla, y si no tienes ninguno abierto, la voz de Windows. Se aplica al momento."), al_cambiar=lambda: app.voz.cambiar(cfg["voz_sapi"])),
-            numero("voz_velocidad", tr("Velocidad de la voz de Windows"), -10, 10, 1, tr("De menos diez a diez. Solo afecta a la voz de Windows; si usas un lector de pantalla, la velocidad se cambia en el lector.")),
-            numero("voz_tono", tr("Tono de la voz de Windows"), -10, 10, 1, tr("De menos diez, más grave, a diez, más agudo. Solo afecta a la voz de Windows.")),
-            numero("voz_volumen", tr("Volumen de la voz de Windows"), 0, 100, 10, tr("De cero a cien. Solo afecta a la voz de Windows.")),
+            numero("voz_velocidad", tr("Velocidad de la voz de Windows"), -10, 10, 1, tr("De menos diez a diez. Solo afecta a la voz de Windows; si usas un lector de pantalla, la velocidad se cambia en el lector."), depende=SAPI),
+            numero("voz_tono", tr("Tono de la voz de Windows"), -10, 10, 1, tr("De menos diez, más grave, a diez, más agudo. Solo afecta a la voz de Windows."), depende=SAPI),
+            numero("voz_volumen", tr("Volumen de la voz de Windows"), 0, 100, 10, tr("De cero a cien. Solo afecta a la voz de Windows."), depende=SAPI),
             lista("detalle_voz", tr("Cuánto explica el juego al hablar"),
                   tr("Con poco, se quitan las frases que solo recuerdan qué tecla pulsar. Con mucho, en los menús se lee además la explicación de cada opción, sin tener que pulsar F1. Normal es lo de siempre.")),
             si_no("menu_posicion", tr("Decir la posición en los menús, por ejemplo 3 de 9"),
@@ -919,10 +947,11 @@ def opciones(app):
                   ayuda_=tr("Con sí, las escenas de las misiones suenan con una voz distinta para cada personaje, en lugar de leerlas tu lector de pantalla, y el texto sigue saliendo en braille. "
                          "Te llaman por el nombre del personaje con el que juegas y te hablan en masculino o en femenino, según hayas elegido. La frase que no tenga voz la dice tu lector. "
                          "Con no, todo lo dice tu lector de pantalla o, si no usas lector, la voz de Windows.")),
-            idioma_voces(),
+            idioma_voces(depende="voces_grabadas"),
             si_no("voces_propias", tr("Generar las voces de tu propio personaje"),
                   ayuda_=tr("Solo cuenta si juegas con un personaje hecho por ti. Con sí, las frases de la historia que dicen tu nombre se generan en tu ordenador, con las voces de los personajes, la primera vez que juegas con ese nombre: "
-                         "unos segundos de espera al empezar y el resto mientras juegas. Con no, o si tu equipo no puede con el generador, esas frases las dice tu lector de pantalla. ") + __import__("juego.vozgen", fromlist=["x"]).motivo()),
+                         "unos segundos de espera al empezar y el resto mientras juegas. Con no, o si tu equipo no puede con el generador, esas frases las dice tu lector de pantalla. ") + __import__("juego.vozgen", fromlist=["x"]).motivo(),
+                  depende="voces_grabadas"),
         ], tr("Con qué voz habla el juego.")),
         seccion(tr("Sonido y música"), [
             vol("vol_maestro", tr("Volumen general"), tr("Sube o baja a la vez todo el sonido del juego, de diez en diez. La voz de tu lector de pantalla no cambia. Al cambiarlo suena una muestra. Cámbialo con las flechas izquierda y derecha.")),
@@ -936,7 +965,7 @@ def opciones(app):
                 "Se aplica además del volumen de su grupo: bájalo si las señales te tapan lo demás, o baja lo demás y deja este al máximo. Cámbialo con las flechas izquierda y derecha.")),
             vol("vol_musica", tr("Volumen de la radio y la música"), tr("La radio de los vehículos, el reproductor con auriculares y la música de ambiente. Al cambiarlo suena una muestra. Cámbialo con las flechas izquierda y derecha.")),
             si_no("musica_ambiente", tr("Música de ambiente"), tr("Música de fondo que cambia con la situación. Se calla sola cuando pones la radio en un vehículo y vuelve cuando la apagas o te bajas.")),
-            vol("vol_ambiente_musical", tr("Volumen de la música de ambiente"), tr("Respecto a la radio. Cámbialo con las flechas izquierda y derecha.")),
+            vol("vol_ambiente_musical", tr("Volumen de la música de ambiente"), tr("Respecto a la radio. Cámbialo con las flechas izquierda y derecha."), depende="musica_ambiente"),
             Opcion(lambda: tr('La radio, al bajarte del vehículo: {v}').format(v=(tr('se queda en pausa y sigue luego por donde iba') if cfg['radio_pausa'] else tr('sigue sonando sin ti, como una emisora de verdad'))),
                    ajuste=lambda d: (cfg.__setitem__("radio_pausa", not cfg["radio_pausa"]), setattr(app.radio, "pausa", bool(cfg["radio_pausa"]))),
                    ayuda=tr("Vale para todas las emisoras y para Mi música. En pausa: al bajarte, la canción se detiene, y al subir a cualquier vehículo sigue justo donde se quedó; "
@@ -970,30 +999,33 @@ def opciones(app):
             si_no("tinnitus", tr("Oído amortiguado tras disparos y explosiones"),
                   tr("Los impactos cercanos apagan brevemente los sonidos del mundo. Las voces y las señales de orientación siguen claras."),
                   al_cambiar=app.aplicar_volumenes),
-            Opcion(lambda: tr('Motor de sonido: {v}').format(v=(tr('envolvente, binaural') if cfg['motor_sonido'] == 'envolvente' else tr('clásico'))) +
+            dep.marcar(Opcion(lambda: tr('Motor de sonido: {v}').format(v=(tr('envolvente, binaural') if cfg['motor_sonido'] == 'envolvente' else tr('clásico'))) +
                    (tr(". Se aplicará al volver a abrir el juego") if (cfg["motor_sonido"] == "envolvente") != bool(getattr(app.mez, "envolvente", False)) else ""),
                    ajuste=lambda d: cfg.__setitem__("motor_sonido", "clasico" if cfg["motor_sonido"] == "envolvente" else "envolvente"),
                    ayuda=tr("El motor envolvente usa sonido binaural: con auriculares se distingue si algo suena delante o detrás, y no solo a izquierda o derecha. "
                          "Además mezcla el sonido fuera del programa, así que no da tirones cuando hay muchos sonidos a la vez. El clásico es el de siempre. "
                          "El cambio se aplica al cerrar y volver a abrir el juego. En ordenadores con procesador antiguo, y con el sonido mono activado, se usa siempre el clásico.")),
+                       "motor_sonido", tr("Motor de sonido")),
             si_no("eco_lugares", tr("Eco según el lugar, solo con el motor envolvente"),
                   tr("Con el motor envolvente, los sonidos del mundo llevan el eco del sitio donde estás: poco en el campo y en la playa, algo en la calle, más entre naves, largo en la montaña y corto y cercano dentro de un local. "
                   "Además, lo que vuela suena por encima, y si vuelas tú, la ciudad suena por debajo. Con el motor clásico esta opción no hace nada."),
-                  al_cambiar=app.aplicar_volumenes),
+                  al_cambiar=app.aplicar_volumenes, depende=ENVOLVENTE),
             Opcion(lambda: _salida_txt(app), ajuste=lambda d: _cambiar_salida(app, "salida_sonido", d),
                    ayuda=tr("Por dónde suena el juego. De serie, la salida de Windows: si conectas o quitas los auriculares, o cambias la salida en Windows, el juego se va con ella, "
                          "y si se corta, vuelve a sonar solo en cuanto hay otra. También puedes elegir una con las flechas izquierda y derecha: el cambio es al momento, y suena una muestra "
                          "por la nueva. Si la elegida se desconecta, el juego suena por la de Windows hasta que vuelva. La voz de tu lector de pantalla sale por donde la tenga puesta él.")),
-            Opcion(lambda: _salida_extra_txt(app), ajuste=lambda d: _cambiar_salida(app, "salida_extra", d),
+            dep.marcar(Opcion(lambda: _salida_extra_txt(app), ajuste=lambda d: _cambiar_salida(app, "salida_extra", d),
                    ayuda=tr("Además de la salida de arriba, el mismo sonido del juego por otra a la vez: por ejemplo un cable de audio virtual que recoja un programa de grabación "
                          "o de retransmisión, o unos segundos auriculares. Para grabar o emitir sin cambiar por dónde lo oyes tú. Solo con el motor clásico: con el envolvente, "
                          "los programas como OBS pueden recoger el sonido del juego directamente, con la captura de audio de una aplicación.")),
-            Opcion(lambda: tr('Sonido holgado, para equipos donde el audio da chasquidos o cortes: {v}').format(v=(tr('sí') if cfg['sonido_holgado'] else tr('no'))) +
+                       "salida_extra", tr("Segunda salida, para grabar o retransmitir"), CLASICO),
+            dep.marcar(Opcion(lambda: tr('Sonido holgado, para equipos donde el audio da chasquidos o cortes: {v}').format(v=(tr('sí') if cfg['sonido_holgado'] else tr('no'))) +
                    (tr(". Se aplicará al volver a abrir el juego") if bool(cfg["sonido_holgado"]) != bool(getattr(app.mez, "holgado", False)) and not getattr(app.mez, "envolvente", False) else ""),
                    ajuste=lambda d: cfg.__setitem__("sonido_holgado", not cfg["sonido_holgado"]),
                    ayuda=tr("Con el motor clásico, el juego prepara el sonido en trozos más grandes. Los sonidos llegan unas centésimas de segundo más tarde, "
                          "pero dejan de oírse chasquidos, cortes o tartamudeos en ordenadores justos de potencia o con tarjetas de sonido delicadas. "
                          "Pruébalo si el audio te da tirones; otra solución es el motor envolvente. El cambio se aplica al cerrar y volver a abrir el juego.")),
+                       "sonido_holgado", tr("Sonido holgado, para equipos donde el audio da chasquidos o cortes"), CLASICO),
             Opcion(lambda: tr('Pack de sonidos: {nombre_pack}').format(nombre_pack=(nombre_pack())), ajuste=cambiar_pack,
                    ayuda=tr("Elige con las flechas izquierda y derecha entre los sonidos por defecto y los packs, que son las subcarpetas de data, sonidos. Se aplica al momento. Los sonidos que el pack no trae siguen sonando con el original.")),
             si_no("igualar_volumen", tr("Igualar el volumen de los sonidos cambiados"), tr("Lleva cada sonido de un pack, o que hayas sustituido a mano, al mismo nivel que tenía el original, para que ninguno quede demasiado fuerte ni demasiado flojo."), al_cambiar=app.recargar_sonidos),
@@ -1015,16 +1047,18 @@ def opciones(app):
             lista_p("respiracion_volumen", tr("Volumen de la respiración al cansarte"),
                     {"normal": tr("normal"), "baja": tr("baja, más suave"), "alta": tr("alta, más fuerte"), "apagada": tr("apagada, sin respiración")},
                     tr("Cómo de fuerte se oye tu respiración agitada cuando te falta el aliento. Suena desde tu personaje, más fuerte cuanto más cansad[o|a] estás. Con apagada no suena, "
-                       "y el juego sigue diciendo con palabras cuándo te cansas y cuándo te recuperas. Al cambiarla se oye una muestra."), muestra=muestra_respiracion),
+                       "y el juego sigue diciendo con palabras cuándo te cansas y cuándo te recuperas. Al cambiarla se oye una muestra."), muestra=muestra_respiracion,
+                    depende=D("aguante_correr", cuando=lambda c: c["aguante_correr"] != "sin")),
             lista_p("respiracion_frecuencia", tr("Frecuencia de la respiración al cansarte"),
                     {"normal": tr("normal"), "lenta": tr("lenta, se oye menos a menudo"), "rapida": tr("rápida, se oye más a menudo")},
-                    tr("Cada cuánto se repite tu respiración agitada mientras te falta el aliento: normal, más espaciada o más seguida.")),
+                    tr("Cada cuánto se repite tu respiración agitada mientras te falta el aliento: normal, más espaciada o más seguida."),
+                    depende=D("respiracion_volumen", cuando=lambda c: c["respiracion_volumen"] != "apagada")),
             si_no("paseo_esperar", tr("Caminando solo, esperar a que pasen los vehículos y el tren"),
                   tr("Con sí, que es lo de serie, cuando caminas solo con la U hasta el destino del GPS, antes de cruzar una calzada o una vía te paras en la acera "
                   "a que pase el coche o el tren que viene, y sigues cuando no hay peligro. Nunca te para encima de una vía ni en medio de la calzada: si ya estás en ella, terminas de cruzar. "
                   "Si te busca la policía, no se para nunca. Con no, sigues andando sin esperar, y tienes que estar atent[o|a] tú al tráfico.")),
             lista("conduccion", tr("Conducción"), tr("También se cambia durante el juego con F2.")),
-            si_no("frenada_auto", tr("Frenada automática ante el tráfico"), tr("En conducción asistida, el coche frena solo para no chocar con el vehículo de delante. Mantén A para adelantarlo.")),
+            si_no("frenada_auto", tr("Frenada automática ante el tráfico"), tr("En conducción asistida, el coche frena solo para no chocar con el vehículo de delante. Mantén A para adelantarlo."), depende=ASISTIDA),
             si_no("motor_al_subir", tr("Arrancar el motor al subir"), tr("Con sí, como viene, el motor arranca solo al subir. Con no, subes con el motor apagado y lo arrancas tú con Mayúsculas E; un coche forzado, sin llave, tarda un momento en arrancar porque hay que hacerle el puente. Un vehículo que dejaste apagado sigue apagado al volver, con sí o con no, y uno que le quitas a su conductor sigue en marcha.")),
             si_no("sonar", tr("Sensor de proximidad al volante"), tr("Al volante, pita cuando tienes un obstáculo cerca: más agudo cuanto más cerca, y por el lado en que está. Al activarlo se oye una muestra."),
                   al_cambiar=lambda: cfg["sonar"] and app.mez.sonar("sonar", cat="interfaz", vol=0.6)),
@@ -1044,19 +1078,21 @@ def opciones(app):
             si_no("normas_trafico", tr("Normas de tráfico: multas y carné por puntos"),
                   tr("Saltarte un semáforo en rojo o ir muy por encima del límite cuesta una multa y puntos del carné, pero solo si te ve la policía. "
                   "Sin puntos te retiran el carné, y conducir delante de un agente pasa a ser un delito. Los puntos se recuperan con un curso en una academia. "
-                  "Con la sirena puesta, o cuando ya te buscan, no hay multas. Los semáforos cuentan en conducción asistida. La tecla V dice los puntos que te quedan.")),
+                  "Con la sirena puesta, o cuando ya te buscan, no hay multas. Los semáforos cuentan en conducción asistida. La tecla V dice los puntos que te quedan."),
+                  depende=CON_POLICIA),
             si_no("piloto_gps", tr("Piloto del GPS, el coche va solo hasta el destino"),
                   tr("Con un destino marcado en el GPS y en conducción asistida, el coche conduce solo: acelera, frena, gira, espera en los semáforos y se detiene al llegar. "
-                  "Con cualquier flecha o el espacio mandas tú. Se activa también con la tecla Y al volante.")),
+                  "Con cualquier flecha o el espacio mandas tú. Se activa también con la tecla Y al volante."), depende=ASISTIDA),
             estilo_piloto(),
             si_no("piloto_trabajos", tr("En los trabajos, el piloto sigue solo al destino siguiente"),
                   tr("Con sí, que es lo de serie, trabajando de taxista, en la ambulancia, en el autobús, en la grúa o de reparto, cuando el piloto del GPS llega y el trabajo marca el destino siguiente, "
                   "por ejemplo adonde quiere ir el cliente que acaba de subir, el piloto sigue solo hasta allí, y al llegar cobras. Con no, se para y espera a que pulses la Y, como al acabar un paso de una misión. "
-                  "En las carreras el piloto nunca se para en los puntos de control.")),
+                  "En las carreras el piloto nunca se para en los puntos de control."), depende="piloto_gps"),
             si_no("piloto_carreras_sin_parar", tr("En las carreras, el piloto no para en los semáforos"),
                   tr("Con sí, que es lo de serie, cuando corres una carrera, de una misión o en el sitio de carreras, el piloto del GPS va a toda velocidad y no espera en rojo, "
                   "como los rivales, aunque lo tengas en modo normal; lo dice al empezar. Con no, en las carreras también manda el modo que elijas con Mayúsculas Y, "
-                  "y en normal o con prisa para en los semáforos, aunque así es más fácil perder. Fuera de las carreras manda siempre tu modo, también en las misiones contra el reloj.")),
+                  "y en normal o con prisa para en los semáforos, aunque así es más fácil perder. Fuera de las carreras manda siempre tu modo, también en las misiones contra el reloj."),
+                  depende="piloto_gps"),
             si_no("motos_calle", tr("Las motos nuevas también por la calle"),
                   tr("Con sí, que es lo de serie, las motos que llegan en la 1.8.3 (la deportiva Rayo Negro, la custom Bisonte, la trail Lince, el ciclomotor Hormiga de reparto y la eléctrica Voltio) "
                      "circulan en el tráfico y aparecen aparcadas por los barrios. Con no, solo se compran en las tiendas de motos y no salen por la calle.")),
@@ -1082,11 +1118,11 @@ def opciones(app):
                   "se cambia de localidad de un salto desde un helipuerto. La explicación entera está en cualquier helipuerto o aeropuerto, en Cómo funciona volar.")),
             si_no("vuelo_asistido", tr("Aterrizaje asistido en las travesías"),
                   tr("Con sí, al acercarte al campo de destino el aparato baja y se encara solo, aunque pilotes a mano. Con no, lo haces tú: bajas a la altitud que dice la torre y mantienes en el centro los chasquidos de alineación; "
-                  "si entras alto o torcido, la torre te manda dar otra vuelta, y a la segunda te guía ella. Se cambia también durante el vuelo, en el menú de vuelo.")),
+                  "si entras alto o torcido, la torre te manda dar otra vuelta, y a la segunda te guía ella. Se cambia también durante el vuelo, en el menú de vuelo."), depende="vuelo_real"),
             si_no("vuelo_combustible", tr("Las aeronaves gastan combustible"),
                   tr("Con el vuelo real. Con sí, cada aparato tiene su depósito; el juego avisa en la reserva, y si se acaba, el motor se para y planeas. Se reposta aterrizado en un helipuerto, un aeropuerto o un aeródromo, con Intro, "
                   "en Repostar; en tu hangar; o desde el móvil, en Mis vehículos, donde te lo traen. Las gasolineras no sirven para lo que vuela. "
-                  "Con no, el depósito no se gasta nunca, y sigues pilotando igual: despegue, altura, aterrizaje y travesías. Lo único que quita el pilotaje es el vuelo real.")),
+                  "Con no, el depósito no se gasta nunca, y sigues pilotando igual: despegue, altura, aterrizaje y travesías. Lo único que quita el pilotaje es el vuelo real."), depende="vuelo_real"),
         ], tr("Cómo caminas y cómo conduces.")),
         seccion(tr("Orientación y avisos"), [
             lista("direcciones", tr("Formato de las direcciones"), tr("Cómo se dicen las direcciones del radar y del GPS.")),
@@ -1101,7 +1137,7 @@ def opciones(app):
             si_no("anunciar_barrios", tr("Anunciar los cambios de barrio"),
                   tr("Con sí, cada vez que pasas a otro barrio se dice su nombre. Con no, no se dice, y la tecla N te dice dónde estás cuando quieras.")),
             si_no("describir_zonas", tr("Describir cada barrio la primera vez que entras"),
-                  tr("La primera vez que pisas un barrio, además de su nombre, el juego dice cómo es. Las demás veces solo dice el nombre. La tecla N lo repite cuando quieras.")),
+                  tr("La primera vez que pisas un barrio, además de su nombre, el juego dice cómo es. Las demás veces solo dice el nombre. La tecla N lo repite cuando quieras."), depende="anunciar_barrios"),
             si_no("anunciar_superficie", tr("Anunciar los cambios de suelo"), tr("Dice acera, calzada, césped o arena cada vez que cambia el suelo que pisas.")),
             si_no("localizador", tr("Sonido propio de cada lugar cercano"), tr("Cada tipo de lugar suena de una manera cuando pasas cerca. Al activarlo se oye una muestra, la de un bar. En el menú principal, Aprender los sonidos los tiene todos."),
                   al_cambiar=lambda: cfg["localizador"] and app.mez.sonar("lugar_bar", cat="interfaz", vol=0.8)),
@@ -1145,7 +1181,7 @@ def opciones(app):
                   "Con sí, al cogerlo suena la alarma y los vigilantes que quedan van a por ti, armados: el paso no se da por hecho hasta que les das esquinazo, "
                   "alejándote de todos, o no queda ninguno en pie. Tabulador te dice cuántos te persiguen y a qué distancia.")),
             si_no("mod_enemigos", tr("Modificador: enemigos más duros"), tr("Los enemigos de las misiones aguantan la mitad más. Cada modificador activo te hace ganar experiencia un veinticinco por ciento más deprisa.")),
-            si_no("mod_policia", tr("Modificador: policía más severa"), tr("Cada delito cuenta la mitad más, así que la búsqueda sube antes. Cada modificador activo te hace ganar experiencia un veinticinco por ciento más deprisa.")),
+            si_no("mod_policia", tr("Modificador: policía más severa"), tr("Cada delito cuenta la mitad más, así que la búsqueda sube antes. Cada modificador activo te hace ganar experiencia un veinticinco por ciento más deprisa."), depende=CON_POLICIA),
             si_no("mod_dinero", tr("Modificador: misiones peor pagadas"), tr("Las misiones pagan la mitad. Cada modificador activo te hace ganar experiencia un veinticinco por ciento más deprisa.")),
             si_no("vida_realista", tr("Vida realista: hambre, sed, sueño e higiene"), tr("Hay que comer, beber, dormir y lavarse. Con hambre, con sed o con sueño vas más despacio y apuntas peor, y si los ignoras pierdes salud. "
                   "Se bebe en bares, tiendas y en tu cocina; la ducha, en tu casa o en un hotel. Ir sucio baja el ánimo. La tecla V te dice cómo estás, y Mayúsculas V, solo eso. "
@@ -1153,8 +1189,9 @@ def opciones(app):
         ], tr("Dificultad, puntería y asistencias.")),
         seccion(tr("La calle: gente, policía y bandas"), [
             si_no("sucesos", tr("Sucesos callejeros al azar"), tr("Atracos, pandilleros y maletines perdidos que aparecen de vez en cuando por la calle.")),
-            Opcion(tr("Qué sucesos callejeros salen"), lambda: menu_sucesos(app),
-                   ayuda=tr("Cada suceso, del juego y de tus mods, con sí o no: por ejemplo, los maletines sí y los atracos no. Algunas localidades solo admiten unos cuantos.")),
+            dep.marcar(Opcion(tr("Qué sucesos callejeros salen"), lambda: menu_sucesos(app),
+                              ayuda=tr("Cada suceso, del juego y de tus mods, con sí o no: por ejemplo, los maletines sí y los atracos no. Algunas localidades solo admiten unos cuantos.")),
+                       None, tr("Qué sucesos callejeros salen"), "sucesos"),
             si_no("defensa_propia", tr("Defensa propia: defenderte de quien te ataca primero no es delito"),
                   tr("Con sí, si un atracador, un pandillero o cualquiera te ataca sin que tú le hayas tocado antes, dispararle o tumbarle no cuenta como delito, ni tampoco parar a los de un suceso callejero. "
                   "Además, si hay agentes cerca o llega una patrulla, van también a por él y no solo a por ti. No vale para los enemigos de las misiones ni para quien has atacado tú primero, "
@@ -1197,31 +1234,31 @@ def opciones(app):
                   "Solo jugando en solitario.")),
             si_no("patrullas_calle", tr("Patrullas de policía circulando por la calle"),
                   tr("Con sí, algún coche patrulla hace su ronda por las calles aunque nadie te busque, como en los servidores en línea. Ven los delitos que cometas cerca, y con las normas de tráfico activadas "
-                  "son quienes ponen las multas. Si te atacan y hay una cerca, acude. Con no, la policía solo aparece cuando te busca. En un servidor con policía común las lleva el servidor.")),
+                  "son quienes ponen las multas. Si te atacan y hay una cerca, acude. Con no, la policía solo aparece cuando te busca. En un servidor con policía común las lleva el servidor."), depende=CON_POLICIA),
             si_no("multas", tr("Multa o soborno cuando te cogen por poco"),
-                  tr("Con uno o dos niveles de búsqueda y dinero suficiente, cuando un agente te coge puedes pagar la multa en el acto, intentar sobornarle o dejarte detener. Con no, te detienen siempre, como antes.")),
+                  tr("Con uno o dos niveles de búsqueda y dinero suficiente, cuando un agente te coge puedes pagar la multa en el acto, intentar sobornarle o dejarte detener. Con no, te detienen siempre, como antes."), depende=CON_POLICIA),
             si_no("controles_pinchos", tr("Controles de carretera y bandas de pinchos"),
                   tr("Con sí, que es lo de serie, cuando te buscan mucho y vas en un vehículo la policía se adelanta mirando hacia dónde vas: corta la calle por delante con patrullas cruzadas, "
                   "y lo avisa el juego con los metros y el nombre de la calle; el control suena desde donde está. Puedes desviarte antes de llegar o romperlo a toda velocidad, "
                   "pero te hace daño y sube la búsqueda. Otras veces una patrulla tira una banda de pinchos en tu carril: cámbiate de carril o gira; si la pisas, revienta una rueda, "
-                  "el coche frena peor y no pasa de media velocidad. Los neumáticos reforzados del taller aguantan mejor. Con no, nada de esto. En un servidor con policía común no sale.")),
+                  "el coche frena peor y no pasa de media velocidad. Los neumáticos reforzados del taller aguantan mejor. Con no, nada de esto. En un servidor con policía común no sale."), depende=CON_POLICIA),
             si_no("perros_policia", tr("Perros policía"),
                   tr("Con sí, que es lo de serie, si vas a pie y te buscan mucho, la policía suelta un perro: se le oye ladrar y acercarse. Si te alcanza te muerde, vas más despacio un rato "
                   "y a veces te tira al suelo. Se le despista subiendo a un vehículo, entrando en un edificio, metiéndote en el agua o corriendo lejos hasta que se cansa; "
-                  "si llevas pienso, a veces se para a comérselo. Herirle es delito. En un servidor con policía común no sale.")),
+                  "si llevas pienso, a veces se para a comérselo. Herirle es delito. En un servidor con policía común no sale."), depende=CON_POLICIA),
             si_no("unidades_especiales", tr("Unidades especiales con el nivel de búsqueda más alto"),
                   tr("Con sí, que es lo de serie, al nivel más alto llegan furgones blindados con agentes muy armados, en el mar te persiguen lanchas de la policía, "
                   "y la policía corta con controles las carreteras que salen de la localidad: para salir hay que romperlos o despistarlos antes. Con no, el nivel más alto es como antes. "
-                  "En un servidor con policía común no sale.")),
+                  "En un servidor con policía común no sale."), depende=CON_POLICIA),
             si_no("radio_policia", tr("Radio de la policía, con un escáner o en una patrulla robada"),
                   tr("Con sí, que es lo de serie, si llevas un escáner de frecuencias, que se compra en algunas tiendas y bazares, o vas en un coche de la policía robado, cuando te buscan oyes la radio de la policía: "
                   "un chasquido de la emisora y el lector dice lo que hablan. Describen tu vehículo y su color o tu ropa, hacia dónde vas y por qué calle, y avisan de los controles, los pinchos, los refuerzos "
-                  "y de cuando te pierden. Sirve para saber dónde te buscan. Funciona también en un servidor en línea, salvo lo que lleva allí el servidor.")),
+                  "y de cuando te pierden. Sirve para saber dónde te buscan. Funciona también en un servidor en línea, salvo lo que lleva allí el servidor."), depende=CON_POLICIA),
             si_no("helicoptero_policia", tr("Helicóptero de la policía con el nivel de búsqueda más alto"),
                   tr("Con sí, al llegar al nivel 5 acude un helicóptero: se le oye llegar y dar vueltas por encima de ti, y te habla por el altavoz. Mientras te tenga localizado no puedes despistar a la policía. "
                   "Te pierde si te pegas a una fachada unos segundos o entras en un edificio, y no te reconoce si cambias de vehículo sin que te vea. Se le puede derribar con un rifle o un explosivo, "
                   "pero entonces la policía tarda el doble en olvidarte y el helicóptero se paga al ser detenido. Hace el nivel 5 bastante más difícil: por eso viene apagado. "
-                  "En un servidor con policía común no sale.")),
+                  "En un servidor con policía común no sale."), depende=CON_POLICIA),
             si_no("oficio_policia", tr("Modo: poder trabajar de policía"),
                   tr("Con sí, en las comisarías puedes ingresar en la policía y, ya de agente, empezar un turno: te dan un coche patrulla y la emisora te pasa avisos de robos, peleas, "
                   "conductores temerarios y persecuciones. Los resuelves dando el alto, reduciendo, deteniendo o multando, cobras por cada uno y asciendes. De servicio, la fuerza contra los sospechosos no es delito; "
@@ -1229,7 +1266,7 @@ def opciones(app):
             si_no("policia_guia", tr("De servicio, guía para parar a un conductor"),
                   tr("Con sí, que es lo de serie, mientras sigues a un conductor temerario el juego te dice a cuántos metros va, cuándo ya le llevas detrás con la sirena, que se está dando cuenta, "
                   "si se te aleja y, cuando para, dónde te espera y cuándo estás a su lado para pulsar Intro; y un pitido sale de su coche, más rápido cuanto más cerca. "
-                  "Con no, solo te lo dice la O cuando la pulsas. Con el oficio de policía apagado no hace nada.")),
+                  "Con no, solo te lo dice la O cuando la pulsas. Con el oficio de policía apagado no hace nada."), depende="oficio_policia"),
             si_no("caza_pistas", tr("Cazarrecompensas: pistas de los vecinos y rastro"),
                   tr("Con sí, que es lo de serie, cuando buscas a alguien del tablón de recompensas, mientras recorres la zona que marca el GPS los vecinos te dan pistas cada poco y la zona se estrecha "
                   "hasta dar con él; y cerca de su escondite oyes su rastro y te avisan. Con no, tienes que buscarle por la zona tú solo, y preguntar a la gente con la J. Vale también en un servidor en línea.")),
@@ -1256,7 +1293,8 @@ def opciones(app):
                   "Con no, todo es como antes: la basura no vale nada y desaparece. En un servidor en línea la basura y la limpieza no se pagan: se hacen de voluntario.")),
             si_no("contaminadores", tr("Gente que tira basura al agua"),
                   tr("Con sí, que es lo de serie, a veces un barco o un camión tira basura cerca del agua donde estás: lo puedes denunciar a la policía, por una recompensa, o encargarte tú. "
-                  "Va con los sucesos callejeros y con el agua limpia: si quitas uno de los dos, no sale. Solo jugando en solitario: en un servidor en línea y con amigos no ocurre.")),
+                  "Va con los sucesos callejeros y con el agua limpia: si quitas uno de los dos, no sale. Solo jugando en solitario: en un servidor en línea y con amigos no ocurre."),
+                  depende=("sucesos", "limpieza_agua")),
         ], tr("Cómo reacciona la gente, qué hace la policía cuando no te busca, cómo se pelea por los barrios y el oficio de policía.")),
         seccion(tr("Vida, reputación y consecuencias"), [
             lista_c("consecuencias", tr("Nivel de consecuencias"),
@@ -1272,13 +1310,13 @@ def opciones(app):
                   "Prisión de Monteferro, donde el tiempo corre más deprisa y se vive: el patio, el comedor, el taller que paga, presos con nombre, bandas, peleas, visitas, "
                   "redención por buena conducta y la fuga. Al salir, los contactos de la cárcel y lo que pesa en las entrevistas de trabajo. Con no, que es lo de serie, la detención "
                   "es la de siempre. En un servidor en línea no hay juicio ni cárcel: allí la detención la lleva el servidor.")),
-            Opcion(lambda: tr("Horarios: ") + {"apagado": tr("no, todo abre siempre y cada persona está siempre en su sitio, como antes"),
+            dep.marcar(Opcion(lambda: tr("Horarios: ") + {"apagado": tr("no, todo abre siempre y cada persona está siempre en su sitio, como antes"),
                                            "gente": tr("la gente: cada persona de tu vida social está en su sitio en sus horas, y libra un día a la semana"),
                                            "todo": tr("la gente y los locales: además, cada local abre y cierra a sus horas y cierra algún día")}[cfg["horarios"]],
                    ajuste=lambda d: cfg.__setitem__("horarios", OPCIONES["horarios"][(OPCIONES["horarios"].index(cfg["horarios"]) + d) % 3]),
                    ayuda=tr("Cámbialo con las flechas. Con horarios, la ficha de cada persona dice cuándo está en su sitio y qué día libra; fuera de esas horas, llámale o proponle quedar. "
                          "Con los locales, al llegar a uno cerrado el juego dice cuándo abre. Lo que pide una misión o un trabajo en curso está siempre abierto, y tus casas y negocios también. "
-                         "El primer día de la partida es lunes.")),
+                         "El primer día de la partida es lunes.")), "horarios", tr("Horarios")),
             si_no("cuerpo_cambia", tr("Un cuerpo que cambia: peso y forma física"),
                   tr("Con sí, comer mucho y moverte poco te hace ganar peso, más lento a pie y más cansado en el agua; andar, nadar y el gimnasio te ponen en forma, más rápido y "
                      "con más pegada en los golpes. La ropa te aprieta o te queda holgada, la gente lo comenta y en casa te pesas en la báscula. Con no, que es lo de serie, "
@@ -1301,22 +1339,23 @@ def opciones(app):
                      "cuándo guardaste por última vez y te pregunta si cambias sin guardar, si guardas antes en la ranura de la partida, con lo que había quedando como copia "
                      "anterior que se recupera en Cargar partida, o si lo dejas. Con no, cambias al momento sin guardar, y el juego te dice igualmente lo que queda sin guardar. "
                      "Al quitar una vida de la partida, que siempre se confirma, con sí también puedes elegir guardar ya sin ella; con no, se quita sin guardar. "
-                     "En un servidor en línea no se cambia de protagonista.")),
+                     "En un servidor en línea no se cambia de protagonista."), depende="varios_protagonistas"),
             si_no("pareja_familiar", tr("Vida sentimental apta para todos"),
                   tr("Con sí, aunque el contenido para adultos esté desactivado, en el móvil aparece Vida sentimental: personas a las que conocer, citas, regalos, ser pareja, prometeros, "
-                  "vivir juntos y una boda sencilla. Sin nada de contenido para adultos. Con no, las relaciones solo existen con el contenido para adultos activado, como antes.")),
+                  "vivir juntos y una boda sencilla. Sin nada de contenido para adultos. Con no, las relaciones solo existen con el contenido para adultos activado, como antes."),
+                  depende=D("adultos", cuando=lambda c: not c["adultos"])),
             si_no("vida_en_persona", tr("La vida social se vive en persona"),
                   tr("Con sí, las personas de tu vida social se tratan cara a cara: una cita, un regalo en mano, un beso, la noche o pedir salir, donde está esa persona, "
                   "en vuestra casa si vivís juntos, o mientras va contigo. Desde el móvil se llama, se escribe, se queda en un sitio a una hora, se manda un regalo a domicilio, "
-                  "se da dinero y se rompe. Una cita se vive yendo juntos al sitio. Con no, todo se hace desde el móvil, como antes.")),
+                  "se da dinero y se rompe. Una cita se vive yendo juntos al sitio. Con no, todo se hace desde el móvil, como antes."), depende=SENTIMENTAL),
             si_no("citas_interactivas", tr("Citas interactivas"),
                   tr("Con sí, al llegar a una cita eliges cómo pasar el rato y, si el plan cuesta algo, si pagas tú o a medias. Hasta que pagas no pasa nada: "
-                  "con Escape te vas sin gastar y el plan sigue en pie. Con no, que es lo de serie, la cita se cuenta sola, como antes. Solo jugando en solitario.")),
+                  "con Escape te vas sin gastar y el plan sigue en pie. Con no, que es lo de serie, la cita se cuenta sola, como antes. Solo jugando en solitario."), depende=SENTIMENTAL),
             si_no("separacion_divorcio", tr("Separación y divorcio realistas"),
                   tr("Con sí, que es lo de serie, si estáis casados y rompéis (tu pareja descubre que la engañas, lo dejas tú o la relación se apaga), no se borra la boda: "
                   "os separáis y seguís casados. Podéis reconciliaros, o pedir el divorcio con un abogado, de mutuo acuerdo o contencioso, y firmarlo en los juzgados, "
                   "con su coste, el reparto según vuestro régimen económico (gananciales de serie) y, a veces, una pensión. Hasta el divorcio no puedes volver a casarte. "
-                  "Con no, una ruptura es como antes, como si no os hubierais casado. En un servidor en línea, como antes.")),
+                  "Con no, una ruptura es como antes, como si no os hubierais casado. En un servidor en línea, como antes."), depende=SENTIMENTAL),
             si_no("red_social_movil", tr("La red social y la aplicación de citas del móvil"),
                   tr("Con sí, que es lo de serie, en el móvil está El Muelle, la red social de la ciudad: cotilleos, pistas de lo que pasa de verdad y lo que se dice de lo que has hecho; "
                      "publicas, ganas seguidores, fama o prestigio, y presumir de un delito lo lee también la policía. Y Brava Cita, para conocer gente: perfiles, coincidencias, "
@@ -1408,35 +1447,48 @@ def opciones(app):
                   "como Recuperado tras un cierre, y tu ranura queda como estaba. Al volver al menú principal el juego te pregunta si lo recuperas, que lo pone en su ranura "
                   "con lo que había como copia anterior, si lo dejas para más tarde, que también está en Cargar partida, o si lo descartas, por ejemplo si estabas probando "
                   "trucos que no querías guardar. Con no, como antes: va directo a la ranura de la partida, con su copia anterior.")),
+            lista_p("opciones_partida", tr("Al cargar una partida, sus opciones de juego"),
+                    {"avisar": tr("avisar si son otras que las de ahora"), "recuperar": tr("ponerlas, para jugarla como la dejaste"), "no": tr("no decir nada")},
+                    tr("Las opciones son tuyas y valen para todas tus partidas, pero cada partida guarda además las opciones de juego que tenías al guardarla: "
+                       "la dificultad, la vida realista con el hambre y la sed, la policía, el combustible y las demás de Combate y dificultad, Movimiento y conducción, "
+                       "La calle y Vida, reputación y consecuencias. Las de voz, sonido y orientación no. Con avisar, que es lo de serie, al cargarla el juego te dice cuáles "
+                       "son distintas de las de ahora, y las pones cuando quieras con la opción de debajo. Con ponerlas, se ponen solas al cargarla y te dice cuáles ha cambiado. "
+                       "Con no decir nada, juegas con las de ahora sin aviso. Una partida guardada antes de la versión 1.8.3 no tiene las suyas.")),
+            dep.marcar(Opcion(lambda: tr("Usar las opciones de juego de esta partida: {n} distintas").format(n=len(dep.pendientes(app))),
+                              lambda: dep.usar_las_de_la_partida(app),
+                              ayuda=tr("Pone las opciones de juego que tenía la partida que juegas cuando la guardaste, y dice cuáles cambia. Solo se ve con una partida cargada "
+                                       "cuyas opciones de juego son distintas de las de ahora.")),
+                       None, tr("Usar las opciones de juego de esta partida"), D(cuando=lambda c: bool(dep.pendientes(app)))),
         ], tr("Dónde se guarda cada partida.")),
         seccion(tr("Contenido para adultos"), [
-            Opcion(lambda: tr('Contenido para mayores de 18 años: {v}').format(v=(tr('activado') if cfg['adultos'] else tr('desactivado'))), ajuste=adultos,
+            dep.marcar(Opcion(lambda: tr('Contenido para mayores de 18 años: {v}').format(v=(tr('activado') if cfg['adultos'] else tr('desactivado'))), ajuste=adultos,
                    ayuda=tr("Añade relaciones sentimentales y sexuales, ligar con cualquiera, aventuras, compañía de pago, drogas y trapicheo, contado de forma sensual pero sin escenas explícitas. Todo tiene consecuencias en el ánimo, la salud, la reputación y las relaciones. Desactivado, nada de eso aparece en el juego.")),
+                       "adultos", tr("Contenido para mayores de 18 años")),
             lista("atraccion", tr("Me atraen"), tr("Con quién puedes coquetear, sea cual sea tu protagonista: no depende de si juegas con un hombre o con una mujer. "
                                                    "Con «hombres», en Vida social, en Brava Cita, en la calle y en la pista del club te salen hombres para ligar, tantos como mujeres con «mujeres»; "
                                                    "con «todos», unos y otras. A quien no te atrae se le trata como amistad: podéis quedar, tomar algo o salir, pero sin coqueteo. "
-                                                   "Si con una protagonista quieres ligar con hombres, pon aquí «hombres» o «todos».")),
+                                                   "Si con una protagonista quieres ligar con hombres, pon aquí «hombres» o «todos»."), depende=SENTIMENTAL),
             si_no("social_solo_atrae", tr("En Vida social, solo quien me atrae"),
                   tr("Con no, que es lo de serie, en Vida social sale todo el mundo y quien no te atrae es una amistad, para tomar algo o salir. "
                   "Con sí, solo sale quien te atrae según Me atraen: a quien no, ni se le ve, ni te llama ni te invita, aunque ya os conocierais. Tu pareja y quien vive contigo salen siempre. "
-                  "A quien no te interese también lo puedes quitar de tu móvil, sea quien sea.")),
+                  "A quien no te interese también lo puedes quitar de tu móvil, sea quien sea."), depende=SENTIMENTAL),
             lista("mi_genero", tr("Soy"), tr("Sirve para saber a quién le puedes gustar: a la gente de la calle y de la pista del club le gustan unos los hombres, otros las mujeres y otros los dos, "
                                              "y en Brava Cita cada perfil dice a quién busca. Si prefieres no decirlo, en la calle le puedes gustar a cualquiera, y en Brava Cita cuenta "
-                                             "el de tu protagonista. No cambia quién te atrae a ti: eso es Me atraen.")),
+                                             "el de tu protagonista. No cambia quién te atrae a ti: eso es Me atraen."), depende=SENTIMENTAL),
             si_no("pareja_convive", tr("Vida en pareja: poder pedirle a tu pareja que se venga a vivir contigo"),
                   tr("Con sí, en la ficha de tu pareja aparece la opción de pedirle que se mude a una de tus casas. Cada persona decide: unas aceptan cuando la relación va bien, y otras no dejan su casa por nadie. "
                   "Si acepta, te la encuentras en casa, cocina para los dos o te pide que cocines tú, te pide cosas de vez en cuando y nota si no apareces. Puedes pedirle que se vaya. "
-                  "Con no, que es como viene, cada uno sigue en su casa. Los planes nuevos en pareja no dependen de esta opción. Solo jugando en solitario.")),
+                  "Con no, que es como viene, cada uno sigue en su casa. Los planes nuevos en pareja no dependen de esta opción. Solo jugando en solitario."), depende="adultos"),
             si_no("noche_por_pasos", tr("La noche con alguien, paso a paso"),
                   tr("Con sí, cuando pasas la noche con alguien decides tú qué haces en cada momento y la otra persona responde. Fijarte en lo que quiere, y parar si te lo pide, es lo que hace que salga bien. "
-                  "Se sigue contando de forma sensual, sin escenas explícitas. Con no, la noche se cuenta en un par de frases, como antes.")),
+                  "Se sigue contando de forma sensual, sin escenas explícitas. Con no, la noche se cuenta en un par de frases, como antes."), depende="adultos"),
             si_no("escenas_directas", tr("Escenas privadas con lenguaje directo"),
                   tr("Con sí, antes de la noche la otra persona te propone pasarla juntos y tú dices que sí o que no; luego hay un momento a solas, que con cada persona de tu vida social puede ser uno de sus relatos, "
                   "y se cuenta con un lenguaje más directo, siempre consentido y sin descripciones gráficas. Puedes pedir una pausa o terminar cuando quieras, y si te pide preservativo y no llevas, lo dejáis para otro día. "
-                  "Con la noche paso a paso, también se juega. Con no, que es como viene, la noche se cuenta como siempre. Solo jugando en solitario.")),
+                  "Con la noche paso a paso, también se juega. Con no, que es como viene, la noche se cuenta como siempre. Solo jugando en solitario."), depende="adultos"),
             si_no("minijuego_laboratorio", tr("El laboratorio, con su minijuego"),
                   tr("Con sí, cada tanda del laboratorio clandestino se juega: un minijuego de oído en el que mantienes un tono igualado a otro, y cuanto mejor lo haces, más unidades sacas. "
-                  "Con no, la tanda sale al momento, normal, y sin peligro de que arda. El material, el olor que pueden notar los vecinos y lo demás siguen igual.")),
+                  "Con no, la tanda sale al momento, normal, y sin peligro de que arda. El material, el olor que pueden notar los vecinos y lo demás siguen igual."), depende="adultos"),
         ], tr("Activa o desactiva los temas para mayores de 18 años.")),
         __import__("juego.menus_trucos", fromlist=["x"]).seccion_opciones(seccion, si_no),
         Opcion(tr("Mods: activar o desactivar"), lambda: __import__("juego.gestor_mods", fromlist=["x"]).menu(app),
@@ -1449,7 +1501,7 @@ def opciones(app):
                   "misma salud, mismas armas y misma misión. Entra con tu identidad de siempre, sin pedirte nada. Escape deja de esperar. "
                   "Con no, como antes: vuelves al menú principal y entras tú a mano.")),
             numero("reconectar_minutos", tr("Minutos que se espera como mucho a que vuelva el servidor"), 1, 120, 1,
-                   tr("De 1 a 120. Pasado ese tiempo sin que el servidor vuelva, el juego deja de intentarlo, lo dice y sale al menú principal. De serie, 10.")),
+                   tr("De 1 a 120. Pasado ese tiempo sin que el servidor vuelva, el juego deja de intentarlo, lo dice y sale al menú principal. De serie, 10."), depende="reconectar"),
         ], tr("Qué hace el juego cuando el servidor en el que juegas se reinicia o se corta la conexión.")),
         Opcion(tr("Actualizaciones"), lambda: __import__("juego.menus_actualizar", fromlist=["x"]).opciones(app),
                ayuda=tr("Buscar una versión nueva del juego e instalarla, y elegir de dónde se actualiza: el servidor del juego, GitHub, los dos o una dirección tuya.")),
@@ -1478,7 +1530,11 @@ def opciones(app):
                                                               ayuda=tr("Deja todas las opciones como vienen con el juego, después de preguntarte. Se conservan tu idioma, tus servidores y tu nombre en la red.")),
                                                        Opcion(tr("Volver"), lambda: app.cerrar(principal_), ayuda=tr("Cierra las opciones. También sirve Escape."))],
                       al_cerrar=cfg.guardar, intro=tr("Las opciones están agrupadas por secciones. Pulsa Intro para entrar en una"))
-    app.abrir(principal_)
+    reg.preparar(secciones)
+    principal_.registro = reg
+    if abrir:
+        app.abrir(principal_)
+    return principal_
 
 
 # ========================================================================== intro

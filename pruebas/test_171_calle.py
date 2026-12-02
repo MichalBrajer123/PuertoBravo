@@ -957,7 +957,8 @@ def test_las_opciones_estan_en_el_menu_con_su_ayuda(robot):
     m.i = next(k for k, o in enumerate(m.opciones) if _texto(o).startswith("La calle"))
     robot.tecla(pygame.K_RETURN)
     calle = robot.app.pila[-1]
-    assert calle is not m and len(calle.opciones) == len(serie) + 2         # más «Qué sucesos callejeros salen» y Volver
+    # más «Qué sucesos callejeros salen» y Volver, y menos la guía del policía, que sin el oficio de policía no se ve (1.8.3)
+    assert calle is not m and len(calle.opciones) == len(serie) + 2 - 1
     for o in calle.opciones[:-1]:
         assert o.ayuda and len(o.ayuda) > 80, _texto(o)
     assert _texto(calle.opciones[-1]) == "Volver"

@@ -39,6 +39,10 @@
 " (administra)": [
 "servidor/nucleo.py"
 ],
+" (ahora sin efecto)": [
+"juego/opciones_dep.py",
+"juego/opciones_dep.py"
+],
 " (dentro)": [
 "servidor/nucleo.py"
 ],
@@ -2213,6 +2217,10 @@
 "juego/menus_extra.py",
 "juego/sistemas.py"
 ],
+", en {s}": [
+"juego/opciones_dep.py",
+"juego/opciones_dep.py"
+],
 ", en {vehiculo}": [
 "editor/esquema.py"
 ],
@@ -2622,6 +2630,9 @@
 ". Empleo de confianza": [
 "juego/menus_honrado.py"
 ],
+". En Opciones": [
+"juego/opciones_dep.py"
+],
 ". En el pedido": [
 "juego/domicilio.py"
 ],
@@ -2636,6 +2647,9 @@
 ],
 ". En un servidor en línea no cuentan": [
 "juego/menus_honrado.py"
+],
+". En {s}": [
+"juego/opciones_dep.py"
 ],
 ". Eres administrador": [
 "juego/menus_enlinea.py"
@@ -2902,7 +2916,8 @@
 "juego/trucos.py"
 ],
 ". {v} de {len}": [
-"juego/menus.py"
+"juego/menus.py",
+"juego/opciones_dep.py"
 ],
 ". ¡Iba de farol!": [
 "juego/ocio_poquer.py"
@@ -5199,6 +5214,9 @@
 "Al cargar una partida anterior": [
 "editor/esquema.py"
 ],
+"Al cargar una partida, sus opciones de juego": [
+"juego/menus_juego.py"
+],
 "Al casino. Así que el dinero de los recibos se blanquea en la ruleta. Buen trabajo, Dani.": [
 "data/mods/bahia_del_ocaso.json"
 ],
@@ -6719,6 +6737,9 @@
 "Aparcar aquí es una lotería. Y nunca toca.": [
 "juego/respuestas_datos1.py"
 ],
+"Aparece 1 opción más en esta sección": [
+"juego/opciones_dep.py"
+],
 "Aparece cerca un maletín que buscar.": [
 "juego/menus_trucos.py"
 ],
@@ -6749,6 +6770,9 @@
 ],
 "Aparecen {n} cerca de ti.": [
 "juego/menus_trucos.py"
+],
+"Aparecen {n} opciones más en esta sección": [
+"juego/opciones_dep.py"
 ],
 "Aparecer en otro sitio": [
 "juego/catalogo_sonidos.py"
@@ -10434,6 +10458,12 @@
 "juego/encuentros.py",
 "data/datos/adultos.json"
 ],
+"Buscar una opción": [
+"juego/menus_juego.py"
+],
+"Buscar una opción. Escribe una palabra de su nombre o de lo que hace": [
+"juego/opciones_dep.py"
+],
 "Buscar una versión nueva del juego e instalarla, y elegir de dónde se actualiza: el servidor del juego, GitHub, los dos o una dirección tuya.": [
 "juego/menus_juego.py"
 ],
@@ -10858,6 +10888,9 @@
 ],
 "Cada oleada trae uno más. En duro, uno más en todas.": [
 "editor/esquema.py"
+],
+"Cada opción se cambia aquí mismo con las flechas izquierda y derecha, o con Intro, y F1 la explica. Al final de cada una se dice en qué sección está": [
+"juego/opciones_dep.py"
 ],
 "Cada orden vale en español y en inglés: ayuda o help, jugadores o players, expulsar o kick, apagar o shutdown...": [
 "servidor/nucleo.py"
@@ -11612,6 +11645,9 @@
 ],
 "Cambia tu fama": [
 "juego/catalogo_sonidos.py"
+],
+"Cambian las opciones que se ven en esta sección": [
+"juego/opciones_dep.py"
 ],
 "Cambiar a la vida de {n}. El cambio no guarda tu partida. {estado} ¿Cómo quieres cambiar?": [
 "juego/menus_vida_prot.py"
@@ -17552,6 +17588,9 @@
 "Contenido para adultos: ": [
 "juego/menus_enlinea.py"
 ],
+"Contenido para mayores de 18 años": [
+"juego/menus_juego.py"
+],
 "Contenido para mayores de 18 años (issue 51): los arquetipos de las sustancias de adultos.json y cómo se pasa cada efecto. Solo se usa con la opción activada. Todo es inventado para el juego: no son dosis, ni efectos reales, ni consejos. Cada sustancia dice su arquetipo; un mod puede añadir arquetipos o cambiarlos por id.": [
 "data/datos/sustancias.json"
 ],
@@ -19247,6 +19286,7 @@
 "juego/menus_juego.py"
 ],
 "Cómo conduce el piloto del GPS": [
+"juego/menus_juego.py",
 "juego/menus_juego.py"
 ],
 "Cómo conduce el piloto del GPS: normal, con prisa, con mucha prisa o temerario": [
@@ -20413,6 +20453,12 @@
 "De esta estación no sale ningún tren que puedas conducir.": [
 "juego/ferrocarril.py"
 ],
+"De esta opción depende {hijas}: según cómo la pongas, aparece o se oculta en el menú.": [
+"juego/opciones_dep.py"
+],
+"De esta opción dependen {hijas}: según cómo la pongas, aparecen o se ocultan en el menú.": [
+"juego/opciones_dep.py"
+],
 "De goma. Los charcos ya no son problema.": [
 "data/datos/vida.json"
 ],
@@ -21509,6 +21555,9 @@
 ],
 "Depende de para qué. Dime.": [
 "juego/respuestas_datos2.py"
+],
+"Depende de {madres}: cuando según cómo la tengas no tiene efecto, no se ve en el menú, salvo que en Opciones pidas mostrar también las que ahora no tienen efecto.": [
+"juego/opciones_dep.py"
 ],
 "Dependencia que crea cada toma": [
 "editor/esquema.py"
@@ -33450,6 +33499,9 @@
 "Escribe una orden de las de la consola y pulsa Intro: ayuda las dice todas. Por ejemplo jugadores, aviso y un texto, expulsar y un nombre, invitar, guardar o copia. La respuesta sale en el registro.": [
 "panel_servidor/ventana.py"
 ],
+"Escribe una palabra, como hambre, policía o radio, y salen las opciones de todas las secciones que la tienen en su nombre o en su explicación. Cada una se cambia allí mismo y dice en qué sección está. Encuentra también las que ahora no se ven porque no tienen efecto.": [
+"juego/menus_juego.py"
+],
 "Escribe y pulsa Intro para publicar. Escape para no publicar nada.": [
 "juego/menus_vida_prot.py"
 ],
@@ -34260,6 +34312,12 @@
 ],
 "Esta partida se guarda desde ahora en la ranura {r}.": [
 "juego/menus_juego.py"
+],
+"Esta partida se guardó con una opción de juego distinta de la de ahora: {texto}.": [
+"juego/opciones_dep.py"
+],
+"Esta partida se guardó con {n} opciones de juego distintas de las de ahora: {texto}.": [
+"juego/opciones_dep.py"
 ],
 "Esta ronda, {p} puntos. Llevas {t}.": [
 "juego/ocio_juegos.py"
@@ -40604,6 +40662,9 @@
 "Hecho: refuerzo de nivel {refuerzo} de {entero}. Puertas, vigías y gente del barrio pagada para avisar. Defensa: {int} de 100.": [
 "juego/reconquista.py"
 ],
+"Hecho: {texto}.": [
+"juego/opciones_dep.py"
+],
 "Hecho: {v}, con {nombre}.{extra}": [
 "juego/menus_juego.py"
 ],
@@ -41096,6 +41157,7 @@
 "juego/locales.py"
 ],
 "Horarios": [
+"juego/menus_juego.py",
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema.py"
@@ -42297,6 +42359,7 @@
 "editor/esquema_aliento_motos.py"
 ],
 "Idioma de las voces grabadas": [
+"juego/menus_juego.py",
 "juego/menus_juego.py"
 ],
 "Idioma del servidor": [
@@ -47978,6 +48041,9 @@
 "Las obras del Polígono": [
 "data/datos/vida.json"
 ],
+"Las opciones de juego ya son las de esta partida, o no hay ninguna partida cargada de una ranura con sus opciones guardadas.": [
+"juego/opciones_dep.py"
+],
 "Las opciones están agrupadas por secciones. Pulsa Intro para entrar en una": [
 "juego/menus_juego.py"
 ],
@@ -47986,6 +48052,9 @@
 ],
 "Las opciones que piden reiniciar lo dicen en su ayuda, con Control+H. Control+Tabulador cambia de pestaña.": [
 "panel_servidor/configuracion.py"
+],
+"Las opciones son tuyas y valen para todas tus partidas, pero cada partida guarda además las opciones de juego que tenías al guardarla: la dificultad, la vida realista con el hambre y la sed, la policía, el combustible y las demás de Combate y dificultad, Movimiento y conducción, La calle y Vida, reputación y consecuencias. Las de voz, sonido y orientación no. Con avisar, que es lo de serie, al cargarla el juego te dice cuáles son distintas de las de ahora, y las pones cuando quieras con la opción de debajo. Con ponerlas, se ponen solas al cargarla y te dice cuáles ha cambiado. Con no decir nada, juegas con las de ahora sin aviso. Una partida guardada antes de la versión 1.8.3 no tiene las suyas.": [
+"juego/menus_juego.py"
 ],
 "Las palabras no arreglan nada.": [
 "juego/respuestas_datos2.py"
@@ -57662,6 +57731,9 @@
 "Mostrar interés: todavía es pronto": [
 "editor/esquema.py"
 ],
+"Mostrar también las opciones que ahora no tienen efecto": [
+"juego/menus_juego.py"
+],
 "Mote": [
 "editor/esquema_policia.py"
 ],
@@ -57741,6 +57813,9 @@
 ],
 "Motor de moto eléctrica": [
 "juego/catalogo_sonidos.py"
+],
+"Motor de sonido": [
+"juego/menus_juego.py"
 ],
 "Motor de sonido: {v}": [
 "juego/menus_juego.py"
@@ -57824,6 +57899,9 @@
 ],
 "Mucha suerte si juegas. Pero con cabeza, ¿eh?": [
 "juego/respuestas_datos2.py"
+],
+"Muchas opciones solo tienen efecto según cómo tengas otra: la respiración al cansarte, si te cansas al correr; la guía del policía, si puedes trabajar de policía; las del contenido para adultos, si está activado. Con no, que es lo de serie, esas opciones no se ven mientras no tienen efecto, y aparecen al momento en cuanto cambias la opción de la que dependen; el menú dice cuántas aparecen o se ocultan, y no pierden lo que tenías elegido. Con sí, se ven todas, y las que ahora no tienen efecto lo dicen. La ayuda F1 de cada opción dice de cuál depende o cuáles dependen de ella.": [
+"juego/menus_juego.py"
 ],
 "Muchas voces que hablan bajito a la vez y pies que se arrastran: un grupo te sigue por el museo.": [
 "juego/catalogo_sonidos.py"
@@ -59174,6 +59252,9 @@
 "Ninguna": [
 "juego/vida.py"
 ],
+"Ninguna opción tiene {texto} en el nombre ni en la explicación. Prueba con otra palabra, o con menos letras.": [
+"juego/opciones_dep.py"
+],
 "Ninguna otra localidad tiene estación de autobuses. Para salir de aquí, prueba el tren o tu propio vehículo.": [
 "juego/menus_lugares.py"
 ],
@@ -59788,6 +59869,7 @@
 ],
 "No has escrito nada.": [
 "juego/menus_juego.py",
+"juego/opciones_dep.py",
 "juego/vida_protagonista.py"
 ],
 "No has hecho nada grave, pero hay cosas que pesan igual.": [
@@ -62594,6 +62676,9 @@
 "juego/registro.py",
 "editor/esquema_justicia.py"
 ],
+"Opciones con {texto}: {n}": [
+"juego/opciones_dep.py"
+],
 "Opciones entre las que elige": [
 "editor/esquema.py"
 ],
@@ -63845,6 +63930,9 @@
 ],
 "Para jugar con amigos, empieza o carga tu partida, abre el móvil con la tecla M y entra en Jugar con amigos. Desde ahí puedes abrir tu partida, con o sin contraseña, y darles tu dirección, o unirte a la de un amigo.": [
 "juego/menus_juego.py"
+],
+"Para jugarla como entonces, en Opciones, Partidas guardadas, elige Usar las opciones de juego de esta partida.": [
+"juego/opciones_dep.py"
 ],
 "Para la cara y las manos cuando no hay ducha cerca.": [
 "juego/compra.py",
@@ -66710,6 +66798,9 @@
 ],
 "Pone el servidor en marcha. También con F5.": [
 "panel_servidor/ventana.py"
+],
+"Pone las opciones de juego que tenía la partida que juegas cuando la guardaste, y dice cuáles cambia. Solo se ve con una partida cargada cuyas opciones de juego son distintas de las de ahora.": [
+"juego/menus_juego.py"
 ],
 "Pone lo recuperado en la ranura de su partida, o en la primera libre, y sigues jugando desde ahí. Lo que había en la ranura queda como copia anterior. Pide confirmación.": [
 "juego/recuperado.py"
@@ -70587,6 +70678,7 @@
 "juego/menus_enlinea.py"
 ],
 "Qué sucesos callejeros salen": [
+"juego/menus_juego.py",
 "juego/menus_juego.py",
 "juego/menus_juego.py"
 ],
@@ -75101,6 +75193,12 @@
 "Se nota la temporada siguiente.": [
 "editor/esquema_estadio_universidad.py"
 ],
+"Se oculta 1 opción que ya no tiene efecto": [
+"juego/opciones_dep.py"
+],
+"Se ocultan {n} opciones que ya no tienen efecto": [
+"juego/opciones_dep.py"
+],
 "Se ocupa de la gente": [
 "editor/esquema_golpes.py"
 ],
@@ -75228,6 +75326,9 @@
 ],
 "Se pone también a helicópteros y avionetas": [
 "editor/esquema.py"
+],
+"Se ponen las opciones de juego que tenía esta partida al guardarla: {texto}.": [
+"juego/opciones_dep.py"
 ],
 "Se premia por las últimas cifras que coinciden con el número que sale: la última, el reintegro, {v} euros; las dos últimas, {v2}; las tres, {v3}; las cuatro, {v4}; y las cinco, el bote, que crece cada día que nadie lo acierta.": [
 "juego/loteria.py"
@@ -75760,6 +75861,9 @@
 ],
 "Segunda oportunidad": [
 "juego/extras2.py"
+],
+"Segunda salida, para grabar o retransmitir": [
+"juego/menus_juego.py"
 ],
 "Segunda salida, para grabar o retransmitir: {nombre}": [
 "juego/menus_juego.py"
@@ -78529,6 +78633,9 @@
 ],
 "Sonido en bucle que emite. Sin valor, usa el de su tipo.": [
 "editor/esquema.py"
+],
+"Sonido holgado, para equipos donde el audio da chasquidos o cortes": [
+"juego/menus_juego.py"
 ],
 "Sonido holgado, para equipos donde el audio da chasquidos o cortes: {v}": [
 "juego/menus_juego.py"
@@ -90437,6 +90544,12 @@
 "Usar la voz de Windows en lugar del lector de pantalla": [
 "juego/menus_juego.py"
 ],
+"Usar las opciones de juego de esta partida": [
+"juego/menus_juego.py"
+],
+"Usar las opciones de juego de esta partida: {n} distintas": [
+"juego/menus_juego.py"
+],
 "Usar también las teclas cambiadas en los menús y los diálogos: {v}": [
 "juego/menus_juego.py"
 ],
@@ -90772,6 +90885,9 @@
 ],
 "Vale tanto si rompes tú como si te deja. Mientras dura, corta al charlar, cuelga si llamas, no contesta a lo que escribes y dice que no a los gestos, a las citas y a volver. Luego se puede ir recuperando la confianza. Con cero, nada de rencor.": [
 "editor/esquema.py"
+],
+"Vale una palabra o un trozo: por ejemplo hambre, policía, radio o respiración. Da igual escribirlo con tildes o sin ellas, y en mayúsculas o en minúsculas. Con varias palabras, salen las opciones que las tienen todas. Busca en todas las secciones, también las opciones que ahora no tienen efecto.": [
+"juego/opciones_dep.py"
 ],
 "Vale una palabra o un trozo: por ejemplo sirena, puerta o policía. Da igual escribirlo con tildes o sin ellas, y en mayúsculas o en minúsculas. Con varias palabras, salen los sonidos que las tienen todas.": [
 "juego/menus_juego.py"
@@ -92643,6 +92759,8 @@
 "juego/ocio.py",
 "juego/ocio.py",
 "juego/ocio_poquer.py",
+"juego/opciones_dep.py",
+"juego/opciones_dep.py",
 "juego/sistemas.py",
 "juego/tactica.py",
 "juego/tactica.py",
@@ -92980,6 +93098,9 @@
 ],
 "Vuelve a las categorías de trucos. También sirve Escape.": [
 "juego/menus_trucos.py"
+],
+"Vuelve a las opciones. También sirve Escape.": [
+"juego/opciones_dep.py"
 ],
 "Vuelve a leer el estado, los jugadores, las cuentas y las invitaciones.": [
 "panel_servidor/ventana.py"
@@ -95238,6 +95359,9 @@
 ],
 "avisa a todos, lo guarda todo y para el servidor": [
 "servidor/nucleo.py"
+],
+"avisar si son otras que las de ahora": [
+"juego/menus_juego.py"
 ],
 "aviso ": [
 "panel_servidor/ventana.py"
@@ -101021,6 +101145,9 @@
 "no caduca": [
 "juego/compra.py"
 ],
+"no decir nada": [
+"juego/menus_juego.py"
+],
 "no entra: solo se juega con los datos de una versión de verdad": [
 "servidor/opciones.py"
 ],
@@ -101594,6 +101721,9 @@
 ],
 "poner una mina": [
 "juego/trucos_mundo.py"
+],
+"ponerlas, para jugarla como la dejaste": [
+"juego/menus_juego.py"
 ],
 "ponerte a cubierto tras una pared o un vehículo parado, o salir. A cubierto te alcanzan mucho menos; si te mueves, sales": [
 "juego/ayuda.py"
@@ -104368,6 +104498,12 @@
 "{animal} sigue en las vías.": [
 "data/datos/ferrocarril.json"
 ],
+"{antes}, en lugar de {ahora}": [
+"juego/opciones_dep.py"
+],
+"{antes}; ahora, {ahora}": [
+"juego/opciones_dep.py"
+],
 "{apodo} baja la voz: {plan}. {desc}": [
 "juego/menus_justicia.py"
 ],
@@ -104494,6 +104630,9 @@
 ],
 "{a} euros y {b} por punto de daño": [
 "editor/esquema_talleres.py"
+],
+"{a} y {b}": [
+"juego/opciones_dep.py"
 ],
 "{a}, {b} y {c}": [
 "editor/esquema_ocio.py",
@@ -112308,6 +112447,10 @@
 ],
 "«{nombre}», con {n} sonidos": [
 "herramientas/generar_datos.py"
+],
+"«{n}»": [
+"juego/opciones_dep.py",
+"juego/opciones_dep.py"
 ],
 "«{pide}». La agenda de mañana: {agenda}.": [
 "juego/menus_taller.py"

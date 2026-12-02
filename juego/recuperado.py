@@ -42,6 +42,8 @@ def guardar(p, motivo="fallo"):
     d["fecha"] = time.strftime("%d/%m/%Y %H:%M")
     d["resumen"] = tr('{len} misiones, {dinero} euros, día {dia}').format(len=len(p.completadas), dinero=p.j.dinero, dia=p.dia) + (tr(", con trucos") if p.trucos_marcada() else "")
     d["id_partida"] = mj.id_partida(p)
+    from . import opciones_dep
+    d["opciones_juego"] = opciones_dep.foto(p.cfg)               # sus opciones de juego, como en una ranura (1.8.3)
     r = getattr(p, "ranura", None)
     d["recuperado_de"] = r if r in mj.NUMERADAS else ""
     d["recuperado_motivo"] = motivo

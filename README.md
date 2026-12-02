@@ -169,6 +169,18 @@ Los números y las frases sueltas de cada parte son una sección de un solo elem
 
 Los mods se mezclan encima por identificador: un elemento con un `id` que ya existe sustituye al de serie y uno nuevo se añade; los mapas, igual; los lugares se colocan al final, cuando ya están todas las localidades. Un mod con `"info": {"sin_conexion": true}` (en el editor, Solo se juega sin conexión), como Rocaviva, apunta sus mapas, lugares, misiones, armas y vehículos en `solo_sin_conexion`: no se mandan al servidor ni entran en la huella del mundo, y en un servidor no se puede ir a ellos. Lo mismo pasa con las armas de los trucos.
 
+### Opciones que dependen de otra (1.8.3)
+
+Las opciones de juego van en `juego/config.py` (`POR_DEFECTO` y, si son de varios valores, `OPCIONES`) y se enseñan en `menus_juego.opciones`, cada una en su sección, con su ayuda F1. Si una opción solo tiene efecto según otra, decláralo con `depende=` en su constructor (`si_no`, `lista`, `lista_p`, `lista_c`, `numero`, `vol`); el menú la oculta mientras no tiene efecto, la enseña al momento cuando cambia su madre (diciendo cuántas aparecen o se ocultan) y su valor guardado no se toca:
+
+```python
+si_no("policia_guia", tr("De servicio, guía..."), tr("Ayuda..."), depende="oficio_policia")          # con la madre activada
+si_no("contaminadores", tr("..."), tr("..."), depende=("sucesos", "limpieza_agua"))                   # con todas activadas
+lista_p("respiracion_volumen", ..., depende=D("aguante_correr", cuando=lambda c: c["aguante_correr"] != "sin"))
+```
+
+`D` es `opciones_dep.Depende(*madres, cuando=None, cadena=True)`: las madres son claves de configuración y `cuando(cfg)` decide si tiene efecto; si una madre a su vez no tiene efecto, la hija tampoco (para una condición con «o», `cadena=False`). Una opción hecha a mano se marca con `dep.marcar(Opcion(...), clave, nombre, depende)`. No hace falta escribir nada más: la ayuda F1 de la madre y la de la hija dicen solas quién depende de quién, el buscador de Opciones la encuentra y, con «Mostrar también las opciones que ahora no tienen efecto», se ve con la marca «ahora sin efecto». Si la opción cambia las reglas del juego, añádela a `opciones_dep.FOTO`: viaja con la partida guardada, y al cargarla se avisa si las de ahora son otras.
+
 ### Traducir el juego
 
 Todo texto que oye el jugador se escribe en español dentro de `tr("...")` (o `es("...")` en lo que dice el servidor), con huecos con nombre (`tr("Tienes {dinero} euros").format(dinero=...)`); nunca textos dobles en el código. Los datos se escriben en español y `i18n.traducir_datos` los traduce al cargarlos. Cada idioma es una carpeta en `data/idiomas` con `textos.json` (el catálogo: frase española, traducción) y `palabras.json` (plurales, la hora, los nombres...). El flujo:

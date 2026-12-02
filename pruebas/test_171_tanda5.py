@@ -1600,6 +1600,7 @@ def test_las_opciones_nuevas_y_su_valor_de_serie(robot):
         o = _opcion(calle, empieza)
         assert _texto(o).endswith(": " + valor) and len(o.ayuda) > 120
     robot.app.cerrar(calle)
+    robot.app.cfg["adultos"] = True                    # desde la 1.8.3, sin el contenido para adultos no se ve: no tiene efecto
     _elegir(robot, "Contenido para adultos")
     o = _opcion(robot.app.pila[-1], "Vida en pareja")
     assert _texto(o).endswith(": no") and "Cada persona decide" in o.ayuda
