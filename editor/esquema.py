@@ -1642,6 +1642,8 @@ from . import esquema_foro_183    # noqa: E402  (las mejoras del foro de la 1.8.
 esquema_foro_183.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_aliento_motos  # noqa: E402  (1.8.3: cansarse al correr, caerse de la moto y el casco, y las puertas de los pasajeros)
 esquema_aliento_motos.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_agenda_ayudas  # noqa: E402  (1.8.3: la agenda del móvil, las ideas para ahora, los marcadores, la velocidad fija, la ráfaga, el enemigo fijado y los colores de la ventana)
+esquema_agenda_ayudas.aplicar(ESQUEMAS, SECCIONES)
 
 # Pestañas del formulario de lugar: así cada página tiene pocas letras de acceso y ninguna se repite.
 for _cp in ESQUEMAS["lugar"]["campos"]:
