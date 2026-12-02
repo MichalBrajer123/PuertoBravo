@@ -172,6 +172,9 @@ POR_DEFECTO = {
     "justicia_carcel": False,      # el juicio y la cárcel (1.8.1): fianza, abogado, juicio vivido, la vida en Monteferro, fugas y contactos; con no, la detención de siempre
     "ceder_negocios": True,        # ceder un negocio tuyo y devolverlo a como estaba, con su recompensa (issue 74, 1.8.2, ceder.py)
     "separacion_divorcio": True,   # al romper un matrimonio, separación y divorcio con su reparto; con no, como antes (1.8.2, divorcio.py)
+    "tener_hijos": False,          # los hijos de las parejas (1.8.3, issue 78, familia.py): embarazo o adopción, crianza, custodia
+    "familia_ritmo": "normal",     # cuánto duran el embarazo y las etapas de los hijos: normal, rapido o lento (familia.py)
+    "familia_cuidados": "normal",  # cuánto te necesitan tus hijos: normal, poco, mucho o nada (familia.py)
     "guardias_robo": False,        # los vigilantes de una misión de sigilo te persiguen al coger lo que guardaban (1.8.2, robo_guardias.py)
     "vida_iglesias": True,         # la vida en las iglesias (1.8.1): misa, confesión, fiestas, coro, boda por la iglesia y, por el lado oscuro, el cepillo y la congregación
     "trabajos_mundo": True,        # la mina de Monteferro, el campo de Villaseca con su parcela y el ferry a las islas (1.8.1, trabajos_mundo.py)
@@ -216,6 +219,8 @@ OPCIONES = {
     "respiracion_volumen": ["normal", "baja", "alta", "apagada"],
     "respiracion_frecuencia": ["normal", "lenta", "rapida"],
     "caidas_moto": ["normal", "leve", "realista", "sin"],
+    "familia_ritmo": ["normal", "rapido", "lento"],
+    "familia_cuidados": ["normal", "poco", "mucho", "nada"],
     "ia_servicio": ["auto", "local", "gemini", "otro", "openai", "anthropic"],
 }
 

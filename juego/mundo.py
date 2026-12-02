@@ -136,6 +136,9 @@ SECCIONES_MEJORAS = ("ceder_negocio", "robo_guardias", "separacion", "regimenes_
 SECCIONES_FORO_183 = ("detenidos_banda", "astillero", "mejoras_barco", "espectaculos", "salas_espectaculo", "funciones", "funeraria")
 # Cansarse al correr, caerse de la moto y las puertas de los pasajeros (aliento_motos.json, 1.8.3): aliento.py, motos.py y pasajeros.py
 SECCIONES_ALIENTO_MOTOS = ("aliento", "caidas_moto", "puertas_pasajeros")
+# Los hijos (familia.json, familia.py, 1.8.3): los números, las frases y los nombres de ejemplo, las etapas por las que
+# crece un hijo y los momentos que se viven con él
+SECCIONES_FAMILIA = ("familia", "etapas_familia", "momentos_familia")
 # Los trucos (trucos.json, trucos.py, 1.8.2): los números y las frases, las categorías, la lista de trucos y sus armas. Un mod
 # puede quitar un truco ("disponible": false) o cambiar sus cantidades y textos, pero no añadir código
 SECCIONES_TRUCOS = ("ajustes_trucos", "categorias_trucos", "trucos", "armas_trucos")
@@ -425,6 +428,13 @@ def cargar_datos(con_mods=True, traducir=True):
         v = alm.get(clave, [])
         d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
     try:
+        fam = _leer_json(os.path.join(rutas.DATOS, "familia.json"))
+    except (OSError, ValueError):
+        fam = {}                                               # unos datos antiguos, sin el archivo: los hijos valen lo de serie
+    for clave in SECCIONES_FAMILIA:
+        v = fam.get(clave, [])
+        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
+    try:
         mej = _leer_json(os.path.join(rutas.DATOS, "mejoras_foro.json"))
     except (OSError, ValueError):
         mej = {}                                               # unos datos antiguos, sin el archivo: ceder, los guardias y el divorcio valen lo de serie
@@ -488,7 +498,7 @@ def cargar_datos(con_mods=True, traducir=True):
                 apuntar_sin_conexion(d, mod)
             for nuevo in mod.get("gente", []) if isinstance(mod.get("gente", []), list) else []:      # las listas de la gente se suman, o se sustituyen si el mod lo pide
                 d["gente"] = [gente.fusionar_gente(d["gente"][0] if d["gente"] else {}, nuevo)]
-            for clave in ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO + SECCIONES_ACUSTICA + SECCIONES_LIMPIEZA + SECCIONES_IGLESIAS + SECCIONES_ESTADIO + SECCIONES_TRABAJOS_MUNDO + SECCIONES_MUSEOS + SECCIONES_JUSTICIA + SECCIONES_TALLERES + SECCIONES_TACTICA + SECCIONES_BANDA_PROPIA + SECCIONES_VEHICULOS_CALLE + SECCIONES_VIDA_PROT + SECCIONES_MEJORAS + SECCIONES_TRUCOS + SECCIONES_FORO_183 + SECCIONES_ALIENTO_MOTOS:
+            for clave in ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO + SECCIONES_ACUSTICA + SECCIONES_LIMPIEZA + SECCIONES_IGLESIAS + SECCIONES_ESTADIO + SECCIONES_TRABAJOS_MUNDO + SECCIONES_MUSEOS + SECCIONES_JUSTICIA + SECCIONES_TALLERES + SECCIONES_TACTICA + SECCIONES_BANDA_PROPIA + SECCIONES_VEHICULOS_CALLE + SECCIONES_VIDA_PROT + SECCIONES_MEJORAS + SECCIONES_TRUCOS + SECCIONES_FORO_183 + SECCIONES_ALIENTO_MOTOS + SECCIONES_FAMILIA:
                 for nuevo in mod.get(clave, []):
                     lista = d[clave]
                     ident = nuevo.get("id")
@@ -603,6 +613,7 @@ def configurar_modulos(d):
     from . import trucos                                       # noqa: F401  (apunta sus ajustes al cargarse)
     from . import astillero, detenidos, espectaculos, funeraria      # noqa: F401  (las mejoras del foro de la 1.8.3: apuntan sus ajustes al cargarse)
     from . import aliento, motos, pasajeros                    # noqa: F401  (cansarse al correr, caerse de la moto y las puertas: apuntan sus ajustes al cargarse)
+    from . import familia                                      # noqa: F401  (los hijos: apunta sus ajustes al cargarse)
     from . import agente, ajustes, alquiler, atracos, bolsa, capo, compra, contratos, convivencia, dependiente, desguace, domicilio, encuentros, escolta, honrado, locales, mochila, necesidades, ocio, pactos, persecucion, reacciones, recompensas, reconquista, vestuario      # noqa: F401  (cada uno apunta sus ajustes al cargarse)
     from . import defensa                                      # noqa: F401  (el gas pimienta: apunta sus ajustes al cargarse)
     ajustes.configurar_todos(d)
@@ -625,6 +636,7 @@ def configurar_modulos(d):
     trucos.configurar(d)                                       # la lista de trucos, sus categorías y sus armas (1.8.2)
     astillero.configurar(d)                                    # las mejoras del astillero para tu barco (1.8.3)
     espectaculos.configurar(d)                                 # las salas y la cartelera del teatro y los conciertos (1.8.3)
+    familia.configurar(d)                                      # las etapas de los hijos y los momentos con ellos (1.8.3)
     return d
 
 

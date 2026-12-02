@@ -81,6 +81,7 @@ from .funeraria import Funeraria
 from .aliento import Aliento
 from .motos import Motos, dos_ruedas
 from .pasajeros import Pasajeros
+from .familia import Familia
 
 UMBRAL_ESTRELLAS = [1, 4, 8, 13, 20]
 
@@ -129,7 +130,7 @@ def migrar(d):
 class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3, Adultos, Vida, Online, EnLinea, Charla, Intimidad, Necesidades, Azar, Combustible, Realismo, MisVehiculos, Calle, Guerra,
               Domicilio, Atracos, Golpes, Vuelo, Pactos, Contratos, Reacciones, Convivencia, Agente, Compra, Reconquista, Escolta, Destinos, Honrado,
               Alquiler, Mochila, Bolsa, Capo, Imperio, Persecucion, Recompensas, Tuneo, Acrobacias, Escuelas, Pecios, Limpieza, Tactica, Defensa, Iglesias, Estadio, Universidad, Biblioteca, TrabajosMundo, Museos, Justicia, Talleres, TallerRed, BandaPropia, VehiculosCalle, VidaProtagonista,
-              Ceder, Divorcio, RoboGuardias, Trucos, Detenidos, Astillero, Espectaculos, Funeraria, Aliento, Motos, Pasajeros):
+              Ceder, Divorcio, RoboGuardias, Trucos, Detenidos, Astillero, Espectaculos, Funeraria, Aliento, Motos, Pasajeros, Familia):
     pausa_mundo = False
 
     def __init__(self, app, guardado=None, personaje=None):
@@ -2319,6 +2320,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.actualizar_pasajeros(dt)                            # las puertas de los que suben y bajan contigo (pasajeros.py)
         self.actualizar_defensa(dt)                              # el gas pimienta: quien lo ha recibido tose hasta que se le pasa (defensa.py)
         self.actualizar_iglesias(dt)                             # las campanas de misa y la banda de la procesión (iglesias.py)
+        self.actualizar_familia(dt)                              # el parto que llega y los avisos del colegio (familia.py, 1.8.3)
         self.actualizar_vida_prot(dt)                            # lo que comenta la gente de tu aspecto y tus otros protagonistas en la calle
         self.actualizar_trucos(dt)                               # lo que se mueve solo con los trucos puestos (trucos_mundo.py)
         self.actualizar_estadio(dt)                              # el público del Municipal cuando juega en casa el Atlético (estadio.py)
@@ -2439,6 +2441,7 @@ class Partida(Conduccion, Combate, Misiones, Trabajos, Extras, Extras2, Extras3,
         self.dia_funeraria()                                     # los tuyos que cayeron y nadie despidió (funeraria.py, 1.8.3)
         self.dia_ceder()                                         # desde cuándo es tuyo cada negocio, para la marca al cederlo (ceder.py)
         self.dia_divorcio()                                      # los trámites del divorcio, la firma y la pensión (divorcio.py)
+        self.dia_familia()                                       # tus hijos: crecer, cuidarlos, cumpleaños, gastos y servicios sociales (familia.py)
         from . import sistemas
         sistemas.paga(self)
         sistemas.sucesos_territorio(self)
