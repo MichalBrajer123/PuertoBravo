@@ -612,3 +612,32 @@ def test_sonidos_nuevos_en_todos_los_packs():
     assert set(NUEVOS) <= set(sintesis.archivos_de(genny)) and len(sintesis.archivos_de(genny)) == 591
     assert set(NUEVOS) <= set(catalogo_sonidos.FICHAS)
     assert all(catalogo_sonidos.grupo_de(n) == [g[2] for g in catalogo_sonidos.GRUPOS].index("familia") for n in NUEVOS)
+
+
+def test_la_ficha_real_y_vida_social(robot):
+    from juego import menus_adultos
+    p = _partida(robot)
+    pers, pid, r = _pareja(p)
+    menus_adultos.vida_social(p, directo=pid)
+    textos = _textos(robot.app.pila[-1])
+    i = next(k for k, t in enumerate(textos) if t.startswith("Hablar de tener un hijo"))
+    assert i < textos.index("Romper la relación")
+    _cerrar(robot)
+    _nacer(p, "Lucas")
+    menus_adultos.vida_social(p)
+    assert any(t.startswith("Tu familia: Lucas, bebé") for t in _textos(robot.app.pila[-1]))
+    _cerrar(robot)
+
+
+def test_marcas_de_genero_del_hijo_y_la_pareja_en_cualquier_idioma():
+    assert F.huecos("{n} {h:pequeño|pequeña}", {"genero": "m", "nombre": "Ana"}) == "Ana pequeña"
+    assert F.huecos("{n} {h:pequeño|pequeña}", {"genero": "h", "nombre": "Leo"}) == "Leo pequeño"
+    assert F.huecos("{n} está cansad{pa} y {p:él|ella} lo sabe", n="Lucía", pa="a") == "Lucía está cansada y ella lo sabe"
+    assert F.huecos("Se queda tranquil{o}", {"genero": "m", "nombre": "Ana"}) == "Se queda tranquila"
+
+
+def test_la_etapa_se_dice_en_femenino(robot):
+    p = _partida(robot)
+    _pareja(p)
+    h = _nacer(p, "Ana", "m", dias=int(sum(e["dias"] for e in F.ETAPAS)) + 1)
+    assert p.fam_es_adulto(h) and p.fam_edad_txt(h) == "adulta"
