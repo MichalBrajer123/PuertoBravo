@@ -181,6 +181,18 @@ The numbers and loose phrases of each part are a single-element section read by 
 
 Mods are merged on top by identifier: an element with an `id` that already exists replaces the standard one, and a new one is added; maps work the same way; places are placed at the end, once all the locations are known. A mod with `"info": {"sin_conexion": true}` (in the editor, Offline play only), such as Rocaviva, records its maps, places, missions, weapons and vehicles in `solo_sin_conexion`: they are not sent to the server and do not count in the world fingerprint, and on a server you cannot go to them. The same goes for the cheats' weapons.
 
+### Settings that depend on another one (1.8.3)
+
+Game settings live in `juego/config.py` (`POR_DEFECTO` and, for multi-value ones, `OPCIONES`) and are shown in `menus_juego.opciones`, each in its section, with its F1 help. If a setting only has an effect depending on another one, declare it with `depende=` in its constructor (`si_no`, `lista`, `lista_p`, `lista_c`, `numero`, `vol`): the menu hides it while it has no effect, shows it at once when its parent changes (saying how many appear or are hidden), and its saved value is untouched:
+
+```python
+si_no("policia_guia", tr("De servicio, guía..."), tr("Ayuda..."), depende="oficio_policia")          # with the parent on
+si_no("contaminadores", tr("..."), tr("..."), depende=("sucesos", "limpieza_agua"))                   # with all of them on
+lista_p("respiracion_volumen", ..., depende=D("aguante_correr", cuando=lambda c: c["aguante_correr"] != "sin"))
+```
+
+`D` is `opciones_dep.Depende(*parents, cuando=None, cadena=True)`: the parents are config keys and `cuando(cfg)` decides whether it has an effect; if a parent itself has no effect, neither does the child (for an "or" condition, `cadena=False`). A hand-made option is marked with `dep.marcar(Opcion(...), key, name, depende)`. Nothing else is needed: the F1 help of the parent and of the child say who depends on whom, the Settings search finds it and, with "Also show the settings that have no effect now", it is listed with the mark "no effect now". If the setting changes the game rules, add it to `opciones_dep.FOTO`: it travels with the saved game, and on loading the game warns if the current ones differ.
+
 ### Translating the game
 
 Every text the player hears is written in Spanish inside `tr("...")` (or `es("...")` for what the server says), with named placeholders (`tr("Tienes {dinero} euros").format(dinero=...)`); never two copies of a text in the code. The data is written in Spanish and `i18n.traducir_datos` translates it when it loads. Each language is a folder in `data/idiomas` with `textos.json` (the catalog: Spanish sentence, translation) and `palabras.json` (plurals, the time, names...). The workflow:
