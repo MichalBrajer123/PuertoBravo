@@ -23,6 +23,7 @@ data/datos/familia.json (secciones familia, etapas_familia y momentos_familia), 
 """
 from .i18n import tr
 import random
+import re
 import zlib
 
 from .ajustes import Ajustes
@@ -66,7 +67,7 @@ AJ = Ajustes("familia", {
     "frases_cumple_olvido": [tr("Se te pasó el cumpleaños de {n}. No dice nada, pero lo nota.")],
     "frases_etapa_nino": [tr("{n} ya no es un bebé: ahora es {hijo} que corre por toda la casa y pregunta por todo.")],
     "frases_etapa_adolescente": [tr("{n} ya es adolescente: menos abrazos, más puerta cerrada y mucha música.")],
-    "frases_etapa_adulto": [tr("{n} ya es adult{o}: tiene su vida, pero sigue siendo {hijo}. Llámal{lo} de vez en cuando.")],
+    "frases_etapa_adulto": [tr("{n} ya es adult{o}: tiene su vida. Llámal{lo} de vez en cuando; le hará ilusión.")],
     "frases_gasto": [tr("Pañales, comida, ropa y colegio: criar a tus hijos te cuesta {euros} euros esta semana.")],
     "frases_pension": [tr("Pagas {euros} euros de pensión de alimentos por vuestros hijos.")],
     "frases_aviso_servicios": [tr("Llaman a tu puerta los servicios sociales: han oído cosas de esta casa y les preocupa {n}. Te avisan con buenas palabras: si sigue habiendo peligro, tendrán que intervenir.")],
@@ -207,7 +208,15 @@ def huecos(texto, h=None, **kw):
         kw.setdefault("hijo", tr("una niña") if f else tr("un niño"))
     for k, v in kw.items():
         texto = texto.replace("{" + k + "}", str(v))
+    if "{h:" in texto and h is not None:                         # {h:él|ella}: lo que cambia si es niño o niña, en cualquier idioma
+        texto = _H_MARCA.sub(lambda m: m.group(2) if h.get("genero") == "m" else m.group(1), texto)
+    if "{p:" in texto and kw.get("pa"):                          # {p:él|ella}: lo mismo con tu pareja
+        texto = _P_MARCA.sub(lambda m: m.group(2) if kw["pa"] == "a" else m.group(1), texto)
     return quien_es(texto)
+
+
+_H_MARCA = re.compile(r"\{h:([^{}|]*)\|([^{}]*)\}")
+_P_MARCA = re.compile(r"\{p:([^{}|]*)\|([^{}]*)\}")
 
 
 def frase(clave, h=None, **kw):
@@ -499,7 +508,7 @@ class Familia:
 
     def fam_etapa_nombre(self, h):
         e = self.fam_etapa(h)
-        return e["nombre_f"] if h.get("genero") == "m" else e["nombre"]
+        return tr(e["nombre_f"] if h.get("genero") == "m" else e["nombre"])      # «adulta» parece un identificador: se traduce aquí
 
     def fam_edad_txt(self, h):
         a = self.fam_anios(h)
@@ -871,7 +880,7 @@ class Familia:
         if random.random() * 100 < AJ("propuesta_prob"):
             f["propuesta"] = pers["id"]
             self.son("pareja", cat="interfaz", vol=0.5)
-            self.decir(huecos(AJ.frase("frases_propuesta"), n=pers["nombre"]))
+            self.decir(huecos(AJ.frase("frases_propuesta"), n=pers["nombre"], pa=_pa(pers)))
 
     def _fam_dia_peligro(self):
         """Lo que ha pasado hoy en tu vida y que pone en peligro a tus hijos: los servicios sociales."""

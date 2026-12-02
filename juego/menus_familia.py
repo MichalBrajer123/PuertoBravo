@@ -332,8 +332,8 @@ def hablar_hijo(p, h, m, al_acabar=None):
                 return lambda: e.decir(p.fam_responder(h, como))
             e.elegir(huecos(tr("De pronto, {n} te pregunta: «¿A qué te dedicas tú de verdad? En el colegio dicen cosas.»"), h),
                      [(tr("Decirle la verdad"), tr("Le cuesta, pero no le has mentido. Si alguna vez se entera por otros, no te lo echará en cara."), resp("verdad")),
-                      (tr("Contarle una mentira"), tr("Se queda tranquil{o} hoy; pero con lo que se dice en la calle, puede acabar sabiéndolo, y le dolerá más."), resp("mentira")),
-                      (tr("Cambiar de tema"), tr("Ni sí ni no. No se queda convencid{o}."), resp("evasiva"))])
+                      (tr("Contarle una mentira"), huecos(tr("Se queda tranquil{o} hoy; pero con lo que se dice en la calle, puede acabar sabiéndolo, y le dolerá más."), h), resp("mentira")),
+                      (tr("Cambiar de tema"), huecos(tr("Ni sí ni no. No se queda convencid{o}."), h), resp("evasiva"))])
         e.paso(3.0, tr("la pregunta"), preguntar)
     e.paso(3.0, tr("se acaba"), lambda: e.decir(p.fam_hacer(h, m) or huecos(tr("Os despedís con un abrazo."), h)))
     app.abrir(e)
